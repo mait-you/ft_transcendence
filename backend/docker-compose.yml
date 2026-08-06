@@ -1,0 +1,17 @@
+services:
+  posgress:
+    image: posgres:16-alpine
+    container_name: postgres
+    envirenoment:
+      - POSTGRES_USER:${POSTGRES_USER}
+      - POSTGRES_PASS:${POSTGRES_PASS}
+      - POSTGRES_DB:${POSTGRES_DB}
+    ports:
+      - "5431:5431"
+    volumes:
+      - events_data:/var/lib/posgresql/data
+      - ./database:/docker-entrypoint-initdb.d
+    restart: unless-stopped
+
+volumes:
+  - events_data
