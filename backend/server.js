@@ -1,7 +1,7 @@
-const app = require("./src/app");
-require("dotenv").config();
+import "dotenv/config";
+import app from "./src/app.js";
 
-const PORT = process.env.PORT | 3000;
+const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
 	console.log(`server is running in http://localhost:${PORT}`);
