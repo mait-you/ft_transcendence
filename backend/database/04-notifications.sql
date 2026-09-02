@@ -1,8 +1,10 @@
 -- 04-notifications.sql
 -- Create notification-related enums, tables, and triggers
 
--- Enum for notification type
-CREATE TYPE IF NOT EXISTS notification_type AS ENUM (
+DROP TABLE IF EXISTS notifications CASCADE;
+DROP TYPE IF EXISTS notification_type CASCADE;
+
+CREATE TYPE notification_type AS ENUM (
     'booking',
     'reminder',
     'announcement'
@@ -17,8 +19,8 @@ CREATE TABLE IF NOT EXISTS notifications (
     payload JSONB NOT NULL,
     is_read BOOLEAN NOT NULL DEFAULT FALSE,
     read_at TIMESTAMPTZ,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
 -- Trigger to auto-update updated_at on modification

@@ -1,8 +1,10 @@
 -- 03-tickets.sql
 -- Create ticket-related enums, tables, and triggers
 
--- Enum for ticket status
-CREATE TYPE IF NOT EXISTS ticket_status AS ENUM (
+DROP TABLE IF EXISTS tickets CASCADE;
+DROP TYPE IF EXISTS ticket_status CASCADE;
+
+CREATE TYPE ticket_status AS ENUM (
     'active',
     'used',
     'cancelled'
