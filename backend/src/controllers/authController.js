@@ -1,28 +1,7 @@
-import { z } from "zod";
 import bcrypt from "bcrypt";
 import { findUserByEmail, createUser, updateRefreshToken, removeRefreshToken, getUserByRefreshToken } from "../services/authService.js";
 import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from "../utils/jwt.js";
-
-
-const registerSchema = z.object({
-	email: z.string()
-	.trim()
-	.toLowerCase()
-	.email("Invalid email format"),
-	password: z.string()
-	.min(6, "Password must be at least 6 characters")
-	.max(100, "Password is too long (max 100 characters)")
-});
-
-const loginSchema = z.object({
-	email: z.string()
-	.trim()
-	.toLowerCase()
-	.email("Invalid email format"),
-	password: z.string()
-	.min(6, "Invalid Password")
-	.max(100, "Invalid Password)")
-});
+import {registerSchema, loginSchema} from "../validations/authValidation.js";
 
 async function registerUser(req, res) {
 	try {
@@ -39,7 +18,7 @@ async function registerUser(req, res) {
 		const hashedPassword = await bcrypt.hash(password, saltRounds);
 		const displayName = email.split("@")[0];
 		const newUser = await createUser(email, hashedPassword, displayName);
-		res.status(201).json({ status: "success", message: "User register successfully", data: newUser});
+		res.status(201).json({ status: "success", data: newUser});
 	}
 	catch(err) {
 		console.error(err.message);
