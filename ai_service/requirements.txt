@@ -1,6 +1,4 @@
-fastapi
-uvicorn
-python-dotenv
-google-genai
-psycopg2-binary
-pgvector
+langchain_community
+langchain-text-splitters
+unstructured
+markdown
