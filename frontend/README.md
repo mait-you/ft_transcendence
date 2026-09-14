@@ -1,31 +1,11 @@
 # Frontend
 
-React + Vite frontend.
-
-## Vite Setup
-
-The frontend was initialized with:
-
-```bash
-docker compose run --rm frontend npm create vite@latest . -- --template react --no-immediate
-```
-
-The setup selected:
-
-```text
-Framework: React
-Variant:   JavaScript
-Linter:    ESLint
-```
-
-`--no-immediate` means Vite creates the project files but does not install dependencies or start the development server.
-
 ## Run the Frontend
 
 After cloning the repository, run:
 
 ```bash
-docker compose up frontend
+docker compose up -d frontend
 ```
 
 The frontend will be available at:
@@ -36,28 +16,34 @@ http://localhost:5173
 
 The `frontend` service handles the dependency installation and starts the Vite development server according to `docker-compose.yml`.
 
-## Useful Commands
+## Frontend Structure
 
-Start:
-
-```bash
-docker compose up frontend
+```txt
+frontend/
+├── eslint.config.js     # ESLint rules/configuration
+├── index.html           # Main HTML page loaded by the browser
+├── node_modules/        # Installed npm packages
+├── package.json         # Project information, scripts, and dependencies
+├── package-lock.json    # Exact versions of installed dependencies
+├── public/              # Static files
+│  └── favicon.svg       # Browser tab icon
+├── README.md            # Project documentation
+├── src/                 # Main React source code
+│  ├── App.jsx           # Main/root React component
+│  ├── assets/           # Images, icons, fonts, etc.
+│  ├── components/       # Reusable UI components
+│  ├── hooks/            # Reusable React logic
+│  ├── index.css         # Global CSS
+│  ├── main.jsx          # Starts React and renders App
+│  ├── pages/            # Application pages/screens
+│  └── services/         # API/backend communication
+└── vite.config.js       # Vite configuration
 ```
 
-Start in background:
+## Simple Explaintion
 
-```bash
-docker compose up -d frontend
-```
+* **React**: React is a JavaScript library for building user interfaces. It lets us create the frontend using reusable components.
 
-Stop:
+* **tailwindcss**: Tailwind CSS is a CSS framework that lets us style the application using CSS classes directly in HTML/JSX.
 
-```bash
-docker compose stop frontend
-```
-
-Install dependencies manually:
-
-```bash
-docker compose run --rm frontend npm install
-```
+* **Vite**: Vite is a tool that helps us develop and build our React application.
