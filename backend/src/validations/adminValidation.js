@@ -2,7 +2,9 @@ import { z } from "zod";
 
 const ROLES = ["ADMIN", "ORGANIZER", "USER"];
 
-export const querySchema = z.object({
+const EVENT_STATUS = ['draft', 'pending', 'approved', 'published', 'rejected', 'suspended', 'completed'];
+
+export const UserQuerySchema = z.object({
 	page: z.coerce.number().int().min(1).default(1),
 	limit: z.coerce.number().int().min(1).max(100).default(10),
 	role: z.string().trim().toUpperCase().pipe(z.enum(ROLES)).optional(),
@@ -15,4 +17,11 @@ export const roleSchema = z.object({
 
 export const statusSchema = z.object({
 	isActive: z.boolean()
+});
+
+export const EventQuerySchema = z.object({
+	page: z.coerce.number().int().min(1).default(1),
+	limit: z.coerce.number().int().min(1).max(100).default(10),
+	status: z.string().trim().toLowerCase().pipe(z.enum(EVENT_STATUS)).optional(),
+	search: z.string().trim().optional(),
 });
