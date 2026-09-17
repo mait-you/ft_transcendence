@@ -1,9 +1,11 @@
-import {adminFetchAllUsers, adminFetchUserById, updateUserRole, updateUserStatus} from "../services/adminService.js";
+import {adminFetchAllUsers, adminFetchUserById, updateUserRole, updateUserStatus, adminFetchAllEvents, adminFetchEventById} from "../services/adminService.js";
 import {uuidSchema} from "../validations/globalValidation.js";
-import {querySchema, roleSchema, statusSchema} from "../validations/adminValidation.js";
+import {UserQuerySchema, roleSchema, statusSchema, EventQuerySchema} from "../validations/adminValidation.js";
+
+// Admin User Management and Moderation
 async function adminGetUsers(req, res) {
 	try {
-		const parsed = querySchema.safeParse(req.query);
+		const parsed = UserQuerySchema.safeParse(req.query);
 		if (!parsed.success) {
 			return res.status(400).json({status: "error", message: parsed.error.issues[0].message});
 		}
@@ -93,4 +95,51 @@ async function changeUserStatus(req, res) {
 	}
 }
 
-export {adminGetUsers, adminGetUser, changeUserRole, changeUserStatus};
+// Admin Event Management and Moderation
+
+async function adminGetEvents(req, res) {
+	try {
+		const parsed = EventQuerySchema.safeParse(req.query);
+		if (!parsed.success) {
+			return res.status(400).json({status: "error", message: parsed.error.issues[0].message});
+		}
+		const {events, totalEvents} = await adminFetchAllEvents(parsed.data);
+		const totalPages = Math.ceil(totalEvents / parsed.data.limit);
+		res.status(200).json({
+			status: "success",
+			data: {
+				events,
+				pagination: {
+					currentPage: parsed.data.page,
+					limit: parsed.data.limit,
+					totalEvents: totalEvents,
+					totalPages: totalPages
+				}
+			}
+		});
+	}
+	catch(err) {
+		console.error(err.message);
+		res.status(500).json({status: "error", message: "internal server error"});
+	}
+}
+
+async function adminGetEvent(req, res) {
+	try {
+		const parsed = uuidSchema.safeParse(req.params.id);
+		if (!parsed.success) {
+			return res.status(400).json({ status: "error", message: "Invalid event id" });
+		}
+		const event = await adminFetchEventById(parsed.data);
+		if (!event) {
+			return res.status(404).json({status: "error", message: "event not found"});
+		}
+		res.status(200).json({status: "success", data: event});
+	}
+	catch(err) {
+		console.error(err.message);
+		res.status(500).json({status: "error", message: "internal server error"});
+	}
+}
+
+export {adminGetUsers, adminGetUser, changeUserRole, changeUserStatus, adminGetEvents, adminGetEvent};

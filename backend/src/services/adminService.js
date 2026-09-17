@@ -1,8 +1,11 @@
 import pool from "../config/db.js";
 
-const ADMIN_USER_COLUMNS = `id, intra_id, email, display_name, avatar_url, bio, user_lang, user_role,
-is_active, created_at, updated_at`;
+// Admin User Management and Moderation
 
+const ADMIN_USER_COLUMNS = `
+	id, intra_id, email, display_name, avatar_url, bio,
+	user_lang, user_role, is_active, created_at, updated_at
+`;
 
 async function adminFetchAllUsers({ page, limit, role, search }) {
 	const offset = (page - 1) * limit;
@@ -28,7 +31,8 @@ async function adminFetchAllUsers({ page, limit, role, search }) {
 	values.push(offset);
 	const offsetPlaceholder = `$${values.length}`;
 
-	const query = `SELECT ${ADMIN_USER_COLUMNS} FROM users ${WhereClause} ORDER BY created_at DESC LIMIT ${limitPlaceholder} OFFSET ${offsetPlaceholder};`;
+	const query = `SELECT ${ADMIN_USER_COLUMNS} FROM users
+	${WhereClause} ORDER BY created_at DESC LIMIT ${limitPlaceholder} OFFSET ${offsetPlaceholder};`;
 	const result = await pool.query(query, values);
 	const countResult = await pool.query(`SELECT COUNT(*) FROM users ${WhereClause};`, countValue);
 	const total = parseInt(countResult.rows[0].count, 10);
@@ -79,4 +83,72 @@ async function updateUserStatus(id, status) {
 	return result.rows[0];
 }
 
-export { adminFetchAllUsers, adminFetchUserById, updateUserRole, updateUserStatus};
+// Admin Event Management and Moderation
+
+const ADMIN_EVENT_COLUMNS = `
+	e.id, e.title, e.event_desc, e.cover_image, e.event_date,
+	e.event_location, e.event_capacity, e.price, e.is_published,
+	e.event_status, e.rejection_reason, e.created_at, e.updated_at
+`;
+
+async function adminFetchAllEvents({ page, limit, status, search }) {
+	const offset = (page - 1) * limit;
+	const conditions = [];
+	const values = [];
+
+	if (status) {
+		values.push(status);
+		conditions.push(`event_status = $${values.length}`);
+	}
+	if (search) {
+		values.push(`%${search}%`);
+		conditions.push(`title ILIKE $${values.length}`);
+	}
+	let WhereClause = "";
+	if (conditions.length > 0) {
+		WhereClause = `WHERE ${conditions.join(" AND ")}`;
+	}
+	const countValue = [...values];
+	values.push(limit);
+	const limitPlaceholder = `$${values.length}`;
+
+	values.push(offset);
+	const offsetPlaceholder = `$${values.length}`;
+
+	const query = `
+		SELECT ${ADMIN_EVENT_COLUMNS}, c.categorie_name AS category_name,
+		u.id AS organizer_id, u.display_name AS organizer_name, u.email AS organizer_email
+		FROM events e
+		LEFT JOIN categories c ON e.category_id = c.id
+		LEFT JOIN users u ON e.organizer_id = u.id
+		${WhereClause} ORDER BY e.created_at DESC
+		LIMIT ${limitPlaceholder}
+		OFFSET ${offsetPlaceholder};
+	`;
+	const result = await pool.query(query, values);
+	const countResult = await pool.query(`SELECT COUNT(*) FROM events ${WhereClause};`, countValue);
+	const total = parseInt(countResult.rows[0].count, 10);
+	return { events: result.rows, totalEvents: total };
+}
+
+async function adminFetchEventById(id) {
+	const result = await pool.query(
+		`SELECT ${ADMIN_EVENT_COLUMNS}, c.categorie_name AS category_name,
+		u.id AS organizer_id, u.display_name AS organizer_name, u.email AS organizer_email
+		FROM events e
+		LEFT JOIN categories c ON e.category_id = c.id
+		LEFT JOIN users u ON e.e.organizer_id = u.id
+		WHERE e.id = $1;`,
+		[id]
+	);
+	return result.rows[0];
+}
+
+export {
+	adminFetchAllUsers,
+	adminFetchUserById,
+	updateUserRole,
+	updateUserStatus,
+	adminFetchAllEvents,
+	adminFetchEventById
+};
