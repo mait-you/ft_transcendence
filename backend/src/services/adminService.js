@@ -137,7 +137,7 @@ async function adminFetchEventById(id) {
 		u.id AS organizer_id, u.display_name AS organizer_name, u.email AS organizer_email
 		FROM events e
 		LEFT JOIN categories c ON e.category_id = c.id
-		LEFT JOIN users u ON e.e.organizer_id = u.id
+		LEFT JOIN users u ON e.organizer_id = u.id
 		WHERE e.id = $1;`,
 		[id]
 	);
