@@ -192,6 +192,13 @@ async function adminRestoreEventById(id) {
 	return result.rows[0];
 }
 
+async function adminDeleteById(id) {
+	const result = await pool.query(
+		`DELETE FROM events WHERE id = $1 RETURNING id;;`, [id]
+	);
+	return result.rows[0];
+}
+
 export {
 	adminFetchAllUsers,
 	adminFetchUserById,
@@ -202,5 +209,6 @@ export {
 	adminApproveEventById,
 	adminRejectEventById,
 	adminSuspendEventById,
-	adminRestoreEventById
+	adminRestoreEventById,
+	adminDeleteById
 };

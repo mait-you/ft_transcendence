@@ -8,7 +8,8 @@ import {
 	adminApproveEventById,
 	adminRejectEventById,
 	adminSuspendEventById,
-	adminRestoreEventById
+	adminRestoreEventById,
+	adminDeleteById
 } from "../services/adminService.js";
 import {uuidSchema} from "../validations/globalValidation.js";
 import {
@@ -280,6 +281,24 @@ async function adminRestoreEvent(req, res) {
 	}
 }
 
+async function adminDeleteEvent(req, res) {
+	try {
+		const parsedId = uuidSchema.safeParse(req.params.id);
+		if (!parsedId.success) {
+			return res.status(400).json({ status: "error", message: "Invalid event id" });
+		}
+		const event = await adminDeleteById(parsedId.data);
+		if (!event) {
+			return res.status(404).json({status: "error", message: "event not found"});
+		}
+		res.status(200).json({status: "success", message: "Event deleted successfully by admin"});
+	}
+	catch(err) {
+		console.error(err.message);
+		res.status(500).json({status: "error", message: "internal server error"});
+	}
+}
+
 export {
 	adminGetUsers,
 	adminGetUser,
@@ -291,4 +310,5 @@ export {
 	adminRejectEvent,
 	adminSuspendEvent,
 	adminRestoreEvent,
+	adminDeleteEvent,
 };
