@@ -111,4 +111,50 @@ async function deleteEventRecord(id) {
 	);
 	return result.rows[0];
 }
-export {fetchAllEvents, fetchEventById, createEventRecord, buildUpdateEventQuery, updateEventRecord, deleteEventRecord};
+
+async function submitEventRecord(id) {
+	const result = await pool.query(
+		`UPDATE events
+		SET event_status = 'pending',
+		updated_at = CURRENT_TIMESTAMP
+		WHERE id = $1
+		RETURNING *;
+		`, [id]);
+	return result.rows[0];
+}
+
+async function publishEventRecord(id) {
+	const result = await pool.query(
+		`UPDATE events
+		SET event_status = 'published',
+		is_published = true,
+		updated_at = CURRENT_TIMESTAMP
+		WHERE id = $1
+		RETURNING *;
+		`, [id]);
+	return result.rows[0];
+}
+
+async function unpublishEventRecord(id) {
+	const result = await pool.query(
+		`UPDATE events
+		SET event_status = 'draft',
+		is_published = false,
+		updated_at = CURRENT_TIMESTAMP
+		WHERE id = $1
+		RETURNING *;
+		`, [id]);
+	return result.rows[0];
+}
+
+export {
+	fetchAllEvents,
+	fetchEventById,
+	createEventRecord,
+	buildUpdateEventQuery,
+	updateEventRecord,
+	deleteEventRecord,
+	submitEventRecord,
+	publishEventRecord,
+	unpublishEventRecord,
+};
