@@ -168,6 +168,30 @@ async function adminRejectEventById(id, reason) {
 	return result.rows[0];
 }
 
+async function adminSuspendEventById(id) {
+	const result = await pool.query(
+		`UPDATE events
+		SET event_status = 'suspended',
+		is_published = false,
+		updated_at = CURRENT_TIMESTAMP
+		WHERE id = $1
+		RETURNING *;`, [id]
+	);
+	return result.rows[0];
+}
+
+async function adminRestoreEventById(id) {
+	const result = await pool.query(
+		`UPDATE events
+		SET event_status = 'approved',
+		rejection_reason = NULL,
+		updated_at = CURRENT_TIMESTAMP
+		WHERE id = $1
+		RETURNING *;`, [id]
+	);
+	return result.rows[0];
+}
+
 export {
 	adminFetchAllUsers,
 	adminFetchUserById,
@@ -177,4 +201,6 @@ export {
 	adminFetchEventById,
 	adminApproveEventById,
 	adminRejectEventById,
+	adminSuspendEventById,
+	adminRestoreEventById
 };
