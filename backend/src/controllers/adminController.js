@@ -1,6 +1,22 @@
-import {adminFetchAllUsers, adminFetchUserById, updateUserRole, updateUserStatus, adminFetchAllEvents, adminFetchEventById} from "../services/adminService.js";
+import {
+	adminFetchAllUsers,
+	adminFetchUserById,
+	updateUserRole,
+	updateUserStatus,
+	adminFetchAllEvents,
+	adminFetchEventById,
+	adminApproveEventById,
+	adminRejectEventById,
+} from "../services/adminService.js";
 import {uuidSchema} from "../validations/globalValidation.js";
-import {UserQuerySchema, roleSchema, statusSchema, EventQuerySchema} from "../validations/adminValidation.js";
+import {
+	UserQuerySchema,
+	roleSchema,
+	statusSchema,
+	EventQuerySchema,
+	rejectEventSchema,
+} from "../validations/adminValidation.js";
+import { date } from "zod";
 
 // Admin User Management and Moderation
 async function adminGetUsers(req, res) {
@@ -142,4 +158,75 @@ async function adminGetEvent(req, res) {
 	}
 }
 
-export {adminGetUsers, adminGetUser, changeUserRole, changeUserStatus, adminGetEvents, adminGetEvent};
+async function adminApproveEvent(req, res) {
+	try {
+		const parsedId = uuidSchema.safeParse(req.params.id);
+		if (!parsedId.success) {
+			return res.status(400).json({ status: "error", message: "Invalid event id" });
+		}
+		const event = await adminFetchEventById(parsedId.data);
+		if (!event) {
+			return res.status(404).json({status: "error", message: "event not found"});
+		}
+		if (event.event_status != "pending") {
+			return res.status(400).json({
+				status: "error",
+				message: "Event must be in pending status to be approved",
+				data: event
+			});
+		}
+		const updated_event = await adminApproveEventById(parsedId.data);
+		if (!updated_event) {
+			return res.status(404).json({status: "error", message: "event not found"});
+		}
+		res.status(200).json({status: "success", data: updated_event});
+	}
+	catch(err) {
+		console.error(err.message);
+		res.status(500).json({status: "error", message: "internal server error"});
+	}
+}
+
+async function adminRejectEvent(req, res) {
+	try {
+		const parsedId = uuidSchema.safeParse(req.params.id);
+		if (!parsedId.success) {
+			return res.status(400).json({ status: "error", message: "Invalid event id" });
+		}
+		const event = await adminFetchEventById(parsedId.data);
+		if (!event) {
+			return res.status(404).json({status: "error", message: "event not found"});
+		}
+		if (event.event_status != "pending") {
+			return res.status(400).json({
+				status: "error",
+				message: "Event must be in pending status to be rejected",
+				data: event
+			});
+		}
+		const parsedBody = rejectEventSchema.safeParse(req.body);
+		if (!parsedBody.success) {
+			return res.status(400).json({ status: "error", message: parsedBody.error.issues[0].message});
+		}
+		const updated_event = await adminRejectEventById(parsedId.data, parsedBody.data.reason);
+		if (!updated_event) {
+			return res.status(404).json({ status: "error", message: "Event not found" });
+		}
+		res.status(200).json({status: "success", data: updated_event});
+	}
+	catch(err) {
+		console.error(err.message);
+		res.status(500).json({status: "error", message: "internal server error"});
+	}
+}
+
+export {
+	adminGetUsers,
+	adminGetUser,
+	changeUserRole,
+	changeUserStatus,
+	adminGetEvents,
+	adminGetEvent,
+	adminApproveEvent,
+	adminRejectEvent,
+};

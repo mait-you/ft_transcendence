@@ -25,3 +25,7 @@ export const EventQuerySchema = z.object({
 	status: z.string().trim().toLowerCase().pipe(z.enum(EVENT_STATUS)).optional(),
 	search: z.string().trim().optional(),
 });
+
+export const rejectEventSchema = z.object({
+	reason: z.string().trim().min(5).max(500)
+});

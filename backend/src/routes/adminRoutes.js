@@ -1,7 +1,16 @@
 import express from "express";
 import {authenticateUser} from "../middleware/authMiddleware.js"
 import {authorizeRoles} from "../middleware/authorizeRoles.js"
-import {adminGetUsers, adminGetUser, changeUserRole, changeUserStatus, adminGetEvents, adminGetEvent} from "../controllers/adminController.js";
+import {
+	adminGetUsers,
+	adminGetUser,
+	changeUserRole,
+	changeUserStatus,
+	adminGetEvents,
+	adminGetEvent,
+	adminApproveEvent,
+	adminRejectEvent,
+} from "../controllers/adminController.js";
 
 const router = express.Router();
 
@@ -12,5 +21,7 @@ router.patch("/users/:id/status", authenticateUser, authorizeRoles("ADMIN"), cha
 
 router.get("/events", authenticateUser, authorizeRoles("ADMIN"), adminGetEvents);
 router.get("/events/:id", authenticateUser, authorizeRoles("ADMIN"), adminGetEvent);
+router.patch("/events/:id/approve", authenticateUser, authorizeRoles("ADMIN"), adminApproveEvent);
+router.patch("/events/:id/reject", authenticateUser, authorizeRoles("ADMIN"), adminRejectEvent);
 
 export default router;
