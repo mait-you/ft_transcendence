@@ -144,11 +144,37 @@ async function adminFetchEventById(id) {
 	return result.rows[0];
 }
 
+async function adminApproveEventById(id) {
+	const result = await pool.query(
+		`UPDATE events
+		SET event_status = 'approved',
+		rejection_reason = NULL,
+		updated_at = CURRENT_TIMESTAMP
+		WHERE id = $1
+		RETURNING *;`, [id]
+	);
+	return result.rows[0];
+}
+
+async function adminRejectEventById(id, reason) {
+	const result = await pool.query(
+		`UPDATE events
+		SET event_status = 'rejected',
+		rejection_reason = $2,
+		updated_at = CURRENT_TIMESTAMP
+		WHERE id = $1
+		RETURNING *;`, [id, reason]
+	);
+	return result.rows[0];
+}
+
 export {
 	adminFetchAllUsers,
 	adminFetchUserById,
 	updateUserRole,
 	updateUserStatus,
 	adminFetchAllEvents,
-	adminFetchEventById
+	adminFetchEventById,
+	adminApproveEventById,
+	adminRejectEventById,
 };
