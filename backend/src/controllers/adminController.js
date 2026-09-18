@@ -7,6 +7,8 @@ import {
 	adminFetchEventById,
 	adminApproveEventById,
 	adminRejectEventById,
+	adminSuspendEventById,
+	adminRestoreEventById
 } from "../services/adminService.js";
 import {uuidSchema} from "../validations/globalValidation.js";
 import {
@@ -220,6 +222,64 @@ async function adminRejectEvent(req, res) {
 	}
 }
 
+async function adminSuspendEvent(req, res) {
+	try {
+		const parsedId = uuidSchema.safeParse(req.params.id);
+		if (!parsedId.success) {
+			return res.status(400).json({ status: "error", message: "Invalid event id" });
+		}
+		const event = await adminFetchEventById(parsedId.data);
+		if (!event) {
+			return res.status(404).json({status: "error", message: "event not found"});
+		}
+		if (event.event_status != "approved" && event.event_status != "published") {
+			return res.status(400).json({
+				status: "error",
+				message: "Event must be in approved or published status to be suspended",
+				data: event
+			});
+		}
+		const updated_event = await adminSuspendEventById(parsedId.data);
+		if (!updated_event) {
+			return res.status(404).json({status: "error", message: "event not found"});
+		}
+		res.status(200).json({status: "success", data: updated_event});
+	}
+	catch(err) {
+		console.error(err.message);
+		res.status(500).json({status: "error", message: "internal server error"});
+	}
+}
+
+async function adminRestoreEvent(req, res) {
+	try {
+		const parsedId = uuidSchema.safeParse(req.params.id);
+		if (!parsedId.success) {
+			return res.status(400).json({ status: "error", message: "Invalid event id" });
+		}
+		const event = await adminFetchEventById(parsedId.data);
+		if (!event) {
+			return res.status(404).json({status: "error", message: "event not found"});
+		}
+		if (event.event_status != "suspended" && event.event_status != "rejected") {
+			return res.status(400).json({
+				status: "error",
+				message: "Event must be in suspended or rejected status to be restored",
+				data: event
+			});
+		}
+		const updated_event = await adminRestoreEventById(parsedId.data);
+		if (!updated_event) {
+			return res.status(404).json({status: "error", message: "event not found"});
+		}
+		res.status(200).json({status: "success", data: updated_event});
+	}
+	catch(err) {
+		console.error(err.message);
+		res.status(500).json({status: "error", message: "internal server error"});
+	}
+}
+
 export {
 	adminGetUsers,
 	adminGetUser,
@@ -229,4 +289,6 @@ export {
 	adminGetEvent,
 	adminApproveEvent,
 	adminRejectEvent,
+	adminSuspendEvent,
+	adminRestoreEvent,
 };
