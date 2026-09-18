@@ -12,6 +12,7 @@ import {
 	adminRejectEvent,
 	adminSuspendEvent,
 	adminRestoreEvent,
+	adminDeleteEvent,
 } from "../controllers/adminController.js";
 
 const router = express.Router();
@@ -27,5 +28,6 @@ router.patch("/events/:id/approve", authenticateUser, authorizeRoles("ADMIN"), a
 router.patch("/events/:id/reject", authenticateUser, authorizeRoles("ADMIN"), adminRejectEvent);
 router.patch("/events/:id/suspend", authenticateUser, authorizeRoles("ADMIN"), adminSuspendEvent);
 router.patch("/events/:id/restore", authenticateUser, authorizeRoles("ADMIN"), adminRestoreEvent);
+router.delete("/events/:id", authenticateUser, authorizeRoles("ADMIN"), adminDeleteEvent);
 
 export default router;
