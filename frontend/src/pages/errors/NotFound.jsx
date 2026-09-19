@@ -2,12 +2,12 @@ import { Link } from 'react-router-dom';
 
 function NotFound() {
 	return (
-		<div className="min-h-screen flex flex-col items-center justify-center gap-6 bg-gray-50 p-4 md:p-8 lg:p-12">
-			<h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-gray-800 ">404</h1>
-			<p className="text-sm md:text-base lg:text-lg text-gray-500 ">Page not found</p>
+		<div className="bg-surface-50 min-h-screen flex flex-col items-center justify-center gap-6 p-4 md:p-8 lg:p-12">
+			<h1 className="text-4xl md:text-6xl font-bold font-display text-surface-900">404</h1>
+			<p className="text-sm md:text-base lg:text-lg text-surface-500">Page not found</p>
 			<Link
 				to="/"
-				className="text-lg md:text-xl lg:text-2xl text-white px-6 py-3 bg-violet-600 rounded-xl hover:bg-violet-900"
+				className="text-lg md:text-xl lg:text-2xl text-white px-6 py-3 bg-primary-500 rounded-xl shadow-md hover:bg-primary-600 transition-colors"
 			>
 				Go back Home
 			</Link>
