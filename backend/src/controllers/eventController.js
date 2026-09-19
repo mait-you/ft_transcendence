@@ -70,11 +70,11 @@ async function updateEvent(req, res) {
 		if (req.user.id != event.organizer_id && req.user.role != "ADMIN") {
 			return res.status(403).json({ status: "error", message: "You are not authorized to modify this event"});
 		}
-
 		if (req.user.role != "ADMIN" && event.event_status !== "draft" && event.event_status !== "rejected") {
 			return res.status(400).json({
 				status: "error",
-				message: "Cannot edit event. Only events in draft or rejected status can be modified."
+				message: "Cannot edit event. Only events in draft or rejected status can be modified.",
+				data: event
 			});
 		}
 		const parsedData = updateEventSchema.safeParse(req.body);
