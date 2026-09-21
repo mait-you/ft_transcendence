@@ -2,7 +2,7 @@ import cron from "node-cron";
 import {autoCompleteEvent} from "../services/eventService.js"
 
 export function initEventCronJob() {
-	cron.schedule("* * * * *", async () => {
+	cron.schedule("0 * * * *", async () => {
 		try {
 			console.log(`[CRON] check`);
 			const count = await autoCompleteEvent();

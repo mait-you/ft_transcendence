@@ -17,7 +17,8 @@ async function fetchAllEvents() {
 	users.email AS organizer_email
 	FROM events
 	LEFT JOIN categories ON events.category_id = categories.id
-	LEFT JOIN users ON events.organizer_id = users.id;`
+	LEFT JOIN users ON events.organizer_id = users.id
+	WHERE events.is_published = TRUE AND events.event_status = 'published';`
 	);
 	return result.rows;
 }
