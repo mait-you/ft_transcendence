@@ -41,7 +41,7 @@ INSERT INTO events (
 	'1337 Khouribga - Lab Room',
 	50,
 	0.00,
-	TRUE,
+	FALSE,
 	(SELECT id FROM users WHERE email = 'mait-you@gmail.com' LIMIT 1),
 	(SELECT id FROM categories WHERE categorie_name = 'Tech & Coding' LIMIT 1)
 ),
@@ -53,7 +53,34 @@ INSERT INTO events (
 	'1337 Khouribga - Sports Area in Dorms',
 	32,
 	5.00,
-	TRUE,
+	FALSE,
 	(SELECT id FROM users WHERE email = 'abdelali@gmail.com' LIMIT 1),
 	(SELECT id FROM categories WHERE categorie_name = 'Gaming & Esports' LIMIT 1)
+);
+
+INSERT INTO events (
+	title,
+	event_desc,
+	cover_image,
+	event_date,
+	event_location,
+	event_capacity,
+	price,
+	is_published,
+	event_status,
+	organizer_id,
+	category_id
+	)
+	VALUES (
+	'Open Source Day 2026',
+	'A community day celebrating open source contributions, with live demos and mentoring sessions.',
+	'https://images.unsplash.com/photo-1556761175-4b46a572b786',
+	'2026-12-01 09:00:00+00',
+	'1337 Khouribga - Main Hall',
+	100,
+	0.00,
+	TRUE,
+	'published',
+	(SELECT id FROM users WHERE email = 'abdelali@gmail.com' LIMIT 1),
+	(SELECT id FROM categories WHERE categorie_name = 'Tech & Coding' LIMIT 1)
 );

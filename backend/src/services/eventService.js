@@ -35,7 +35,6 @@ async function fetchEventById(id) {
 		events.price,
 		events.is_published,
 		events.event_status,
-		events.rejection_reason,
 		events.organizer_id,
 		categories.categorie_name,
 		users.display_name AS organizer_name,
