@@ -119,7 +119,7 @@ async function submitEventRecord(id) {
 		`UPDATE events
 		SET event_status = 'pending',
 		updated_at = CURRENT_TIMESTAMP
-		WHERE id = $1
+		WHERE id = $1 AND event_status IN ('draft', 'rejected')
 		RETURNING *;
 		`, [id]);
 	return result.rows[0];
@@ -131,7 +131,7 @@ async function publishEventRecord(id) {
 		SET event_status = 'published',
 		is_published = true,
 		updated_at = CURRENT_TIMESTAMP
-		WHERE id = $1
+		WHERE id = $1 AND event_status = 'approved'
 		RETURNING *;
 		`, [id]);
 	return result.rows[0];
@@ -143,7 +143,7 @@ async function unpublishEventRecord(id) {
 		SET event_status = 'draft',
 		is_published = false,
 		updated_at = CURRENT_TIMESTAMP
-		WHERE id = $1
+		WHERE id = $1 AND event_status = 'published'
 		RETURNING *;
 		`, [id]);
 	return result.rows[0];
@@ -155,7 +155,7 @@ async function autoCompleteEvent() {
 		SET event_status = 'completed',
 		is_published = false,
 		updated_at = CURRENT_TIMESTAMP
-		WHERE event_status = 'published' AND event_date < CURRENT_TIMESTAMP
+		WHERE event_status = 'published' AND event_date::date < CURRENT_DATE
 		RETURNING id;`
 	);
 	return result.rowCount;

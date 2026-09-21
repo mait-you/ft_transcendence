@@ -137,6 +137,12 @@ async function submitEvent(req, res) {
 			});
 		}
 		const updatedEvent = await submitEventRecord(parsedId.data);
+		if (!updatedEvent) {
+			return res.status(409).json({
+				status: "error",
+				message: "Event status was modified concurrently and cannot be submitted"
+			});
+		}
 		res.status(200).json({
 			status: "success",
 			message: "Event submitted successfully",
@@ -170,6 +176,12 @@ async function publishEvent(req, res) {
 			});
 		}
 		const updatedEvent = await publishEventRecord(parsedId.data);
+		if (!updatedEvent) {
+			return res.status(409).json({
+				status: "error",
+				message: "Event status was modified concurrently and cannot be published"
+			});
+		}
 		res.status(200).json({
 			status: "success",
 			message: "Event published successfully",
@@ -199,11 +211,17 @@ async function unpublishEvent(req, res) {
 		if (event.event_status != "published") {
 			return res.status(400).json({
 				status: "error",
-				message: "Event must be in published! status to be unpublished",
+				message: "Event must be in published status to be unpublished",
 				data: event
 			});
 		}
 		const updatedEvent = await unpublishEventRecord(parsedId.data);
+		if (!updatedEvent) {
+			return res.status(409).json({
+				status: "error",
+				message: "Event status was modified concurrently and cannot be unpublished"
+			});
+		}
 		res.status(200).json({
 			status: "success",
 			message: "Event unpublished successfully",
