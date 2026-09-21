@@ -149,6 +149,18 @@ async function unpublishEventRecord(id) {
 	return result.rows[0];
 }
 
+async function autoCompleteEvent() {
+	const result = await pool.query(
+		`UPDATE events
+		SET event_status = 'completed',
+		is_published = false,
+		updated_at = CURRENT_TIMESTAMP
+		WHERE event_status = 'published' AND event_date < CURRENT_TIMESTAMP
+		RETURNING id;`
+	);
+	return result.rowCount;
+}
+
 export {
 	fetchAllEvents,
 	fetchEventById,
@@ -159,4 +171,5 @@ export {
 	submitEventRecord,
 	publishEventRecord,
 	unpublishEventRecord,
+	autoCompleteEvent,
 };
