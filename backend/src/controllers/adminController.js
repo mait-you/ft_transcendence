@@ -19,7 +19,6 @@ import {
 	EventQuerySchema,
 	rejectEventSchema,
 } from "../validations/adminValidation.js";
-import { date } from "zod";
 
 // Admin User Management and Moderation
 async function adminGetUsers(req, res) {

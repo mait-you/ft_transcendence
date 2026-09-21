@@ -194,7 +194,7 @@ async function adminRestoreEventById(id) {
 
 async function adminDeleteById(id) {
 	const result = await pool.query(
-		`DELETE FROM events WHERE id = $1 RETURNING id;;`, [id]
+		`DELETE FROM events WHERE id = $1 RETURNING id;`, [id]
 	);
 	return result.rows[0];
 }
