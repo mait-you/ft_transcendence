@@ -123,8 +123,8 @@
 	*/
 
 	/* ─ Layout ─ */
-	--container-7xl: 80rem;
 	--breakpoint-xs: 30rem; /* small phones */
+	--container-7xl: 80rem;
 	--breakpoint-3xl: 120rem; /* ultra-wide dashboards */
 }
 

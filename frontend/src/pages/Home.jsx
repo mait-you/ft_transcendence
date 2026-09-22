@@ -1,20 +1,23 @@
-import { Link } from 'react-router-dom';
+import Navbar from '../components/layout/Navbar/Navbar';
 
 function Home() {
 	return (
-		<div className="min-h-screen flex flex-col items-center justify-center gap-6 p-4 md:p-8 lg:p-12">
-			<h1 className="text-3xl md:text-5xl lg:text-6xl font-bold font-display text-surface-900">
-				Welcome
-			</h1>
-			<p className="text-sm md:text-base lg:text-lg text-surface-500">
-				Manage your events
-			</p>
-			<Link
-				to="/profile"
-				className="text-lg md:text-xl lg:text-2xl text-white px-6 py-3 bg-primary-500 rounded-xl shadow-md hover:bg-primary-600 transition-colors"
-			>
-				Go to Profile
-			</Link>
+		<div className="min-h-screen bg-surface-50">
+			<Navbar role="user" />
+
+			<div className="container-7xl mx-auto flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
+				<span className="rounded-full bg-primary-50 px-3 py-1 text-xs font-medium text-primary-600">
+					Now booking for 2026
+				</span>
+
+				<h1 className="font-display text-3xl font-bold text-surface-900 md:text-5xl lg:text-6xl">
+					Find your next event
+				</h1>
+
+				<p className="max-w-md text-sm text-surface-500 md:text-base lg:text-lg">
+					Discover, book, and manage your tickets in one place.
+				</p>
+			</div>
 		</div>
 	);
 }

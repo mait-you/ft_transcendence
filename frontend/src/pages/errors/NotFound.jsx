@@ -1,16 +1,23 @@
-import { Link } from 'react-router-dom';
+import Navbar from '../../components/layout/Navbar/Navbar';
 
 function NotFound() {
 	return (
-		<div className="bg-surface-50 min-h-screen flex flex-col items-center justify-center gap-6 p-4 md:p-8 lg:p-12">
-			<h1 className="text-4xl md:text-6xl font-bold font-display text-surface-900">404</h1>
-			<p className="text-sm md:text-base lg:text-lg text-surface-500">Page not found</p>
-			<Link
-				to="/"
-				className="text-lg md:text-xl lg:text-2xl text-white px-6 py-3 bg-primary-500 rounded-xl shadow-md hover:bg-primary-600 transition-colors"
-			>
-				Go back Home
-			</Link>
+		<div className="min-h-screen bg-surface-50">
+			<Navbar role="guest" />
+
+			<div className="container-7xl mx-auto flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
+				<span className="rounded-full bg-primary-50 px-3 py-1 text-xs font-medium text-primary-600">
+					Error 404
+				</span>
+
+				<h1 className="font-display text-3xl font-bold text-surface-900 md:text-5xl lg:text-6xl">
+					Page not found
+				</h1>
+
+				<p className="max-w-md text-sm text-surface-500 md:text-base lg:text-lg">
+					The page you are looking for does not exist or may have been moved.
+				</p>
+			</div>
 		</div>
 	);
 }
