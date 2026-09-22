@@ -17,8 +17,9 @@ async function adminFetchAllUsers({ page, limit, role, search }) {
 		conditions.push(`user_role = $${values.length}`);
 	}
 	if (search) {
-		values.push(`%${search}%`);
-		conditions.push(`display_name ILIKE $${values.length}`);
+		const escaped = search.replace(/%/g, "\\%").replace(/_/g, "\\_");
+		values.push(`%${escaped}%`);
+		conditions.push(`display_name ILIKE $${values.length} ESCAPE '\\'`);
 	}
 	let WhereClause = "";
 	if (conditions.length > 0) {
@@ -101,8 +102,9 @@ async function adminFetchAllEvents({ page, limit, status, search }) {
 		conditions.push(`event_status = $${values.length}`);
 	}
 	if (search) {
-		values.push(`%${search}%`);
-		conditions.push(`title ILIKE $${values.length}`);
+		const escaped = search.replace(/%/g, "\\%").replace(/_/g, "\\_");
+		values.push(`%${escaped}%`);
+		conditions.push(`title ILIKE $${values.length} ESCAPE '\\'`);
 	}
 	let WhereClause = "";
 	if (conditions.length > 0) {
@@ -150,7 +152,7 @@ async function adminApproveEventById(id) {
 		SET event_status = 'approved',
 		rejection_reason = NULL,
 		updated_at = CURRENT_TIMESTAMP
-		WHERE id = $1
+		WHERE id = $1 AND event_status = 'pending'
 		RETURNING *;`, [id]
 	);
 	return result.rows[0];
@@ -162,7 +164,7 @@ async function adminRejectEventById(id, reason) {
 		SET event_status = 'rejected',
 		rejection_reason = $2,
 		updated_at = CURRENT_TIMESTAMP
-		WHERE id = $1
+		WHERE id = $1 AND event_status = 'pending'
 		RETURNING *;`, [id, reason]
 	);
 	return result.rows[0];
@@ -174,7 +176,7 @@ async function adminSuspendEventById(id) {
 		SET event_status = 'suspended',
 		is_published = false,
 		updated_at = CURRENT_TIMESTAMP
-		WHERE id = $1
+		WHERE id = $1 AND event_status IN ('approved', 'published')
 		RETURNING *;`, [id]
 	);
 	return result.rows[0];
@@ -186,7 +188,7 @@ async function adminRestoreEventById(id) {
 		SET event_status = 'approved',
 		rejection_reason = NULL,
 		updated_at = CURRENT_TIMESTAMP
-		WHERE id = $1
+		WHERE id = $1 AND event_status IN ('suspended', 'rejected')
 		RETURNING *;`, [id]
 	);
 	return result.rows[0];
@@ -194,7 +196,7 @@ async function adminRestoreEventById(id) {
 
 async function adminDeleteById(id) {
 	const result = await pool.query(
-		`DELETE FROM events WHERE id = $1 RETURNING id;;`, [id]
+		`DELETE FROM events WHERE id = $1 RETURNING id;`, [id]
 	);
 	return result.rows[0];
 }

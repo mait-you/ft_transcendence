@@ -19,7 +19,6 @@ import {
 	EventQuerySchema,
 	rejectEventSchema,
 } from "../validations/adminValidation.js";
-import { date } from "zod";
 
 // Admin User Management and Moderation
 async function adminGetUsers(req, res) {
@@ -180,7 +179,10 @@ async function adminApproveEvent(req, res) {
 		}
 		const updated_event = await adminApproveEventById(parsedId.data);
 		if (!updated_event) {
-			return res.status(404).json({status: "error", message: "event not found"});
+			return res.status(409).json({
+				status: "error",
+				message: "Event status was modified concurrently and is no longer pending"
+			});
 		}
 		res.status(200).json({status: "success", data: updated_event});
 	}
@@ -213,7 +215,10 @@ async function adminRejectEvent(req, res) {
 		}
 		const updated_event = await adminRejectEventById(parsedId.data, parsedBody.data.reason);
 		if (!updated_event) {
-			return res.status(404).json({ status: "error", message: "Event not found" });
+			return res.status(409).json({
+				status: "error",
+				message: "Event status was modified concurrently and is no longer pending"
+			});
 		}
 		res.status(200).json({status: "success", data: updated_event});
 	}
@@ -242,7 +247,10 @@ async function adminSuspendEvent(req, res) {
 		}
 		const updated_event = await adminSuspendEventById(parsedId.data);
 		if (!updated_event) {
-			return res.status(404).json({status: "error", message: "event not found"});
+			return res.status(409).json({
+				status: "error",
+				message: "Event status was modified concurrently and cannot be suspended"
+			});
 		}
 		res.status(200).json({status: "success", data: updated_event});
 	}
@@ -271,7 +279,10 @@ async function adminRestoreEvent(req, res) {
 		}
 		const updated_event = await adminRestoreEventById(parsedId.data);
 		if (!updated_event) {
-			return res.status(404).json({status: "error", message: "event not found"});
+			return res.status(409).json({
+				status: "error",
+				message: "Event status was modified concurrently and cannot be restored"
+			});
 		}
 		res.status(200).json({status: "success", data: updated_event});
 	}
