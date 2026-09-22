@@ -3,7 +3,7 @@ import { footerColumns, socialLinks } from '@/constants/footer';
 
 function Footer() {
 	return (
-		<footer className="fixed bottom-0 left-0 w-full border-t border-surface-200 bg-surface-100">
+		<footer className="w-full border-t border-surface-200 bg-surface-100">
 			<div className="container-7xl mx-auto grid grid-cols-2 gap-8 px-4 py-12 md:grid-cols-5">
 				<div className="col-span-2">
 					<Link

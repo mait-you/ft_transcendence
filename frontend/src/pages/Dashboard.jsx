@@ -3,8 +3,6 @@ import Navbar from '../components/layout/Navbar/Navbar';
 function Dashboard() {
 	return (
 		<div className="min-h-screen bg-surface-50">
-			<Navbar role="guest" />
-
 			<div className="container-7xl mx-auto flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
 				<span className="rounded-full bg-primary-50 px-3 py-1 text-xs font-medium text-primary-600">
 					Dashboard
