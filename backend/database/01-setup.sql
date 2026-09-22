@@ -1,7 +1,16 @@
 DROP TABLE IF EXISTS events, categories, users CASCADE;
 DROP TYPE IF EXISTS roles;
 
-CREATE TYPE roles AS ENUM ('USER', 'ORGANIZER', 'ADMIN');
+CREATE TYPE roles_enum AS ENUM ('USER', 'ORGANIZER', 'ADMIN');
+CREATE TYPE event_status_enum AS ENUM (
+	'draft',
+	'pending',
+	'approved',
+	'published',
+	'rejected',
+	'suspended',
+	'completed'
+	);
 
 CREATE TABLE IF NOT EXISTS users (
 	id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -12,7 +21,7 @@ CREATE TABLE IF NOT EXISTS users (
 	avatar_url VARCHAR(255),
 	bio TEXT,
 	user_lang VARCHAR(10),
-	user_role roles DEFAULT 'USER',
+	user_role roles_enum DEFAULT 'USER',
 	refresh_token TEXT,
 	is_active BOOLEAN DEFAULT TRUE,
 	created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
@@ -35,6 +44,8 @@ CREATE TABLE IF NOT EXISTS events (
 	event_capacity INTEGER,
 	price DECIMAL(10, 2) DEFAULT 0.00 CHECK (price >= 0),
 	is_published BOOLEAN DEFAULT FALSE,
+	event_status event_status_enum DEFAULT 'draft',
+	rejection_reason TEXT DEFAULT NULL,
 	organizer_id UUID REFERENCES users(id) ON DELETE CASCADE,
 	category_id UUID REFERENCES categories(id) ON DELETE SET NULL,
 	created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
