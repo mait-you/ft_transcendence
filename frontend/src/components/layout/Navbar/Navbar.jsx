@@ -5,8 +5,8 @@ import { Menu, X } from 'lucide-react';
 import NavigationLink from './NavigationLink';
 import NavigationAction from './NavigationAction';
 
-import ROUTES from '../../../constants/routes';
-import { navigationLinks, navigationActions } from '../../../constants/navigation';
+import ROUTES from '@/constants/routes';
+import { navigationLinks, navigationActions } from '@/constants/navbar';
 
 function Navbar({ role = 'guest' }) {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);

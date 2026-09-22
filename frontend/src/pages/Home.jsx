@@ -1,4 +1,5 @@
 import Navbar from '../components/layout/Navbar/Navbar';
+import Footer from '../components/layout/Footer/Footer';
 
 function Home() {
 	return (
@@ -18,6 +19,7 @@ function Home() {
 					Discover, book, and manage your tickets in one place.
 				</p>
 			</div>
+			<Footer />
 		</div>
 	);
 }
