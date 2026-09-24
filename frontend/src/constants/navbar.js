@@ -1,4 +1,5 @@
 import { User, Bell, LogIn, Plus, Search, UserPlus } from 'lucide-react';
+
 import ROUTES from './routes';
 
 const navigationLinks = {
@@ -24,6 +25,7 @@ const navigationLinks = {
 
 const navigationActions = {
 	guest: [
+		{ type: 'action', id: 'search', icon: Search, label: 'Search' },
 		{ type: 'link', label: 'Log in', to: ROUTES.LOGIN, icon: LogIn },
 		{ type: 'link', label: 'Sign up', to: ROUTES.SIGNUP, icon: UserPlus, variant: 'primary' },
 	],
@@ -31,21 +33,42 @@ const navigationActions = {
 	user: [
 		{ type: 'action', id: 'search', icon: Search, label: 'Search' },
 		{ type: 'action', id: 'notifications', icon: Bell, label: 'Notifications' },
-		{ type: 'link', id: 'profile', icon: User, label: '', to: ROUTES.PROFILE },
+		{
+			type: 'link',
+			id: 'profile',
+			icon: User,
+			label: 'Profile',
+			to: ROUTES.PROFILE,
+			variant: 'primary',
+		},
 	],
 
 	organizer: [
 		{ type: 'action', id: 'search', icon: Search, label: 'Search' },
 		{ type: 'action', id: 'create', icon: Plus, label: 'Create event' },
 		{ type: 'action', id: 'notifications', icon: Bell, label: 'Notifications' },
-		{ type: 'link', id: 'profile', icon: User, label: '', to: ROUTES.PROFILE },
+		{
+			type: 'link',
+			id: 'profile',
+			icon: User,
+			label: 'Profile',
+			to: ROUTES.PROFILE,
+			variant: 'primary',
+		},
 	],
 
 	admin: [
 		{ type: 'action', id: 'search', icon: Search, label: 'Search' },
 		{ type: 'action', id: 'create', icon: Plus, label: 'Create event' },
 		{ type: 'action', id: 'notifications', icon: Bell, label: 'Notifications' },
-		{ type: 'link', id: 'profile', icon: User, label: '', to: ROUTES.PROFILE },
+		{
+			type: 'link',
+			id: 'profile',
+			icon: User,
+			label: 'Profile',
+			to: ROUTES.PROFILE,
+			variant: 'primary',
+		},
 	],
 };
 

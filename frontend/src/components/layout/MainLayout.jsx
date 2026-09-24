@@ -3,9 +3,9 @@ import Footer from './Footer/Footer';
 
 function MainLayout({ children }) {
 	return (
-		<div>
-			<Navbar role="guset" />
-			<main>{children}</main>
+		<div className="min-h-screen flex flex-col">
+			<Navbar role="admin" />
+			<main className="flex-1">{children}</main>
 			<Footer />
 		</div>
 	);

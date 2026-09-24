@@ -6,6 +6,7 @@ const ROUTES = {
 	ADMIN_DASHBOARD: '/admin-dashboard',
 	LOGIN: '/login',
 	SIGNUP: '/signup',
+	BECOME_ORGANIZER: '/become-organizer',
 };
 
 export default ROUTES;

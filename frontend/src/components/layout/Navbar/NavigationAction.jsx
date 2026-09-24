@@ -24,7 +24,7 @@ function NavigationAction({ item, mobile = false, onClick }) {
 	if (item.type === 'link') {
 		return (
 			<Link to={item.to} onClick={onClick} className={getLinkClasses(item.variant, mobile)}>
-				{Icon && <Icon size={16} strokeWidth={1.75} />}
+				{Icon && <Icon size={16} />}
 				{item.label}
 			</Link>
 		);
