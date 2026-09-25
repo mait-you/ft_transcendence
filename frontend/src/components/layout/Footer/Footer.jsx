@@ -12,6 +12,7 @@ function Footer() {
 					>
 						Event Platform
 					</Link>
+
 					<p className="mt-2 max-w-xs text-sm text-surface-500">
 						Discover, book, and manage events in one place.
 					</p>
@@ -20,6 +21,7 @@ function Footer() {
 				{footerColumns.map((column) => (
 					<div key={column.title}>
 						<h3 className="text-sm font-semibold text-surface-900">{column.title}</h3>
+
 						<ul className="mt-3 flex flex-col gap-2">
 							{column.links.map((link) => (
 								<li key={link.to}>

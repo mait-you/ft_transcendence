@@ -1,9 +1,12 @@
-import Navbar from '../components/layout/Navbar/Navbar';
-import Footer from '../components/layout/Footer/Footer';
+import { useState } from 'react';
 
 function Home() {
+	const [isSearchOpen, setIsSearchOpen] = useState(false);
+
+	const closeSearch = () => setIsSearchOpen(false);
+
 	return (
-		<div className="min-h-screen bg-surface-50">
+		<div className=" bg-surface-50">
 			<div className="container-7xl mx-auto flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
 				<span className="rounded-full bg-primary-50 px-3 py-1 text-xs font-medium text-primary-600">
 					Now booking for 2026
@@ -17,6 +20,7 @@ function Home() {
 					Discover, book, and manage your tickets in one place.
 				</p>
 			</div>
+			{/* <SearchBar /> */}
 		</div>
 	);
 }

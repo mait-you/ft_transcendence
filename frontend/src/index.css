@@ -138,3 +138,11 @@
 		@apply bg-surface-50 text-surface-700 font-sans antialiased;
 	}
 }
+
+@utility scrollbar-hidden {
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
