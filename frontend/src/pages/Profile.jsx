@@ -1,5 +1,3 @@
-import Navbar from '../components/layout/Navbar/Navbar';
-
 const Profile = () => {
 	return (
 		<div className=" bg-surface-50">
@@ -13,11 +11,12 @@ const Profile = () => {
 				</h1>
 
 				<p className="max-w-md text-sm text-surface-500 md:text-base lg:text-lg">
-					View and update your personal information, account settings, and preferences.
+					View and update your personal information, account settings,
+					and preferences.
 				</p>
 			</div>
 		</div>
 	);
-}
+};
 
 export default Profile;

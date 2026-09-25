@@ -1,5 +1,3 @@
-import Navbar from '../components/layout/Navbar/Navbar';
-
 const Dashboard = () => {
 	return (
 		<div className="min-h-screen bg-surface-50">
@@ -13,12 +11,12 @@ const Dashboard = () => {
 				</h1>
 
 				<p className="max-w-md text-sm text-surface-500 md:text-base lg:text-lg">
-					Manage your tickets, discover upcoming events, and keep track of your
-					activities.
+					Manage your tickets, discover upcoming events, and keep
+					track of your activities.
 				</p>
 			</div>
 		</div>
 	);
-}
+};
 
 export default Dashboard;

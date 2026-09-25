@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 
-import NavigationLink from './NavigationLink';
-import NavigationAction from './NavigationAction';
-import SearchBar from '@/components/ui/SearchBar';
+import NavigationLink from "./NavigationLink";
+import NavigationAction from "./NavigationAction";
+import SearchBar from "@/components/ui/SearchBar";
 
-import ROUTES from '@/constants/routes';
-import { navigationLinks, navigationActions } from '@/constants/navbar';
+import ROUTES from "@/constants/routes";
+import { navigationLinks, navigationActions } from "@/constants/navbar";
 
-const Navbar = ({ role = 'guest' }) => {
+const Navbar = ({ role = "guest" }) => {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
 
@@ -18,7 +18,7 @@ const Navbar = ({ role = 'guest' }) => {
 
 	const closeMenu = () => setIsMenuOpen(false);
 	const handleAction = (id) => {
-		if (id == 'search') setIsSearchOpen(true);
+		if (id == "search") setIsSearchOpen(true);
 
 		console.log(`open ${id}`);
 	};
@@ -54,7 +54,7 @@ const Navbar = ({ role = 'guest' }) => {
 						type="button"
 						onClick={() => setIsMenuOpen((open) => !open)}
 						className="p-2 xs:hidden"
-						aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+						aria-label={isMenuOpen ? "Close menu" : "Open menu"}
 					>
 						{isMenuOpen ? <X /> : <Menu />}
 					</button>
@@ -89,9 +89,12 @@ const Navbar = ({ role = 'guest' }) => {
 					</div>
 				)}
 			</nav>
-			<SearchBar isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+			<SearchBar
+				isOpen={isSearchOpen}
+				onClose={() => setIsSearchOpen(false)}
+			/>
 		</>
 	);
-}
+};
 
 export default Navbar;

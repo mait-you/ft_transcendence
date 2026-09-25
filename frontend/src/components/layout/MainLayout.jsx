@@ -1,5 +1,5 @@
-import Navbar from './Navbar/Navbar';
-import Footer from './Footer/Footer';
+import Navbar from "./Navbar/Navbar";
+import Footer from "./Footer/Footer";
 
 const MainLayout = ({ children }) => {
 	return (
@@ -9,6 +9,6 @@ const MainLayout = ({ children }) => {
 			<Footer />
 		</div>
 	);
-}
+};
 
 export default MainLayout;

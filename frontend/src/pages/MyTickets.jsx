@@ -1,5 +1,3 @@
-import Navbar from '../components/layout/Navbar/Navbar';
-
 const MyTickets = () => {
 	return (
 		<div className=" bg-surface-50">
@@ -13,11 +11,12 @@ const MyTickets = () => {
 				</h1>
 
 				<p className="max-w-md text-sm text-surface-500 md:text-base lg:text-lg">
-					View your upcoming events and manage all the tickets you have purchased.
+					View your upcoming events and manage all the tickets you
+					have purchased.
 				</p>
 			</div>
 		</div>
 	);
-}
+};
 
 export default MyTickets;

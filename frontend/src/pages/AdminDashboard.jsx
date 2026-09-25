@@ -1,5 +1,3 @@
-import Navbar from '../components/layout/Navbar/Navbar';
-
 const AdminDashboard = () => {
 	return (
 		<div className=" bg-surface-50">
@@ -18,6 +16,6 @@ const AdminDashboard = () => {
 			</div>
 		</div>
 	);
-}
+};
 
 export default AdminDashboard;

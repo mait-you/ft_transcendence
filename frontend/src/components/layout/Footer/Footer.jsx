@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
-import { footerColumns, socialLinks } from '@/constants/footer';
+import { Link } from "react-router-dom";
+import { footerColumns, socialLinks } from "@/constants/footer";
 
 const Footer = () => {
 	return (
@@ -20,7 +20,9 @@ const Footer = () => {
 
 				{footerColumns.map((column) => (
 					<div key={column.title}>
-						<h3 className="text-sm font-semibold text-surface-900">{column.title}</h3>
+						<h3 className="text-sm font-semibold text-surface-900">
+							{column.title}
+						</h3>
 
 						<ul className="mt-3 flex flex-col gap-2">
 							{column.links.map((link) => (
@@ -63,6 +65,6 @@ const Footer = () => {
 			</div>
 		</footer>
 	);
-}
+};
 
 export default Footer;

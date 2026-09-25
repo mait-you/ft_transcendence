@@ -1,34 +1,34 @@
-import ROUTES from './routes';
+import ROUTES from "./routes";
 
-import { FaTwitter, FaInstagram } from 'react-icons/fa';
+import { FaTwitter, FaInstagram } from "react-icons/fa";
 
 const footerColumns = [
 	{
-		title: 'Platform',
+		title: "Platform",
 		links: [
-			{ label: 'Discover Events', to: ROUTES.HOME },
-			{ label: 'Become an Organizer', to: ROUTES.BECOME_ORGANIZER },
+			{ label: "Discover Events", to: ROUTES.HOME },
+			{ label: "Become an Organizer", to: ROUTES.BECOME_ORGANIZER },
 		],
 	},
 	{
-		title: 'Account',
+		title: "Account",
 		links: [
-			{ label: 'My Tickets', to: ROUTES.MY_TICKETS },
-			{ label: 'Profile', to: ROUTES.PROFILE },
+			{ label: "My Tickets", to: ROUTES.MY_TICKETS },
+			{ label: "Profile", to: ROUTES.PROFILE },
 		],
 	},
 	{
-		title: 'Support',
+		title: "Support",
 		links: [
-			{ label: 'Help Center', to: '/help' },
-			{ label: 'Contact', to: '/contact' },
+			{ label: "Help Center", to: "/help" },
+			{ label: "Contact", to: "/contact" },
 		],
 	},
 ];
 
 const socialLinks = [
-	{ label: 'Twitter', href: 'https://twitter.com', icon: FaTwitter },
-	{ label: 'Instagram', href: 'https://instagram.com', icon: FaInstagram },
+	{ label: "Twitter", href: "https://twitter.com", icon: FaTwitter },
+	{ label: "Instagram", href: "https://instagram.com", icon: FaInstagram },
 ];
 
 export { footerColumns, socialLinks };

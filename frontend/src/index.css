@@ -1,6 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Space+Grotesk:wght@400;700&family=JetBrains+Mono:wght@400&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Space+Grotesk:wght@400;700&family=JetBrains+Mono:wght@400&display=swap");
 
-@import 'tailwindcss';
+@import "tailwindcss";
 
 /* Design Tokens */
 /* --<tokenType>-<colorFamily>-<shade> */
@@ -76,9 +76,9 @@
 
 	/* ─ Typography ─ */
 	/* Font stack (fallback/system and font names)*/
-	--font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-	--font-display: 'Space Grotesk', 'Inter', ui-sans-serif, sans-serif;
-	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
+	--font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+	--font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, monospace;
 
 	/* rem = a size relative to the <html> font size (16px) */
 	/* em = a size relative to the current font size (?) */
@@ -105,10 +105,13 @@
 
 	/* ─ Elevation ─ */
 	/* X-offset  Y-offset  Blur  Spread  Color */
-	--shadow-card: 0 1px 2px 0 rgba(2, 2, 2, 0.06), 0 1px 6px 0 rgb(15 23 42 / 0.08);
-	--shadow-card-hover: 0 4px 12px 0 rgb(15 23 42 / 0.1), 0 2px 4px 0 rgb(15 23 42 / 0.06);
+	--shadow-card:
+		0 1px 2px 0 rgba(2, 2, 2, 0.06), 0 1px 6px 0 rgb(15 23 42 / 0.08);
+	--shadow-card-hover:
+		0 4px 12px 0 rgb(15 23 42 / 0.1), 0 2px 4px 0 rgb(15 23 42 / 0.06);
 	--shadow-modal: 0 20px 50px -12px rgb(15 23 42 / 0.25);
-	--shadow-glow: 0 0 0 1px rgb(99 102 241 / 0.4), 0 0 24px 0 rgb(99 102 241 / 0.35);
+	--shadow-glow:
+		0 0 0 1px rgb(99 102 241 / 0.4), 0 0 24px 0 rgb(99 102 241 / 0.35);
 
 	/* ─ Animate ─ */
 	/* i still have to learn about it */
