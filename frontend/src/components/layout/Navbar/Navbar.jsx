@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
-import NavigationLink from "./NavigationLink";
-import NavigationAction from "./NavigationAction";
+import NavLink from "./NavLink";
+import NavAction from "./NavAction";
 import SearchBar from "@/components/ui/SearchBar";
 
 import ROUTES from "@/constants/routes";
@@ -36,13 +36,13 @@ const Navbar = ({ role = "guest" }) => {
 
 					<div className="hidden items-center gap-6 xs:flex">
 						{links.map((link) => (
-							<NavigationLink key={link.to} link={link} />
+							<NavLink key={link.to} link={link} />
 						))}
 					</div>
 
 					<div className="hidden items-center gap-2 xs:flex">
 						{actions.map((item) => (
-							<NavigationAction
+							<NavAction
 								key={item.id ?? item.to}
 								item={item}
 								onClick={() => handleAction(item.id)}
@@ -64,7 +64,7 @@ const Navbar = ({ role = "guest" }) => {
 					<div className="border-t border-surface-200 xs:hidden">
 						<div className="flex flex-col gap-1 p-4">
 							{links.map((link) => (
-								<NavigationLink
+								<NavLink
 									key={link.to}
 									link={link}
 									mobile
@@ -75,7 +75,7 @@ const Navbar = ({ role = "guest" }) => {
 							<div className="my-2 border-t border-surface-200" />
 
 							{actions.map((item) => (
-								<NavigationAction
+								<NavAction
 									key={item.id ?? item.to}
 									item={item}
 									mobile
