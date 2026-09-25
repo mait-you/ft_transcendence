@@ -9,7 +9,7 @@ import SearchBar from '@/components/ui/SearchBar';
 import ROUTES from '@/constants/routes';
 import { navigationLinks, navigationActions } from '@/constants/navbar';
 
-function Navbar({ role = 'guest' }) {
+const Navbar = ({ role = 'guest' }) => {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
 

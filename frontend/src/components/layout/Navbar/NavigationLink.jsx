@@ -18,7 +18,7 @@ const getNavigationLinkClasses = (isActive, mobile) => {
 	].join(' ');
 };
 
-function NavigationLink({ link, mobile = false, onClick }) {
+const NavigationLink = ({ link, mobile = false, onClick }) => {
 	return (
 		<NavLink
 			to={link.to}

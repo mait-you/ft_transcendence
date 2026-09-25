@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-function Home() {
+const Home = () => {
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
 
 	const closeSearch = () => setIsSearchOpen(false);

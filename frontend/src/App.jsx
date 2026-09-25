@@ -11,7 +11,7 @@ import NotFound from './pages/errors/NotFound.jsx';
 
 import MainLayout from './components/layout/MainLayout.jsx';
 
-function App() {
+const App = () => {
 	return (
 		<BrowserRouter>
 			<MainLayout>

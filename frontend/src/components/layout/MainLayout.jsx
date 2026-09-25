@@ -1,7 +1,7 @@
 import Navbar from './Navbar/Navbar';
 import Footer from './Footer/Footer';
 
-function MainLayout({ children }) {
+const MainLayout = ({ children }) => {
 	return (
 		<div className="min-h-screen flex flex-col">
 			<Navbar role="admin" />

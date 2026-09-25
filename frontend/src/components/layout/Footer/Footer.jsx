@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { footerColumns, socialLinks } from '@/constants/footer';
 
-function Footer() {
+const Footer = () => {
 	return (
 		<footer className="w-full border-t border-surface-200 bg-surface-100">
 			<div className="container-7xl mx-auto grid grid-cols-2 gap-8 px-4 py-12 md:grid-cols-5">

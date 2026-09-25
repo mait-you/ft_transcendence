@@ -18,7 +18,7 @@ const getActionClasses = (mobile) => {
 		: 'rounded-full p-2 text-surface-600 hover:bg-surface-100 hover:text-primary-500';
 };
 
-function NavigationAction({ item, mobile = false, onClick }) {
+const NavigationAction = ({ item, mobile = false, onClick }) => {
 	const Icon = item.icon;
 
 	if (item.type === 'link') {

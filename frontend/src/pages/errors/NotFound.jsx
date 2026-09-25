@@ -1,6 +1,6 @@
 import Navbar from '@/components/layout/Navbar/Navbar';
 
-function NotFound() {
+const NotFound = () => {
 	return (
 		<div className=" bg-surface-50">
 

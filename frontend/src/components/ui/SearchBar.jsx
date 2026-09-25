@@ -111,7 +111,8 @@ const Events = [
 	{ id: 'holiday-music-night', title: 'Holiday Music Night', date: 'Dec 15, 2028' },
 	{ id: 'new-year-tech-expo', title: 'New Year Tech Expo', date: 'Dec 29, 2028' },
 ];
-function searchEvents(searchTxt) {
+
+const searchEvents = (searchTxt) => {
 	const normalized = searchTxt.trim().toLowerCase();
 
 	if (!normalized) return [];
@@ -119,7 +120,7 @@ function searchEvents(searchTxt) {
 	return Events.filter((event) => event.title.toLowerCase().includes(normalized));
 }
 
-function SearchBar({ isOpen, onClose }) {
+const SearchBar = ({ isOpen, onClose }) => {
 	const [searchTxt, setSearchTxt] = useState('');
 	const results = useMemo(() => searchEvents(searchTxt), [searchTxt]);
 
