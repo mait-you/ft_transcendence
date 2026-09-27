@@ -1,8 +1,8 @@
 # Design System
 
-Our design system is in `src/index.css`.
+Our design system is in `src/design-tokens.css`.
 
-It gives us common colors, fonts, sizes, radius, shadows, and layout rules.
+It gives us common colors, fonts, sizes, radius, and borders.
 
 **Always use the design system when building UI.**
 
@@ -10,14 +10,19 @@ It gives us common colors, fonts, sizes, radius, shadows, and layout rules.
 
 Use colors based on what they mean:
 
-* **`primary-*`** : Main actions and brand.
-* **`accent-*`** : Extra highlights.
-* **`success-*`** : Success messages.
-* **`warning-*`** : Warnings.
-* **`danger-*`** : Errors and delete actions.
-* **`info-*`** : Information.
-* **`surface-*`** : Backgrounds, text, and borders.
-* **`dark-*`** : Dark mode.
+* **`bg-*`** : Backgrounds and surfaces.
+* **`text-*`** : Text color.
+* **`icon-*`** : Icon color.
+* **`border-*`** : Border color.
+
+Each group has the same states:
+
+* **`-default` / `-secondary` / `-tertiary`** : Normal UI, from strongest to lightest.
+* **`-disabled`** : Disabled state.
+* **`-primary`** : Brand blue.
+* **`-success`** : Success messages.
+* **`-warning`** : Warnings.
+* **`-error`** : Errors and delete actions.
 
 ## Fonts
 
@@ -32,33 +37,40 @@ Use the existing sizes:
 * **`text-xs`**
 * **`text-sm`**
 * **`text-base`**
+* **`text-md`**
 * **`text-lg`**
 * **`text-xl`**
 * **`text-2xl`**
 * **`text-3xl`**
 * **`text-4xl`**
-* **`text-5xl`**
+
+## Font Weight
+
+* **`font-normal`** : Normal text.
+* **`font-medium`** : Slightly stronger text.
+* **`font-semibold`** : Sub-headings.
+* **`font-bold`** : Headings and strong emphasis.
+
+## Icon Size
+
+* **`size-icon-xs`** : 12px, inline with small labels.
+* **`size-icon-sm`** : 16px, inline with body text.
+* **`size-icon-md`** : 20px, default for buttons and inputs.
+* **`size-icon-lg`** : 24px, section headers.
+* **`size-icon-xl`** : 32px, empty states and feature callouts.
 
 ## Border Radius
 
 * **`rounded-sm`** : Small elements.
 * **`rounded-md`** : Buttons and inputs.
 * **`rounded-lg`** : Cards.
-* **`rounded-xl`** : Large cards and containers.
-* **`rounded-2xl`** : Large visual elements.
-* **`rounded-full`** : Pills and circles.
+* **`rounded-xl`** : Modals and panels.
+* **`rounded-full`** : Pills and avatars.
 
-## Shadows
+## Border Width
 
-* **`shadow-card`** : Normal cards.
-* **`shadow-card-hover`** : Card hover state.
-* **`shadow-modal`** : Modals and dialogs.
-* **`shadow-glow`** : Special visual emphasis.
+* **`border-thin`** : Default border.
+* **`border-regular`** : Slightly stronger border.
+* **`border-thick`** : Emphasis, focus rings.
 
-Use these instead of creating custom shadows.
-
-## Layout
-
-* **`container-7xl`** : Maximum content width of `80rem`.
-* **`xs`** : Breakpoint at `30rem`, for small phones.
-* **`3xl`** : Breakpoint at `120rem`, for ultra-wide screens..
+Use these instead of creating custom shadows, colors, or sizes.

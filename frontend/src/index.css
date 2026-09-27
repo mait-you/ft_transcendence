@@ -1,151 +1,214 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Space+Grotesk:wght@400;700&family=JetBrains+Mono:wght@400&display=swap");
-
 @import "tailwindcss";
+@plugin "tailwind-scrollbar-hide";
 
-/* Design Tokens */
-/* --<tokenType>-<colorFamily>-<shade> */
 @theme {
-	/* ─ Brand ─ */
+	/* ============================================================
+		BASE PALETTE
+		Raw color values. Never use them directly in components —
+		always go through the semantic tokens below (bg-*, text-*,
+		icon-*, border-*). Tailwind still turns these into classes
+		too (e.g. bg-primary-500, text-danger-900) — just don't
+		reach for them in your components.
+	============================================================ */
+
+	/* Neutral */
+	--color-neutral-900: #0f172a;
+	--color-neutral-800: #192334;
+	--color-neutral-700: #334155;
+	--color-neutral-600: #475569;
+	--color-neutral-500: #64748b;
+	--color-neutral-400: #94a3b8;
+	--color-neutral-300: #cbd5e1;
+	--color-neutral-200: #e2e8f0;
+	--color-neutral-100: #edf0f4;
+	--color-neutral-050: #fcfcfc;
+	--color-neutral-000: #ffffff;
 
 	/* Primary */
-	--color-primary-50: #eef2ff;
-	--color-primary-100: #e0e7ff;
-	--color-primary-200: #c7d2fe;
-	--color-primary-300: #a5b4fc;
-	--color-primary-400: #818cf8;
-	--color-primary-500: #6366f1; /* base */
-	--color-primary-600: #4f46e5; /* hover */
-	--color-primary-700: #4338ca;
-	--color-primary-800: #3730a3;
-	--color-primary-900: #312e81;
-	--color-primary-950: #1e1b4b;
+	--color-primary-900: #272a72;
+	--color-primary-800: #353a9a;
+	--color-primary-700: #464bc2;
+	--color-primary-600: #555ad8;
+	--color-primary-500: #5e63ee;
+	--color-primary-400: #8589f2;
+	--color-primary-300: #a9acf6;
+	--color-primary-200: #c7c9f9;
+	--color-primary-100: #dedffc;
+	--color-primary-050: #f5f5ff;
 
-	/* Accent */
-	--color-accent-50: #fff7ed;
-	--color-accent-100: #ffedd5;
-	--color-accent-200: #fed7aa;
-	--color-accent-300: #fdba74;
-	--color-accent-400: #fb923c;
-	--color-accent-500: #f97316; /* base */
-	--color-accent-600: #ea580c; /* hover */
-	--color-accent-700: #c2410c;
-	--color-accent-800: #9a3412;
-	--color-accent-900: #7c2d12;
-	--color-accent-950: #431407;
+	/* Secondary */
+	--color-secondary-900: #16387b;
+	--color-secondary-800: #1c489e;
+	--color-secondary-700: #2257be;
+	--color-secondary-600: #2763d8;
+	--color-secondary-500: #2c71f6;
+	--color-secondary-400: #6496f8;
+	--color-secondary-300: #95b7fa;
+	--color-secondary-200: #bbd1fc;
+	--color-secondary-100: #d9e5fd;
+	--color-secondary-050: #f5f8ff;
 
-	/* ─ Semantic status ─ */
+	/* Status: Warning (Yellow) */
+	--color-warning-900: #805f0c;
+	--color-warning-700: #b3860e;
+	--color-warning-500: #ffbe18;
+	--color-warning-100: #fdf0c7;
+	--color-warning-050: #fdfaf3;
+
+	/* Status: Success (Green) */
+	--color-success-900: #0c5b18;
+	--color-success-700: #128a26;
+	--color-success-500: #17b530;
+	--color-success-100: #d7f2dc;
+	--color-success-050: #f1f9f4;
+
+	/* Status: Danger / Error (Red) */
+	--color-danger-900: #7c1e1e;
+	--color-danger-700: #c62d2d;
+	--color-danger-500: #f73b3b;
+	--color-danger-100: #fbd6d6;
+	--color-danger-050: #fcf6f8;
+
+	/* ============================================================
+		BACKGROUND TOKENS
+	============================================================ */
+
+	/* Neutral & base surfaces */
+	--color-bg-default: var(--color-neutral-000); /* → bg-bg-default */
+	--color-bg-secondary: var(--color-neutral-050); /* → bg-bg-secondary */
+	--color-bg-tertiary: var(--color-neutral-100); /* → bg-bg-tertiary */
+	--color-bg-disabled: var(--color-neutral-300); /* → bg-bg-disabled */
+
+	/* Primary brand */
+	--color-bg-primary: var(--color-primary-500); /* → bg-bg-primary */
+	--color-bg-primary-hover: var(--color-primary-600); /* → bg-bg-primary-hover */
+	--color-bg-primary-disable: var(--color-primary-200); /* → bg-bg-primary-disable */
+	--color-bg-primary-subdued: var(--color-primary-050); /* → bg-bg-primary-subdued */
+
 	/* Success */
-	--color-success-500: #10b981;
-	--color-success-600: #059669;
-	--color-success-50: #ecfdf5;
+	--color-bg-success: var(--color-success-500); /* → bg-bg-success */
+	--color-bg-success-subdued: var(--color-success-100); /* → bg-bg-success-subdued */
+	--color-bg-success-subdued-plus: var(--color-success-050); /* → bg-bg-success-subdued-plus */
 
-	/* Warnings */
-	--color-warning-500: #f59e0b;
-	--color-warning-600: #d97706;
-	--color-warning-50: #fffbeb;
+	/* Warning */
+	--color-bg-warning: var(--color-warning-500); /* → bg-bg-warning */
+	--color-bg-warning-subdued: var(--color-warning-100); /* → bg-bg-warning-subdued */
+	--color-bg-warning-subdued-plus: var(--color-warning-050); /* → bg-bg-warning-subdued-plus */
 
-	/* Danger */
-	--color-danger-500: #ef4444;
-	--color-danger-600: #dc2626;
-	--color-danger-50: #fef2f2;
+	/* Error / Danger */
+	--color-bg-error: var(--color-danger-500); /* → bg-bg-error */
+	--color-bg-error-subdued: var(--color-danger-100); /* → bg-bg-error-subdued */
+	--color-bg-error-subdued-plus: var(--color-danger-050); /* → bg-bg-error-subdued-plus */
 
-	/* Informational */
-	--color-info-500: #3b82f6;
-	--color-info-600: #2563eb;
-	--color-info-50: #eff6ff;
+	/* ============================================================
+		TEXT TOKENS
+	============================================================ */
 
-	/* ─ Surface ─ */
-	--color-surface-0: #ffffff; /* cards */
-	--color-surface-50: #f8fafc; /* app background */
-	--color-surface-100: #f1f5f9; /* subtle sections */
-	--color-surface-200: #e2e8f0; /* borders */
-	--color-surface-300: #cbd5e1;
-	--color-surface-400: #94a3b8; /* placeholder text */
-	--color-surface-500: #64748b; /* secondary text */
-	--color-surface-700: #334155; /* body text */
-	--color-surface-900: #0f172a; /* headings */
+	--color-text-default: var(--color-neutral-900); /* → text-text-default */
+	--color-text-secondary: var(--color-neutral-600); /* → text-text-secondary */
+	--color-text-tertiary: var(--color-neutral-500); /* → text-text-tertiary */
+	--color-text-disabled: var(--color-neutral-400); /* → text-text-disabled */
 
-	/* Dark mode surfaces */
-	--color-dark-0: #0b1220; /* app background */
-	--color-dark-50: #111827;
-	--color-dark-100: #1e293b; /* cards */
-	--color-dark-200: #334155; /* borders */
-	--color-dark-400: #94a3b8;
-	--color-dark-700: #cbd5e1; /* body text */
-	--color-dark-900: #f1f5f9; /* headings */
+	--color-text-primary: var(--color-primary-600); /* → text-text-primary */
+	--color-text-on-primary: var(--color-neutral-000); /* → text-text-on-primary */
 
-	/* ─ Typography ─ */
-	/* Font stack (fallback/system and font names)*/
-	--font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-	--font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
-	--font-mono: "JetBrains Mono", ui-monospace, monospace;
+	--color-text-success: var(--color-success-900); /* → text-text-success */
+	--color-text-warning: var(--color-warning-900); /* → text-text-warning */
+	--color-text-error: var(--color-danger-900); /* → text-text-error */
 
-	/* rem = a size relative to the <html> font size (16px) */
-	/* em = a size relative to the current font size (?) */
-	--text-xs: 0.75rem;
-	--text-sm: 0.875rem;
-	--text-base: 1rem;
-	--text-lg: 1.125rem;
-	--text-xl: 1.25rem;
-	--text-2xl: 1.5rem;
-	--text-3xl: 1.875rem;
-	--text-4xl: 2.25rem;
-	--text-5xl: 3rem;
+	/* ============================================================
+		ICON TOKENS
+	============================================================ */
 
-	--tracking-tight: -0.02em;
-	--tracking-wide: 0.025em;
+	--color-icon-default: var(--color-neutral-700); /* → text-icon-default */
+	--color-icon-secondary: var(--color-neutral-500); /* → text-icon-secondary */
+	--color-icon-tertiary: var(--color-neutral-000); /* → text-icon-tertiary */
+	--color-icon-disabled: var(--color-neutral-300); /* → text-icon-disabled */
 
-	/* ─ Radius ─ */
-	--radius-sm: 0.375rem;
-	--radius-md: 0.5rem;
-	--radius-lg: 0.75rem;
-	--radius-xl: 1rem;
-	--radius-2xl: 1.5rem;
-	--radius-full: 9999px;
+	--color-icon-primary: var(--color-primary-500); /* → text-icon-primary */
+	--color-icon-on-primary: var(--color-neutral-000); /* → text-icon-on-primary */
 
-	/* ─ Elevation ─ */
-	/* X-offset  Y-offset  Blur  Spread  Color */
-	--shadow-card:
-		0 1px 2px 0 rgba(2, 2, 2, 0.06), 0 1px 6px 0 rgb(15 23 42 / 0.08);
-	--shadow-card-hover:
-		0 4px 12px 0 rgb(15 23 42 / 0.1), 0 2px 4px 0 rgb(15 23 42 / 0.06);
-	--shadow-modal: 0 20px 50px -12px rgb(15 23 42 / 0.25);
-	--shadow-glow:
-		0 0 0 1px rgb(99 102 241 / 0.4), 0 0 24px 0 rgb(99 102 241 / 0.35);
+	--color-icon-success: var(--color-success-700); /* → text-icon-success */
+	--color-icon-warning: var(--color-warning-700); /* → text-icon-warning */
+	--color-icon-error: var(--color-danger-700); /* → text-icon-error */
 
-	/* ─ Animate ─ */
-	/* i still have to learn about it */
-	/*
-	--animate-fade-in:;
-	--animate-slide-up:;
-	--animate-slide-in-right:;
-	--animate-scale-in:;
-	--animate-skeleton:;
-	--animate-live-pulse:;
-	--animate-spin-slow:;
-	*/
+	/* Icon sizing */
+	--size-icon-xs: 0.75rem; /* 12px → size-icon-xs */
+	--size-icon-sm: 1rem; /* 16px → size-icon-sm */
+	--size-icon-md: 1.25rem; /* 20px → size-icon-md */
+	--size-icon-lg: 1.5rem; /* 24px → size-icon-lg */
+	--size-icon-xl: 2rem; /* 32px → size-icon-xl */
 
-	/* ─ Layout ─ */
-	--breakpoint-xs: 30rem; /* small phones */
-	--container-7xl: 80rem;
-	--breakpoint-3xl: 120rem; /* ultra-wide dashboards */
-}
+	/* Not a Tailwind class — there is no utility for SVG stroke
+	   width. Read it as a CSS variable instead, e.g. in a React
+	   icon component: strokeWidth={"var(--icon-stroke-width)"} */
+	--icon-stroke-width: 1.75;
 
-/* Base layer — global defaults */
-@layer base {
-	html {
-		scroll-behavior: smooth;
-	}
+	/* ============================================================
+		BORDER TOKENS
+	============================================================ */
 
-	body {
-		@apply bg-surface-50 text-surface-700 font-sans antialiased;
-	}
-}
+	--color-border-default: var(--color-neutral-200); /* → border-border-default */
+	--color-border-secondary: var(--color-neutral-300); /* → border-border-secondary */
+	--color-border-tertiary: var(--color-neutral-100); /* → border-border-tertiary */
+	--color-border-disabled: var(--color-neutral-200); /* → border-border-disabled */
 
-@utility scrollbar-hidden {
-	scrollbar-width: none;
+	--color-border-primary: var(--color-primary-500); /* → border-border-primary */
+	--color-border-primary-hover: var(--color-primary-600); /* → border-border-primary-hover */
 
-	&::-webkit-scrollbar {
-		display: none;
-	}
+	--color-border-success: var(--color-success-500); /* → border-border-success */
+	--color-border-warning: var(--color-warning-500); /* → border-border-warning */
+	--color-border-error: var(--color-danger-500); /* → border-border-error */
+
+	/* Border width */
+	--border-width-thin: 1px; /* → border-thin */
+	--border-width-regular: 1.5px; /* → border-regular */
+	--border-width-thick: 2px; /* → border-thick */
+
+	/* Radius */
+	--radius-sm: 0.25rem; /* 4px  → rounded-sm */
+	--radius-md: 0.5rem; /* 8px  → rounded-md */
+	--radius-lg: 0.75rem; /* 12px → rounded-lg */
+	--radius-xl: 1rem; /* 16px → rounded-xl */
+	--radius-full: 9999px; /* → rounded-full */
+
+	/* ============================================================
+		TYPOGRAPHY
+	============================================================ */
+
+	/* Font family */
+	--font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif; /* → font-sans */
+	--font-display: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif; /* → font-display */
+	--font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace; /* → font-mono */
+
+	/* Font size + line-height */
+	--text-xs: 0.75rem; /* → text-xs */
+	--text-xs--line-height: 1rem;
+	--text-sm: 0.875rem; /* → text-sm */
+	--text-sm--line-height: 1.25rem;
+	--text-base: 1rem; /* → text-base */
+	--text-base--line-height: 1.5rem;
+	--text-md: 1.125rem; /* → text-md */
+	--text-md--line-height: 1.75rem;
+	--text-lg: 1.25rem; /* → text-lg */
+	--text-lg--line-height: 1.75rem;
+	--text-xl: 1.5rem; /* → text-xl */
+	--text-xl--line-height: 2rem;
+	--text-2xl: 1.875rem; /* → text-2xl */
+	--text-2xl--line-height: 2.25rem;
+	--text-3xl: 2.25rem; /* → text-3xl */
+	--text-3xl--line-height: 2.5rem;
+	--text-4xl: 3rem; /* → text-4xl */
+	--text-4xl--line-height: 3.25rem;
+
+	/* Font weight */
+	--font-weight-regular: 400; /* → font-normal */
+	--font-weight-medium: 500; /* → font-medium */
+	--font-weight-semibold: 600; /* → font-semibold */
+	--font-weight-bold: 700; /* → font-bold */
+
+	/* Letter spacing */
+	--tracking-tight: -0.02em; /* → tracking-tight */
+	--tracking-normal: 0em; /* → tracking-normal */
+	--tracking-wide: 0.02em; /* → tracking-wide */
 }
