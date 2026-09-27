@@ -1,6 +1,4 @@
-import Navbar from '../components/layout/Navbar/Navbar';
-
-function Dashboard() {
+const Dashboard = () => {
 	return (
 		<div className="min-h-screen bg-surface-50">
 			<div className="container-7xl mx-auto flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
@@ -13,12 +11,12 @@ function Dashboard() {
 				</h1>
 
 				<p className="max-w-md text-sm text-surface-500 md:text-base lg:text-lg">
-					Manage your tickets, discover upcoming events, and keep track of your
-					activities.
+					Manage your tickets, discover upcoming events, and keep
+					track of your activities.
 				</p>
 			</div>
 		</div>
 	);
-}
+};
 
 export default Dashboard;

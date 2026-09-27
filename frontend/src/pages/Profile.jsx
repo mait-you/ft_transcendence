@@ -1,6 +1,4 @@
-import Navbar from '../components/layout/Navbar/Navbar';
-
-function Profile() {
+const Profile = () => {
 	return (
 		<div className=" bg-surface-50">
 			<div className="container-7xl mx-auto flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
@@ -13,11 +11,12 @@ function Profile() {
 				</h1>
 
 				<p className="max-w-md text-sm text-surface-500 md:text-base lg:text-lg">
-					View and update your personal information, account settings, and preferences.
+					View and update your personal information, account settings,
+					and preferences.
 				</p>
 			</div>
 		</div>
 	);
-}
+};
 
 export default Profile;

@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 
-import NavigationLink from './NavigationLink';
-import NavigationAction from './NavigationAction';
-import SearchBar from '@/components/ui/SearchBar';
+import NavLink from "./NavLink";
+import NavAction from "./NavAction";
+import SearchBar from "@/components/ui/SearchBar";
 
-import ROUTES from '@/constants/routes';
-import { navigationLinks, navigationActions } from '@/constants/navbar';
+import ROUTES from "@/constants/routes";
+import { navigationLinks, navigationActions } from "@/constants/navbar";
 
-function Navbar({ role = 'guest' }) {
+const Navbar = ({ role = "guest" }) => {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
 
@@ -18,7 +18,7 @@ function Navbar({ role = 'guest' }) {
 
 	const closeMenu = () => setIsMenuOpen(false);
 	const handleAction = (id) => {
-		if (id == 'search') setIsSearchOpen(true);
+		if (id == "search") setIsSearchOpen(true);
 
 		console.log(`open ${id}`);
 	};
@@ -36,13 +36,13 @@ function Navbar({ role = 'guest' }) {
 
 					<div className="hidden items-center gap-6 xs:flex">
 						{links.map((link) => (
-							<NavigationLink key={link.to} link={link} />
+							<NavLink key={link.to} link={link} />
 						))}
 					</div>
 
 					<div className="hidden items-center gap-2 xs:flex">
 						{actions.map((item) => (
-							<NavigationAction
+							<NavAction
 								key={item.id ?? item.to}
 								item={item}
 								onClick={() => handleAction(item.id)}
@@ -54,7 +54,7 @@ function Navbar({ role = 'guest' }) {
 						type="button"
 						onClick={() => setIsMenuOpen((open) => !open)}
 						className="p-2 xs:hidden"
-						aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+						aria-label={isMenuOpen ? "Close menu" : "Open menu"}
 					>
 						{isMenuOpen ? <X /> : <Menu />}
 					</button>
@@ -64,7 +64,7 @@ function Navbar({ role = 'guest' }) {
 					<div className="border-t border-surface-200 xs:hidden">
 						<div className="flex flex-col gap-1 p-4">
 							{links.map((link) => (
-								<NavigationLink
+								<NavLink
 									key={link.to}
 									link={link}
 									mobile
@@ -75,7 +75,7 @@ function Navbar({ role = 'guest' }) {
 							<div className="my-2 border-t border-surface-200" />
 
 							{actions.map((item) => (
-								<NavigationAction
+								<NavAction
 									key={item.id ?? item.to}
 									item={item}
 									mobile
@@ -89,9 +89,12 @@ function Navbar({ role = 'guest' }) {
 					</div>
 				)}
 			</nav>
-			<SearchBar isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+			<SearchBar
+				isOpen={isSearchOpen}
+				onClose={() => setIsSearchOpen(false)}
+			/>
 		</>
 	);
-}
+};
 
 export default Navbar;

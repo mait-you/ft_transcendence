@@ -1,6 +1,4 @@
-import Navbar from '../components/layout/Navbar/Navbar';
-
-function AdminDashboard() {
+const AdminDashboard = () => {
 	return (
 		<div className=" bg-surface-50">
 			<div className="container-7xl mx-auto flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
@@ -18,6 +16,6 @@ function AdminDashboard() {
 			</div>
 		</div>
 	);
-}
+};
 
 export default AdminDashboard;
