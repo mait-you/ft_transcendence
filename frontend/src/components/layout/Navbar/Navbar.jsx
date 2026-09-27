@@ -25,22 +25,22 @@ const Navbar = ({ role = "guest" }) => {
 
 	return (
 		<>
-			<nav className="sticky top-0 z-50 border-b border-surface-200 bg-surface-0/80 backdrop-blur">
+			<nav className="sticky top-0 z-50 shadow border-border-default bg-bg-secondary/60  backdrop-blur rounded-b-md">
 				<div className="mx-auto flex h-14 items-center justify-between px-3">
 					<Link
 						to={ROUTES.HOME}
-						className="font-display text-xl font-bold tracking-tight text-primary-600"
+						className="font-display text-xl font-bold tracking-tight text-text-primary"
 					>
 						Event Platform
 					</Link>
 
-					<div className="hidden items-center gap-6 xs:flex">
+					<div className="hidden items-center gap-6 sm:flex">
 						{links.map((link) => (
 							<NavLink key={link.to} link={link} />
 						))}
 					</div>
 
-					<div className="hidden items-center gap-2 xs:flex">
+					<div className="hidden items-center gap-2 sm:flex">
 						{actions.map((item) => (
 							<NavAction
 								key={item.id ?? item.to}
@@ -53,26 +53,25 @@ const Navbar = ({ role = "guest" }) => {
 					<button
 						type="button"
 						onClick={() => setIsMenuOpen((open) => !open)}
-						className="p-2 xs:hidden"
+						className="rounded-md p-2 text-icon-default transition-colors hover:bg-bg-secondary focus-visible:outline-2 focus-visible:outline-border-primary sm:hidden"
 						aria-label={isMenuOpen ? "Close menu" : "Open menu"}
 					>
-						{isMenuOpen ? <X /> : <Menu />}
+						{isMenuOpen ? (
+							<X size={20} strokeWidth={"var(--icon-stroke-width)"} />
+						) : (
+							<Menu size={20} strokeWidth={"var(--icon-stroke-width)"} />
+						)}
 					</button>
 				</div>
 
 				{isMenuOpen && (
-					<div className="border-t border-surface-200 xs:hidden">
+					<div className="border-t border-border-default bg-bg-default xs:hidden">
 						<div className="flex flex-col gap-1 p-4">
 							{links.map((link) => (
-								<NavLink
-									key={link.to}
-									link={link}
-									mobile
-									onClick={closeMenu}
-								/>
+								<NavLink key={link.to} link={link} mobile onClick={closeMenu} />
 							))}
 
-							<div className="my-2 border-t border-surface-200" />
+							<div className="my-2 border-t border-border-default" />
 
 							{actions.map((item) => (
 								<NavAction
@@ -89,10 +88,7 @@ const Navbar = ({ role = "guest" }) => {
 					</div>
 				)}
 			</nav>
-			<SearchBar
-				isOpen={isSearchOpen}
-				onClose={() => setIsSearchOpen(false)}
-			/>
+			<SearchBar isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
 		</>
 	);
 };
