@@ -1,27 +1,22 @@
 import { Link } from "react-router-dom";
 import Button from "@/components/ui/Button";
 
-const getLinkClasses = (variant, mobile) => {
-	if (variant === "primary") {
-		return mobile
-			? "flex items-center justify-center gap-1.5 rounded-md bg-bg-primary px-3 py-2 font-medium text-text-on-primary hover:bg-bg-primary-hover"
-			: "flex items-center gap-1.5 rounded-md bg-bg-primary px-3 py-1.5 text-sm font-medium text-text-on-primary shadow-card hover:bg-bg-primary-hover";
-	}
-
-	return mobile
-		? "flex items-center gap-1.5 rounded-md px-3 py-2 text-text-default hover:text-text-primary"
-		: "flex items-center gap-1.5 text-sm text-text-default hover:text-text-primary";
-};
-
 const NavigationAction = ({ item, mobile = false, onClick }) => {
 	const Icon = item.icon;
 
 	if (item.type === "link") {
 		return (
-			<Link to={item.to} onClick={onClick} className={getLinkClasses(item.variant, mobile)}>
+			<Button
+				as={Link}
+				to={item.to}
+				onClick={onClick}
+				variant={item.variant === "primary" ? "primary" : "outline"}
+				size={mobile ? "md" : "sm"}
+				className={mobile ? "w-full" : ""}
+			>
 				{Icon && <Icon size={16} />}
 				{item.label}
-			</Link>
+			</Button>
 		);
 	}
 
