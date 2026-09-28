@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Button from "@/components/ui/Button";
 
 const getLinkClasses = (variant, mobile) => {
 	if (variant === "primary") {
@@ -10,12 +11,6 @@ const getLinkClasses = (variant, mobile) => {
 	return mobile
 		? "flex items-center gap-1.5 rounded-md px-3 py-2 text-text-default hover:text-text-primary"
 		: "flex items-center gap-1.5 text-sm text-text-default hover:text-text-primary";
-};
-
-const getActionClasses = (mobile) => {
-	return mobile
-		? "flex items-center gap-2 rounded-md px-3 py-2 text-text-default hover:bg-bg-tertiary hover:text-text-primary"
-		: "rounded-full p-2 text-text-secondary hover:bg-bg-tertiary hover:text-text-primary";
 };
 
 const NavigationAction = ({ item, mobile = false, onClick }) => {
@@ -31,16 +26,18 @@ const NavigationAction = ({ item, mobile = false, onClick }) => {
 	}
 
 	return (
-		<button
-			type="button"
+		<Button
+			variant="secondary"
+			size="md"
+			iconOnly={!mobile}
 			onClick={onClick}
 			aria-label={item.label}
 			title={item.label}
-			className={getActionClasses(mobile)}
+			className={mobile ? "w-full justify-start" : "rounded-full"}
 		>
 			<Icon size={mobile ? 18 : 20} />
 			{mobile && item.label}
-		</button>
+		</Button>
 	);
 };
 

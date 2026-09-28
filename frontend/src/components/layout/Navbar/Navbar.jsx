@@ -5,6 +5,7 @@ import { LuMenu, LuX } from "react-icons/lu";
 import NavLink from "./NavLink";
 import NavAction from "./NavAction";
 import SearchBar from "@/components/ui/SearchBar";
+import Button from "@/components/ui/Button";
 
 import ROUTES from "@/constants/routes";
 import { navigationLinks, navigationActions } from "@/constants/navbar";
@@ -19,7 +20,6 @@ const Navbar = ({ role = "guest" }) => {
 	const closeMenu = () => setIsMenuOpen(false);
 	const handleAction = (id) => {
 		if (id == "search") setIsSearchOpen(true);
-
 		console.log(`open ${id}`);
 	};
 
@@ -50,18 +50,20 @@ const Navbar = ({ role = "guest" }) => {
 						))}
 					</div>
 
-					<button
-						type="button"
+					<Button
+						variant="secondary"
+						size="sm"
+						iconOnly
 						onClick={() => setIsMenuOpen((open) => !open)}
-						className="rounded-md p-2 text-icon-default transition-colors hover:bg-bg-secondary focus-visible:outline-2 focus-visible:outline-border-primary sm:hidden"
 						aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+						className="sm:hidden"
 					>
 						{isMenuOpen ? (
-							<LuX size={20} strokeWidth={"var(--icon-stroke-width)"} />
+							<LuX size={20} strokeWidth="var(--icon-stroke-width)" />
 						) : (
-							<LuMenu size={20} strokeWidth={"var(--icon-stroke-width)"} />
+							<LuMenu size={20} strokeWidth="var(--icon-stroke-width)" />
 						)}
-					</button>
+					</Button>
 				</div>
 
 				{isMenuOpen && (

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { LuSearch, LuX, LuEraser } from "react-icons/lu";
+import Button from "./Button";
 
 const Events = [
 	{ id: "summer-music-festival", title: "Summer Music Festival", date: "Jul 12, 2026" },
@@ -162,24 +163,26 @@ const SearchBar = ({ isOpen, onClose }) => {
 					/>
 
 					{searchTxt && (
-						<button
-							type="button"
+						<Button
+							variant="link"
+							size="sm"
+							iconOnly
 							onClick={() => setSearchTxt("")}
 							aria-label="Clear search"
-							className="rounded-sm p-1 text-icon-secondary transition-colors hover:text-icon-default"
 						>
-							<LuEraser size={16} strokeWidth={"var(--icon-stroke-width)"} />
-						</button>
+							<LuEraser size={16} strokeWidth="var(--icon-stroke-width)" />
+						</Button>
 					)}
 
-					<button
-						type="button"
+					<Button
+						variant="secondary"
+						size="md"
+						iconOnly
 						onClick={onClose}
 						aria-label="Close search"
-						className="rounded-sm p-1 text-icon-secondary transition-colors hover:bg-bg-tertiary hover:text-icon-default"
 					>
-						<LuX size={18} strokeWidth={"var(--icon-stroke-width)"} />
-					</button>
+						<LuX size={20} strokeWidth="var(--icon-stroke-width)" />
+					</Button>
 				</div>
 
 				{results.length > 0 && (
