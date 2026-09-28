@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, X, Eraser } from "lucide-react";
+import { LuSearch, LuX, LuEraser } from "react-icons/lu";
 
 const Events = [
 	{ id: "summer-music-festival", title: "Summer Music Festival", date: "Jul 12, 2026" },
@@ -146,7 +146,7 @@ const SearchBar = ({ isOpen, onClose }) => {
 				<div
 					className={`flex items-center gap-3 border-border-default px-4 py-3 ${results.length > 0 && "border-b"}`}
 				>
-					<Search
+					<LuSearch
 						size={18}
 						className="text-icon-secondary"
 						strokeWidth={"var(--icon-stroke-width)"}
@@ -168,7 +168,7 @@ const SearchBar = ({ isOpen, onClose }) => {
 							aria-label="Clear search"
 							className="rounded-sm p-1 text-icon-secondary transition-colors hover:text-icon-default"
 						>
-							<Eraser size={16} strokeWidth={"var(--icon-stroke-width)"} />
+							<LuEraser size={16} strokeWidth={"var(--icon-stroke-width)"} />
 						</button>
 					)}
 
@@ -178,7 +178,7 @@ const SearchBar = ({ isOpen, onClose }) => {
 						aria-label="Close search"
 						className="rounded-sm p-1 text-icon-secondary transition-colors hover:bg-bg-tertiary hover:text-icon-default"
 					>
-						<X size={18} strokeWidth={"var(--icon-stroke-width)"} />
+						<LuX size={18} strokeWidth={"var(--icon-stroke-width)"} />
 					</button>
 				</div>
 

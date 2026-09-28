@@ -1,4 +1,4 @@
-import { User, Bell, LogIn, Plus, Search, UserPlus } from "lucide-react";
+import { LuUser, LuBell, LuLogIn, LuPlus, LuSearch, LuUserPlus } from "react-icons/lu";
 
 import ROUTES from "./routes";
 
@@ -25,29 +25,29 @@ const navigationLinks = {
 
 const navigationActions = {
 	guest: [
-		{ type: "action", id: "search", icon: Search, label: "Search" },
-		{ type: "link", label: "Log in", to: ROUTES.LOGIN, icon: LogIn },
+		{ type: "action", id: "search", icon: LuSearch, label: "Search" },
+		{ type: "link", label: "Log in", to: ROUTES.LOGIN, icon: LuLogIn },
 		{
 			type: "link",
 			label: "Sign up",
 			to: ROUTES.SIGNUP,
-			icon: UserPlus,
+			icon: LuUserPlus,
 			variant: "primary",
 		},
 	],
 
 	user: [
-		{ type: "action", id: "search", icon: Search, label: "Search" },
+		{ type: "action", id: "search", icon: LuSearch, label: "Search" },
 		{
 			type: "action",
 			id: "notifications",
-			icon: Bell,
+			icon: LuBell,
 			label: "Notifications",
 		},
 		{
 			type: "link",
 			id: "profile",
-			icon: User,
+			icon: LuUser,
 			label: "Profile",
 			to: ROUTES.PROFILE,
 			variant: "primary",
@@ -55,18 +55,18 @@ const navigationActions = {
 	],
 
 	organizer: [
-		{ type: "action", id: "search", icon: Search, label: "Search" },
-		{ type: "action", id: "create", icon: Plus, label: "Create event" },
+		{ type: "action", id: "search", icon: LuSearch, label: "Search" },
+		{ type: "action", id: "create", icon: LuPlus, label: "Create event" },
 		{
 			type: "action",
 			id: "notifications",
-			icon: Bell,
+			icon: LuBell,
 			label: "Notifications",
 		},
 		{
 			type: "link",
 			id: "profile",
-			icon: User,
+			icon: LuUser,
 			label: "Profile",
 			to: ROUTES.PROFILE,
 			variant: "primary",
@@ -74,18 +74,18 @@ const navigationActions = {
 	],
 
 	admin: [
-		{ type: "action", id: "search", icon: Search, label: "Search" },
-		{ type: "action", id: "create", icon: Plus, label: "Create event" },
+		{ type: "action", id: "search", icon: LuSearch, label: "Search" },
+		{ type: "action", id: "create", icon: LuPlus, label: "Create event" },
 		{
 			type: "action",
 			id: "notifications",
-			icon: Bell,
+			icon: LuBell,
 			label: "Notifications",
 		},
 		{
 			type: "link",
 			id: "profile",
-			icon: User,
+			icon: LuUser,
 			label: "Profile",
 			to: ROUTES.PROFILE,
 			variant: "primary",

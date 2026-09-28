@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { LuMenu, LuX } from "react-icons/lu";
 
 import NavLink from "./NavLink";
 import NavAction from "./NavAction";
@@ -57,9 +57,9 @@ const Navbar = ({ role = "guest" }) => {
 						aria-label={isMenuOpen ? "Close menu" : "Open menu"}
 					>
 						{isMenuOpen ? (
-							<X size={20} strokeWidth={"var(--icon-stroke-width)"} />
+							<LuX size={20} strokeWidth={"var(--icon-stroke-width)"} />
 						) : (
-							<Menu size={20} strokeWidth={"var(--icon-stroke-width)"} />
+							<LuMenu size={20} strokeWidth={"var(--icon-stroke-width)"} />
 						)}
 					</button>
 				</div>
