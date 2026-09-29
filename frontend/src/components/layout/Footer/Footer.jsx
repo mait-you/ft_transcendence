@@ -1,10 +1,13 @@
 import { Link } from "react-router-dom";
-import { footerColumns, socialLinks } from "@/constants/footer";
+import { footerColumns, socialLinks, footerGridColumns } from "./footerConfig";
 
-const Footer = () => {
+const Footer = ({ role = "guest" }) => {
+	const columns = footerColumns[role] ?? footerColumns.guest;
+	const gridColumns = footerGridColumns[role] ?? footerGridColumns.guest;
+
 	return (
 		<footer className="w-full border-t border-border-default bg-bg-tertiary">
-			<div className="grid grid-cols-2 sm:grid-cols-5 gap-8 px-4 py-8 ">
+			<div className={`grid gap-8 px-4 py-8 grid-cols-2 ${gridColumns}`}>
 				<div className="col-span-2">
 					<Link to="/" className="font-display text-xl font-bold tracking-tight text-text-primary">
 						Event Platform
@@ -15,7 +18,7 @@ const Footer = () => {
 					</p>
 				</div>
 
-				{footerColumns.map((column) => (
+				{columns.map((column) => (
 					<div key={column.title}>
 						<h3 className="text-sm font-semibold text-text-default">{column.title}</h3>
 
@@ -36,9 +39,8 @@ const Footer = () => {
 			</div>
 
 			<div className="border-t border-border-default">
-				<div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-4 px-4 py-6">
+				<div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-4 px-4 py-2">
 					<p className="text-xs text-text-disabled">© Event Platform. All rights reserved.</p>
-
 					<div className="flex items-center gap-1">
 						{socialLinks.map((social) => (
 							<a
