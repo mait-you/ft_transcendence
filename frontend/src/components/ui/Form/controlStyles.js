@@ -1,10 +1,9 @@
-const controlBaseStyles = [
-	"rounded-md",
-	"border",
-	"bg-bg-default",
-	"border-border-default",
-	"transition-colors",
-];
+const controlBaseStyles = ["rounded-md", "bg-bg-default", "transition-colors"];
+
+const controlVariantStyles = {
+	primary: ["border", "border-border-default"],
+	secondary: ["border-0"],
+};
 
 const controlFocusStyles = {
 	"focus-within": [
@@ -31,14 +30,21 @@ const controlDisabledStyles = [
 	"cursor-not-allowed",
 ];
 
-const getControlStyles = ({ invalid = false, disabled = false, focus = "focus-within" } = {}) => {
-	const variant = disabled
-		? controlDisabledStyles
-		: invalid
-			? ["border-border-error", ...controlErrorStyles[focus]]
-			: ["hover:border-border-secondary", ...controlFocusStyles[focus]];
+const getControlStyles = ({
+	variant = "primary",
+	invalid = false,
+	disabled = false,
+	focus = "focus-within",
+} = {}) => {
+	const currentVariant = controlVariantStyles[variant] ?? controlVariantStyles.primary;
 
-	return [...controlBaseStyles, ...variant].join(" ");
+	if (disabled)
+		return [...controlBaseStyles, ...currentVariant, ...controlDisabledStyles].join(" ");
+	if (variant === "secondary") return [...controlBaseStyles, ...currentVariant].join(" ");
+
+	const stateStyles = invalid
+		? ["border-border-error", ...controlErrorStyles[focus]]
+		: ["hover:border-border-secondary", ...controlFocusStyles[focus]];
+	return [...controlBaseStyles, ...currentVariant, ...stateStyles].join(" ");
 };
-
 export { getControlStyles };

@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { LuSearch, LuX, LuEraser } from "react-icons/lu";
+
 import Button from "@/components/ui/Button/Button";
+import Input from "@/components/ui/Form/Input";
 
 const Events = [
 	{ id: "summer-music-festival", title: "Summer Music Festival", date: "Jul 12, 2026" },
@@ -147,18 +149,13 @@ const SearchBar = ({ isOpen, onClose }) => {
 				<div
 					className={`flex items-center gap-3 border-border-default px-4 py-3 ${results.length > 0 && "border-b"}`}
 				>
-					<LuSearch
-						size={18}
-						className="text-icon-secondary"
-						strokeWidth={"var(--icon-stroke-width)"}
-					/>
-
-					<input
-						type="text"
+					<Input
+						variant="secondary"
+						size="sm"
 						value={searchTxt}
 						onChange={(event) => setSearchTxt(event.target.value)}
 						placeholder="Search events..."
-						className="flex-1 bg text-text-default placeholder:text-text-disabled outline-none"
+						leftIcon={<LuSearch size={18} />}
 						autoFocus
 					/>
 
