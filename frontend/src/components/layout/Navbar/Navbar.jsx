@@ -4,8 +4,9 @@ import { LuMenu, LuX } from "react-icons/lu";
 
 import NavLink from "./NavLink";
 import NavAction from "./NavAction";
-import SearchBar from "@/components/ui/SearchBar";
-import Button from "@/components/ui/Button";
+
+import SearchBar from "@/components/ui/SearchBar/SearchBar";
+import Button from "@/components/ui/Button/Button";
 
 import ROUTES from "@/constants/routes";
 import { navigationLinks, navigationActions } from "@/constants/navbar";

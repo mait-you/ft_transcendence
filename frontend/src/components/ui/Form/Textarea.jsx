@@ -9,13 +9,13 @@ const textareaSizes = {
 
 const Textarea = ({ ref, size = "md", className, ...props }) => {
 	const controlProps = useFieldControl(props);
-
 	const currentSize = textareaSizes[size] ?? textareaSizes.md;
 
 	const classes = [
 		getControlStyles({
 			invalid: controlProps["aria-invalid"],
 			disabled: props.disabled,
+			focus: "focus",
 		}),
 		currentSize,
 		className,
@@ -26,7 +26,7 @@ const Textarea = ({ ref, size = "md", className, ...props }) => {
 	return (
 		<textarea
 			ref={ref}
-			className={`w-full resize-y bg-transparent text-text-default placeholder:text-text-tertiary outline-none ${classes}`}
+			className={`w-full resize-y bg-transparent placeholder:text-text-tertiary outline-none ${classes}`}
 			{...controlProps}
 		/>
 	);

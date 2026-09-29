@@ -1,19 +1,39 @@
+import Field from "@/components/ui/Form/Field";
+import Input from "@/components/ui/Form/Input";
+import Textarea from "@/components/ui/Form/Textarea";
+import Button from "@/components/ui/Button/Button";
+import { LuSearch } from "react-icons/lu";
+
 const Home = () => {
 	return (
-		<div className="bg-bg-default">
-			<div className="flex flex-col items-center justify-center text-center gap-6 px-4 py-24 md:py-32">
-				<span className="rounded-full bg-bg-primary-subdued px-3 py-1 text-xs font-medium text-text-primary">
-					Now booking for 2026
-				</span>
+		<div>
+			<form>
+				<Field label="Default">
+					<Input placeholder="Enter your name" />
+				</Field>
 
-				<h1 className="font-display font-bold tracking-tight text-3xl text-text-default md:text-5xl lg:text-6xl">
-					Find your next event
-				</h1>
+				<Field label="Error" error="This field is required">
+					<Input placeholder="Enter your email" />
+				</Field>
 
-				<p className="max-w-md text-sm text-text-secondary md:text-base lg:text-lg">
-					Discover, book, and manage your tickets in one place.
-				</p>
-			</div>
+				<Field label="Disabled">
+					<Input placeholder="Not editable" disabled />
+				</Field>
+
+				<Field label="Message" hint="Write a short message">
+					<Textarea placeholder="Your message..." />
+				</Field>
+
+				<Field label="Message error" error="Message is too short">
+					<Textarea placeholder="Your message..." />
+				</Field>
+
+				<Field label="Disabled message">
+					<Textarea placeholder="Not editable" disabled />
+				</Field>
+
+				<Button type="submit">Submit</Button>
+			</form>
 		</div>
 	);
 };

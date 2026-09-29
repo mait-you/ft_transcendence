@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { LuSearch, LuX, LuEraser } from "react-icons/lu";
-import Button from "./Button";
+import Button from "@/components/ui/Button/Button";
 
 const Events = [
 	{ id: "summer-music-festival", title: "Summer Music Festival", date: "Jul 12, 2026" },

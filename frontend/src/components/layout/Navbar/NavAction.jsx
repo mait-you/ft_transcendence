@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Button from "@/components/ui/Button";
+import Button from "@/components/ui/Button/Button";
 
 const NavigationAction = ({ item, mobile = false, onClick }) => {
 	const Icon = item.icon;

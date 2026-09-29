@@ -1,7 +1,7 @@
 const NotFound = () => {
 	return (
-		<div className="bg-bg-secondary">
-			<div className="container-7xl mx-auto flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
+		<div>
+			<div className="flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
 				<span className="rounded-full bg-bg-primary-subdued px-3 py-1 text-xs font-medium text-text-primary">
 					Error 404
 				</span>

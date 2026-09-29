@@ -15,6 +15,7 @@ const Input = ({ ref, size = "md", className, leftIcon, rightIcon, ...props }) =
 		getControlStyles({
 			invalid: controlProps["aria-invalid"],
 			disabled: props.disabled,
+			focus: "focus-within",
 		}),
 		currentSize,
 		className,
