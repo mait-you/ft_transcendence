@@ -147,7 +147,7 @@ const SearchBar = ({ isOpen, onClose }) => {
 		<div className="fixed inset-0 z-40 flex items-start justify-center bg-bg-disabled/10 pt-20 backdrop-blur-xs">
 			<div className="w-full max-w-xl rounded-xl border border-border-default bg-bg-default shadow-lg transition-all">
 				<div
-					className={`flex items-center gap-3 border-border-default px-4 py-3 ${results.length > 0 && "border-b"}`}
+					className={`flex items-center gap-3 border-border-default px-2 py-3 ${results.length > 0 && "border-b"}`}
 				>
 					<Input
 						variant="secondary"
