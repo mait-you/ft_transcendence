@@ -1,3 +1,5 @@
+import Avatar from "@/components/ui/Avatar/Avatar";
+
 const Home = () => {
 	return (
 		<div>

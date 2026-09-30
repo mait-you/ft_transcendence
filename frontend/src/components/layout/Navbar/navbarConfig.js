@@ -1,4 +1,4 @@
-import { LuUser, LuBell, LuLogIn, LuPlus, LuSearch, LuUserPlus } from "react-icons/lu";
+import { LuBell, LuLogIn, LuPlus, LuSearch, LuUserPlus } from "react-icons/lu";
 
 import ROUTES from "@/constants/routes";
 
@@ -47,7 +47,6 @@ const navigationActions = {
 		{
 			type: "link",
 			id: "profile",
-			icon: LuUser,
 			label: "Profile",
 			to: ROUTES.PROFILE,
 			variant: "primary",
@@ -66,7 +65,6 @@ const navigationActions = {
 		{
 			type: "link",
 			id: "profile",
-			icon: LuUser,
 			label: "Profile",
 			to: ROUTES.PROFILE,
 			variant: "primary",
@@ -85,7 +83,6 @@ const navigationActions = {
 		{
 			type: "link",
 			id: "profile",
-			icon: LuUser,
 			label: "Profile",
 			to: ROUTES.PROFILE,
 			variant: "primary",
