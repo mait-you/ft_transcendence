@@ -14,12 +14,13 @@ const NavigationAction = ({ item, mobile = false, onClick }) => {
 				variant="secondary"
 				size={mobile ? "md" : "sm"}
 				iconOnly={!mobile}
-				className={mobile ? "w-full justify-start" : "rounded-full"}
+				className={mobile ? "w-full justify-start" : "rounded-full ml-2"}
 			>
 				<Avatar
 					name="Mohamed Ait Youssef"
 					src="https://i.pravatar.cc/?img=12"
 					size="sm"
+
 				/>
 				{mobile && item.label}
 			</Button>
