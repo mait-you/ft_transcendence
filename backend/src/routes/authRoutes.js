@@ -3,10 +3,9 @@ import {
 	registerUser,
 	loginUser,
 	logoutUser,
-	refreshToken,
-	googleOAuth,
-	googleCallback,
-} from "../controllers/authController.js"
+	refreshToken
+} from "../controllers/authController.js";
+import { googleOAuth, googleCallback } from "../controllers/googleAuthController.js";
 
 const router = express.Router();
 
@@ -15,7 +14,6 @@ router.post("/login", loginUser);
 router.post("/logout", logoutUser);
 router.post("/refresh", refreshToken);
 
-// Google OAuth
 router.get("/google", googleOAuth);
 router.get("/google/callback", googleCallback);
 

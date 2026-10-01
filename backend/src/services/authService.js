@@ -5,12 +5,27 @@ async function findUserByEmail(email) {
 	return result.rows[0];
 }
 
-async function createUser(email, hashedPassword, displayName) {
+async function findUserByGoogleID(googleID) {
+	const result = await pool.query("SELECT * FROM users WHERE google_id = $1 LIMIT 1;", [googleID]);
+	return result.rows[0];
+}
+
+async function createUser(email, hashedPassword, displayName, googleID) {
 	const result = await pool.query(`
-	INSERT INTO users (email, hashed_password, display_name)
-	VALUES ($1, $2, $3)
-	RETURNING id, email, display_name
-	`, [email, hashedPassword, displayName]);
+	INSERT INTO users (email, hashed_password, display_name, google_id)
+	VALUES ($1, $2, $3, $4)
+	RETURNING id, email, display_name, is_active
+	`, [email, hashedPassword, displayName, googleID]);
+	return result.rows[0];
+}
+
+async function updateAvatar(avatarUrl, userId) {
+	const result = await pool.query(`
+	UPDATE users SET
+	avatar_url = $1
+	where id = $2
+	RETURNING id, email, display_name, is_active
+	`, [avatarUrl, userId]);
 	return result.rows[0];
 }
 
@@ -20,7 +35,6 @@ async function updateRefreshToken(refreshToken, userId) {
 		[refreshToken, userId]
 	);
 }
-
 
 async function removeRefreshToken(refreshToken) {
 	await pool.query(
@@ -37,4 +51,12 @@ async function getUserByRefreshToken(refreshToken) {
 	return result.rows[0];
 }
 
-export {findUserByEmail, createUser, updateRefreshToken, removeRefreshToken, getUserByRefreshToken};
+export {
+	findUserByEmail,
+	createUser,
+	updateRefreshToken,
+	removeRefreshToken,
+	getUserByRefreshToken,
+	findUserByGoogleID,
+	updateAvatar
+};

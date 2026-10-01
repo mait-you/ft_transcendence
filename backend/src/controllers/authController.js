@@ -1,8 +1,13 @@
 import bcrypt from "bcrypt";
-import { findUserByEmail, createUser, updateRefreshToken, removeRefreshToken, getUserByRefreshToken } from "../services/authService.js";
+import {
+	findUserByEmail,
+	createUser,
+	updateRefreshToken,
+	removeRefreshToken,
+	getUserByRefreshToken
+} from "../services/authService.js";
 import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from "../utils/jwt.js";
 import {registerSchema, loginSchema} from "../validations/authValidation.js";
-import crypto from "crypto";
 
 async function registerUser(req, res) {
 	try {
@@ -18,7 +23,7 @@ async function registerUser(req, res) {
 		const saltRounds = 10;
 		const hashedPassword = await bcrypt.hash(password, saltRounds);
 		const displayName = email.split("@")[0];
-		const newUser = await createUser(email, hashedPassword, displayName);
+		const newUser = await createUser(email, hashedPassword, displayName, null);
 		res.status(201).json({ status: "success", data: newUser});
 	}
 	catch(err) {
@@ -111,75 +116,9 @@ async function refreshToken(req, res) {
 	}
 }
 
-function googleOAuth(req, res) {
-	try {
-		 const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
-		const state = crypto.randomBytes(32).toString('hex');
-		console.log(`state: ${state}`);
-		res.cookie("oauth_state", state, {
-			httpOnly: true,
-			secure: process.env.NODE_ENV === "production",
-			sameSite: "lax",
-			path: "/api/auth",
-			maxAge: 10 * 60 * 1000
-		});
-		const params = new URLSearchParams({
-			client_id: process.env.GOOGLE_CLIENT_ID,
-			redirect_uri: process.env.GOOGLE_CLIENT_REDIRECT_URI,
-			response_type: "code",
-			scope: "openid email profile",
-			state: state,
-		});
-		console.log(params);
-		res.redirect(`${GOOGLE_AUTH_URL}?${params.toString()}`)
-	}
-	catch (err) {
-		console.error(err.message);
-		res.status(500).json({ status: "error", message: "Internal server error" });
-	}
-}
-
-async function googleCallback(req, res) {
-	try {
-		if (req.query.error) {
-			return res.status(400).json({
-				status: "error",
-				message: req.query.error === "access_denied" ? "User cancelled Google login" : "Google authentication failed"
-			});
-		}
-
-		const cookieState = req.cookies?.oauth_state;
-		const { state, code } = req.query;
-		if (!state || !cookieState || state !== cookieState) {
-			return res.status(403).json({
-				status: "error",
-				message: "CSRF attack or expired session"
-			});
-		}
-
-		if (!code) {
-			return res.status(400).json({
-				status: "error",
-				message: "Missing authorization code"
-			});
-		}
-
-
-		res.clearCookie("oauth_state", { path: "/api/auth" });
-
-
-	}
-	catch (err) {
-		console.error(err.message);
-		res.status(500).json({ status: "error", message: "Internal server error" });
-	}
-}
-
 export {
 	registerUser,
 	loginUser,
 	logoutUser,
-	refreshToken,
-	googleOAuth,
-	googleCallback
+	refreshToken
 };
