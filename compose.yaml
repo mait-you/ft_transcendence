@@ -1,10 +1,29 @@
 services:
+
+  nginx:
+    image: nginx:1.30.5-alpine
+    container_name: nginx
+    ports:
+      - 8080:80
+      - 8443:443
+    volumes:
+      - ./nginx/app.conf:/etc/nginx/conf.d/app.conf:ro
+      - ./nginx/proxy_params:/etc/nginx/proxy_params:ro
+      - ./nginx/ssl/app.crt:/etc/nginx/ssl/app.crt:ro
+      - ./nginx/ssl/app.key:/etc/nginx/ssl/app.key:ro
+    depends_on:
+      - frontend
+      - backend
+    restart: unless-stopped
+    networks:
+      - app-network
+
   frontend:
     image: node:24-alpine
     container_name: frontend
     working_dir: /app
-    ports:
-      - "${PORT_FRONT}:5173"
+    expose:
+      - ${PORT_FRONT}
     environment:
       - VITE_API_URL
     volumes:
@@ -18,8 +37,8 @@ services:
     image: node:24-alpine
     container_name: backend
     working_dir: /app
-    ports:
-      - "${PORT_BACKEND}:${PORT_BACKEND}"
+    expose:
+      - ${PORT_BACKEND}
     environment:
       PORT: ${PORT_BACKEND}
       POSTGRES_HOST: postgres
@@ -59,12 +78,15 @@ services:
       interval: 10s
       timeout: 5s
       retries: 10
-      start_period: 20s
+      start_period: 10s
 
 volumes:
   frontend_node_modules:
+    name: frontend_node_modules
   backend_node_modules:
+    name: backend_node_modules
   postgres_data:
+    name: postgres_data
 
 networks:
   app-network:
