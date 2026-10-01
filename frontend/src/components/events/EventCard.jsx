@@ -5,7 +5,13 @@ import { Link } from "react-router-dom";
 const EventCard = ({ event }) => {
 	return (
 		<article className="overflow-hidden rounded-lg border border-border-default bg-bg-default shadow-xl">
-			<img src={event.cover_image} alt={event.title} className="h-48 w-full object-cover" />
+			<img
+				src={event.cover_image}
+				alt={event.title}
+				loading="lazy"
+				decoding="async"
+				className="h-48 w-full object-cover"
+			/>
 
 			<div className="flex flex-col gap-3 p-4">
 				<span className="text-sm text-text-secondary">{event.categorie_name}</span>
@@ -21,7 +27,7 @@ const EventCard = ({ event }) => {
 						{Number(event.price) === 0 ? "Free" : `$${event.price}`}
 					</p>
 
-					<Button as={Link} to={`/events/${event.id}`}>
+					<Button as={Link} to={`/events/${event.id}`} size="sm">
 						View Event
 					</Button>
 				</div>

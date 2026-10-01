@@ -2,6 +2,8 @@ import { useParams } from "react-router-dom";
 import events from "@/data/events";
 import formatDate from "@/utils/formatDate";
 
+import Avatar from "@/components/ui/Avatar/Avatar";
+
 const EventDetails = () => {
 	const { id } = useParams();
 	const event = events.find((event) => event.id === id);
@@ -28,7 +30,7 @@ const EventDetails = () => {
 						<p className="mt-6 leading-7 text-text-secondary">{event.event_desc}</p>
 					</div>
 
-					<div className="grid gap-6 rounded-lg border border-border-default bg-bg-default p-6 sm:grid-cols-3 lg:col-span-2">
+					<div className="grid justify-items-center items-center gap-6 rounded-lg border border-border-default bg-bg-default p-3 sm:grid-cols-3 lg:col-span-2">
 						<div>
 							<p className="text-sm text-text-secondary">Date</p>
 							<p className="mt-2 font-medium text-text-primary">{formatDate(event.event_date)}</p>
@@ -47,15 +49,16 @@ const EventDetails = () => {
 						</div>
 					</div>
 
-					<div className="flex h-full flex-col items-center justify-center rounded-lg border border-border-default bg-bg-default p-8 text-center lg:col-start-3 lg:row-start-1 lg:row-span-2 m-">
+					<div className="flex gap-2 h-full flex-col items-center justify-center rounded-lg border border-border-default bg-bg-default p-8 text-center lg:col-start-3 lg:row-start-1 lg:row-span-2 m-">
 						<p className="text-xs font-semibold uppercase tracking-widest text-text-secondary">
 							Organizer
 						</p>
 
-						<img
+						<Avatar
+							name={event.organizer_name}
 							src={event.organizer_avatar}
-							alt={event.organizer_name}
-							className="mt-6 h-24 w-24 rounded-full border border-border-default object-cover p-1"
+							size="xl"
+							variant="secondary"
 						/>
 
 						<p className="mt-5 text-lg font-semibold text-text-primary">{event.organizer_name}</p>
@@ -67,9 +70,7 @@ const EventDetails = () => {
 						<div className="my-6 h-px w-full bg-border-default" />
 
 						<a
-							href={`https://mail.google.com/mail/?view=cm&to=${event.organizer_email}`}
-							target="_blank"
-							rel="noopener noreferrer"
+							href={`mailto:${event.organizer_email}`}
 							className="w-full rounded-lg border border-border-default px-4 py-2.5 text-center text-sm font-medium text-text-primary transition hover:opacity-70"
 						>
 							Contact organizer

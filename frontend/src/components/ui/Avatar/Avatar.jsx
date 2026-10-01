@@ -10,7 +10,7 @@ const sizes = {
 
 const variants = {
 	primary: "bg-bg-primary-subdued text-text-primary",
-	secondary: "bg-bg-secondary text-text-default",
+	secondary: "bg-bg-default text-text-secondary",
 };
 
 const Avatar = ({
@@ -31,7 +31,7 @@ const Avatar = ({
 
 	return (
 		<div
-			className={`flex items-center justify-center overflow-hidden rounded-full ${currentSize} ${currentVariant} ${className}`}
+			className={`flex items-center justify-center overflow-hidden rounded-full border ${currentSize} ${currentVariant} ${className}`}
 		>
 			{src && !imageError ? (
 				<img

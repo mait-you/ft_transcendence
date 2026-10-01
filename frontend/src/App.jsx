@@ -25,7 +25,7 @@ const App = () => {
 					<Route path={ROUTES.DASHBOARD} element={<Dashboard />} />
 					<Route path={ROUTES.ADMIN_DASHBOARD} element={<AdminDashboard />} />
 					<Route path={ROUTES.EVENT_DETAILS} element={<EventDetails />} />
-					<Route path="*" element={<NotFound />} />
+					<Route path={ROUTES.ERROR} element={<NotFound />} />
 				</Routes>
 			</MainLayout>
 		</BrowserRouter>

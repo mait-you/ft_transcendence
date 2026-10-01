@@ -12,8 +12,7 @@ const events = [
 		is_published: true,
 		categorie_name: "Tech & Coding",
 		organizer_name: "Abdelali",
-		organizer_avatar:
-			"https://api.dicebear.com/7.x/bottts/svg?seed=abdelali",
+		organizer_avatar: "https://i.pravatar.cc/150?img=1",
 		organizer_email: "abdelali@gmail.com",
 	},
 	{
@@ -29,8 +28,7 @@ const events = [
 		is_published: true,
 		categorie_name: "Technology",
 		organizer_name: "Youssef",
-		organizer_avatar:
-			"https://api.dicebear.com/7.x/bottts/svg?seed=youssef",
+		organizer_avatar: "https://i.pravatar.cc/150?img=2",
 		organizer_email: "youssef@gmail.com",
 	},
 	{
@@ -46,8 +44,7 @@ const events = [
 		is_published: true,
 		categorie_name: "Web Development",
 		organizer_name: "Mohamed",
-		organizer_avatar:
-			"https://api.dicebear.com/7.x/bottts/svg?seed=mohamed",
+		organizer_avatar: "https://i.pravatar.cc/150?img=3",
 		organizer_email: "mohamed@gmail.com",
 	},
 	{
@@ -63,7 +60,7 @@ const events = [
 		is_published: true,
 		categorie_name: "Design",
 		organizer_name: "Sara",
-		organizer_avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=sara",
+		organizer_avatar: "https://i.pravatar.cc/150?img=4",
 		organizer_email: "sara@gmail.com",
 	},
 	{
@@ -79,7 +76,7 @@ const events = [
 		is_published: true,
 		categorie_name: "Artificial Intelligence",
 		organizer_name: "Omar",
-		organizer_avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=omar",
+		organizer_avatar: "https://i.pravatar.cc/150?img=5",
 		organizer_email: "omar@gmail.com",
 	},
 	{
@@ -95,7 +92,7 @@ const events = [
 		is_published: true,
 		categorie_name: "Business",
 		organizer_name: "Imane",
-		organizer_avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=imane",
+		organizer_avatar: "https://i.pravatar.cc/150?img=6",
 		organizer_email: "imane@gmail.com",
 	},
 	{
@@ -111,7 +108,7 @@ const events = [
 		is_published: true,
 		categorie_name: "Gaming",
 		organizer_name: "Hamza",
-		organizer_avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=hamza",
+		organizer_avatar: "https://i.pravatar.cc/150?img=7",
 		organizer_email: "hamza@gmail.com",
 	},
 	{
@@ -127,7 +124,7 @@ const events = [
 		is_published: true,
 		categorie_name: "Web Development",
 		organizer_name: "Amine",
-		organizer_avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=amine",
+		organizer_avatar: "https://i.pravatar.cc/150?img=8",
 		organizer_email: "amine@gmail.com",
 	},
 	{
@@ -143,7 +140,7 @@ const events = [
 		is_published: true,
 		categorie_name: "Cybersecurity",
 		organizer_name: "Karim",
-		organizer_avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=karim",
+		organizer_avatar: "https://i.pravatar.cc/150?img=9",
 		organizer_email: "karim@gmail.com",
 	},
 	{
@@ -159,7 +156,7 @@ const events = [
 		is_published: true,
 		categorie_name: "Photography",
 		organizer_name: "Nadia",
-		organizer_avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=nadia",
+		organizer_avatar: "https://i.pravatar.cc/150?img=10",
 		organizer_email: "nadia@gmail.com",
 	},
 	{
@@ -175,7 +172,7 @@ const events = [
 		is_published: true,
 		categorie_name: "Hackathon",
 		organizer_name: "Reda",
-		organizer_avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=reda",
+		organizer_avatar: "https://i.pravatar.cc/150?img=11",
 		organizer_email: "reda@gmail.com",
 	},
 	{
@@ -191,7 +188,7 @@ const events = [
 		is_published: true,
 		categorie_name: "Music",
 		organizer_name: "Lina",
-		organizer_avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=lina",
+		organizer_avatar: "https://i.pravatar.cc/150?img=12",
 		organizer_email: "lina@gmail.com",
 	},
 	{
@@ -207,7 +204,7 @@ const events = [
 		is_published: true,
 		categorie_name: "Cloud & DevOps",
 		organizer_name: "Mehdi",
-		organizer_avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=mehdi",
+		organizer_avatar: "https://i.pravatar.cc/150?img=13",
 		organizer_email: "mehdi@gmail.com",
 	},
 	{
@@ -223,7 +220,7 @@ const events = [
 		is_published: true,
 		categorie_name: "Education",
 		organizer_name: "Salma",
-		organizer_avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=salma",
+		organizer_avatar: "https://i.pravatar.cc/150?img=14",
 		organizer_email: "salma@gmail.com",
 	},
 	{
@@ -239,7 +236,7 @@ const events = [
 		is_published: true,
 		categorie_name: "Food & Culture",
 		organizer_name: "Hajar",
-		organizer_avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=hajar",
+		organizer_avatar: "https://i.pravatar.cc/150?img=15",
 		organizer_email: "hajar@gmail.com",
 	},
 	{
@@ -255,7 +252,7 @@ const events = [
 		is_published: true,
 		categorie_name: "Programming",
 		organizer_name: "Anas",
-		organizer_avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=anas",
+		organizer_avatar: "https://i.pravatar.cc/150?img=16",
 		organizer_email: "anas@gmail.com",
 	},
 	{
@@ -271,7 +268,7 @@ const events = [
 		is_published: true,
 		categorie_name: "Gaming",
 		organizer_name: "Ayoub",
-		organizer_avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=ayoub",
+		organizer_avatar: "https://i.pravatar.cc/150?img=17",
 		organizer_email: "ayoub@gmail.com",
 	},
 ];
