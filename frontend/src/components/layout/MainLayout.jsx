@@ -1,7 +1,7 @@
 import Navbar from "@/components/layout/Navbar/Navbar";
 import Footer from "@/components/layout/Footer/Footer";
 
-const user = { role: "admin" };
+const user = { role: "user" };
 
 const MainLayout = ({ children }) => {
 	return (

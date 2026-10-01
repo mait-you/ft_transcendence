@@ -1,10 +1,32 @@
 import { Link } from "react-router-dom";
 import Button from "@/components/ui/Button/Button";
+import Avatar from "@/components/ui/Avatar/Avatar";
 
 const NavigationAction = ({ item, mobile = false, onClick }) => {
 	const Icon = item.icon;
 
-	if (item.type === "link") {
+	if (item.id === "profile")
+		return (
+			<Button
+				as={Link}
+				to={item.to}
+				onClick={onClick}
+				variant="secondary"
+				size={mobile ? "md" : "sm"}
+				iconOnly={!mobile}
+				className={mobile ? "w-full justify-start" : "rounded-full ml-2"}
+			>
+				<Avatar
+					name="Mohamed Ait Youssef"
+					src="https://i.pravatar.cc/?img=12"
+					size="sm"
+
+				/>
+				{mobile && item.label}
+			</Button>
+		);
+
+	if (item.type === "link")
 		return (
 			<Button
 				as={Link}
@@ -18,7 +40,6 @@ const NavigationAction = ({ item, mobile = false, onClick }) => {
 				{item.label}
 			</Button>
 		);
-	}
 
 	return (
 		<Button

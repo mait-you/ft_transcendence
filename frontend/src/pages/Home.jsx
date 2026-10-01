@@ -1,3 +1,6 @@
+import events from "@/data/events";
+import EventCard from "@/components/events/EventCard";
+
 const Home = () => {
 	return (
 		<div>
@@ -13,6 +16,11 @@ const Home = () => {
 				<p className="max-w-md text-sm text-text-secondary md:text-base lg:text-lg">
 					Search for what you need, or start exploring the platform.
 				</p>
+			<section className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 p-4">
+				{events.map((event) => (
+					<EventCard key={event.id} event={event} />
+				))}
+			</section>
 			</div>
 		</div>
 	);

@@ -7,6 +7,7 @@ const ROUTES = {
 	LOGIN: "/login",
 	SIGNUP: "/signup",
 	BECOME_ORGANIZER: "/become-organizer",
+	EVENT_DETAILS: "/events/:id",
 };
 
 export default ROUTES;

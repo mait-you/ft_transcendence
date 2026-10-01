@@ -2,14 +2,16 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import ROUTES from "./constants/routes";
 
+import MainLayout from "@/components/layout/MainLayout";
+
 import Home from "@/pages/Home";
 import Profile from "@/pages/user/Profile";
 import MyTickets from "@/pages/user/MyTickets";
 import BecomeOrganizer from "@/pages/user/BecomeOrganizer";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
 import Dashboard from "@/pages/organizer/Dashboard";
+import EventDetails from "@/pages/events/EventDetails";
 import NotFound from "@/pages/errors/NotFound";
-import MainLayout from "@/components/layout/MainLayout";
 
 const App = () => {
 	return (
@@ -22,6 +24,7 @@ const App = () => {
 					<Route path={ROUTES.BECOME_ORGANIZER} element={<BecomeOrganizer />} />
 					<Route path={ROUTES.DASHBOARD} element={<Dashboard />} />
 					<Route path={ROUTES.ADMIN_DASHBOARD} element={<AdminDashboard />} />
+					<Route path={ROUTES.EVENT_DETAILS} element={<EventDetails />} />
 					<Route path="*" element={<NotFound />} />
 				</Routes>
 			</MainLayout>

@@ -34,7 +34,7 @@ const Field = ({ children, label, hint, error, required }) => {
 		<FieldContext.Provider
 			value={{ id, label, hint, error, required, hintId, errorId, describedBy, invalid }}
 		>
-			<div>
+			<div className="flex flex-col gap-1">
 				{label && <label htmlFor={id}>{label}</label>}
 
 				{children}
