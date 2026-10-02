@@ -1,4 +1,4 @@
-import Button from "@/components/ui/Button/Button";
+import { Button } from "@/components/ui";
 import formatDate from "@/utils/formatDate";
 import { Link } from "react-router-dom";
 

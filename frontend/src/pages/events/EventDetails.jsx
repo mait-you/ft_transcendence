@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom";
 import events from "@/data/events";
 import formatDate from "@/utils/formatDate";
 
-import Avatar from "@/components/ui/Avatar/Avatar";
+import { Avatar } from "@/components/ui";
 
 const EventDetails = () => {
 	const { id } = useParams();

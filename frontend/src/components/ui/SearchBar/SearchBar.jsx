@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { LuSearch, LuX, LuEraser } from "react-icons/lu";
 
-import Button from "@/components/ui/Button/Button";
-import Input from "@/components/ui/Form/Input";
+import { Button, Input } from "@/components/ui";
+
 import Events from "@/data/events";
 import formatDate from "@/utils/formatDate";
 
@@ -12,9 +12,7 @@ const searchEvents = (searchTxt) => {
 
 	if (!normalized) return [];
 
-	return Events.filter((event) =>
-		event.title.toLowerCase().includes(normalized),
-	);
+	return Events.filter((event) => event.title.toLowerCase().includes(normalized));
 };
 
 const SearchBar = ({ isOpen, onClose }) => {
@@ -61,10 +59,7 @@ const SearchBar = ({ isOpen, onClose }) => {
 							onClick={() => setSearchTxt("")}
 							aria-label="Clear search"
 						>
-							<LuEraser
-								size={16}
-								strokeWidth="var(--icon-stroke-width)"
-							/>
+							<LuEraser size={16} strokeWidth="var(--icon-stroke-width)" />
 						</Button>
 					)}
 
@@ -88,12 +83,8 @@ const SearchBar = ({ isOpen, onClose }) => {
 								onClick={onClose}
 								className="block rounded-md px-4 py-2 transition-colors hover:bg-bg-secondary"
 							>
-								<p className="font-medium text-text-default">
-									{event.title}
-								</p>
-								<p className="text-sm text-text-secondary">
-									{formatDate(event.event_date)}
-								</p>
+								<p className="font-medium text-text-default">{event.title}</p>
+								<p className="text-sm text-text-secondary">{formatDate(event.event_date)}</p>
 							</Link>
 						))}
 					</div>
@@ -101,9 +92,7 @@ const SearchBar = ({ isOpen, onClose }) => {
 
 				{searchTxt.trim() && results.length === 0 && (
 					<div className="px-4 py-6 text-center">
-						<p className="text-sm text-text-secondary">
-							No events found.
-						</p>
+						<p className="text-sm text-text-secondary">No events found.</p>
 					</div>
 				)}
 			</div>

@@ -1,10 +1,7 @@
 import { useState } from "react";
 import { LuSend } from "react-icons/lu";
 
-import Field from "@/components/ui/Form/Field";
-import Input from "@/components/ui/Form/Input";
-import Textarea from "@/components/ui/Form/Textarea";
-import Button from "@/components/ui/Button/Button";
+import { Field, Input, Textarea, Button } from "@/components/ui";
 
 const BENEFITS = [
 	{
@@ -81,7 +78,6 @@ const BecomeOrganizer = () => {
 						<h2 className="font-display text-lg font-semibold text-text-default">
 							Your application
 						</h2>
-
 					</div>
 
 					<div className="grid gap-5 md:grid-cols-2">

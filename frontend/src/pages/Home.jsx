@@ -1,14 +1,7 @@
 import events from "@/data/events";
 import EventCard from "@/components/events/EventCard";
-import Modal from "@/components/ui/Modal/Modal";
-import Button from "@/components/ui/Button/Button";
-import { useState } from "react";
-import { LuX } from "react-icons/lu";
-
 
 const Home = () => {
-	const [open, setOpen] = useState(false);
-
 	return (
 		<div>
 			<div className="flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
@@ -28,30 +21,6 @@ const Home = () => {
 						<EventCard key={event.id} event={event} />
 					))}
 				</section>
-
-				<Button onClick={() => setOpen(true)}>Open modal</Button>
-
-				<Modal
-					open={open}
-					onClose={() => setOpen(false)}
-					header={
-						<div className="flex items-center justify-between">
-							<h2>Delete event</h2>
-
-							<Button onClick={() => setOpen(false)} variant="secondary" size="sm">
-								<LuX size={20} />
-							</Button>
-						</div>
-					}
-					footer={
-						<div className="flex justify-end gap-2">
-							<Button variant="secondary">Cancel</Button>
-							<Button variant="danger">Delete</Button>
-						</div>
-					}
-				>
-					<p>Are you sure you want to delete this event?</p>
-				</Modal>
 			</div>
 		</div>
 	);

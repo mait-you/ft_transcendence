@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import Button from "@/components/ui/Button/Button";
-import Avatar from "@/components/ui/Avatar/Avatar";
+import { Button, Avatar } from "@/components/ui";
 
 const NavigationAction = ({ item, mobile = false, onClick }) => {
 	const Icon = item.icon;
@@ -16,12 +15,7 @@ const NavigationAction = ({ item, mobile = false, onClick }) => {
 				iconOnly={!mobile}
 				className={mobile ? "w-full justify-start" : "rounded-full ml-2"}
 			>
-				<Avatar
-					name="Mohamed Ait Youssef"
-					src="https://i.pravatar.cc/?img=12"
-					size="sm"
-
-				/>
+				<Avatar name="Mohamed Ait Youssef" src="https://i.pravatar.cc/?img=12" size="sm" />
 				{mobile && item.label}
 			</Button>
 		);
