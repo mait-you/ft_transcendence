@@ -2,7 +2,7 @@ import pool from "../config/db.js";
 
 const PUBLIC_USER_COLUMNS = `id, display_name, avatar_url, bio`;
 
-const ME_USER_COLUMNS = `id, intra_id, email, display_name, avatar_url, bio, user_lang, user_role,
+const ME_USER_COLUMNS = `id, email, display_name, avatar_url, bio, user_lang, user_role,
 created_at, updated_at`;
 
 async function fetchAllUsers() {

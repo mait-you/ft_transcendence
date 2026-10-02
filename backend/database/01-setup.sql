@@ -14,7 +14,7 @@ CREATE TYPE event_status_enum AS ENUM (
 
 CREATE TABLE IF NOT EXISTS users (
 	id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-	intra_id VARCHAR(100) UNIQUE,
+	google_id VARCHAR(100) UNIQUE,
 	email VARCHAR(255) UNIQUE,
 	hashed_password VARCHAR(255),
 	display_name VARCHAR(255),

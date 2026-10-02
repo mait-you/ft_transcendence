@@ -3,7 +3,7 @@ import pool from "../config/db.js";
 // Admin User Management and Moderation
 
 const ADMIN_USER_COLUMNS = `
-	id, intra_id, email, display_name, avatar_url, bio,
+	id, google_id, email, display_name, avatar_url, bio,
 	user_lang, user_role, is_active, created_at, updated_at
 `;
 
