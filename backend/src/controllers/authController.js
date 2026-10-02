@@ -43,6 +43,9 @@ async function loginUser(req, res) {
 		if (!user) {
 			return res.status(401).json({ status: "error", message: "Invalid email or password"});
 		}
+		if (!user.hashed_password) {
+			return res.status(401).json({ status: "error", message: "Account registered with Google. Please log in using Google." });
+		}
 		if (!user.is_active) {
 			return res.status(403).json({ status: "error", message: "Your account has been deactivated"});
 		}

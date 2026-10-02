@@ -14,7 +14,7 @@ async function createUser(email, hashedPassword, displayName, googleID) {
 	const result = await pool.query(`
 	INSERT INTO users (email, hashed_password, display_name, google_id)
 	VALUES ($1, $2, $3, $4)
-	RETURNING id, email, display_name, is_active
+	RETURNING id, email, display_name, is_active, user_role
 	`, [email, hashedPassword, displayName, googleID]);
 	return result.rows[0];
 }
@@ -24,7 +24,7 @@ async function updateAvatar(avatarUrl, userId) {
 	UPDATE users SET
 	avatar_url = $1
 	where id = $2
-	RETURNING id, email, display_name, is_active
+	RETURNING id, email, display_name, is_active, user_role
 	`, [avatarUrl, userId]);
 	return result.rows[0];
 }
