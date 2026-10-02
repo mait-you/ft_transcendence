@@ -32,9 +32,9 @@ const SearchBar = ({ isOpen, onClose }) => {
 			onClose={onClose}
 			size="lg"
 			position="topCenter"
-			className="rounded-xl mt-11"
+			className="rounded-xl"
 		>
-			<div
+			<Modal.Body
 				className={`flex items-center gap-3 border-border-default px-2 py-2
 					${results.length > 0 && "border-b"}`}
 			>
@@ -63,10 +63,10 @@ const SearchBar = ({ isOpen, onClose }) => {
 				<Button variant="secondary" size="md" iconOnly onClick={onClose} aria-label="Close search">
 					<LuX size={20} strokeWidth="var(--icon-stroke-width)" />
 				</Button>
-			</div>
+			</Modal.Body>
 
 			{results.length > 0 && (
-				<div className="max-h-80 overflow-y-auto scrollbar-hide p-2">
+				<Modal.Footer className="max-h-80 overflow-y-auto scrollbar-hide p-2">
 					{results.map((event) => (
 						<Link
 							key={event.id}
@@ -79,7 +79,7 @@ const SearchBar = ({ isOpen, onClose }) => {
 							<p className="text-sm text-text-secondary">{formatDate(event.event_date)}</p>
 						</Link>
 					))}
-				</div>
+				</Modal.Footer>
 			)}
 
 			{searchTxt.trim() && results.length === 0 && (

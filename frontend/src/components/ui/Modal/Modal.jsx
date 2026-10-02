@@ -1,4 +1,3 @@
-import { useRef } from "react";
 import { createPortal } from "react-dom";
 
 import useEscapeKey from "@/hooks/useEscapeKey";
@@ -15,16 +14,16 @@ const modalPosistion = {
 	topCenter: "items-start justify-center",
 };
 
-const ModalHeader = ({ className = "", children }) => {
-	return <div className={`p-4 ${className}`}>{children}</div>;
+const ModalHeader = ({ className = "p-2", children }) => {
+	return <div className={className}>{children}</div>;
 };
 
-const ModalBody = ({ className = "", children }) => {
-	return <div className={`p-4 ${className}`}>{children}</div>;
+const ModalBody = ({ className = "p-2", children }) => {
+	return <div className={className}>{children}</div>;
 };
 
-const ModalFooter = ({ className = "", children }) => {
-	return <div className={`flex justify-end gap-2 p-4 ${className}`}>{children}</div>;
+const ModalFooter = ({ className = "p-2 flex justify-end", children }) => {
+	return <div className={className}>{children}</div>;
 };
 
 const Modal = ({ open, onClose, size = "md", className = "", position = "center", children }) => {
@@ -35,7 +34,7 @@ const Modal = ({ open, onClose, size = "md", className = "", position = "center"
 	if (!open) return null;
 
 	return createPortal(
-		<div className={`fixed inset-0 z-50 p-4 flex ${currentPosistion}`}>
+		<div className={`fixed inset-x-0 top-14 bottom-0 z-50 p-4 flex ${currentPosistion}`}>
 			<div className="absolute inset-0 bg-black/50" onClick={onClose} />
 
 			<div
