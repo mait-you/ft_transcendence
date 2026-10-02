@@ -1,4 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import { createPortal } from "react-dom";
+
+import useEscapeKey from "@/hooks/useEscapeKey";
+import useFocus from "@/hooks/useFocus";
 
 const modalSizes = {
 	sm: "max-w-sm",
@@ -7,47 +11,48 @@ const modalSizes = {
 	xl: "max-w-xl",
 };
 
-const Modal = ({ open, onClose, size = "md", header, footer, children }) => {
+const ModalHeader = ({ className = "", children }) => {
+	return <div className={`p-4 ${className}`}>{children}</div>;
+};
+
+const ModalBody = ({ className = "", children }) => {
+	return <div className={`p-4 ${className}`}>{children}</div>;
+};
+
+const ModalFooter = ({ className = "", children }) => {
+	return (
+		<div className={`flex justify-end gap-2 p-4 ${className}`}>
+			{children}
+		</div>
+	);
+};
+
+const Modal = ({ open, onClose, size = "md", className = "", children }) => {
 	const dialogRef = useRef(null);
 
-	useEffect(() => {
-		if (!open) return;
-
-		const handleKeyDown = (event) => event.key === "Escape" && onClose();
-		document.addEventListener("keydown", handleKeyDown);
-
-		return () => document.removeEventListener("keydown", handleKeyDown);
-	}, [open, onClose]);
-
-	useEffect(() => {
-		if (!open) return;
-
-		const previouslyFocused = document.activeElement;
-
-		dialogRef.current?.focus();
-
-		return () => previouslyFocused?.focus?.();
-	}, [open]);
+	useEscapeKey(open, onClose);
+	useFocus(open, dialogRef);
 
 	if (!open) return null;
 
-	return (
+	return createPortal(
 		<div className="fixed inset-0 z-50 flex items-center justify-center p-4">
 			<div className="absolute inset-0 bg-black/50" onClick={onClose} />
 
 			<div
 				ref={dialogRef}
 				tabIndex={-1}
-				className={`relative w-full ${modalSizes[size]} rounded-lg border border-border-default bg-bg-default shadow-lg`}
+				className={`relative w-full ${modalSizes[size]} rounded-lg border border-border-default bg-bg-default shadow-lg ${className}`}
 			>
-				{header && <div className="border-b border-border-default p-4">{header}</div>}
-
-				<div className="p-4">{children}</div>
-
-				{footer && <div className="border-t border-border-default p-4">{footer}</div>}
+				{children}
 			</div>
-		</div>
+		</div>,
+		document.body,
 	);
 };
+
+Modal.Header = ModalHeader;
+Modal.Body = ModalBody;
+Modal.Footer = ModalFooter;
 
 export default Modal;
