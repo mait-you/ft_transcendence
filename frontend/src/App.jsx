@@ -11,6 +11,7 @@ import BecomeOrganizer from "@/pages/user/BecomeOrganizer";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
 import Dashboard from "@/pages/organizer/Dashboard";
 import EventDetails from "@/pages/events/EventDetails";
+import DesignSystemPreview from "@/pages/DesignSystemPreview";
 import NotFound from "@/pages/errors/NotFound";
 
 const App = () => {
@@ -25,6 +26,7 @@ const App = () => {
 					<Route path={ROUTES.DASHBOARD} element={<Dashboard />} />
 					<Route path={ROUTES.ADMIN_DASHBOARD} element={<AdminDashboard />} />
 					<Route path={ROUTES.EVENT_DETAILS} element={<EventDetails />} />
+					<Route path={ROUTES.DESIGN_SYSTEM} element={<DesignSystemPreview />} />
 					<Route path={ROUTES.ERROR} element={<NotFound />} />
 				</Routes>
 			</MainLayout>

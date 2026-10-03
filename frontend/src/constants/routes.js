@@ -8,6 +8,7 @@ const ROUTES = {
 	SIGNUP: "/signup",
 	BECOME_ORGANIZER: "/become-organizer",
 	EVENT_DETAILS: "/events/:id",
+	DESIGN_SYSTEM: "/design-system",
 	ERROR: "*",
 };
 
