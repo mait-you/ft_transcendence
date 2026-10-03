@@ -29,7 +29,6 @@ make
 Nginx is the public entry point for the application.
 
 - **HTTP:** `http://localhost:8080` → redirects to HTTPS
-- **HTTPS:** `https://localhost:8080`
 - **Frontend:** `https://localhost:8443`
 - **Backend API:** `https://localhost:8443/api/`
 
