@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import initials from "initials";
 
 const sizes = {
@@ -20,25 +20,24 @@ const Avatar = ({
 	variant = "primary",
 	className = "",
 }) => {
-	const [imageError, setImageError] = useState(false);
+	const [hasErrorForSrc, setHasErrorForSrc] = useState(null);
 	const currentSize = sizes[size] ?? sizes.md;
 	const currentVariant = variants[variant] ?? variants.primary;
 	const currentFallback = name
 		? initials(name).slice(0, 2).toUpperCase()
 		: "?";
-
-	useEffect(() => setImageError(false), [src]);
+	const isError = hasErrorForSrc === src;
 
 	return (
 		<div
 			className={`flex items-center justify-center overflow-hidden rounded-full border ${currentSize} ${currentVariant} ${className}`}
 		>
-			{src && !imageError ? (
+			{src && !isError ? (
 				<img
 					src={src}
 					alt=""
 					className="size-full object-cover"
-					onError={() => setImageError(true)}
+					onError={() => setHasErrorForSrc(src)}
 				/>
 			) : (
 				<span>{currentFallback}</span>
