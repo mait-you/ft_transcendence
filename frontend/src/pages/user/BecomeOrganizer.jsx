@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { LuSend } from "react-icons/lu";
 
-import { Field, Input, Textarea, Button } from "@/components/ui";
+import { Field, Input, Textarea, Button, Alert } from "@/components/ui";
 
 const BENEFITS = [
 	{
@@ -19,6 +19,7 @@ const BENEFITS = [
 ];
 
 const BecomeOrganizer = () => {
+	const [submitted, setSubmitted] = useState(false);
 	const [formData, setFormData] = useState({
 		organizationName: "",
 		phone: "",
@@ -37,7 +38,7 @@ const BecomeOrganizer = () => {
 
 	const handleSubmit = (event) => {
 		event.preventDefault();
-		console.log(formData);
+		setSubmitted(true);
 	};
 
 	return (
@@ -79,6 +80,16 @@ const BecomeOrganizer = () => {
 							Your application
 						</h2>
 					</div>
+
+					{submitted && (
+						<Alert
+							variant="success"
+							title="Application submitted!"
+							onClose={() => setSubmitted(false)}
+						>
+							Thank you for applying. We will review your application and contact you soon.
+						</Alert>
+					)}
 
 					<div className="grid gap-5 md:grid-cols-2">
 						<Field label="Organization name" required>

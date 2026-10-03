@@ -1,4 +1,4 @@
-import { Badge } from "@/components/ui";
+import { Badge, Alert } from "@/components/ui";
 
 const MyTickets = () => {
 	return (
@@ -13,6 +13,12 @@ const MyTickets = () => {
 				<p className="max-w-md text-sm text-text-secondary md:text-base lg:text-lg">
 					View your upcoming events and manage all the tickets you have purchased.
 				</p>
+
+				<div className="max-w-md px-4">
+					<Alert variant="neutral" title="No tickets booked yet">
+						You haven't booked any tickets yet. Explore upcoming events on the home page to find sessions that interest you.
+					</Alert>
+				</div>
 			</div>
 		</div>
 	);

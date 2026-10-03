@@ -2,13 +2,23 @@ import { useParams } from "react-router-dom";
 import events from "@/data/events";
 import formatDate from "@/utils/formatDate";
 
-import { Avatar, Badge } from "@/components/ui";
+import { Avatar, Badge, Alert } from "@/components/ui";
 
 const EventDetails = () => {
 	const { id } = useParams();
 	const event = events.find((event) => event.id === id);
 
-	if (!event) return <div>Event not found</div>;
+	if (!event) {
+		return (
+			<section className="flex flex-1 items-center justify-center bg-bg-secondary px-4 py-16">
+				<div className="w-full max-w-md">
+					<Alert variant="error" title="Event not found">
+						The event you are looking for does not exist or may have been removed.
+					</Alert>
+				</div>
+			</section>
+		);
+	}
 
 	return (
 		<section className="flex flex-1 bg-bg-secondary px-4 py-10 md:px-8 md:py-16 lg:py-24">
@@ -30,6 +40,10 @@ const EventDetails = () => {
 						<h1 className="mt-3 text-3xl font-bold text-text-primary sm:text-4xl">{event.title}</h1>
 
 						<p className="mt-6 leading-7 text-text-secondary">{event.event_desc}</p>
+
+						<Alert variant="info" className="mt-6">
+							Please arrive 15 minutes before the event starts for check-in and seating.
+						</Alert>
 					</div>
 
 					<div className="grid justify-items-center items-center gap-6 rounded-lg border border-border-default bg-bg-default p-3 sm:grid-cols-3 lg:col-span-2">

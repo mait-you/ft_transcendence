@@ -6,3 +6,4 @@ export { default as Textarea } from "./Form/Textarea";
 export { default as Modal } from "./Modal/Modal";
 export { default as SearchBar } from "./SearchBar/SearchBar";
 export { default as Badge } from "./Badge/Badge";
+export { default as Alert } from "./Alert/Alert";
