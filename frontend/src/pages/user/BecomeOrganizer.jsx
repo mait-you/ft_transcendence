@@ -1,7 +1,15 @@
 import { useState } from "react";
 import { LuSend } from "react-icons/lu";
 
-import { Field, Input, Textarea, Button, Alert } from "@/components/ui";
+import { Field, Input, Textarea, Select, Button, Alert } from "@/components/ui";
+
+const ORGANIZATION_TYPES = [
+	"Company / Corporate",
+	"Community / Club",
+	"Educational Institution",
+	"Non-Profit Organization",
+	"Independent Organizer",
+];
 
 const BENEFITS = [
 	{
@@ -22,6 +30,7 @@ const BecomeOrganizer = () => {
 	const [submitted, setSubmitted] = useState(false);
 	const [formData, setFormData] = useState({
 		organizationName: "",
+		organizationType: "",
 		phone: "",
 		reason: "",
 		experience: "",
@@ -102,16 +111,27 @@ const BecomeOrganizer = () => {
 							/>
 						</Field>
 
-						<Field label="Phone number" required>
-							<Input
-								name="phone"
-								value={formData.phone}
+						<Field label="Organization type" required>
+							<Select
+								name="organizationType"
+								value={formData.organizationType}
 								onChange={handleChange}
-								placeholder="+212 ..."
+								placeholder="Select organization type"
+								options={ORGANIZATION_TYPES}
 								required
 							/>
 						</Field>
 					</div>
+
+					<Field label="Phone number" required>
+						<Input
+							name="phone"
+							value={formData.phone}
+							onChange={handleChange}
+							placeholder="+212 ..."
+							required
+						/>
+					</Field>
 
 					<Field label="Why do you want to become an organizer?" required>
 						<Textarea

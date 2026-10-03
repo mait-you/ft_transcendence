@@ -1,4 +1,3 @@
-import { useFieldControl } from "./Field";
 import { getControlStyles } from "./controlStyles";
 
 const textareaSizes = {
@@ -7,27 +6,30 @@ const textareaSizes = {
 	lg: "min-h-32 px-4 py-3 text-base",
 };
 
-const Textarea = ({ ref, size = "md", className, ...props }) => {
-	const controlProps = useFieldControl(props);
+const Textarea = ({
+	ref,
+	variant = "primary",
+	size = "md",
+	invalid = false,
+	disabled = false,
+	className = "",
+	...props
+}) => {
 	const currentSize = textareaSizes[size] ?? textareaSizes.md;
 
-	const classes = [
-		getControlStyles({
-			invalid: controlProps["aria-invalid"],
-			disabled: props.disabled,
-			focus: "focus",
-		}),
-		currentSize,
-		className,
-	]
-		.filter(Boolean)
-		.join(" ");
+	const controlClasses = getControlStyles({
+		variant,
+		invalid,
+		disabled,
+		focus: "focus",
+	});
 
 	return (
 		<textarea
 			ref={ref}
-			className={`w-full resize-y bg-transparent placeholder:text-text-tertiary outline-none ${classes}`}
-			{...controlProps}
+			disabled={disabled}
+			className={`w-full resize-y bg-transparent placeholder:text-text-tertiary outline-none disabled:cursor-not-allowed ${controlClasses} ${currentSize} ${className}`}
+			{...props}
 		/>
 	);
 };

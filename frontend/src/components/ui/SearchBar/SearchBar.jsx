@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { LuSearch, LuX, LuEraser } from "react-icons/lu";
 
@@ -16,15 +16,17 @@ const searchEvents = (searchTxt) => {
 };
 
 const SearchBar = ({ isOpen, onClose }) => {
+	const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
 	const [searchTxt, setSearchTxt] = useState("");
 
-	const results = useMemo(() => searchEvents(searchTxt), [searchTxt]);
-
-	useEffect(() => {
+	if (prevIsOpen !== isOpen) {
+		setPrevIsOpen(isOpen);
 		if (!isOpen) {
 			setSearchTxt("");
 		}
-	}, [isOpen]);
+	}
+
+	const results = useMemo(() => searchEvents(searchTxt), [searchTxt]);
 
 	return (
 		<Modal

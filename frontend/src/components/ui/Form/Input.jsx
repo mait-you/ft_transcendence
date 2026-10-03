@@ -1,4 +1,3 @@
-import { useFieldControl } from "./Field";
 import { getControlStyles } from "./controlStyles";
 
 const inputSizes = {
@@ -11,37 +10,34 @@ const Input = ({
 	ref,
 	variant = "primary",
 	size = "md",
-	className,
+	invalid = false,
+	disabled = false,
+	className = "",
 	leftIcon,
 	rightIcon,
 	...props
 }) => {
-	const controlProps = useFieldControl(props);
 	const currentSize = inputSizes[size] ?? inputSizes.md;
 
-	const classes = [
-		getControlStyles({
-			variant,
-			invalid: controlProps["aria-invalid"],
-			disabled: props.disabled,
-			focus: "focus-within",
-		}),
-		currentSize,
-		className,
-	]
-		.filter(Boolean)
-		.join(" ");
+	const controlClasses = getControlStyles({
+		variant,
+		invalid,
+		disabled,
+		focus: "focus-within",
+	});
 
 	return (
-		<div className={`flex w-full items-center gap-2 px-3 ${classes}`}>
+		<div className={`flex w-full items-center gap-2 px-3 ${controlClasses} ${currentSize} ${className}`}>
 			{leftIcon}
 			<input
 				ref={ref}
-				className="flex-1 bg-transparent outline-none placeholder:text-text-tertiary"
-				{...controlProps}
+				disabled={disabled}
+				className="flex-1 bg-transparent outline-none placeholder:text-text-tertiary disabled:cursor-not-allowed"
+				{...props}
 			/>
 			{rightIcon}
 		</div>
 	);
 };
+
 export default Input;
