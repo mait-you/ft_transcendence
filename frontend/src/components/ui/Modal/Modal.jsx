@@ -60,12 +60,9 @@ const Modal = ({
 			<div
 				className="absolute inset-0 bg-neutral-900/60 backdrop-blur-xs transition-opacity"
 				onClick={onClose}
-				aria-hidden="true"
 			/>
 
 			<div
-				role="dialog"
-				aria-modal="true"
 				className={`relative w-full ${currentSize} rounded-xl border-thin border-border-default bg-bg-default shadow-lg ${className}`}
 				{...props}
 			>
@@ -76,6 +73,7 @@ const Modal = ({
 	);
 };
 
+// Compound Component (compound component = several related components)
 Modal.Header = ModalHeader;
 Modal.Body = ModalBody;
 Modal.Footer = ModalFooter;

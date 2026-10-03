@@ -7,11 +7,9 @@ const inputSizes = {
 };
 
 const Input = ({
-	ref,
 	variant = "primary",
 	size = "md",
 	invalid = false,
-	error = false,
 	disabled = false,
 	className = "",
 	leftIcon,
@@ -22,9 +20,9 @@ const Input = ({
 
 	const controlClasses = getControlStyles({
 		variant,
-		invalid: invalid || error,
+		invalid,
 		disabled,
-		focus: "focus-within",
+		focus: "focusWithin",
 	});
 
 	return (
@@ -33,7 +31,6 @@ const Input = ({
 		>
 			{leftIcon}
 			<input
-				ref={ref}
 				disabled={disabled}
 				className="flex-1 bg-transparent outline-none placeholder:text-text-tertiary disabled:cursor-not-allowed"
 				{...props}

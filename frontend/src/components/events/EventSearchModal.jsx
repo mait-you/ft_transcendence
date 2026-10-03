@@ -64,13 +64,13 @@ const EventSearchModal = ({ open, isOpen, onClose, ...props }) => {
 						size="sm"
 						iconOnly
 						onClick={() => setSearchTxt("")}
-						aria-label="Clear search"
+						title="Clear search"
 					>
 						<LuEraser className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />
 					</Button>
 				)}
 
-				<Button variant="secondary" size="sm" iconOnly onClick={onClose} aria-label="Close search">
+				<Button variant="secondary" size="sm" iconOnly onClick={onClose} title="Close search">
 					<LuX className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />
 				</Button>
 			</Modal.Body>

@@ -8,13 +8,11 @@ const selectSizes = {
 };
 
 const Select = ({
-	ref,
 	options,
 	placeholder,
 	variant = "primary",
 	size = "md",
 	invalid = false,
-	error = false,
 	disabled = false,
 	required = false,
 	leftIcon,
@@ -26,9 +24,9 @@ const Select = ({
 
 	const controlClasses = getControlStyles({
 		variant,
-		invalid: invalid || error,
+		invalid,
 		disabled,
-		focus: "focus-within",
+		focus: "focusWithin",
 	});
 
 	return (
@@ -38,7 +36,6 @@ const Select = ({
 			{leftIcon}
 
 			<select
-				ref={ref}
 				disabled={disabled}
 				required={required}
 				className="w-full cursor-pointer appearance-none bg-transparent pr-6 text-text-default outline-none disabled:cursor-not-allowed"

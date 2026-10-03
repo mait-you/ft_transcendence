@@ -47,7 +47,6 @@ const Footer = ({ role = "guest" }) => {
 								key={social.label}
 								href={social.href}
 								target="_blank"
-								aria-label={social.label}
 								title={social.label}
 								className="p-2 text-icon-secondary transition-colors hover:text-icon-primary"
 							>

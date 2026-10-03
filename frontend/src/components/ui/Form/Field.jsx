@@ -1,6 +1,6 @@
-const Field = ({ children, label, hint, error, required, className = "" }) => {
+const Field = ({ children, label, hint, error, required, className = "", ...props }) => {
 	return (
-		<div className={`flex flex-col gap-1.5 ${className}`}>
+		<div className={`flex flex-col gap-1.5 ${className}`} {...props}>
 			{label && (
 				<label className="text-sm font-medium text-text-default">
 					{label}

@@ -54,7 +54,7 @@ const Navbar = ({ role = "guest" }) => {
 						size="sm"
 						iconOnly
 						onClick={() => setIsMenuOpen((open) => !open)}
-						aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+						title={isMenuOpen ? "Close menu" : "Open menu"}
 						className="sm:hidden"
 					>
 						{isMenuOpen ? (

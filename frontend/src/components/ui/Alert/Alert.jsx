@@ -1,4 +1,5 @@
 import { LuInfo, LuCircleCheck, LuTriangleAlert, LuCircleAlert, LuX } from "react-icons/lu";
+import Button from "../Button/Button";
 
 const variants = {
 	info: {
@@ -45,7 +46,6 @@ const Alert = ({
 
 	return (
 		<div
-			role="alert"
 			className={`flex items-start gap-3 rounded-lg border-thin p-4 ${current.container} ${className}`}
 			{...props}
 		>
@@ -65,14 +65,16 @@ const Alert = ({
 			</div>
 
 			{onClose && (
-				<button
-					type="button"
+				<Button
+					variant="secondary"
+					size="sm"
+					iconOnly
 					onClick={onClose}
-					aria-label="Dismiss alert"
-					className="shrink-0 rounded-md p-1 opacity-70 transition hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-primary cursor-pointer"
+					title="Dismiss alert"
+					className="shrink-0 opacity-70 hover:opacity-100"
 				>
 					<LuX className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />
-				</button>
+				</Button>
 			)}
 		</div>
 	);

@@ -222,7 +222,7 @@ const DesignSystemPreview = () => {
 							<Button rightIcon={<LuCheck className="size-icon-sm" />}>Saved</Button>
 							<Button loading>Loading</Button>
 							<Button disabled>Disabled</Button>
-							<Button variant="outline" iconOnly size="sm" aria-label="Delete">
+							<Button variant="outline" iconOnly size="sm" title="Delete">
 								<LuTrash2 className="size-icon-sm" />
 							</Button>
 						</div>

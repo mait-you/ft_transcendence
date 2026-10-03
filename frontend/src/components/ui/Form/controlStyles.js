@@ -1,58 +1,46 @@
-const controlBaseStyles = ["rounded-md", "bg-bg-default", "transition-colors"];
+const controlBaseStyles = "rounded-md bg-bg-default transition-colors";
 
 const controlVariantStyles = {
-	primary: ["border-thin", "border-border-default"],
-	secondary: ["border-0", "bg-bg-secondary"],
+	primary: "border-thin border-border-default",
+	secondary: "border-0 bg-bg-secondary",
 };
 
 const controlFocusStyles = {
-	"focus-within": [
-		"focus-within:border-border-primary",
-		"focus-within:ring-2",
-		"focus-within:ring-border-primary/20",
-	],
-	focus: ["focus:border-border-primary", "focus:ring-2", "focus:ring-border-primary/20"],
+	focusWithin:
+		"focus-within:border-border-primary focus-within:ring-2 focus-within:ring-border-primary/20",
+	focus: "focus:border-border-primary focus:ring-2 focus:ring-border-primary/20",
 };
 
 const controlErrorStyles = {
-	"focus-within": [
-		"focus-within:border-border-error",
-		"focus-within:ring-2",
-		"focus-within:ring-border-error/20",
-	],
-	focus: ["focus:border-border-error", "focus:ring-2", "focus:ring-border-error/20"],
+	focusWithin:
+		"focus-within:border-border-error focus-within:ring-2 focus-within:ring-border-error/20",
+	focus: "focus:border-border-error focus:ring-2 focus:ring-border-error/20",
 };
 
-const controlDisabledStyles = [
-	"bg-bg-disabled",
-	"border-border-disabled",
-	"text-text-disabled",
-	"cursor-not-allowed",
-];
+const controlDisabledStyles =
+	"bg-bg-disabled border-border-disabled text-text-disabled cursor-not-allowed";
 
 const getControlStyles = ({
 	variant = "primary",
 	invalid = false,
-	error = false,
 	disabled = false,
-	focus = "focus-within",
+	focus = "focusWithin",
 } = {}) => {
 	const currentVariant = controlVariantStyles[variant] ?? controlVariantStyles.primary;
-	const isInvalid = Boolean(invalid || error);
 
 	if (disabled) {
-		return [...controlBaseStyles, ...currentVariant, ...controlDisabledStyles].join(" ");
+		return `${controlBaseStyles} ${currentVariant} ${controlDisabledStyles}`;
 	}
 
 	if (variant === "secondary") {
-		return [...controlBaseStyles, ...currentVariant].join(" ");
+		return `${controlBaseStyles} ${currentVariant}`;
 	}
 
-	const stateStyles = isInvalid
-		? ["border-border-error", ...controlErrorStyles[focus]]
-		: ["hover:border-border-secondary", ...controlFocusStyles[focus]];
+	const stateStyles = invalid
+		? `border-border-error ${controlErrorStyles[focus]}`
+		: `hover:border-border-secondary ${controlFocusStyles[focus]}`;
 
-	return [...controlBaseStyles, ...currentVariant, ...stateStyles].join(" ");
+	return `${controlBaseStyles} ${currentVariant} ${stateStyles}`;
 };
 
 export { getControlStyles };

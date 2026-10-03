@@ -106,8 +106,8 @@ import { LuPlus, LuArrowRight } from "react-icons/lu";
   Add Ticket
 </Button>
 
-// Icon-Only Button (Accessible)
-<Button variant="outline" size="sm" iconOnly aria-label="Next page">
+// Icon-Only Button
+<Button variant="outline" size="sm" iconOnly title="Next page">
   <LuArrowRight className="size-icon-sm" />
 </Button>
 ```
@@ -345,24 +345,25 @@ Wraps form controls to provide consistent layout, label, required indicator, hel
 - `required` (`boolean`): Adds a red `*` indicator.
 - `hint` (`string`): Helper description displayed below the input.
 - `error` (`string`): Error message displayed in danger text below the input.
+- `...props`: Forwarded to the container `<div>` (e.g. `data-testid`, `id`).
 
 #### `<Input>`
 - `variant` (`'primary' | 'secondary'`): Default is `'primary'` (bordered). `'secondary'` has no border and subtle background.
 - `size` (`'sm' | 'md' | 'lg'`): Height and padding (sm: 32px, md: 40px, lg: 48px). Default is `'md'`.
-- `invalid` / `error` (`boolean`): Highlights border and focus ring in error color.
+- `invalid` (`boolean`): Highlights border and focus ring in error color.
 - `disabled` (`boolean`): Applies disabled styling and prevents interaction.
 - `leftIcon` / `rightIcon` (`ReactNode`): Decorative or action icons.
-- All native HTML `<input>` props (`placeholder`, `type`, `value`, `onChange`, `autoFocus`, `ref`, etc.).
+- All native HTML `<input>` props (`placeholder`, `type`, `value`, `onChange`, `autoFocus`, etc.).
 
 #### `<Select>`
 - `options` (`Array<string | { value: string, label: string, disabled?: boolean }>`): Dropdown options list.
 - `placeholder` (`string`): First disabled placeholder option.
-- `variant`, `size`, `invalid` / `error`, `disabled`, `required`, `leftIcon`.
+- `variant`, `size`, `invalid`, `disabled`, `required`, `leftIcon`.
 - Or pass custom `<option>` elements as `children`.
 
 #### `<Textarea>`
-- `variant`, `size` (`sm` = min-h-20, `md` = min-h-24, `lg` = min-h-32), `invalid` / `error`, `disabled`.
-- All native HTML `<textarea>` props (`rows`, `value`, `onChange`, `ref`, etc.).
+- `variant`, `size` (`sm` = min-h-20, `md` = min-h-24, `lg` = min-h-32), `invalid`, `disabled`.
+- All native HTML `<textarea>` props (`rows`, `value`, `onChange`, etc.).
 
 ---
 

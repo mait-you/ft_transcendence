@@ -3,15 +3,7 @@
 @plugin "tailwind-scrollbar-hide";
 
 @theme {
-	/* ============================================================
-		BASE PALETTE
-		Raw color values. Never use them directly in components —
-		always go through the semantic tokens below (bg-*, text-*,
-		icon-*, border-*). Tailwind still turns these into classes
-		too (e.g. bg-primary-500, text-danger-900) — just don't
-		reach for them in your components.
-	============================================================ */
-
+	/* == Primitive tokens (primitive tokens = what the value is)== */
 	/* Neutral */
 	--color-neutral-900: #0f172a;
 	--color-neutral-800: #192334;
@@ -70,6 +62,7 @@
 	--color-danger-100: #fbd6d6;
 	--color-danger-050: #fcf6f8;
 
+	/* == Semantic tokens (semantic tokens = what the value does) == */
 	/* ============================================================
 		BACKGROUND TOKENS
 	============================================================ */

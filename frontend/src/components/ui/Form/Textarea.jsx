@@ -7,11 +7,9 @@ const textareaSizes = {
 };
 
 const Textarea = ({
-	ref,
 	variant = "primary",
 	size = "md",
 	invalid = false,
-	error = false,
 	disabled = false,
 	className = "",
 	...props
@@ -20,14 +18,13 @@ const Textarea = ({
 
 	const controlClasses = getControlStyles({
 		variant,
-		invalid: invalid || error,
+		invalid,
 		disabled,
 		focus: "focus",
 	});
 
 	return (
 		<textarea
-			ref={ref}
 			disabled={disabled}
 			className={`w-full resize-y bg-transparent placeholder:text-text-tertiary outline-none disabled:cursor-not-allowed ${controlClasses} ${currentSize} ${className}`}
 			{...props}

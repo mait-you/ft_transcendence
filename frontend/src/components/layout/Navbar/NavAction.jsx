@@ -47,7 +47,6 @@ const NavAction = ({ item, mobile = false, onClick }) => {
 			size="md"
 			iconOnly={!mobile}
 			onClick={onClick}
-			aria-label={item.label}
 			title={item.label}
 			className={mobile ? "w-full justify-start" : "rounded-full"}
 		>
