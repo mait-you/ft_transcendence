@@ -27,6 +27,7 @@ const Button = ({
 		<button
 			type={type}
 			disabled={isDisabled}
+			aria-disabled={isDisabled || undefined}
 			className={`${baseClasses} ${currentVariant} ${currentSize} ${className}`}
 			onClick={onClick}
 			{...props}
@@ -43,9 +44,7 @@ const Button = ({
 				)}
 			</span>
 
-			{loading && (
-				<LuLoader className="animate-spin size-icon-sm ml-1" aria-hidden="true" />
-			)}
+			{loading && <LuLoader className="animate-spin size-icon-sm ml-1" aria-hidden="true" />}
 		</button>
 	);
 };
