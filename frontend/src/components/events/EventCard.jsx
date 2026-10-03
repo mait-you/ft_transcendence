@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui";
+import { Button, Badge } from "@/components/ui";
 import formatDate from "@/utils/formatDate";
 import { Link } from "react-router-dom";
 
@@ -14,7 +14,17 @@ const EventCard = ({ event }) => {
 			/>
 
 			<div className="flex flex-col gap-3 p-4">
-				<span className="text-sm text-text-secondary">{event.categorie_name}</span>
+				<div className="flex items-center justify-between">
+					<Badge variant="secondary" size="sm">
+						{event.categorie_name}
+					</Badge>
+
+					{Number(event.price) === 0 && (
+						<Badge variant="success" size="sm">
+							Free
+						</Badge>
+					)}
+				</div>
 
 				<h3 className="text-lg font-semibold text-text-primary">{event.title}</h3>
 

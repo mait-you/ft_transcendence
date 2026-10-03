@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom";
 import events from "@/data/events";
 import formatDate from "@/utils/formatDate";
 
-import { Avatar } from "@/components/ui";
+import { Avatar, Badge } from "@/components/ui";
 
 const EventDetails = () => {
 	const { id } = useParams();
@@ -23,7 +23,9 @@ const EventDetails = () => {
 
 				<div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-3 lg:grid-rows-2">
 					<div className="lg:col-span-2">
-						<p className="text-sm font-medium text-text-secondary">{event.categorie_name}</p>
+						<div className="flex items-center gap-3">
+							<Badge variant="secondary">{event.categorie_name}</Badge>
+						</div>
 
 						<h1 className="mt-3 text-3xl font-bold text-text-primary sm:text-4xl">{event.title}</h1>
 
@@ -44,7 +46,13 @@ const EventDetails = () => {
 						<div>
 							<p className="text-sm text-text-secondary">Price</p>
 							<p className="mt-2 font-medium text-text-primary">
-								{Number(event.price) === 0 ? "Free" : `$${event.price}`}
+								{Number(event.price) === 0 ? (
+									<Badge variant="success" size="sm">
+										Free
+									</Badge>
+								) : (
+									`$${event.price}`
+								)}
 							</p>
 						</div>
 					</div>
