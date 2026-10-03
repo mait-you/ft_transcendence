@@ -29,7 +29,6 @@ const variantClasses = {
 	link: "text-text-primary hover:underline active:opacity-80 aria-disabled:no-underline aria-disabled:text-text-disabled",
 };
 
-// Standardize with other components that use "error" for danger variant
 variantClasses.error = variantClasses.danger;
 
 export { baseClasses, sizeClasses, iconOnlySizeClasses, variantClasses };

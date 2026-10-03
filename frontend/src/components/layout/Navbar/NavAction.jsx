@@ -6,34 +6,38 @@ const NavAction = ({ item, mobile = false, onClick }) => {
 
 	if (item.id === "profile") {
 		return (
-			<Button
-				as={Link}
+			<Link
 				to={item.to}
 				onClick={onClick}
-				variant="secondary"
-				size={mobile ? "md" : "sm"}
-				iconOnly={!mobile}
-				className={mobile ? "w-full justify-start" : "rounded-full ml-2"}
+				className={`inline-flex items-center rounded-full text-text-secondary transition-colors hover:bg-bg-tertiary ${
+					mobile ? "w-full gap-2 p-2 justify-start rounded-md text-base" : "ml-2 p-1"
+				}`}
 			>
 				<Avatar name="Mohamed Ait Youssef" src="https://i.pravatar.cc/?img=12" size="sm" />
 				{mobile && item.label}
-			</Button>
+			</Link>
 		);
 	}
 
 	if (item.type === "link") {
+		const isPrimary = item.variant === "primary";
+		const variantClasses = isPrimary
+			? "bg-bg-primary text-text-on-primary hover:bg-bg-primary-hover active:opacity-90"
+			: "border-thin border-border-primary text-text-primary hover:bg-bg-primary-subdued active:opacity-90";
+
+		const sizeClasses = mobile ? "h-10 px-4 text-base w-full" : "h-8 px-3 text-sm";
+
 		return (
-			<Button
-				as={Link}
+			<Link
 				to={item.to}
 				onClick={onClick}
-				variant={item.variant === "primary" ? "primary" : "outline"}
-				size={mobile ? "md" : "sm"}
-				className={mobile ? "w-full" : ""}
+				className={`relative inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors ${variantClasses} ${sizeClasses}`}
 			>
-				{Icon && <Icon className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />}
+				{Icon && (
+					<Icon className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />
+				)}
 				{item.label}
-			</Button>
+			</Link>
 		);
 	}
 

@@ -1,6 +1,6 @@
-import { Button, Badge } from "@/components/ui";
-import formatDate from "@/utils/formatDate";
 import { Link } from "react-router-dom";
+import { Badge } from "@/components/ui";
+import formatDate from "@/utils/formatDate";
 
 const EventCard = ({ event }) => {
 	return (
@@ -37,9 +37,12 @@ const EventCard = ({ event }) => {
 						{Number(event.price) === 0 ? "Free" : `$${event.price}`}
 					</p>
 
-					<Button as={Link} to={`/events/${event.id}`} size="sm">
+					<Link
+						to={`/events/${event.id}`}
+						className="inline-flex h-8 items-center justify-center rounded-md bg-bg-primary px-3 text-sm font-medium text-text-on-primary transition-colors hover:bg-bg-primary-hover"
+					>
 						View Event
-					</Button>
+					</Link>
 				</div>
 			</div>
 		</article>

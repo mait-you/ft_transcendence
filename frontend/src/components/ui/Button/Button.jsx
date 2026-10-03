@@ -2,7 +2,6 @@ import { LuLoader } from "react-icons/lu";
 import { baseClasses, sizeClasses, iconOnlySizeClasses, variantClasses } from "./buttonStyles";
 
 const Button = ({
-	as: Component = "button",
 	children,
 	variant = "primary",
 	size = "md",
@@ -11,12 +10,11 @@ const Button = ({
 	rightIcon,
 	iconOnly = false,
 	disabled = false,
-	type,
+	type = "button",
 	className = "",
 	onClick,
 	...props
 }) => {
-	const isButton = Component === "button";
 	const isDisabled = loading || disabled;
 
 	const currentSize = iconOnly
@@ -25,24 +23,12 @@ const Button = ({
 
 	const currentVariant = variantClasses[variant] ?? variantClasses.primary;
 
-	const handleClick = (event) => {
-		if (isDisabled) {
-			event.preventDefault();
-			return;
-		}
-
-		onClick?.(event);
-	};
-
 	return (
-		<Component
-			type={isButton ? (type ?? "button") : type}
+		<button
+			type={type}
+			disabled={isDisabled}
 			className={`${baseClasses} ${currentVariant} ${currentSize} ${className}`}
-			disabled={isButton ? isDisabled : undefined}
-			aria-disabled={isDisabled || undefined}
-			aria-busy={loading}
-			tabIndex={!isButton && isDisabled ? -1 : undefined}
-			onClick={handleClick}
+			onClick={onClick}
 			{...props}
 		>
 			<span className="inline-flex items-center justify-center gap-2">
@@ -57,8 +43,10 @@ const Button = ({
 				)}
 			</span>
 
-			{loading && <LuLoader className="animate-spin" aria-hidden="true" />}
-		</Component>
+			{loading && (
+				<LuLoader className="animate-spin size-icon-sm ml-1" aria-hidden="true" />
+			)}
+		</button>
 	);
 };
 
