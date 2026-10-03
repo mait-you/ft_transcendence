@@ -4,15 +4,17 @@ import ROUTES from "./constants/routes";
 
 import MainLayout from "@/components/layout/MainLayout";
 
-import Home from "@/pages/Home";
-import Profile from "@/pages/user/Profile";
-import MyTickets from "@/pages/user/MyTickets";
-import BecomeOrganizer from "@/pages/user/BecomeOrganizer";
-import AdminDashboard from "@/pages/admin/AdminDashboard";
-import Dashboard from "@/pages/organizer/Dashboard";
-import EventDetails from "@/pages/events/EventDetails";
-import DesignSystemPreview from "@/pages/DesignSystemPreview";
-import NotFound from "@/pages/errors/NotFound";
+import {
+	Home,
+	Profile,
+	MyTickets,
+	BecomeOrganizer,
+	AdminDashboard,
+	Dashboard,
+	EventDetails,
+	DesignSystemPreview,
+	NotFound,
+} from "@/pages";
 
 const App = () => {
 	return (

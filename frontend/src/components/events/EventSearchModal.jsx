@@ -15,7 +15,7 @@ const searchEvents = (searchTxt) => {
 	return Events.filter((event) => event.title.toLowerCase().includes(normalized));
 };
 
-const SearchBar = ({ open, isOpen, onClose, ...props }) => {
+const EventSearchModal = ({ open, isOpen, onClose, ...props }) => {
 	const effectiveOpen = Boolean(open ?? isOpen);
 	const [prevOpen, setPrevOpen] = useState(effectiveOpen);
 	const [searchTxt, setSearchTxt] = useState("");
@@ -100,4 +100,4 @@ const SearchBar = ({ open, isOpen, onClose, ...props }) => {
 	);
 };
 
-export default SearchBar;
+export default EventSearchModal;

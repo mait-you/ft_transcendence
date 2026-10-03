@@ -37,7 +37,9 @@ const DesignSystemPreview = () => {
 						<Badge variant="primary" size="md">
 							Internal Tool
 						</Badge>
-						<span className="text-xs font-mono text-text-tertiary">/design-system  (7itach hadi temp page generatha kamlha b AI :) )</span>
+						<span className="text-xs font-mono text-text-tertiary">
+							/design-system (7itach hadi temp page generatha kamlha b AI :) )
+						</span>
 					</div>
 
 					<h1 className="font-display text-3xl font-bold tracking-tight text-text-default md:text-5xl">

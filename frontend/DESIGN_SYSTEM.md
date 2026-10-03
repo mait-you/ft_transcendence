@@ -370,7 +370,7 @@ Wraps form controls to provide consistent layout, label, required indicator, hel
 
 | ✅ DO | ❌ DON'T |
 |---|---|
-| Import UI components from `@/components/ui`. | Don't import from internal subfolders (e.g. `@/components/ui/Button/Button`). |
+| Import UI components from `@/components/ui`. | Don't import from internal files (e.g. `@/components/ui/Button`). |
 | Use `bg-bg-primary`, `bg-bg-secondary`, `bg-bg-default`. | Don't use `bg-white`, `bg-gray-100`, or arbitrary hex codes. |
 | Use `text-text-default`, `text-text-secondary`, `text-text-primary`. | Don't use `text-black` or `text-slate-900`. |
 | Use `border-thin border-border-default`. | Don't use generic `border border-gray-200`. |
