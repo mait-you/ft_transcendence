@@ -15,18 +15,21 @@ const iconOnlySizeClasses = {
 
 const variantClasses = {
 	primary:
-		"bg-bg-primary text-text-on-primary hover:bg-bg-primary-hover active:bg-bg-primary-active aria-disabled:bg-bg-primary-disable aria-disabled:text-text-disabled",
+		"bg-bg-primary text-text-on-primary hover:bg-bg-primary-hover active:opacity-90 aria-disabled:bg-bg-primary-disable aria-disabled:text-text-disabled",
 
 	secondary:
-		"text-text-secondary hover:bg-bg-secondary-hover active:bg-bg-secondary-active aria-disabled:bg-bg-disabled aria-disabled:text-text-disabled aria-disabled:border-border-disabled",
+		"text-text-secondary hover:bg-bg-tertiary active:opacity-90 aria-disabled:bg-bg-disabled aria-disabled:text-text-disabled aria-disabled:border-border-disabled",
 
 	outline:
-		"border border-border-primary text-text-primary hover:bg-bg-primary-subdued active:bg-bg-primary-subdued-hover aria-disabled:bg-transparent aria-disabled:border-border-disabled aria-disabled:text-text-disabled",
+		"border-thin border-border-primary text-text-primary hover:bg-bg-primary-subdued active:opacity-90 aria-disabled:bg-transparent aria-disabled:border-border-disabled aria-disabled:text-text-disabled",
 
 	danger:
-		"bg-bg-error text-text-on-primary hover:bg-bg-error-hover active:bg-bg-error-active aria-disabled:bg-bg-disabled aria-disabled:text-text-disabled",
+		"bg-bg-error text-text-on-primary hover:opacity-90 active:opacity-80 aria-disabled:bg-bg-disabled aria-disabled:text-text-disabled",
 
 	link: "text-text-primary hover:underline active:opacity-80 aria-disabled:no-underline aria-disabled:text-text-disabled",
 };
+
+// Standardize with other components that use "error" for danger variant
+variantClasses.error = variantClasses.danger;
 
 export { baseClasses, sizeClasses, iconOnlySizeClasses, variantClasses };

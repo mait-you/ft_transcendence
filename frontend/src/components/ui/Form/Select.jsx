@@ -14,6 +14,7 @@ const Select = ({
 	variant = "primary",
 	size = "md",
 	invalid = false,
+	error = false,
 	disabled = false,
 	required = false,
 	leftIcon,
@@ -25,13 +26,15 @@ const Select = ({
 
 	const controlClasses = getControlStyles({
 		variant,
-		invalid,
+		invalid: invalid || error,
 		disabled,
 		focus: "focus-within",
 	});
 
 	return (
-		<div className={`relative flex w-full items-center gap-2 px-3 ${controlClasses} ${currentSize} ${className}`}>
+		<div
+			className={`relative flex w-full items-center gap-2 px-3 ${controlClasses} ${currentSize} ${className}`}
+		>
 			{leftIcon}
 
 			<select
@@ -63,7 +66,7 @@ const Select = ({
 									{label}
 								</option>
 							);
-					  })
+						})
 					: children}
 			</select>
 

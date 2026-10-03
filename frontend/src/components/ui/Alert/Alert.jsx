@@ -1,10 +1,4 @@
-import {
-	LuInfo,
-	LuCircleCheck,
-	LuTriangleAlert,
-	LuCircleAlert,
-	LuX,
-} from "react-icons/lu";
+import { LuInfo, LuCircleCheck, LuTriangleAlert, LuCircleAlert, LuX } from "react-icons/lu";
 
 const variants = {
 	info: {
@@ -35,6 +29,7 @@ const variants = {
 };
 
 variants.primary = variants.info;
+variants.danger = variants.error;
 
 const Alert = ({
 	children,
@@ -57,10 +52,7 @@ const Alert = ({
 			{icon && (
 				<span className={`shrink-0 mt-0.5 ${current.iconColor}`}>
 					{typeof icon === "boolean" ? (
-						<VariantIcon
-							className="size-icon-md"
-							strokeWidth="var(--icon-stroke-width)"
-						/>
+						<VariantIcon className="size-icon-md" strokeWidth="var(--icon-stroke-width)" />
 					) : (
 						icon
 					)}

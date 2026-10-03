@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { Button, Avatar } from "@/components/ui";
 
-const NavigationAction = ({ item, mobile = false, onClick }) => {
+const NavAction = ({ item, mobile = false, onClick }) => {
 	const Icon = item.icon;
 
-	if (item.id === "profile")
+	if (item.id === "profile") {
 		return (
 			<Button
 				as={Link}
@@ -19,8 +19,9 @@ const NavigationAction = ({ item, mobile = false, onClick }) => {
 				{mobile && item.label}
 			</Button>
 		);
+	}
 
-	if (item.type === "link")
+	if (item.type === "link") {
 		return (
 			<Button
 				as={Link}
@@ -30,10 +31,11 @@ const NavigationAction = ({ item, mobile = false, onClick }) => {
 				size={mobile ? "md" : "sm"}
 				className={mobile ? "w-full" : ""}
 			>
-				{Icon && <Icon size={16} />}
+				{Icon && <Icon className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />}
 				{item.label}
 			</Button>
 		);
+	}
 
 	return (
 		<Button
@@ -45,10 +47,13 @@ const NavigationAction = ({ item, mobile = false, onClick }) => {
 			title={item.label}
 			className={mobile ? "w-full justify-start" : "rounded-full"}
 		>
-			<Icon size={mobile ? 18 : 20} />
+			<Icon
+				className={mobile ? "size-icon-sm" : "size-icon-md"}
+				strokeWidth="var(--icon-stroke-width)"
+			/>
 			{mobile && item.label}
 		</Button>
 	);
 };
 
-export default NavigationAction;
+export default NavAction;

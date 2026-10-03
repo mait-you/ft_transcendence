@@ -9,36 +9,65 @@ const modalSizes = {
 	xl: "max-w-xl",
 };
 
-const modalPosistion = {
+const modalPositions = {
 	center: "items-center justify-center",
 	topCenter: "items-start justify-center",
 };
 
-const ModalHeader = ({ className = "p-2", children }) => {
-	return <div className={className}>{children}</div>;
+const ModalHeader = ({ className = "p-4", children, ...props }) => {
+	return (
+		<div className={className} {...props}>
+			{children}
+		</div>
+	);
 };
 
-const ModalBody = ({ className = "p-2", children }) => {
-	return <div className={className}>{children}</div>;
+const ModalBody = ({ className = "p-4", children, ...props }) => {
+	return (
+		<div className={className} {...props}>
+			{children}
+		</div>
+	);
 };
 
-const ModalFooter = ({ className = "p-2 flex justify-end", children }) => {
-	return <div className={className}>{children}</div>;
+const ModalFooter = ({ className = "p-4 flex justify-end", children, ...props }) => {
+	return (
+		<div className={className} {...props}>
+			{children}
+		</div>
+	);
 };
 
-const Modal = ({ open, onClose, size = "md", className = "", position = "center", children }) => {
+const Modal = ({
+	open,
+	isOpen,
+	onClose,
+	size = "md",
+	position = "center",
+	className = "",
+	children,
+	...props
+}) => {
+	const isModalOpen = Boolean(open ?? isOpen);
 	const currentSize = modalSizes[size] ?? modalSizes.md;
-	const currentPosistion = modalPosistion[position] ?? modalPosistion.center;
+	const currentPosition = modalPositions[position] ?? modalPositions.center;
 
-	useEscapeKey(open, onClose);
-	if (!open) return null;
+	useEscapeKey(isModalOpen, onClose);
+	if (!isModalOpen) return null;
 
 	return createPortal(
-		<div className={`fixed inset-x-0 top-14 bottom-0 z-50 p-4 flex ${currentPosistion}`}>
-			<div className="absolute inset-0 bg-black/50" onClick={onClose} />
+		<div className={`fixed inset-x-0 top-14 bottom-0 z-50 flex p-4 ${currentPosition}`}>
+			<div
+				className="absolute inset-0 bg-neutral-900/60 backdrop-blur-xs transition-opacity"
+				onClick={onClose}
+				aria-hidden="true"
+			/>
 
 			<div
-				className={`relative w-full ${currentSize} rounded-lg border border-border-default bg-bg-default shadow-lg ${className}`}
+				role="dialog"
+				aria-modal="true"
+				className={`relative w-full ${currentSize} rounded-xl border-thin border-border-default bg-bg-default shadow-lg ${className}`}
+				{...props}
 			>
 				{children}
 			</div>

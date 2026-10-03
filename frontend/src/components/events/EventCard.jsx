@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 
 const EventCard = ({ event }) => {
 	return (
-		<article className="overflow-hidden rounded-lg border border-border-default bg-bg-default shadow-xl">
+		<article className="overflow-hidden rounded-lg border-thin border-border-default bg-bg-default shadow-xl">
 			<img
 				src={event.cover_image}
 				alt={event.title}

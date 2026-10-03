@@ -15,13 +15,14 @@ const searchEvents = (searchTxt) => {
 	return Events.filter((event) => event.title.toLowerCase().includes(normalized));
 };
 
-const SearchBar = ({ isOpen, onClose }) => {
-	const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
+const SearchBar = ({ open, isOpen, onClose, ...props }) => {
+	const effectiveOpen = Boolean(open ?? isOpen);
+	const [prevOpen, setPrevOpen] = useState(effectiveOpen);
 	const [searchTxt, setSearchTxt] = useState("");
 
-	if (prevIsOpen !== isOpen) {
-		setPrevIsOpen(isOpen);
-		if (!isOpen) {
+	if (prevOpen !== effectiveOpen) {
+		setPrevOpen(effectiveOpen);
+		if (!effectiveOpen) {
 			setSearchTxt("");
 		}
 	}
@@ -30,15 +31,17 @@ const SearchBar = ({ isOpen, onClose }) => {
 
 	return (
 		<Modal
-			open={isOpen}
+			open={effectiveOpen}
 			onClose={onClose}
 			size="lg"
 			position="topCenter"
 			className="rounded-xl"
+			{...props}
 		>
 			<Modal.Body
-				className={`flex items-center gap-3 border-border-default px-2 py-2
-					${results.length > 0 && "border-b"}`}
+				className={`flex items-center gap-3 px-3 py-2 ${
+					results.length > 0 ? "border-b-thin border-border-default" : ""
+				}`}
 			>
 				<Input
 					variant="secondary"
@@ -46,7 +49,12 @@ const SearchBar = ({ isOpen, onClose }) => {
 					value={searchTxt}
 					onChange={(event) => setSearchTxt(event.target.value)}
 					placeholder="Search events..."
-					leftIcon={<LuSearch size={18} />}
+					leftIcon={
+						<LuSearch
+							className="size-icon-sm text-icon-secondary"
+							strokeWidth="var(--icon-stroke-width)"
+						/>
+					}
 					autoFocus
 				/>
 
@@ -58,17 +66,17 @@ const SearchBar = ({ isOpen, onClose }) => {
 						onClick={() => setSearchTxt("")}
 						aria-label="Clear search"
 					>
-						<LuEraser size={16} strokeWidth="var(--icon-stroke-width)" />
+						<LuEraser className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />
 					</Button>
 				)}
 
-				<Button variant="secondary" size="md" iconOnly onClick={onClose} aria-label="Close search">
-					<LuX size={20} strokeWidth="var(--icon-stroke-width)" />
+				<Button variant="secondary" size="sm" iconOnly onClick={onClose} aria-label="Close search">
+					<LuX className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />
 				</Button>
 			</Modal.Body>
 
 			{results.length > 0 && (
-				<Modal.Footer className="max-h-80 overflow-y-auto scrollbar-hide p-2">
+				<Modal.Footer className="max-h-80 overflow-y-auto scrollbar-hide p-2 flex-col items-stretch">
 					{results.map((event) => (
 						<Link
 							key={event.id}
@@ -77,7 +85,6 @@ const SearchBar = ({ isOpen, onClose }) => {
 							className="block rounded-md px-4 py-2 transition-colors hover:bg-bg-secondary"
 						>
 							<p className="font-medium text-text-default">{event.title}</p>
-
 							<p className="text-sm text-text-secondary">{formatDate(event.event_date)}</p>
 						</Link>
 					))}

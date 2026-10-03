@@ -51,7 +51,7 @@ const Footer = ({ role = "guest" }) => {
 								title={social.label}
 								className="p-2 text-icon-secondary transition-colors hover:text-icon-primary"
 							>
-								<social.icon size={18} strokeWidth={"var(--icon-stroke-width)"} />
+								<social.icon className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />
 							</a>
 						))}
 					</div>

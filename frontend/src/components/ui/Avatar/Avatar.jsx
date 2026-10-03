@@ -9,33 +9,26 @@ const sizes = {
 };
 
 const variants = {
-	primary: "bg-bg-primary-subdued text-text-primary",
-	secondary: "bg-bg-default text-text-secondary",
+	primary: "bg-bg-primary-subdued text-text-primary border-border-primary/30",
+	secondary: "bg-bg-default text-text-secondary border-border-default",
 };
 
-const Avatar = ({
-	src,
-	name = "",
-	size = "md",
-	variant = "primary",
-	className = "",
-}) => {
+const Avatar = ({ src, name = "", size = "md", variant = "primary", className = "", ...props }) => {
 	const [hasErrorForSrc, setHasErrorForSrc] = useState(null);
 	const currentSize = sizes[size] ?? sizes.md;
 	const currentVariant = variants[variant] ?? variants.primary;
-	const currentFallback = name
-		? initials(name).slice(0, 2).toUpperCase()
-		: "?";
+	const currentFallback = name ? initials(name).slice(0, 2).toUpperCase() : "?";
 	const isError = hasErrorForSrc === src;
 
 	return (
 		<div
-			className={`flex items-center justify-center overflow-hidden rounded-full border ${currentSize} ${currentVariant} ${className}`}
+			className={`flex items-center justify-center overflow-hidden rounded-full border-thin ${currentSize} ${currentVariant} ${className}`}
+			{...props}
 		>
 			{src && !isError ? (
 				<img
 					src={src}
-					alt=""
+					alt={name || "Avatar"}
 					className="size-full object-cover"
 					onError={() => setHasErrorForSrc(src)}
 				/>

@@ -11,6 +11,7 @@ const Textarea = ({
 	variant = "primary",
 	size = "md",
 	invalid = false,
+	error = false,
 	disabled = false,
 	className = "",
 	...props
@@ -19,7 +20,7 @@ const Textarea = ({
 
 	const controlClasses = getControlStyles({
 		variant,
-		invalid,
+		invalid: invalid || error,
 		disabled,
 		focus: "focus",
 	});

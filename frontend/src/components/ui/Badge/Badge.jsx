@@ -1,19 +1,23 @@
 const variants = {
 	primary: "bg-bg-primary-subdued text-text-primary border-transparent",
 	secondary: "bg-bg-tertiary text-text-secondary border-transparent",
+	neutral: "bg-bg-tertiary text-text-secondary border-transparent",
 	success: "bg-bg-success-subdued text-text-success border-transparent",
 	warning: "bg-bg-warning-subdued text-text-warning border-transparent",
 	error: "bg-bg-error-subdued text-text-error border-transparent",
+	danger: "bg-bg-error-subdued text-text-error border-transparent",
 	outline: "bg-transparent text-text-secondary border-border-default",
 };
 
 const dotVariants = {
 	primary: "bg-bg-primary",
-	secondary: "bg-icon-secondary",
+	secondary: "bg-neutral-500",
+	neutral: "bg-neutral-500",
 	success: "bg-bg-success",
 	warning: "bg-bg-warning",
 	error: "bg-bg-error",
-	outline: "bg-icon-secondary",
+	danger: "bg-bg-error",
+	outline: "bg-neutral-500",
 };
 
 const sizes = {

@@ -19,8 +19,7 @@ const Navbar = ({ role = "guest" }) => {
 
 	const closeMenu = () => setIsMenuOpen(false);
 	const handleAction = (id) => {
-		if (id == "search") setIsSearchOpen(true);
-		console.log(`open ${id}`);
+		if (id === "search") setIsSearchOpen(true);
 	};
 
 	return (
@@ -59,9 +58,9 @@ const Navbar = ({ role = "guest" }) => {
 						className="sm:hidden"
 					>
 						{isMenuOpen ? (
-							<LuX size={20} strokeWidth="var(--icon-stroke-width)" />
+							<LuX className="size-icon-md" strokeWidth="var(--icon-stroke-width)" />
 						) : (
-							<LuMenu size={20} strokeWidth="var(--icon-stroke-width)" />
+							<LuMenu className="size-icon-md" strokeWidth="var(--icon-stroke-width)" />
 						)}
 					</Button>
 				</div>

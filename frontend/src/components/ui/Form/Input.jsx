@@ -11,6 +11,7 @@ const Input = ({
 	variant = "primary",
 	size = "md",
 	invalid = false,
+	error = false,
 	disabled = false,
 	className = "",
 	leftIcon,
@@ -21,13 +22,15 @@ const Input = ({
 
 	const controlClasses = getControlStyles({
 		variant,
-		invalid,
+		invalid: invalid || error,
 		disabled,
 		focus: "focus-within",
 	});
 
 	return (
-		<div className={`flex w-full items-center gap-2 px-3 ${controlClasses} ${currentSize} ${className}`}>
+		<div
+			className={`flex w-full items-center gap-2 px-3 ${controlClasses} ${currentSize} ${className}`}
+		>
 			{leftIcon}
 			<input
 				ref={ref}
