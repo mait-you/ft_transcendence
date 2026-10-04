@@ -7,7 +7,6 @@ import {
 	Modal,
 	Field,
 	Input,
-	Select,
 	Textarea,
 } from "@/components/ui";
 import { LuPlus, LuCheck, LuTrash2, LuMail, LuCalendar, LuInfo, LuUser } from "react-icons/lu";
@@ -23,7 +22,6 @@ const DesignSystemPreview = () => {
 	const [formData, setFormData] = useState({
 		name: "",
 		email: "",
-		role: "developer",
 		bio: "",
 	});
 	const [formError, setFormError] = useState(false);
@@ -450,7 +448,7 @@ const DesignSystemPreview = () => {
 				<section className="space-y-6 rounded-xl border-thin border-border-default bg-bg-default p-6 shadow-sm">
 					<div>
 						<h2 className="font-display text-xl font-bold text-text-default">
-							6. Form Suite (Field, Input, Select, Textarea)
+							6. Form Suite (Field, Input, Textarea)
 						</h2>
 						<p className="text-sm text-text-secondary">
 							Simple, predictable form controls without hidden context or confusing ID linking.
@@ -485,18 +483,6 @@ const DesignSystemPreview = () => {
 									invalid={formError}
 									value={formData.email}
 									onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-								/>
-							</Field>
-
-							<Field label="Primary Role" required>
-								<Select
-									value={formData.role}
-									onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-									options={[
-										{ value: "developer", label: "Software Developer" },
-										{ value: "designer", label: "UI/UX Designer" },
-										{ value: "organizer", label: "Event Organizer" },
-									]}
 								/>
 							</Field>
 
@@ -543,14 +529,6 @@ const DesignSystemPreview = () => {
 										<code className="font-mono">rightIcon</code>,{" "}
 										<code className="font-mono">size</code> (sm, md, lg), and{" "}
 										<code className="font-mono">invalid</code> flag.
-									</p>
-								</div>
-
-								<div className="rounded-lg border-thin border-border-default p-3">
-									<h4 className="font-semibold text-text-default">&lt;Select&gt;</h4>
-									<p className="mt-1 text-text-secondary">
-										Styled select dropdown with chevron icon. Supports{" "}
-										<code className="font-mono">options</code> array or child &lt;option&gt; tags.
 									</p>
 								</div>
 

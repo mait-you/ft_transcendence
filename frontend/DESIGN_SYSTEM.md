@@ -12,7 +12,7 @@ Welcome to the **Event Platform Design System**! This guide is for all frontend 
 
 1. **Import from `@/components/ui`**: All reusable UI components are exported from a single location.
    ```jsx
-   import { Button, Input, Select, Textarea, Field, Badge, Alert, Avatar, Modal } from "@/components/ui";
+   import { Button, Input, Textarea, Field, Badge, Alert, Avatar, Modal } from "@/components/ui";
    ```
 2. **Never hardcode arbitrary colors**: Do **not** use `text-white`, `bg-[#123456]`, or raw Tailwind colors like `bg-blue-600`. Always use our semantic tokens (`bg-bg-primary`, `text-text-default`, etc.).
 3. **Never build custom buttons or form controls from scratch**: Use the shared components. They already handle focus rings, active states, disabled logic, and accessibility attributes.
@@ -268,21 +268,18 @@ const [isOpen, setIsOpen] = useState(false);
 
 ## 3. Form System: Simple & Clean
 
-Forms are built using `<Field>` as the label/hint/error wrapper, alongside our styled control components: `<Input>`, `<Select>`, and `<Textarea>`.
+Forms are built using `<Field>` as the label/hint/error wrapper, alongside our styled control components: `<Input>` and `<Textarea>`.
 
 ### Form Example
 
 ```jsx
 import { useState } from "react";
-import { Field, Input, Select, Textarea, Button } from "@/components/ui";
+import { Field, Input, Textarea, Button } from "@/components/ui";
 import { LuMail } from "react-icons/lu";
-
-const CATEGORIES = ["Technology", "Design", "Business", "Education"];
 
 export const MyForm = () => {
   const [formData, setFormData] = useState({
     title: "",
-    category: "",
     email: "",
     bio: "",
   });
@@ -295,17 +292,6 @@ export const MyForm = () => {
           placeholder="e.g. Annual Tech Summit"
           value={formData.title}
           onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-          required
-        />
-      </Field>
-
-      {/* Select Dropdown */}
-      <Field label="Category" required>
-        <Select
-          placeholder="Select a category"
-          options={CATEGORIES}
-          value={formData.category}
-          onChange={(e) => setFormData({ ...formData, category: e.target.value })}
           required
         />
       </Field>
@@ -355,12 +341,6 @@ Wraps form controls to provide consistent layout, label, required indicator, hel
 - `leftIcon` / `rightIcon` (`ReactNode`): Decorative or action icons.
 - All native HTML `<input>` props (`placeholder`, `type`, `value`, `onChange`, `autoFocus`, etc.).
 
-#### `<Select>`
-- `options` (`Array<string | { value: string, label: string, disabled?: boolean }>`): Dropdown options list.
-- `placeholder` (`string`): First disabled placeholder option.
-- `variant`, `size`, `invalid`, `disabled`, `required`, `leftIcon`.
-- Or pass custom `<option>` elements as `children`.
-
 #### `<Textarea>`
 - `variant`, `size` (`sm` = min-h-20, `md` = min-h-24, `lg` = min-h-32), `invalid`, `disabled`.
 - All native HTML `<textarea>` props (`rows`, `value`, `onChange`, etc.).
@@ -376,5 +356,5 @@ Wraps form controls to provide consistent layout, label, required indicator, hel
 | Use `text-text-default`, `text-text-secondary`, `text-text-primary`. | Don't use `text-black` or `text-slate-900`. |
 | Use `border-thin border-border-default`. | Don't use generic `border border-gray-200`. |
 | Use `size-icon-sm` (16px) or `size-icon-md` (20px). | Don't pass arbitrary pixel numbers like `size={18}` or `w-5 h-5`. |
-| Compose forms with `<Field>` + `<Input>` / `<Select>` / `<Textarea>`. | Don't manually build `<label>` tags with custom margins. |
+| Compose forms with `<Field>` + `<Input>` / `<Textarea>`. | Don't manually build `<label>` tags with custom margins. |
 | Use `<Link className="...">` for navigation, and `<Button>` for actions. | Never wrap a `<Button>` inside a `<Link>`, or put a `<Link>` inside a `<Button>`. |

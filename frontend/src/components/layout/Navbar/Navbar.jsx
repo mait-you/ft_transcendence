@@ -5,7 +5,8 @@ import { LuMenu, LuX } from "react-icons/lu";
 import NavLink from "./NavLink";
 import NavAction from "./NavAction";
 
-import { SearchBar, Button } from "@/components/ui";
+import { Button } from "@/components/ui";
+import EventSearchModal from "@/components/events/EventSearchModal";
 
 import { ROUTES } from "@/data";
 import { navigationLinks, navigationActions } from "./navbarConfig";
@@ -89,7 +90,7 @@ const Navbar = ({ role = "guest" }) => {
 					</div>
 				)}
 			</nav>
-			<SearchBar isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+			<EventSearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
 		</>
 	);
 };
