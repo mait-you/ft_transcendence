@@ -4,7 +4,7 @@ import { LuSearch, LuX, LuEraser } from "react-icons/lu";
 
 import { Button, Input, Modal } from "@/components/ui";
 
-import Events from "@/data/events";
+import { EVENTS } from "@/data";
 import formatDate from "@/utils/formatDate";
 
 const searchEvents = (searchTxt) => {
@@ -12,7 +12,7 @@ const searchEvents = (searchTxt) => {
 
 	if (!normalized) return [];
 
-	return Events.filter((event) => event.title.toLowerCase().includes(normalized));
+	return EVENTS.filter((event) => event.title.toLowerCase().includes(normalized));
 };
 
 const EventSearchModal = ({ open, isOpen, onClose, ...props }) => {

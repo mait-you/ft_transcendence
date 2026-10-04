@@ -7,7 +7,7 @@ import NavAction from "./NavAction";
 
 import { SearchBar, Button } from "@/components/ui";
 
-import ROUTES from "@/constants/routes";
+import { ROUTES } from "@/data";
 import { navigationLinks, navigationActions } from "./navbarConfig";
 
 const Navbar = ({ role = "guest" }) => {

@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
-import events from "@/data/events";
+import { EVENTS } from "@/data";
 import EventCard from "@/components/events/EventCard";
 import { Badge, Select } from "@/components/ui";
 
 const CATEGORY_OPTIONS = [
 	{ value: "all", label: "All Categories" },
-	...Array.from(new Set(events.map((e) => e.categorie_name))).map((category) => ({
+	...Array.from(new Set(EVENTS.map((e) => e.categorie_name))).map((category) => ({
 		value: category,
 		label: category,
 	})),
@@ -15,8 +15,8 @@ const Home = () => {
 	const [selectedCategory, setSelectedCategory] = useState("all");
 
 	const filteredEvents = useMemo(() => {
-		if (selectedCategory === "all") return events.slice(0, 6);
-		return events.filter((event) => event.categorie_name === selectedCategory);
+		if (selectedCategory === "all") return EVENTS.slice(0, 6);
+		return EVENTS.filter((event) => event.categorie_name === selectedCategory);
 	}, [selectedCategory]);
 
 	return (

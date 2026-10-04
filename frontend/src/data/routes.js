@@ -12,4 +12,5 @@ const ROUTES = {
 	ERROR: "*",
 };
 
+export { ROUTES };
 export default ROUTES;

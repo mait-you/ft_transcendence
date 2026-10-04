@@ -1,12 +1,12 @@
 import { useParams } from "react-router-dom";
-import events from "@/data/events";
+import { EVENTS } from "@/data";
 import formatDate from "@/utils/formatDate";
 
 import { Avatar, Badge, Alert } from "@/components/ui";
 
 const EventDetails = () => {
 	const { id } = useParams();
-	const event = events.find((event) => event.id === id);
+	const event = EVENTS.find((event) => event.id === id);
 
 	if (!event) {
 		return (

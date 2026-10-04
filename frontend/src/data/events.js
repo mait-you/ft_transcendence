@@ -1,4 +1,4 @@
-const events = [
+const EVENTS = [
 	{
 		id: "f558c96f-128a-497d-848d-22b6bc7c4002",
 		title: "Open Source Day 2026",
@@ -273,4 +273,5 @@ const events = [
 	},
 ];
 
-export default events;
+export { EVENTS };
+export default EVENTS;
