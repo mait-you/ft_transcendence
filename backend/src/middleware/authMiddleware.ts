@@ -1,7 +1,8 @@
 import { verifyAccessToken } from "../utils/jwt.js";
 import {checkUserById} from "../services/userService.js";
+import { NextFunction } from "express";
 
-async function authenticateUser(req, res, next) {
+async function authenticateUser(req: Request, res: Response, next: NextFunction) {
 	const authHeader = req.headers["authorization"];
 	if (!authHeader || !authHeader.startsWith("Bearer ")) {
 		return res.status(401).json({ status: "error", message: "access token required"});
