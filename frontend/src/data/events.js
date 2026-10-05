@@ -1,3 +1,4 @@
+// TODO: Replace hardcoded EVENTS mock data with backend API integration
 const EVENTS = [
 	{
 		id: "f558c96f-128a-497d-848d-22b6bc7c4002",
