@@ -5,7 +5,7 @@ const useEscapeKey = (enabled, onClose) => {
 		if (!enabled) return;
 
 		const handleKeyDown = (event) => {
-			if (event.key === "Escape") onClose();
+			if (event.key === "Escape") onClose?.();
 		};
 
 		document.addEventListener("keydown", handleKeyDown);
