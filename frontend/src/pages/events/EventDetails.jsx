@@ -71,7 +71,7 @@ const EventDetails = () => {
 						</div>
 					</div>
 
-					<div className="flex gap-2 h-full flex-col items-center justify-center rounded-lg border border-border-default bg-bg-default p-8 text-center lg:col-start-3 lg:row-start-1 lg:row-span-2 m-">
+					<div className="flex gap-2 h-full flex-col items-center justify-center rounded-lg border border-border-default bg-bg-default p-8 text-center lg:col-start-3 lg:row-start-1 lg:row-span-2">
 						<p className="text-xs font-semibold uppercase tracking-widest text-text-secondary">
 							Organizer
 						</p>
