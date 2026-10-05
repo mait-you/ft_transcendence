@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { LuSearch, LuX, LuEraser } from "react-icons/lu";
 
 import { Button, Input, Modal } from "@/components/ui";
+import { ROUTES } from "@/constants";
 
 import { EVENTS } from "@/data";
 import formatDate from "@/utils/formatDate";
@@ -81,7 +82,7 @@ const EventSearchModal = ({ open, isOpen, onClose, ...props }) => {
 					{results.map((event) => (
 						<Link
 							key={event.id}
-							to={`/events/${event.id}`}
+							to={ROUTES.EVENT_DETAILS.replace(":id", event.id)}
 							onClick={onClose}
 							className="block rounded-md px-4 py-2 transition-colors hover:bg-bg-secondary"
 						>

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ROUTES } from "@/constants";
 import { footerColumns, socialLinks, footerGridColumns } from "./footerConfig";
 
 const Footer = ({ role = "guest" }) => {
@@ -9,7 +10,10 @@ const Footer = ({ role = "guest" }) => {
 		<footer className="w-full border-t border-border-default bg-bg-tertiary">
 			<div className={`grid gap-8 px-4 py-8 grid-cols-2 ${gridColumns}`}>
 				<div className="col-span-2">
-					<Link to="/" className="font-display text-xl font-bold tracking-tight text-text-primary">
+					<Link
+						to={ROUTES.HOME}
+						className="font-display text-xl font-bold tracking-tight text-text-primary"
+					>
 						Event Platform
 					</Link>
 

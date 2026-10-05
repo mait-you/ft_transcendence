@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui";
+import { ROUTES } from "@/constants";
 import formatDate from "@/utils/formatDate";
 
 const EventCard = ({ event }) => {
@@ -38,7 +39,7 @@ const EventCard = ({ event }) => {
 					</p>
 
 					<Link
-						to={`/events/${event.id}`}
+						to={ROUTES.EVENT_DETAILS.replace(":id", event.id)}
 						className="inline-flex h-8 items-center justify-center rounded-md bg-bg-primary px-3 text-sm font-medium text-text-on-primary transition-colors hover:bg-bg-primary-hover"
 					>
 						View Event

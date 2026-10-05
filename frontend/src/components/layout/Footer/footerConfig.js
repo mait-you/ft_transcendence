@@ -13,6 +13,7 @@ const footerColumns = {
 		{
 			title: "Platform",
 			links: [
+				{ label: "Discover Events", to: ROUTES.HOME },
 				{ label: "Sign up", to: ROUTES.SIGNUP },
 				{ label: "Log in", to: ROUTES.LOGIN },
 			],
@@ -20,8 +21,8 @@ const footerColumns = {
 		{
 			title: "Support",
 			links: [
-				{ label: "Help Center", to: "/help" },
-				{ label: "Contact", to: "/contact" },
+				{ label: "Help Center", to: ROUTES.HELP },
+				{ label: "Contact", to: ROUTES.CONTACT },
 			],
 		},
 	],
@@ -44,8 +45,8 @@ const footerColumns = {
 		{
 			title: "Support",
 			links: [
-				{ label: "Help Center", to: "/help" },
-				{ label: "Contact", to: "/contact" },
+				{ label: "Help Center", to: ROUTES.HELP },
+				{ label: "Contact", to: ROUTES.CONTACT },
 			],
 		},
 	],
@@ -59,7 +60,7 @@ const footerColumns = {
 			title: "Organizer",
 			links: [
 				{ label: "Dashboard", to: ROUTES.DASHBOARD },
-				{ label: "Create Event", to: "/create-event" },
+				{ label: "Create Event", to: ROUTES.CREATE_EVENT },
 			],
 		},
 		{
@@ -69,8 +70,8 @@ const footerColumns = {
 		{
 			title: "Support",
 			links: [
-				{ label: "Help Center", to: "/help" },
-				{ label: "Contact", to: "/contact" },
+				{ label: "Help Center", to: ROUTES.HELP },
+				{ label: "Contact", to: ROUTES.CONTACT },
 			],
 		},
 	],
@@ -96,8 +97,8 @@ const footerColumns = {
 		{
 			title: "Support",
 			links: [
-				{ label: "Help Center", to: "/help" },
-				{ label: "Contact", to: "/contact" },
+				{ label: "Help Center", to: ROUTES.HELP },
+				{ label: "Contact", to: ROUTES.CONTACT },
 			],
 		},
 	],
