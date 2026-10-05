@@ -13,7 +13,7 @@ const footerColumns = {
 		{
 			title: "Platform",
 			links: [
-				{ label: "Sign in", to: ROUTES.SIGNUP },
+				{ label: "Sign up", to: ROUTES.SIGNUP },
 				{ label: "Log in", to: ROUTES.LOGIN },
 			],
 		},
