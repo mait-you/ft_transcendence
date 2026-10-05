@@ -22,9 +22,7 @@ const EventSearchModal = ({ open = false, onClose, ...props }) => {
 
 	if (prevOpen !== open) {
 		setPrevOpen(open);
-		if (!open) {
-			setSearchTxt("");
-		}
+		if (!open) setSearchTxt("");
 	}
 
 	const results = useMemo(() => searchEvents(searchTxt), [searchTxt]);

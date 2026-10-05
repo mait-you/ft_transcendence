@@ -19,10 +19,12 @@ const Navbar = ({ role = "guest" }) => {
 	const actions = navigationActions[role] ?? navigationActions.guest;
 
 	const closeMenu = () => setIsMenuOpen(false);
+	const closeSearch = () => setIsSearchOpen(false);
+
 	const handleAction = (id) => {
 		if (id === "search") setIsSearchOpen(true);
-		// TODO: Implement notifications action (e.g. open notifications panel or dropdown)
-		// TODO: Implement create action (e.g. navigate to create event or open modal)
+		// TODO: Implement notifications action
+		// TODO: Implement create action 
 	};
 
 	return (
@@ -92,7 +94,7 @@ const Navbar = ({ role = "guest" }) => {
 					</div>
 				)}
 			</nav>
-			<EventSearchModal open={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+			<EventSearchModal open={isSearchOpen} onClose={closeSearch} />
 		</>
 	);
 };
