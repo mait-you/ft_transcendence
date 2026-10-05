@@ -1,6 +1,6 @@
 import { useContext } from "react";
-import { FieldContext } from "./Field";
 import { getControlStyles } from "./controlStyles";
+import FieldContext from "./fieldContext";
 
 const inputSizes = {
 	sm: "h-8 text-sm",

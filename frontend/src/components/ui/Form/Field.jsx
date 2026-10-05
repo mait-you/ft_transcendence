@@ -1,6 +1,5 @@
-import { createContext, useId } from "react";
-
-const FieldContext = createContext(null);
+import { useId } from "react";
+import FieldContext from "./fieldContext";
 
 const Field = ({ children, label, hint, error, required, className = "", ...props }) => {
 	const id = useId();
@@ -24,5 +23,4 @@ const Field = ({ children, label, hint, error, required, className = "", ...prop
 	);
 };
 
-export { FieldContext };
 export default Field;

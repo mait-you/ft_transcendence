@@ -1,6 +1,6 @@
 import { useContext } from "react";
-import { FieldContext } from "./Field";
 import { getControlStyles } from "./controlStyles";
+import FieldContext from "./fieldContext";
 
 const textareaSizes = {
 	sm: "min-h-20 px-2 py-2 text-sm",
@@ -30,7 +30,7 @@ const Textarea = ({
 		<textarea
 			id={id}
 			disabled={disabled}
-			className={`w-full resize-y bg-transparent placeholder:text-text-tertiary outline-none disabled:cursor-not-allowed ${controlClasses} ${currentSize} ${className}`}
+			className={`w-full resize-y placeholder:text-text-tertiary outline-none ${controlClasses} ${currentSize} ${className}`}
 			{...props}
 		/>
 	);
