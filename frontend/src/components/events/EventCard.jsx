@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui";
 import { ROUTES } from "@/constants";
-import formatDate from "@/utils/formatDate";
+import { formatDateShort } from "@/utils/formatDate";
+import formatPrice from "@/utils/formatPrice";
 
 const EventCard = ({ event }) => {
 	return (
@@ -29,14 +30,12 @@ const EventCard = ({ event }) => {
 
 				<h3 className="text-lg font-semibold text-text-primary">{event.title}</h3>
 
-				<p className="text-sm text-text-secondary">{formatDate(event.event_date)}</p>
+				<p className="text-sm text-text-secondary">{formatDateShort(event.event_date)}</p>
 
 				<p className="text-sm text-text-secondary">{event.event_location}</p>
 
 				<div className="flex items-center justify-between">
-					<p className="font-semibold text-text-primary">
-						{Number(event.price) === 0 ? "Free" : `$${event.price}`}
-					</p>
+					<p className="font-semibold text-text-primary">{formatPrice(event.price)}</p>
 
 					<Link
 						to={ROUTES.EVENT_DETAILS.replace(":id", event.id)}

@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import { EVENTS } from "@/data";
-import formatDate from "@/utils/formatDate";
+import { formatDate } from "@/utils/formatDate";
+import formatPrice from "@/utils/formatPrice";
 
 import { Avatar, Badge, Alert } from "@/components/ui";
 
@@ -65,7 +66,7 @@ const EventDetails = () => {
 										Free
 									</Badge>
 								) : (
-									`$${event.price}`
+									formatPrice(event.price)
 								)}
 							</p>
 						</div>

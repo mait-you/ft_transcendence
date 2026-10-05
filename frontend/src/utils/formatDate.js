@@ -1,5 +1,5 @@
 const formatDate = (date) => {
-	return new Date(date).toLocaleString("en-MA", {
+	return new Date(date).toLocaleString(undefined, {
 		year: "numeric",
 		month: "numeric",
 		day: "numeric",
@@ -8,4 +8,12 @@ const formatDate = (date) => {
 	});
 };
 
-export default formatDate;
+const formatDateShort = (date) => {
+	return new Date(date).toLocaleString(undefined, {
+		year: "numeric",
+		month: "numeric",
+		day: "numeric",
+	});
+};
+
+export { formatDate, formatDateShort };

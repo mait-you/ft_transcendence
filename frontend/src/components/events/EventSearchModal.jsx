@@ -6,7 +6,7 @@ import { Button, Input, Modal } from "@/components/ui";
 import { ROUTES } from "@/constants";
 
 import { EVENTS } from "@/data";
-import formatDate from "@/utils/formatDate";
+import { formatDate } from "@/utils/formatDate";
 
 const searchEvents = (searchTxt) => {
 	const normalized = searchTxt.trim().toLowerCase();
