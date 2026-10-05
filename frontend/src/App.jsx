@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import { ROUTES } from "@/data";
+import { ROUTES } from "@/constants";
 
 import MainLayout from "@/components/layout/MainLayout";
 

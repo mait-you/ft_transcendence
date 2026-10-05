@@ -1,5 +1,5 @@
 import { FaTwitter, FaInstagram } from "react-icons/fa";
-import { ROUTES } from "@/data";
+import { ROUTES } from "@/constants";
 
 const footerGridColumns = {
 	guest: "sm:grid-cols-4",

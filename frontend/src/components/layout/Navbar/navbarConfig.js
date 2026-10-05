@@ -1,6 +1,6 @@
 import { LuBell, LuLogIn, LuPlus, LuSearch, LuUserPlus } from "react-icons/lu";
 
-import { ROUTES } from "@/data";
+import { ROUTES } from "@/constants";
 
 const navigationLinks = {
 	guest: [{ label: "Discover", to: ROUTES.HOME }],

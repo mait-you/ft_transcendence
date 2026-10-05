@@ -8,7 +8,7 @@ import NavAction from "./NavAction";
 import { Button } from "@/components/ui";
 import EventSearchModal from "@/components/events/EventSearchModal";
 
-import { ROUTES } from "@/data";
+import { ROUTES } from "@/constants";
 import { navigationLinks, navigationActions } from "./navbarConfig";
 
 const Navbar = ({ role = "guest" }) => {

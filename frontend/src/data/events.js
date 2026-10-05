@@ -273,5 +273,4 @@ const EVENTS = [
 	},
 ];
 
-export { EVENTS };
 export default EVENTS;
