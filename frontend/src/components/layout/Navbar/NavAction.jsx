@@ -13,6 +13,7 @@ const NavAction = ({ item, mobile = false, onClick }) => {
 					mobile ? "w-full gap-2 p-2 justify-start rounded-md text-base" : "ml-2 p-1"
 				}`}
 			>
+				{/* TODO: Replace hardcoded user name and avatar with authenticated user profile data */}
 				<Avatar name="Mohamed Ait Youssef" src="https://i.pravatar.cc/?img=12" size="sm" />
 				{mobile && item.label}
 			</Link>

@@ -21,6 +21,8 @@ const Navbar = ({ role = "guest" }) => {
 	const closeMenu = () => setIsMenuOpen(false);
 	const handleAction = (id) => {
 		if (id === "search") setIsSearchOpen(true);
+		// TODO: Implement notifications action (e.g. open notifications panel or dropdown)
+		// TODO: Implement create action (e.g. navigate to create event or open modal)
 	};
 
 	return (

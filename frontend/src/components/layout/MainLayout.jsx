@@ -1,6 +1,7 @@
 import Navbar from "@/components/layout/Navbar/Navbar";
 import Footer from "@/components/layout/Footer/Footer";
 
+// TODO: Replace hardcoded user role with authenticated user
 const user = { role: "user" };
 
 const MainLayout = ({ children }) => {
