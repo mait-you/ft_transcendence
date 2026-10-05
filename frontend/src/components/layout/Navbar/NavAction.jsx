@@ -48,7 +48,7 @@ const NavAction = ({ item, mobile = false, onClick }) => {
 			iconOnly={!mobile}
 			onClick={onClick}
 			title={item.label}
-			className={mobile ? "w-full justify-start" : "rounded-full"}
+			className={mobile ? "w-full justify-start" : ""}
 		>
 			<Icon
 				className={mobile ? "size-icon-sm" : "size-icon-md"}

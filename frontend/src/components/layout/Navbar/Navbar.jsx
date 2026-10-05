@@ -67,7 +67,7 @@ const Navbar = ({ role = "guest" }) => {
 				</div>
 
 				{isMenuOpen && (
-					<div className="border-t border-border-default bg-bg-default xs:hidden">
+					<div className="border-t border-border-default bg-bg-default sm:hidden">
 						<div className="flex flex-col gap-1 p-4">
 							{links.map((link) => (
 								<NavLink key={link.to} link={link} mobile onClick={closeMenu} />
