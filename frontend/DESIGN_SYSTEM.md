@@ -259,7 +259,7 @@ const [isOpen, setIsOpen] = useState(false);
 #### Modal Props
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `open` / `isOpen` | `boolean` | `false` | Controls modal visibility |
+| `open` | `boolean` | `false` | Controls modal visibility |
 | `onClose` | `() => void` | - | Callback when backdrop clicked or Escape pressed |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Max width (`max-w-sm` through `max-w-xl`) |
 | `position` | `'center' \| 'topCenter'` | `'center'` | Vertical alignment in viewport |

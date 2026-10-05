@@ -16,14 +16,13 @@ const searchEvents = (searchTxt) => {
 	return EVENTS.filter((event) => event.title.toLowerCase().includes(normalized));
 };
 
-const EventSearchModal = ({ open, isOpen, onClose, ...props }) => {
-	const effectiveOpen = Boolean(open ?? isOpen);
-	const [prevOpen, setPrevOpen] = useState(effectiveOpen);
+const EventSearchModal = ({ open = false, onClose, ...props }) => {
+	const [prevOpen, setPrevOpen] = useState(open);
 	const [searchTxt, setSearchTxt] = useState("");
 
-	if (prevOpen !== effectiveOpen) {
-		setPrevOpen(effectiveOpen);
-		if (!effectiveOpen) {
+	if (prevOpen !== open) {
+		setPrevOpen(open);
+		if (!open) {
 			setSearchTxt("");
 		}
 	}
@@ -32,7 +31,7 @@ const EventSearchModal = ({ open, isOpen, onClose, ...props }) => {
 
 	return (
 		<Modal
-			open={effectiveOpen}
+			open={open}
 			onClose={onClose}
 			size="lg"
 			position="topCenter"

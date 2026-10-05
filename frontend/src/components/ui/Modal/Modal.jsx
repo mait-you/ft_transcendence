@@ -39,8 +39,7 @@ const ModalFooter = ({ className = "p-4 flex justify-end", children, ...props })
 };
 
 const Modal = ({
-	open,
-	isOpen,
+	open = false,
 	onClose,
 	size = "md",
 	position = "center",
@@ -48,12 +47,11 @@ const Modal = ({
 	children,
 	...props
 }) => {
-	const isModalOpen = Boolean(open ?? isOpen);
 	const currentSize = modalSizes[size] ?? modalSizes.md;
 	const currentPosition = modalPositions[position] ?? modalPositions.center;
 
-	useEscapeKey(isModalOpen, onClose);
-	if (!isModalOpen) return null;
+	useEscapeKey(open, onClose);
+	if (!open) return null;
 
 	return createPortal(
 		<div className={`fixed inset-0 z-50 flex p-4 ${currentPosition}`}>
