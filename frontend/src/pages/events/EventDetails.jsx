@@ -7,6 +7,7 @@ import { Avatar, Badge, Alert } from "@/components/ui";
 
 const EventDetails = () => {
 	const { id } = useParams();
+	// TODO: Replace with API fetch by event id
 	const event = EVENTS.find((event) => event.id === id);
 
 	if (!event) {

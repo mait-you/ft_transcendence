@@ -24,7 +24,7 @@ const Navbar = ({ role = "guest" }) => {
 	const handleAction = (id) => {
 		if (id === "search") setIsSearchOpen(true);
 		// TODO: Implement notifications action
-		// TODO: Implement create action 
+		// TODO: Implement create action
 	};
 
 	return (

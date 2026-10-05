@@ -8,6 +8,7 @@ import { ROUTES } from "@/constants";
 import { EVENTS } from "@/data";
 import { formatDate } from "@/utils/formatDate";
 
+// TODO: Replace with backend API
 const searchEvents = (searchTxt) => {
 	const normalized = searchTxt.trim().toLowerCase();
 
@@ -20,6 +21,7 @@ const EventSearchModal = ({ open = false, onClose, ...props }) => {
 	const [prevOpen, setPrevOpen] = useState(open);
 	const [searchTxt, setSearchTxt] = useState("");
 
+	// Reset search text during render when closing to avoid stale queries on reopen
 	if (prevOpen !== open) {
 		setPrevOpen(open);
 		if (!open) setSearchTxt("");

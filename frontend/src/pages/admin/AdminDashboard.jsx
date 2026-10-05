@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui";
 
 const AdminDashboard = () => {
+	// TODO: Fetch admin platform statistics and user management data from backend API
 	return (
 		<div>
 			<div className="flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">

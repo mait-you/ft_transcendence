@@ -29,6 +29,7 @@ const variants = {
 	},
 };
 
+// Semantic aliases mapped to core token styles
 variants.primary = variants.info;
 variants.danger = variants.error;
 

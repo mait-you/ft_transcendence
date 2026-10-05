@@ -38,6 +38,7 @@ const BecomeOrganizer = () => {
 
 	const handleSubmit = (event) => {
 		event.preventDefault();
+		// TODO: Submit organizer application form data to backend API
 		setSubmitted(true);
 	};
 

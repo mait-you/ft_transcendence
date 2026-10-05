@@ -3,6 +3,7 @@ import EventCard from "@/components/events/EventCard";
 import { Badge } from "@/components/ui";
 
 const Home = () => {
+	// TODO: Replace mock EVENTS data with API fetch
 	return (
 		<div>
 			<div className="flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
