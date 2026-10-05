@@ -224,7 +224,7 @@ import { Avatar } from "@/components/ui";
 
 ### Modal
 
-Portal-based dialog with focus trapping, backdrop click-to-close, escape key support, and compound subcomponents.
+Portal-based modal overlay with backdrop click-to-close, escape key support, and compound subcomponents.
 
 ```jsx
 import { useState } from "react";

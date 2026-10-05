@@ -570,7 +570,7 @@ const DesignSystemPreview = () => {
 
 							<Modal.Body>
 								<p className="text-sm text-text-secondary leading-relaxed">
-									This is a demo of the compound Modal component. It features focus management,
+									This is a demo of the compound Modal component. It features
 									Escape key closing, backdrop dismissal, and semantic design tokens.
 								</p>
 							</Modal.Body>
