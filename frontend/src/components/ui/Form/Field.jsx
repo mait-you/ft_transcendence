@@ -1,19 +1,28 @@
+import { createContext, useId } from "react";
+
+const FieldContext = createContext(null);
+
 const Field = ({ children, label, hint, error, required, className = "", ...props }) => {
+	const id = useId();
+
 	return (
-		<div className={`flex flex-col gap-1.5 ${className}`} {...props}>
-			{label && (
-				<label className="text-sm font-medium text-text-default">
-					{label}
-					{required && <span className="ml-1 text-danger-500">*</span>}
-				</label>
-			)}
+		<FieldContext.Provider value={id}>
+			<div className={`flex flex-col gap-1.5 ${className}`} {...props}>
+				{label && (
+					<label htmlFor={id} className="text-sm font-medium text-text-default">
+						{label}
+						{required && <span className="ml-1 text-danger-500">*</span>}
+					</label>
+				)}
 
-			{children}
+				{children}
 
-			{hint && <p className="text-xs text-text-secondary">{hint}</p>}
-			{error && <p className="text-xs text-danger-500">{error}</p>}
-		</div>
+				{hint && <p className="text-xs text-text-secondary">{hint}</p>}
+				{error && <p className="text-xs text-danger-500">{error}</p>}
+			</div>
+		</FieldContext.Provider>
 	);
 };
 
+export { FieldContext };
 export default Field;

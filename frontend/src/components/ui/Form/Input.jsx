@@ -1,3 +1,5 @@
+import { useContext } from "react";
+import { FieldContext } from "./Field";
 import { getControlStyles } from "./controlStyles";
 
 const inputSizes = {
@@ -16,6 +18,7 @@ const Input = ({
 	rightIcon,
 	...props
 }) => {
+	const id = useContext(FieldContext);
 	const currentSize = inputSizes[size] ?? inputSizes.md;
 
 	const controlClasses = getControlStyles({
@@ -31,6 +34,7 @@ const Input = ({
 		>
 			{leftIcon}
 			<input
+				id={id}
 				disabled={disabled}
 				className="flex-1 bg-transparent outline-none placeholder:text-text-tertiary disabled:cursor-not-allowed"
 				{...props}

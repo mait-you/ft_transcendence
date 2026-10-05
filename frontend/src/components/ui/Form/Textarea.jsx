@@ -1,3 +1,5 @@
+import { useContext } from "react";
+import { FieldContext } from "./Field";
 import { getControlStyles } from "./controlStyles";
 
 const textareaSizes = {
@@ -14,6 +16,7 @@ const Textarea = ({
 	className = "",
 	...props
 }) => {
+	const id = useContext(FieldContext);
 	const currentSize = textareaSizes[size] ?? textareaSizes.md;
 
 	const controlClasses = getControlStyles({
@@ -25,6 +28,7 @@ const Textarea = ({
 
 	return (
 		<textarea
+			id={id}
 			disabled={disabled}
 			className={`w-full resize-y bg-transparent placeholder:text-text-tertiary outline-none disabled:cursor-not-allowed ${controlClasses} ${currentSize} ${className}`}
 			{...props}
