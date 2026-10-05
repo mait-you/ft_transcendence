@@ -5,7 +5,7 @@ const Field = ({ children, label, hint, error, required, className = "", ...prop
 	const id = useId();
 
 	return (
-		<FieldContext.Provider value={id}>
+		<FieldContext.Provider value={{ id, invalid: Boolean(error) }}>
 			<div className={`flex flex-col gap-1.5 ${className}`} {...props}>
 				{label && (
 					<label htmlFor={id} className="text-sm font-medium text-text-default">

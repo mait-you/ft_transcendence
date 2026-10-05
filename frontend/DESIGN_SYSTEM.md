@@ -296,13 +296,12 @@ export const MyForm = () => {
         />
       </Field>
 
-      {/* Input with Left Icon and Error State */}
+      {/* Input with Left Icon and Error State (invalid styling automatically inherited from Field) */}
       <Field label="Contact Email" error={errors.email}>
         <Input
           type="email"
           placeholder="you@company.com"
           leftIcon={<LuMail className="size-icon-sm text-icon-secondary" />}
-          invalid={Boolean(errors.email)}
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
         />
@@ -326,23 +325,23 @@ export const MyForm = () => {
 ### Form Component Props
 
 #### `<Field>`
-Wraps form controls to provide consistent layout, label, required indicator, helper hint, and validation error message.
+Wraps form controls to provide consistent layout, label, required indicator, helper hint, and validation error message. Automatically connects `htmlFor` to the child control's `id` and passes `invalid` status via context when `error` is present.
 - `label` (`string`): Field label text.
 - `required` (`boolean`): Adds a red `*` indicator.
 - `hint` (`string`): Helper description displayed below the input.
-- `error` (`string`): Error message displayed in danger text below the input.
+- `error` (`string`): Error message displayed in danger text below the input (automatically triggers invalid styling on child controls).
 - `...props`: Forwarded to the container `<div>` (e.g. `data-testid`, `id`).
 
 #### `<Input>`
 - `variant` (`'primary' | 'secondary'`): Default is `'primary'` (bordered). `'secondary'` has no border and subtle background.
 - `size` (`'sm' | 'md' | 'lg'`): Height and padding (sm: 32px, md: 40px, lg: 48px). Default is `'md'`.
-- `invalid` (`boolean`): Highlights border and focus ring in error color.
+- `focusStyle` (`boolean`): Whether to apply focus border and ring styles. Default is `true`.
 - `disabled` (`boolean`): Applies disabled styling and prevents interaction.
 - `leftIcon` / `rightIcon` (`ReactNode`): Decorative or action icons.
 - All native HTML `<input>` props (`placeholder`, `type`, `value`, `onChange`, `autoFocus`, etc.).
 
 #### `<Textarea>`
-- `variant`, `size` (`sm` = min-h-20, `md` = min-h-24, `lg` = min-h-32), `invalid`, `disabled`.
+- `variant`, `size` (`sm` = min-h-20, `md` = min-h-24, `lg` = min-h-32), `focusStyle` (`boolean`), `disabled`.
 - All native HTML `<textarea>` props (`rows`, `value`, `onChange`, etc.).
 
 ---

@@ -49,6 +49,7 @@ const EventSearchModal = ({ open, isOpen, onClose, ...props }) => {
 					value={searchTxt}
 					onChange={(event) => setSearchTxt(event.target.value)}
 					placeholder="Search events..."
+					focusStyle={false}
 					leftIcon={
 						<LuSearch
 							className="size-icon-sm text-icon-secondary"

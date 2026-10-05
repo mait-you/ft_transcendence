@@ -480,7 +480,6 @@ const DesignSystemPreview = () => {
 									type="email"
 									placeholder="john@example.com"
 									leftIcon={<LuMail className="size-icon-sm text-icon-secondary" />}
-									invalid={formError}
 									value={formData.email}
 									onChange={(e) => setFormData({ ...formData, email: e.target.value })}
 								/>
@@ -526,9 +525,8 @@ const DesignSystemPreview = () => {
 									<h4 className="font-semibold text-text-default">&lt;Input&gt;</h4>
 									<p className="mt-1 text-text-secondary">
 										Custom styled input supporting <code className="font-mono">leftIcon</code>,{" "}
-										<code className="font-mono">rightIcon</code>,{" "}
-										<code className="font-mono">size</code> (sm, md, lg), and{" "}
-										<code className="font-mono">invalid</code> flag.
+										<code className="font-mono">rightIcon</code>, and{" "}
+										<code className="font-mono">size</code> (sm, md, lg).
 									</p>
 								</div>
 

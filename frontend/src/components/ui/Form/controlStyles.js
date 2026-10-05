@@ -25,6 +25,7 @@ const getControlStyles = ({
 	invalid = false,
 	disabled = false,
 	focus = "focusWithin",
+	focusStyle = true,
 } = {}) => {
 	const currentVariant = controlVariantStyles[variant] ?? controlVariantStyles.primary;
 
@@ -36,9 +37,15 @@ const getControlStyles = ({
 		return `${controlBaseStyles} ${currentVariant}`;
 	}
 
-	const stateStyles = invalid
-		? `border-border-error ${controlErrorStyles[focus]}`
-		: `hover:border-border-secondary ${controlFocusStyles[focus]}`;
+	const focusClass = focusStyle
+		? invalid
+			? controlErrorStyles[focus]
+			: controlFocusStyles[focus]
+		: "";
+
+	const baseState = invalid ? "border-border-error" : "hover:border-border-secondary";
+
+	const stateStyles = focusClass ? `${baseState} ${focusClass}` : baseState;
 
 	return `${controlBaseStyles} ${currentVariant} ${stateStyles}`;
 };

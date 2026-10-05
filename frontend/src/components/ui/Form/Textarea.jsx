@@ -11,24 +11,25 @@ const textareaSizes = {
 const Textarea = ({
 	variant = "primary",
 	size = "md",
-	invalid = false,
+	focusStyle = true,
 	disabled = false,
 	className = "",
 	...props
 }) => {
-	const id = useContext(FieldContext);
+	const fieldContext = useContext(FieldContext);
 	const currentSize = textareaSizes[size] ?? textareaSizes.md;
 
 	const controlClasses = getControlStyles({
 		variant,
-		invalid,
+		invalid: Boolean(fieldContext?.invalid),
 		disabled,
 		focus: "focus",
+		focusStyle,
 	});
 
 	return (
 		<textarea
-			id={id}
+			id={fieldContext?.id}
 			disabled={disabled}
 			className={`w-full resize-y placeholder:text-text-tertiary outline-none ${controlClasses} ${currentSize} ${className}`}
 			{...props}

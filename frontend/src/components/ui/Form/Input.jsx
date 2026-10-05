@@ -11,21 +11,22 @@ const inputSizes = {
 const Input = ({
 	variant = "primary",
 	size = "md",
-	invalid = false,
+	focusStyle = true,
 	disabled = false,
 	className = "",
 	leftIcon,
 	rightIcon,
 	...props
 }) => {
-	const id = useContext(FieldContext);
+	const fieldContext = useContext(FieldContext);
 	const currentSize = inputSizes[size] ?? inputSizes.md;
 
 	const controlClasses = getControlStyles({
 		variant,
-		invalid,
+		invalid: Boolean(fieldContext?.invalid),
 		disabled,
 		focus: "focusWithin",
+		focusStyle,
 	});
 
 	return (
@@ -34,7 +35,7 @@ const Input = ({
 		>
 			{leftIcon}
 			<input
-				id={id}
+				id={fieldContext?.id}
 				disabled={disabled}
 				className="flex-1 bg-transparent outline-none placeholder:text-text-tertiary disabled:cursor-not-allowed"
 				{...props}
