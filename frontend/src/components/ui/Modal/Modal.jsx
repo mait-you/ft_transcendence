@@ -11,7 +11,7 @@ const modalSizes = {
 
 const modalPositions = {
 	center: "items-center justify-center",
-	topCenter: "items-start justify-center",
+	topCenter: "items-start justify-center pt-16 sm:pt-20",
 };
 
 const ModalHeader = ({ className = "p-4", children, ...props }) => {
@@ -56,9 +56,9 @@ const Modal = ({
 	if (!isModalOpen) return null;
 
 	return createPortal(
-		<div className={`fixed inset-x-0 top-14 bottom-0 z-50 flex p-4 ${currentPosition}`}>
+		<div className={`fixed inset-0 z-50 flex p-4 ${currentPosition}`}>
 			<div
-				className="absolute inset-0 bg-neutral-900/60 backdrop-blur-xs transition-opacity"
+				className="absolute inset-0 bg-neutral-900/40 backdrop-blur-xs transition-opacity"
 				onClick={onClose}
 			/>
 
