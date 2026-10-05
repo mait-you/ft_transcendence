@@ -3,7 +3,7 @@ const formatPrice = (price) => {
 
 	if (numericPrice === 0) return "Free";
 
-	return `${numericPrice.toLocaleString("en-MA", {
+	return `${numericPrice.toLocaleString(undefined, {
 		minimumFractionDigits: 2,
 		maximumFractionDigits: 2,
 	})} MAD`;

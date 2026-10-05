@@ -1,14 +1,5 @@
 import { useState } from "react";
-import {
-	Button,
-	Badge,
-	Alert,
-	Avatar,
-	Modal,
-	Field,
-	Input,
-	Textarea,
-} from "@/components/ui";
+import { Button, Badge, Alert, Avatar, Modal, Field, Input, Textarea } from "@/components/ui";
 import { LuPlus, LuCheck, LuTrash2, LuMail, LuCalendar, LuInfo, LuUser } from "react-icons/lu";
 
 const DesignSystemPreview = () => {
@@ -568,12 +559,12 @@ const DesignSystemPreview = () => {
 
 							<Modal.Body>
 								<p className="text-sm text-text-secondary leading-relaxed">
-									This is a demo of the compound Modal component. It features
-									Escape key closing, backdrop dismissal, and semantic design tokens.
+									This is a demo of the compound Modal component. It features Escape key closing,
+									backdrop dismissal, and semantic design tokens.
 								</p>
 							</Modal.Body>
 
-							<Modal.Footer className="flex justify-end gap-2">
+							<Modal.Footer className="flex justify-end gap-2 p-2">
 								<Button variant="outline" onClick={() => setIsModalOpen(false)}>
 									Cancel
 								</Button>
