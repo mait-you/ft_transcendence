@@ -7,7 +7,7 @@ const Footer = ({ role = "guest" }) => {
 	const gridColumns = footerGridColumns[role] ?? footerGridColumns.guest;
 
 	return (
-		<footer className="w-full border-t border-border-default bg-bg-tertiary">
+		<footer className="w-full border-t-thin border-border-default bg-bg-tertiary">
 			<div className={`grid gap-8 px-4 py-8 grid-cols-2 ${gridColumns}`}>
 				<div className="col-span-2">
 					<Link
@@ -42,7 +42,7 @@ const Footer = ({ role = "guest" }) => {
 				))}
 			</div>
 
-			<div className="border-t border-border-default">
+			<div className="border-t-thin border-border-default">
 				<div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-4 px-4 py-2">
 					<p className="text-xs text-text-disabled">© Event Platform. All rights reserved.</p>
 					<div className="flex items-center gap-1">

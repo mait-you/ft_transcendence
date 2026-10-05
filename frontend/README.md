@@ -76,7 +76,7 @@ ESLint checks the JavaScript and JSX code for problems and helps keep the code c
 
 The frontend uses a shared design system built with Tailwind CSS.
 
-Design tokens such as colors, typography, radius, shadows, and layout are defined in `src/index.css`.
+Design tokens such as colors, typography, borders, and radius are defined in `src/index.css`.
 
 For the rules and usage of the design system, see:
 

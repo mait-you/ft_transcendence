@@ -46,7 +46,7 @@ const EventDetails = () => {
 						</Alert>
 					</div>
 
-					<div className="grid justify-items-center items-center gap-6 rounded-lg border border-border-default bg-bg-default p-3 sm:grid-cols-3 lg:col-span-2">
+					<div className="grid justify-items-center items-center gap-6 rounded-lg border-thin border-border-default bg-bg-default p-3 sm:grid-cols-3 lg:col-span-2">
 						<div>
 							<p className="text-sm text-text-secondary">Date</p>
 							<p className="mt-2 font-medium text-text-primary">{formatDate(event.event_date)}</p>
@@ -71,7 +71,7 @@ const EventDetails = () => {
 						</div>
 					</div>
 
-					<div className="flex gap-2 h-full flex-col items-center justify-center rounded-lg border border-border-default bg-bg-default p-8 text-center lg:col-start-3 lg:row-start-1 lg:row-span-2">
+					<div className="flex gap-2 h-full flex-col items-center justify-center rounded-lg border-thin border-border-default bg-bg-default p-8 text-center lg:col-start-3 lg:row-start-1 lg:row-span-2">
 						<p className="text-xs font-semibold uppercase tracking-widest text-text-secondary">
 							Organizer
 						</p>
@@ -93,7 +93,7 @@ const EventDetails = () => {
 
 						<a
 							href={`mailto:${event.organizer_email}`}
-							className="w-full rounded-lg border border-border-default px-4 py-2.5 text-center text-sm font-medium text-text-primary transition hover:opacity-70"
+							className="w-full rounded-lg border-thin border-border-default px-4 py-2.5 text-center text-sm font-medium text-text-primary transition hover:opacity-70"
 						>
 							Contact organizer
 						</a>

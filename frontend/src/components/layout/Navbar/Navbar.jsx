@@ -25,7 +25,7 @@ const Navbar = ({ role = "guest" }) => {
 
 	return (
 		<>
-			<nav className="sticky top-0 z-50 shadow border-border-default bg-bg-secondary/60  backdrop-blur rounded-b-md">
+			<nav className="sticky top-0 z-50 border-b-thin border-border-default bg-bg-secondary/60 backdrop-blur rounded-b-md shadow-sm">
 				<div className="mx-auto flex h-14 items-center justify-between px-3">
 					<Link
 						to={ROUTES.HOME}
@@ -67,13 +67,13 @@ const Navbar = ({ role = "guest" }) => {
 				</div>
 
 				{isMenuOpen && (
-					<div className="border-t border-border-default bg-bg-default sm:hidden">
+					<div className="border-t-thin border-border-default bg-bg-default sm:hidden">
 						<div className="flex flex-col gap-1 p-4">
 							{links.map((link) => (
 								<NavLink key={link.to} link={link} mobile onClick={closeMenu} />
 							))}
 
-							<div className="my-2 border-t border-border-default" />
+							<div className="my-2 border-t-thin border-border-default" />
 
 							{actions.map((item) => (
 								<NavAction
