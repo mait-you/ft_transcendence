@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 
 let originalOverflow = "";
+let originalPaddingRight = "";
 let lockCount = 0;
 
 const useBodyScrollLock = (open) => {
@@ -9,6 +10,14 @@ const useBodyScrollLock = (open) => {
 
 		if (lockCount === 0) {
 			originalOverflow = document.body.style.overflow;
+			originalPaddingRight = document.body.style.paddingRight;
+
+			const scrollbarWidth =
+				window.innerWidth - document.documentElement.clientWidth;
+
+			if (scrollbarWidth > 0)
+				document.body.style.paddingRight = `${scrollbarWidth}px`;
+
 			document.body.style.overflow = "hidden";
 		}
 
@@ -17,8 +26,10 @@ const useBodyScrollLock = (open) => {
 		return () => {
 			lockCount--;
 
-			if (lockCount === 0)
+			if (lockCount === 0) {
 				document.body.style.overflow = originalOverflow;
+				document.body.style.paddingRight = originalPaddingRight;
+			}
 		};
 	}, [open]);
 };
