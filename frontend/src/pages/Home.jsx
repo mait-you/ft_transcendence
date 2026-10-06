@@ -1,26 +1,30 @@
-import { Link } from 'react-router-dom';
+import { EVENTS } from "@/data";
+import EventCard from "@/components/events/EventCard";
+import { Badge } from "@/components/ui";
 
-/*
- * Default: Small screen (mobile)
- * md: Medium screen (tablet)
- * lg: Large screen (desktop)
- */
-
-function Home() {
+const Home = () => {
+	// TODO: Replace mock EVENTS data with API fetch
 	return (
-		<div className="min-h-screen flex flex-col items-center justify-center gap-6 bg-gray-50 p-4 md:p-8 lg:p-12">
-			<h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-gray-800 ">Welcome</h1>
-			<p className="text-sm md:text-base lg:text-lg text-gray-500 ">
-				Manage your events
-			</p>
-			<Link
-				to="/profile"
-				className="text-lg md:text-xl lg:text-2xl text-white px-6 py-3 bg-violet-600 rounded-xl hover:bg-violet-900"
-			>
-				Go to Profile
-			</Link>
+		<div>
+			<div className="flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
+				<Badge>Home</Badge>
+
+				<h1 className="font-display text-3xl font-bold tracking-tight text-text-default md:text-5xl lg:text-6xl">
+					Welcome back
+				</h1>
+
+				<p className="max-w-md text-sm text-text-secondary md:text-base lg:text-lg">
+					Search for what you need, or start exploring the platform.
+				</p>
+
+				<section className="grid w-full max-w-5xl grid-cols-1 gap-6 p-4 sm:grid-cols-2 lg:grid-cols-3">
+					{EVENTS.slice(0, 6).map((event) => (
+						<EventCard key={event.id} event={event} />
+					))}
+				</section>
+			</div>
 		</div>
 	);
-}
+};
 
 export default Home;
