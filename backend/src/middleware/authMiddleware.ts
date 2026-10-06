@@ -1,8 +1,9 @@
 import { verifyAccessToken } from "../utils/jwt.js";
 import {checkUserById} from "../services/userService.js";
-import { NextFunction } from "express";
+import { Request, Response, NextFunction } from 'express';
+import { AccessTokenPayload } from '../types/auth.types.js'; 
 
-async function authenticateUser(req: Request, res: Response, next: NextFunction) {
+async function authenticateUser(req: Request, res: Response, next: NextFunction): Promise<void | Response> {
 	const authHeader = req.headers["authorization"];
 	if (!authHeader || !authHeader.startsWith("Bearer ")) {
 		return res.status(401).json({ status: "error", message: "access token required"});
@@ -17,7 +18,7 @@ async function authenticateUser(req: Request, res: Response, next: NextFunction)
 		}
 		next();
 	}
-	catch (err) {
+	catch (err: any) {
 		console.error(err.message);
 		res.status(403).json({ status: "error", message: "Invalid or expired token" });
 	}
