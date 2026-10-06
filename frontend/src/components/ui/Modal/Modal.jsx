@@ -1,6 +1,6 @@
 import { createPortal } from "react-dom";
 
-import useEscapeKey from "@/hooks/useEscapeKey";
+import { useEscapeKey, useBodyScrollLock } from "@/hooks";
 
 const modalSizes = {
 	sm: "max-w-sm",
@@ -30,7 +30,11 @@ const ModalBody = ({ className = "p-4", children, ...props }) => {
 	);
 };
 
-const ModalFooter = ({ className = "p-4 flex justify-end", children, ...props }) => {
+const ModalFooter = ({
+	className = "p-4 flex justify-end",
+	children,
+	...props
+}) => {
 	return (
 		<div className={className} {...props}>
 			{children}
@@ -51,6 +55,8 @@ const Modal = ({
 	const currentPosition = modalPositions[position] ?? modalPositions.center;
 
 	useEscapeKey(open, onClose);
+	useBodyScrollLock(open);
+
 	if (!open) return null;
 
 	return createPortal(
