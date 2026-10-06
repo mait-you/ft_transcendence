@@ -72,6 +72,16 @@ Vite is the development and build tool used for the React application.It provide
 
 ESLint checks the JavaScript and JSX code for problems and helps keep the code consistent.
 
+## Design System
+
+The frontend uses a shared design system built with Tailwind CSS.
+
+Design tokens such as colors, typography, borders, and radius are defined in `src/index.css`.
+
+For the rules and usage of the design system, see:
+
+[DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md)
+
 ## Environment Variables
 
 The frontend uses Vite environment variables.

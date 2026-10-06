@@ -4,3 +4,4 @@ __pycache__/
 venv/
 nginx/ssl/*
 .DS_Store
+.vscode/
