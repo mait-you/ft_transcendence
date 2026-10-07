@@ -30,6 +30,16 @@ const useFocusTrap = (open, dialogRef) => {
 				event.preventDefault();
 				first.focus();
 			}
+
+			if (!dialog.contains(document.activeElement)) {
+				event.preventDefault();
+
+				if (event.shiftKey) {
+					last.focus();
+				} else {
+					first.focus();
+				}
+			}
 		};
 
 		document.addEventListener("keydown", handleKeyDown);
