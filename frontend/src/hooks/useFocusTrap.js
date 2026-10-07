@@ -14,6 +14,12 @@ const useFocusTrap = (open, dialogRef) => {
 				"button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), a[href]",
 			);
 
+			if (focusableElements.length === 0) {
+				event.preventDefault();
+				dialog.focus();
+				return;
+			}
+
 			const first = focusableElements[0];
 			const last = focusableElements[focusableElements.length - 1];
 
