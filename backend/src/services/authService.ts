@@ -16,13 +16,13 @@ async function createUser(
 		hashedPassword: string | null,
 		displayName: string,
 		googleID: string | null
-	): Promise<AuthUserResponse | null> {
+	): Promise<AuthUserResponse> {
 	const result = await pool.query<AuthUserResponse>(`
 	INSERT INTO users (email, hashed_password, display_name, google_id)
 	VALUES ($1, $2, $3, $4)
 	RETURNING id, email, display_name, is_active, user_role, avatar_url
 	`, [email, hashedPassword, displayName, googleID]);
-	return result.rows[0] || null;
+	return result.rows[0];
 }
 
 async function updateAvatar(avatarUrl: string, userId: string): Promise<AuthUserResponse> {

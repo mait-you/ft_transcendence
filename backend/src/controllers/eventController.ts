@@ -11,19 +11,20 @@ import {
 } from "../services/eventService.js";
 import {createEventSchema , updateEventSchema} from "../validations/eventValidation.js"
 import {uuidSchema} from "../validations/globalValidation.js";
+import { Request, Response } from "express";
 
-async function getEvents(req, res) {
+async function getEvents(req: Request, res: Response) {
 	try {
 		const events = await fetchAllEvents();
 		res.status(200).json({ status: "success", data: events});
 	}
-	catch (err) {
+	catch (err: any) {
 		console.error(err.message);
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }
 
-async function getEvent(req, res) {
+async function getEvent(req: Request, res: Response) {
 	try {
 		const parsed = uuidSchema.safeParse(req.params.id);
 		if (!parsed.success) {
@@ -35,29 +36,29 @@ async function getEvent(req, res) {
 		}
 		res.status(200).json({ status: "success", data: event});
 	}
-	catch (err) {
+	catch (err: any) {
 		console.error(err.message);
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }
 
-async function createEvent(req, res) {
+async function createEvent(req: Request, res: Response) {
 	try {
 		const parsedData = createEventSchema.safeParse(req.body);
 		if (!parsedData.success) {
 			return res.status(400).json({ status: "error", message: parsedData.error.issues[0].message});
 		}
-		const eventData = {...parsedData.data, organizerId: req.user.id};
+		const eventData = {...parsedData.data, organizerId: req.user!.id};
 		const newEvent = await createEventRecord(eventData);
 		res.status(201).json({ status: "success", data: newEvent});
 	}
-	catch (err) {
+	catch (err: any) {
 		console.error(err.message);
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }
 
-async function updateEvent(req, res) {
+async function updateEvent(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
@@ -67,10 +68,10 @@ async function updateEvent(req, res) {
 		if (!event) {
 			return res.status(404).json({status: "error", message: "Event not found"});
 		}
-		if (req.user.id != event.organizer_id && req.user.role != "ADMIN") {
+		if (req.user!.id != event.organizer_id && req.user!.role != "ADMIN") {
 			return res.status(403).json({ status: "error", message: "You are not authorized to modify this event"});
 		}
-		if (req.user.role != "ADMIN" && event.event_status !== "draft" && event.event_status !== "rejected") {
+		if (req.user!.role != "ADMIN" && event.event_status !== "draft" && event.event_status !== "rejected") {
 			return res.status(400).json({
 				status: "error",
 				message: "Cannot edit event. Only events in draft or rejected status can be modified.",
@@ -88,13 +89,13 @@ async function updateEvent(req, res) {
 		const newEvent = await updateEventRecord(query, values);
 		res.status(200).json({ status: "success", data: newEvent});
 	}
-	catch (err) {
+	catch (err: any) {
 		console.error(err.message);
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }
 
-async function deleteEvent(req, res) {
+async function deleteEvent(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
@@ -104,19 +105,19 @@ async function deleteEvent(req, res) {
 		if (!event) {
 			return res.status(404).json({status: "error", message: "Event not found"});
 		}
-		if (req.user.id != event.organizer_id && req.user.role != "ADMIN") {
+		if (req.user!.id != event.organizer_id && req.user!.role != "ADMIN") {
 			return res.status(403).json({ status: "error", message: "You are not authorized to modify this event"});
 		}
 		const deletedEvent = await deleteEventRecord(parsedId.data);
 		res.status(200).json({ status: "success", message: "Event deleted successfully"});
 	}
-	catch (err) {
+	catch (err: any) {
 		console.error(err.message);
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }
 
-async function submitEvent(req, res) {
+async function submitEvent(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
@@ -126,7 +127,7 @@ async function submitEvent(req, res) {
 		if (!event) {
 			return res.status(404).json({status: "error", message: "Event not found"});
 		}
-		if (req.user.id != event.organizer_id && req.user.role != "ADMIN") {
+		if (req.user!.id != event.organizer_id && req.user!.role != "ADMIN") {
 			return res.status(403).json({ status: "error", message: "You are not authorized to submit this event"});
 		}
 		if (event.event_status != "draft" && event.event_status != "rejected") {
@@ -149,13 +150,13 @@ async function submitEvent(req, res) {
 			data: updatedEvent
 		});
 	}
-	catch (err) {
+	catch (err: any) {
 		console.error(err.message);
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }
 
-async function publishEvent(req, res) {
+async function publishEvent(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
@@ -165,7 +166,7 @@ async function publishEvent(req, res) {
 		if (!event) {
 			return res.status(404).json({status: "error", message: "Event not found"});
 		}
-		if (req.user.id != event.organizer_id && req.user.role != "ADMIN") {
+		if (req.user!.id != event.organizer_id && req.user!.role != "ADMIN") {
 			return res.status(403).json({ status: "error", message: "You are not authorized to publish this event"});
 		}
 		if (event.event_status != "approved") {
@@ -188,13 +189,13 @@ async function publishEvent(req, res) {
 			data: updatedEvent
 		});
 	}
-	catch (err) {
+	catch (err: any) {
 		console.error(err.message);
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }
 
-async function unpublishEvent(req, res) {
+async function unpublishEvent(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
@@ -204,7 +205,7 @@ async function unpublishEvent(req, res) {
 		if (!event) {
 			return res.status(404).json({status: "error", message: "Event not found"});
 		}
-		if (req.user.id != event.organizer_id && req.user.role != "ADMIN") {
+		if (req.user!.id != event.organizer_id && req.user!.role != "ADMIN") {
 			return res.status(403).json({ status: "error", message: "You are not authorized to unpublish this event"});
 		}
 
@@ -228,7 +229,7 @@ async function unpublishEvent(req, res) {
 			data: updatedEvent
 		});
 	}
-	catch (err) {
+	catch (err: any) {
 		console.error(err.message);
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
