@@ -16,6 +16,13 @@
 		"noEmit": true,
 		"jsx": "react-jsx",
 
+		"allowJs": true, // Allow .js and .jsx files to be part of this TypeScript project.
+
+		"baseUrl": ".",
+		"paths": {
+			"@/*": ["src/*"]
+		},
+
 		/* Linting */
 		"noUnusedLocals": true,
 		"noUnusedParameters": true,
