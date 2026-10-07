@@ -10,13 +10,26 @@ const useFocusTrap = (open, dialogRef) => {
 		const handleKeyDown = (event) => {
 			if (event.key !== "Tab") return;
 
-			const focusableElements = dialog.querySelectorAll(
-				"button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), a[href]",
-			);
+			const focusableElements = Array.from(
+				dialog.querySelectorAll(
+					"button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), a[href]",
+				),
+			).filter((element) => element.getClientRects().length > 0);
 
 			if (focusableElements.length === 0) {
 				event.preventDefault();
 				dialog.focus();
+				return;
+			}
+
+			if (document.activeElement === dialog) {
+				event.preventDefault();
+
+				if (event.shiftKey) {
+					last.focus();
+				} else {
+					first.focus();
+				}
 				return;
 			}
 
