@@ -1,6 +1,7 @@
 import { createPortal } from "react-dom";
+import { useRef } from "react";
 
-import { useEscapeKey, useBodyScrollLock } from "@/hooks";
+import { useEscapeKey, useBodyScrollLock, useFocus } from "@/hooks";
 
 const modalSizes = {
 	sm: "max-w-sm",
@@ -30,11 +31,7 @@ const ModalBody = ({ className = "p-4", children, ...props }) => {
 	);
 };
 
-const ModalFooter = ({
-	className = "p-4 flex justify-end",
-	children,
-	...props
-}) => {
+const ModalFooter = ({ className = "p-4 flex justify-end", children, ...props }) => {
 	return (
 		<div className={className} {...props}>
 			{children}
@@ -54,8 +51,11 @@ const Modal = ({
 	const currentSize = modalSizes[size] ?? modalSizes.md;
 	const currentPosition = modalPositions[position] ?? modalPositions.center;
 
+	const dialogRef = useRef(null);
+
 	useEscapeKey(open, onClose);
 	useBodyScrollLock(open);
+	useFocus(open, dialogRef);
 
 	if (!open) return null;
 
@@ -67,7 +67,9 @@ const Modal = ({
 			/>
 
 			<div
-				className={`relative w-full ${currentSize} rounded-xl border-thin border-border-default bg-bg-default shadow-lg ${className}`}
+				ref={dialogRef}
+				tabIndex={-1}
+				className={`relative w-full ${currentSize} rounded-lg border-thin border-border-default bg-bg-default shadow-lg ${className}`}
 				{...props}
 			>
 				{children}
