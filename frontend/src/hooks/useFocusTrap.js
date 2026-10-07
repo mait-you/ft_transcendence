@@ -22,6 +22,9 @@ const useFocusTrap = (open, dialogRef) => {
 				return;
 			}
 
+			const first = focusableElements[0];
+			const last = focusableElements[focusableElements.length - 1];
+
 			if (document.activeElement === dialog) {
 				event.preventDefault();
 
@@ -32,9 +35,6 @@ const useFocusTrap = (open, dialogRef) => {
 				}
 				return;
 			}
-
-			const first = focusableElements[0];
-			const last = focusableElements[focusableElements.length - 1];
 
 			if (event.shiftKey && document.activeElement === first) {
 				event.preventDefault();
