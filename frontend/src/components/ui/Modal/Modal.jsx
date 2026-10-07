@@ -1,7 +1,7 @@
 import { createPortal } from "react-dom";
 import { useRef } from "react";
 
-import { useEscapeKey, useBodyScrollLock, useFocus } from "@/hooks";
+import { useEscapeKey, useBodyScrollLock, useFocus, useFocusTrap } from "@/hooks";
 
 const modalSizes = {
 	sm: "max-w-sm",
@@ -56,6 +56,7 @@ const Modal = ({
 	useEscapeKey(open, onClose);
 	useBodyScrollLock(open);
 	useFocus(open, dialogRef);
+	useFocusTrap(open, dialogRef);
 
 	if (!open) return null;
 
