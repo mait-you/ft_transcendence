@@ -1,18 +1,21 @@
-import { Link } from 'react-router-dom';
+import { Badge } from "@/components/ui";
 
-function NotFound() {
+const NotFound = () => {
 	return (
-		<div className="min-h-screen flex flex-col items-center justify-center gap-6 bg-gray-50 p-4 md:p-8 lg:p-12">
-			<h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-gray-800 ">404</h1>
-			<p className="text-sm md:text-base lg:text-lg text-gray-500 ">Page not found</p>
-			<Link
-				to="/"
-				className="text-lg md:text-xl lg:text-2xl text-white px-6 py-3 bg-violet-600 rounded-xl hover:bg-violet-900"
-			>
-				Go back Home
-			</Link>
+		<div>
+			<div className="flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
+				<Badge variant="error">Error 404</Badge>
+
+				<h1 className="font-display text-3xl font-bold tracking-tight text-text-default md:text-5xl lg:text-6xl">
+					Page not found
+				</h1>
+
+				<p className="max-w-md text-sm text-text-secondary md:text-base lg:text-lg">
+					The page you are looking for does not exist or may have been moved.
+				</p>
+			</div>
 		</div>
 	);
-}
+};
 
 export default NotFound;
