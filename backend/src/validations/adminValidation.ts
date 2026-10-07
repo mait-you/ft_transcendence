@@ -29,3 +29,7 @@ export const EventQuerySchema = z.object({
 export const rejectEventSchema = z.object({
 	reason: z.string().trim().min(5).max(500)
 });
+
+export type UserQueryInput = z.infer<typeof UserQuerySchema>;
+export type EventQueryInput = z.infer<typeof EventQuerySchema>;
+export type RejectEventInput = z.infer<typeof rejectEventSchema>;
