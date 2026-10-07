@@ -5,7 +5,12 @@ const useFocus = (open, dialogRef) => {
 		if (!open) return;
 
 		// document.activeElement is The element currently focused :)
-		if (!dialogRef?.current.contains(document.activeElement)) dialogRef?.current.focus();
+		const previousFocus = document.activeElement;
+
+		if (!dialogRef?.current.contains(previousFocus)) dialogRef?.current.focus();
+		return () => {
+			previousFocus?.focus();
+		};
 	}, [open, dialogRef]);
 };
 
