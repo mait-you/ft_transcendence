@@ -1,4 +1,4 @@
-const formatPrice = (price) => {
+const formatPrice = (price: string | number): string => {
 	const numericPrice = Number(price);
 
 	if (numericPrice === 0) return "Free";

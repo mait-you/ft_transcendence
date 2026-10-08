@@ -1,4 +1,4 @@
-const formatDate = (date) => {
+const formatDate = (date: string): string => {
 	return new Date(date).toLocaleString(undefined, {
 		year: "numeric",
 		month: "numeric",
@@ -8,7 +8,7 @@ const formatDate = (date) => {
 	});
 };
 
-const formatDateShort = (date) => {
+const formatDateShort = (date: string): string => {
 	return new Date(date).toLocaleString(undefined, {
 		year: "numeric",
 		month: "numeric",
