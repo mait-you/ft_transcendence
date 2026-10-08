@@ -1,6 +1,7 @@
 import { createPortal } from "react-dom";
+import { useRef } from "react";
 
-import useEscapeKey from "@/hooks/useEscapeKey";
+import { useEscapeKey, useBodyScrollLock, useFocus, useFocusTrap } from "@/hooks";
 
 const modalSizes = {
 	sm: "max-w-sm",
@@ -50,7 +51,13 @@ const Modal = ({
 	const currentSize = modalSizes[size] ?? modalSizes.md;
 	const currentPosition = modalPositions[position] ?? modalPositions.center;
 
+	const dialogRef = useRef(null);
+
 	useEscapeKey(open, onClose);
+	useBodyScrollLock(open);
+	useFocus(open, dialogRef);
+	useFocusTrap(open, dialogRef);
+
 	if (!open) return null;
 
 	return createPortal(
@@ -61,7 +68,9 @@ const Modal = ({
 			/>
 
 			<div
-				className={`relative w-full ${currentSize} rounded-xl border-thin border-border-default bg-bg-default shadow-lg ${className}`}
+				ref={dialogRef}
+				tabIndex={-1}
+				className={`relative w-full ${currentSize} rounded-lg border-thin border-border-default bg-bg-default shadow-lg ${className}`}
 				{...props}
 			>
 				{children}
