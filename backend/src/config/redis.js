@@ -1,23 +1,40 @@
+/**
+ * @fileoverview Shared Redis infrastructure for the backend.
+ * Use redisClient for normal Redis commands.
+ * Use createSocketRedisClients() when Socket.IO needs dedicated Pub/Sub connections.
+ * Persistent application data remains in PostgreSQL.
+ */
+
 import { createClient } from "redis";
 
-const redisClient = createClient({
-    url: process.env.REDIS_URL,
-});
+function addRedisEventListeners(client, name){
 
-redisClient.on("error", (error) => {
-    console.error("[Redis] error:", error.message);
-});
+    client.on("error", (error) => {
+        console.error(`[Redis:${name}] error:`, error.message);
+    });
 
-redisClient.on("reconnecting", () => {
-    console.log("[Redis] reconnecting...");
-});
+    client.on("reconnecting", () => {
+        console.log(`[Redis:${name}] reconnecting...`);
+    });
 
-redisClient.on("ready", () => {
-    console.log("[Redis] ready");
-});
+    client.on("ready", () => {
+        console.log(`[Redis:${name}] ready`);
+    });
+}
+
+function createRedisClient(name){
+
+    const client = createClient({ url: process.env.REDIS_URL });
+
+    addRedisEventListeners(client, name);
+
+    return client;
+}
+
+const redisClient = createRedisClient("main");
 
 async function connectRedis() {
-    
+
     try {
         await redisClient.connect();
         console.log("[Redis] Connected");
@@ -28,4 +45,14 @@ async function connectRedis() {
     }
 }
 
-export { redisClient, connectRedis };
+function createSocketRedisClients() {
+
+    const pubClient = createRedisClient("socket-Pub");
+    
+    const subClient = pubClient.duplicate();
+    addRedisEventListeners(subClient, "socket-Sub");
+
+    return { pubClient, subClient };
+}
+
+export { redisClient, connectRedis, createSocketRedisClients };
