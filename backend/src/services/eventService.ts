@@ -1,7 +1,8 @@
 import pool from "../config/db.js";
+import { EventStatus, Event, EventWithDetails, CreateEventParams } from "../types/event.types.js";
 
-async function fetchAllEvents() {
-	const result = await pool.query(
+async function fetchAllEvents(): Promise<EventWithDetails[]> {
+	const result = await pool.query<EventWithDetails>(
 	`SELECT
 	events.id,
 	events.title,
@@ -23,8 +24,8 @@ async function fetchAllEvents() {
 	return result.rows;
 }
 
-async function fetchEventById(id) {
-	const result = await pool.query(
+async function fetchEventById(id: string): Promise<EventWithDetails | null> {
+	const result = await pool.query<EventWithDetails>(
 		`SELECT
 		events.id,
 		events.title,
@@ -45,7 +46,7 @@ async function fetchEventById(id) {
 		LEFT JOIN users ON events.organizer_id = users.id
 		WHERE events.id = $1;`, [id]
 	);
-	return result.rows[0];
+	return result.rows[0] || null;
 }
 
 async function createEventRecord({
@@ -59,8 +60,8 @@ async function createEventRecord({
 	isPublished = false,
 	categoryId = null,
 	organizerId
-}) {
-	const result = await pool.query(
+}: CreateEventParams): Promise<Event> {
+	const result = await pool.query<Event>(
 		`INSERT INTO events (
 			title, event_desc, cover_image, event_date, 
 			event_location, event_capacity, price, 
@@ -76,8 +77,8 @@ async function createEventRecord({
 	return result.rows[0];
 }
 
-function buildUpdateEventQuery(id, data) {
-	const COLUMN_MAP = {
+function buildUpdateEventQuery(id: string, data: Record<string, any>) {
+	const COLUMN_MAP: Record<string, string>= {
 		title: "title",
 		eventDesc: "event_desc",
 		coverImage: "cover_image",
@@ -101,32 +102,32 @@ function buildUpdateEventQuery(id, data) {
 	return { query, values };
 }
 
-async function updateEventRecord(query, values) {
-	const result = await pool.query(query, values);
-	return result.rows[0];
+async function updateEventRecord(query: string, values: any[]): Promise<Event | null> {
+	const result = await pool.query<Event>(query, values);
+	return result.rows[0] || null;
 }
 
-async function deleteEventRecord(id) {
-	const result = await pool.query(
+async function deleteEventRecord(id: string): Promise<{ id: string } | null> {
+	const result = await pool.query<{ id: string }>(
 		"DELETE FROM events WHERE id = $1 RETURNING id;",
 		[id]
 	);
-	return result.rows[0];
+	return result.rows[0] || null;
 }
 
-async function submitEventRecord(id) {
-	const result = await pool.query(
+async function submitEventRecord(id: string): Promise<Event | null> {
+	const result = await pool.query<Event>(
 		`UPDATE events
 		SET event_status = 'pending',
 		updated_at = CURRENT_TIMESTAMP
 		WHERE id = $1 AND event_status IN ('draft', 'rejected')
 		RETURNING *;
 		`, [id]);
-	return result.rows[0];
+	return result.rows[0] || null;
 }
 
-async function publishEventRecord(id) {
-	const result = await pool.query(
+async function publishEventRecord(id: string): Promise<Event | null> {
+	const result = await pool.query<Event>(
 		`UPDATE events
 		SET event_status = 'published',
 		is_published = true,
@@ -134,11 +135,11 @@ async function publishEventRecord(id) {
 		WHERE id = $1 AND event_status = 'approved'
 		RETURNING *;
 		`, [id]);
-	return result.rows[0];
+	return result.rows[0] || null;
 }
 
-async function unpublishEventRecord(id) {
-	const result = await pool.query(
+async function unpublishEventRecord(id: string): Promise<Event | null> {
+	const result = await pool.query<Event>(
 		`UPDATE events
 		SET event_status = 'draft',
 		is_published = false,
@@ -146,10 +147,10 @@ async function unpublishEventRecord(id) {
 		WHERE id = $1 AND event_status = 'published'
 		RETURNING *;
 		`, [id]);
-	return result.rows[0];
+	return result.rows[0] || null;
 }
 
-async function autoCompleteEvent() {
+async function autoCompleteEvent(): Promise<number> {
 	const result = await pool.query(
 		`UPDATE events
 		SET event_status = 'completed',
@@ -158,7 +159,7 @@ async function autoCompleteEvent() {
 		WHERE event_status = 'published' AND event_date::date < CURRENT_DATE
 		RETURNING id;`
 	);
-	return result.rowCount;
+	return result.rowCount ?? 0;
 }
 
 export {

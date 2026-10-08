@@ -19,9 +19,10 @@ import {
 	EventQuerySchema,
 	rejectEventSchema,
 } from "../validations/adminValidation.js";
+import { Request, Response } from "express";
 
 // Admin User Management and Moderation
-async function adminGetUsers(req, res) {
+async function adminGetUsers(req: Request, res: Response) {
 	try {
 		const parsed = UserQuerySchema.safeParse(req.query);
 		if (!parsed.success) {
@@ -42,13 +43,15 @@ async function adminGetUsers(req, res) {
 			}
 		});
 	}
-	catch(err) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
 
-async function adminGetUser(req, res) {
+async function adminGetUser(req: Request, res: Response) {
 	try {
 		const parsed = uuidSchema.safeParse(req.params.id);
 		if (!parsed.success) {
@@ -60,13 +63,15 @@ async function adminGetUser(req, res) {
 		}
 		res.status(200).json({status: "success", data: user});
 	}
-	catch(err) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
 
-async function changeUserRole(req, res) {
+async function changeUserRole(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
@@ -82,13 +87,15 @@ async function changeUserRole(req, res) {
 		}
 		res.status(200).json({status: "success", data: user});
 	}
-	catch(err) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
 
-async function changeUserStatus(req, res) {
+async function changeUserStatus(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
@@ -98,7 +105,7 @@ async function changeUserStatus(req, res) {
 		if (!parsedBody.success) {
 			return res.status(400).json({ status: "error", message: parsedBody.error.issues[0].message });
 		}
-		if (req.user.id.toLowerCase() === parsedId.data.toLowerCase()) {
+		if (req.user!.id.toLowerCase() === parsedId.data.toLowerCase()) {
 			return res.status(400).json({status: "error", message: "Admin cannot change their own status"});
 		}
 		const user = await updateUserStatus(parsedId.data, parsedBody.data.isActive);
@@ -107,15 +114,17 @@ async function changeUserStatus(req, res) {
 		}
 		res.status(200).json({status: "success", data: user});
 	}
-	catch(err) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
 
 // Admin Event Management and Moderation
 
-async function adminGetEvents(req, res) {
+async function adminGetEvents(req: Request, res: Response) {
 	try {
 		const parsed = EventQuerySchema.safeParse(req.query);
 		if (!parsed.success) {
@@ -136,13 +145,15 @@ async function adminGetEvents(req, res) {
 			}
 		});
 	}
-	catch(err) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
 
-async function adminGetEvent(req, res) {
+async function adminGetEvent(req: Request, res: Response) {
 	try {
 		const parsed = uuidSchema.safeParse(req.params.id);
 		if (!parsed.success) {
@@ -154,13 +165,15 @@ async function adminGetEvent(req, res) {
 		}
 		res.status(200).json({status: "success", data: event});
 	}
-	catch(err) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
 
-async function adminApproveEvent(req, res) {
+async function adminApproveEvent(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
@@ -186,13 +199,15 @@ async function adminApproveEvent(req, res) {
 		}
 		res.status(200).json({status: "success", data: updated_event});
 	}
-	catch(err) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
 
-async function adminRejectEvent(req, res) {
+async function adminRejectEvent(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
@@ -222,13 +237,15 @@ async function adminRejectEvent(req, res) {
 		}
 		res.status(200).json({status: "success", data: updated_event});
 	}
-	catch(err) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
 
-async function adminSuspendEvent(req, res) {
+async function adminSuspendEvent(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
@@ -254,13 +271,15 @@ async function adminSuspendEvent(req, res) {
 		}
 		res.status(200).json({status: "success", data: updated_event});
 	}
-	catch(err) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
 
-async function adminRestoreEvent(req, res) {
+async function adminRestoreEvent(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
@@ -286,13 +305,15 @@ async function adminRestoreEvent(req, res) {
 		}
 		res.status(200).json({status: "success", data: updated_event});
 	}
-	catch(err) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
 
-async function adminDeleteEvent(req, res) {
+async function adminDeleteEvent(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
@@ -304,8 +325,10 @@ async function adminDeleteEvent(req, res) {
 		}
 		res.status(200).json({status: "success", message: "Event deleted successfully by admin"});
 	}
-	catch(err) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }

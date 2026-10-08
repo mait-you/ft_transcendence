@@ -1,4 +1,4 @@
-import express from "express";
+import express, {Application, Request, Response} from "express";
 import cors from "cors";
 import healthRouter from "./routes/health.js";
 import categoryRouter from "./routes/categoryRoutes.js";
@@ -8,7 +8,7 @@ import cookieParser from "cookie-parser"
 import eventRouter from "./routes/eventRouter.js"
 import adminRouter from "./routes/adminRoutes.js"
 
-const app = express();
+const app: Application = express();
 
 app.use(cors({
 	origin: process.env.FRONTEND_URL || "http://localhost:5173",
@@ -26,7 +26,7 @@ app.use("/api/auth", authRouter);
 app.use("/api/events", eventRouter);
 app.use("/api/admin", adminRouter);
 
-app.get("/", (req, res) => {
+app.get("/", (req: Request, res: Response) => {
 	res.status(200).json( { status: "success", message: "hello world" } );
 })
 
