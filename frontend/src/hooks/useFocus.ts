@@ -8,11 +8,12 @@ const useFocus = (open: boolean, dialogRef: RefObject<HTMLElement | null>) => {
 		// document.activeElement is The element currently focused :)
 		const previousFocus = document.activeElement;
 
-		if (dialogRef.current && !dialogRef.current.contains(previousFocus))
+		if (dialogRef.current && !dialogRef.current.contains(previousFocus)) {
 			dialogRef.current.focus();
-
+		}
 		return () => {
-			previousFocus instanceof HTMLElement && previousFocus.focus();
+			if (previousFocus instanceof HTMLElement)
+				previousFocus.focus();
 		};
 	}, [open, dialogRef]);
 };
