@@ -81,7 +81,7 @@ async function logoutUser(req: Request, res: Response) {
 		}
 		res.clearCookie("refreshToken", {
 			httpOnly: true,
-			secure: false,
+			secure: process.env.NODE_ENV === "production",
 			sameSite: "lax",
 			path: "/api/auth"
 		} );
