@@ -1,5 +1,8 @@
 import { createContext } from "react";
 
-const FieldContext = createContext(null);
+export interface FieldContextValue {
+	id: string;
+	invalid: boolean;
+}
 
-export default FieldContext;
+export const FieldContext = createContext<FieldContextValue | null>(null);
