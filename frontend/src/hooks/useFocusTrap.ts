@@ -1,17 +1,21 @@
 import { useEffect } from "react";
+import type { RefObject } from "react";
 
-const useFocusTrap = (open, dialogRef) => {
+const useFocusTrap = (
+	open: boolean,
+	dialogRef: RefObject<HTMLElement | null>,
+) => {
 	useEffect(() => {
 		if (!open) return;
 
 		const dialog = dialogRef.current;
 		if (!dialog) return;
 
-		const handleKeyDown = (event) => {
+		const handleKeyDown = (event: KeyboardEvent) => {
 			if (event.key !== "Tab") return;
 
 			const focusableElements = Array.from(
-				dialog.querySelectorAll(
+				dialog.querySelectorAll<HTMLElement>(
 					"button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), a[href]",
 				),
 			).filter((element) => element.getClientRects().length > 0);

@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 
-const useEscapeKey = (enabled, onClose) => {
+const useEscapeKey = (enabled: boolean, onClose?: () => void) => {
 	useEffect(() => {
 		if (!enabled) return;
 
-		const handleKeyDown = (event) => {
+		const handleKeyDown = (event: KeyboardEvent) => {
 			if (event.key === "Escape") onClose?.();
 		};
 

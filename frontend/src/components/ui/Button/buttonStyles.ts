@@ -23,13 +23,24 @@ const variantClasses = {
 	outline:
 		"border-thin border-border-primary text-text-primary hover:bg-bg-primary-subdued active:opacity-90 disabled:bg-transparent disabled:border-border-disabled disabled:text-text-disabled disabled:hover:bg-transparent",
 
-	danger:
-		"bg-bg-error text-text-on-primary hover:opacity-90 active:opacity-80 disabled:bg-bg-disabled disabled:text-text-disabled disabled:hover:bg-bg-disabled",
+	danger: "bg-bg-error text-text-on-primary hover:opacity-90 active:opacity-80 disabled:bg-bg-disabled disabled:text-text-disabled disabled:hover:bg-bg-disabled",
 
 	link: "text-text-primary hover:underline active:opacity-80 disabled:no-underline disabled:text-text-disabled",
 };
 
 // Standardize with other components that use "error" for danger variant
-variantClasses.error = variantClasses.danger;
+const buttonVariantClasses = {
+	...variantClasses,
+	error: variantClasses.danger,
+};
 
-export { baseClasses, sizeClasses, iconOnlySizeClasses, variantClasses };
+type ButtonSize = keyof typeof sizeClasses;
+type ButtonVariant = keyof typeof buttonVariantClasses;
+
+export type { ButtonSize, ButtonVariant };
+export {
+	baseClasses,
+	sizeClasses,
+	iconOnlySizeClasses,
+	buttonVariantClasses as variantClasses,
+};

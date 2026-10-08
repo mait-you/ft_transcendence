@@ -2,7 +2,7 @@
 	"compilerOptions": {
 		"target": "ES2023", // JavaScript ES2023
 		"noEmit": true, // Check types without generating JS
-		"lib": ["ES2023", "DOM"], // Include JS types and browser types.
+		"lib": ["ES2023", "DOM"], // Include JS types and browser types. (/// <reference lib="dom" />)
 		"module": "ESNext", // Use modern import/export modules.
 		"types": ["vite/client"], // Include Vite types, such as import.meta.env.
 		"strict": true, // Enable strict type checking.

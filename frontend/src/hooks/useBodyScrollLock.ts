@@ -4,7 +4,7 @@ let originalOverflow = "";
 let originalPaddingRight = "";
 let lockCount = 0;
 
-const useBodyScrollLock = (open) => {
+const useBodyScrollLock = (open: boolean) => {
 	useEffect(() => {
 		if (!open) return;
 
@@ -12,10 +12,13 @@ const useBodyScrollLock = (open) => {
 			originalOverflow = document.body.style.overflow;
 			originalPaddingRight = document.body.style.paddingRight;
 
-			const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+			const scrollbarWidth =
+				window.innerWidth - document.documentElement.clientWidth;
 
 			if (scrollbarWidth > 0) {
-				const padding = parseFloat(getComputedStyle(document.body).paddingRight);
+				const padding = parseFloat(
+					getComputedStyle(document.body).paddingRight,
+				);
 				document.body.style.paddingRight = `${padding + scrollbarWidth}px`;
 			}
 

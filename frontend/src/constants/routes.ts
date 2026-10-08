@@ -13,6 +13,6 @@ const ROUTES = {
 	EVENT_DETAILS: "/events/:id",
 	DESIGN_SYSTEM: "/design-system",
 	ERROR: "*",
-};
+} as const;
 
 export default ROUTES;

@@ -20,14 +20,23 @@ const controlErrorStyles = {
 const controlDisabledStyles =
 	"bg-bg-disabled border-border-disabled text-text-disabled cursor-not-allowed";
 
+interface ControlStyleOptions {
+	variant?: keyof typeof controlVariantStyles;
+	invalid?: boolean;
+	disabled?: boolean;
+	focus?: keyof typeof controlFocusStyles;
+	focusStyle?: boolean;
+}
+
 const getControlStyles = ({
 	variant = "primary",
 	invalid = false,
 	disabled = false,
 	focus = "focusWithin",
 	focusStyle = true,
-} = {}) => {
-	const currentVariant = controlVariantStyles[variant] ?? controlVariantStyles.primary;
+}: ControlStyleOptions = {}) => {
+	const currentVariant =
+		controlVariantStyles[variant] ?? controlVariantStyles.primary;
 
 	if (disabled) {
 		return `${controlBaseStyles} ${currentVariant} ${controlDisabledStyles}`;
@@ -43,11 +52,14 @@ const getControlStyles = ({
 			: controlFocusStyles[focus]
 		: "";
 
-	const baseState = invalid ? "border-border-error" : "hover:border-border-secondary";
+	const baseState = invalid
+		? "border-border-error"
+		: "hover:border-border-secondary";
 
 	const stateStyles = focusClass ? `${baseState} ${focusClass}` : baseState;
 
 	return `${controlBaseStyles} ${currentVariant} ${stateStyles}`;
 };
 
+export type { ControlStyleOptions };
 export { getControlStyles };
