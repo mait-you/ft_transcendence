@@ -18,8 +18,10 @@ async function getEvents(req: Request, res: Response) {
 		const events = await fetchAllEvents();
 		res.status(200).json({ status: "success", data: events});
 	}
-	catch (err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }
@@ -36,8 +38,10 @@ async function getEvent(req: Request, res: Response) {
 		}
 		res.status(200).json({ status: "success", data: event});
 	}
-	catch (err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }
@@ -52,8 +56,10 @@ async function createEvent(req: Request, res: Response) {
 		const newEvent = await createEventRecord(eventData);
 		res.status(201).json({ status: "success", data: newEvent});
 	}
-	catch (err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }
@@ -89,8 +95,10 @@ async function updateEvent(req: Request, res: Response) {
 		const newEvent = await updateEventRecord(query, values);
 		res.status(200).json({ status: "success", data: newEvent});
 	}
-	catch (err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }
@@ -111,8 +119,10 @@ async function deleteEvent(req: Request, res: Response) {
 		const deletedEvent = await deleteEventRecord(parsedId.data);
 		res.status(200).json({ status: "success", message: "Event deleted successfully"});
 	}
-	catch (err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }
@@ -150,8 +160,10 @@ async function submitEvent(req: Request, res: Response) {
 			data: updatedEvent
 		});
 	}
-	catch (err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }
@@ -189,8 +201,10 @@ async function publishEvent(req: Request, res: Response) {
 			data: updatedEvent
 		});
 	}
-	catch (err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }
@@ -229,8 +243,10 @@ async function unpublishEvent(req: Request, res: Response) {
 			data: updatedEvent
 		});
 	}
-	catch (err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }

@@ -7,8 +7,10 @@ async function getUsers(req: Request, res: Response): Promise<void> {
 		const users = await fetchAllUsers();
 		res.status(200).json({status: "success", data: users});
 	}
-	catch(err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
@@ -25,8 +27,10 @@ async function getUser(req: Request, res: Response): Promise<void | Response> {
 		}
 		res.status(200).json({status: "success", data: user});
 	}
-	catch(err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
@@ -42,8 +46,10 @@ async function getMe(req: Request, res: Response): Promise<void | Response> {
 		}
 		res.status(200).json({status: "success", data: user});
 	}
-	catch(err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }

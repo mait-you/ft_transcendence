@@ -17,8 +17,10 @@ async function authenticateUser(req: Request, res: Response, next: NextFunction)
 		}
 		next();
 	}
-	catch (err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(401).json({ status: "error", message: "Invalid or expired token" });
 	}
 }

@@ -27,8 +27,10 @@ async function registerUser(req: Request, res: Response) {
 		const newUser = await createUser(email, hashedPassword, displayName, null);
 		res.status(201).json({ status: "success", data: newUser});
 	}
-	catch(err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({ status: "error", message: "internal server error" });
 	}
 }
@@ -67,8 +69,10 @@ async function loginUser(req: Request, res: Response) {
 		}
 		res.status(401).json({ status: "error", message: "Invalid email or password"});
 	}
-	catch(err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }
@@ -87,8 +91,10 @@ async function logoutUser(req: Request, res: Response) {
 		} );
 		res.status(200).json({ status: "success", message: "Logged out successfully"});
 	}
-	catch(err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }
@@ -101,7 +107,7 @@ async function refreshToken(req: Request, res: Response) {
 		}
 		try {
 			verifyRefreshToken(refreshToken);
-		} catch (err: any) {
+		} catch {
 			return res.status(403).json({ status: "error", message: "Invalid or expired refresh token" });
 		}
 		const user = await getUserByRefreshToken(refreshToken);
@@ -114,8 +120,10 @@ async function refreshToken(req: Request, res: Response) {
 		const accessToken = generateAccessToken(user.id, user.user_role);
 		res.status(200).json({ accessToken});
 	}
-	catch(err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }

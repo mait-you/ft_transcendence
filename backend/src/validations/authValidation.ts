@@ -19,6 +19,3 @@ export const loginSchema = z.object({
 	.min(6, "Invalid Password")
 	.max(100, "Invalid Password)")
 });
-
-export type RegisterSchema = z.infer< typeof registerSchema>;
-export type LoginSchema = z.infer< typeof loginSchema>;

@@ -9,8 +9,10 @@ export function initEventCronJob(): void {
 				console.log(`[CRON] auto completed ${count} events`);
 			}
 		}
-		catch(err: any) {
-			console.error("[CRON] failed to complete event", err.message);
+		catch (err: unknown) {
+			if (err instanceof Error) {
+				console.error("[CRON] failed to complete event", err.message);
+			}
 		}
 	})
 };

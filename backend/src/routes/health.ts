@@ -12,12 +12,13 @@ router.get("/", async (req: Request, res: Response) => {
 			timestamp: new Date().toISOString()
 		});
 	}
-	catch (err: any) {
-		console.error("database error:", err.message);
+	catch (err: unknown) {
+		const message = err instanceof Error ? err.message : "Database error";
+		console.error("database error:", message);
 		res.status(503).json({
 			status: "error",
 			message: "Database connection failed"
-		})
+		});
 	}
 })
 

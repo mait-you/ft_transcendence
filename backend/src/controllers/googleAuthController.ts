@@ -29,6 +29,10 @@ interface GoogleUserInfo {
 	error?: string;
 }
 
+interface HttpError extends Error {
+	statusCode?: number;
+}
+
 function googleOAuth(req: Request, res: Response): void {
 	try {
 		 const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
@@ -50,8 +54,10 @@ function googleOAuth(req: Request, res: Response): void {
 		});
 		res.redirect(`${GOOGLE_AUTH_URL}?${params.toString()}`)
 	}
-	catch (err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({ status: "error", message: "Internal server error" });
 	}
 }
@@ -90,13 +96,13 @@ async function fetchGoogleUserInfo(accessToken: string): Promise<GoogleUserInfo>
 	const userInfoData = (await userInfo.json()) as GoogleUserInfo;
 	if (!userInfo.ok || userInfoData.error) {
 		console.error("UserInfo failed:", userInfoData.error);
-		const err: any = new Error("Failed to fetch Google profile");
+		const err = new Error("Failed to fetch Google profile") as HttpError;
 		err.statusCode = 400;
 		throw err;
 	}
 
 	if (!userInfoData.email || userInfoData.email_verified == false) {
-		const err: any = new Error("Your Google account email is not verified");
+		const err = new Error("Your Google account email is not verified") as HttpError;
 		err.statusCode = 400;
 		throw err;
 	}
@@ -183,12 +189,13 @@ async function googleCallback(req: Request, res: Response): Promise<void | Respo
 		// const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
 		// return res.redirect(`${frontendUrl}/auth/callback`);
 	}
-	catch (err: any) {
-		console.error(err.message);
-		const statusCode = err.statusCode || 500;
-		res.status(statusCode).json({
+	catch (err: unknown) {
+		const error = err as HttpError;
+		console.error(error.message);
+		const statusCode = error.statusCode || 500;
+		return res.status(statusCode).json({
 			status: "error",
-			message: err.message || "Internal server error"
+			message: error.message || "Internal server error"
 		});
 	}
 }

@@ -6,8 +6,10 @@ async function getCategories(req: Request, res: Response): Promise<void> {
 		const categories = await fetchAllCategories();
 		res.status(200).json({status: "success", message: categories});
 	}
-	catch(err:any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 };

@@ -9,11 +9,8 @@ import {
 	adminRejectEventById,
 	adminSuspendEventById,
 	adminRestoreEventById,
-	adminDeleteById,
-	AdminUserQueryParams,
-	AdminEventQueryParams
+	adminDeleteById
 } from "../services/adminService.js";
-import { UserRole } from "../types/auth.types.js";
 import {uuidSchema} from "../validations/globalValidation.js";
 import {
 	UserQuerySchema,
@@ -31,7 +28,7 @@ async function adminGetUsers(req: Request, res: Response) {
 		if (!parsed.success) {
 			return res.status(400).json({status: "error", message: parsed.error.issues[0].message});
 		}
-		const {users, totalUsers} = await adminFetchAllUsers(parsed.data as AdminUserQueryParams);
+		const {users, totalUsers} = await adminFetchAllUsers(parsed.data);
 		const totalPages = Math.ceil(totalUsers / parsed.data.limit);
 		res.status(200).json({
 			status: "success",
@@ -46,8 +43,10 @@ async function adminGetUsers(req: Request, res: Response) {
 			}
 		});
 	}
-	catch(err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
@@ -64,8 +63,10 @@ async function adminGetUser(req: Request, res: Response) {
 		}
 		res.status(200).json({status: "success", data: user});
 	}
-	catch(err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
@@ -80,14 +81,16 @@ async function changeUserRole(req: Request, res: Response) {
 		if (!parsedBody.success) {
 			return res.status(400).json({ status: "error", message: parsedBody.error.issues[0].message });
 		}
-		const user = await updateUserRole(parsedId.data, parsedBody.data.role as UserRole);
+		const user = await updateUserRole(parsedId.data, parsedBody.data.role);
 		if (!user) {
 			return res.status(404).json({status: "error", message: "user not found"});
 		}
 		res.status(200).json({status: "success", data: user});
 	}
-	catch(err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
@@ -111,8 +114,10 @@ async function changeUserStatus(req: Request, res: Response) {
 		}
 		res.status(200).json({status: "success", data: user});
 	}
-	catch(err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
@@ -125,7 +130,7 @@ async function adminGetEvents(req: Request, res: Response) {
 		if (!parsed.success) {
 			return res.status(400).json({status: "error", message: parsed.error.issues[0].message});
 		}
-		const {events, totalEvents} = await adminFetchAllEvents(parsed.data as AdminEventQueryParams);
+		const {events, totalEvents} = await adminFetchAllEvents(parsed.data);
 		const totalPages = Math.ceil(totalEvents / parsed.data.limit);
 		res.status(200).json({
 			status: "success",
@@ -140,8 +145,10 @@ async function adminGetEvents(req: Request, res: Response) {
 			}
 		});
 	}
-	catch(err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
@@ -158,8 +165,10 @@ async function adminGetEvent(req: Request, res: Response) {
 		}
 		res.status(200).json({status: "success", data: event});
 	}
-	catch(err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
@@ -190,8 +199,10 @@ async function adminApproveEvent(req: Request, res: Response) {
 		}
 		res.status(200).json({status: "success", data: updated_event});
 	}
-	catch(err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
@@ -226,8 +237,10 @@ async function adminRejectEvent(req: Request, res: Response) {
 		}
 		res.status(200).json({status: "success", data: updated_event});
 	}
-	catch(err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
@@ -258,8 +271,10 @@ async function adminSuspendEvent(req: Request, res: Response) {
 		}
 		res.status(200).json({status: "success", data: updated_event});
 	}
-	catch(err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
@@ -290,8 +305,10 @@ async function adminRestoreEvent(req: Request, res: Response) {
 		}
 		res.status(200).json({status: "success", data: updated_event});
 	}
-	catch(err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }
@@ -308,8 +325,10 @@ async function adminDeleteEvent(req: Request, res: Response) {
 		}
 		res.status(200).json({status: "success", message: "Event deleted successfully by admin"});
 	}
-	catch(err: any) {
-		console.error(err.message);
+	catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({status: "error", message: "internal server error"});
 	}
 }

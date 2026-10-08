@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-const ROLES = ["ADMIN", "ORGANIZER", "USER"];
+const ROLES = ["ADMIN", "ORGANIZER", "USER"] as const;
 
-const EVENT_STATUS = ['draft', 'pending', 'approved', 'published', 'rejected', 'suspended', 'completed'];
+const EVENT_STATUS = ['draft', 'pending', 'approved', 'published', 'rejected', 'suspended', 'completed'] as const;
 
 export const UserQuerySchema = z.object({
 	page: z.coerce.number().int().min(1).default(1),
@@ -29,7 +29,3 @@ export const EventQuerySchema = z.object({
 export const rejectEventSchema = z.object({
 	reason: z.string().trim().min(5).max(500)
 });
-
-export type UserQueryInput = z.infer<typeof UserQuerySchema>;
-export type EventQueryInput = z.infer<typeof EventQuerySchema>;
-export type RejectEventInput = z.infer<typeof rejectEventSchema>;
