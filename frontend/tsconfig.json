@@ -1,4 +1,7 @@
 {
-	"files": [],
-	"references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.node.json" }]
+	"files": [], // This root configuration checks no files directly.
+	"references": [
+		{ "path": "./tsconfig.app.json" }, // Reference to React files
+		{ "path": "./tsconfig.node.json" } // Reference to Vite config
+	]
 }

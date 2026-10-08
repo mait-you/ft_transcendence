@@ -1,23 +1,13 @@
 {
 	"compilerOptions": {
-		"tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
-		"target": "es2023",
-		"lib": ["ES2023"],
-		"types": ["node"],
-		"skipLibCheck": true,
-
-		/* Bundler mode */
-		"module": "nodenext",
-		"allowImportingTsExtensions": true,
-		"verbatimModuleSyntax": true,
-		"moduleDetection": "force",
-		"noEmit": true,
-
-		/* Linting */
-		"noUnusedLocals": true,
-		"noUnusedParameters": true,
-		"erasableSyntaxOnly": true,
-		"noFallthroughCasesInSwitch": true
+		"target": "ES2023", // JavaScript ES2023
+		"noEmit": true, // Check types without generating JS
+		"lib": ["ES2023"], // Include JS types
+		"module": "NodeNext", // Use Node.js module rules
+		"types": ["node"], // Include Node.js types such as process
+		"strict": true, // Enable strict type checking.
+		"skipLibCheck": true, // Skip checking .d.ts files
+		"verbatimModuleSyntax": true // Use import type for type-only imports.
 	},
-	"include": ["vite.config.ts"]
+	"include": ["vite.config.ts"] // Check the Vite configuration.
 }

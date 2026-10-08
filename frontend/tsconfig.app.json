@@ -1,33 +1,19 @@
 {
 	"compilerOptions": {
-		"tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
-		"target": "es2023",
-		"lib": ["ES2023", "DOM"],
-		"module": "esnext",
-		"types": ["vite/client"],
-		"allowArbitraryExtensions": true,
-		"skipLibCheck": true,
-
-		/* Bundler mode */
-		"moduleResolution": "bundler",
-		"allowImportingTsExtensions": true,
-		"verbatimModuleSyntax": true,
-		"moduleDetection": "force",
-		"noEmit": true,
-		"jsx": "react-jsx",
-
-		"allowJs": true, // Allow .js and .jsx files to be part of this TypeScript project.
-
-		"baseUrl": ".",
+		"target": "ES2023", // JavaScript ES2023
+		"noEmit": true, // Check types without generating JS
+		"lib": ["ES2023", "DOM"], // Include JS types and browser types.
+		"module": "ESNext", // Use modern import/export modules.
+		"types": ["vite/client"], // Include Vite types, such as import.meta.env.
+		"strict": true, // Enable strict type checking.
+		"skipLibCheck": true, // Skip checking .d.ts files
+		"verbatimModuleSyntax": true, // Use import type for type-only imports
+		"moduleResolution": "bundler", // Resolve imports using bundler rules.
+		"jsx": "react-jsx", // Enable React JSX support.
+		"allowJs": true, // Allow JavaScript files during migration.
 		"paths": {
-			"@/*": ["src/*"]
-		},
-
-		/* Linting */
-		"noUnusedLocals": true,
-		"noUnusedParameters": true,
-		"erasableSyntaxOnly": true,
-		"noFallthroughCasesInSwitch": true
+			"@/*": ["./src/*"] // Map @/ imports to the src directory.
+		}
 	},
-	"include": ["src"]
+	"include": ["src"] // Include source files inside src.
 }
