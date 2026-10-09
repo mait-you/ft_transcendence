@@ -30,7 +30,7 @@ const Input = ({
 	...props
 }: InputProps) => {
 	const fieldContext = useContext(FieldContext);
-	const currentSize = inputSizes[size] ?? inputSizes.md;
+	const currentSize = inputSizes[size];
 
 	const controlClasses = getStyles({
 		variant,

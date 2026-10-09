@@ -26,7 +26,7 @@ const Textarea = ({
 	...props
 }: TextareaProps) => {
 	const fieldContext = useContext(FieldContext);
-	const currentSize = textareaSizes[size] ?? textareaSizes.md;
+	const currentSize = textareaSizes[size];
 
 	const controlClasses = getStyles({
 		variant,

@@ -50,8 +50,8 @@ const Modal = ({
 	children,
 	...props
 }: ModalProps) => {
-	const currentSize = sizes[size] ?? sizes.md;
-	const currentPosition = positions[position] ?? positions.center;
+	const currentSize = sizes[size];
+	const currentPosition = positions[position];
 
 	const dialogRef = useRef<HTMLDivElement | null>(null);
 

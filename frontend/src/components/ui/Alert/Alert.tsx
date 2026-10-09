@@ -20,7 +20,7 @@ const Alert = ({
 	className = "",
 	...props
 }: AlertProps) => {
-	const current = variants[variant] ?? variants.info;
+	const current = variants[variant];
 	const VariantIcon = current.icon;
 
 	return (

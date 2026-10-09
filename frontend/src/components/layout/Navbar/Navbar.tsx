@@ -21,8 +21,8 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
 
-	const links = navigationLinks[role] ?? navigationLinks.guest;
-	const actions = navigationActions[role] ?? navigationActions.guest;
+	const links = navigationLinks[role];
+	const actions = navigationActions[role];
 
 	const closeMenu = () => setIsMenuOpen(false);
 	const closeSearch = () => setIsSearchOpen(false);

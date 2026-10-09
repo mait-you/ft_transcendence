@@ -35,8 +35,7 @@ const getStyles = ({
 	focus = "focusWithin",
 	focusStyle = true,
 }: ControlStyleOptions = {}) => {
-	const currentVariant =
-		variants[variant] ?? variants.primary;
+	const currentVariant = variants[variant];
 
 	if (disabled) {
 		return `${controlBaseStyles} ${currentVariant} ${DisabledStyles}`;

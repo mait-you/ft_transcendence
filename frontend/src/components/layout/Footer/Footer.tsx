@@ -9,8 +9,8 @@ interface FooterProps {
 }
 
 const Footer = ({ role = "guest" }: FooterProps) => {
-	const columns = footerColumns[role] ?? footerColumns.guest;
-	const gridColumns = footerGridColumns[role] ?? footerGridColumns.guest;
+	const columns = footerColumns[role];
+	const gridColumns = footerGridColumns[role];
 
 	return (
 		<footer className="w-full border-t-thin border-border-default bg-bg-tertiary">

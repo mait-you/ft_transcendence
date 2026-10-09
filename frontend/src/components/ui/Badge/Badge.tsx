@@ -23,10 +23,10 @@ const Badge = ({
 	className = "",
 	...props
 }: BadgeProps) => {
-	const currentVariant = variants[variant] ?? variants.primary;
-	const currentDot = dotVariants[variant] ?? dotVariants.primary;
-	const currentSize = sizes[size] ?? sizes.md;
-	const currentShape = shapes[shape] ?? shapes.pill;
+	const currentVariant = variants[variant];
+	const currentDot = dotVariants[variant];
+	const currentSize = sizes[size];
+	const currentShape = shapes[shape];
 
 	return (
 		<span

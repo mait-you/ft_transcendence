@@ -22,8 +22,8 @@ const Avatar = ({
 }: AvatarProps) => {
 	// Reset image error when src changes
 	const [hasErrorForSrc, setHasErrorForSrc] = useState<string | null>(null);
-	const currentSize = sizes[size] ?? sizes.md;
-	const currentVariant = variants[variant] ?? variants.primary;
+	const currentSize = sizes[size];
+	const currentVariant = variants[variant];
 	const currentFallback = name ? initials(name).slice(0, 2).toUpperCase() : "?";
 
 	return (

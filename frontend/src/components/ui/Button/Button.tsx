@@ -29,11 +29,8 @@ const Button = ({
 }: ButtonProps) => {
 	const isDisabled = loading || disabled;
 
-	const currentSize = iconOnly
-		? (iconOnlySizes[size] ?? iconOnlySizes.md)
-		: (sizes[size] ?? sizes.md);
-
-	const currentVariant = variants[variant] ?? variants.primary;
+	const currentSize = iconOnly ? iconOnlySizes[size] : sizes[size];
+	const currentVariant = variants[variant];
 
 	return (
 		<button
