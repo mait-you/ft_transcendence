@@ -5,4 +5,6 @@ export interface FieldContextValue {
 	invalid: boolean;
 }
 
-export const FieldContext = createContext<FieldContextValue | null>(null);
+const FieldContext = createContext<FieldContextValue | null>(null);
+
+export default FieldContext;
