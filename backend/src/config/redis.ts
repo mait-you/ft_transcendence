@@ -1,8 +1,7 @@
 /**
- * @fileoverview Shared Redis infrastructure for the backend.
- * Use redisClient for normal Redis commands.
- * Use createSocketRedisClients() when Socket.IO needs dedicated Pub/Sub connections.
- * Persistent application data remains in PostgreSQL.
+ * @fileoverview Shared Redis infrastructure for caching and API rate limiting.
+ * PostgreSQL remains the source of truth for persistent data.
+ * Cache failures must not prevent normal database operations.
  */
 
 import { createClient, RedisClientType } from "redis";
@@ -41,19 +40,9 @@ async function connectRedis(): Promise<void> {
     }
     catch (error: unknown){
         if (error instanceof Error)
-            console.error("[Radis] initial connection failed:", error.message);
+            console.error("[Redis] initial connection failed:", error.message);
         throw error;
     }
 }
 
-function createSocketRedisClients(): {pubClient: RedisClientType, subClient: RedisClientType} {
-
-    const pubClient = createRedisClient("socket-Pub");
-
-    const subClient = pubClient.duplicate();
-    addRedisEventListeners(subClient, "socket-Sub");
-
-    return { pubClient, subClient };
-}
-
-export { redisClient, connectRedis, createSocketRedisClients };
+export { redisClient, connectRedis };
