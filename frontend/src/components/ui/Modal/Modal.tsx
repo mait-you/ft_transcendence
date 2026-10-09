@@ -1,21 +1,12 @@
 import { createPortal } from "react-dom";
 import { useRef } from "react";
-
 import { useEscapeKey, useBodyScrollLock, useFocus, useFocusTrap } from "@/hooks";
+import { sizes, positions } from "./modalStyles";
 
-const modalSizes = {
-	sm: "max-w-sm",
-	md: "max-w-md",
-	lg: "max-w-lg",
-	xl: "max-w-xl",
-};
+import type { HTMLAttributes } from "react";
+import type { ModalSize, ModalPosition } from "./modalStyles";
 
-const modalPositions = {
-	center: "items-center justify-center",
-	topCenter: "items-start justify-center pt-16 sm:pt-20",
-};
-
-const ModalHeader = ({ className = "p-4", children, ...props }) => {
+const ModalHeader = ({ className = "p-4", children, ...props }: HTMLAttributes<HTMLDivElement>) => {
 	return (
 		<div className={className} {...props}>
 			{children}
@@ -23,7 +14,7 @@ const ModalHeader = ({ className = "p-4", children, ...props }) => {
 	);
 };
 
-const ModalBody = ({ className = "p-4", children, ...props }) => {
+const ModalBody = ({ className = "p-4", children, ...props }: HTMLAttributes<HTMLDivElement>) => {
 	return (
 		<div className={className} {...props}>
 			{children}
@@ -31,13 +22,24 @@ const ModalBody = ({ className = "p-4", children, ...props }) => {
 	);
 };
 
-const ModalFooter = ({ className = "p-4 flex justify-end", children, ...props }) => {
+const ModalFooter = ({
+	className = "p-4 flex justify-end",
+	children,
+	...props
+}: HTMLAttributes<HTMLDivElement>) => {
 	return (
 		<div className={className} {...props}>
 			{children}
 		</div>
 	);
 };
+
+interface ModalProps extends HTMLAttributes<HTMLDivElement> {
+	open?: boolean;
+	onClose?: () => void;
+	size?: ModalSize;
+	position?: ModalPosition;
+}
 
 const Modal = ({
 	open = false,
@@ -47,11 +49,11 @@ const Modal = ({
 	className = "",
 	children,
 	...props
-}) => {
-	const currentSize = modalSizes[size] ?? modalSizes.md;
-	const currentPosition = modalPositions[position] ?? modalPositions.center;
+}: ModalProps) => {
+	const currentSize = sizes[size] ?? sizes.md;
+	const currentPosition = positions[position] ?? positions.center;
 
-	const dialogRef = useRef(null);
+	const dialogRef = useRef<HTMLDivElement | null>(null);
 
 	useEscapeKey(open, onClose);
 	useBodyScrollLock(open);

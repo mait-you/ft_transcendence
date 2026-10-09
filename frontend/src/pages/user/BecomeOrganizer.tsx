@@ -3,6 +3,8 @@ import { LuSend } from "react-icons/lu";
 
 import { Field, Input, Textarea, Button, Alert } from "@/components/ui";
 
+import type { ChangeEvent, SubmitEvent } from "react";
+
 const BENEFITS = [
 	{
 		title: "List your halls",
@@ -27,7 +29,7 @@ const BecomeOrganizer = () => {
 		experience: "",
 	});
 
-	const handleChange = (event) => {
+	const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
 		const { name, value } = event.target;
 
 		setFormData((previous) => ({
@@ -36,7 +38,7 @@ const BecomeOrganizer = () => {
 		}));
 	};
 
-	const handleSubmit = (event) => {
+	const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		// TODO: Submit organizer application form data to backend API
 		setSubmitted(true);

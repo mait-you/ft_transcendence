@@ -1,12 +1,21 @@
 import { useContext } from "react";
-import { getControlStyles } from "./controlStyles";
+import { getStyles } from "./formStyles";
 import FieldContext from "./fieldContext";
+
+import type { TextareaHTMLAttributes } from "react";
+import type { ControlStyleOptions } from "./formStyles";
 
 const textareaSizes = {
 	sm: "min-h-20 px-2 py-2 text-sm",
 	md: "min-h-24 px-3 py-2 text-base",
 	lg: "min-h-32 px-4 py-3 text-base",
 };
+
+interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+	variant?: ControlStyleOptions["variant"];
+	size?: keyof typeof textareaSizes;
+	focusStyle?: boolean;
+}
 
 const Textarea = ({
 	variant = "primary",
@@ -15,11 +24,11 @@ const Textarea = ({
 	disabled = false,
 	className = "",
 	...props
-}) => {
+}: TextareaProps) => {
 	const fieldContext = useContext(FieldContext);
 	const currentSize = textareaSizes[size] ?? textareaSizes.md;
 
-	const controlClasses = getControlStyles({
+	const controlClasses = getStyles({
 		variant,
 		invalid: Boolean(fieldContext?.invalid),
 		disabled,

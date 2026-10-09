@@ -1,14 +1,17 @@
 import { FaTwitter, FaInstagram } from "react-icons/fa";
 import { ROUTES } from "@/constants";
 
-const footerGridColumns = {
+import type { UserRole } from "@/types/user";
+import type { FooterColumn, SocialLink } from "@/types/navigation";
+
+const footerGridColumns: Record<UserRole, string> = {
 	guest: "sm:grid-cols-4",
 	user: "sm:grid-cols-5",
 	organizer: "sm:grid-cols-6",
 	admin: "sm:grid-cols-6",
 };
 
-const footerColumns = {
+const footerColumns: Record<UserRole, FooterColumn[]> = {
 	guest: [
 		{
 			title: "Platform",
@@ -104,7 +107,7 @@ const footerColumns = {
 	],
 };
 
-const socialLinks = [
+const socialLinks: SocialLink[] = [
 	{
 		label: "Twitter",
 		href: "https://twitter.com",

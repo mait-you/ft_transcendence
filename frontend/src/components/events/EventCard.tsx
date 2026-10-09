@@ -4,7 +4,13 @@ import { ROUTES } from "@/constants";
 import { formatDateShort } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
 
-const EventCard = ({ event }) => {
+import type { Event } from "@/types/event";
+
+interface EventCardProps {
+	event: Event;
+}
+
+const EventCard = ({ event }: EventCardProps) => {
 	return (
 		<article className="overflow-hidden rounded-lg border-thin border-border-default bg-bg-default shadow-xl">
 			<img

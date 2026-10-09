@@ -1,6 +1,9 @@
 import { NavLink as RouterNavLink } from "react-router-dom";
 
-const getNavigationLinkClasses = (isActive, mobile) => {
+import type { NavLinkProps as RouterNavLinkProps } from "react-router-dom";
+import type { NavLinkItem } from "@/types/navigation";
+
+const getNavigationLinkClasses = (isActive: boolean, mobile: boolean) => {
 	if (mobile) {
 		return [
 			"rounded-md px-3 py-2 text-base font-medium transition-colors",
@@ -18,7 +21,13 @@ const getNavigationLinkClasses = (isActive, mobile) => {
 	].join(" ");
 };
 
-const NavLink = ({ link, mobile = false, onClick, className = "", ...props }) => {
+interface NavLinkProps extends Omit<RouterNavLinkProps, "to" | "className"> {
+	link: NavLinkItem;
+	mobile?: boolean;
+	className?: string;
+}
+
+const NavLink = ({ link, mobile = false, onClick, className = "", ...props }: NavLinkProps) => {
 	return (
 		<RouterNavLink
 			to={link.to}

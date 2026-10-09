@@ -1,10 +1,17 @@
 import Navbar from "@/components/layout/Navbar/Navbar";
 import Footer from "@/components/layout/Footer/Footer";
 
-// TODO: Replace hardcoded user role with authenticated user
-const user = { role: "user" };
+import type { ReactNode } from "react";
+import type { UserRole } from "@/types/user";
 
-const MainLayout = ({ children }) => {
+// TODO: Replace hardcoded user role with authenticated user
+const user: { role: UserRole } = { role: "user" };
+
+interface MainLayoutProps {
+	children: ReactNode;
+}
+
+const MainLayout = ({ children }: MainLayoutProps) => {
 	return (
 		<div className="min-h-screen flex flex-col">
 			<Navbar role={user.role} />

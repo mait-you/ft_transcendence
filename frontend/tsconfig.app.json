@@ -10,7 +10,6 @@
 		"verbatimModuleSyntax": true, // Use import type for type-only imports
 		"moduleResolution": "bundler", // Resolve imports using bundler rules.
 		"jsx": "react-jsx", // Enable React JSX support.
-		"allowJs": true, // Allow JavaScript files during migration.
 		"paths": {
 			"@/*": ["./src/*"] // Map @/ imports to the src directory.
 		}

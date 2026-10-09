@@ -8,8 +8,10 @@ import { ROUTES } from "@/constants";
 import { EVENTS } from "@/data";
 import { formatDate } from "@/utils/formatDate";
 
+import type { ComponentProps } from "react";
+
 // TODO: Replace with backend API
-const searchEvents = (searchTxt) => {
+const searchEvents = (searchTxt: string) => {
 	const normalized = searchTxt.trim().toLowerCase();
 
 	if (!normalized) return [];
@@ -17,7 +19,9 @@ const searchEvents = (searchTxt) => {
 	return EVENTS.filter((event) => event.title.toLowerCase().includes(normalized));
 };
 
-const EventSearchModal = ({ open = false, onClose, ...props }) => {
+type EventSearchModalProps = ComponentProps<typeof Modal>;
+
+const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalProps) => {
 	const [prevOpen, setPrevOpen] = useState(open);
 	const [searchTxt, setSearchTxt] = useState("");
 

@@ -1,7 +1,24 @@
 import { useId } from "react";
 import FieldContext from "./fieldContext";
 
-const Field = ({ children, label, hint, error, required, className = "", ...props }) => {
+import type { HTMLAttributes, ReactNode } from "react";
+
+interface FieldProps extends HTMLAttributes<HTMLDivElement> {
+	label?: ReactNode;
+	hint?: ReactNode;
+	error?: ReactNode;
+	required?: boolean;
+}
+
+const Field = ({
+	children,
+	label,
+	hint,
+	error,
+	required,
+	className = "",
+	...props
+}: FieldProps) => {
 	const id = useId();
 
 	return (

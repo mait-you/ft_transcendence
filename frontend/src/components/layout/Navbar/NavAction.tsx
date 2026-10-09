@@ -1,10 +1,16 @@
 import { Link } from "react-router-dom";
 import { Button, Avatar } from "@/components/ui";
 
-const NavAction = ({ item, mobile = false, onClick }) => {
-	const Icon = item.icon;
+import type { NavActionItem } from "@/types/navigation";
 
-	if (item.id === "profile") {
+interface NavActionProps {
+	item: NavActionItem;
+	mobile?: boolean;
+	onClick?: () => void;
+}
+
+const NavAction = ({ item, mobile = false, onClick }: NavActionProps) => {
+	if (item.type === "link" && item.id === "profile") {
 		return (
 			<Link
 				to={item.to}
@@ -34,9 +40,7 @@ const NavAction = ({ item, mobile = false, onClick }) => {
 				onClick={onClick}
 				className={`relative inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors ${variantClasses} ${sizeClasses}`}
 			>
-				{Icon && (
-					<Icon className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />
-				)}
+				{item.icon && <item.icon className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />}
 				{item.label}
 			</Link>
 		);
@@ -51,7 +55,7 @@ const NavAction = ({ item, mobile = false, onClick }) => {
 			title={item.label}
 			className={mobile ? "w-full justify-start" : ""}
 		>
-			<Icon
+			<item.icon
 				className={mobile ? "size-icon-sm" : "size-icon-md"}
 				strokeWidth="var(--icon-stroke-width)"
 			/>

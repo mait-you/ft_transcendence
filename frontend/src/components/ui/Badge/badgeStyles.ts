@@ -31,33 +31,9 @@ const shapes = {
 	rounded: "rounded-md",
 };
 
-const Badge = ({
-	children,
-	variant = "primary",
-	size = "md",
-	shape = "pill",
-	withDot = false,
-	leftIcon,
-	rightIcon,
-	className = "",
-	...props
-}) => {
-	const currentVariant = variants[variant] ?? variants.primary;
-	const currentSize = sizes[size] ?? sizes.md;
-	const currentShape = shapes[shape] ?? shapes.pill;
-	const currentDot = dotVariants[variant] ?? dotVariants.primary;
+type BadgeVariant = keyof typeof variants;
+type BadgeSize = keyof typeof sizes;
+type BadgeShape = keyof typeof shapes;
 
-	return (
-		<span
-			className={`inline-flex items-center justify-center font-medium border-thin ${currentVariant} ${currentSize} ${currentShape} ${className}`}
-			{...props}
-		>
-			{withDot && <span className={`size-1.5 rounded-full shrink-0 ${currentDot}`} />}
-			{leftIcon}
-			<span>{children}</span>
-			{rightIcon}
-		</span>
-	);
-};
-
-export default Badge;
+export type { BadgeSize, BadgeVariant, BadgeShape };
+export { variants, dotVariants, sizes, shapes };

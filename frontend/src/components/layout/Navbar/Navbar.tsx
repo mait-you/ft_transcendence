@@ -11,7 +11,13 @@ import EventSearchModal from "@/components/events/EventSearchModal";
 import { ROUTES } from "@/constants";
 import { navigationLinks, navigationActions } from "./navbarConfig";
 
-const Navbar = ({ role = "guest" }) => {
+import type { UserRole } from "@/types/user";
+
+interface NavbarProps {
+	role?: UserRole;
+}
+
+const Navbar = ({ role = "guest" }: NavbarProps) => {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
 
@@ -21,7 +27,7 @@ const Navbar = ({ role = "guest" }) => {
 	const closeMenu = () => setIsMenuOpen(false);
 	const closeSearch = () => setIsSearchOpen(false);
 
-	const handleAction = (id) => {
+	const handleAction = (id?: string) => {
 		if (id === "search") setIsSearchOpen(true);
 		// TODO: Implement notifications action
 		// TODO: Implement create action

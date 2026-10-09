@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { getControlStyles } from "./controlStyles";
+import { getStyles } from "./formStyles";
 import FieldContext from "./fieldContext";
 
 const inputSizes = {
@@ -7,6 +7,17 @@ const inputSizes = {
 	md: "h-10 text-base",
 	lg: "h-12 text-base",
 };
+
+import type { InputHTMLAttributes, ReactNode } from "react";
+import type { ControlStyleOptions } from "./formStyles";
+
+interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
+	variant?: ControlStyleOptions["variant"];
+	size?: keyof typeof inputSizes;
+	focusStyle?: boolean;
+	leftIcon?: ReactNode;
+	rightIcon?: ReactNode;
+}
 
 const Input = ({
 	variant = "primary",
@@ -17,11 +28,11 @@ const Input = ({
 	leftIcon,
 	rightIcon,
 	...props
-}) => {
+}: InputProps) => {
 	const fieldContext = useContext(FieldContext);
 	const currentSize = inputSizes[size] ?? inputSizes.md;
 
-	const controlClasses = getControlStyles({
+	const controlClasses = getStyles({
 		variant,
 		invalid: Boolean(fieldContext?.invalid),
 		disabled,

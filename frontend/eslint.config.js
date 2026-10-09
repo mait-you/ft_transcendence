@@ -8,23 +8,27 @@ import { defineConfig, globalIgnores } from "eslint/config";
 export default defineConfig([
 	globalIgnores(["dist"]),
 	{
-		files: ["**/*.{js,jsx,ts,tsx}"],
+		files: ["src/**/*.{ts,tsx}"],
 		extends: [
 			js.configs.recommended,
+			tseslint.configs.recommended,
 			reactHooks.configs.flat.recommended,
 			reactRefresh.configs.vite,
 		],
 		languageOptions: {
 			globals: globals.browser,
-			parserOptions: { ecmaFeatures: { jsx: true } },
 		},
 	},
 	{
-		files: ["**/*.{ts,tsx}"],
-		extends: [tseslint.configs.recommended],
+		files: ["vite.config.ts"],
+		extends: [js.configs.recommended, tseslint.configs.recommended],
+		languageOptions: {
+			globals: globals.node,
+		},
 	},
 	{
-		files: ["vite.config.ts", "eslint.config.js"],
+		files: ["eslint.config.js"],
+		extends: [js.configs.recommended],
 		languageOptions: {
 			globals: globals.node,
 		},

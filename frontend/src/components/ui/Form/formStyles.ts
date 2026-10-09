@@ -1,34 +1,34 @@
 const controlBaseStyles = "rounded-md bg-bg-default transition-colors";
 
-const controlVariantStyles = {
+const variants = {
 	primary: "border-thin border-border-default",
 	secondary: "border-0 bg-bg-secondary",
 };
 
-const controlFocusStyles = {
+const FocusStyles = {
 	focusWithin:
 		"focus-within:border-border-primary focus-within:ring-2 focus-within:ring-border-primary/20",
 	focus: "focus:border-border-primary focus:ring-2 focus:ring-border-primary/20",
 };
 
-const controlErrorStyles = {
+const ErrorStyles = {
 	focusWithin:
 		"focus-within:border-border-error focus-within:ring-2 focus-within:ring-border-error/20",
 	focus: "focus:border-border-error focus:ring-2 focus:ring-border-error/20",
 };
 
-const controlDisabledStyles =
+const DisabledStyles =
 	"bg-bg-disabled border-border-disabled text-text-disabled cursor-not-allowed";
 
 interface ControlStyleOptions {
-	variant?: keyof typeof controlVariantStyles;
+	variant?: keyof typeof variants;
 	invalid?: boolean;
 	disabled?: boolean;
-	focus?: keyof typeof controlFocusStyles;
+	focus?: keyof typeof FocusStyles;
 	focusStyle?: boolean;
 }
 
-const getControlStyles = ({
+const getStyles = ({
 	variant = "primary",
 	invalid = false,
 	disabled = false,
@@ -36,10 +36,10 @@ const getControlStyles = ({
 	focusStyle = true,
 }: ControlStyleOptions = {}) => {
 	const currentVariant =
-		controlVariantStyles[variant] ?? controlVariantStyles.primary;
+		variants[variant] ?? variants.primary;
 
 	if (disabled) {
-		return `${controlBaseStyles} ${currentVariant} ${controlDisabledStyles}`;
+		return `${controlBaseStyles} ${currentVariant} ${DisabledStyles}`;
 	}
 
 	if (variant === "secondary") {
@@ -48,8 +48,8 @@ const getControlStyles = ({
 
 	const focusClass = focusStyle
 		? invalid
-			? controlErrorStyles[focus]
-			: controlFocusStyles[focus]
+			? ErrorStyles[focus]
+			: FocusStyles[focus]
 		: "";
 
 	const baseState = invalid
@@ -62,4 +62,4 @@ const getControlStyles = ({
 };
 
 export type { ControlStyleOptions };
-export { getControlStyles };
+export { getStyles };

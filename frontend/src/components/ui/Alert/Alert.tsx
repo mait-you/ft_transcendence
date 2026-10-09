@@ -1,37 +1,15 @@
-import { LuInfo, LuCircleCheck, LuTriangleAlert, LuCircleAlert, LuX } from "react-icons/lu";
+import { LuX } from "react-icons/lu";
 import Button from "../Button/Button";
 
-const variants = {
-	info: {
-		container: "bg-bg-primary-subdued border-border-primary/40 text-text-primary",
-		icon: LuInfo,
-		iconColor: "text-icon-primary",
-	},
-	success: {
-		container: "bg-bg-success-subdued border-border-success/40 text-text-success",
-		icon: LuCircleCheck,
-		iconColor: "text-icon-success",
-	},
-	warning: {
-		container: "bg-bg-warning-subdued border-border-warning/40 text-text-warning",
-		icon: LuTriangleAlert,
-		iconColor: "text-icon-warning",
-	},
-	error: {
-		container: "bg-bg-error-subdued border-border-error/40 text-text-error",
-		icon: LuCircleAlert,
-		iconColor: "text-icon-error",
-	},
-	neutral: {
-		container: "bg-bg-secondary border-border-default text-text-default",
-		icon: LuInfo,
-		iconColor: "text-icon-secondary",
-	},
-};
+import type { HTMLAttributes, ReactNode } from "react";
+import { variants } from "./alertStyles";
+import type { AlertVariant } from "./alertStyles";
 
-// Semantic aliases mapped to core token styles
-variants.primary = variants.info;
-variants.danger = variants.error;
+interface AlertProps extends HTMLAttributes<HTMLDivElement> {
+	variant?: AlertVariant;
+	icon?: ReactNode;
+	onClose?: () => void;
+}
 
 const Alert = ({
 	children,
@@ -41,7 +19,7 @@ const Alert = ({
 	onClose,
 	className = "",
 	...props
-}) => {
+}: AlertProps) => {
 	const current = variants[variant] ?? variants.info;
 	const VariantIcon = current.icon;
 

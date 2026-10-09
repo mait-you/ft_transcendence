@@ -1,5 +1,17 @@
 import { LuLoader } from "react-icons/lu";
-import { baseClasses, sizeClasses, iconOnlySizeClasses, variantClasses } from "./buttonStyles";
+import { baseClasses, sizes, iconOnlySizes, variants } from "./buttonStyles";
+
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonSize, ButtonVariant } from "./buttonStyles";
+
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+	variant?: ButtonVariant;
+	size?: ButtonSize;
+	loading?: boolean;
+	leftIcon?: ReactNode;
+	rightIcon?: ReactNode;
+	iconOnly?: boolean;
+}
 
 const Button = ({
 	children,
@@ -14,14 +26,14 @@ const Button = ({
 	className = "",
 	onClick,
 	...props
-}) => {
+}: ButtonProps) => {
 	const isDisabled = loading || disabled;
 
 	const currentSize = iconOnly
-		? (iconOnlySizeClasses[size] ?? iconOnlySizeClasses.md)
-		: (sizeClasses[size] ?? sizeClasses.md);
+		? (iconOnlySizes[size] ?? iconOnlySizes.md)
+		: (sizes[size] ?? sizes.md);
 
-	const currentVariant = variantClasses[variant] ?? variantClasses.primary;
+	const currentVariant = variants[variant] ?? variants.primary;
 
 	return (
 		<button

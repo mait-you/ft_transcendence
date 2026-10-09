@@ -2,7 +2,13 @@ import { Link } from "react-router-dom";
 import { ROUTES } from "@/constants";
 import { footerColumns, socialLinks, footerGridColumns } from "./footerConfig";
 
-const Footer = ({ role = "guest" }) => {
+import type { UserRole } from "@/types/user";
+
+interface FooterProps {
+	role?: UserRole;
+}
+
+const Footer = ({ role = "guest" }: FooterProps) => {
 	const columns = footerColumns[role] ?? footerColumns.guest;
 	const gridColumns = footerGridColumns[role] ?? footerGridColumns.guest;
 

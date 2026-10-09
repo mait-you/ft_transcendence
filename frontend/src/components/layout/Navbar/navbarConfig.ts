@@ -1,8 +1,11 @@
 import { LuBell, LuLogIn, LuPlus, LuSearch, LuUserPlus } from "react-icons/lu";
 
+import type { UserRole } from "@/types/user";
+import type { NavLinkItem, NavActionItem } from "@/types/navigation";
+
 import { ROUTES } from "@/constants";
 
-const navigationLinks = {
+const navigationLinks: Record<UserRole, NavLinkItem[]> = {
 	guest: [{ label: "Discover", to: ROUTES.HOME }],
 
 	user: [
@@ -23,7 +26,7 @@ const navigationLinks = {
 	],
 };
 
-const navigationActions = {
+const navigationActions: Record<UserRole, NavActionItem[]>  = {
 	guest: [
 		{ type: "action", id: "search", icon: LuSearch, label: "Search" },
 		{ type: "link", label: "Log in", to: ROUTES.LOGIN, icon: LuLogIn },
