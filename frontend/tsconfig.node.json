@@ -1,13 +1,13 @@
 {
 	"compilerOptions": {
-		"target": "ES2023", // JavaScript ES2023
-		"noEmit": true, // Check types without generating JS
-		"lib": ["ES2023"], // Include JS types
-		"module": "NodeNext", // Use Node.js module rules
+		"target": "ESNext",
+		"noEmit": true,
+		"lib": ["ESNext"],
+		"module": "NodeNext",
 		"types": ["node"], // Include Node.js types such as process
-		"strict": true, // Enable strict type checking.
-		"skipLibCheck": true, // Skip checking .d.ts files
+		"strict": true,
+		"skipLibCheck": true,
 		"verbatimModuleSyntax": true // Use import type for type-only imports.
 	},
-	"include": ["vite.config.ts"] // Check the Vite configuration.
+	"include": ["vite.config.ts"]
 }
