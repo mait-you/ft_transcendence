@@ -20,7 +20,7 @@ jobs:
             const body = (pr && pr.body ? pr.body : "").trim();
 
             if (!body) {
-              core.setFailed("❌ Pull Request description is empty. Please follow the PR template.");
+              core.setFailed("Pull Request description is empty. Please follow the PR template.");
               return;
             }
 
@@ -43,7 +43,7 @@ jobs:
             }
 
             if (errors.length > 0) {
-              core.setFailed(`❌ PR description does not match template:\n- ${errors.join("\n- ")}`);
+              core.setFailed(`PR description does not match template:\n- ${errors.join("\n- ")}`);
               return;
             }
 
@@ -62,8 +62,8 @@ jobs:
             }
 
             if (errors.length > 0) {
-              core.setFailed(`❌ Incomplete PR description:\n- ${errors.join("\n- ")}`);
+              core.setFailed(`Incomplete PR description:\n- ${errors.join("\n- ")}`);
               return;
             }
 
-            core.info("✅ PR description satisfies all required sections including issue reference.");
+            core.info("PR description satisfies all required sections including issue reference.");
