@@ -29,6 +29,7 @@ jobs:
 
             const hasDescription = /##\s*Description/i.test(cleanBody);
             const hasWhatChanges = /##\s*What\s+Changes/i.test(cleanBody);
+            const hasClosesIssue = /\b(?:closes|fixes|resolves)\s*#\d+\b/i.test(cleanBody);
 
             const errors = [];
             if (!hasDescription) {
@@ -37,15 +38,18 @@ jobs:
             if (!hasWhatChanges) {
               errors.push("Missing required section: '## What Changes'");
             }
+            if (!hasClosesIssue) {
+              errors.push("Missing or incomplete issue reference: Must include 'Closes #<issue_number>' (e.g. Closes #12).");
+            }
 
             if (errors.length > 0) {
               core.setFailed(`❌ PR description does not match template:\n- ${errors.join("\n- ")}`);
               return;
             }
 
-            // Verify both sections have actual content beyond just headers and markdown list symbols
+            // Verify sections have actual content beyond just headers and markdown list symbols
             const descriptionMatch = cleanBody.match(/##\s*Description([\s\S]*?)(?=##\s*What\s+Changes|$)/i);
-            const changesMatch = cleanBody.match(/##\s*What\s+Changes([\s\S]*?)$/i);
+            const changesMatch = cleanBody.match(/##\s*What\s+Changes([\s\S]*?)(?=Closes|$)/i);
 
             const descContent = (descriptionMatch && descriptionMatch[1] ? descriptionMatch[1].replace(/[-*#\s]/g, "") : "");
             const changesContent = (changesMatch && changesMatch[1] ? changesMatch[1].replace(/[-*#\s]/g, "") : "");
@@ -62,4 +66,4 @@ jobs:
               return;
             }
 
-            core.info("✅ PR description satisfies all required sections.");
+            core.info("✅ PR description satisfies all required sections including issue reference.");
