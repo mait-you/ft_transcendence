@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-const ROLES = ["ADMIN", "ORGANIZER", "USER"];
+const ROLES = ["ADMIN", "ORGANIZER", "USER"] as const;
 
-const EVENT_STATUS = ['draft', 'pending', 'approved', 'published', 'rejected', 'suspended', 'completed'];
+const EVENT_STATUS = ['draft', 'pending', 'approved', 'published', 'rejected', 'suspended', 'completed'] as const;
 
 export const UserQuerySchema = z.object({
 	page: z.coerce.number().int().min(1).default(1),

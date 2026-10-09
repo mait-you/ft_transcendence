@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS events (
 	event_date TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
 	event_location VARCHAR(255),
 	event_capacity INTEGER,
+	remaining_ticket INTEGER,
 	price DECIMAL(10, 2) DEFAULT 0.00 CHECK (price >= 0),
 	is_published BOOLEAN DEFAULT FALSE,
 	event_status event_status_enum DEFAULT 'draft',
