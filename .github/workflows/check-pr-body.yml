@@ -17,19 +17,49 @@ jobs:
         with:
           script: |
             const pr = context.payload.pull_request;
-            const body = (pr && pr.body ? pr.body.trim() : "");
+            const body = (pr && pr.body ? pr.body : "").trim();
 
             if (!body) {
-              core.setFailed("❌ Pull Request description is empty. Please provide a description of your changes.");
+              core.setFailed("❌ Pull Request description is empty. Please follow the PR template.");
               return;
             }
 
-            const minLength = 30;
-            if (body.length < minLength) {
-              core.setFailed(
-                `❌ Pull Request description is too short (${body.length} characters). Minimum required is ${minLength} characters.`
-              );
+            // Strip out HTML comments (e.g. <!-- comments -->)
+            const cleanBody = body.replace(/<!--[\s\S]*?-->/g, "").trim();
+
+            const hasDescription = /##\s*Description/i.test(cleanBody);
+            const hasWhatChanges = /##\s*What\s+Changes/i.test(cleanBody);
+
+            const errors = [];
+            if (!hasDescription) {
+              errors.push("Missing required section: '## Description'");
+            }
+            if (!hasWhatChanges) {
+              errors.push("Missing required section: '## What Changes'");
+            }
+
+            if (errors.length > 0) {
+              core.setFailed(`❌ PR description does not match template:\n- ${errors.join("\n- ")}`);
               return;
             }
 
-            core.info(`✅ Pull Request description is valid (${body.length} characters).`);
+            // Verify both sections have actual content beyond just headers and markdown list symbols
+            const descriptionMatch = cleanBody.match(/##\s*Description([\s\S]*?)(?=##\s*What\s+Changes|$)/i);
+            const changesMatch = cleanBody.match(/##\s*What\s+Changes([\s\S]*?)$/i);
+
+            const descContent = (descriptionMatch && descriptionMatch[1] ? descriptionMatch[1].replace(/[-*#\s]/g, "") : "");
+            const changesContent = (changesMatch && changesMatch[1] ? changesMatch[1].replace(/[-*#\s]/g, "") : "");
+
+            if (!descContent) {
+              errors.push("The '## Description' section must not be empty.");
+            }
+            if (!changesContent) {
+              errors.push("The '## What Changes' section must not be empty.");
+            }
+
+            if (errors.length > 0) {
+              core.setFailed(`❌ Incomplete PR description:\n- ${errors.join("\n- ")}`);
+              return;
+            }
+
+            core.info("✅ PR description satisfies all required sections.");

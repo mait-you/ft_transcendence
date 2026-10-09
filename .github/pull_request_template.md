@@ -1,8 +1,6 @@
 ## Description
 <!-- Briefly describe the changes introduced by this pull request -->
 
-## Changes
+## What Changes
+<!-- List the specific changes made in this pull request -->
 - 
-
-## How to Test
-<!-- Steps to verify and test the changes -->
