@@ -16,54 +16,30 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const pr = context.payload.pull_request;
-            const body = (pr && pr.body ? pr.body : "").trim();
+            const clean = (context.payload.pull_request?.body || "").replace(/<!--[\s\S]*?-->/g, "").trim();
 
-            if (!body) {
-              core.setFailed("Pull Request description is empty. Please follow the PR template.");
-              return;
-            }
-
-            // Strip out HTML comments (e.g. <!-- comments -->)
-            const cleanBody = body.replace(/<!--[\s\S]*?-->/g, "").trim();
-
-            const hasDescription = /##\s*Description/i.test(cleanBody);
-            const hasWhatChanges = /##\s*What\s+Changes/i.test(cleanBody);
-            const hasClosesIssue = /\b(?:closes|fixes|resolves)\s*#\d+\b/i.test(cleanBody);
+            const descIdx = clean.search(/##\s*Description/i);
+            const changesIdx = clean.search(/##\s*What\s+Changes/i);
+            const closesIdx = clean.search(/\b(?:closes|fixes|resolves)\s*#\d+\b/i);
 
             const errors = [];
-            if (!hasDescription) {
-              errors.push("Missing required section: '## Description'");
+            if (descIdx === -1) errors.push("Missing required section: '## Description'");
+            if (changesIdx === -1) errors.push("Missing required section: '## What Changes'");
+            if (descIdx !== -1 && changesIdx !== -1 && descIdx > changesIdx) {
+              errors.push("Invalid section order: '## Description' must come before '## What Changes'");
             }
-            if (!hasWhatChanges) {
-              errors.push("Missing required section: '## What Changes'");
-            }
-            if (!hasClosesIssue) {
-              errors.push("Missing or incomplete issue reference: Must include 'Closes #<issue_number>' (e.g. Closes #12).");
+            if (closesIdx === -1) errors.push("Missing issue reference: 'Closes #<issue_number>'");
+
+            if (!errors.length) {
+              const descText = clean.slice(descIdx, changesIdx).replace(/##\s*Description/i, "");
+              const changesText = clean.slice(changesIdx).replace(/##\s*What\s+Changes/i, "").replace(/\b(?:closes|fixes|resolves)\s*#\d+\b/ig, "");
+
+              if (!/[a-zA-Z0-9]/.test(descText)) errors.push("'## Description' section must not be empty");
+              if (!/[a-zA-Z0-9]/.test(changesText)) errors.push("'## What Changes' section must not be empty");
             }
 
-            if (errors.length > 0) {
+            if (errors.length) {
               core.setFailed(`PR description does not match template:\n- ${errors.join("\n- ")}`);
-              return;
+            } else {
+              core.info("PR description satisfies all required sections in correct order.");
             }
-
-            // Verify sections have actual content beyond just headers and markdown list symbols
-            const descriptionMatch = cleanBody.match(/##\s*Description([\s\S]*?)(?=##\s*What\s+Changes|$)/i);
-            const changesMatch = cleanBody.match(/##\s*What\s+Changes([\s\S]*?)(?=Closes|$)/i);
-
-            const descContent = (descriptionMatch && descriptionMatch[1] ? descriptionMatch[1].replace(/[-*#\s]/g, "") : "");
-            const changesContent = (changesMatch && changesMatch[1] ? changesMatch[1].replace(/[-*#\s]/g, "") : "");
-
-            if (!descContent) {
-              errors.push("The '## Description' section must not be empty.");
-            }
-            if (!changesContent) {
-              errors.push("The '## What Changes' section must not be empty.");
-            }
-
-            if (errors.length > 0) {
-              core.setFailed(`Incomplete PR description:\n- ${errors.join("\n- ")}`);
-              return;
-            }
-
-            core.info("PR description satisfies all required sections including issue reference.");
