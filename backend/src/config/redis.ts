@@ -4,7 +4,7 @@
  * Cache failures must not prevent normal database operations.
  */
 
-import { createClient, RedisClientType } from "redis";
+import { createClient, type RedisClientType } from "redis";
 
 function addRedisEventListeners(client: RedisClientType, name: string): void{
 
