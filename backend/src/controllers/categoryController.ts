@@ -1,5 +1,5 @@
 import { fetchAllCategories } from "../services/categoryService.js";
-import { Request, Response } from "express";
+import type { Request, Response } from "express";
 
 async function getCategories(req: Request, res: Response): Promise<void> {
 	try {

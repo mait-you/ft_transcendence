@@ -1,5 +1,5 @@
-import { Request, Response, NextFunction } from 'express';
-import { UserRole } from "../types/auth.types.js";
+import type { Request, Response, NextFunction } from 'express';
+import type { UserRole } from "../types/auth.types.js";
 
 const authorizeRoles = (...allowedRoles: UserRole[]) => {
 	return (req: Request, res: Response, next: NextFunction) => {

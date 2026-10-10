@@ -1,5 +1,5 @@
 import pool from "../config/db.js";
-import { User, AuthUserResponse } from "../types/user.types.js"
+import type { User, AuthUserResponse } from "../types/user.types.js";
 
 async function findUserByEmail(email: string): Promise<User | null> {
 	const result = await pool.query<User>("SELECT * FROM users WHERE email = $1 LIMIT 1;", [email]);

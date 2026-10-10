@@ -8,7 +8,7 @@ import {
 } from "../services/authService.js";
 import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from "../utils/jwt.js";
 import {registerSchema, loginSchema} from "../validations/authValidation.js";
-import { Request, Response } from "express";
+import type { Request, Response } from "express";
 
 async function registerUser(req: Request, res: Response) {
 	try {
