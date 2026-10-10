@@ -19,7 +19,7 @@ import {
 	EventQuerySchema,
 	rejectEventSchema,
 } from "../validations/adminValidation.js";
-import { Request, Response } from "express";
+import type { Request, Response } from "express";
 
 // Admin User Management and Moderation
 async function adminGetUsers(req: Request, res: Response) {

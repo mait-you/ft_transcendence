@@ -1,5 +1,5 @@
 import pool from "../config/db.js";
-import { User, PublicUser, MeUser } from "../types/user.types.js"
+import type { User, PublicUser, MeUser } from "../types/user.types.js";
 
 const PUBLIC_USER_COLUMNS = `id, display_name, avatar_url, bio`;
 

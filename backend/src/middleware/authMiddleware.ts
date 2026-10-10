@@ -1,6 +1,6 @@
 import { verifyAccessToken } from "../utils/jwt.js";
 import {checkUserById} from "../services/userService.js";
-import { Request, Response, NextFunction } from 'express';
+import type { Request, Response, NextFunction } from 'express';
 
 async function authenticateUser(req: Request, res: Response, next: NextFunction): Promise<void | Response> {
 	const authHeader = req.headers["authorization"];
