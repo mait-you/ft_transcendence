@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import { UserRole, AccessTokenPayload, RefreshTokenPayload } from "../types/auth.types.js";
+import type { UserRole, AccessTokenPayload, RefreshTokenPayload } from "../types/auth.types.js";
 
 const generateAccessToken = (id: string, role: UserRole): string => {
 	return jwt.sign(

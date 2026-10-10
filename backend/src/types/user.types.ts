@@ -1,4 +1,4 @@
-import { UserRole } from "./auth.types.js";
+import type { UserRole } from "./auth.types.js";
 
 export interface User {
 	id: string;

@@ -1,5 +1,5 @@
 import pool from "../config/db.js";
-import { EventStatus, Event, EventWithDetails, CreateEventParams } from "../types/event.types.js";
+import type { EventStatus, Event, EventWithDetails, CreateEventParams } from "../types/event.types.js";
 
 async function fetchAllEvents(): Promise<EventWithDetails[]> {
 	const result = await pool.query<EventWithDetails>(

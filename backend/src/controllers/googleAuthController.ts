@@ -7,8 +7,8 @@ import {
 } from "../services/authService.js";
 import { generateRefreshToken } from "../utils/jwt.js";
 import crypto from "crypto";
-import { Request, Response } from "express";
-import { User, AuthUserResponse } from "../types/user.types.js"
+import type { Request, Response } from "express";
+import type { User, AuthUserResponse } from "../types/user.types.js";
 
 interface GoogleTokenResponse {
 	access_token: string;
