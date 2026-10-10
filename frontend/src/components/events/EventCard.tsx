@@ -13,18 +13,20 @@ interface EventCardProps {
 const EventCard = ({ event }: EventCardProps) => {
 	return (
 		<article className="overflow-hidden rounded-lg border-thin border-border-default bg-bg-default shadow-xl">
-			<img
-				src={event.cover_image}
-				alt={event.title}
-				loading="lazy"
-				decoding="async"
-				className="h-48 w-full object-cover"
-			/>
+			{event.cover_image && (
+				<img
+					src={event.cover_image}
+					alt={event.title}
+					loading="lazy"
+					decoding="async"
+					className="h-48 w-full object-cover"
+				/>
+			)}
 
 			<div className="flex flex-col gap-3 p-4">
 				<div className="flex items-center justify-between">
 					<Badge variant="secondary" size="sm">
-						{event.categorie_name}
+						{event.categorie_name ?? "Uncategorized"}
 					</Badge>
 
 					{Number(event.price) === 0 && (
@@ -38,7 +40,9 @@ const EventCard = ({ event }: EventCardProps) => {
 
 				<p className="text-sm text-text-secondary">{formatDateShort(event.event_date)}</p>
 
-				<p className="text-sm text-text-secondary">{event.event_location}</p>
+				<p className="text-sm text-text-secondary">
+					{event.event_location ?? "Location not provided"}
+				</p>
 
 				<div className="flex items-center justify-between">
 					<p className="font-semibold text-text-primary">{formatPrice(event.price)}</p>
