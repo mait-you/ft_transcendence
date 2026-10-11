@@ -11,7 +11,7 @@ import {
 } from "../services/eventService.js";
 import {createEventSchema , updateEventSchema} from "../validations/eventValidation.js"
 import {uuidSchema} from "../validations/globalValidation.js";
-import { Request, Response } from "express";
+import type { Request, Response } from "express";
 
 async function getEvents(req: Request, res: Response) {
 	try {

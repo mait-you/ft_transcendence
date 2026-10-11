@@ -1,7 +1,7 @@
 import pool from "../config/db.js";
-import { UserRole } from "../types/auth.types.js";
-import { User } from "../types/user.types.js";
-import { Event, EventStatus } from "../types/event.types.js";
+import type { UserRole } from "../types/auth.types.js";
+import type { User } from "../types/user.types.js";
+import type { Event, EventStatus } from "../types/event.types.js";
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
 

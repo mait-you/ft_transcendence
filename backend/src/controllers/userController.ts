@@ -1,6 +1,6 @@
 import { fetchAllUsers, fetchUserById, fetchMeById } from "../services/userService.js";
 import {uuidSchema} from "../validations/globalValidation.js"
-import { Request, Response } from "express";
+import type { Request, Response } from "express";
 
 async function getUsers(req: Request, res: Response): Promise<void> {
 	try {
