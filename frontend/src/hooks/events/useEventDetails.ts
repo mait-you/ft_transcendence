@@ -1,38 +1,55 @@
 import { useEffect, useState } from "react";
 import { fetchEventById } from "@/services/eventService";
 import type { Event } from "@/types";
+import { isAxiosError } from "axios";
+
+interface EventResult {
+	id: string;
+	event: Event | null;
+	error: string | null;
+}
 
 export const useEventDetails = (id: string | undefined) => {
-	const [event, setEvent] = useState<Event | null>(null);
-	const [loading, setLoading] = useState(true);
-	const [error, setError] = useState<string | null>(null);
+	const [result, setResult] = useState<EventResult | null>(null);
 
 	useEffect(() => {
+		if (!id) return;
+
 		let active = true;
-
-		if (!id) {
-			setError("Missing event ID.");
-			setLoading(false);
-			return;
-		}
-
 		const loadEvent = async () => {
 			try {
-				const data = await fetchEventById(id);
-
-				if (active) setEvent(data);
-			} catch {
-				if (active) setError("Failed to load event.");
+				const event = await fetchEventById(id);
+				if (active) setResult({ id, event, error: null });
+			} catch (error) {
+				if (!active) return;
+				let message = "Failed to load event.";
+				if (isAxiosError(error)) {
+					if (error.response?.status === 400) {
+						message = "Invalid event ID.";
+					} else if (error.response?.status === 404) {
+						message = "Event not found.";
+					}
+				}
+				setResult({ id, event: null, error: message });
 			}
-			if (active) setLoading(false);
 		};
-		loadEvent();
 
+		loadEvent();
 		return () => {
 			active = false;
 		};
 	}, [id]);
-	return { event, loading, error };
+	if (!id) {
+		return { event: null, loading: false, error: "Missing event ID." };
+	}
+	if (!result || result.id !== id) {
+		return { event: null, loading: true, error: null };
+	}
+	return {
+		event: result.event,
+		loading: false,
+		error: result.error,
+	};
 };
 
 export default useEventDetails;

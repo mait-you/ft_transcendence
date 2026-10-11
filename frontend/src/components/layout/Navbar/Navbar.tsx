@@ -100,7 +100,9 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 					</div>
 				)}
 			</nav>
-			<EventSearchModal open={isSearchOpen} onClose={closeSearch} />
+			{isSearchOpen && (
+				<EventSearchModal open={isSearchOpen} onClose={closeSearch} />
+			)}
 		</>
 	);
 };

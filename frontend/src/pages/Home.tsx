@@ -1,5 +1,5 @@
 import EventCard from "@/components/events/EventCard";
-import { Badge } from "@/components/ui";
+import { Badge, Alert } from "@/components/ui";
 import { useEvents, useCategories } from "@/hooks";
 
 export const Home = () => {
@@ -49,7 +49,14 @@ export const Home = () => {
 					Search for what you need, or start exploring the platform.
 				</p>
 
-				{categoriesMessage && <p>{categoriesMessage}</p>}
+				{categoriesMessage && (
+					<Alert
+						variant={categoriesState.error ? "error" : "info"}
+						role={categoriesState.error ? "alert" : undefined}
+					>
+						{categoriesMessage}
+					</Alert>
+				)}
 
 				<div className="flex flex-wrap justify-center gap-2">
 					{categoriesState.categories.map((category) => (
@@ -59,7 +66,9 @@ export const Home = () => {
 					))}
 				</div>
 
-				{eventsMessage && <p>{eventsMessage}</p>}
+				{eventsMessage && (
+					<Alert variant={eventsState.error ? "error" : "info"}>{eventsMessage}</Alert>
+				)}
 
 				{!eventsMessage && (
 					<section className="grid w-full max-w-5xl grid-cols-1 gap-6 p-4 sm:grid-cols-2 lg:grid-cols-3">

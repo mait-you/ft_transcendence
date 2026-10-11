@@ -12,7 +12,7 @@ export const EventDetails = () => {
 	if (loading) {
 		return (
 			<section className="px-4 py-16 text-center">
-				<p>Loading event...</p>
+				<Alert variant="info">Loading event...</Alert>
 			</section>
 		);
 	}
@@ -32,13 +32,15 @@ export const EventDetails = () => {
 	return (
 		<section className="flex flex-1 bg-bg-secondary px-4 py-10 md:px-8 md:py-16 lg:py-24">
 			<div className="mx-auto w-full max-w-7xl">
-				<div className="overflow-hidden rounded-lg">
-					<img
-						src={event.cover_image ?? undefined}
-						alt={event.title}
-						className="h-64 w-full object-cover sm:h-80 lg:h-96"
-					/>
-				</div>
+				{event.cover_image && (
+					<div className="overflow-hidden rounded-lg">
+						<img
+							src={event.cover_image}
+							alt={event.title}
+							className="h-64 w-full object-cover sm:h-80 lg:h-96"
+						/>
+					</div>
+				)}
 
 				<div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-3 lg:grid-rows-2">
 					<div className="lg:col-span-2">
