@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button, Avatar } from "@/components/ui";
 
-import type { NavActionItem } from "@/types/navigation";
+import type { NavActionItem } from "@/types";
 
 interface NavActionProps {
 	item: NavActionItem;

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { fetchEvents } from "@/services/eventService";
-import type { Event } from "@/types/event";
+import type { Event } from "@/types";
 
-const useEvents = () => {
+export const useEvents = () => {
 	const [events, setEvents] = useState<Event[]>([]);
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState<string | null>(null);

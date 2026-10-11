@@ -12,7 +12,7 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 	rightIcon?: ReactNode;
 }
 
-const Badge = ({
+export const Badge = ({
 	children,
 	variant = "primary",
 	size = "md",

@@ -1,11 +1,11 @@
 import { useParams } from "react-router-dom";
 import { formatDate } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
-import useEventDetails from "@/hooks/useEventDetails";
+import { useEventDetails } from "@/hooks";
 
 import { Avatar, Badge, Alert } from "@/components/ui";
 
-const EventDetails = () => {
+export const EventDetails = () => {
 	const { id } = useParams();
 	const { event, loading, error } = useEventDetails(id);
 

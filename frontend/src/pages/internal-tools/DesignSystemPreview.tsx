@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button, Badge, Alert, Avatar, Modal, Field, Input, Textarea } from "@/components/ui";
 import { LuPlus, LuCheck, LuTrash2, LuMail, LuCalendar, LuInfo, LuUser } from "react-icons/lu";
 
-const DesignSystemPreview = () => {
+export const DesignSystemPreview = () => {
 	// Modal demo state
 	const [isModalOpen, setIsModalOpen] = useState(false);
 

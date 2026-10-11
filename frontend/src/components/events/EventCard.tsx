@@ -4,7 +4,7 @@ import { ROUTES } from "@/constants";
 import { formatDateShort } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
 
-import type { Event } from "@/types/event";
+import type { Event } from "@/types";
 
 interface EventCardProps {
 	event: Event;

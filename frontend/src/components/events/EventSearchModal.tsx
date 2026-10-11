@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import useEvents from "@/hooks/useEvents";
+import { useEvents } from "@/hooks";
 import { Link } from "react-router-dom";
 import { LuSearch, LuX, LuEraser } from "react-icons/lu";
 

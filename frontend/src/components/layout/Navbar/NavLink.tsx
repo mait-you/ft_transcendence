@@ -1,7 +1,7 @@
 import { NavLink as RouterNavLink } from "react-router-dom";
 
 import type { NavLinkProps as RouterNavLinkProps } from "react-router-dom";
-import type { NavLinkItem } from "@/types/navigation";
+import type { NavLinkItem } from "@/types";
 
 const getNavigationLinkClasses = (isActive: boolean, mobile: boolean) => {
 	if (mobile) {

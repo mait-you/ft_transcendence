@@ -1,7 +1,6 @@
 import { LuBell, LuLogIn, LuPlus, LuSearch, LuUserPlus } from "react-icons/lu";
 
-import type { UserRole } from "@/types/user";
-import type { NavLinkItem, NavActionItem } from "@/types/navigation";
+import type { UserRole, NavLinkItem, NavActionItem } from "@/types";
 
 import { ROUTES } from "@/constants";
 

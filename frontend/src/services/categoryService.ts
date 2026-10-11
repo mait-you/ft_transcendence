@@ -1,6 +1,5 @@
 import api from "./api";
-import type { Category } from "@/types/category";
-import type { ApiSuccessResponse } from "@/types/api";
+import type { Category, ApiSuccessResponse } from "@/types";
 
 type CategoriesResponse = ApiSuccessResponse<Category[]>;
 

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { fetchCategories } from "@/services/categoryService";
-import type { Category } from "@/types/category";
+import type { Category } from "@/types";
 
-const useCategories = () => {
+export const useCategories = () => {
 	const [categories, setCategories] = useState<Category[]>([]);
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState<string | null>(null);

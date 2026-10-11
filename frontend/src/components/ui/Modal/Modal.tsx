@@ -41,7 +41,7 @@ interface ModalProps extends HTMLAttributes<HTMLDivElement> {
 	position?: ModalPosition;
 }
 
-const Modal = ({
+export const Modal = ({
 	open = false,
 	onClose,
 	size = "md",

@@ -1,9 +1,8 @@
 import EventCard from "@/components/events/EventCard";
 import { Badge } from "@/components/ui";
-import useEvents from "@/hooks/useEvents";
-import useCategories from "@/hooks/useCategories";
+import { useEvents, useCategories } from "@/hooks";
 
-const Home = () => {
+export const Home = () => {
 	const eventsState = useEvents();
 	const categoriesState = useCategories();
 
