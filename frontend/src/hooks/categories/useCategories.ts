@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { isAxiosError } from "axios";
 import { fetchCategories } from "@/services/categoryService";
-import type { Category } from "@/types";
+import { isAxiosError } from "axios";
+import type { Category, ApiErrorResponse } from "@/types";
 
 export const useCategories = () => {
 	const [categories, setCategories] = useState<Category[]>([]);
@@ -19,18 +19,14 @@ export const useCategories = () => {
 			} catch (error) {
 				if (!active) return;
 				let message = "Failed to load categories.";
-				if (isAxiosError(error)) {
-					if (error.response?.status === 400) {
-						message = "Invalid categories request.";
-					} else if (error.response?.status === 404) {
-						message = "Categories endpoint not found.";
-					}
+				if (isAxiosError<ApiErrorResponse>(error)) {
+					message = error.response?.data?.message ?? message;
 				}
+
 				setError(message);
-			} finally {
-				if (active) setLoading(false);
 			}
-		};	
+			if (active) setLoading(false);
+		};
 
 		loadCategories();
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { isAxiosError } from "axios";
 import { fetchEvents } from "@/services/eventService";
-import type { Event } from "@/types";
+import { isAxiosError } from "axios";
+import type { Event, ApiErrorResponse } from "@/types";
 
 export const useEvents = () => {
 	const [events, setEvents] = useState<Event[]>([]);
@@ -18,18 +18,13 @@ export const useEvents = () => {
 			} catch (error) {
 				if (!active) return;
 				let message = "Failed to load events.";
-				if (isAxiosError(error)) {
-					if (error.response?.status === 400) {
-						message = "Invalid events request.";
-					} else if (error.response?.status === 404) {
-						message = "Events endpoint not found.";
-					}
+				if (isAxiosError<ApiErrorResponse>(error)) {
+					message = error.response?.data?.message ?? message;
 				}
 
 				setError(message);
-			} finally {
-				if (active) setLoading(false);
 			}
+			if (active) setLoading(false);
 		};
 
 		loadEvents();
