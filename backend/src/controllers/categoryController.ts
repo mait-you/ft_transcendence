@@ -4,7 +4,7 @@ import type { Request, Response } from "express";
 async function getCategories(req: Request, res: Response): Promise<void> {
 	try {
 		const categories = await fetchAllCategories();
-		res.status(200).json({status: "success", message: categories});
+		res.status(200).json({status: "success", data: categories});
 	}
 	catch (err: unknown) {
 		if (err instanceof Error) {
