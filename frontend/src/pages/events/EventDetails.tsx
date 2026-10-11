@@ -1,21 +1,28 @@
 import { useParams } from "react-router-dom";
-import { EVENTS } from "@/data";
 import { formatDate } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
+import useEventDetails from "@/hooks/useEventDetails";
 
 import { Avatar, Badge, Alert } from "@/components/ui";
 
 const EventDetails = () => {
 	const { id } = useParams();
-	// TODO: Replace with API fetch by event id
-	const event = EVENTS.find((event) => event.id === id);
+	const { event, loading, error } = useEventDetails(id);
 
-	if (!event) {
+	if (loading) {
+		return (
+			<section className="px-4 py-16 text-center">
+				<p>Loading event...</p>
+			</section>
+		);
+	}
+
+	if (error || !event) {
 		return (
 			<section className="flex flex-1 items-center justify-center bg-bg-secondary px-4 py-16">
 				<div className="w-full max-w-md">
-					<Alert variant="error" title="Event not found">
-						The event you are looking for does not exist or may have been removed.
+					<Alert variant="error" title="Unable to display event">
+						{error ?? "Event not found."}
 					</Alert>
 				</div>
 			</section>
@@ -27,7 +34,7 @@ const EventDetails = () => {
 			<div className="mx-auto w-full max-w-7xl">
 				<div className="overflow-hidden rounded-lg">
 					<img
-						src={event.cover_image}
+						src={event.cover_image ?? undefined}
 						alt={event.title}
 						className="h-64 w-full object-cover sm:h-80 lg:h-96"
 					/>
@@ -36,12 +43,14 @@ const EventDetails = () => {
 				<div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-3 lg:grid-rows-2">
 					<div className="lg:col-span-2">
 						<div className="flex items-center gap-3">
-							<Badge variant="secondary">{event.categorie_name}</Badge>
+							<Badge variant="secondary">{event.categorie_name ?? "Uncategorized"}</Badge>
 						</div>
 
 						<h1 className="mt-3 text-3xl font-bold text-text-primary sm:text-4xl">{event.title}</h1>
 
-						<p className="mt-6 leading-7 text-text-secondary">{event.event_desc}</p>
+						<p className="mt-6 leading-7 text-text-secondary">
+							{event.event_desc ?? "No description provided."}
+						</p>
 
 						<Alert variant="info" className="mt-6">
 							Please arrive 15 minutes before the event starts for check-in and seating.
@@ -56,7 +65,9 @@ const EventDetails = () => {
 
 						<div>
 							<p className="text-sm text-text-secondary">Location</p>
-							<p className="mt-2 font-medium text-text-primary">{event.event_location}</p>
+							<p className="mt-2 font-medium text-text-primary">
+								{event.event_location ?? "Location not provided"}
+							</p>
 						</div>
 
 						<div>
@@ -80,7 +91,7 @@ const EventDetails = () => {
 
 						<Avatar
 							name={event.organizer_name}
-							src={event.organizer_avatar}
+							src={event.organizer_avatar ?? undefined}
 							size="xl"
 							variant="secondary"
 						/>

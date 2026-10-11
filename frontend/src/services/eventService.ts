@@ -1,10 +1,16 @@
 import api from "./api";
 import type { Event } from "@/types/event";
+import type { ApiSuccessResponse } from "@/types/api";
 
-interface EventsResponse {
-	status: "success";
-	data: Event[];
-}
+type EventResponse = ApiSuccessResponse<Event>;
+
+const fetchEventById = async (id: string): Promise<Event> => {
+	const response = await api.get<EventResponse>(`/api/events/${id}`);
+
+	return response.data.data;
+};
+
+type EventsResponse = ApiSuccessResponse<Event[]>;
 
 const fetchEvents = async (): Promise<Event[]> => {
 	const response = await api.get<EventsResponse>("/api/events");
@@ -12,4 +18,4 @@ const fetchEvents = async (): Promise<Event[]> => {
 	return response.data.data;
 };
 
-export { fetchEvents };	
+export { fetchEventById, fetchEvents };

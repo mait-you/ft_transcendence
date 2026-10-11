@@ -17,9 +17,8 @@ const useEvents = () => {
 				if (active) setEvents(data);
 			} catch {
 				if (active) setError("Failed to load events.");
-			} finally {
-				if (active) setLoading(false);
 			}
+			if (active) setLoading(false);
 		};
 
 		loadEvents();

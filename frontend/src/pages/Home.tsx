@@ -1,9 +1,42 @@
 import EventCard from "@/components/events/EventCard";
 import { Badge } from "@/components/ui";
 import useEvents from "@/hooks/useEvents";
+import useCategories from "@/hooks/useCategories";
 
 const Home = () => {
-	const { events, loading, error } = useEvents();
+	const eventsState = useEvents();
+	const categoriesState = useCategories();
+
+	let eventsMessage: string | null = null;
+
+	switch (true) {
+		case eventsState.loading:
+			eventsMessage = "Loading events...";
+			break;
+
+		case Boolean(eventsState.error):
+			eventsMessage = eventsState.error;
+			break;
+
+		case eventsState.events.length === 0:
+			eventsMessage = "No events available.";
+			break;
+	}
+
+	let categoriesMessage: string | null = null;
+
+	switch (true) {
+		case categoriesState.loading:
+			categoriesMessage = "Loading categories...";
+			break;
+		case Boolean(categoriesState.error):
+			categoriesMessage = categoriesState.error;
+			break;
+		case categoriesState.categories.length === 0:
+			categoriesMessage = "No categories available.";
+			break;
+	}
+
 	return (
 		<div>
 			<div className="flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
@@ -17,15 +50,21 @@ const Home = () => {
 					Search for what you need, or start exploring the platform.
 				</p>
 
-				{loading ? (
-					<p>Loading events...</p>
-				) : error ? (
-					<p role="alert">{error}</p>
-				) : events.length === 0 ? (
-					<p>No events available.</p>
-				) : (
+				{categoriesMessage && <p>{categoriesMessage}</p>}
+
+				<div className="flex flex-wrap justify-center gap-2">
+					{categoriesState.categories.map((category) => (
+						<Badge key={category.id} variant="secondary">
+							{category.categorie_name}
+						</Badge>
+					))}
+				</div>
+
+				{eventsMessage && <p>{eventsMessage}</p>}
+
+				{!eventsMessage && (
 					<section className="grid w-full max-w-5xl grid-cols-1 gap-6 p-4 sm:grid-cols-2 lg:grid-cols-3">
-						{events.slice(0, 6).map((event) => (
+						{eventsState.events.slice(0, 12).map((event) => (
 							<EventCard key={event.id} event={event} />
 						))}
 					</section>
