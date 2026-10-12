@@ -11,7 +11,7 @@ interface AlertProps extends HTMLAttributes<HTMLDivElement> {
 	onClose?: () => void;
 }
 
-const Alert = ({
+export const Alert = ({
 	children,
 	variant = "info",
 	title,

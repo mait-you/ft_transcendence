@@ -1,9 +1,41 @@
-import { EVENTS } from "@/data";
 import EventCard from "@/components/events/EventCard";
-import { Badge } from "@/components/ui";
+import { Badge, Alert } from "@/components/ui";
+import { useEvents, useCategories } from "@/hooks";
 
-const Home = () => {
-	// TODO: Replace mock EVENTS data with API fetch
+export const Home = () => {
+	const eventsState = useEvents();
+	const categoriesState = useCategories();
+
+	let eventsMessage: string | null = null;
+
+	switch (true) {
+		case eventsState.loading:
+			eventsMessage = "Loading events...";
+			break;
+
+		case Boolean(eventsState.error):
+			eventsMessage = eventsState.error;
+			break;
+
+		case eventsState.events.length === 0:
+			eventsMessage = "No events available.";
+			break;
+	}
+
+	let categoriesMessage: string | null = null;
+
+	switch (true) {
+		case categoriesState.loading:
+			categoriesMessage = "Loading categories...";
+			break;
+		case Boolean(categoriesState.error):
+			categoriesMessage = categoriesState.error;
+			break;
+		case categoriesState.categories.length === 0:
+			categoriesMessage = "No categories available.";
+			break;
+	}
+
 	return (
 		<div>
 			<div className="flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
@@ -17,11 +49,34 @@ const Home = () => {
 					Search for what you need, or start exploring the platform.
 				</p>
 
-				<section className="grid w-full max-w-5xl grid-cols-1 gap-6 p-4 sm:grid-cols-2 lg:grid-cols-3">
-					{EVENTS.slice(0, 6).map((event) => (
-						<EventCard key={event.id} event={event} />
+				{categoriesMessage && (
+					<Alert
+						variant={categoriesState.error ? "error" : "info"}
+						role={categoriesState.error ? "alert" : undefined}
+					>
+						{categoriesMessage}
+					</Alert>
+				)}
+
+				<div className="flex flex-wrap justify-center gap-2">
+					{categoriesState.categories.map((category) => (
+						<Badge key={category.id} variant="secondary">
+							{category.categorie_name}
+						</Badge>
 					))}
-				</section>
+				</div>
+
+				{eventsMessage && (
+					<Alert variant={eventsState.error ? "error" : "info"}>{eventsMessage}</Alert>
+				)}
+
+				{!eventsMessage && (
+					<section className="grid w-full max-w-5xl grid-cols-1 gap-6 p-4 sm:grid-cols-2 lg:grid-cols-3">
+						{eventsState.events.slice(0, 12).map((event) => (
+							<EventCard key={event.id} event={event} />
+						))}
+					</section>
+				)}
 			</div>
 		</div>
 	);

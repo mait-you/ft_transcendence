@@ -20,7 +20,7 @@ const BENEFITS = [
 	},
 ];
 
-const BecomeOrganizer = () => {
+export const BecomeOrganizer = () => {
 	const [submitted, setSubmitted] = useState(false);
 	const [formData, setFormData] = useState({
 		organizationName: "",

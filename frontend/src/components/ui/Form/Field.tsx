@@ -10,7 +10,7 @@ interface FieldProps extends HTMLAttributes<HTMLDivElement> {
 	required?: boolean;
 }
 
-const Field = ({
+export const Field = ({
 	children,
 	label,
 	hint,

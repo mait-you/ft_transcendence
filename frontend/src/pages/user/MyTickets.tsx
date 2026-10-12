@@ -1,6 +1,6 @@
 import { Badge, Alert } from "@/components/ui";
 
-const MyTickets = () => {
+export const MyTickets = () => {
 	// TODO: Fetch user's booked tickets from backend API
 	return (
 		<div>

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import type { RefObject } from "react";
 
-const useFocus = (open: boolean, dialogRef: RefObject<HTMLElement | null>) => {
+export const useFocus = (open: boolean, dialogRef: RefObject<HTMLElement | null>) => {
 	useEffect(() => {
 		if (!open) return;
 

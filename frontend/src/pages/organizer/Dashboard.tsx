@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui";
 
-const Dashboard = () => {
+export const Dashboard = () => {
 	// TODO: Fetch organizer dashboard events from backend API
 	return (
 		<div>

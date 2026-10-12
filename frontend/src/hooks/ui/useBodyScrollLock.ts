@@ -4,7 +4,7 @@ let originalOverflow = "";
 let originalPaddingRight = "";
 let lockCount = 0;
 
-const useBodyScrollLock = (open: boolean) => {
+export const useBodyScrollLock = (open: boolean) => {
 	useEffect(() => {
 		if (!open) return;
 

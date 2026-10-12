@@ -13,7 +13,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 	iconOnly?: boolean;
 }
 
-const Button = ({
+export const Button = ({
 	children,
 	variant = "primary",
 	size = "md",

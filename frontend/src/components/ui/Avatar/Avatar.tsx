@@ -12,7 +12,7 @@ interface AvatarProps extends HTMLAttributes<HTMLDivElement> {
 	variant?: AvatarVariant;
 }
 
-const Avatar = ({
+export const Avatar = ({
 	src,
 	name = "",
 	variant = "primary",

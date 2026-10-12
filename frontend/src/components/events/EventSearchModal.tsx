@@ -1,27 +1,18 @@
 import { useMemo, useState } from "react";
+import { useEvents } from "@/hooks";
 import { Link } from "react-router-dom";
 import { LuSearch, LuX, LuEraser } from "react-icons/lu";
 
 import { Button, Input, Modal } from "@/components/ui";
 import { ROUTES } from "@/constants";
-
-import { EVENTS } from "@/data";
 import { formatDate } from "@/utils/formatDate";
 
 import type { ComponentProps } from "react";
 
-// TODO: Replace with backend API
-const searchEvents = (searchTxt: string) => {
-	const normalized = searchTxt.trim().toLowerCase();
-
-	if (!normalized) return [];
-
-	return EVENTS.filter((event) => event.title.toLowerCase().includes(normalized));
-};
-
 type EventSearchModalProps = ComponentProps<typeof Modal>;
 
 const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalProps) => {
+	const { events, loading, error } = useEvents();
 	const [prevOpen, setPrevOpen] = useState(open);
 	const [searchTxt, setSearchTxt] = useState("");
 
@@ -31,7 +22,33 @@ const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalP
 		if (!open) setSearchTxt("");
 	}
 
-	const results = useMemo(() => searchEvents(searchTxt), [searchTxt]);
+	const results = useMemo(() => {
+		const normalized = searchTxt.trim().toLowerCase();
+
+		if (!normalized) return [];
+
+		return events.filter((event) => event.title.toLowerCase().includes(normalized));
+	}, [events, searchTxt]);
+
+	let message: string | null = null;
+
+	switch (true) {
+		case loading:
+			message = "Loading events...";
+			break;
+
+		case Boolean(error):
+			message = error;
+			break;
+
+		case events.length === 0:
+			message = "No events available.";
+			break;
+
+		case Boolean(searchTxt.trim()) && results.length === 0:
+			message = "No events found.";
+			break;
+	}
 
 	return (
 		<Modal
@@ -96,9 +113,9 @@ const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalP
 				</Modal.Footer>
 			)}
 
-			{searchTxt.trim() && results.length === 0 && (
+			{message && (
 				<div className="px-4 py-6 text-center">
-					<p className="text-sm text-text-secondary">No events found.</p>
+					<p className="text-sm text-text-secondary">{message}</p>
 				</div>
 			)}
 		</Modal>

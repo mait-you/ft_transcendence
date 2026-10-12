@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ROUTES } from "@/constants";
 import { footerColumns, socialLinks, footerGridColumns } from "./footerConfig";
 
-import type { UserRole } from "@/types/user";
+import type { UserRole } from "@/types";
 
 interface FooterProps {
 	role?: UserRole;

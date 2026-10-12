@@ -2,7 +2,7 @@ import Navbar from "@/components/layout/Navbar/Navbar";
 import Footer from "@/components/layout/Footer/Footer";
 
 import type { ReactNode } from "react";
-import type { UserRole } from "@/types/user";
+import type { UserRole } from "@/types";
 
 // TODO: Replace hardcoded user role with authenticated user
 const user: { role: UserRole } = { role: "user" };
