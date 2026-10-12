@@ -1,4 +1,4 @@
-import "dotenv/config";
+import "dotenv/config"; // ? Not needed! Docker Compose already provides env vars
 import app from "./app.js";
 import {initEventCronJob} from "./jobs/eventStatusJob.js"
 import { connectRedis } from "./config/redis.js";
