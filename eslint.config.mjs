@@ -7,12 +7,12 @@ import prettier from "eslint-config-prettier";
 import { defineConfig, globalIgnores } from "eslint/config";
 
 const airbnbRules = {
-	eqeqeq: ["error", "always"],
-	curly: ["error", "all"],
-	"no-var": "error",
-	"prefer-const": "error",
-	"prefer-template": "error",
-	"object-shorthand": "error",
+	eqeqeq: ["error", "always"], // Requires strict equality
+	curly: ["error", "all"], // Requires braces for control-flow statements
+	"no-var": "error", // Disallows var
+	"prefer-const": "error", // Requires const when a variable is never reassigned.
+	"prefer-template": "error", // Prefers template literals instead of string concatenation.
+	"object-shorthand": "error", // name: name, => name
 };
 
 export default defineConfig([
