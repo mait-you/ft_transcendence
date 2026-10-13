@@ -5,3 +5,7 @@
 .git/
 **/package-lock.json
 *.min.js
+
+.github/
+*.md
+docs/
