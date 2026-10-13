@@ -40,7 +40,9 @@ const NavAction = ({ item, mobile = false, onClick }: NavActionProps) => {
 				onClick={onClick}
 				className={`relative inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors ${variantClasses} ${sizeClasses}`}
 			>
-				{item.icon && <item.icon className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />}
+				{item.icon && (
+					<item.icon className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />
+				)}
 				{item.label}
 			</Link>
 		);

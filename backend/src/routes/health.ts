@@ -10,17 +10,16 @@ router.get("/", async (req: Request, res: Response) => {
 		res.status(200).json({
 			status: "success",
 			message: "Database connection is healthy",
-			timestamp: new Date().toISOString()
+			timestamp: new Date().toISOString(),
 		});
-	}
-	catch (err: unknown) {
+	} catch (err: unknown) {
 		const message = err instanceof Error ? err.message : "Database error";
 		console.error("database error:", message);
 		res.status(503).json({
 			status: "error",
-			message: "Database connection failed"
+			message: "Database connection failed",
 		});
 	}
-})
+});
 
 export default router;

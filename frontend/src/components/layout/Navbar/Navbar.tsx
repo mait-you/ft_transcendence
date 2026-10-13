@@ -71,7 +71,10 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 						{isMenuOpen ? (
 							<LuX className="size-icon-md" strokeWidth="var(--icon-stroke-width)" />
 						) : (
-							<LuMenu className="size-icon-md" strokeWidth="var(--icon-stroke-width)" />
+							<LuMenu
+								className="size-icon-md"
+								strokeWidth="var(--icon-stroke-width)"
+							/>
 						)}
 					</Button>
 				</div>
@@ -100,9 +103,7 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 					</div>
 				)}
 			</nav>
-			{isSearchOpen && (
-				<EventSearchModal open={isSearchOpen} onClose={closeSearch} />
-			)}
+			{isSearchOpen && <EventSearchModal open={isSearchOpen} onClose={closeSearch} />}
 		</>
 	);
 };

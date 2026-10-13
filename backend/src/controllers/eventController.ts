@@ -230,12 +230,10 @@ async function unpublishEvent(req: Request, res: Response) {
 			return res.status(404).json({ status: "error", message: "Event not found" });
 		}
 		if (req.user!.id !== event.organizer_id && req.user!.role !== "ADMIN") {
-			return res
-				.status(403)
-				.json({
-					status: "error",
-					message: "You are not authorized to unpublish this event",
-				});
+			return res.status(403).json({
+				status: "error",
+				message: "You are not authorized to unpublish this event",
+			});
 		}
 
 		if (event.event_status !== "published") {

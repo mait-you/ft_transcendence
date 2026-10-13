@@ -1,10 +1,7 @@
 import { useEffect } from "react";
 import type { RefObject } from "react";
 
-export const useFocusTrap = (
-	open: boolean,
-	dialogRef: RefObject<HTMLElement | null>,
-) => {
+export const useFocusTrap = (open: boolean, dialogRef: RefObject<HTMLElement | null>) => {
 	useEffect(() => {
 		if (!open) return;
 

@@ -36,9 +36,9 @@ export const DesignSystemPreview = () => {
 					</h1>
 
 					<p className="max-w-3xl text-sm text-text-secondary md:text-base">
-						A live visual inventory and reference table of all UI primitives, design tokens, and
-						form controls in the Event Platform. Use this catalog to verify styling consistency and
-						understand component APIs.
+						A live visual inventory and reference table of all UI primitives, design
+						tokens, and form controls in the Event Platform. Use this catalog to verify
+						styling consistency and understand component APIs.
 					</p>
 				</header>
 
@@ -66,7 +66,9 @@ export const DesignSystemPreview = () => {
 							<tbody className="divide-y-thin divide-border-tertiary text-text-default">
 								<tr>
 									<td className="py-3 pr-4 font-medium">Primary Brand</td>
-									<td className="py-3 pr-4 font-mono text-xs text-text-primary">bg-bg-primary</td>
+									<td className="py-3 pr-4 font-mono text-xs text-text-primary">
+										bg-bg-primary
+									</td>
 									<td className="py-3 pr-4">
 										<div className="size-6 rounded-md bg-bg-primary" />
 									</td>
@@ -154,7 +156,9 @@ export const DesignSystemPreview = () => {
 								</tr>
 								<tr>
 									<td className="py-3 pr-4 font-medium">Icon Sizing</td>
-									<td className="py-3 pr-4 font-mono text-xs">size-icon-sm / md / lg</td>
+									<td className="py-3 pr-4 font-mono text-xs">
+										size-icon-sm / md / lg
+									</td>
 									<td className="py-3 pr-4">
 										<div className="flex items-center gap-2 text-icon-secondary">
 											<LuInfo className="size-icon-sm" />
@@ -178,8 +182,9 @@ export const DesignSystemPreview = () => {
 							2. Button Component
 						</h2>
 						<p className="text-sm text-text-secondary">
-							Always renders a native <code className="font-mono text-xs">&lt;button&gt;</code>.
-							Supports variants, sizes, icon slots, and loading state.
+							Always renders a native{" "}
+							<code className="font-mono text-xs">&lt;button&gt;</code>. Supports
+							variants, sizes, icon slots, and loading state.
 						</p>
 					</div>
 
@@ -230,23 +235,33 @@ export const DesignSystemPreview = () => {
 							</thead>
 							<tbody className="divide-y-thin divide-border-tertiary text-text-default font-mono text-xs">
 								<tr>
-									<td className="py-2.5 pr-4 font-semibold text-text-primary">variant</td>
+									<td className="py-2.5 pr-4 font-semibold text-text-primary">
+										variant
+									</td>
 									<td className="py-2.5 pr-4 text-text-secondary">
 										'primary' | 'secondary' | 'outline' | 'danger' | 'link'
 									</td>
 									<td className="py-2.5 pr-4 text-text-tertiary">'primary'</td>
-									<td className="py-2.5 font-sans text-text-secondary">Visual appearance theme</td>
+									<td className="py-2.5 font-sans text-text-secondary">
+										Visual appearance theme
+									</td>
 								</tr>
 								<tr>
-									<td className="py-2.5 pr-4 font-semibold text-text-primary">size</td>
-									<td className="py-2.5 pr-4 text-text-secondary">'sm' | 'md' | 'lg'</td>
+									<td className="py-2.5 pr-4 font-semibold text-text-primary">
+										size
+									</td>
+									<td className="py-2.5 pr-4 text-text-secondary">
+										'sm' | 'md' | 'lg'
+									</td>
 									<td className="py-2.5 pr-4 text-text-tertiary">'md'</td>
 									<td className="py-2.5 font-sans text-text-secondary">
 										Height, padding, and text size
 									</td>
 								</tr>
 								<tr>
-									<td className="py-2.5 pr-4 font-semibold text-text-primary">loading</td>
+									<td className="py-2.5 pr-4 font-semibold text-text-primary">
+										loading
+									</td>
 									<td className="py-2.5 pr-4 text-text-secondary">boolean</td>
 									<td className="py-2.5 pr-4 text-text-tertiary">false</td>
 									<td className="py-2.5 font-sans text-text-secondary">
@@ -254,7 +269,9 @@ export const DesignSystemPreview = () => {
 									</td>
 								</tr>
 								<tr>
-									<td className="py-2.5 pr-4 font-semibold text-text-primary">iconOnly</td>
+									<td className="py-2.5 pr-4 font-semibold text-text-primary">
+										iconOnly
+									</td>
 									<td className="py-2.5 pr-4 text-text-secondary">boolean</td>
 									<td className="py-2.5 pr-4 text-text-tertiary">false</td>
 									<td className="py-2.5 font-sans text-text-secondary">
@@ -279,8 +296,12 @@ export const DesignSystemPreview = () => {
 				{/* 3. Badge Component */}
 				<section className="space-y-6 rounded-xl border-thin border-border-default bg-bg-default p-6 shadow-sm">
 					<div>
-						<h2 className="font-display text-xl font-bold text-text-default">3. Badge Component</h2>
-						<p className="text-sm text-text-secondary">Compact status tags and category pills.</p>
+						<h2 className="font-display text-xl font-bold text-text-default">
+							3. Badge Component
+						</h2>
+						<p className="text-sm text-text-secondary">
+							Compact status tags and category pills.
+						</p>
 					</div>
 
 					<div className="space-y-4 rounded-lg bg-bg-secondary p-4">
@@ -325,24 +346,34 @@ export const DesignSystemPreview = () => {
 							</thead>
 							<tbody className="divide-y-thin divide-border-tertiary text-text-default font-mono text-xs">
 								<tr>
-									<td className="py-2.5 pr-4 font-semibold text-text-primary">variant</td>
+									<td className="py-2.5 pr-4 font-semibold text-text-primary">
+										variant
+									</td>
 									<td className="py-2.5 pr-4 text-text-secondary">
-										'primary' | 'secondary' | 'neutral' | 'success' | 'warning' | 'error' |
-										'outline'
+										'primary' | 'secondary' | 'neutral' | 'success' | 'warning'
+										| 'error' | 'outline'
 									</td>
 									<td className="py-2.5 pr-4 text-text-tertiary">'primary'</td>
-									<td className="py-2.5 font-sans text-text-secondary">Color theme</td>
+									<td className="py-2.5 font-sans text-text-secondary">
+										Color theme
+									</td>
 								</tr>
 								<tr>
-									<td className="py-2.5 pr-4 font-semibold text-text-primary">shape</td>
-									<td className="py-2.5 pr-4 text-text-secondary">'pill' | 'rounded'</td>
+									<td className="py-2.5 pr-4 font-semibold text-text-primary">
+										shape
+									</td>
+									<td className="py-2.5 pr-4 text-text-secondary">
+										'pill' | 'rounded'
+									</td>
 									<td className="py-2.5 pr-4 text-text-tertiary">'pill'</td>
 									<td className="py-2.5 font-sans text-text-secondary">
 										'rounded-full' vs 'rounded-md'
 									</td>
 								</tr>
 								<tr>
-									<td className="py-2.5 pr-4 font-semibold text-text-primary">withDot</td>
+									<td className="py-2.5 pr-4 font-semibold text-text-primary">
+										withDot
+									</td>
 									<td className="py-2.5 pr-4 text-text-secondary">boolean</td>
 									<td className="py-2.5 pr-4 text-text-tertiary">false</td>
 									<td className="py-2.5 font-sans text-text-secondary">
@@ -357,7 +388,9 @@ export const DesignSystemPreview = () => {
 				{/* 4. Alert Component */}
 				<section className="space-y-6 rounded-xl border-thin border-border-default bg-bg-default p-6 shadow-sm">
 					<div>
-						<h2 className="font-display text-xl font-bold text-text-default">4. Alert Component</h2>
+						<h2 className="font-display text-xl font-bold text-text-default">
+							4. Alert Component
+						</h2>
 						<p className="text-sm text-text-secondary">
 							Contextual feedback and system status banners.
 						</p>
@@ -403,8 +436,8 @@ export const DesignSystemPreview = () => {
 							5. Avatar Component
 						</h2>
 						<p className="text-sm text-text-secondary">
-							User profile picture with automatic fallback to user initials when no image is
-							provided or if the URL fails.
+							User profile picture with automatic fallback to user initials when no
+							image is provided or if the URL fails.
 						</p>
 					</div>
 
@@ -442,7 +475,8 @@ export const DesignSystemPreview = () => {
 							6. Form Suite (Field, Input, Textarea)
 						</h2>
 						<p className="text-sm text-text-secondary">
-							Simple, predictable form controls without hidden context or confusing ID linking.
+							Simple, predictable form controls without hidden context or confusing ID
+							linking.
 						</p>
 					</div>
 
@@ -456,9 +490,13 @@ export const DesignSystemPreview = () => {
 							<Field label="Full Name" required hint="Enter your legal name">
 								<Input
 									placeholder="e.g. John Doe"
-									leftIcon={<LuUser className="size-icon-sm text-icon-secondary" />}
+									leftIcon={
+										<LuUser className="size-icon-sm text-icon-secondary" />
+									}
 									value={formData.name}
-									onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+									onChange={(e) =>
+										setFormData({ ...formData, name: e.target.value })
+									}
 								/>
 							</Field>
 
@@ -470,9 +508,13 @@ export const DesignSystemPreview = () => {
 								<Input
 									type="email"
 									placeholder="john@example.com"
-									leftIcon={<LuMail className="size-icon-sm text-icon-secondary" />}
+									leftIcon={
+										<LuMail className="size-icon-sm text-icon-secondary" />
+									}
 									value={formData.email}
-									onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+									onChange={(e) =>
+										setFormData({ ...formData, email: e.target.value })
+									}
 								/>
 							</Field>
 
@@ -480,7 +522,9 @@ export const DesignSystemPreview = () => {
 								<Textarea
 									placeholder="Tell us a little about yourself..."
 									value={formData.bio}
-									onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
+									onChange={(e) =>
+										setFormData({ ...formData, bio: e.target.value })
+									}
 								/>
 							</Field>
 
@@ -503,9 +547,12 @@ export const DesignSystemPreview = () => {
 
 							<div className="space-y-3 text-xs">
 								<div className="rounded-lg border-thin border-border-default p-3">
-									<h4 className="font-semibold text-text-default">&lt;Field&gt;</h4>
+									<h4 className="font-semibold text-text-default">
+										&lt;Field&gt;
+									</h4>
 									<p className="mt-1 text-text-secondary">
-										Layout wrapper providing <code className="font-mono">label</code>, required{" "}
+										Layout wrapper providing{" "}
+										<code className="font-mono">label</code>, required{" "}
 										<span className="text-text-error">*</span>,{" "}
 										<code className="font-mono">hint</code>, and{" "}
 										<code className="font-mono">error</code> message.
@@ -513,18 +560,24 @@ export const DesignSystemPreview = () => {
 								</div>
 
 								<div className="rounded-lg border-thin border-border-default p-3">
-									<h4 className="font-semibold text-text-default">&lt;Input&gt;</h4>
+									<h4 className="font-semibold text-text-default">
+										&lt;Input&gt;
+									</h4>
 									<p className="mt-1 text-text-secondary">
-										Custom styled input supporting <code className="font-mono">leftIcon</code>,{" "}
+										Custom styled input supporting{" "}
+										<code className="font-mono">leftIcon</code>,{" "}
 										<code className="font-mono">rightIcon</code>, and{" "}
 										<code className="font-mono">size</code> (sm, md, lg).
 									</p>
 								</div>
 
 								<div className="rounded-lg border-thin border-border-default p-3">
-									<h4 className="font-semibold text-text-default">&lt;Textarea&gt;</h4>
+									<h4 className="font-semibold text-text-default">
+										&lt;Textarea&gt;
+									</h4>
 									<p className="mt-1 text-text-secondary">
-										Multiline resizable textarea sharing the same borders and focus ring as Input.
+										Multiline resizable textarea sharing the same borders and
+										focus ring as Input.
 									</p>
 								</div>
 							</div>
@@ -535,10 +588,12 @@ export const DesignSystemPreview = () => {
 				{/* 7. Modal Component */}
 				<section className="space-y-6 rounded-xl border-thin border-border-default bg-bg-default p-6 shadow-sm">
 					<div>
-						<h2 className="font-display text-xl font-bold text-text-default">7. Modal Component</h2>
+						<h2 className="font-display text-xl font-bold text-text-default">
+							7. Modal Component
+						</h2>
 						<p className="text-sm text-text-secondary">
-							Portal-based dialog with backdrop blur, escape key listener, and compound
-							subcomponents.
+							Portal-based dialog with backdrop blur, escape key listener, and
+							compound subcomponents.
 						</p>
 					</div>
 
@@ -559,8 +614,9 @@ export const DesignSystemPreview = () => {
 
 							<Modal.Body>
 								<p className="text-sm text-text-secondary leading-relaxed">
-									This is a demo of the compound Modal component. It features Escape key closing,
-									backdrop dismissal, and semantic design tokens.
+									This is a demo of the compound Modal component. It features
+									Escape key closing, backdrop dismissal, and semantic design
+									tokens.
 								</p>
 							</Modal.Body>
 

@@ -54,8 +54,8 @@ export const BecomeOrganizer = () => {
 						</h1>
 
 						<p className="max-w-sm text-sm text-text-secondary md:text-base">
-							Submit your application to become an event organizer. We review every request and
-							reply by phone.
+							Submit your application to become an event organizer. We review every
+							request and reply by phone.
 						</p>
 					</div>
 
@@ -90,7 +90,8 @@ export const BecomeOrganizer = () => {
 							title="Application submitted!"
 							onClose={() => setSubmitted(false)}
 						>
-							Thank you for applying. We will review your application and contact you soon.
+							Thank you for applying. We will review your application and contact you
+							soon.
 						</Alert>
 					)}
 
