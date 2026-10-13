@@ -1,9 +1,9 @@
 import pool from "../config/db.js";
-import type { EventStatus, Event, EventWithDetails, CreateEventParams } from "../types/event.types.js";
+import type { Event, EventWithDetails, CreateEventParams } from "../types/event.types.js";
 
 async function fetchAllEvents(): Promise<EventWithDetails[]> {
 	const result = await pool.query<EventWithDetails>(
-	`SELECT
+		`SELECT
 	events.id,
 	events.title,
 	events.event_desc,
@@ -19,7 +19,7 @@ async function fetchAllEvents(): Promise<EventWithDetails[]> {
 	FROM events
 	LEFT JOIN categories ON events.category_id = categories.id
 	LEFT JOIN users ON events.organizer_id = users.id
-	WHERE events.is_published = TRUE AND events.event_status = 'published';`
+	WHERE events.is_published = TRUE AND events.event_status = 'published';`,
 	);
 	return result.rows;
 }
@@ -44,7 +44,8 @@ async function fetchEventById(id: string): Promise<EventWithDetails | null> {
 		FROM events
 		LEFT JOIN categories ON events.category_id = categories.id
 		LEFT JOIN users ON events.organizer_id = users.id
-		WHERE events.id = $1;`, [id]
+		WHERE events.id = $1;`,
+		[id],
 	);
 	return result.rows[0] || null;
 }
@@ -56,10 +57,10 @@ async function createEventRecord({
 	eventDate,
 	eventLocation,
 	eventCapacity,
-	price = 0.00,
+	price = 0.0,
 	isPublished = false,
 	categoryId = null,
-	organizerId
+	organizerId,
 }: CreateEventParams): Promise<Event> {
 	const result = await pool.query<Event>(
 		`INSERT INTO events (
@@ -69,16 +70,23 @@ async function createEventRecord({
 		) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
 		RETURNING *;`,
 		[
-			title, eventDesc, coverImage, eventDate,
-			eventLocation, eventCapacity, price,
-			isPublished, categoryId, organizerId
-		]
+			title,
+			eventDesc,
+			coverImage,
+			eventDate,
+			eventLocation,
+			eventCapacity,
+			price,
+			isPublished,
+			categoryId,
+			organizerId,
+		],
 	);
 	return result.rows[0];
 }
 
-function buildUpdateEventQuery(id: string, data: Record<string, any>) {
-	const COLUMN_MAP: Record<string, string>= {
+function buildUpdateEventQuery(id: string, data: Record<string, unknown>) {
+	const COLUMN_MAP: Record<string, string> = {
 		title: "title",
 		eventDesc: "event_desc",
 		coverImage: "cover_image",
@@ -87,7 +95,7 @@ function buildUpdateEventQuery(id: string, data: Record<string, any>) {
 		eventCapacity: "event_capacity",
 		price: "price",
 		isPublished: "is_published",
-		categoryId: "category_id"
+		categoryId: "category_id",
 	};
 	const keys = Object.keys(data);
 	const setClause = keys.map((key, index) => {
@@ -102,7 +110,7 @@ function buildUpdateEventQuery(id: string, data: Record<string, any>) {
 	return { query, values };
 }
 
-async function updateEventRecord(query: string, values: any[]): Promise<Event | null> {
+async function updateEventRecord(query: string, values: unknown[]): Promise<Event | null> {
 	const result = await pool.query<Event>(query, values);
 	return result.rows[0] || null;
 }
@@ -110,7 +118,7 @@ async function updateEventRecord(query: string, values: any[]): Promise<Event | 
 async function deleteEventRecord(id: string): Promise<{ id: string } | null> {
 	const result = await pool.query<{ id: string }>(
 		"DELETE FROM events WHERE id = $1 RETURNING id;",
-		[id]
+		[id],
 	);
 	return result.rows[0] || null;
 }
@@ -122,7 +130,9 @@ async function submitEventRecord(id: string): Promise<Event | null> {
 		updated_at = CURRENT_TIMESTAMP
 		WHERE id = $1 AND event_status IN ('draft', 'rejected')
 		RETURNING *;
-		`, [id]);
+		`,
+		[id],
+	);
 	return result.rows[0] || null;
 }
 
@@ -134,7 +144,9 @@ async function publishEventRecord(id: string): Promise<Event | null> {
 		updated_at = CURRENT_TIMESTAMP
 		WHERE id = $1 AND event_status = 'approved'
 		RETURNING *;
-		`, [id]);
+		`,
+		[id],
+	);
 	return result.rows[0] || null;
 }
 
@@ -146,7 +158,9 @@ async function unpublishEventRecord(id: string): Promise<Event | null> {
 		updated_at = CURRENT_TIMESTAMP
 		WHERE id = $1 AND event_status = 'published'
 		RETURNING *;
-		`, [id]);
+		`,
+		[id],
+	);
 	return result.rows[0] || null;
 }
 
@@ -157,7 +171,7 @@ async function autoCompleteEvent(): Promise<number> {
 		is_published = false,
 		updated_at = CURRENT_TIMESTAMP
 		WHERE event_status = 'published' AND event_date::date < CURRENT_DATE
-		RETURNING id;`
+		RETURNING id;`,
 	);
 	return result.rowCount ?? 0;
 }
