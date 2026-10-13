@@ -11,9 +11,6 @@ on:
 permissions:
     contents: read
 
-env:
-    HUSKY: "0"
-
 jobs:
     code_quality:
       name: Code Quality
@@ -22,11 +19,11 @@ jobs:
 
       steps:
         - name: Checkout repository
-          uses: actions/checkout@7
+          uses: actions/checkout@v4
           with:
               persist-credentials: false
         - name: Setup Nodejs version 24
-          uses: actions/setup-node@v7
+          uses: actions/setup-node@v4
           with:
               node-version: "24"
               cache: npm
