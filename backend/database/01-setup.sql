@@ -39,18 +39,18 @@ CREATE TABLE IF NOT EXISTS events (
 	title VARCHAR(255) NOT NULL,
 	event_desc TEXT,
 	cover_image VARCHAR(255),
-	event_date TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+	event_date TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	event_location VARCHAR(255),
 	event_capacity INTEGER,
 	remaining_tickets INTEGER,
-	price DECIMAL(10, 2) DEFAULT 0.00 CHECK (price >= 0),
-	is_published BOOLEAN DEFAULT FALSE,
-	event_status event_status_enum DEFAULT 'draft',
+	price DECIMAL(10, 2) NOT NULL DEFAULT 0.00 CHECK (price >= 0),
+	is_published BOOLEAN NOT NULL DEFAULT FALSE,
+	event_status event_status_enum NOT NULL DEFAULT 'draft',
 	rejection_reason TEXT DEFAULT NULL,
-	organizer_id UUID REFERENCES users(id) ON DELETE CASCADE,
+	organizer_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
 	category_id UUID REFERENCES categories(id) ON DELETE SET NULL,
-	created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
-	updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+	created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 -- Trigger function to automatically update updated_at timestamp

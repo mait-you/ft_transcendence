@@ -1,27 +1,50 @@
 import pool from "../config/db.js";
+import { prisma } from "../config/prisma.js"
 import type { EventStatus, Event, EventWithDetails, CreateEventParams } from "../types/event.types.js";
 
 async function fetchAllEvents(): Promise<EventWithDetails[]> {
-	const result = await pool.query<EventWithDetails>(
-	`SELECT
-	events.id,
-	events.title,
-	events.event_desc,
-	events.cover_image,
-	events.event_date,
-	events.event_location,
-	events.price,
-	events.is_published,
-	categories.categorie_name,
-	users.display_name AS organizer_name,
-	users.avatar_url AS organizer_avatar,
-	users.email AS organizer_email
-	FROM events
-	LEFT JOIN categories ON events.category_id = categories.id
-	LEFT JOIN users ON events.organizer_id = users.id
-	WHERE events.is_published = TRUE AND events.event_status = 'published';`
-	);
-	return result.rows;
+	const events = await prisma.events.findMany({
+		where: {
+			is_published: true,
+			event_status: "published",
+		},
+		select: {
+			id: true,
+			title: true,
+			event_desc: true,
+			cover_image: true,
+			event_date: true,
+			event_location: true,
+			price: true,
+			is_published: true,
+			categories: {
+				select: {
+					categorie_name: true,
+				},
+			},
+			users: {
+				select: {
+					display_name: true,
+					avatar_url: true,
+					email: true,
+				},
+			},
+		},
+	});
+	return events.map((e) => ({
+		id: e.id,
+		title: e.title,
+		event_desc: e.event_desc,
+		cover_image: e.cover_image,
+		event_date: e.event_date,
+		event_location: e.event_location,
+		price: e.price.toString(),
+		is_published: e.is_published,
+		categorie_name: e.categories?.categorie_name ?? null,
+		organizer_name: e.users?.display_name,
+		organizer_avatar: e.users?.avatar_url,
+		organizer_email: e.users?.email,
+	}));
 }
 
 async function fetchEventById(id: string): Promise<EventWithDetails | null> {
