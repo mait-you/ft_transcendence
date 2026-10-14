@@ -15,17 +15,17 @@ CREATE TYPE event_status_enum AS ENUM (
 CREATE TABLE IF NOT EXISTS users (
 	id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 	google_id VARCHAR(100) UNIQUE,
-	email VARCHAR(255) UNIQUE,
+	email VARCHAR(255) UNIQUE NOT NULL,
 	hashed_password VARCHAR(255),
-	display_name VARCHAR(255),
+	display_name VARCHAR(255) NOT NULL,
 	avatar_url VARCHAR(255),
 	bio TEXT,
 	user_lang VARCHAR(10),
-	user_role roles_enum DEFAULT 'USER',
+	user_role roles_enum DEFAULT 'USER' NOT NULL,
 	refresh_token TEXT,
-	is_active BOOLEAN DEFAULT TRUE,
-	created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
-	updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+	is_active BOOLEAN DEFAULT TRUE NOT NULL,
+	created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,
+	updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS categories (

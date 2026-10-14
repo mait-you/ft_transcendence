@@ -16,26 +16,26 @@ model categories {
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 model events {
-  id               String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  title            String             @db.VarChar(255)
-  event_desc       String?
-  cover_image      String?            @db.VarChar(255)
-  event_date       DateTime?          @default(now()) @db.Timestamptz(6)
-  event_location   String?            @db.VarChar(255)
-  event_capacity   Int?
-  remaining_ticket Int?
-  price            Decimal?           @default(0.00) @db.Decimal(10, 2)
-  is_published     Boolean?           @default(false)
-  event_status     event_status_enum? @default(draft)
-  rejection_reason String?
-  organizer_id     String?            @db.Uuid
-  category_id      String?            @db.Uuid
-  created_at       DateTime?          @default(now()) @db.Timestamptz(6)
-  updated_at       DateTime?          @default(now()) @db.Timestamptz(6)
-  categories       categories?        @relation(fields: [category_id], references: [id], onUpdate: NoAction)
-  users            users?             @relation(fields: [organizer_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  notifications    notifications[]
-  tickets          tickets[]
+  id                String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  title             String             @db.VarChar(255)
+  event_desc        String?
+  cover_image       String?            @db.VarChar(255)
+  event_date        DateTime?          @default(now()) @db.Timestamptz(6)
+  event_location    String?            @db.VarChar(255)
+  event_capacity    Int?
+  remaining_tickets Int?
+  price             Decimal?           @default(0.00) @db.Decimal(10, 2)
+  is_published      Boolean?           @default(false)
+  event_status      event_status_enum? @default(draft)
+  rejection_reason  String?
+  organizer_id      String?            @db.Uuid
+  category_id       String?            @db.Uuid
+  created_at        DateTime?          @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime?          @default(now()) @db.Timestamptz(6)
+  categories        categories?        @relation(fields: [category_id], references: [id], onUpdate: NoAction)
+  users             users?             @relation(fields: [organizer_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  notifications     notifications[]
+  tickets           tickets[]
 }
 
 model knowledge_embeddings {
@@ -84,17 +84,17 @@ model tickets {
 model users {
   id              String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   google_id       String?         @unique @db.VarChar(100)
-  email           String?         @unique @db.VarChar(255)
+  email           String          @unique @db.VarChar(255)
   hashed_password String?         @db.VarChar(255)
-  display_name    String?         @db.VarChar(255)
+  display_name    String          @db.VarChar(255)
   avatar_url      String?         @db.VarChar(255)
   bio             String?
   user_lang       String?         @db.VarChar(10)
-  user_role       roles_enum?     @default(USER)
+  user_role       roles_enum      @default(USER)
   refresh_token   String?
-  is_active       Boolean?        @default(true)
-  created_at      DateTime?       @default(now()) @db.Timestamptz(6)
-  updated_at      DateTime?       @default(now()) @db.Timestamptz(6)
+  is_active       Boolean         @default(true)
+  created_at      DateTime        @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime        @default(now()) @db.Timestamptz(6)
   events          events[]
   notifications   notifications[]
   tickets         tickets[]
