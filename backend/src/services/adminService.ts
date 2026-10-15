@@ -21,7 +21,12 @@ const ADMIN_USER_COLUMNS = `
 	user_lang, user_role, is_active, created_at, updated_at
 `;
 
-async function adminFetchAllUsers({ page, limit, role, search }: AdminUserQueryParams): Promise<{ users: AdminUserView[]; totalUsers: number }> {
+async function adminFetchAllUsers({
+	page,
+	limit,
+	role,
+	search,
+}: AdminUserQueryParams): Promise<{ users: AdminUserView[]; totalUsers: number }> {
 	const offset = (page - 1) * limit;
 	const conditions = [];
 	const values = [];
@@ -59,7 +64,7 @@ async function adminFetchUserById(id: string): Promise<AdminUserDetail | null> {
 		`SELECT ${ADMIN_USER_COLUMNS},
 		(SELECT COUNT(*) FROM events WHERE organizer_id = $1) AS total_events_created
 		FROM users WHERE id = $1;`,
-		[id]
+		[id],
 	);
 	return result.rows[0] || null;
 }
@@ -70,29 +75,28 @@ async function updateUserRole(id: string, role: UserRole): Promise<AdminUserView
 		SET user_role = $1, updated_at = CURRENT_TIMESTAMP
 		WHERE id = $2
 		RETURNING ${ADMIN_USER_COLUMNS};`,
-		[role, id]
+		[role, id],
 	);
 	return result.rows[0] || null;
 }
 
 async function updateUserStatus(id: string, status: boolean): Promise<AdminUserView | null> {
 	let result;
-	if (status == false) {
+	if (status === false) {
 		result = await pool.query<AdminUserView>(
 			`UPDATE users
 			SET is_active = $1, updated_at = CURRENT_TIMESTAMP, refresh_token = NULL
 			WHERE id = $2
 			RETURNING ${ADMIN_USER_COLUMNS};`,
-			[status, id]
+			[status, id],
 		);
-	}
-	else {
+	} else {
 		result = await pool.query<AdminUserView>(
 			`UPDATE users
 			SET is_active = $1, updated_at = CURRENT_TIMESTAMP
 			WHERE id = $2
 			RETURNING ${ADMIN_USER_COLUMNS};`,
-			[status, id]
+			[status, id],
 		);
 	}
 	return result.rows[0] || null;
@@ -124,10 +128,11 @@ async function adminFetchAllEvents({
 	page,
 	limit,
 	status,
-	search}: AdminEventQueryParams): Promise<{ events: AdminEventDetail[]; totalEvents: number }> {
+	search,
+}: AdminEventQueryParams): Promise<{ events: AdminEventDetail[]; totalEvents: number }> {
 	const offset = (page - 1) * limit;
 	const conditions: string[] = [];
-	const values: any[] = [];
+	const values: unknown[] = [];
 
 	if (status) {
 		values.push(status);
@@ -160,12 +165,15 @@ async function adminFetchAllEvents({
 		OFFSET ${offsetPlaceholder};
 	`;
 	const result = await pool.query<AdminEventDetail>(query, values);
-	const countResult = await pool.query<{ count: string }>(`SELECT COUNT(*) FROM events ${WhereClause};`, countValue);
+	const countResult = await pool.query<{ count: string }>(
+		`SELECT COUNT(*) FROM events ${WhereClause};`,
+		countValue,
+	);
 	const total = parseInt(countResult.rows[0]?.count ?? "0", 10);
 	return { events: result.rows, totalEvents: total };
 }
 
-async function adminFetchEventById(id: string ): Promise<AdminEventDetail | null> {
+async function adminFetchEventById(id: string): Promise<AdminEventDetail | null> {
 	const result = await pool.query<AdminEventDetail>(
 		`SELECT ${ADMIN_EVENT_COLUMNS}, c.categorie_name AS category_name,
 		u.id AS organizer_id, u.display_name AS organizer_name, u.email AS organizer_email
@@ -173,7 +181,7 @@ async function adminFetchEventById(id: string ): Promise<AdminEventDetail | null
 		LEFT JOIN categories c ON e.category_id = c.id
 		LEFT JOIN users u ON e.organizer_id = u.id
 		WHERE e.id = $1;`,
-		[id]
+		[id],
 	);
 	return result.rows[0] || null;
 }
@@ -185,7 +193,8 @@ async function adminApproveEventById(id: string): Promise<Event | null> {
 		rejection_reason = NULL,
 		updated_at = CURRENT_TIMESTAMP
 		WHERE id = $1 AND event_status = 'pending'
-		RETURNING *;`, [id]
+		RETURNING *;`,
+		[id],
 	);
 	return result.rows[0] || null;
 }
@@ -197,7 +206,8 @@ async function adminRejectEventById(id: string, reason: string): Promise<Event |
 		rejection_reason = $2,
 		updated_at = CURRENT_TIMESTAMP
 		WHERE id = $1 AND event_status = 'pending'
-		RETURNING *;`, [id, reason]
+		RETURNING *;`,
+		[id, reason],
 	);
 	return result.rows[0] || null;
 }
@@ -209,7 +219,8 @@ async function adminSuspendEventById(id: string): Promise<Event | null> {
 		is_published = false,
 		updated_at = CURRENT_TIMESTAMP
 		WHERE id = $1 AND event_status IN ('approved', 'published')
-		RETURNING *;`, [id]
+		RETURNING *;`,
+		[id],
 	);
 	return result.rows[0] || null;
 }
@@ -221,14 +232,16 @@ async function adminRestoreEventById(id: string): Promise<Event | null> {
 		rejection_reason = NULL,
 		updated_at = CURRENT_TIMESTAMP
 		WHERE id = $1 AND event_status IN ('suspended', 'rejected')
-		RETURNING *;`, [id]
+		RETURNING *;`,
+		[id],
 	);
 	return result.rows[0] || null;
 }
 
 async function adminDeleteById(id: string): Promise<{ id: string } | null> {
 	const result = await pool.query<{ id: string }>(
-		`DELETE FROM events WHERE id = $1 RETURNING id;`, [id]
+		`DELETE FROM events WHERE id = $1 RETURNING id;`,
+		[id],
 	);
 	return result.rows[0] || null;
 }
@@ -244,5 +257,5 @@ export {
 	adminRejectEventById,
 	adminSuspendEventById,
 	adminRestoreEventById,
-	adminDeleteById
+	adminDeleteById,
 };

@@ -17,7 +17,8 @@ export const MyTickets = () => {
 
 				<div className="max-w-md px-4">
 					<Alert variant="neutral" title="No tickets booked yet">
-						You haven't booked any tickets yet. Explore upcoming events on the home page to find sessions that interest you.
+						You haven't booked any tickets yet. Explore upcoming events on the home page
+						to find sessions that interest you.
 					</Alert>
 				</div>
 			</div>

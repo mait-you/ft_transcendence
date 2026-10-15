@@ -45,24 +45,31 @@ export const EventDetails = () => {
 				<div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-3 lg:grid-rows-2">
 					<div className="lg:col-span-2">
 						<div className="flex items-center gap-3">
-							<Badge variant="secondary">{event.categorie_name ?? "Uncategorized"}</Badge>
+							<Badge variant="secondary">
+								{event.categorie_name ?? "Uncategorized"}
+							</Badge>
 						</div>
 
-						<h1 className="mt-3 text-3xl font-bold text-text-primary sm:text-4xl">{event.title}</h1>
+						<h1 className="mt-3 text-3xl font-bold text-text-primary sm:text-4xl">
+							{event.title}
+						</h1>
 
 						<p className="mt-6 leading-7 text-text-secondary">
 							{event.event_desc ?? "No description provided."}
 						</p>
 
 						<Alert variant="info" className="mt-6">
-							Please arrive 15 minutes before the event starts for check-in and seating.
+							Please arrive 15 minutes before the event starts for check-in and
+							seating.
 						</Alert>
 					</div>
 
 					<div className="grid justify-items-center items-center gap-6 rounded-lg border-thin border-border-default bg-bg-default p-3 sm:grid-cols-3 lg:col-span-2">
 						<div>
 							<p className="text-sm text-text-secondary">Date</p>
-							<p className="mt-2 font-medium text-text-primary">{formatDate(event.event_date)}</p>
+							<p className="mt-2 font-medium text-text-primary">
+								{formatDate(event.event_date)}
+							</p>
 						</div>
 
 						<div>
@@ -98,7 +105,9 @@ export const EventDetails = () => {
 							variant="secondary"
 						/>
 
-						<p className="mt-5 text-lg font-semibold text-text-primary">{event.organizer_name}</p>
+						<p className="mt-5 text-lg font-semibold text-text-primary">
+							{event.organizer_name}
+						</p>
 
 						<p className="mt-1 w-full truncate text-sm text-text-secondary">
 							{event.organizer_email}
