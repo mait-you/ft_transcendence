@@ -2,7 +2,6 @@ import {
 	fetchAllEvents,
 	fetchEventById,
 	createEventRecord,
-	buildUpdateEventQuery,
 	updateEventRecord,
 	deleteEventRecord,
 	submitEventRecord,
@@ -91,8 +90,8 @@ async function updateEvent(req: Request, res: Response) {
 		if (Object.keys(parsedData.data).length === 0) {
 			return res.status(400).json({ status: "error", message: "No data provided to update"});
 		}
-		const { query, values } = buildUpdateEventQuery(parsedId.data, parsedData.data);
-		const newEvent = await updateEventRecord(query, values);
+		// const { query, values } = buildUpdateEventQuery(parsedId.data, parsedData.data);
+		const newEvent = await updateEventRecord(parsedId.data, parsedData.data);
 		res.status(200).json({ status: "success", data: newEvent});
 	}
 	catch (err: unknown) {
@@ -117,7 +116,7 @@ async function deleteEvent(req: Request, res: Response) {
 			return res.status(403).json({ status: "error", message: "You are not authorized to modify this event"});
 		}
 		const deletedEvent = await deleteEventRecord(parsedId.data);
-		res.status(200).json({ status: "success", message: "Event deleted successfully"});
+		res.status(200).json({ status: "success", message: "Event deleted successfully", data: deletedEvent});
 	}
 	catch (err: unknown) {
 		if (err instanceof Error) {
