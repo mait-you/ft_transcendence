@@ -31,9 +31,13 @@ const adminUserSelect = {
 	updated_at: true,
 } as const;
 
-async function adminFetchAllUsers({page, limit, role, search,}: AdminUserQueryParams)
-: Promise<{ users: AdminUserView[]; totalUsers: number }> {
-	const where: Prisma.usersWhereInput= {};
+async function adminFetchAllUsers({
+	page,
+	limit,
+	role,
+	search,
+}: AdminUserQueryParams): Promise<{ users: AdminUserView[]; totalUsers: number }> {
+	const where: Prisma.usersWhereInput = {};
 	if (role) {
 		where.user_role = role;
 	}
@@ -44,30 +48,29 @@ async function adminFetchAllUsers({page, limit, role, search,}: AdminUserQueryPa
 		};
 	}
 	const users = await prisma.users.findMany({
-			where,
-			skip: (page - 1) * limit,
-			take: limit,
-			orderBy: { created_at: "desc" },
-			select: adminUserSelect,
-		});
+		where,
+		skip: (page - 1) * limit,
+		take: limit,
+		orderBy: { created_at: "desc" },
+		select: adminUserSelect,
+	});
 	const totalUsers = await prisma.users.count({ where });
 	return { users, totalUsers };
 }
 
 async function adminFetchUserById(id: string): Promise<AdminUserDetail | null> {
 	const user = await prisma.users.findUnique({
-		where: {id},
+		where: { id },
 		select: {
 			...adminUserSelect,
-			_count : {
+			_count: {
 				select: {
 					events: true,
-				}
-			}
+				},
+			},
 		},
 	});
-	if (!user)
-		return null;
+	if (!user) return null;
 
 	const { _count, ...rest } = user;
 
@@ -77,8 +80,7 @@ async function adminFetchUserById(id: string): Promise<AdminUserDetail | null> {
 	};
 }
 
-async function updateUserRole(id: string, role: UserRole):
-Promise<AdminUserView | null> {
+async function updateUserRole(id: string, role: UserRole): Promise<AdminUserView | null> {
 	try {
 		const user = await prisma.users.update({
 			where: { id },
@@ -100,7 +102,7 @@ async function updateUserStatus(id: string, status: boolean): Promise<AdminUserV
 			where: { id },
 			data: {
 				is_active: status,
-				...(status === false && {refresh_token: null}),
+				...(status === false && { refresh_token: null }),
 			},
 			select: adminUserSelect,
 		});
@@ -155,7 +157,9 @@ const adminEventSelect = {
 	},
 } as const;
 
-function formatEvent(e: any): AdminEventDetail {
+type EventPayload = Prisma.eventsGetPayload<{ select: typeof adminEventSelect }>;
+
+function formatEvent(e: EventPayload): AdminEventDetail {
 	return {
 		id: e.id,
 		title: e.title,

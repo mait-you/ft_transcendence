@@ -23,7 +23,7 @@ const ME_USER_SELECT = {
 async function fetchAllUsers(): Promise<PublicUser[]> {
 	const users = await prisma.users.findMany({
 		where: { is_active: true },
-		select: PUBLIC_USER_SELECT
+		select: PUBLIC_USER_SELECT,
 	});
 	return users;
 }
@@ -32,9 +32,9 @@ async function fetchUserById(id: string): Promise<PublicUser | null> {
 	const user = await prisma.users.findFirst({
 		where: {
 			id,
-			is_active: true
+			is_active: true,
 		},
-		select: PUBLIC_USER_SELECT
+		select: PUBLIC_USER_SELECT,
 	});
 	return user;
 }
@@ -42,12 +42,14 @@ async function fetchUserById(id: string): Promise<PublicUser | null> {
 async function fetchMeById(id: string): Promise<MeUser | null> {
 	const userMe = await prisma.users.findUnique({
 		where: { id },
-		select: ME_USER_SELECT
+		select: ME_USER_SELECT,
 	});
 	return userMe;
 }
 
-async function checkUserById(id: string): Promise<Pick<User, "id" | "is_active" | "user_role"> | null>{
+async function checkUserById(
+	id: string,
+): Promise<Pick<User, "id" | "is_active" | "user_role"> | null> {
 	const user = await prisma.users.findUnique({
 		where: { id },
 		select: {

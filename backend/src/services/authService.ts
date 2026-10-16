@@ -35,7 +35,7 @@ async function createUser(
 	email: string,
 	hashedPassword: string | null,
 	displayName: string,
-	googleID: string | null
+	googleID: string | null,
 ): Promise<AuthUserResponse> {
 	const newUser = await prisma.users.create({
 		data: {
@@ -76,7 +76,9 @@ async function removeRefreshToken(refreshToken: string): Promise<void> {
 	});
 }
 
-async function getUserByRefreshToken(refreshToken: string): Promise<Pick<User, "id" | "is_active" | "email" | "user_role"> | null> {
+async function getUserByRefreshToken(
+	refreshToken: string,
+): Promise<Pick<User, "id" | "is_active" | "email" | "user_role"> | null> {
 	const user = await prisma.users.findFirst({
 		where: { refresh_token: refreshToken },
 		select: REFRESH_TOKEN_USER_SELECT,

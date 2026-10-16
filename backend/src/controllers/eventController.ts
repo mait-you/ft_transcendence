@@ -100,9 +100,8 @@ async function updateEvent(req: Request, res: Response) {
 		}
 		// const { query, values } = buildUpdateEventQuery(parsedId.data, parsedData.data);
 		const newEvent = await updateEventRecord(parsedId.data, parsedData.data);
-		res.status(200).json({ status: "success", data: newEvent});
-	}
-	catch (err: unknown) {
+		res.status(200).json({ status: "success", data: newEvent });
+	} catch (err: unknown) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
@@ -126,9 +125,12 @@ async function deleteEvent(req: Request, res: Response) {
 				.json({ status: "error", message: "You are not authorized to modify this event" });
 		}
 		const deletedEvent = await deleteEventRecord(parsedId.data);
-		res.status(200).json({ status: "success", message: "Event deleted successfully", data: deletedEvent});
-	}
-	catch (err: unknown) {
+		res.status(200).json({
+			status: "success",
+			message: "Event deleted successfully",
+			data: deletedEvent,
+		});
+	} catch (err: unknown) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}

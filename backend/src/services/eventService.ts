@@ -1,4 +1,4 @@
-import { prisma } from "../config/prisma.js"
+import { prisma } from "../config/prisma.js";
 import type { Event, EventWithDetails, CreateEventParams } from "../types/event.types.js";
 
 async function fetchAllEvents(): Promise<EventWithDetails[]> {
@@ -47,7 +47,7 @@ async function fetchAllEvents(): Promise<EventWithDetails[]> {
 }
 
 async function fetchEventById(id: string): Promise<EventWithDetails | null> {
-		const event = await prisma.events.findUnique({
+	const event = await prisma.events.findUnique({
 		where: { id },
 		select: {
 			id: true,
@@ -74,8 +74,7 @@ async function fetchEventById(id: string): Promise<EventWithDetails | null> {
 			},
 		},
 	});
-	if (!event)
-		return null;
+	if (!event) return null;
 	return {
 		id: event.id,
 		title: event.title,
@@ -141,14 +140,14 @@ async function updateEventRecord(id: string, data: Partial<CreateEventParams>): 
 			category_id: data.categoryId,
 		},
 	});
-	return {...updatedEvent, price: updatedEvent.price.toString()};
+	return { ...updatedEvent, price: updatedEvent.price.toString() };
 }
 
 async function deleteEventRecord(id: string): Promise<{ id: string } | null> {
 	const event = await prisma.events.delete({
 		where: { id },
 		select: { id: true },
-	})
+	});
 	return event;
 }
 
@@ -157,15 +156,14 @@ async function submitEventRecord(id: string): Promise<Event | null> {
 		const event = await prisma.events.update({
 			where: {
 				id,
-				event_status: {in: ["draft", "rejected"]},
+				event_status: { in: ["draft", "rejected"] },
 			},
 			data: {
 				event_status: "pending",
-			}
+			},
 		});
-		return {...event, price: event.price.toString()};
-	}
-	catch (err) {
+		return { ...event, price: event.price.toString() };
+	} catch {
 		return null;
 	}
 }
@@ -180,11 +178,10 @@ async function publishEventRecord(id: string): Promise<Event | null> {
 			data: {
 				event_status: "published",
 				is_published: true,
-			}
+			},
 		});
-		return {...event, price: event.price.toString()};
-	}
-	catch (err) {
+		return { ...event, price: event.price.toString() };
+	} catch {
 		return null;
 	}
 }
@@ -201,23 +198,22 @@ async function unpublishEventRecord(id: string): Promise<Event | null> {
 				is_published: false,
 			},
 		});
-		return {...event, price: event.price.toString()};
-	}
-	catch (err) {
+		return { ...event, price: event.price.toString() };
+	} catch {
 		return null;
 	}
 }
 
 async function autoCompleteEvent(): Promise<number> {
 	const result = await prisma.events.updateMany({
-			where: {
-				event_status: 'published',
-				event_date: {lt: new Date()},
-			},
-			data: {
-				event_status: "completed",
-				is_published: false,
-			},
+		where: {
+			event_status: "published",
+			event_date: { lt: new Date() },
+		},
+		data: {
+			event_status: "completed",
+			is_published: false,
+		},
 	});
 	return result.count;
 }
