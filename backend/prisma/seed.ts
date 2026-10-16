@@ -26,7 +26,7 @@ async function main() {
     },
     {
       email: "organizer@email.com",
-      hashed_password: "$2b$10$YbAW6brPjCi7L5F8FC3kbOJvFrNxlObOUxVwB.BVqUIawoUexI0E2",
+      hashed_password: hashedPassword,
       display_name: "organizer_name",
       avatar_url: "https://api.dicebear.com/7.x/bottts/svg?seed=organizer",
       bio: "lorm epsum.",
@@ -98,6 +98,10 @@ async function main() {
   const techCategory = await prisma.categories.findUnique({ where: { categorie_name: "Tech & Coding" } });
   const gamingCategory = await prisma.categories.findUnique({ where: { categorie_name: "Gaming & Esports" } });
 
+  if (!organizer || !organizer2 || !techCategory || !gamingCategory) {
+    throw new Error("organizers or categories not found for event seeding");
+  }
+
   // 4. Seed Events
   const events = [
     {
@@ -108,9 +112,9 @@ async function main() {
       event_location: "1337 Khouribga - Lab Room",
       event_capacity: 50,
       price: 0.00,
-      is_published: false,
-      organizer_id: organizer?.id,
-      category_id: techCategory?.id,
+      is_published: true,
+      organizer_id: organizer.id,
+      category_id: techCategory.id,
     },
     {
       title: "Ping Pong Championship 2026",
@@ -120,9 +124,9 @@ async function main() {
       event_location: "1337 Khouribga - Sports Area in Dorms",
       event_capacity: 32,
       price: 5.00,
-      is_published: false,
-      organizer_id: organizer2?.id,
-      category_id: gamingCategory?.id,
+      is_published: true,
+      organizer_id: organizer2.id,
+      category_id: gamingCategory.id,
     },
     {
       title: "Open Source Day 2026",
@@ -134,8 +138,8 @@ async function main() {
       price: 0.00,
       is_published: true,
       event_status: "published" as const,
-      organizer_id: organizer2?.id,
-      category_id: techCategory?.id,
+      organizer_id: organizer2.id,
+      category_id: techCategory.id,
     },
   ];
 
