@@ -25,7 +25,7 @@ const navigationLinks: Record<UserRole, NavLinkItem[]> = {
 	],
 };
 
-const navigationActions: Record<UserRole, NavActionItem[]>  = {
+const navigationActions: Record<UserRole, NavActionItem[]> = {
 	guest: [
 		{ type: "action", id: "search", icon: LuSearch, label: "Search" },
 		{ type: "link", label: "Log in", to: ROUTES.LOGIN, icon: LuLogIn },

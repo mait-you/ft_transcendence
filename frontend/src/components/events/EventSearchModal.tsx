@@ -92,7 +92,13 @@ const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalP
 					</Button>
 				)}
 
-				<Button variant="secondary" size="sm" iconOnly onClick={onClose} title="Close search">
+				<Button
+					variant="secondary"
+					size="sm"
+					iconOnly
+					onClick={onClose}
+					title="Close search"
+				>
 					<LuX className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />
 				</Button>
 			</Modal.Body>
@@ -107,7 +113,9 @@ const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalP
 							className="block rounded-md px-4 py-2 transition-colors hover:bg-bg-secondary"
 						>
 							<p className="font-medium text-text-default">{event.title}</p>
-							<p className="text-sm text-text-secondary">{formatDate(event.event_date)}</p>
+							<p className="text-sm text-text-secondary">
+								{formatDate(event.event_date)}
+							</p>
 						</Link>
 					))}
 				</Modal.Footer>

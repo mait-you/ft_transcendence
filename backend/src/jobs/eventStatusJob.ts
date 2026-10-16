@@ -1,5 +1,5 @@
 import cron from "node-cron";
-import {autoCompleteEvent} from "../services/eventService.js"
+import { autoCompleteEvent } from "../services/eventService.js";
 
 export function initEventCronJob(): void {
 	cron.schedule("5 0 * * *", async () => {
@@ -8,11 +8,10 @@ export function initEventCronJob(): void {
 			if (count > 0) {
 				console.log(`[CRON] auto completed ${count} events`);
 			}
-		}
-		catch (err: unknown) {
+		} catch (err: unknown) {
 			if (err instanceof Error) {
 				console.error("[CRON] failed to complete event", err.message);
 			}
 		}
-	})
-};
+	});
+}

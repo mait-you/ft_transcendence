@@ -3,7 +3,7 @@ import {
 	registerUser,
 	loginUser,
 	logoutUser,
-	refreshToken
+	refreshToken,
 } from "../controllers/authController.js";
 import { googleOAuth, googleCallback } from "../controllers/googleAuthController.js";
 
