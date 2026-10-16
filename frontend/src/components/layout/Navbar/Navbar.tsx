@@ -11,7 +11,7 @@ import EventSearchModal from "@/components/events/EventSearchModal";
 import { ROUTES } from "@/constants";
 import { navigationLinks, navigationActions } from "./navbarConfig";
 
-import type { UserRole } from "@/types/user";
+import type { UserRole } from "@/types";
 
 interface NavbarProps {
 	role?: UserRole;
@@ -71,7 +71,10 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 						{isMenuOpen ? (
 							<LuX className="size-icon-md" strokeWidth="var(--icon-stroke-width)" />
 						) : (
-							<LuMenu className="size-icon-md" strokeWidth="var(--icon-stroke-width)" />
+							<LuMenu
+								className="size-icon-md"
+								strokeWidth="var(--icon-stroke-width)"
+							/>
 						)}
 					</Button>
 				</div>
@@ -100,7 +103,7 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 					</div>
 				)}
 			</nav>
-			<EventSearchModal open={isSearchOpen} onClose={closeSearch} />
+			{isSearchOpen && <EventSearchModal open={isSearchOpen} onClose={closeSearch} />}
 		</>
 	);
 };

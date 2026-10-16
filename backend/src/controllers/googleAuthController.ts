@@ -3,7 +3,7 @@ import {
 	createUser,
 	updateRefreshToken,
 	findUserByGoogleID,
-	updateAvatar
+	updateAvatar,
 } from "../services/authService.js";
 import { generateRefreshToken } from "../utils/jwt.js";
 import crypto from "crypto";
@@ -35,26 +35,25 @@ interface HttpError extends Error {
 
 function googleOAuth(req: Request, res: Response): void {
 	try {
-		 const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
-		const state = crypto.randomBytes(32).toString('hex');
+		const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
+		const state = crypto.randomBytes(32).toString("hex");
 		res.cookie("oauth_state", state, {
 			httpOnly: true,
 			secure: process.env.NODE_ENV === "production",
 			sameSite: "lax",
 			path: "/api/auth",
-			maxAge: 10 * 60 * 1000
+			maxAge: 10 * 60 * 1000,
 		});
 		const params = new URLSearchParams({
 			client_id: process.env.GOOGLE_CLIENT_ID || "",
 			redirect_uri: process.env.GOOGLE_CLIENT_REDIRECT_URI || "",
 			response_type: "code",
 			scope: "openid email profile",
-			state: state,
+			state,
 			prompt: "select_account",
 		});
-		res.redirect(`${GOOGLE_AUTH_URL}?${params.toString()}`)
-	}
-	catch (err: unknown) {
+		res.redirect(`${GOOGLE_AUTH_URL}?${params.toString()}`);
+	} catch (err: unknown) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
@@ -62,24 +61,24 @@ function googleOAuth(req: Request, res: Response): void {
 	}
 }
 
-async function exchangeGoogleCode(code: string): Promise<GoogleTokenResponse>{
+async function exchangeGoogleCode(code: string): Promise<GoogleTokenResponse> {
 	const response = await fetch("https://oauth2.googleapis.com/token", {
 		method: "POST",
 		headers: {
 			"Content-Type": "application/x-www-form-urlencoded",
 		},
 		body: new URLSearchParams({
-			code: code,
+			code,
 			client_id: process.env.GOOGLE_CLIENT_ID || "",
 			client_secret: process.env.GOOGLE_CLIENT_SECRET || "",
 			redirect_uri: process.env.GOOGLE_CLIENT_REDIRECT_URI || "",
 			grant_type: "authorization_code",
-		})
-	})
+		}),
+	});
 	const tokenData = (await response.json()) as GoogleTokenResponse;
 	if (!response.ok || tokenData.error) {
 		console.error("Token exchange failed:", tokenData.error, tokenData.error_description);
-		const err: any = new Error("Failed to exchange authorization code with Google");
+		const err = new Error("Failed to exchange authorization code with Google") as HttpError;
 		err.statusCode = 400;
 		throw err;
 	}
@@ -89,9 +88,9 @@ async function exchangeGoogleCode(code: string): Promise<GoogleTokenResponse>{
 async function fetchGoogleUserInfo(accessToken: string): Promise<GoogleUserInfo> {
 	const userInfo = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
 		method: "GET",
-		headers:{
-			Authorization: `Bearer ${accessToken}`
-		}
+		headers: {
+			Authorization: `Bearer ${accessToken}`,
+		},
 	});
 	const userInfoData = (await userInfo.json()) as GoogleUserInfo;
 	if (!userInfo.ok || userInfoData.error) {
@@ -101,7 +100,7 @@ async function fetchGoogleUserInfo(accessToken: string): Promise<GoogleUserInfo>
 		throw err;
 	}
 
-	if (!userInfoData.email || userInfoData.email_verified == false) {
+	if (!userInfoData.email || userInfoData.email_verified === false) {
 		const err = new Error("Your Google account email is not verified") as HttpError;
 		err.statusCode = 400;
 		throw err;
@@ -109,7 +108,9 @@ async function fetchGoogleUserInfo(accessToken: string): Promise<GoogleUserInfo>
 	return userInfoData;
 }
 
-async function findOrCreateGoogleUser(userInfoData: GoogleUserInfo): Promise<User | AuthUserResponse> {
+async function findOrCreateGoogleUser(
+	userInfoData: GoogleUserInfo,
+): Promise<User | AuthUserResponse> {
 	const { email, name, picture, sub } = userInfoData;
 	let user: User | AuthUserResponse | null = await findUserByGoogleID(sub);
 	if (!user) {
@@ -131,7 +132,7 @@ async function googleCallback(req: Request, res: Response): Promise<void | Respo
 		if (req.query.error) {
 			return res.status(400).json({
 				status: "error",
-				message: "Google authentication failed"
+				message: "Google authentication failed",
 			});
 		}
 
@@ -140,13 +141,13 @@ async function googleCallback(req: Request, res: Response): Promise<void | Respo
 		if (!state || !cookieState || state !== cookieState) {
 			return res.status(403).json({
 				status: "error",
-				message: "CSRF attack or expired session"
+				message: "CSRF attack or expired session",
 			});
 		}
 		if (!code) {
 			return res.status(400).json({
 				status: "error",
-				message: "Missing authorization code"
+				message: "Missing authorization code",
 			});
 		}
 
@@ -159,7 +160,7 @@ async function googleCallback(req: Request, res: Response): Promise<void | Respo
 		if (!user.is_active) {
 			return res.status(403).json({
 				status: "error",
-				message: "Your account has been deactivated"
+				message: "Your account has been deactivated",
 			});
 		}
 
@@ -170,37 +171,33 @@ async function googleCallback(req: Request, res: Response): Promise<void | Respo
 			secure: process.env.NODE_ENV === "production",
 			sameSite: "lax",
 			path: "/api/auth",
-			maxAge: 7 * 24 * 60 * 60 * 1000
+			maxAge: 7 * 24 * 60 * 60 * 1000,
 		});
 
 		// just to test google oauth in the backend
 		return res.status(200).json({
 			status: "success",
 			message: "Google login successful",
-			refreshToken: refreshToken,
+			refreshToken,
 			user: {
 				id: user.id,
 				email: user.email,
 				display_name: user.display_name,
-				user_role: user.user_role
-			}
+				user_role: user.user_role,
+			},
 		});
 		// real response
 		// const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
 		// return res.redirect(`${frontendUrl}/auth/callback`);
-	}
-	catch (err: unknown) {
+	} catch (err: unknown) {
 		const error = err as HttpError;
 		console.error(error.message);
 		const statusCode = error.statusCode || 500;
 		return res.status(statusCode).json({
 			status: "error",
-			message: error.message || "Internal server error"
+			message: error.message || "Internal server error",
 		});
 	}
 }
 
-export {
-	googleOAuth,
-	googleCallback
-};
+export { googleOAuth, googleCallback };

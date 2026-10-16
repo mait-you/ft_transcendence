@@ -59,4 +59,4 @@ async function checkUserById(id: string): Promise<Pick<User, "id" | "is_active" 
 	return user;
 }
 
-export { fetchAllUsers, fetchUserById, fetchMeById, checkUserById};
+export { fetchAllUsers, fetchUserById, fetchMeById, checkUserById };

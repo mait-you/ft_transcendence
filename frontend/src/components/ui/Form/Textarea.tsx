@@ -17,7 +17,7 @@ interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
 	focusStyle?: boolean;
 }
 
-const Textarea = ({
+export const Textarea = ({
 	variant = "primary",
 	size = "md",
 	focusStyle = true,

@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui";
 
-const Profile = () => {
+export const Profile = () => {
 	// TODO: Fetch and manage user profile details from backend API
 	return (
 		<div>

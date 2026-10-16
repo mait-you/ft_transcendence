@@ -317,5 +317,5 @@ export {
 	adminRejectEventById,
 	adminSuspendEventById,
 	adminRestoreEventById,
-	adminDeleteById
+	adminDeleteById,
 };

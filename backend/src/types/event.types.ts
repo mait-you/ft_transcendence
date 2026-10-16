@@ -1,11 +1,5 @@
 export type EventStatus =
-	| "draft"
-	| "pending"
-	| "approved"
-	| "published"
-	| "rejected"
-	| "suspended"
-	| "completed";
+	"draft" | "pending" | "approved" | "published" | "rejected" | "suspended" | "completed";
 
 export interface Event {
 	id: string;

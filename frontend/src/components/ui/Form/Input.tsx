@@ -19,7 +19,7 @@ interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size">
 	rightIcon?: ReactNode;
 }
 
-const Input = ({
+export const Input = ({
 	variant = "primary",
 	size = "md",
 	focusStyle = true,

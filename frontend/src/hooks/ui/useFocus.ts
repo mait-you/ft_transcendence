@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import type { RefObject } from "react";
 
-const useFocus = (open: boolean, dialogRef: RefObject<HTMLElement | null>) => {
+export const useFocus = (open: boolean, dialogRef: RefObject<HTMLElement | null>) => {
 	useEffect(() => {
 		if (!open) return;
 
@@ -12,8 +12,7 @@ const useFocus = (open: boolean, dialogRef: RefObject<HTMLElement | null>) => {
 			dialogRef.current.focus();
 		}
 		return () => {
-			if (previousFocus instanceof HTMLElement)
-				previousFocus.focus();
+			if (previousFocus instanceof HTMLElement) previousFocus.focus();
 		};
 	}, [open, dialogRef]);
 };

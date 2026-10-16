@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const useEscapeKey = (enabled: boolean, onClose?: () => void) => {
+export const useEscapeKey = (enabled: boolean, onClose?: () => void) => {
 	useEffect(() => {
 		if (!enabled) return;
 

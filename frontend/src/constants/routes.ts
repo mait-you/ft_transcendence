@@ -1,4 +1,4 @@
-const ROUTES = {
+export const ROUTES = {
 	HOME: "/",
 	PROFILE: "/profile",
 	MY_TICKETS: "/my-tickets",

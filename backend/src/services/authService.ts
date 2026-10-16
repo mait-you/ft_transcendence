@@ -91,5 +91,5 @@ export {
 	removeRefreshToken,
 	getUserByRefreshToken,
 	findUserByGoogleID,
-	updateAvatar
+	updateAvatar,
 };

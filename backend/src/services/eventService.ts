@@ -101,10 +101,10 @@ async function createEventRecord({
 	eventDate,
 	eventLocation,
 	eventCapacity,
-	price = 0.00,
+	price = 0.0,
 	isPublished = false,
 	categoryId = null,
-	organizerId
+	organizerId,
 }: CreateEventParams): Promise<Event> {
 	const event = await prisma.events.create({
 		data: {
