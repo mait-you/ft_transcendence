@@ -2,7 +2,7 @@ import { prisma } from "../config/prisma.js";
 import type { Prisma } from "@prisma/client";
 import type { UserRole } from "../types/auth.types.js";
 import type { User } from "../types/user.types.js";
-import type { Event, EventStatus } from "../types/event.types.js";
+import type { Event, EventStatus, EventPayload } from "../types/event.types.js";
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
 
@@ -156,8 +156,6 @@ const adminEventSelect = {
 		},
 	},
 } as const;
-
-type EventPayload = Prisma.eventsGetPayload<{ select: typeof adminEventSelect }>;
 
 function formatEvent(e: EventPayload): AdminEventDetail {
 	return {
