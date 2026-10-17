@@ -52,6 +52,7 @@ services:
             GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
             GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
             GOOGLE_CLIENT_REDIRECT_URI: ${GOOGLE_CLIENT_REDIRECT_URI}
+            REDIS_URL: ${REDIS_URL}
         volumes:
             - ./backend:/app
             - backend_node_modules:/app/node_modules
