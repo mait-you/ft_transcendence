@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import { prisma } from "../config/prisma.js";
 import type { Event, EventWithDetails, CreateEventParams } from "../types/event.types.js";
 
@@ -144,11 +145,18 @@ async function updateEventRecord(id: string, data: Partial<CreateEventParams>): 
 }
 
 async function deleteEventRecord(id: string): Promise<{ id: string } | null> {
-	const event = await prisma.events.delete({
-		where: { id },
-		select: { id: true },
-	});
-	return event;
+	try {
+		const event = await prisma.events.delete({
+			where: { id },
+			select: { id: true },
+		});
+		return event;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
+	}
 }
 
 async function submitEventRecord(id: string): Promise<Event | null> {
@@ -163,8 +171,11 @@ async function submitEventRecord(id: string): Promise<Event | null> {
 			},
 		});
 		return { ...event, price: event.price.toString() };
-	} catch {
-		return null;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
 	}
 }
 
@@ -181,8 +192,11 @@ async function publishEventRecord(id: string): Promise<Event | null> {
 			},
 		});
 		return { ...event, price: event.price.toString() };
-	} catch {
-		return null;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
 	}
 }
 
@@ -199,8 +213,11 @@ async function unpublishEventRecord(id: string): Promise<Event | null> {
 			},
 		});
 		return { ...event, price: event.price.toString() };
-	} catch {
-		return null;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
 	}
 }
 

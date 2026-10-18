@@ -1,5 +1,5 @@
 import { prisma } from "../config/prisma.js";
-import type { Prisma } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 import type { UserRole } from "../types/auth.types.js";
 import type { User } from "../types/user.types.js";
 import type { Event, EventStatus, EventPayload } from "../types/event.types.js";
@@ -90,8 +90,11 @@ async function updateUserRole(id: string, role: UserRole): Promise<AdminUserView
 			select: adminUserSelect,
 		});
 		return user;
-	} catch {
-		return null;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
 	}
 }
 
@@ -107,8 +110,11 @@ async function updateUserStatus(id: string, status: boolean): Promise<AdminUserV
 			select: adminUserSelect,
 		});
 		return user;
-	} catch {
-		return null;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
 	}
 }
 
@@ -237,8 +243,11 @@ async function adminApproveEventById(id: string): Promise<Event | null> {
 			},
 		});
 		return { ...event, price: event.price.toString() };
-	} catch {
-		return null;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
 	}
 }
 
@@ -255,8 +264,11 @@ async function adminRejectEventById(id: string, reason: string): Promise<Event |
 			},
 		});
 		return { ...event, price: event.price.toString() };
-	} catch {
-		return null;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
 	}
 }
 
@@ -273,8 +285,11 @@ async function adminSuspendEventById(id: string): Promise<Event | null> {
 			},
 		});
 		return { ...event, price: event.price.toString() };
-	} catch {
-		return null;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
 	}
 }
 
@@ -291,8 +306,11 @@ async function adminRestoreEventById(id: string): Promise<Event | null> {
 			},
 		});
 		return { ...event, price: event.price.toString() };
-	} catch {
-		return null;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
 	}
 }
 
@@ -303,8 +321,11 @@ async function adminDeleteById(id: string): Promise<{ id: string } | null> {
 			select: { id: true },
 		});
 		return event;
-	} catch {
-		return null;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
 	}
 }
 
