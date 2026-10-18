@@ -13,7 +13,7 @@ const app: Application = express();
 
 app.use(
 	cors({
-		origin: process.env.FRONTEND_URL || "http://localhost:5173",
+		origin: process.env.FRONTEND_URL || "https://localhost:8443",
 		credentials: true,
 		methods: ["GET", "POST", "DELETE", "PUT", "PATCH"],
 		allowedHeaders: ["Content-Type", "Authorization"],

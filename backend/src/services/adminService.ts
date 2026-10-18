@@ -1,7 +1,8 @@
-import pool from "../config/db.js";
+import { prisma } from "../config/prisma.js";
+import { Prisma } from "@prisma/client";
 import type { UserRole } from "../types/auth.types.js";
 import type { User } from "../types/user.types.js";
-import type { Event, EventStatus } from "../types/event.types.js";
+import type { Event, EventStatus, EventPayload } from "../types/event.types.js";
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
 
@@ -16,10 +17,19 @@ export interface AdminUserQueryParams {
 	search?: string;
 }
 
-const ADMIN_USER_COLUMNS = `
-	id, google_id, email, display_name, avatar_url, bio,
-	user_lang, user_role, is_active, created_at, updated_at
-`;
+const adminUserSelect = {
+	id: true,
+	google_id: true,
+	email: true,
+	display_name: true,
+	avatar_url: true,
+	bio: true,
+	user_lang: true,
+	user_role: true,
+	is_active: true,
+	created_at: true,
+	updated_at: true,
+} as const;
 
 async function adminFetchAllUsers({
 	page,
@@ -27,79 +37,85 @@ async function adminFetchAllUsers({
 	role,
 	search,
 }: AdminUserQueryParams): Promise<{ users: AdminUserView[]; totalUsers: number }> {
-	const offset = (page - 1) * limit;
-	const conditions = [];
-	const values = [];
-
+	const where: Prisma.usersWhereInput = {};
 	if (role) {
-		values.push(role);
-		conditions.push(`user_role = $${values.length}`);
+		where.user_role = role;
 	}
 	if (search) {
-		const escaped = search.replace(/%/g, "\\%").replace(/_/g, "\\_");
-		values.push(`%${escaped}%`);
-		conditions.push(`display_name ILIKE $${values.length} ESCAPE '\\'`);
+		where.display_name = {
+			contains: search,
+			mode: "insensitive",
+		};
 	}
-	let WhereClause = "";
-	if (conditions.length > 0) {
-		WhereClause = `WHERE ${conditions.join(" AND ")}`;
-	}
-	const countValue = [...values];
-	values.push(limit);
-	const limitPlaceholder = `$${values.length}`;
-
-	values.push(offset);
-	const offsetPlaceholder = `$${values.length}`;
-
-	const query = `SELECT ${ADMIN_USER_COLUMNS} FROM users
-	${WhereClause} ORDER BY created_at DESC LIMIT ${limitPlaceholder} OFFSET ${offsetPlaceholder};`;
-	const result = await pool.query(query, values);
-	const countResult = await pool.query(`SELECT COUNT(*) FROM users ${WhereClause};`, countValue);
-	const total = parseInt(countResult.rows[0]?.count ?? "0", 10);
-	return { users: result.rows, totalUsers: total };
+	const users = await prisma.users.findMany({
+		where,
+		skip: (page - 1) * limit,
+		take: limit,
+		orderBy: { created_at: "desc" },
+		select: adminUserSelect,
+	});
+	const totalUsers = await prisma.users.count({ where });
+	return { users, totalUsers };
 }
 
 async function adminFetchUserById(id: string): Promise<AdminUserDetail | null> {
-	const result = await pool.query<AdminUserDetail>(
-		`SELECT ${ADMIN_USER_COLUMNS},
-		(SELECT COUNT(*) FROM events WHERE organizer_id = $1) AS total_events_created
-		FROM users WHERE id = $1;`,
-		[id],
-	);
-	return result.rows[0] || null;
+	const user = await prisma.users.findUnique({
+		where: { id },
+		select: {
+			...adminUserSelect,
+			_count: {
+				select: {
+					events: true,
+				},
+			},
+		},
+	});
+	if (!user) return null;
+
+	const { _count, ...rest } = user;
+
+	return {
+		...rest,
+		total_events_created: _count.events,
+	};
 }
 
 async function updateUserRole(id: string, role: UserRole): Promise<AdminUserView | null> {
-	const result = await pool.query<AdminUserView>(
-		`UPDATE users
-		SET user_role = $1, updated_at = CURRENT_TIMESTAMP
-		WHERE id = $2
-		RETURNING ${ADMIN_USER_COLUMNS};`,
-		[role, id],
-	);
-	return result.rows[0] || null;
+	try {
+		const user = await prisma.users.update({
+			where: { id },
+			data: {
+				user_role: role,
+			},
+			select: adminUserSelect,
+		});
+		return user;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
+	}
 }
 
 async function updateUserStatus(id: string, status: boolean): Promise<AdminUserView | null> {
-	let result;
-	if (status === false) {
-		result = await pool.query<AdminUserView>(
-			`UPDATE users
-			SET is_active = $1, updated_at = CURRENT_TIMESTAMP, refresh_token = NULL
-			WHERE id = $2
-			RETURNING ${ADMIN_USER_COLUMNS};`,
-			[status, id],
-		);
-	} else {
-		result = await pool.query<AdminUserView>(
-			`UPDATE users
-			SET is_active = $1, updated_at = CURRENT_TIMESTAMP
-			WHERE id = $2
-			RETURNING ${ADMIN_USER_COLUMNS};`,
-			[status, id],
-		);
+	let user;
+	try {
+		user = await prisma.users.update({
+			where: { id },
+			data: {
+				is_active: status,
+				...(status === false && { refresh_token: null }),
+			},
+			select: adminUserSelect,
+		});
+		return user;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
 	}
-	return result.rows[0] || null;
 }
 
 // Admin Event Management and Moderation
@@ -118,11 +134,57 @@ export interface AdminEventQueryParams {
 	search?: string;
 }
 
-const ADMIN_EVENT_COLUMNS = `
-	e.id, e.title, e.event_desc, e.cover_image, e.event_date,
-	e.event_location, e.event_capacity, e.price, e.is_published,
-	e.event_status, e.rejection_reason, e.created_at, e.updated_at
-`;
+const adminEventSelect = {
+	id: true,
+	title: true,
+	event_desc: true,
+	cover_image: true,
+	event_date: true,
+	event_location: true,
+	event_capacity: true,
+	price: true,
+	is_published: true,
+	event_status: true,
+	rejection_reason: true,
+	organizer_id: true,
+	category_id: true,
+	created_at: true,
+	updated_at: true,
+	categories: {
+		select: {
+			categorie_name: true,
+		},
+	},
+	users: {
+		select: {
+			display_name: true,
+			email: true,
+		},
+	},
+} as const;
+
+function formatEvent(e: EventPayload): AdminEventDetail {
+	return {
+		id: e.id,
+		title: e.title,
+		event_desc: e.event_desc,
+		cover_image: e.cover_image,
+		event_date: e.event_date,
+		event_location: e.event_location,
+		event_capacity: e.event_capacity,
+		price: e.price.toString(),
+		is_published: e.is_published,
+		event_status: e.event_status,
+		rejection_reason: e.rejection_reason,
+		organizer_id: e.organizer_id,
+		category_id: e.category_id,
+		created_at: e.created_at,
+		updated_at: e.updated_at,
+		category_name: e.categories?.categorie_name ?? null,
+		organizer_name: e.users.display_name,
+		organizer_email: e.users.email,
+	};
+}
 
 async function adminFetchAllEvents({
 	page,
@@ -130,120 +192,141 @@ async function adminFetchAllEvents({
 	status,
 	search,
 }: AdminEventQueryParams): Promise<{ events: AdminEventDetail[]; totalEvents: number }> {
-	const offset = (page - 1) * limit;
-	const conditions: string[] = [];
-	const values: unknown[] = [];
+	const where: Prisma.eventsWhereInput = {
+		...(status && { event_status: status }),
+		...(search && {
+			title: {
+				contains: search,
+				mode: "insensitive",
+			},
+		}),
+	};
 
-	if (status) {
-		values.push(status);
-		conditions.push(`event_status = $${values.length}`);
-	}
-	if (search) {
-		const escaped = search.replace(/%/g, "\\%").replace(/_/g, "\\_");
-		values.push(`%${escaped}%`);
-		conditions.push(`title ILIKE $${values.length} ESCAPE '\\'`);
-	}
-	let WhereClause = "";
-	if (conditions.length > 0) {
-		WhereClause = `WHERE ${conditions.join(" AND ")}`;
-	}
-	const countValue = [...values];
-	values.push(limit);
-	const limitPlaceholder = `$${values.length}`;
+	const [events, totalEvents] = await prisma.$transaction([
+		prisma.events.findMany({
+			where,
+			skip: (page - 1) * limit,
+			take: limit,
+			orderBy: { created_at: "desc" },
+			select: adminEventSelect,
+		}),
+		prisma.events.count({ where }),
+	]);
 
-	values.push(offset);
-	const offsetPlaceholder = `$${values.length}`;
-
-	const query = `
-		SELECT ${ADMIN_EVENT_COLUMNS}, c.categorie_name AS category_name,
-		u.id AS organizer_id, u.display_name AS organizer_name, u.email AS organizer_email
-		FROM events e
-		LEFT JOIN categories c ON e.category_id = c.id
-		LEFT JOIN users u ON e.organizer_id = u.id
-		${WhereClause} ORDER BY e.created_at DESC
-		LIMIT ${limitPlaceholder}
-		OFFSET ${offsetPlaceholder};
-	`;
-	const result = await pool.query<AdminEventDetail>(query, values);
-	const countResult = await pool.query<{ count: string }>(
-		`SELECT COUNT(*) FROM events ${WhereClause};`,
-		countValue,
-	);
-	const total = parseInt(countResult.rows[0]?.count ?? "0", 10);
-	return { events: result.rows, totalEvents: total };
+	return {
+		events: events.map(formatEvent),
+		totalEvents,
+	};
 }
 
 async function adminFetchEventById(id: string): Promise<AdminEventDetail | null> {
-	const result = await pool.query<AdminEventDetail>(
-		`SELECT ${ADMIN_EVENT_COLUMNS}, c.categorie_name AS category_name,
-		u.id AS organizer_id, u.display_name AS organizer_name, u.email AS organizer_email
-		FROM events e
-		LEFT JOIN categories c ON e.category_id = c.id
-		LEFT JOIN users u ON e.organizer_id = u.id
-		WHERE e.id = $1;`,
-		[id],
-	);
-	return result.rows[0] || null;
+	const event = await prisma.events.findUnique({
+		where: { id },
+		select: adminEventSelect,
+	});
+
+	if (!event) return null;
+
+	return formatEvent(event);
 }
 
 async function adminApproveEventById(id: string): Promise<Event | null> {
-	const result = await pool.query<Event>(
-		`UPDATE events
-		SET event_status = 'approved',
-		rejection_reason = NULL,
-		updated_at = CURRENT_TIMESTAMP
-		WHERE id = $1 AND event_status = 'pending'
-		RETURNING *;`,
-		[id],
-	);
-	return result.rows[0] || null;
+	try {
+		const event = await prisma.events.update({
+			where: {
+				id,
+				event_status: "pending",
+			},
+			data: {
+				event_status: "approved",
+				rejection_reason: null,
+			},
+		});
+		return { ...event, price: event.price.toString() };
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
+	}
 }
 
 async function adminRejectEventById(id: string, reason: string): Promise<Event | null> {
-	const result = await pool.query<Event>(
-		`UPDATE events
-		SET event_status = 'rejected',
-		rejection_reason = $2,
-		updated_at = CURRENT_TIMESTAMP
-		WHERE id = $1 AND event_status = 'pending'
-		RETURNING *;`,
-		[id, reason],
-	);
-	return result.rows[0] || null;
+	try {
+		const event = await prisma.events.update({
+			where: {
+				id,
+				event_status: "pending",
+			},
+			data: {
+				event_status: "rejected",
+				rejection_reason: reason,
+			},
+		});
+		return { ...event, price: event.price.toString() };
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
+	}
 }
 
 async function adminSuspendEventById(id: string): Promise<Event | null> {
-	const result = await pool.query<Event>(
-		`UPDATE events
-		SET event_status = 'suspended',
-		is_published = false,
-		updated_at = CURRENT_TIMESTAMP
-		WHERE id = $1 AND event_status IN ('approved', 'published')
-		RETURNING *;`,
-		[id],
-	);
-	return result.rows[0] || null;
+	try {
+		const event = await prisma.events.update({
+			where: {
+				id,
+				event_status: { in: ["approved", "published"] },
+			},
+			data: {
+				event_status: "suspended",
+				is_published: false,
+			},
+		});
+		return { ...event, price: event.price.toString() };
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
+	}
 }
 
 async function adminRestoreEventById(id: string): Promise<Event | null> {
-	const result = await pool.query<Event>(
-		`UPDATE events
-		SET event_status = 'approved',
-		rejection_reason = NULL,
-		updated_at = CURRENT_TIMESTAMP
-		WHERE id = $1 AND event_status IN ('suspended', 'rejected')
-		RETURNING *;`,
-		[id],
-	);
-	return result.rows[0] || null;
+	try {
+		const event = await prisma.events.update({
+			where: {
+				id,
+				event_status: { in: ["suspended", "rejected"] },
+			},
+			data: {
+				event_status: "approved",
+				rejection_reason: null,
+			},
+		});
+		return { ...event, price: event.price.toString() };
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
+	}
 }
 
 async function adminDeleteById(id: string): Promise<{ id: string } | null> {
-	const result = await pool.query<{ id: string }>(
-		`DELETE FROM events WHERE id = $1 RETURNING id;`,
-		[id],
-	);
-	return result.rows[0] || null;
+	try {
+		const event = await prisma.events.delete({
+			where: { id },
+			select: { id: true },
+		});
+		return event;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
+	}
 }
 
 export {
