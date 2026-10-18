@@ -1,41 +1,64 @@
-import pool from "../config/db.js";
+import { prisma } from "../config/prisma.js";
 import type { User, PublicUser, MeUser } from "../types/user.types.js";
 
-const PUBLIC_USER_COLUMNS = `id, display_name, avatar_url, bio`;
+const PUBLIC_USER_SELECT = {
+	id: true,
+	display_name: true,
+	avatar_url: true,
+	bio: true,
+} as const;
 
-const ME_USER_COLUMNS = `id, email, display_name, avatar_url, bio, user_lang, user_role,
-created_at, updated_at`;
+const ME_USER_SELECT = {
+	id: true,
+	email: true,
+	display_name: true,
+	avatar_url: true,
+	bio: true,
+	user_lang: true,
+	user_role: true,
+	created_at: true,
+	updated_at: true,
+} as const;
 
 async function fetchAllUsers(): Promise<PublicUser[]> {
-	const result = await pool.query<PublicUser>(
-		`SELECT ${PUBLIC_USER_COLUMNS} FROM users WHERE is_active = TRUE`,
-	);
-	return result.rows;
+	const users = await prisma.users.findMany({
+		where: { is_active: true },
+		select: PUBLIC_USER_SELECT,
+	});
+	return users;
 }
 
 async function fetchUserById(id: string): Promise<PublicUser | null> {
-	const result = await pool.query<PublicUser>(
-		`SELECT ${PUBLIC_USER_COLUMNS} FROM users WHERE id = $1 AND is_active = TRUE`,
-		[id],
-	);
-	return result.rows[0] || null;
+	const user = await prisma.users.findFirst({
+		where: {
+			id,
+			is_active: true,
+		},
+		select: PUBLIC_USER_SELECT,
+	});
+	return user;
 }
 
 async function fetchMeById(id: string): Promise<MeUser | null> {
-	const result = await pool.query<MeUser>(`SELECT ${ME_USER_COLUMNS} FROM users WHERE id = $1`, [
-		id,
-	]);
-	return result.rows[0] || null;
+	const userMe = await prisma.users.findUnique({
+		where: { id },
+		select: ME_USER_SELECT,
+	});
+	return userMe;
 }
 
 async function checkUserById(
 	id: string,
 ): Promise<Pick<User, "id" | "is_active" | "user_role"> | null> {
-	const result = await pool.query<Pick<User, "id" | "is_active" | "user_role">>(
-		`SELECT id, is_active, user_role FROM users WHERE id = $1;`,
-		[id],
-	);
-	return result.rows[0] || null;
+	const user = await prisma.users.findUnique({
+		where: { id },
+		select: {
+			id: true,
+			is_active: true,
+			user_role: true,
+		},
+	});
+	return user;
 }
 
 export { fetchAllUsers, fetchUserById, fetchMeById, checkUserById };
