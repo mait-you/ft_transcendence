@@ -98,7 +98,6 @@ async function updateEvent(req: Request, res: Response) {
 		if (Object.keys(parsedData.data).length === 0) {
 			return res.status(400).json({ status: "error", message: "No data provided to update" });
 		}
-		// const { query, values } = buildUpdateEventQuery(parsedId.data, parsedData.data);
 		const newEvent = await updateEventRecord(parsedId.data, parsedData.data);
 		res.status(200).json({ status: "success", data: newEvent });
 	} catch (err: unknown) {

@@ -20,7 +20,8 @@ model events {
   title             String            @db.VarChar(255)
   event_desc        String?
   cover_image       String?           @db.VarChar(255)
-  event_date        DateTime          @default(now()) @db.Timestamptz(6)
+  start_date        DateTime          @db.Timestamptz(6)
+  end_date          DateTime          @db.Timestamptz(6)
   event_location    String?           @db.VarChar(255)
   event_capacity    Int?
   remaining_tickets Int?

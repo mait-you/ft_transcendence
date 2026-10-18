@@ -13,7 +13,8 @@ async function fetchAllEvents(): Promise<EventWithDetails[]> {
 			title: true,
 			event_desc: true,
 			cover_image: true,
-			event_date: true,
+			start_date: true,
+			end_date: true,
 			event_location: true,
 			price: true,
 			is_published: true,
@@ -31,19 +32,10 @@ async function fetchAllEvents(): Promise<EventWithDetails[]> {
 			},
 		},
 	});
+
 	return events.map((e) => ({
-		id: e.id,
-		title: e.title,
-		event_desc: e.event_desc,
-		cover_image: e.cover_image,
-		event_date: e.event_date,
-		event_location: e.event_location,
+		...e,
 		price: e.price.toString(),
-		is_published: e.is_published,
-		categorie_name: e.categories?.categorie_name ?? null,
-		organizer_name: e.users?.display_name,
-		organizer_avatar: e.users?.avatar_url,
-		organizer_email: e.users?.email,
 	}));
 }
 
@@ -55,7 +47,8 @@ async function fetchEventById(id: string): Promise<EventWithDetails | null> {
 			title: true,
 			event_desc: true,
 			cover_image: true,
-			event_date: true,
+			start_date: true,
+			end_date: true,
 			event_location: true,
 			price: true,
 			is_published: true,
@@ -77,20 +70,8 @@ async function fetchEventById(id: string): Promise<EventWithDetails | null> {
 	});
 	if (!event) return null;
 	return {
-		id: event.id,
-		title: event.title,
-		event_desc: event.event_desc,
-		cover_image: event.cover_image,
-		event_date: event.event_date,
-		event_location: event.event_location,
+		...event,
 		price: event.price.toString(),
-		is_published: event.is_published,
-		event_status: event.event_status,
-		organizer_id: event.organizer_id,
-		categorie_name: event.categories?.categorie_name ?? null,
-		organizer_name: event.users.display_name,
-		organizer_avatar: event.users.avatar_url,
-		organizer_email: event.users.email,
 	};
 }
 
@@ -98,7 +79,8 @@ async function createEventRecord({
 	title,
 	eventDesc = null,
 	coverImage = null,
-	eventDate,
+	startDate,
+	endDate,
 	eventLocation,
 	eventCapacity,
 	price = 0.0,
@@ -111,7 +93,8 @@ async function createEventRecord({
 			title,
 			event_desc: eventDesc,
 			cover_image: coverImage,
-			event_date: eventDate,
+			start_date: startDate,
+			end_date: endDate,
 			event_location: eventLocation,
 			event_capacity: eventCapacity,
 			price,
@@ -133,7 +116,8 @@ async function updateEventRecord(id: string, data: Partial<CreateEventParams>): 
 			title: data.title,
 			event_desc: data.eventDesc,
 			cover_image: data.coverImage,
-			event_date: data.eventDate,
+			start_date: data.startDate,
+			end_date: data.endDate,
 			event_location: data.eventLocation,
 			event_capacity: data.eventCapacity,
 			price: data.price,
@@ -225,7 +209,7 @@ async function autoCompleteEvent(): Promise<number> {
 	const result = await prisma.events.updateMany({
 		where: {
 			event_status: "published",
-			event_date: { lt: new Date() },
+			end_date: { lt: new Date() },
 		},
 		data: {
 			event_status: "completed",

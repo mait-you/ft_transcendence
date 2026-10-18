@@ -16,7 +16,14 @@ export const createEventSchema = z.object({
 
 	coverImage: z.string().url("Invalid image url").optional().nullable(),
 
-	eventDate: z
+	startDate: z
+		.string()
+		.datetime("Invalid date format")
+		.refine((date) => new Date(date) > new Date(), {
+			message: "Event date must be in the future",
+		}),
+
+	endDate: z
 		.string()
 		.datetime("Invalid date format")
 		.refine((date) => new Date(date) > new Date(), {
