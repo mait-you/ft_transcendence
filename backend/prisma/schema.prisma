@@ -91,7 +91,7 @@ model users {
   bio             String?
   user_lang       String?         @db.VarChar(10)
   user_role       roles_enum      @default(USER)
-  refresh_token   String?
+  refresh_token   String?         @unique
   is_active       Boolean         @default(true)
   created_at      DateTime        @default(now()) @db.Timestamptz(6)
   updated_at      DateTime        @default(now()) @updatedAt @db.Timestamptz(6)

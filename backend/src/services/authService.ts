@@ -79,7 +79,7 @@ async function removeRefreshToken(refreshToken: string): Promise<void> {
 async function getUserByRefreshToken(
 	refreshToken: string,
 ): Promise<Pick<User, "id" | "is_active" | "email" | "user_role"> | null> {
-	const user = await prisma.users.findFirst({
+	const user = await prisma.users.findUnique({
 		where: { refresh_token: refreshToken },
 		select: REFRESH_TOKEN_USER_SELECT,
 	});
