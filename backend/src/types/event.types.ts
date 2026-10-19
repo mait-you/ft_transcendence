@@ -33,8 +33,8 @@ export interface EventWithDetails {
 	event_status?: EventStatus;
 	organizer_id?: string;
 	categories?: {
-		categorie_name: string | null;
-	};
+		categorie_name: string;
+	} | null;
 	users: {
 		display_name: string;
 		avatar_url: string | null;
