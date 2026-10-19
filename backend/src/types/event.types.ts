@@ -55,24 +55,3 @@ export interface CreateEventParams {
 	categoryId?: string | null;
 	organizerId: string;
 }
-
-export interface EventPayload {
-	id: string;
-	title: string;
-	event_desc: string | null;
-	cover_image: string | null;
-	start_date: Date;
-	end_date: Date;
-	event_location: string | null;
-	event_capacity: number | null;
-	price: { toString(): string };
-	is_published: boolean;
-	event_status: EventStatus;
-	rejection_reason: string | null;
-	organizer_id: string;
-	category_id: string | null;
-	created_at: Date;
-	updated_at: Date;
-	categories: { categorie_name: string } | null;
-	users: { display_name: string; email: string };
-}

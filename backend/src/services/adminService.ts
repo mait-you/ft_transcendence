@@ -2,7 +2,7 @@ import { prisma } from "../config/prisma.js";
 import { Prisma } from "@prisma/client";
 import type { UserRole } from "../types/auth.types.js";
 import type { User } from "../types/user.types.js";
-import type { Event, EventStatus, EventPayload } from "../types/event.types.js";
+import type { Event, EventStatus } from "../types/event.types.js";
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
 
@@ -121,10 +121,15 @@ async function updateUserStatus(id: string, status: boolean): Promise<AdminUserV
 // Admin Event Management and Moderation
 
 export interface AdminEventDetail extends Event {
-	category_name: string | null;
-	organizer_id: string;
-	organizer_name: string;
-	organizer_email: string;
+	categories?: {
+		categorie_name: string;
+	} | null;
+	users: {
+		id: string;
+		display_name: string;
+		avatar_url: string | null;
+		email: string;
+	};
 }
 
 export interface AdminEventQueryParams {
@@ -158,35 +163,13 @@ const adminEventSelect = {
 	},
 	users: {
 		select: {
+			id: true,
 			display_name: true,
+			avatar_url: true,
 			email: true,
 		},
 	},
 } as const;
-
-function formatEvent(e: EventPayload): AdminEventDetail {
-	return {
-		id: e.id,
-		title: e.title,
-		event_desc: e.event_desc,
-		cover_image: e.cover_image,
-		start_date: e.start_date,
-		end_date: e.end_date,
-		event_location: e.event_location,
-		event_capacity: e.event_capacity,
-		price: e.price.toString(),
-		is_published: e.is_published,
-		event_status: e.event_status,
-		rejection_reason: e.rejection_reason,
-		organizer_id: e.organizer_id,
-		category_id: e.category_id,
-		created_at: e.created_at,
-		updated_at: e.updated_at,
-		category_name: e.categories?.categorie_name ?? null,
-		organizer_name: e.users.display_name,
-		organizer_email: e.users.email,
-	};
-}
 
 async function adminFetchAllEvents({
 	page,
@@ -214,9 +197,13 @@ async function adminFetchAllEvents({
 		}),
 		prisma.events.count({ where }),
 	]);
+	const eventsPriceStr = events.map((e) => ({
+		...e,
+		price: e.price.toString(),
+	}));
 
 	return {
-		events: events.map(formatEvent),
+		events: eventsPriceStr,
 		totalEvents,
 	};
 }
@@ -229,7 +216,10 @@ async function adminFetchEventById(id: string): Promise<AdminEventDetail | null>
 
 	if (!event) return null;
 
-	return formatEvent(event);
+	return {
+		...event,
+		price: event.price.toString(),
+	};
 }
 
 async function adminApproveEventById(id: string): Promise<Event | null> {
