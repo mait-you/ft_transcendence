@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const createEventSchema = z.object({
+const baseEventSchema = z.object({
 	title: z
 		.string()
 		.trim()
@@ -42,4 +42,11 @@ export const createEventSchema = z.object({
 	categoryId: z.uuid("Invalid category ID format").optional().nullable(),
 });
 
-export const updateEventSchema = createEventSchema.partial();
+export const createEventSchema = baseEventSchema.refine(
+	(data) => new Date(data.endDate) > new Date(data.startDate),
+	{
+		message: "End date must be after start date",
+	},
+);
+
+export const updateEventSchema = baseEventSchema.partial();

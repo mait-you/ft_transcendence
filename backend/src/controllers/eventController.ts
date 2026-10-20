@@ -98,6 +98,14 @@ async function updateEvent(req: Request, res: Response) {
 		if (Object.keys(parsedData.data).length === 0) {
 			return res.status(400).json({ status: "error", message: "No data provided to update" });
 		}
+		const start = new Date(parsedData.data.startDate || event.start_date);
+		const end = new Date(parsedData.data.endDate || event.end_date);
+		if (end <= start) {
+			return res.status(400).json({
+				status: "error",
+				message: "End date must be after start date",
+			});
+		}
 		const newEvent = await updateEventRecord(parsedId.data, parsedData.data);
 		res.status(200).json({ status: "success", data: newEvent });
 	} catch (err: unknown) {
