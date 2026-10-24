@@ -10,8 +10,10 @@ services:
             - ./nginx/proxy_params:/etc/nginx/proxy_params:ro
             - ./nginx/ssl/:/etc/nginx/ssl:ro
         depends_on:
-            - frontend
-            - backend
+            frontend:
+                condition: service_healthy
+            backend:
+                condition: service_healthy
         restart: unless-stopped
         networks:
             - app-network
@@ -30,6 +32,19 @@ services:
         command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
         networks:
             - app-network
+        healthcheck:
+            test:
+                [
+                    "CMD",
+                    "node",
+                    "--eval",
+                    "fetch('http://127.0.0.1:5173/',{ signal: AbortSignal.timeout(3000) }).then(res => process.exit(res.ok ? 0 : 1)).catch(() => process.exit(1))",
+                ]
+            interval: 10s
+            start_interval: 2s
+            timeout: 8s
+            retries: 3
+            start_period: 30s
 
     backend:
         image: node:24-alpine
@@ -62,6 +77,19 @@ services:
                 condition: service_healthy
         networks:
             - app-network
+        healthcheck:
+            test:
+                [
+                    "CMD",
+                    "node",
+                    "--eval",
+                    "fetch('http://127.0.0.1:3000/api/health',{ signal: AbortSignal.timeout(7000) }).then(res => process.exit(res.ok ? 0 : 1)).catch(() => process.exit(1))",
+                ]
+            interval: 10s
+            start_interval: 2s
+            timeout: 8s
+            retries: 3
+            start_period: 30s
 
     postgres:
         image: pgvector/pgvector:pg16
