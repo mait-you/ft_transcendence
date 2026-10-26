@@ -114,7 +114,7 @@ const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalP
 						>
 							<p className="font-medium text-text-default">{event.title}</p>
 							<p className="text-sm text-text-secondary">
-								{formatDate(event.event_date)}
+								{formatDate(event.start_date)} - {formatDate(event.end_date)}
 							</p>
 						</Link>
 					))}
