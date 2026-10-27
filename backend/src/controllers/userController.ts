@@ -65,16 +65,13 @@ async function getMe(req: Request, res: Response): Promise<void | Response> {
 
 async function putMe(req: Request, res: Response): Promise<void | Response> {
 	try {
-		if (!req.user) {
-			return res.status(401).json({ status: "error", message: "Unauthorized" });
-		}
 		const parsed = updateMeSchema.safeParse(req.body);
 		if (!parsed.success) {
 			return res
 				.status(400)
 				.json({ status: "error", message: parsed.error.issues[0].message });
 		}
-		const user = await updateMe(req.user.id, parsed.data);
+		const user = await updateMe(req.user!.id, parsed.data);
 		if (!user) {
 			return res.status(404).json({ status: "error", message: "user not found" });
 		}
@@ -89,16 +86,13 @@ async function putMe(req: Request, res: Response): Promise<void | Response> {
 
 async function putPreferences(req: Request, res: Response): Promise<void | Response> {
 	try {
-		if (!req.user) {
-			return res.status(401).json({ status: "error", message: "Unauthorized" });
-		}
 		const parsed = updatePreferencesSchema.safeParse(req.body);
 		if (!parsed.success) {
 			return res
 				.status(400)
 				.json({ status: "error", message: parsed.error.issues[0].message });
 		}
-		const user = await updatePreferences(req.user.id, parsed.data);
+		const user = await updatePreferences(req.user!.id, parsed.data);
 		if (!user) {
 			return res.status(404).json({ status: "error", message: "user not found" });
 		}
@@ -113,16 +107,13 @@ async function putPreferences(req: Request, res: Response): Promise<void | Respo
 
 async function postAvatar(req: Request, res: Response): Promise<void | Response> {
 	try {
-		if (!req.user) {
-			return res.status(401).json({ status: "error", message: "Unauthorized" });
-		}
 		const parsed = updateAvatarSchema.safeParse(req.body);
 		if (!parsed.success) {
 			return res
 				.status(400)
 				.json({ status: "error", message: parsed.error.issues[0].message });
 		}
-		const user = await updateUserAvatar(req.user.id, parsed.data.avatarUrl);
+		const user = await updateUserAvatar(req.user!.id, parsed.data.avatarUrl);
 		if (!user) {
 			return res.status(404).json({ status: "error", message: "user not found" });
 		}
