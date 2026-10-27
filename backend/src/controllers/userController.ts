@@ -67,9 +67,10 @@ async function putMe(req: Request, res: Response): Promise<void | Response> {
 	try {
 		const parsed = updateMeSchema.safeParse(req.body);
 		if (!parsed.success) {
-			return res
-				.status(400)
-				.json({ status: "error", message: parsed.error.issues[0].message });
+			return res.status(400).json({
+				status: "error",
+				message: parsed.error.issues.map((issue) => issue.message),
+			});
 		}
 		const user = await updateMe(req.user!.id, parsed.data);
 		if (!user) {
@@ -88,9 +89,10 @@ async function putPreferences(req: Request, res: Response): Promise<void | Respo
 	try {
 		const parsed = updatePreferencesSchema.safeParse(req.body);
 		if (!parsed.success) {
-			return res
-				.status(400)
-				.json({ status: "error", message: parsed.error.issues[0].message });
+			return res.status(400).json({
+				status: "error",
+				message: parsed.error.issues.map((issue) => issue.message),
+			});
 		}
 		const user = await updatePreferences(req.user!.id, parsed.data);
 		if (!user) {
@@ -109,9 +111,10 @@ async function postAvatar(req: Request, res: Response): Promise<void | Response>
 	try {
 		const parsed = updateAvatarSchema.safeParse(req.body);
 		if (!parsed.success) {
-			return res
-				.status(400)
-				.json({ status: "error", message: parsed.error.issues[0].message });
+			return res.status(400).json({
+				status: "error",
+				message: parsed.error.issues.map((issue) => issue.message),
+			});
 		}
 		const user = await updateUserAvatar(req.user!.id, parsed.data.avatarUrl);
 		if (!user) {
