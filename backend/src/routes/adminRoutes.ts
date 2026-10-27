@@ -1,6 +1,6 @@
 import express from "express";
-import {authenticateUser} from "../middleware/authMiddleware.js"
-import {authorizeRoles} from "../middleware/authorizeRoles.js"
+import { authenticateUser } from "../middleware/authMiddleware.js";
+import { authorizeRoles } from "../middleware/authorizeRoles.js";
 import {
 	adminGetUsers,
 	adminGetUser,

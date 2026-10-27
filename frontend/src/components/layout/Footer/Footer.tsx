@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ROUTES } from "@/constants";
 import { footerColumns, socialLinks, footerGridColumns } from "./footerConfig";
 
-import type { UserRole } from "@/types/user";
+import type { UserRole } from "@/types";
 
 interface FooterProps {
 	role?: UserRole;
@@ -50,7 +50,9 @@ const Footer = ({ role = "guest" }: FooterProps) => {
 
 			<div className="border-t-thin border-border-default">
 				<div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-4 px-4 py-2">
-					<p className="text-xs text-text-disabled">© Event Platform. All rights reserved.</p>
+					<p className="text-xs text-text-disabled">
+						© Event Platform. All rights reserved.
+					</p>
 					<div className="flex items-center gap-1">
 						{socialLinks.map((social) => (
 							<a
@@ -60,7 +62,10 @@ const Footer = ({ role = "guest" }: FooterProps) => {
 								title={social.label}
 								className="p-2 text-icon-secondary transition-colors hover:text-icon-primary"
 							>
-								<social.icon className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />
+								<social.icon
+									className="size-icon-sm"
+									strokeWidth="var(--icon-stroke-width)"
+								/>
 							</a>
 						))}
 					</div>

@@ -45,15 +45,9 @@ const getStyles = ({
 		return `${controlBaseStyles} ${currentVariant}`;
 	}
 
-	const focusClass = focusStyle
-		? invalid
-			? ErrorStyles[focus]
-			: FocusStyles[focus]
-		: "";
+	const focusClass = focusStyle ? (invalid ? ErrorStyles[focus] : FocusStyles[focus]) : "";
 
-	const baseState = invalid
-		? "border-border-error"
-		: "hover:border-border-secondary";
+	const baseState = invalid ? "border-border-error" : "hover:border-border-secondary";
 
 	const stateStyles = focusClass ? `${baseState} ${focusClass}` : baseState;
 

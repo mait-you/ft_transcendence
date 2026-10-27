@@ -1,6 +1,6 @@
 import { Badge, Alert } from "@/components/ui";
 
-const MyTickets = () => {
+export const MyTickets = () => {
 	// TODO: Fetch user's booked tickets from backend API
 	return (
 		<div>
@@ -17,7 +17,8 @@ const MyTickets = () => {
 
 				<div className="max-w-md px-4">
 					<Alert variant="neutral" title="No tickets booked yet">
-						You haven't booked any tickets yet. Explore upcoming events on the home page to find sessions that interest you.
+						You haven't booked any tickets yet. Explore upcoming events on the home page
+						to find sessions that interest you.
 					</Alert>
 				</div>
 			</div>

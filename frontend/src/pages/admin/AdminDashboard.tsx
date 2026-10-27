@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui";
 
-const AdminDashboard = () => {
+export const AdminDashboard = () => {
 	// TODO: Fetch admin platform statistics and user management data from backend API
 	return (
 		<div>

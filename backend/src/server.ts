@@ -1,14 +1,12 @@
 import "dotenv/config"; // ? Not needed! Docker Compose already provides env vars
 import app from "./app.js";
-import {initEventCronJob} from "./jobs/eventStatusJob.js"
+import { initEventCronJob } from "./jobs/eventStatusJob.js";
 import { connectRedis } from "./config/redis.js";
 
 const PORT: number = Number(process.env.PORT) || 3000;
 
-void connectRedis().catch((error: unknown) =>{
-
-	if (error instanceof Error)
-		console.error("[Redis] Startup connection failed:",error);
+void connectRedis().catch((error: unknown) => {
+	if (error instanceof Error) console.error("[Redis] Startup connection failed:", error);
 });
 
 app.listen(PORT, () => {

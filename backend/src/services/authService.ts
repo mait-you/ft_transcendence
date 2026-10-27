@@ -1,60 +1,89 @@
-import pool from "../config/db.js";
+import { prisma } from "../config/prisma.js";
 import type { User, AuthUserResponse } from "../types/user.types.js";
 
+const AUTH_USER_SELECT = {
+	id: true,
+	email: true,
+	display_name: true,
+	is_active: true,
+	user_role: true,
+	avatar_url: true,
+} as const;
+
+const REFRESH_TOKEN_USER_SELECT = {
+	id: true,
+	is_active: true,
+	email: true,
+	user_role: true,
+} as const;
+
 async function findUserByEmail(email: string): Promise<User | null> {
-	const result = await pool.query<User>("SELECT * FROM users WHERE email = $1 LIMIT 1;", [email]);
-	return result.rows[0] || null;
+	const user = await prisma.users.findUnique({
+		where: { email },
+	});
+	return user;
 }
 
 async function findUserByGoogleID(googleID: string): Promise<User | null> {
-	const result = await pool.query<User>("SELECT * FROM users WHERE google_id = $1 LIMIT 1;", [googleID]);
-	return result.rows[0] || null;
+	const user = await prisma.users.findUnique({
+		where: { google_id: googleID },
+	});
+	return user;
 }
 
 async function createUser(
-		email: string,
-		hashedPassword: string | null,
-		displayName: string,
-		googleID: string | null
-	): Promise<AuthUserResponse> {
-	const result = await pool.query<AuthUserResponse>(`
-	INSERT INTO users (email, hashed_password, display_name, google_id)
-	VALUES ($1, $2, $3, $4)
-	RETURNING id, email, display_name, is_active, user_role, avatar_url
-	`, [email, hashedPassword, displayName, googleID]);
-	return result.rows[0];
+	email: string,
+	hashedPassword: string | null,
+	displayName: string,
+	googleID: string | null,
+): Promise<AuthUserResponse> {
+	const newUser = await prisma.users.create({
+		data: {
+			email,
+			hashed_password: hashedPassword,
+			display_name: displayName,
+			google_id: googleID,
+		},
+		select: AUTH_USER_SELECT,
+	});
+	return newUser;
 }
 
 async function updateAvatar(avatarUrl: string, userId: string): Promise<AuthUserResponse> {
-	const result = await pool.query<AuthUserResponse>(`
-	UPDATE users SET
-	avatar_url = $1
-	where id = $2
-	RETURNING id, email, display_name, is_active, user_role, avatar_url
-	`, [avatarUrl, userId]);
-	return result.rows[0];
+	const updatedUser = await prisma.users.update({
+		where: { id: userId },
+		data: {
+			avatar_url: avatarUrl,
+		},
+		select: AUTH_USER_SELECT,
+	});
+	return updatedUser;
 }
 
 async function updateRefreshToken(refreshToken: string, userId: string): Promise<void> {
-	await pool.query(
-		"UPDATE users SET refresh_token = $1 WHERE id = $2",
-		[refreshToken, userId]
-	);
+	await prisma.users.update({
+		where: { id: userId },
+		data: {
+			refresh_token: refreshToken,
+		},
+	});
 }
 
 async function removeRefreshToken(refreshToken: string): Promise<void> {
-	await pool.query(
-		"UPDATE users SET refresh_token = NULL WHERE refresh_token = $1",
-		[refreshToken]
-	);
+	await prisma.users.updateMany({
+		where: { refresh_token: refreshToken },
+		data: { refresh_token: null },
+	});
 }
 
-async function getUserByRefreshToken(refreshToken: string): Promise<Pick<User, "id" | "is_active" | "email" | "user_role"> | null>{
-	const result = await pool.query<Pick<User, "id" | "is_active" | "email" | "user_role">>(
-		`SELECT id, is_active, email, user_role FROM users WHERE refresh_token = $1;`,
-		[refreshToken]
-	);
-	return result.rows[0] || null;
+async function getUserByRefreshToken(
+	refreshToken: string,
+): Promise<Pick<User, "id" | "is_active" | "email" | "user_role"> | null> {
+	const user = await prisma.users.findUnique({
+		where: { refresh_token: refreshToken },
+		select: REFRESH_TOKEN_USER_SELECT,
+	});
+	return user;
 }
 
 export {
@@ -64,5 +93,5 @@ export {
 	removeRefreshToken,
 	getUserByRefreshToken,
 	findUserByGoogleID,
-	updateAvatar
+	updateAvatar,
 };

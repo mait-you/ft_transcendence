@@ -23,8 +23,7 @@ const variants = {
 	outline:
 		"border-thin border-border-primary text-text-primary hover:bg-bg-primary-subdued active:opacity-90 disabled:bg-transparent disabled:border-border-disabled disabled:text-text-disabled disabled:hover:bg-transparent",
 
-	danger:
-		"bg-bg-error text-text-on-primary hover:opacity-90 active:opacity-80 disabled:bg-bg-disabled disabled:text-text-disabled disabled:hover:bg-bg-disabled",
+	danger: "bg-bg-error text-text-on-primary hover:opacity-90 active:opacity-80 disabled:bg-bg-disabled disabled:text-text-disabled disabled:hover:bg-bg-disabled",
 
 	link: "text-text-primary hover:underline active:opacity-80 disabled:no-underline disabled:text-text-disabled",
 };

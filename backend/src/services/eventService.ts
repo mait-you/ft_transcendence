@@ -1,52 +1,97 @@
-import pool from "../config/db.js";
-import type { EventStatus, Event, EventWithDetails, CreateEventParams } from "../types/event.types.js";
+import { Prisma } from "@prisma/client";
+import { prisma } from "../config/prisma.js";
+import type { Event, EventWithDetails, CreateEventParams } from "../types/event.types.js";
 
 async function fetchAllEvents(): Promise<EventWithDetails[]> {
-	const result = await pool.query<EventWithDetails>(
-	`SELECT
-	events.id,
-	events.title,
-	events.event_desc,
-	events.cover_image,
-	events.event_date,
-	events.event_location,
-	events.price,
-	events.is_published,
-	categories.categorie_name,
-	users.display_name AS organizer_name,
-	users.avatar_url AS organizer_avatar,
-	users.email AS organizer_email
-	FROM events
-	LEFT JOIN categories ON events.category_id = categories.id
-	LEFT JOIN users ON events.organizer_id = users.id
-	WHERE events.is_published = TRUE AND events.event_status = 'published';`
-	);
-	return result.rows;
+	const events = await prisma.events.findMany({
+		where: {
+			is_published: true,
+			event_status: "published",
+		},
+		select: {
+			id: true,
+			title: true,
+			event_desc: true,
+			cover_image: true,
+			event_date: true,
+			event_location: true,
+			price: true,
+			is_published: true,
+			categories: {
+				select: {
+					categorie_name: true,
+				},
+			},
+			users: {
+				select: {
+					display_name: true,
+					avatar_url: true,
+					email: true,
+				},
+			},
+		},
+	});
+	return events.map((e) => ({
+		id: e.id,
+		title: e.title,
+		event_desc: e.event_desc,
+		cover_image: e.cover_image,
+		event_date: e.event_date,
+		event_location: e.event_location,
+		price: e.price.toString(),
+		is_published: e.is_published,
+		categorie_name: e.categories?.categorie_name ?? null,
+		organizer_name: e.users?.display_name,
+		organizer_avatar: e.users?.avatar_url,
+		organizer_email: e.users?.email,
+	}));
 }
 
 async function fetchEventById(id: string): Promise<EventWithDetails | null> {
-	const result = await pool.query<EventWithDetails>(
-		`SELECT
-		events.id,
-		events.title,
-		events.event_desc,
-		events.cover_image,
-		events.event_date,
-		events.event_location,
-		events.price,
-		events.is_published,
-		events.event_status,
-		events.organizer_id,
-		categories.categorie_name,
-		users.display_name AS organizer_name,
-		users.avatar_url AS organizer_avatar,
-		users.email AS organizer_email
-		FROM events
-		LEFT JOIN categories ON events.category_id = categories.id
-		LEFT JOIN users ON events.organizer_id = users.id
-		WHERE events.id = $1;`, [id]
-	);
-	return result.rows[0] || null;
+	const event = await prisma.events.findUnique({
+		where: { id },
+		select: {
+			id: true,
+			title: true,
+			event_desc: true,
+			cover_image: true,
+			event_date: true,
+			event_location: true,
+			price: true,
+			is_published: true,
+			event_status: true,
+			organizer_id: true,
+			categories: {
+				select: {
+					categorie_name: true,
+				},
+			},
+			users: {
+				select: {
+					display_name: true,
+					avatar_url: true,
+					email: true,
+				},
+			},
+		},
+	});
+	if (!event) return null;
+	return {
+		id: event.id,
+		title: event.title,
+		event_desc: event.event_desc,
+		cover_image: event.cover_image,
+		event_date: event.event_date,
+		event_location: event.event_location,
+		price: event.price.toString(),
+		is_published: event.is_published,
+		event_status: event.event_status,
+		organizer_id: event.organizer_id,
+		categorie_name: event.categories?.categorie_name ?? null,
+		organizer_name: event.users.display_name,
+		organizer_avatar: event.users.avatar_url,
+		organizer_email: event.users.email,
+	};
 }
 
 async function createEventRecord({
@@ -56,117 +101,144 @@ async function createEventRecord({
 	eventDate,
 	eventLocation,
 	eventCapacity,
-	price = 0.00,
+	price = 0.0,
 	isPublished = false,
 	categoryId = null,
-	organizerId
+	organizerId,
 }: CreateEventParams): Promise<Event> {
-	const result = await pool.query<Event>(
-		`INSERT INTO events (
-			title, event_desc, cover_image, event_date, 
-			event_location, event_capacity, price, 
-			is_published, category_id, organizer_id
-		) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
-		RETURNING *;`,
-		[
-			title, eventDesc, coverImage, eventDate,
-			eventLocation, eventCapacity, price,
-			isPublished, categoryId, organizerId
-		]
-	);
-	return result.rows[0];
-}
-
-function buildUpdateEventQuery(id: string, data: Record<string, any>) {
-	const COLUMN_MAP: Record<string, string>= {
-		title: "title",
-		eventDesc: "event_desc",
-		coverImage: "cover_image",
-		eventDate: "event_date",
-		eventLocation: "event_location",
-		eventCapacity: "event_capacity",
-		price: "price",
-		isPublished: "is_published",
-		categoryId: "category_id"
-	};
-	const keys = Object.keys(data);
-	const setClause = keys.map((key, index) => {
-		const column = COLUMN_MAP[key];
-		return `${column} = $${index + 1}`;
+	const event = await prisma.events.create({
+		data: {
+			title,
+			event_desc: eventDesc,
+			cover_image: coverImage,
+			event_date: eventDate,
+			event_location: eventLocation,
+			event_capacity: eventCapacity,
+			price,
+			is_published: isPublished,
+			category_id: categoryId,
+			organizer_id: organizerId,
+		},
 	});
-	setClause.push("updated_at = CURRENT_TIMESTAMP");
-	const setSql = setClause.join(", ");
-	const idPlaceholder = `$${keys.length + 1}`;
-	const query = `UPDATE events SET ${setSql} WHERE id = ${idPlaceholder} RETURNING *;`;
-	const values = [...Object.values(data), id];
-	return { query, values };
+	return {
+		...event,
+		price: event.price.toString(),
+	};
 }
 
-async function updateEventRecord(query: string, values: any[]): Promise<Event | null> {
-	const result = await pool.query<Event>(query, values);
-	return result.rows[0] || null;
+async function updateEventRecord(id: string, data: Partial<CreateEventParams>): Promise<Event> {
+	const updatedEvent = await prisma.events.update({
+		where: { id },
+		data: {
+			title: data.title,
+			event_desc: data.eventDesc,
+			cover_image: data.coverImage,
+			event_date: data.eventDate,
+			event_location: data.eventLocation,
+			event_capacity: data.eventCapacity,
+			price: data.price,
+			is_published: data.isPublished,
+			category_id: data.categoryId,
+		},
+	});
+	return { ...updatedEvent, price: updatedEvent.price.toString() };
 }
 
 async function deleteEventRecord(id: string): Promise<{ id: string } | null> {
-	const result = await pool.query<{ id: string }>(
-		"DELETE FROM events WHERE id = $1 RETURNING id;",
-		[id]
-	);
-	return result.rows[0] || null;
+	try {
+		const event = await prisma.events.delete({
+			where: { id },
+			select: { id: true },
+		});
+		return event;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
+	}
 }
 
 async function submitEventRecord(id: string): Promise<Event | null> {
-	const result = await pool.query<Event>(
-		`UPDATE events
-		SET event_status = 'pending',
-		updated_at = CURRENT_TIMESTAMP
-		WHERE id = $1 AND event_status IN ('draft', 'rejected')
-		RETURNING *;
-		`, [id]);
-	return result.rows[0] || null;
+	try {
+		const event = await prisma.events.update({
+			where: {
+				id,
+				event_status: { in: ["draft", "rejected"] },
+			},
+			data: {
+				event_status: "pending",
+			},
+		});
+		return { ...event, price: event.price.toString() };
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
+	}
 }
 
 async function publishEventRecord(id: string): Promise<Event | null> {
-	const result = await pool.query<Event>(
-		`UPDATE events
-		SET event_status = 'published',
-		is_published = true,
-		updated_at = CURRENT_TIMESTAMP
-		WHERE id = $1 AND event_status = 'approved'
-		RETURNING *;
-		`, [id]);
-	return result.rows[0] || null;
+	try {
+		const event = await prisma.events.update({
+			where: {
+				id,
+				event_status: "approved",
+			},
+			data: {
+				event_status: "published",
+				is_published: true,
+			},
+		});
+		return { ...event, price: event.price.toString() };
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
+	}
 }
 
 async function unpublishEventRecord(id: string): Promise<Event | null> {
-	const result = await pool.query<Event>(
-		`UPDATE events
-		SET event_status = 'draft',
-		is_published = false,
-		updated_at = CURRENT_TIMESTAMP
-		WHERE id = $1 AND event_status = 'published'
-		RETURNING *;
-		`, [id]);
-	return result.rows[0] || null;
+	try {
+		const event = await prisma.events.update({
+			where: {
+				id,
+				event_status: "published",
+			},
+			data: {
+				event_status: "draft",
+				is_published: false,
+			},
+		});
+		return { ...event, price: event.price.toString() };
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
+	}
 }
 
 async function autoCompleteEvent(): Promise<number> {
-	const result = await pool.query(
-		`UPDATE events
-		SET event_status = 'completed',
-		is_published = false,
-		updated_at = CURRENT_TIMESTAMP
-		WHERE event_status = 'published' AND event_date::date < CURRENT_DATE
-		RETURNING id;`
-	);
-	return result.rowCount ?? 0;
+	const result = await prisma.events.updateMany({
+		where: {
+			event_status: "published",
+			event_date: { lt: new Date() },
+		},
+		data: {
+			event_status: "completed",
+			is_published: false,
+		},
+	});
+	return result.count;
 }
 
 export {
 	fetchAllEvents,
 	fetchEventById,
 	createEventRecord,
-	buildUpdateEventQuery,
 	updateEventRecord,
 	deleteEventRecord,
 	submitEventRecord,

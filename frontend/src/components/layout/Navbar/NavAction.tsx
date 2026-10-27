@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button, Avatar } from "@/components/ui";
 
-import type { NavActionItem } from "@/types/navigation";
+import type { NavActionItem } from "@/types";
 
 interface NavActionProps {
 	item: NavActionItem;
@@ -40,7 +40,9 @@ const NavAction = ({ item, mobile = false, onClick }: NavActionProps) => {
 				onClick={onClick}
 				className={`relative inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors ${variantClasses} ${sizeClasses}`}
 			>
-				{item.icon && <item.icon className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />}
+				{item.icon && (
+					<item.icon className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />
+				)}
 				{item.label}
 			</Link>
 		);

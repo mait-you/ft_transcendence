@@ -11,7 +11,7 @@ interface AlertProps extends HTMLAttributes<HTMLDivElement> {
 	onClose?: () => void;
 }
 
-const Alert = ({
+export const Alert = ({
 	children,
 	variant = "info",
 	title,
@@ -31,7 +31,10 @@ const Alert = ({
 			{icon && (
 				<span className={`shrink-0 mt-0.5 ${current.iconColor}`}>
 					{typeof icon === "boolean" ? (
-						<VariantIcon className="size-icon-md" strokeWidth="var(--icon-stroke-width)" />
+						<VariantIcon
+							className="size-icon-md"
+							strokeWidth="var(--icon-stroke-width)"
+						/>
 					) : (
 						icon
 					)}
