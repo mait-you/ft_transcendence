@@ -36,6 +36,7 @@ ps:
 	docker compose -f $(COMPOSE_FILE) ps
 
 clean:
+	read -p "⚠️  Do you want to remove containers and volumes? [y/N] " ans && [ "$$ans" = "y" ] || exit 1
 	docker compose -f $(COMPOSE_FILE) down -v
 
 fclean:
