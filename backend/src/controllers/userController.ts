@@ -107,7 +107,7 @@ async function putPreferences(req: Request, res: Response): Promise<void | Respo
 	}
 }
 
-async function postAvatar(req: Request, res: Response): Promise<void | Response> {
+async function putAvatar(req: Request, res: Response): Promise<void | Response> {
 	try {
 		const parsed = updateAvatarSchema.safeParse(req.body);
 		if (!parsed.success) {
@@ -116,7 +116,7 @@ async function postAvatar(req: Request, res: Response): Promise<void | Response>
 				message: parsed.error.issues.map((issue) => issue.message),
 			});
 		}
-		const user = await updateUserAvatar(req.user!.id, parsed.data.avatarUrl);
+		const user = await updateUserAvatar(req.user!.id, parsed.data);
 		if (!user) {
 			return res.status(404).json({ status: "error", message: "user not found" });
 		}
@@ -129,4 +129,4 @@ async function postAvatar(req: Request, res: Response): Promise<void | Response>
 	}
 }
 
-export { getUsers, getUser, getMe, putMe, putPreferences, postAvatar };
+export { getUsers, getUser, getMe, putMe, putPreferences, putAvatar };

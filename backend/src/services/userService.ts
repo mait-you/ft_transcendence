@@ -1,7 +1,11 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "../config/prisma.js";
 import type { User, PublicUser, MeUser } from "../types/user.types.js";
-import type { UpdateMeInput, UpdatePreferencesInput } from "../validations/userValidation.js";
+import type {
+	UpdateMeInput,
+	UpdatePreferencesInput,
+	UpdateAvatarInput,
+} from "../validations/userValidation.js";
 
 const PUBLIC_USER_SELECT = {
 	id: true,
@@ -101,12 +105,12 @@ async function updatePreferences(id: string, data: UpdatePreferencesInput): Prom
 	}
 }
 
-async function updateUserAvatar(id: string, avatarUrl: string): Promise<MeUser | null> {
+async function updateUserAvatar(id: string, data: UpdateAvatarInput): Promise<MeUser | null> {
 	try {
 		const user = await prisma.users.update({
 			where: { id },
 			data: {
-				avatar_url: avatarUrl,
+				avatar_url: data.avatarUrl,
 			},
 			select: ME_USER_SELECT,
 		});
