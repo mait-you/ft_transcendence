@@ -25,6 +25,7 @@ const adminUserSelect = {
 	avatar_url: true,
 	bio: true,
 	user_lang: true,
+	user_theme: true,
 	user_role: true,
 	is_active: true,
 	created_at: true,
