@@ -19,8 +19,6 @@ export const updatePreferencesSchema = z
 export const updateAvatarSchema = z
 	.object({
 		avatarUrl: z
-			.string()
-			.trim()
 			.url("Invalid avatar URL")
 			.max(255, "Avatar URL must be less than 255 characters")
 			.refine((url) => url.startsWith("https://"), {
