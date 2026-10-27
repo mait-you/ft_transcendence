@@ -21,7 +21,7 @@ async function main() {
 			display_name: "admin_name",
 			avatar_url: "https://api.dicebear.com/7.x/bottts/svg?seed=admin",
 			bio: "lorm epsum.",
-			user_lang: "en",
+			user_lang: "en" as const,
 			user_role: "ADMIN" as const,
 		},
 		{
@@ -30,7 +30,7 @@ async function main() {
 			display_name: "organizer_name",
 			avatar_url: "https://api.dicebear.com/7.x/bottts/svg?seed=organizer",
 			bio: "lorm epsum.",
-			user_lang: "en",
+			user_lang: "en" as const,
 			user_role: "ORGANIZER" as const,
 		},
 		{
@@ -39,7 +39,7 @@ async function main() {
 			display_name: "organizer2",
 			avatar_url: "https://api.dicebear.com/7.x/bottts/svg?seed=organizer2",
 			bio: "lorm epsum.",
-			user_lang: "en",
+			user_lang: "en" as const,
 			user_role: "ORGANIZER" as const,
 		},
 		{
@@ -48,7 +48,7 @@ async function main() {
 			display_name: "user",
 			avatar_url: "https://api.dicebear.com/7.x/bottts/svg?seed=user",
 			bio: "lorm epsum.",
-			user_lang: "en",
+			user_lang: "en" as const,
 			user_role: "USER" as const,
 		},
 		{
@@ -57,7 +57,7 @@ async function main() {
 			display_name: "user2",
 			avatar_url: "https://api.dicebear.com/7.x/bottts/svg?seed=user2",
 			bio: "lorm epsum.",
-			user_lang: "en",
+			user_lang: "en" as const,
 			user_role: "USER" as const,
 		},
 	];

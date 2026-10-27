@@ -79,7 +79,8 @@ model users {
   display_name    String          @db.VarChar(255)
   avatar_url      String?         @db.VarChar(255)
   bio             String?
-  user_lang       String?         @db.VarChar(10)
+  user_lang       user_lang_enum  @default(en)
+  user_theme      user_theme_enum @default(system)
   user_role       roles_enum      @default(USER)
   refresh_token   String?         @unique
   is_active       Boolean         @default(true)
@@ -116,4 +117,16 @@ enum ticket_status {
   active
   used
   cancelled
+}
+
+enum user_lang_enum {
+  en
+  ar
+  fr
+}
+
+enum user_theme_enum {
+  light
+  dark
+  system
 }

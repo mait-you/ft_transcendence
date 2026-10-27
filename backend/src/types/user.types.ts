@@ -1,5 +1,8 @@
 import type { UserRole } from "./auth.types.js";
 
+export type UserLang = "en" | "ar" | "fr";
+export type UserTheme = "light" | "dark" | "system";
+
 export interface User {
 	id: string;
 	google_id: string | null;
@@ -8,7 +11,8 @@ export interface User {
 	display_name: string;
 	avatar_url: string | null;
 	bio: string | null;
-	user_lang: string | null;
+	user_lang: UserLang;
+	user_theme: UserTheme;
 	user_role: UserRole;
 	refresh_token: string | null;
 	is_active: boolean;
@@ -26,6 +30,7 @@ export type MeUser = Pick<
 	| "avatar_url"
 	| "bio"
 	| "user_lang"
+	| "user_theme"
 	| "user_role"
 	| "created_at"
 	| "updated_at"

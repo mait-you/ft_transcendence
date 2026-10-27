@@ -1,5 +1,7 @@
+import { Prisma } from "@prisma/client";
 import { prisma } from "../config/prisma.js";
 import type { User, PublicUser, MeUser } from "../types/user.types.js";
+import type { UpdateMeInput, UpdatePreferencesInput } from "../validations/userValidation.js";
 
 const PUBLIC_USER_SELECT = {
 	id: true,
@@ -15,6 +17,7 @@ const ME_USER_SELECT = {
 	avatar_url: true,
 	bio: true,
 	user_lang: true,
+	user_theme: true,
 	user_role: true,
 	created_at: true,
 	updated_at: true,
@@ -61,4 +64,67 @@ async function checkUserById(
 	return user;
 }
 
-export { fetchAllUsers, fetchUserById, fetchMeById, checkUserById };
+async function updateMe(id: string, data: UpdateMeInput): Promise<MeUser | null> {
+	try {
+		const user = await prisma.users.update({
+			where: { id },
+			data: {
+				display_name: data.displayName,
+			},
+			select: ME_USER_SELECT,
+		});
+		return user;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
+	}
+}
+
+async function updatePreferences(id: string, data: UpdatePreferencesInput): Promise<MeUser | null> {
+	try {
+		const user = await prisma.users.update({
+			where: { id },
+			data: {
+				user_lang: data.userLang,
+				user_theme: data.userTheme,
+			},
+			select: ME_USER_SELECT,
+		});
+		return user;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
+	}
+}
+
+async function updateUserAvatar(id: string, avatarUrl: string): Promise<MeUser | null> {
+	try {
+		const user = await prisma.users.update({
+			where: { id },
+			data: {
+				avatar_url: avatarUrl,
+			},
+			select: ME_USER_SELECT,
+		});
+		return user;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
+	}
+}
+
+export {
+	fetchAllUsers,
+	fetchUserById,
+	fetchMeById,
+	checkUserById,
+	updateMe,
+	updatePreferences,
+	updateUserAvatar,
+};
