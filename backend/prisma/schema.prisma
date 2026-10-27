@@ -38,20 +38,6 @@ model events {
   tickets           tickets[]
 }
 
-model knowledge_embeddings {
-  id         String                 @id @db.VarChar(255)
-  title      String                 @db.VarChar(255)
-  category   String                 @db.VarChar(100)
-  file_path  String                 @db.VarChar(255)
-  content    String
-  summary    String?
-  embedding  Unsupported("vector")?
-  created_at DateTime?              @default(now()) @db.Timestamptz(6)
-  updated_at DateTime?              @default(now()) @db.Timestamptz(6)
-
-  @@index([embedding], map: "knowledge_embedding_hnsw_idx")
-}
-
 model notifications {
   id         String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   user_id    String            @db.Uuid
@@ -93,7 +79,8 @@ model users {
   display_name    String          @db.VarChar(255)
   avatar_url      String?         @db.VarChar(255)
   bio             String?
-  user_lang       String?         @db.VarChar(10)
+  user_lang       user_lang_enum  @default(en)
+  user_theme      user_theme_enum @default(system)
   user_role       roles_enum      @default(USER)
   refresh_token   String?         @unique
   is_active       Boolean         @default(true)
@@ -130,4 +117,16 @@ enum ticket_status {
   active
   used
   cancelled
+}
+
+enum user_lang_enum {
+  en
+  ar
+  fr
+}
+
+enum user_theme_enum {
+  light
+  dark
+  system
 }

@@ -1,8 +1,0 @@
-sentence-transformers
-groq
-python-dotenv
-langchain-community
-langchain-text-splitters
-numpy<2
-fastapi
-uvicorn[standard]
