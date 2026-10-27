@@ -1,6 +1,7 @@
 import { redisClient } from "../config/redis.js";
 import { checkPostgres } from "../services/healthService.js";
 import type { HealthReport, ServiceHealth, SystemStatus } from "../types/health.types.js";
+import type { Request, Response } from "express";
 
 async function checkRedis(): Promise<ServiceHealth> {
 	if (!redisClient.isReady)
@@ -30,6 +31,11 @@ async function checkRedis(): Promise<ServiceHealth> {
 		};
 	}
 }
+
+export const getHealth = async (req: Request, res: Response): Promise<void> => {
+	const result = await getDockerHealth();
+	res.status(result.status === "unhealthy" ? 503 : 200).json(result);
+};
 
 async function checkFrontend(): Promise<ServiceHealth> {
 	const start = performance.now();
