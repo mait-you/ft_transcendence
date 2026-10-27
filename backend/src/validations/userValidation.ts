@@ -20,12 +20,12 @@ export const updateAvatarSchema = z
 	.object({
 		avatarUrl: z
 			.url("Invalid avatar URL")
-			.max(255, "Avatar URL must be less than 255 characters")
-			.refine((url) => url.startsWith("https://"), {
-				message: "Avatar URL must start with https://",
-			}),
+			.max(255, "Avatar URL must be less than 255 characters"),
 	})
-	.strict();
+	.strict()
+	.refine((data) => data.avatarUrl.startsWith("https://"), {
+		message: "Avatar URL must start with https://",
+	});
 
 export type UpdateMeInput = z.infer<typeof updateMeSchema>;
 export type UpdatePreferencesInput = z.infer<typeof updatePreferencesSchema>;
