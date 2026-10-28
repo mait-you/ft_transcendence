@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useEvents } from "@/hooks";
 import { Link } from "react-router-dom";
 import { LuSearch, LuX, LuEraser } from "react-icons/lu";
@@ -12,6 +13,7 @@ import type { ComponentProps } from "react";
 type EventSearchModalProps = ComponentProps<typeof Modal>;
 
 const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalProps) => {
+	const { t } = useTranslation();
 	const { events, loading, error } = useEvents();
 	const [prevOpen, setPrevOpen] = useState(open);
 	const [searchTxt, setSearchTxt] = useState("");
@@ -34,7 +36,7 @@ const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalP
 
 	switch (true) {
 		case loading:
-			message = "Loading events...";
+			message = t("home.events.loading");
 			break;
 
 		case Boolean(error):
@@ -42,11 +44,11 @@ const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalP
 			break;
 
 		case events.length === 0:
-			message = "No events available.";
+			message = t("home.events.empty");
 			break;
 
 		case Boolean(searchTxt.trim()) && results.length === 0:
-			message = "No events found.";
+			message = t("events.search.noResults");
 			break;
 	}
 
@@ -69,7 +71,7 @@ const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalP
 					size="sm"
 					value={searchTxt}
 					onChange={(event) => setSearchTxt(event.target.value)}
-					placeholder="Search events..."
+					placeholder={t("events.search.placeholder")}
 					focusStyle={false}
 					leftIcon={
 						<LuSearch
@@ -86,7 +88,7 @@ const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalP
 						size="sm"
 						iconOnly
 						onClick={() => setSearchTxt("")}
-						title="Clear search"
+						title={t("events.search.clear")}
 					>
 						<LuEraser className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />
 					</Button>
@@ -97,7 +99,7 @@ const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalP
 					size="sm"
 					iconOnly
 					onClick={onClose}
-					title="Close search"
+					title={t("events.search.close")}
 				>
 					<LuX className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />
 				</Button>

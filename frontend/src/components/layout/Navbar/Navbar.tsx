@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { LuMenu, LuX } from "react-icons/lu";
 
 import NavLink from "./NavLink";
@@ -18,6 +19,7 @@ interface NavbarProps {
 }
 
 const Navbar = ({ role = "guest" }: NavbarProps) => {
+	const { t } = useTranslation();
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
 
@@ -41,7 +43,7 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 						to={ROUTES.HOME}
 						className="font-display text-xl font-bold tracking-tight text-text-primary"
 					>
-						Event Platform
+						{t("common.brandName")}
 					</Link>
 
 					<div className="hidden items-center gap-6 sm:flex">
@@ -65,7 +67,7 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 						size="sm"
 						iconOnly
 						onClick={() => setIsMenuOpen((open) => !open)}
-						title={isMenuOpen ? "Close menu" : "Open menu"}
+						title={isMenuOpen ? t("navigation.closeMenu") : t("navigation.openMenu")}
 						className="sm:hidden"
 					>
 						{isMenuOpen ? (

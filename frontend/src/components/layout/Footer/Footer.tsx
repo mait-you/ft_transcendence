@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { ROUTES } from "@/constants";
 import { footerColumns, socialLinks, footerGridColumns } from "./footerConfig";
 
@@ -9,6 +10,7 @@ interface FooterProps {
 }
 
 const Footer = ({ role = "guest" }: FooterProps) => {
+	const { t } = useTranslation();
 	const columns = footerColumns[role];
 	const gridColumns = footerGridColumns[role];
 
@@ -20,12 +22,10 @@ const Footer = ({ role = "guest" }: FooterProps) => {
 						to={ROUTES.HOME}
 						className="font-display text-xl font-bold tracking-tight text-text-primary"
 					>
-						Event Platform
+						{t("common.brandName")}
 					</Link>
 
-					<p className="mt-2 text-sm text-text-secondary">
-						Discover, book, and manage events in one place.
-					</p>
+					<p className="mt-2 text-sm text-text-secondary">{t("footer.tagline")}</p>
 				</div>
 
 				{columns.map((column) => (
@@ -50,9 +50,7 @@ const Footer = ({ role = "guest" }: FooterProps) => {
 
 			<div className="border-t-thin border-border-default">
 				<div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-4 px-4 py-2">
-					<p className="text-xs text-text-disabled">
-						© Event Platform. All rights reserved.
-					</p>
+					<p className="text-xs text-text-disabled">{t("footer.copyright")}</p>
 					<div className="flex items-center gap-1">
 						{socialLinks.map((social) => (
 							<a
