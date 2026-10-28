@@ -106,6 +106,7 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 				)}
 			</nav>
 			{isSearchOpen && <EventSearchModal open={isSearchOpen} onClose={closeSearch} />}
+			{/* it well be removed */}
 			<LanguageSwitcher />
 		</>
 	);

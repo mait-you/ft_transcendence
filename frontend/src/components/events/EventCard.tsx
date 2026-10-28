@@ -14,6 +14,10 @@ interface EventCardProps {
 const EventCard = ({ event }: EventCardProps) => {
 	const { t } = useTranslation();
 
+	const startDate = formatDateShort(event.start_date);
+	const endDate = formatDateShort(event.end_date);
+
+	const date = startDate === endDate ? startDate : `${startDate} - ${endDate}`;
 	return (
 		<article className="overflow-hidden rounded-lg border-thin border-border-default bg-bg-default shadow-xl">
 			{event.cover_image && (
@@ -29,7 +33,7 @@ const EventCard = ({ event }: EventCardProps) => {
 			<div className="flex flex-col gap-3 p-4">
 				<div className="flex items-center justify-between">
 					<Badge variant="secondary" size="sm">
-						{event.categorie_name ?? t("events.card.uncategorized")}
+						{event.categories?.categorie_name ?? "Uncategorized"}
 					</Badge>
 
 					{Number(event.price) === 0 && (
@@ -41,7 +45,9 @@ const EventCard = ({ event }: EventCardProps) => {
 
 				<h3 className="text-lg font-semibold text-text-primary">{event.title}</h3>
 
-				<p className="text-sm text-text-secondary">{formatDateShort(event.event_date)}</p>
+				<p className="text-sm text-text-secondary">
+					<p className="text-sm text-text-secondary">{date}</p>
+				</p>
 
 				<p className="text-sm text-text-secondary">
 					{event.event_location ?? t("events.card.locationNotProvided")}
