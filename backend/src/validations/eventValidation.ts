@@ -17,11 +17,11 @@ const baseEventSchema = z.object({
 	coverImage: z.url("Invalid image url").optional().nullable(),
 
 	startDate: z.iso.datetime("Invalid date format").refine((date) => new Date(date) > new Date(), {
-		message: "Event date must be in the future",
+		message: "Event start date must be in the future",
 	}),
 
 	endDate: z.iso.datetime("Invalid date format").refine((date) => new Date(date) > new Date(), {
-		message: "Event date must be in the future",
+		message: "Event end date must be in the future",
 	}),
 
 	eventLocation: z
