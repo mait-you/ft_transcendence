@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import type { UserRole } from "@/types";
 
 // TODO: Replace hardcoded user role with authenticated user
-const user: { role: UserRole } = { role: "user" };
+const user: { role: UserRole } = { role: "guest" };
 
 interface MainLayoutProps {
 	children: ReactNode;
