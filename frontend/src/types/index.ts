@@ -1,5 +1,5 @@
-export type * from "./api";
-export type * from "./category";
-export type * from "./event";
-export type * from "./navigation";
-export type * from "./user";
+export type * from "./api.types";
+export type * from "./category.types";
+export type * from "./event.types";
+export type * from "./navigation.types";
+export type * from "./user.types";

@@ -46,7 +46,7 @@ export const EventDetails = () => {
 					<div className="lg:col-span-2">
 						<div className="flex items-center gap-3">
 							<Badge variant="secondary">
-								{event.categorie_name ?? "Uncategorized"}
+								{event.categories?.categorie_name ?? "Uncategorized"}
 							</Badge>
 						</div>
 
@@ -68,7 +68,7 @@ export const EventDetails = () => {
 						<div>
 							<p className="text-sm text-text-secondary">Date</p>
 							<p className="mt-2 font-medium text-text-primary">
-								{formatDate(event.event_date)}
+								{formatDate(event.start_date)} - {formatDate(event.end_date)}
 							</p>
 						</div>
 
@@ -99,24 +99,24 @@ export const EventDetails = () => {
 						</p>
 
 						<Avatar
-							name={event.organizer_name}
-							src={event.organizer_avatar ?? undefined}
+							name={event.users.display_name}
+							src={event.users.avatar_url ?? undefined}
 							size="xl"
 							variant="secondary"
 						/>
 
 						<p className="mt-5 text-lg font-semibold text-text-primary">
-							{event.organizer_name}
+							{event.users.display_name}
 						</p>
 
 						<p className="mt-1 w-full truncate text-sm text-text-secondary">
-							{event.organizer_email}
+							{event.users.email}
 						</p>
 
 						<div className="my-6 h-px w-full bg-border-default" />
 
 						<a
-							href={`mailto:${event.organizer_email}`}
+							href={`mailto:${event.users.email}`}
 							className="w-full rounded-lg border-thin border-border-default px-4 py-2.5 text-center text-sm font-medium text-text-primary transition hover:opacity-70"
 						>
 							Contact organizer
