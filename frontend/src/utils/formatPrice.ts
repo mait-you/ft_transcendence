@@ -5,7 +5,7 @@ const formatPrice = (price: string | number): string => {
 
 	if (numericPrice === 0) return i18n.t("events.card.free");
 
-	const formattedAmount = numericPrice.toLocaleString(i18n.language, {
+	const formattedAmount = numericPrice.toLocaleString(i18n.resolvedLanguage, {
 		minimumFractionDigits: 2,
 		maximumFractionDigits: 2,
 	});

@@ -3,10 +3,15 @@ import { useTranslation } from "react-i18next";
 export const LanguageSwitcher = () => {
 	const { i18n } = useTranslation();
 
+	const handleLanguageChange = async (language: string) => {
+		await i18n.changeLanguage(language);
+		localStorage.setItem("language", language);
+	};
+
 	return (
 		<select
 			value={i18n.resolvedLanguage ?? "en"}
-			onChange={(event) => void i18n.changeLanguage(event.target.value)}
+			onChange={(e) => void handleLanguageChange(e.target.value)}
 			aria-label="Select language"
 		>
 			<option value="en">English</option>
