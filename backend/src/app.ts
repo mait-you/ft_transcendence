@@ -1,7 +1,7 @@
 import express from "express";
 import type { Application, Request, Response } from "express";
 import cors from "cors";
-import healthRouter from "./routes/health.js";
+import healthRouter from "./routes/healthRoute.js";
 import categoryRouter from "./routes/categoryRoutes.js";
 import usersRouter from "./routes/userRoutes.js";
 import authRouter from "./routes/authRoutes.js";
