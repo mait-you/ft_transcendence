@@ -25,10 +25,10 @@ function createRedisClient(name: string): RedisClientType {
 		url: process.env.REDIS_URL,
 		socket: {
 			connectTimeout: 3000,
-			socketTimeout: 3000,
+			socketTimeout: 15000,
 			reconnectStrategy: (retries) => Math.min(100 * 2 ** retries, 2000),
 		},
-		pingInterval: 1000,
+		pingInterval: 10000,
 	});
 
 	addRedisEventListeners(client, name);

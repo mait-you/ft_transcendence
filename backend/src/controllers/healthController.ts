@@ -3,32 +3,28 @@ import { checkPostgres } from "../services/healthService.js";
 import type { HealthReport, ServiceHealth, SystemStatus } from "../types/health.types.js";
 import type { Request, Response } from "express";
 
+function timeoutAfter(ms: number): Promise<never> {
+	return new Promise((_, reject) => {
+		setTimeout(() => reject(Error("Redis Timeout")), ms);
+	});
+}
+
 async function checkRedis(): Promise<ServiceHealth> {
-	if (!redisClient.isReady)
-		return {
-			status: "down",
-			responseTimeMs: null,
-			uptime: null,
-		};
+	if (!redisClient.isReady) return { status: "down", responseTimeMs: null, uptime: null };
 
 	const start = performance.now();
 
 	try {
-		await redisClient.withCommandOptions({ timeout: 2000 }).ping();
-		const response = performance.now() - start;
+		await Promise.race([redisClient.ping(), timeoutAfter(2000)]);
 
 		return {
 			status: "up",
-			responseTimeMs: Math.round(response * 100) / 100,
+			responseTimeMs: Math.round((performance.now() - start) * 100) / 100,
 			uptime: null,
 		};
 	} catch (error) {
-		console.error("redis check failed", error);
-		return {
-			status: "down",
-			responseTimeMs: null,
-			uptime: null,
-		};
+		console.error("Redis check failed", error);
+		return { status: "down", responseTimeMs: null, uptime: null };
 	}
 }
 
