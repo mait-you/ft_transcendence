@@ -6,7 +6,7 @@ import { LuMenu, LuX } from "react-icons/lu";
 import NavLink from "./NavLink";
 import NavAction from "./NavAction";
 
-import { Button } from "@/components/ui";
+import { Button, LanguageSwitcher } from "@/components/ui";
 import EventSearchModal from "@/components/events/EventSearchModal";
 
 import { ROUTES } from "@/constants";
@@ -23,8 +23,8 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
 
-	const links = navigationLinks[role];
-	const actions = navigationActions[role];
+	const links = navigationLinks()[role];
+	const actions = navigationActions()[role];
 
 	const closeMenu = () => setIsMenuOpen(false);
 	const closeSearch = () => setIsSearchOpen(false);
@@ -106,6 +106,7 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 				)}
 			</nav>
 			{isSearchOpen && <EventSearchModal open={isSearchOpen} onClose={closeSearch} />}
+			<LanguageSwitcher />
 		</>
 	);
 };

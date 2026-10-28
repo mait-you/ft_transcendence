@@ -5,7 +5,7 @@ import type { UserRole, NavLinkItem, NavActionItem } from "@/types";
 
 import { ROUTES } from "@/constants";
 
-const navigationLinks: Record<UserRole, NavLinkItem[]> = {
+const navigationLinks = (): Record<UserRole, NavLinkItem[]> => ({
 	guest: [{ label: i18n.t("navigation.discover"), to: ROUTES.HOME }],
 
 	user: [
@@ -24,9 +24,9 @@ const navigationLinks: Record<UserRole, NavLinkItem[]> = {
 		{ label: i18n.t("navigation.myTickets"), to: ROUTES.MY_TICKETS },
 		{ label: i18n.t("navigation.adminDashboard"), to: ROUTES.ADMIN_DASHBOARD },
 	],
-};
+});
 
-const navigationActions: Record<UserRole, NavActionItem[]> = {
+const navigationActions = (): Record<UserRole, NavActionItem[]> => ({
 	guest: [
 		{ type: "action", id: "search", icon: LuSearch, label: i18n.t("navigation.search") },
 		{ type: "link", label: i18n.t("navigation.login"), to: ROUTES.LOGIN, icon: LuLogIn },
@@ -91,6 +91,6 @@ const navigationActions: Record<UserRole, NavActionItem[]> = {
 			variant: "primary",
 		},
 	],
-};
+});
 
 export { navigationLinks, navigationActions };

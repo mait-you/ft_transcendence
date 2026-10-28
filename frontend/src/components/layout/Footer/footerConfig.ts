@@ -11,7 +11,7 @@ const footerGridColumns: Record<UserRole, string> = {
 	admin: "sm:grid-cols-6",
 };
 
-const footerColumns: Record<UserRole, FooterColumn[]> = {
+const footerColumns = (): Record<UserRole, FooterColumn[]> => ({
 	guest: [
 		{
 			title: i18n.t("footer.columns.platform"),
@@ -105,9 +105,9 @@ const footerColumns: Record<UserRole, FooterColumn[]> = {
 			],
 		},
 	],
-};
+});
 
-const socialLinks: SocialLink[] = [
+const socialLinks = (): SocialLink[] => [
 	{
 		label: i18n.t("footer.social.twitter"),
 		href: "https://twitter.com",

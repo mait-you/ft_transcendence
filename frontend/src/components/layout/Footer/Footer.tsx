@@ -11,7 +11,8 @@ interface FooterProps {
 
 const Footer = ({ role = "guest" }: FooterProps) => {
 	const { t } = useTranslation();
-	const columns = footerColumns[role];
+	const columns = footerColumns()[role];
+	const socials = socialLinks();
 	const gridColumns = footerGridColumns[role];
 
 	return (
@@ -52,7 +53,7 @@ const Footer = ({ role = "guest" }: FooterProps) => {
 				<div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-4 px-4 py-2">
 					<p className="text-xs text-text-disabled">{t("footer.copyright")}</p>
 					<div className="flex items-center gap-1">
-						{socialLinks.map((social) => (
+						{socials.map((social) => (
 							<a
 								key={social.label}
 								href={social.href}
