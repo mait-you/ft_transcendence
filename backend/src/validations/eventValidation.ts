@@ -37,16 +37,17 @@ const baseEventSchema = z.object({
 		.optional()
 		.nullable(),
 
-	price: z.number().min(0, "Price cannot be negative").default(0),
+	price: z.number().min(0, "Price cannot be negative"),
 
 	categoryId: z.uuid("Invalid category ID format").optional().nullable(),
 });
 
-export const createEventSchema = baseEventSchema.refine(
-	(data) => new Date(data.endDate) > new Date(data.startDate),
-	{
+export const createEventSchema = baseEventSchema
+	.extend({
+		price: z.number().min(0, "Price cannot be negative").default(0),
+	})
+	.refine((data) => new Date(data.endDate) > new Date(data.startDate), {
 		message: "End date must be after start date",
-	},
-);
+	});
 
 export const updateEventSchema = baseEventSchema.partial();
