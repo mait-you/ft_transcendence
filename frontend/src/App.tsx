@@ -14,6 +14,7 @@ import {
 	EventDetails,
 	DesignSystemPreview,
 	NotFound,
+	Login,
 } from "@/pages";
 
 const App = () => {
@@ -29,7 +30,7 @@ const App = () => {
 					<Route path={ROUTES.ADMIN_DASHBOARD} element={<AdminDashboard />} />
 					<Route path={ROUTES.EVENT_DETAILS} element={<EventDetails />} />
 					<Route path={ROUTES.DESIGN_SYSTEM} element={<DesignSystemPreview />} />
-					{/* <Route path={ROUTES.LOGIN} element={<Login />} /> */}
+					<Route path={ROUTES.LOGIN} element={<Login />} />
 					<Route path={ROUTES.ERROR} element={<NotFound />} />
 				</Routes>
 			</MainLayout>
