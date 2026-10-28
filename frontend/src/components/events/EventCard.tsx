@@ -33,7 +33,7 @@ const EventCard = ({ event }: EventCardProps) => {
 			<div className="flex flex-col gap-3 p-4">
 				<div className="flex items-center justify-between">
 					<Badge variant="secondary" size="sm">
-						{event.categories?.categorie_name ?? "Uncategorized"}
+						{event.categories?.categorie_name ?? t("events.card.uncategorized")}
 					</Badge>
 
 					{Number(event.price) === 0 && (

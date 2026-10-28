@@ -53,6 +53,7 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 					</div>
 
 					<div className="hidden items-center gap-2 sm:flex">
+						<LanguageSwitcher />
 						{actions.map((item) => (
 							<NavAction
 								key={item.id ?? item.to}
@@ -101,13 +102,15 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 									}}
 								/>
 							))}
+
+							<div className="my-2 border-t-thin border-border-default" />
+
+							<LanguageSwitcher />
 						</div>
 					</div>
 				)}
 			</nav>
 			{isSearchOpen && <EventSearchModal open={isSearchOpen} onClose={closeSearch} />}
-			{/* it well be removed */}
-			<LanguageSwitcher />
 		</>
 	);
 };
