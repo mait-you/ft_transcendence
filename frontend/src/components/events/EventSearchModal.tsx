@@ -40,7 +40,7 @@ const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalP
 			break;
 
 		case Boolean(error):
-			message = error;
+			message = t("home.events.error");
 			break;
 
 		case events.length === 0:

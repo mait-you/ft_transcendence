@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchCategories } from "@/services/categoryService";
 import { isAxiosError } from "axios";
-import i18n from "@/i18n";
 import type { Category, ApiErrorResponse } from "@/types";
 
 export const useCategories = () => {
@@ -19,7 +18,7 @@ export const useCategories = () => {
 				if (active) setCategories(data);
 			} catch (error) {
 				if (!active) return;
-				let message = i18n.t("home.categories.error");
+				let message = "Failed to load categories.";
 				if (isAxiosError<ApiErrorResponse>(error)) {
 					message = error.response?.data?.message ?? message;
 				}
