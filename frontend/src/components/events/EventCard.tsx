@@ -45,9 +45,7 @@ const EventCard = ({ event }: EventCardProps) => {
 
 				<h3 className="text-lg font-semibold text-text-primary">{event.title}</h3>
 
-				<p className="text-sm text-text-secondary">
-					<p className="text-sm text-text-secondary">{date}</p>
-				</p>
+				<p className="text-sm text-text-secondary">{date}</p>
 
 				<p className="text-sm text-text-secondary">
 					{event.event_location ?? t("events.card.locationNotProvided")}
