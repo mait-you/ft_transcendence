@@ -12,7 +12,6 @@ export const LanguageSwitcher = () => {
 		<select
 			value={i18n.resolvedLanguage ?? "en"}
 			onChange={(e) => void handleLanguageChange(e.target.value)}
-			aria-label="Select language"
 		>
 			<option value="en">English</option>
 			<option value="fr">Français</option>
