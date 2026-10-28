@@ -18,7 +18,6 @@ i18n.use(initReactI18next).init({
 	lng: initialLanguage,
 	fallbackLng: "en",
 	supportedLngs: ["en", "fr", "ar"],
-	interpolation: { escapeValue: false },
 });
 
 export default i18n;
