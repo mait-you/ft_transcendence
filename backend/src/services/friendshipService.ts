@@ -16,6 +16,7 @@ async function fetchFriends(id: string, data: FriendsQueryInput) {
 		take: data.limit,
 		orderBy: [{ created_at: "desc" }, { id: "desc" }],
 		select: {
+			id: true,
 			user_low: {
 				select: { id: true, display_name: true, avatar_url: true },
 			},
@@ -25,9 +26,10 @@ async function fetchFriends(id: string, data: FriendsQueryInput) {
 		},
 	});
 
-	return friendships.map((friendship) =>
-		friendship.user_low.id === id ? friendship.user_high : friendship.user_low,
-	);
+	return friendships.map((friendship) => ({
+		friendshipId: friendship.id,
+		friend: friendship.user_low.id === id ? friendship.user_high : friendship.user_low,
+	}));
 }
 
 async function fetchFriendRequests(id: string, data: FriendsQueryInput) {
