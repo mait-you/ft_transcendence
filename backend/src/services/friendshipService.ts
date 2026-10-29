@@ -165,10 +165,40 @@ async function rejectFriendRequest(id: string, data: FriendshipActionInput) {
 	return { id: friendship.id };
 }
 
+async function removeFriendship(id: string, friendshipId: string) {
+	const friendship = await prisma.friendships.findUnique({
+		where: { id: friendshipId },
+	});
+	if (!friendship) {
+		return { error: "FRIENDSHIP_NOT_FOUND" };
+	}
+
+	if (friendship.user_low_id !== id && friendship.user_high_id !== id) {
+		return { error: "FORBIDDEN" };
+	}
+
+	if (friendship.status !== "ACCEPTED") {
+		return { error: "FRIENDSHIP_NOT_ACCEPTED" };
+	}
+
+	const result = await prisma.friendships.deleteMany({
+		where: {
+			id: friendship.id,
+			status: "ACCEPTED",
+		},
+	});
+	if (result.count === 0) {
+		return { error: "FRIENDSHIP_NOT_FOUND" };
+	}
+
+	return { id: friendship.id };
+}
+
 export {
 	fetchFriends,
 	fetchFriendRequests,
 	sendFriendRequest,
 	acceptFriendRequest,
 	rejectFriendRequest,
+	removeFriendship,
 };

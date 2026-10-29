@@ -5,12 +5,14 @@ import {
 	sendFriendRequest,
 	acceptFriendRequest,
 	rejectFriendRequest,
+	removeFriendship,
 } from "../services/friendshipService.js";
 import {
 	friendsQuerySchema,
 	friendRequestSchema,
 	friendshipActionSchema,
 } from "../validations/friendshipValidation.js";
+import { uuidSchema } from "../validations/globalValidation.js";
 
 async function getFriends(req: Request, res: Response) {
 	try {
@@ -140,10 +142,39 @@ async function patchRejectFriendRequest(req: Request, res: Response) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		return res.status(500).json({
-			status: "error",
-			message: "internal server error",
-		});
+		return res.status(500).json({ status: "error", message: "internal server error" });
+	}
+}
+
+async function deleteFriendship(req: Request, res: Response) {
+	try {
+		const parsed = uuidSchema.safeParse(req.params.id);
+		if (!parsed.success) {
+			return res.status(400).json({
+				status: "error",
+				message: "Invalid friendship id",
+			});
+		}
+
+		const result = await removeFriendship(req.user!.id, parsed.data);
+		if ("error" in result) {
+			let statusCode = 404;
+
+			if (result.error === "FORBIDDEN") {
+				statusCode = 403;
+			} else if (result.error === "FRIENDSHIP_NOT_ACCEPTED") {
+				statusCode = 409;
+			}
+
+			res.status(statusCode).json({ status: "error", message: result.error });
+		} else {
+			res.status(200).json({ status: "success", data: result });
+		}
+	} catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		return res.status(500).json({ status: "error", message: "internal server error" });
 	}
 }
 
@@ -153,4 +184,5 @@ export {
 	postFriendRequest,
 	patchAcceptFriendRequest,
 	patchRejectFriendRequest,
+	deleteFriendship,
 };

@@ -5,6 +5,7 @@ import {
 	postFriendRequest,
 	patchAcceptFriendRequest,
 	patchRejectFriendRequest,
+	deleteFriendship,
 } from "../controllers/friendshipController.js";
 import { authenticateUser } from "../middleware/authMiddleware.js";
 
@@ -15,5 +16,6 @@ router.get("/requests", authenticateUser, getFriendRequests);
 router.post("/request", authenticateUser, postFriendRequest);
 router.patch("/accept", authenticateUser, patchAcceptFriendRequest);
 router.patch("/reject", authenticateUser, patchRejectFriendRequest);
+router.delete("/:id", authenticateUser, deleteFriendship);
 
 export default router;
