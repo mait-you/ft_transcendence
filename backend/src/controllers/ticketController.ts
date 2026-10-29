@@ -85,7 +85,7 @@ const cancelUserTicket = async (req: Request, res: Response) => {
 		}
 		if (
 			ticket.events.event_status !== "published" ||
-			new Date(ticket.events.event_date) <= new Date()
+			new Date(ticket.events.start_date) <= new Date()
 		) {
 			return res.status(400).json({ status: "error", message: STATUS_CODES[400] });
 		}
@@ -154,7 +154,7 @@ const checkinTicket = async (req: Request, res: Response) => {
 		if (ticket.status !== ticket_status.active) {
 			return res.status(409).json({ status: "error", message: STATUS_CODES[409] });
 		}
-		const eventDate = new Date(ticket.events.event_date);
+		const eventDate = new Date(ticket.events.start_date);
 		const startOfEventDay = new Date(
 			eventDate.getFullYear(),
 			eventDate.getMonth(),

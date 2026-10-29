@@ -1,0 +1,164 @@
+{
+	"admin": {
+		"dashboard": {
+			"badge": "Tableau de bord administrateur",
+			"description": "Gérez les utilisateurs, les événements et l'activité de la plateforme depuis un seul endroit.",
+			"title": "Gérez votre plateforme"
+		}
+	},
+	"becomeOrganizer": {
+		"benefits": {
+			"listHalls": {
+				"description": "Ajoutez vos salles, photos et tarifs en un seul endroit.",
+				"title": "Référencez vos salles"
+			},
+			"manageBookings": {
+				"description": "Consultez chaque demande et répondez rapidement aux clients.",
+				"title": "Gérez les réservations"
+			},
+			"reachClients": {
+				"description": "Les familles et les entreprises trouvent vos événements sur la plateforme.",
+				"title": "Touchez plus de clients"
+			}
+		},
+		"description": "Soumettez votre candidature pour devenir organisateur d'événements. Nous examinons chaque demande et répondons par téléphone.",
+		"form": {
+			"experience": {
+				"label": "Expérience précédente",
+				"placeholder": "Décrivez votre expérience précédente dans l'événementiel..."
+			},
+			"organizationName": {
+				"label": "Nom de l'organisation",
+				"placeholder": "Votre organisation"
+			},
+			"phone": {
+				"label": "Numéro de téléphone",
+				"placeholder": "+212 ..."
+			},
+			"privacyNote": "Nous utilisons vos informations uniquement pour examiner cette candidature.",
+			"reason": {
+				"label": "Pourquoi souhaitez-vous devenir organisateur ?",
+				"placeholder": "Dites-nous pourquoi..."
+			},
+			"success": {
+				"message": "Merci pour votre candidature. Nous l'examinerons et vous contacterons prochainement.",
+				"title": "Candidature envoyée !"
+			},
+			"title": "Votre candidature"
+		},
+		"title": "Devenir organisateur"
+	},
+	"common": {
+		"avatar": "Avatar",
+		"brandName": "Event Platform",
+		"currencyAmount": "{{amount}} MAD",
+		"dismissAlert": "Fermer l'alerte",
+		"submit": "Envoyer"
+	},
+	"errors": {
+		"notFound": {
+			"badge": "Erreur 404",
+			"description": "La page que vous recherchez n'existe pas ou a peut-être été déplacée.",
+			"title": "Page introuvable"
+		}
+	},
+	"events": {
+		"card": {
+			"free": "Gratuit",
+			"locationNotProvided": "Lieu non renseigné",
+			"uncategorized": "Non catégorisé",
+			"viewEvent": "Voir l'événement"
+		},
+		"details": {
+			"arrivalNotice": "Veuillez arriver 15 minutes avant le début de l'événement pour l'enregistrement et le placement.",
+			"contactOrganizer": "Contacter l'organisateur",
+			"date": "Date",
+			"errorTitle": "Impossible d'afficher l'événement",
+			"loadError": "Échec du chargement de l'événement.",
+			"loading": "Chargement de l'événement...",
+			"location": "Lieu",
+			"missingId": "Identifiant de l'événement manquant.",
+			"noDescription": "Aucune description fournie.",
+			"notFound": "Événement introuvable.",
+			"organizer": "Organisateur",
+			"price": "Prix"
+		},
+		"search": {
+			"clear": "Effacer la recherche",
+			"close": "Fermer la recherche",
+			"noResults": "Aucun événement trouvé.",
+			"placeholder": "Rechercher des événements..."
+		}
+	},
+	"footer": {
+		"columns": {
+			"account": "Compte",
+			"administration": "Administration",
+			"organizer": "Organisateur",
+			"platform": "Plateforme",
+			"support": "Assistance"
+		},
+		"copyright": "© Event Platform. Tous droits réservés.",
+		"links": {
+			"becomeOrganizer": "Devenir organisateur",
+			"contact": "Contact",
+			"discoverEvents": "Découvrir les événements",
+			"helpCenter": "Centre d'aide"
+		},
+		"social": {
+			"instagram": "Instagram",
+			"twitter": "Twitter"
+		},
+		"tagline": "Découvrez, réservez et gérez des événements en un seul endroit."
+	},
+	"home": {
+		"badge": "Accueil",
+		"categories": {
+			"empty": "Aucune catégorie disponible.",
+			"error": "Échec du chargement des catégories.",
+			"loading": "Chargement des catégories..."
+		},
+		"description": "Recherchez ce dont vous avez besoin ou commencez à explorer la plateforme.",
+		"events": {
+			"empty": "Aucun événement disponible.",
+			"error": "Échec du chargement des événements.",
+			"loading": "Chargement des événements..."
+		},
+		"title": "Bon retour"
+	},
+	"navigation": {
+		"adminDashboard": "Tableau de bord administrateur",
+		"closeMenu": "Fermer le menu",
+		"createEvent": "Créer un événement",
+		"dashboard": "Tableau de bord",
+		"discover": "Découvrir",
+		"login": "Se connecter",
+		"myTickets": "Mes billets",
+		"notifications": "Notifications",
+		"openMenu": "Ouvrir le menu",
+		"profile": "Profil",
+		"search": "Rechercher",
+		"signup": "S'inscrire"
+	},
+	"organizer": {
+		"dashboard": {
+			"badge": "Tableau de bord",
+			"description": "Gérez vos billets, découvrez les événements à venir et suivez vos activités.",
+			"title": "Bienvenue sur votre tableau de bord"
+		}
+	},
+	"profile": {
+		"badge": "Mon profil",
+		"description": "Consultez et mettez à jour vos informations personnelles, les paramètres de votre compte et vos préférences.",
+		"title": "Gérer votre profil"
+	},
+	"tickets": {
+		"badge": "Mes billets",
+		"description": "Consultez vos événements à venir et gérez tous les billets que vous avez achetés.",
+		"empty": {
+			"description": "Vous n'avez encore réservé aucun billet. Explorez les événements à venir sur la page d'accueil pour trouver les sessions qui vous intéressent.",
+			"title": "Aucun billet réservé pour le moment"
+		},
+		"title": "Vos billets, réunis au même endroit"
+	}
+}

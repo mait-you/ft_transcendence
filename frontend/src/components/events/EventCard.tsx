@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { formatDateShort } from "@/utils/formatDate";
@@ -11,6 +12,8 @@ interface EventCardProps {
 }
 
 const EventCard = ({ event }: EventCardProps) => {
+	const { t } = useTranslation();
+
 	const startDate = formatDateShort(event.start_date);
 	const endDate = formatDateShort(event.end_date);
 
@@ -30,24 +33,22 @@ const EventCard = ({ event }: EventCardProps) => {
 			<div className="flex flex-col gap-3 p-4">
 				<div className="flex items-center justify-between">
 					<Badge variant="secondary" size="sm">
-						{event.categories?.categorie_name ?? "Uncategorized"}
+						{event.categories?.categorie_name ?? t("events.card.uncategorized")}
 					</Badge>
 
 					{Number(event.price) === 0 && (
 						<Badge variant="success" size="sm">
-							Free
+							{t("events.card.free")}
 						</Badge>
 					)}
 				</div>
 
 				<h3 className="text-lg font-semibold text-text-primary">{event.title}</h3>
 
-				<p className="text-sm text-text-secondary">
-					<p className="text-sm text-text-secondary">{date}</p>
-				</p>
+				<p className="text-sm text-text-secondary">{date}</p>
 
 				<p className="text-sm text-text-secondary">
-					{event.event_location ?? "Location not provided"}
+					{event.event_location ?? t("events.card.locationNotProvided")}
 				</p>
 
 				<div className="flex items-center justify-between">
@@ -57,7 +58,7 @@ const EventCard = ({ event }: EventCardProps) => {
 						to={ROUTES.EVENT_DETAILS.replace(":id", event.id)}
 						className="inline-flex h-8 items-center justify-center rounded-md bg-bg-primary px-3 text-sm font-medium text-text-on-primary transition-colors hover:bg-bg-primary-hover"
 					>
-						View Event
+						{t("events.card.viewEvent")}
 					</Link>
 				</div>
 			</div>

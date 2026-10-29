@@ -1,4 +1,5 @@
 import { FaTwitter, FaInstagram } from "react-icons/fa";
+import i18n from "@/i18n";
 import { ROUTES } from "@/constants";
 
 import type { UserRole, FooterColumn, SocialLink } from "@/types";
@@ -10,110 +11,110 @@ const footerGridColumns: Record<UserRole, string> = {
 	admin: "sm:grid-cols-6",
 };
 
-const footerColumns: Record<UserRole, FooterColumn[]> = {
+const footerColumns = (): Record<UserRole, FooterColumn[]> => ({
 	guest: [
 		{
-			title: "Platform",
+			title: i18n.t("footer.columns.platform"),
 			links: [
-				{ label: "Discover Events", to: ROUTES.HOME },
-				{ label: "Sign up", to: ROUTES.SIGNUP },
-				{ label: "Log in", to: ROUTES.LOGIN },
+				{ label: i18n.t("footer.links.discoverEvents"), to: ROUTES.HOME },
+				{ label: i18n.t("navigation.signup"), to: ROUTES.SIGNUP },
+				{ label: i18n.t("navigation.login"), to: ROUTES.LOGIN },
 			],
 		},
 		{
-			title: "Support",
+			title: i18n.t("footer.columns.support"),
 			links: [
-				{ label: "Help Center", to: ROUTES.HELP },
-				{ label: "Contact", to: ROUTES.CONTACT },
+				{ label: i18n.t("footer.links.helpCenter"), to: ROUTES.HELP },
+				{ label: i18n.t("footer.links.contact"), to: ROUTES.CONTACT },
 			],
 		},
 	],
 
 	user: [
 		{
-			title: "Platform",
+			title: i18n.t("footer.columns.platform"),
 			links: [
-				{ label: "Discover Events", to: ROUTES.HOME },
-				{ label: "Become an Organizer", to: ROUTES.BECOME_ORGANIZER },
+				{ label: i18n.t("footer.links.discoverEvents"), to: ROUTES.HOME },
+				{ label: i18n.t("footer.links.becomeOrganizer"), to: ROUTES.BECOME_ORGANIZER },
 			],
 		},
 		{
-			title: "Account",
+			title: i18n.t("footer.columns.account"),
 			links: [
-				{ label: "My Tickets", to: ROUTES.MY_TICKETS },
-				{ label: "Profile", to: ROUTES.PROFILE },
+				{ label: i18n.t("navigation.myTickets"), to: ROUTES.MY_TICKETS },
+				{ label: i18n.t("navigation.profile"), to: ROUTES.PROFILE },
 			],
 		},
 		{
-			title: "Support",
+			title: i18n.t("footer.columns.support"),
 			links: [
-				{ label: "Help Center", to: ROUTES.HELP },
-				{ label: "Contact", to: ROUTES.CONTACT },
+				{ label: i18n.t("footer.links.helpCenter"), to: ROUTES.HELP },
+				{ label: i18n.t("footer.links.contact"), to: ROUTES.CONTACT },
 			],
 		},
 	],
 
 	organizer: [
 		{
-			title: "Platform",
-			links: [{ label: "Discover Events", to: ROUTES.HOME }],
+			title: i18n.t("footer.columns.platform"),
+			links: [{ label: i18n.t("footer.links.discoverEvents"), to: ROUTES.HOME }],
 		},
 		{
-			title: "Organizer",
+			title: i18n.t("footer.columns.organizer"),
 			links: [
-				{ label: "Dashboard", to: ROUTES.DASHBOARD },
-				{ label: "Create Event", to: ROUTES.CREATE_EVENT },
+				{ label: i18n.t("navigation.dashboard"), to: ROUTES.DASHBOARD },
+				{ label: i18n.t("navigation.createEvent"), to: ROUTES.CREATE_EVENT },
 			],
 		},
 		{
-			title: "Account",
-			links: [{ label: "Profile", to: ROUTES.PROFILE }],
+			title: i18n.t("footer.columns.account"),
+			links: [{ label: i18n.t("navigation.profile"), to: ROUTES.PROFILE }],
 		},
 		{
-			title: "Support",
+			title: i18n.t("footer.columns.support"),
 			links: [
-				{ label: "Help Center", to: ROUTES.HELP },
-				{ label: "Contact", to: ROUTES.CONTACT },
+				{ label: i18n.t("footer.links.helpCenter"), to: ROUTES.HELP },
+				{ label: i18n.t("footer.links.contact"), to: ROUTES.CONTACT },
 			],
 		},
 	],
 
 	admin: [
 		{
-			title: "Platform",
-			links: [{ label: "Discover Events", to: ROUTES.HOME }],
+			title: i18n.t("footer.columns.platform"),
+			links: [{ label: i18n.t("footer.links.discoverEvents"), to: ROUTES.HOME }],
 		},
 		{
-			title: "Administration",
+			title: i18n.t("footer.columns.administration"),
 			links: [
 				{
-					label: "Admin Dashboard",
+					label: i18n.t("navigation.adminDashboard"),
 					to: ROUTES.ADMIN_DASHBOARD,
 				},
 			],
 		},
 		{
-			title: "Account",
-			links: [{ label: "Profile", to: ROUTES.PROFILE }],
+			title: i18n.t("footer.columns.account"),
+			links: [{ label: i18n.t("navigation.profile"), to: ROUTES.PROFILE }],
 		},
 		{
-			title: "Support",
+			title: i18n.t("footer.columns.support"),
 			links: [
-				{ label: "Help Center", to: ROUTES.HELP },
-				{ label: "Contact", to: ROUTES.CONTACT },
+				{ label: i18n.t("footer.links.helpCenter"), to: ROUTES.HELP },
+				{ label: i18n.t("footer.links.contact"), to: ROUTES.CONTACT },
 			],
 		},
 	],
-};
+});
 
-const socialLinks: SocialLink[] = [
+const socialLinks = (): SocialLink[] => [
 	{
-		label: "Twitter",
+		label: i18n.t("footer.social.twitter"),
 		href: "https://twitter.com",
 		icon: FaTwitter,
 	},
 	{
-		label: "Instagram",
+		label: i18n.t("footer.social.instagram"),
 		href: "https://instagram.com",
 		icon: FaInstagram,
 	},
