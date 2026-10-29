@@ -4,6 +4,8 @@ export type SystemStatus = "healthy" | "degraded" | "unhealthy";
 
 export interface HealthReport {
 	status: SystemStatus;
+	version: string | null;
+	name: string | null;
 	dependencies: {
 		backend: ServiceHealth;
 		frontend: ServiceHealth;
@@ -16,5 +18,5 @@ export interface HealthReport {
 export interface ServiceHealth {
 	status: DependencyStatus;
 	responseTimeMs: number | null;
-	uptime: number | null;
+	uptime30d: number | null;
 }

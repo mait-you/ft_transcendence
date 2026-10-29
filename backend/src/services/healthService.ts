@@ -11,7 +11,7 @@ export async function checkPostgres(): Promise<ServiceHealth> {
 		return {
 			status: "up",
 			responseTimeMs: Math.round(response * 100) / 100,
-			uptime: null,
+			uptime30d: null,
 		};
 	} catch (error) {
 		console.error("postgres check failed", error);
@@ -19,7 +19,7 @@ export async function checkPostgres(): Promise<ServiceHealth> {
 		return {
 			status: "down",
 			responseTimeMs: null,
-			uptime: null,
+			uptime30d: null,
 		};
 	}
 }
