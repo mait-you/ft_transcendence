@@ -1,6 +1,10 @@
 import type { Request, Response } from "express";
-import { fetchFriends, fetchFriendRequests } from "../services/friendshipService.js";
-import { friendsQuerySchema } from "../validations/friendshipValidation.js";
+import {
+	fetchFriends,
+	fetchFriendRequests,
+	sendFriendRequest,
+} from "../services/friendshipService.js";
+import { friendsQuerySchema, friendRequestSchema } from "../validations/friendshipValidation.js";
 
 async function getFriends(req: Request, res: Response) {
 	try {
@@ -40,4 +44,35 @@ async function getFriendRequests(req: Request, res: Response) {
 	}
 }
 
-export { getFriends, getFriendRequests };
+async function postFriendRequest(req: Request, res: Response) {
+	try {
+		const parsed = friendRequestSchema.safeParse(req.body);
+		if (!parsed.success) {
+			return res.status(400).json({
+				status: "error",
+				message: parsed.error.issues.map((issue) => issue.message),
+			});
+		}
+		const result = await sendFriendRequest(req.user!.id, parsed.data);
+		if ("error" in result) {
+			let statusCode = 404;
+
+			if (result.error === "SELF_REQUEST") {
+				statusCode = 400;
+			} else if (result.error === "RELATIONSHIP_EXISTS") {
+				statusCode = 409;
+			}
+
+			res.status(statusCode).json({ status: "error", message: result.error });
+		} else {
+			res.status(201).json({ status: "success", data: result });
+		}
+	} catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		res.status(500).json({ status: "error", message: "internal server error" });
+	}
+}
+
+export { getFriends, getFriendRequests, postFriendRequest };
