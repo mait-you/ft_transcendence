@@ -1,12 +1,40 @@
-import { Field, Input, Button } from "@/components/ui";
+import { Field, Input, Button, Alert } from "@/components/ui";
 import { Link } from "react-router-dom";
 import { ROUTES } from "@/constants";
 import { FcGoogle } from "react-icons/fc";
 import { LuEyeOff, LuEye } from "react-icons/lu";
 import { useState } from "react";
+import api from "@/services/api";
+import axios from "axios";
 
 export const Login = () => {
 	const [showPassword, setShowPassword] = useState(false);
+	const [email, setEmail] = useState("");
+	const [password, setPassword] = useState("");
+	const [loading, setLoading] = useState(false);
+	const [error, setError] = useState<string | null>(null);
+
+	const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+		e.preventDefault();
+		setLoading(true);
+		setError(null);
+		try {
+			const res = await api.post("/api/auth/login", {
+				email,
+				password,
+			});
+			console.log("logged successfully: ", res.data.message);
+		} catch (err) {
+			if (axios.isAxiosError(err)) {
+				setError(err.response?.data.message);
+			} else {
+				setError("Invalid credentials. Please try again.");
+			}
+		} finally {
+			setLoading(false);
+		}
+	};
+
 	return (
 		<div className="max-w-md w-full mx-auto my-12 p-8 bg-bg-default border border-border-default rounded-2xl shadow-sm">
 			<div className="mb-6">
@@ -19,9 +47,21 @@ export const Login = () => {
 				</p>
 			</div>
 
-			<form className="space-y-4">
+			<form className="space-y-4" onSubmit={handleSubmit}>
+				{error && (
+					<Alert variant="error" title="Action Failed">
+						{error}
+					</Alert>
+				)}
 				<Field label="Email Address" required>
-					<Input type="email" placeholder="you@example.com" />
+					<Input
+						type="email"
+						placeholder="you@example.com"
+						value={email}
+						onChange={(e) => {
+							setEmail(e.target.value);
+						}}
+					/>
 				</Field>
 
 				<Field label="Password" required>
@@ -37,6 +77,10 @@ export const Login = () => {
 						}
 						type={showPassword ? "text" : "password"}
 						placeholder="•••••••••"
+						value={password}
+						onChange={(e) => {
+							setPassword(e.target.value);
+						}}
 					/>
 				</Field>
 
@@ -57,8 +101,8 @@ export const Login = () => {
 					</Link>
 				</div>
 
-				<Button type="submit" className="w-full">
-					Log in
+				<Button type="submit" loading={loading} className="w-full">
+					{loading ? "Logging in..." : "Log in"}
 				</Button>
 			</form>
 
@@ -70,7 +114,12 @@ export const Login = () => {
 					</span>
 				</div>
 
-				<Button variant="outline" className="w-full" leftIcon={<FcGoogle size={20} />}>
+				<Button
+					type="button"
+					variant="outline"
+					className="w-full"
+					leftIcon={<FcGoogle size={20} />}
+				>
 					Continue with Google
 				</Button>
 			</div>
