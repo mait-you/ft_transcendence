@@ -14,5 +14,12 @@ export const friendRequestSchema = z
 	})
 	.strict();
 
+export const acceptFriendRequestSchema = z
+	.object({
+		friendshipId: uuidSchema,
+	})
+	.strict();
+
 export type FriendsQueryInput = z.infer<typeof friendsQuerySchema>;
 export type FriendRequestInput = z.infer<typeof friendRequestSchema>;
+export type AcceptFriendRequestInput = z.infer<typeof acceptFriendRequestSchema>;
