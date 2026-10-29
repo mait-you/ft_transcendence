@@ -4,11 +4,12 @@ import {
 	fetchFriendRequests,
 	sendFriendRequest,
 	acceptFriendRequest,
+	rejectFriendRequest,
 } from "../services/friendshipService.js";
 import {
 	friendsQuerySchema,
 	friendRequestSchema,
-	acceptFriendRequestSchema,
+	friendshipActionSchema,
 } from "../validations/friendshipValidation.js";
 
 async function getFriends(req: Request, res: Response) {
@@ -82,7 +83,7 @@ async function postFriendRequest(req: Request, res: Response) {
 
 async function patchAcceptFriendRequest(req: Request, res: Response) {
 	try {
-		const parsed = acceptFriendRequestSchema.safeParse(req.body);
+		const parsed = friendshipActionSchema.safeParse(req.body);
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
@@ -111,4 +112,45 @@ async function patchAcceptFriendRequest(req: Request, res: Response) {
 	}
 }
 
-export { getFriends, getFriendRequests, postFriendRequest, patchAcceptFriendRequest };
+async function patchRejectFriendRequest(req: Request, res: Response) {
+	try {
+		const parsed = friendshipActionSchema.safeParse(req.body);
+		if (!parsed.success) {
+			return res.status(400).json({
+				status: "error",
+				message: parsed.error.issues.map((issue) => issue.message),
+			});
+		}
+
+		const result = await rejectFriendRequest(req.user!.id, parsed.data);
+		if ("error" in result) {
+			let statusCode = 404;
+
+			if (result.error === "FORBIDDEN") {
+				statusCode = 403;
+			} else if (result.error === "REQUEST_NOT_PENDING") {
+				statusCode = 409;
+			}
+
+			res.status(statusCode).json({ status: "error", message: result.error });
+		} else {
+			res.status(200).json({ status: "success", data: result });
+		}
+	} catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		return res.status(500).json({
+			status: "error",
+			message: "internal server error",
+		});
+	}
+}
+
+export {
+	getFriends,
+	getFriendRequests,
+	postFriendRequest,
+	patchAcceptFriendRequest,
+	patchRejectFriendRequest,
+};

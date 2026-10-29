@@ -8,18 +8,18 @@ export const friendsQuerySchema = z
 	})
 	.strict();
 
-export const friendRequestSchema = z
+export const friendshipActionSchema = z
 	.object({
-		targetUserId: uuidSchema,
+		friendshipId: uuidSchema, // user-uuid
 	})
 	.strict();
 
-export const acceptFriendRequestSchema = z
+export const friendRequestSchema = z
 	.object({
-		friendshipId: uuidSchema,
+		targetUserId: uuidSchema, // friendship-uuid
 	})
 	.strict();
 
 export type FriendsQueryInput = z.infer<typeof friendsQuerySchema>;
 export type FriendRequestInput = z.infer<typeof friendRequestSchema>;
-export type AcceptFriendRequestInput = z.infer<typeof acceptFriendRequestSchema>;
+export type FriendshipActionInput = z.infer<typeof friendshipActionSchema>;

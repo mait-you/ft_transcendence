@@ -2,7 +2,7 @@ import { prisma } from "../config/prisma.js";
 import type {
 	FriendsQueryInput,
 	FriendRequestInput,
-	AcceptFriendRequestInput,
+	FriendshipActionInput,
 } from "../validations/friendshipValidation.js";
 import { Prisma } from "@prisma/client";
 
@@ -97,11 +97,10 @@ async function sendFriendRequest(id: string, data: FriendRequestInput) {
 	}
 }
 
-async function acceptFriendRequest(id: string, data: AcceptFriendRequestInput) {
+async function acceptFriendRequest(id: string, data: FriendshipActionInput) {
 	const friendship = await prisma.friendships.findUnique({
 		where: { id: data.friendshipId },
 	});
-
 	if (!friendship) {
 		return { error: "REQUEST_NOT_FOUND" };
 	}
@@ -126,7 +125,6 @@ async function acceptFriendRequest(id: string, data: AcceptFriendRequestInput) {
 			status: "ACCEPTED",
 		},
 	});
-
 	if (result.count === 0) {
 		return { error: "REQUEST_NOT_PENDING" };
 	}
@@ -134,4 +132,43 @@ async function acceptFriendRequest(id: string, data: AcceptFriendRequestInput) {
 	return { id: friendship.id, status: "ACCEPTED" };
 }
 
-export { fetchFriends, fetchFriendRequests, sendFriendRequest, acceptFriendRequest };
+async function rejectFriendRequest(id: string, data: FriendshipActionInput) {
+	const friendship = await prisma.friendships.findUnique({
+		where: { id: data.friendshipId },
+	});
+
+	if (!friendship) {
+		return { error: "REQUEST_NOT_FOUND" };
+	}
+
+	if (
+		friendship.requester_id === id ||
+		(friendship.user_low_id !== id && friendship.user_high_id !== id)
+	) {
+		return { error: "FORBIDDEN" };
+	}
+
+	if (friendship.status !== "PENDING") {
+		return { error: "REQUEST_NOT_PENDING" };
+	}
+
+	const result = await prisma.friendships.deleteMany({
+		where: {
+			id: friendship.id,
+			status: "PENDING",
+		},
+	});
+	if (result.count === 0) {
+		return { error: "REQUEST_NOT_PENDING" };
+	}
+
+	return { id: friendship.id };
+}
+
+export {
+	fetchFriends,
+	fetchFriendRequests,
+	sendFriendRequest,
+	acceptFriendRequest,
+	rejectFriendRequest,
+};
