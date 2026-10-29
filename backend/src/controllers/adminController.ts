@@ -1,3 +1,12 @@
+import type { HealthReport, SystemStatus } from "../types/health.types.js";
+import {
+	checkPostgres,
+	checkFrontend,
+	checkRedis,
+	checkBackend,
+	appVersion,
+	appName,
+} from "./healthController.js";
 import {
 	adminFetchAllUsers,
 	adminFetchUserById,
@@ -334,6 +343,37 @@ async function adminDeleteEvent(req: Request, res: Response) {
 	}
 }
 
+async function adminGetStatus(req: Request, res: Response): Promise<void> {
+	const [frontendStatus, postgreStatus, redisStatus] = await Promise.all([
+		checkFrontend(),
+		checkPostgres(),
+		checkRedis(),
+	]);
+
+	const backendStatus = checkBackend();
+
+	let overallStatus: SystemStatus;
+	if (postgreStatus.status === "down") overallStatus = "unhealthy";
+	else if (frontendStatus.status === "down" || redisStatus.status === "down")
+		overallStatus = "degraded";
+	else overallStatus = "healthy";
+
+	const report: HealthReport = {
+		status: overallStatus,
+		version: appVersion,
+		name: appName,
+		dependencies: {
+			backend: backendStatus,
+			frontend: frontendStatus,
+			postgresql: postgreStatus,
+			redis: redisStatus,
+		},
+		timestamp: new Date().toISOString(),
+	};
+
+	res.status(overallStatus === "unhealthy" ? 503 : 200).json(report);
+}
+
 export {
 	adminGetUsers,
 	adminGetUser,
@@ -346,4 +386,5 @@ export {
 	adminSuspendEvent,
 	adminRestoreEvent,
 	adminDeleteEvent,
+	adminGetStatus,
 };

@@ -13,10 +13,12 @@ import {
 	adminSuspendEvent,
 	adminRestoreEvent,
 	adminDeleteEvent,
+	adminGetStatus,
 } from "../controllers/adminController.js";
 
 const router = express.Router();
 
+router.get("/status", authenticateUser, authorizeRoles("ADMIN"), adminGetStatus);
 router.get("/users", authenticateUser, authorizeRoles("ADMIN"), adminGetUsers);
 router.get("/users/:id", authenticateUser, authorizeRoles("ADMIN"), adminGetUser);
 router.patch("/users/:id/role", authenticateUser, authorizeRoles("ADMIN"), changeUserRole);
