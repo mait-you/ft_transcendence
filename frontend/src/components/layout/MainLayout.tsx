@@ -4,19 +4,20 @@ import Footer from "@/components/layout/Footer/Footer";
 import type { ReactNode } from "react";
 import type { UserRole } from "@/types";
 
-// TODO: Replace hardcoded user role with authenticated user
-const user: { role: UserRole } = { role: "guest" };
+import { useAuth } from "@/context/AuthContext";
 
 interface MainLayoutProps {
 	children: ReactNode;
 }
 
 const MainLayout = ({ children }: MainLayoutProps) => {
+	const { user } = useAuth();
+	const role: UserRole = user ? (user.user_role.toLowerCase() as UserRole) : "guest";
 	return (
 		<div className="min-h-screen flex flex-col">
-			<Navbar role={user.role} />
+			<Navbar role={role} />
 			<main className="flex flex-1 flex-col">{children}</main>
-			<Footer role={user.role} />
+			<Footer role={role} />
 		</div>
 	);
 };

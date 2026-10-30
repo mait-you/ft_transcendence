@@ -6,6 +6,8 @@ import { LuEyeOff, LuEye } from "react-icons/lu";
 import { useState } from "react";
 import api from "@/services/api";
 import axios from "axios";
+import { useAuth } from "@/context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 export const Login = () => {
 	const [showPassword, setShowPassword] = useState(false);
@@ -13,6 +15,9 @@ export const Login = () => {
 	const [password, setPassword] = useState("");
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
+
+	const navigate = useNavigate();
+	const { login } = useAuth();
 
 	const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
 		e.preventDefault();
@@ -23,7 +28,13 @@ export const Login = () => {
 				email,
 				password,
 			});
-			console.log("logged successfully: ", res.data.message);
+			const { accessToken } = res.data;
+			const userRes = await api.get("/api/users/me", {
+				headers: { Authorization: `Bearer ${accessToken}` },
+			});
+			const user = userRes.data.data;
+			login(user, accessToken);
+			navigate(ROUTES.HOME);
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
 				setError(err.response?.data.message);
