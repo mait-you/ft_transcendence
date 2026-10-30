@@ -10,13 +10,13 @@ export const friendsQuerySchema = z
 
 export const friendshipActionSchema = z
 	.object({
-		friendshipId: uuidSchema, // user-uuid
+		friendshipId: uuidSchema, // user UUID
 	})
 	.strict();
 
 export const friendRequestSchema = z
 	.object({
-		targetUserId: uuidSchema, // friendship-uuid
+		targetUserId: uuidSchema, // friendship UUID
 	})
 	.strict();
 

@@ -14,7 +14,7 @@ async function fetchFriends(id: string, data: FriendsQueryInput) {
 		},
 		skip: (data.page - 1) * data.limit,
 		take: data.limit,
-		orderBy: [{ created_at: "desc" }, { id: "desc" }],
+		orderBy: { created_at: "desc" },
 		select: {
 			id: true,
 			user_low: {
@@ -27,7 +27,7 @@ async function fetchFriends(id: string, data: FriendsQueryInput) {
 	});
 
 	return friendships.map((friendship) => ({
-		friendshipId: friendship.id,
+		id: friendship.id,
 		friend: friendship.user_low.id === id ? friendship.user_high : friendship.user_low,
 	}));
 }
@@ -41,7 +41,7 @@ async function fetchFriendRequests(id: string, data: FriendsQueryInput) {
 		},
 		skip: (data.page - 1) * data.limit,
 		take: data.limit,
-		orderBy: [{ created_at: "desc" }, { id: "desc" }],
+		orderBy: { created_at: "desc" },
 		select: {
 			id: true,
 			user_low: {
@@ -57,6 +57,16 @@ async function fetchFriendRequests(id: string, data: FriendsQueryInput) {
 		id: friendship.id,
 		sender: friendship.user_low.id === id ? friendship.user_high : friendship.user_low,
 	}));
+}
+
+async function deleteFriendRequest(userId: string, friendshipId: string) {
+	return prisma.friendships.deleteMany({
+		where: {
+			id: friendshipId,
+			requester_id: userId,
+			status: "PENDING",
+		},
+	});
 }
 
 async function sendFriendRequest(id: string, data: FriendRequestInput) {
@@ -199,6 +209,7 @@ async function removeFriendship(id: string, friendshipId: string) {
 export {
 	fetchFriends,
 	fetchFriendRequests,
+	deleteFriendRequest,
 	sendFriendRequest,
 	acceptFriendRequest,
 	rejectFriendRequest,
