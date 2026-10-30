@@ -1,4 +1,5 @@
 import { prisma } from "../src/config/prisma.js";
+import { backfillRemainingTickets } from "../src/services/eventService.js";
 
 import bcrypt from "bcrypt";
 
@@ -116,6 +117,7 @@ async function main() {
 			end_date: new Date("2026-09-18T10:00:00Z"),
 			event_location: "1337 Khouribga - Lab Room",
 			event_capacity: 50,
+			remaining_tickets: 50,
 			price: 0.0,
 			is_published: true,
 			event_status: "published" as const,
@@ -131,6 +133,7 @@ async function main() {
 			end_date: new Date("2026-12-23T18:00:00Z"),
 			event_location: "1337 Khouribga - Sports Area in Dorms",
 			event_capacity: 32,
+			remaining_tickets: 32,
 			price: 5.0,
 			is_published: true,
 			event_status: "published" as const,
@@ -146,6 +149,7 @@ async function main() {
 			end_date: new Date("2026-12-06T09:00:00Z"),
 			event_location: "1337 Khouribga - Main Hall",
 			event_capacity: 100,
+			remaining_tickets: 100,
 			price: 0.0,
 			is_published: true,
 			event_status: "published" as const,
@@ -163,6 +167,9 @@ async function main() {
 		}
 	}
 	console.log(`Seeded ${events.length} events`);
+
+	const backfilled = await backfillRemainingTickets();
+	console.log(`Backfilled remaining tickets for ${backfilled} existing events`);
 
 	console.log("Seeding completed successfully!");
 }

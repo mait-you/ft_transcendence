@@ -1,5 +1,6 @@
-import { Prisma } from "@prisma/client";
+import { Prisma, ticket_status } from "@prisma/client";
 import { prisma } from "../config/prisma.js";
+import { calculateRemainingTickets } from "../utils/ticketInventory.js";
 import type { Event, EventWithDetails, CreateEventParams } from "../types/event.types.js";
 
 async function fetchAllEvents(): Promise<EventWithDetails[]> {
@@ -97,6 +98,7 @@ async function createEventRecord({
 			end_date: endDate,
 			event_location: eventLocation,
 			event_capacity: eventCapacity,
+			remaining_tickets: eventCapacity ?? null,
 			price,
 			is_published: isPublished,
 			category_id: categoryId,
@@ -110,20 +112,39 @@ async function createEventRecord({
 }
 
 async function updateEventRecord(id: string, data: Partial<CreateEventParams>): Promise<Event> {
-	const updatedEvent = await prisma.events.update({
-		where: { id },
-		data: {
-			title: data.title,
-			event_desc: data.eventDesc,
-			cover_image: data.coverImage,
-			start_date: data.startDate,
-			end_date: data.endDate,
-			event_location: data.eventLocation,
-			event_capacity: data.eventCapacity,
-			price: data.price,
-			is_published: data.isPublished,
-			category_id: data.categoryId,
-		},
+	const updatedEvent = await prisma.$transaction(async (tx) => {
+		let remainingTickets: number | null | undefined;
+
+		if (data.eventCapacity !== undefined) {
+			if (data.eventCapacity === null) {
+				remainingTickets = null;
+			} else {
+				const soldTickets = await tx.tickets.count({
+					where: {
+						event_id: id,
+						status: { not: ticket_status.cancelled },
+					},
+				});
+				remainingTickets = calculateRemainingTickets(data.eventCapacity, soldTickets);
+			}
+		}
+
+		return tx.events.update({
+			where: { id },
+			data: {
+				title: data.title,
+				event_desc: data.eventDesc,
+				cover_image: data.coverImage,
+				start_date: data.startDate,
+				end_date: data.endDate,
+				event_location: data.eventLocation,
+				event_capacity: data.eventCapacity,
+				remaining_tickets: remainingTickets,
+				price: data.price,
+				is_published: data.isPublished,
+				category_id: data.categoryId,
+			},
+		});
 	});
 	return { ...updatedEvent, price: updatedEvent.price.toString() };
 }
@@ -205,6 +226,42 @@ async function unpublishEventRecord(id: string): Promise<Event | null> {
 	}
 }
 
+/**
+ * Fill remaining_tickets for events created before inventory tracking existed.
+ * Events with a null capacity are unlimited and stay null. Cancelled tickets do
+ * not count as sold, and inventory is clamped to zero if capacity was reduced.
+ */
+async function backfillRemainingTickets(): Promise<number> {
+	const events = await prisma.events.findMany({
+		where: {
+			event_capacity: { not: null },
+			remaining_tickets: null,
+		},
+		select: {
+			id: true,
+			event_capacity: true,
+		},
+	});
+
+	let count = 0;
+	for (const event of events) {
+		const soldTickets = await prisma.tickets.count({
+			where: {
+				event_id: event.id,
+				status: { not: ticket_status.cancelled },
+			},
+		});
+		await prisma.events.update({
+			where: { id: event.id },
+			data: {
+				remaining_tickets: calculateRemainingTickets(event.event_capacity, soldTickets),
+			},
+		});
+		count++;
+	}
+	return count;
+}
+
 async function autoCompleteEvent(): Promise<number> {
 	const result = await prisma.events.updateMany({
 		where: {
@@ -228,5 +285,6 @@ export {
 	submitEventRecord,
 	publishEventRecord,
 	unpublishEventRecord,
+	backfillRemainingTickets,
 	autoCompleteEvent,
 };
