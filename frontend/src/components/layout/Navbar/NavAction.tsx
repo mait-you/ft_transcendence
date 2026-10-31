@@ -16,7 +16,7 @@ const NavAction = ({ item, mobile = false, onClick }: NavActionProps) => {
 				to={item.to}
 				onClick={onClick}
 				className={`inline-flex items-center rounded-full text-text-secondary transition-colors hover:bg-bg-tertiary ${
-					mobile ? "w-full gap-2 p-2 justify-start rounded-md text-base" : "ml-2 p-1"
+					mobile ? "w-full gap-2 p-2 justify-start rounded-md text-base" : "ms-2 p-1"
 				}`}
 			>
 				{/* TODO: Replace hardcoded user name and avatar with authenticated user profile data */}

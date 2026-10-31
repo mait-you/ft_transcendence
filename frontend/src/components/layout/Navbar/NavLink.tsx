@@ -16,7 +16,7 @@ const getNavigationLinkClasses = (isActive: boolean, mobile: boolean) => {
 	return [
 		"relative py-1 text-sm font-medium transition-colors",
 		isActive
-			? "text-text-primary after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-0.5 after:rounded-full after:bg-bg-primary"
+			? "text-text-primary after:absolute after:-bottom-1 after:start-0 after:end-0 after:h-0.5 after:rounded-full after:bg-bg-primary"
 			: "text-text-default hover:text-text-primary",
 	].join(" ");
 };
