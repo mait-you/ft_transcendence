@@ -3,6 +3,7 @@ import { Prisma } from "@prisma/client";
 import type { UserRole } from "../types/auth.types.js";
 import type { User } from "../types/user.types.js";
 import type { Event, EventStatus } from "../types/event.types.js";
+import type { DashboardOverview, TicketStats } from "../types/adminDashboard.types.js";
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
 
@@ -319,6 +320,73 @@ async function adminDeleteById(id: string): Promise<{ id: string } | null> {
 			return null;
 		}
 		throw err;
+	}
+}
+
+async function getTicketStats(): Promise<TicketStats> {
+	try {
+		const availability = await prisma.events.aggregate({
+			where: {
+				is_published: true,
+				event_status: "published",
+				end_date: {
+					gt: new Date(),
+				},
+			},
+			_sum: {
+				remaining_tickets: true,
+			},
+		});
+		const ticketstats = {
+			totalReservations: await prisma.tickets.count({
+				where: {
+					status: {
+						in: ["active", "used"],
+					},
+				},
+			}),
+			availableTickets: availability._sum.remaining_tickets,
+			checkedInTickets: await prisma.tickets.count({
+				where: {
+					status: "used",
+				},
+			}),
+			cancelledTickets: await prisma.tickets.count({
+				where: {
+					status: "cancelled",
+				},
+			}),
+		};
+		return ticketstats;
+	} catch (error) {
+		console.error(error);
+		throw error;
+	}
+}
+
+export async function fetchOverview(): Promise<DashboardOverview> {
+	try {
+		const [totalUsers, totalEvents, pendingEvents, tickets] = await Promise.all([
+			prisma.users.count(),
+			prisma.events.count(),
+			prisma.events.count({
+				where: {
+					event_status: "pending",
+				},
+			}),
+			getTicketStats(),
+		]);
+		const overviewReport: DashboardOverview = {
+			totalUsers,
+			totalEvents,
+			pendingEvents,
+			tickets,
+		};
+
+		return overviewReport;
+	} catch (error) {
+		console.error(error);
+		throw error;
 	}
 }
 
