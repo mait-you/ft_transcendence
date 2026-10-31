@@ -8,6 +8,13 @@ import api from "@/services/api";
 import axios from "axios";
 import { useAuth } from "@/context/AuthContext";
 import { useNavigate, useLocation } from "react-router-dom";
+import { loginSchema } from "@/validations/authValidation";
+import { z } from "zod";
+
+type FieldErrors = {
+	email?: string;
+	password?: string;
+};
 
 export const Login = () => {
 	const [showPassword, setShowPassword] = useState(false);
@@ -15,6 +22,7 @@ export const Login = () => {
 	const [password, setPassword] = useState("");
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
+	const [fieldErrors, setfieldErrors] = useState<FieldErrors>({});
 
 	const navigate = useNavigate();
 	const location = useLocation();
@@ -24,6 +32,17 @@ export const Login = () => {
 		e.preventDefault();
 		setLoading(true);
 		setError(null);
+		setfieldErrors({});
+		const validationRes = loginSchema.safeParse({ email, password });
+		if (!validationRes.success) {
+			const errors = z.flattenError(validationRes.error).fieldErrors;
+			setfieldErrors({
+				email: errors.email?.[0],
+				password: errors.password?.[0],
+			});
+			setLoading(false);
+			return;
+		}
 		try {
 			const res = await api.post("/api/auth/login", {
 				email,
@@ -60,13 +79,13 @@ export const Login = () => {
 				</p>
 			</div>
 
-			<form className="space-y-4" onSubmit={handleSubmit}>
+			<form noValidate className="space-y-4" onSubmit={handleSubmit}>
 				{error && (
 					<Alert variant="error" title="Action Failed">
 						{error}
 					</Alert>
 				)}
-				<Field label="Email Address" required>
+				<Field label="Email Address" error={fieldErrors.email} required>
 					<Input
 						type="email"
 						placeholder="you@example.com"
@@ -77,7 +96,7 @@ export const Login = () => {
 					/>
 				</Field>
 
-				<Field label="Password" required>
+				<Field label="Password" error={fieldErrors.password} required>
 					<Input
 						rightIcon={
 							<button
