@@ -155,4 +155,5 @@ enum user_theme_enum {
 enum friendships_status_enum {
   PENDING
   ACCEPTED
+  BLOCKED
 }

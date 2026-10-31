@@ -16,8 +16,8 @@ router.get("/", authenticateUser, getFriends);
 router.get("/requests", authenticateUser, getFriendRequests);
 router.delete("/requests/:id", authenticateUser, CancelFriendRequest);
 router.post("/request", authenticateUser, postFriendRequest);
-router.patch("/accept", authenticateUser, patchAcceptFriendRequest);
-router.patch("/reject", authenticateUser, patchRejectFriendRequest);
+router.patch("/requests/:id/accept", authenticateUser, patchAcceptFriendRequest);
+router.patch("/requests/:id/reject", authenticateUser, patchRejectFriendRequest);
 router.delete("/:id", authenticateUser, deleteFriendship);
 
 export default router;

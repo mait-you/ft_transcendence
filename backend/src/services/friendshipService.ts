@@ -1,9 +1,5 @@
 import { prisma } from "../config/prisma.js";
-import type {
-	FriendsQueryInput,
-	FriendRequestInput,
-	FriendshipActionInput,
-} from "../validations/friendshipValidation.js";
+import type { FriendsQueryInput, FriendRequestInput } from "../validations/friendshipValidation.js";
 import { Prisma } from "@prisma/client";
 
 async function fetchFriends(id: string, data: FriendsQueryInput) {
@@ -26,10 +22,27 @@ async function fetchFriends(id: string, data: FriendsQueryInput) {
 		},
 	});
 
-	return friendships.map((friendship) => ({
+	const total = await prisma.friendships.count({
+		where: {
+			status: "ACCEPTED",
+			OR: [{ user_low_id: id }, { user_high_id: id }],
+		},
+	});
+
+	const friends = friendships.map((friendship) => ({
 		id: friendship.id,
 		friend: friendship.user_low.id === id ? friendship.user_high : friendship.user_low,
 	}));
+
+	return {
+		friends,
+		pagination: {
+			page: data.page,
+			limit: data.limit,
+			total,
+			totalPages: Math.ceil(total / data.limit),
+		},
+	};
 }
 
 async function fetchFriendRequests(id: string, data: FriendsQueryInput) {
@@ -53,10 +66,28 @@ async function fetchFriendRequests(id: string, data: FriendsQueryInput) {
 		},
 	});
 
-	return friendships.map((friendship) => ({
+	const total = await prisma.friendships.count({
+		where: {
+			status: "PENDING",
+			OR: [{ user_low_id: id }, { user_high_id: id }],
+			requester_id: { not: id },
+		},
+	});
+
+	const requests = friendships.map((friendship) => ({
 		id: friendship.id,
 		sender: friendship.user_low.id === id ? friendship.user_high : friendship.user_low,
 	}));
+
+	return {
+		requests,
+		pagination: {
+			page: data.page,
+			limit: data.limit,
+			total,
+			totalPages: Math.ceil(total / data.limit),
+		},
+	};
 }
 
 async function deleteFriendRequest(userId: string, friendshipId: string) {
@@ -109,9 +140,9 @@ async function sendFriendRequest(id: string, data: FriendRequestInput) {
 	}
 }
 
-async function acceptFriendRequest(id: string, data: FriendshipActionInput) {
+async function acceptFriendRequest(id: string, friendshipId: string) {
 	const friendship = await prisma.friendships.findUnique({
-		where: { id: data.friendshipId },
+		where: { id: friendshipId },
 	});
 	if (!friendship) {
 		return { error: "REQUEST_NOT_FOUND" };
@@ -144,9 +175,9 @@ async function acceptFriendRequest(id: string, data: FriendshipActionInput) {
 	return { id: friendship.id, status: "ACCEPTED" };
 }
 
-async function rejectFriendRequest(id: string, data: FriendshipActionInput) {
+async function rejectFriendRequest(id: string, friendshipId: string) {
 	const friendship = await prisma.friendships.findUnique({
-		where: { id: data.friendshipId },
+		where: { id: friendshipId },
 	});
 
 	if (!friendship) {
@@ -164,17 +195,20 @@ async function rejectFriendRequest(id: string, data: FriendshipActionInput) {
 		return { error: "REQUEST_NOT_PENDING" };
 	}
 
-	const result = await prisma.friendships.deleteMany({
+	const result = await prisma.friendships.updateMany({
 		where: {
 			id: friendship.id,
 			status: "PENDING",
+		},
+		data: {
+			status: "BLOCKED",
 		},
 	});
 	if (result.count === 0) {
 		return { error: "REQUEST_NOT_PENDING" };
 	}
 
-	return { id: friendship.id };
+	return { id: friendship.id, status: "BLOCKED" };
 }
 
 async function removeFriendship(id: string, friendshipId: string) {

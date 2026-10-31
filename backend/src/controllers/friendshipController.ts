@@ -8,11 +8,7 @@ import {
 	rejectFriendRequest,
 	removeFriendship,
 } from "../services/friendshipService.js";
-import {
-	friendsQuerySchema,
-	friendRequestSchema,
-	friendshipActionSchema,
-} from "../validations/friendshipValidation.js";
+import { friendsQuerySchema, friendRequestSchema } from "../validations/friendshipValidation.js";
 import { uuidSchema } from "../validations/globalValidation.js";
 
 async function getFriends(req: Request, res: Response) {
@@ -109,7 +105,7 @@ async function postFriendRequest(req: Request, res: Response) {
 
 async function patchAcceptFriendRequest(req: Request, res: Response) {
 	try {
-		const parsed = friendshipActionSchema.safeParse(req.body);
+		const parsed = uuidSchema.safeParse(req.params.id);
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
@@ -140,7 +136,7 @@ async function patchAcceptFriendRequest(req: Request, res: Response) {
 
 async function patchRejectFriendRequest(req: Request, res: Response) {
 	try {
-		const parsed = friendshipActionSchema.safeParse(req.body);
+		const parsed = uuidSchema.safeParse(req.params.id);
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
