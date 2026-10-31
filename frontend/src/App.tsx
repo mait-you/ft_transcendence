@@ -19,6 +19,8 @@ import {
 	Login,
 } from "@/pages";
 
+import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
+
 const App = () => {
 	return (
 		<BrowserRouter>
@@ -26,11 +28,46 @@ const App = () => {
 				<MainLayout>
 					<Routes>
 						<Route path={ROUTES.HOME} element={<Home />} />
-						<Route path={ROUTES.PROFILE} element={<Profile />} />
-						<Route path={ROUTES.MY_TICKETS} element={<MyTickets />} />
-						<Route path={ROUTES.BECOME_ORGANIZER} element={<BecomeOrganizer />} />
-						<Route path={ROUTES.DASHBOARD} element={<Dashboard />} />
-						<Route path={ROUTES.ADMIN_DASHBOARD} element={<AdminDashboard />} />
+						<Route
+							path={ROUTES.PROFILE}
+							element={
+								<ProtectedRoute>
+									<Profile />
+								</ProtectedRoute>
+							}
+						/>
+						<Route
+							path={ROUTES.MY_TICKETS}
+							element={
+								<ProtectedRoute>
+									<MyTickets />
+								</ProtectedRoute>
+							}
+						/>
+						<Route
+							path={ROUTES.BECOME_ORGANIZER}
+							element={
+								<ProtectedRoute>
+									<BecomeOrganizer />
+								</ProtectedRoute>
+							}
+						/>
+						<Route
+							path={ROUTES.DASHBOARD}
+							element={
+								<ProtectedRoute allowedRoles={["organizer"]}>
+									<Dashboard />
+								</ProtectedRoute>
+							}
+						/>
+						<Route
+							path={ROUTES.ADMIN_DASHBOARD}
+							element={
+								<ProtectedRoute allowedRoles={["admin"]}>
+									<AdminDashboard />
+								</ProtectedRoute>
+							}
+						/>
 						<Route path={ROUTES.EVENT_DETAILS} element={<EventDetails />} />
 						<Route path={ROUTES.DESIGN_SYSTEM} element={<DesignSystemPreview />} />
 						<Route path={ROUTES.LOGIN} element={<Login />} />

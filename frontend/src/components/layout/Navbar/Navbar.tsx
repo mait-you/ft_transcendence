@@ -13,6 +13,9 @@ import { navigationLinks, navigationActions } from "./navbarConfig";
 
 import type { UserRole } from "@/types";
 
+import { useAuth } from "@/context/AuthContext";
+import { useNavigate } from "react-router-dom";
+
 interface NavbarProps {
 	role?: UserRole;
 }
@@ -20,6 +23,8 @@ interface NavbarProps {
 const Navbar = ({ role = "guest" }: NavbarProps) => {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
+	const { logout } = useAuth();
+	const navigate = useNavigate();
 
 	const links = navigationLinks[role];
 	const actions = navigationActions[role];
@@ -27,10 +32,14 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 	const closeMenu = () => setIsMenuOpen(false);
 	const closeSearch = () => setIsSearchOpen(false);
 
-	const handleAction = (id?: string) => {
+	const handleAction = async (id?: string) => {
 		if (id === "search") setIsSearchOpen(true);
 		// TODO: Implement notifications action
 		// TODO: Implement create action
+		if (id === "logout") {
+			await logout();
+			navigate(ROUTES.LOGIN);
+		}
 	};
 
 	return (

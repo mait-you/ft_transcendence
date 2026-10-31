@@ -7,7 +7,7 @@ import { useState } from "react";
 import api from "@/services/api";
 import axios from "axios";
 import { useAuth } from "@/context/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 export const Login = () => {
 	const [showPassword, setShowPassword] = useState(false);
@@ -17,6 +17,7 @@ export const Login = () => {
 	const [error, setError] = useState<string | null>(null);
 
 	const navigate = useNavigate();
+	const location = useLocation();
 	const { login } = useAuth();
 
 	const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -34,7 +35,8 @@ export const Login = () => {
 			});
 			const user = userRes.data.data;
 			login(user, accessToken);
-			navigate(ROUTES.HOME);
+			const destination = location.state?.from?.pathname || ROUTES.HOME;
+			navigate(destination, { replace: true });
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
 				setError(err.response?.data.message);
