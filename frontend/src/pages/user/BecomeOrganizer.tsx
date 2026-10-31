@@ -64,7 +64,7 @@ export const BecomeOrganizer = () => {
 						{benefits.map((benefit) => (
 							<li
 								key={benefit.title}
-								className="flex flex-col gap-1 border-l-thick border-border-primary pl-4"
+								className="flex flex-col gap-1 border-s-thick border-border-primary ps-4"
 							>
 								<span className="font-display text-base font-semibold text-text-default">
 									{benefit.title}
