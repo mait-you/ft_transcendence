@@ -37,7 +37,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 			try {
 				const res = await api.post("/api/auth/refresh", {});
 				const { accessToken } = res.data;
-				console.log(` access token from refresh token: ${accessToken}`);
 				const userRes = await api.get("/api/users/me", {
 					headers: { Authorization: `Bearer ${accessToken}` },
 				});

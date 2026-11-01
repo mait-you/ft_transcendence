@@ -13,5 +13,3 @@ export const loginSchema = z.object({
 		.min(6, "Password must be at least 6 characters")
 		.max(100, "Invalid Password)"),
 });
-
-export type loginInputType = z.infer<typeof loginSchema>;
