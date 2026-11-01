@@ -4,7 +4,7 @@ import Footer from "@/components/layout/Footer/Footer";
 import type { ReactNode } from "react";
 import type { UserRole } from "@/types";
 
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/hooks/auth/useAuth";
 
 interface MainLayoutProps {
 	children: ReactNode;

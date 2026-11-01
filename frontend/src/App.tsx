@@ -4,7 +4,7 @@ import { ROUTES } from "@/constants";
 
 import MainLayout from "@/components/layout/MainLayout";
 
-import { AuthProvider } from "@/context/AuthContext";
+import { AuthProvider } from "@/contexts/AuthProvider";
 
 import {
 	Home,

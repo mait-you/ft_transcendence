@@ -4,12 +4,12 @@ import { ROUTES } from "@/constants";
 import { FcGoogle } from "react-icons/fc";
 import { LuEyeOff, LuEye } from "react-icons/lu";
 import { useState } from "react";
-import api from "@/services/api";
 import axios from "axios";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/hooks";
 import { useNavigate, useLocation } from "react-router-dom";
 import { loginSchema } from "@/validations/authValidation";
 import { z } from "zod";
+import { loginUser, getMe } from "@/services/authService";
 
 type FieldErrors = {
 	email?: string;
@@ -44,15 +44,8 @@ export const Login = () => {
 			return;
 		}
 		try {
-			const res = await api.post("/api/auth/login", {
-				email,
-				password,
-			});
-			const { accessToken } = res.data;
-			const userRes = await api.get("/api/users/me", {
-				headers: { Authorization: `Bearer ${accessToken}` },
-			});
-			const user = userRes.data.data;
+			const { accessToken } = await loginUser({ email, password });
+			const user = await getMe(accessToken);
 			login(user, accessToken);
 			const destination = location.state?.from?.pathname || ROUTES.HOME;
 			navigate(destination, { replace: true });
