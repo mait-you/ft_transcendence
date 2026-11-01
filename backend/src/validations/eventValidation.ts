@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const createEventSchema = z.object({
+const baseEventSchema = z.object({
 	title: z
 		.string()
 		.trim()
@@ -14,14 +14,15 @@ export const createEventSchema = z.object({
 		.optional()
 		.nullable(),
 
-	coverImage: z.string().url("Invalid image url").optional().nullable(),
+	coverImage: z.url("Invalid image url").optional().nullable(),
 
-	eventDate: z
-		.string()
-		.datetime("Invalid date format")
-		.refine((date) => new Date(date) > new Date(), {
-			message: "Event date must be in the future",
-		}),
+	startDate: z.iso.datetime("Invalid date format").refine((date) => new Date(date) > new Date(), {
+		message: "Event start date must be in the future",
+	}),
+
+	endDate: z.iso.datetime("Invalid date format").refine((date) => new Date(date) > new Date(), {
+		message: "Event end date must be in the future",
+	}),
 
 	eventLocation: z
 		.string()
@@ -36,9 +37,17 @@ export const createEventSchema = z.object({
 		.optional()
 		.nullable(),
 
-	price: z.number().min(0, "Price cannot be negative").default(0),
+	price: z.number().min(0, "Price cannot be negative"),
 
-	categoryId: z.string().uuid("Invalid category ID format").optional().nullable(),
+	categoryId: z.uuid("Invalid category ID format").optional().nullable(),
 });
 
-export const updateEventSchema = createEventSchema.partial();
+export const createEventSchema = baseEventSchema
+	.extend({
+		price: z.number().min(0, "Price cannot be negative").default(0),
+	})
+	.refine((data) => new Date(data.endDate) > new Date(data.startDate), {
+		message: "End date must be after start date",
+	});
+
+export const updateEventSchema = baseEventSchema.partial();

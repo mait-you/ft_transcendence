@@ -27,7 +27,7 @@ export const Field = ({
 				{label && (
 					<label htmlFor={id} className="text-sm font-medium text-text-default">
 						{label}
-						{required && <span className="ml-1 text-danger-500">*</span>}
+						{required && <span className="ms-1 text-danger-500">*</span>}
 					</label>
 				)}
 

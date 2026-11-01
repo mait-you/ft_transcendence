@@ -20,7 +20,8 @@ model events {
   title             String            @db.VarChar(255)
   event_desc        String?
   cover_image       String?           @db.VarChar(255)
-  event_date        DateTime          @default(now()) @db.Timestamptz(6)
+  start_date        DateTime          @db.Timestamptz(6)
+  end_date          DateTime          @db.Timestamptz(6)
   event_location    String?           @db.VarChar(255)
   event_capacity    Int?
   remaining_tickets Int?
@@ -79,7 +80,8 @@ model users {
   display_name    String          @db.VarChar(255)
   avatar_url      String?         @db.VarChar(255)
   bio             String?
-  user_lang       String?         @db.VarChar(10)
+  user_lang       user_lang_enum  @default(en)
+  user_theme      user_theme_enum @default(system)
   user_role       roles_enum      @default(USER)
   refresh_token   String?         @unique
   is_active       Boolean         @default(true)
@@ -88,6 +90,26 @@ model users {
   events          events[]
   notifications   notifications[]
   tickets         tickets[]
+
+  friendships_low       friendships[] @relation("FriendshipLow")
+  friendships_high      friendships[] @relation("FriendshipHigh")
+  friendships_requested friendships[] @relation("FriendshipRequester")
+}
+
+model friendships {
+  id           String                  @id @default(uuid()) @db.Uuid
+  user_low_id  String                  @db.Uuid
+  user_high_id String                  @db.Uuid
+  requester_id String                  @db.Uuid
+  status       friendships_status_enum @default(PENDING)
+  created_at   DateTime                @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime                @default(now()) @updatedAt @db.Timestamptz(6)
+
+  user_low  users @relation("FriendshipLow", fields: [user_low_id], references: [id], onDelete: Cascade)
+  user_high users @relation("FriendshipHigh", fields: [user_high_id], references: [id], onDelete: Cascade)
+  requester users @relation("FriendshipRequester", fields: [requester_id], references: [id], onDelete: Cascade)
+
+  @@unique([user_low_id, user_high_id])
 }
 
 enum event_status_enum {
@@ -116,4 +138,22 @@ enum ticket_status {
   active
   used
   cancelled
+}
+
+enum user_lang_enum {
+  en
+  ar
+  fr
+}
+
+enum user_theme_enum {
+  light
+  dark
+  system
+}
+
+enum friendships_status_enum {
+  PENDING
+  ACCEPTED
+  BLOCKED
 }

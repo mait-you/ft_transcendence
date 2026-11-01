@@ -21,7 +21,15 @@ function addRedisEventListeners(client: RedisClientType, name: string): void {
 }
 
 function createRedisClient(name: string): RedisClientType {
-	const client = createClient({ url: process.env.REDIS_URL });
+	const client = createClient({
+		url: process.env.REDIS_URL,
+		socket: {
+			connectTimeout: 3000,
+			socketTimeout: 15000,
+			reconnectStrategy: (retries) => Math.min(100 * 2 ** retries, 2000),
+		},
+		pingInterval: 10000,
+	});
 
 	addRedisEventListeners(client, name);
 

@@ -21,7 +21,7 @@ async function main() {
 			display_name: "admin_name",
 			avatar_url: "https://api.dicebear.com/7.x/bottts/svg?seed=admin",
 			bio: "lorm epsum.",
-			user_lang: "en",
+			user_lang: "en" as const,
 			user_role: "ADMIN" as const,
 		},
 		{
@@ -30,7 +30,7 @@ async function main() {
 			display_name: "organizer_name",
 			avatar_url: "https://api.dicebear.com/7.x/bottts/svg?seed=organizer",
 			bio: "lorm epsum.",
-			user_lang: "en",
+			user_lang: "en" as const,
 			user_role: "ORGANIZER" as const,
 		},
 		{
@@ -39,7 +39,7 @@ async function main() {
 			display_name: "organizer2",
 			avatar_url: "https://api.dicebear.com/7.x/bottts/svg?seed=organizer2",
 			bio: "lorm epsum.",
-			user_lang: "en",
+			user_lang: "en" as const,
 			user_role: "ORGANIZER" as const,
 		},
 		{
@@ -48,7 +48,7 @@ async function main() {
 			display_name: "user",
 			avatar_url: "https://api.dicebear.com/7.x/bottts/svg?seed=user",
 			bio: "lorm epsum.",
-			user_lang: "en",
+			user_lang: "en" as const,
 			user_role: "USER" as const,
 		},
 		{
@@ -57,7 +57,7 @@ async function main() {
 			display_name: "user2",
 			avatar_url: "https://api.dicebear.com/7.x/bottts/svg?seed=user2",
 			bio: "lorm epsum.",
-			user_lang: "en",
+			user_lang: "en" as const,
 			user_role: "USER" as const,
 		},
 	];
@@ -112,7 +112,8 @@ async function main() {
 			title: "1337 Hackathon",
 			event_desc: "A 48-hour challenge building web platform",
 			cover_image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
-			event_date: new Date("2026-09-15T10:00:00Z"),
+			start_date: new Date("2026-09-15T10:00:00Z"),
+			end_date: new Date("2026-09-18T10:00:00Z"),
 			event_location: "1337 Khouribga - Lab Room",
 			event_capacity: 50,
 			price: 0.0,
@@ -126,7 +127,8 @@ async function main() {
 			event_desc:
 				"Annual single-elimination table tennis tournament with prizes for top 3 finalists.",
 			cover_image: "https://images.unsplash.com/photo-1534158914592-062992fbe900",
-			event_date: new Date("2026-12-20T18:00:00Z"),
+			start_date: new Date("2026-12-20T18:00:00Z"),
+			end_date: new Date("2026-12-23T18:00:00Z"),
 			event_location: "1337 Khouribga - Sports Area in Dorms",
 			event_capacity: 32,
 			price: 5.0,
@@ -140,7 +142,8 @@ async function main() {
 			event_desc:
 				"A community day celebrating open source contributions, with live demos and mentoring sessions.",
 			cover_image: "https://images.unsplash.com/photo-1556761175-4b46a572b786",
-			event_date: new Date("2026-12-01T09:00:00Z"),
+			start_date: new Date("2026-12-01T09:00:00Z"),
+			end_date: new Date("2026-12-06T09:00:00Z"),
 			event_location: "1337 Khouribga - Main Hall",
 			event_capacity: 100,
 			price: 0.0,

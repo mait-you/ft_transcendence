@@ -1,26 +1,13 @@
 import { useState } from "react";
 import { LuSend } from "react-icons/lu";
+import { useTranslation } from "react-i18next";
 
 import { Field, Input, Textarea, Button, Alert } from "@/components/ui";
 
 import type { ChangeEvent, SubmitEvent } from "react";
 
-const BENEFITS = [
-	{
-		title: "List your halls",
-		text: "Add your venues, photos and prices in one place.",
-	},
-	{
-		title: "Manage bookings",
-		text: "See every request and answer clients quickly.",
-	},
-	{
-		title: "Reach more clients",
-		text: "Families and companies find your events on the platform.",
-	},
-];
-
 export const BecomeOrganizer = () => {
+	const { t } = useTranslation();
 	const [submitted, setSubmitted] = useState(false);
 	const [formData, setFormData] = useState({
 		organizationName: "",
@@ -28,6 +15,21 @@ export const BecomeOrganizer = () => {
 		reason: "",
 		experience: "",
 	});
+
+	const benefits = [
+		{
+			title: t("becomeOrganizer.benefits.listHalls.title"),
+			text: t("becomeOrganizer.benefits.listHalls.description"),
+		},
+		{
+			title: t("becomeOrganizer.benefits.manageBookings.title"),
+			text: t("becomeOrganizer.benefits.manageBookings.description"),
+		},
+		{
+			title: t("becomeOrganizer.benefits.reachClients.title"),
+			text: t("becomeOrganizer.benefits.reachClients.description"),
+		},
+	];
 
 	const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
 		const { name, value } = event.target;
@@ -50,20 +52,19 @@ export const BecomeOrganizer = () => {
 				<div className="flex flex-col gap-8 lg:col-span-2 lg:pt-4">
 					<div className="flex flex-col gap-3">
 						<h1 className="font-display text-3xl font-bold tracking-tight text-text-default md:text-4xl">
-							Become an Organizer
+							{t("becomeOrganizer.title")}
 						</h1>
 
 						<p className="max-w-sm text-sm text-text-secondary md:text-base">
-							Submit your application to become an event organizer. We review every
-							request and reply by phone.
+							{t("becomeOrganizer.description")}
 						</p>
 					</div>
 
 					<ul className="flex flex-col gap-5">
-						{BENEFITS.map((benefit) => (
+						{benefits.map((benefit) => (
 							<li
 								key={benefit.title}
-								className="flex flex-col gap-1 border-l-thick border-border-primary pl-4"
+								className="flex flex-col gap-1 border-s-thick border-border-primary ps-4"
 							>
 								<span className="font-display text-base font-semibold text-text-default">
 									{benefit.title}
@@ -80,69 +81,68 @@ export const BecomeOrganizer = () => {
 				>
 					<div className="flex flex-col gap-1 border-b-thin border-border-tertiary pb-5">
 						<h2 className="font-display text-lg font-semibold text-text-default">
-							Your application
+							{t("becomeOrganizer.form.title")}
 						</h2>
 					</div>
 
 					{submitted && (
 						<Alert
 							variant="success"
-							title="Application submitted!"
+							title={t("becomeOrganizer.form.success.title")}
 							onClose={() => setSubmitted(false)}
 						>
-							Thank you for applying. We will review your application and contact you
-							soon.
+							{t("becomeOrganizer.form.success.message")}
 						</Alert>
 					)}
 
 					<div className="grid gap-5 md:grid-cols-2">
-						<Field label="Organization name" required>
+						<Field label={t("becomeOrganizer.form.organizationName.label")} required>
 							<Input
 								name="organizationName"
 								value={formData.organizationName}
 								onChange={handleChange}
-								placeholder="Your organization"
+								placeholder={t("becomeOrganizer.form.organizationName.placeholder")}
 								required
 							/>
 						</Field>
 
-						<Field label="Phone number" required>
+						<Field label={t("becomeOrganizer.form.phone.label")} required>
 							<Input
 								name="phone"
 								value={formData.phone}
 								onChange={handleChange}
-								placeholder="+212 ..."
+								placeholder={t("becomeOrganizer.form.phone.placeholder")}
 								required
 							/>
 						</Field>
 					</div>
 
-					<Field label="Why do you want to become an organizer?" required>
+					<Field label={t("becomeOrganizer.form.reason.label")} required>
 						<Textarea
 							name="reason"
 							value={formData.reason}
 							onChange={handleChange}
-							placeholder="Tell us why..."
+							placeholder={t("becomeOrganizer.form.reason.placeholder")}
 							required
 						/>
 					</Field>
 
-					<Field label="Previous experience">
+					<Field label={t("becomeOrganizer.form.experience.label")}>
 						<Textarea
 							name="experience"
 							value={formData.experience}
 							onChange={handleChange}
-							placeholder="Describe your previous event experience..."
+							placeholder={t("becomeOrganizer.form.experience.placeholder")}
 						/>
 					</Field>
 
 					<div className="flex flex-col gap-3 border-t-thin border-border-tertiary pt-5 sm:flex-row sm:items-center sm:justify-between">
 						<p className="text-xs text-text-tertiary">
-							We only use your details to review this application.
+							{t("becomeOrganizer.form.privacyNote")}
 						</p>
 
 						<Button type="submit" className="w-full sm:w-auto" rightIcon={<LuSend />}>
-							Submit
+							{t("common.submit")}
 						</Button>
 					</div>
 				</form>

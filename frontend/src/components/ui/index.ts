@@ -6,3 +6,4 @@ export * from "./Modal/Modal";
 export * from "./Form/Field";
 export * from "./Form/Input";
 export * from "./Form/Textarea";
+export * from "./LanguageSwitcher/LanguageSwitcher";

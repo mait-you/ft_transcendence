@@ -1,4 +1,5 @@
 import { LuX } from "react-icons/lu";
+import { useTranslation } from "react-i18next";
 import Button from "../Button/Button";
 
 import type { HTMLAttributes, ReactNode } from "react";
@@ -20,6 +21,7 @@ export const Alert = ({
 	className = "",
 	...props
 }: AlertProps) => {
+	const { t } = useTranslation();
 	const current = variants[variant];
 	const VariantIcon = current.icon;
 
@@ -52,7 +54,7 @@ export const Alert = ({
 					size="sm"
 					iconOnly
 					onClick={onClose}
-					title="Dismiss alert"
+					title={t("common.dismissAlert")}
 					className="shrink-0 opacity-70 hover:opacity-100"
 				>
 					<LuX className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />

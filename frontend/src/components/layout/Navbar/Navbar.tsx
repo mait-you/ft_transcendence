@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { LuMenu, LuX } from "react-icons/lu";
 
 import NavLink from "./NavLink";
 import NavAction from "./NavAction";
 
-import { Button } from "@/components/ui";
+import { Button, LanguageSwitcher } from "@/components/ui";
 import EventSearchModal from "@/components/events/EventSearchModal";
 
 import { ROUTES } from "@/constants";
@@ -21,13 +22,14 @@ interface NavbarProps {
 }
 
 const Navbar = ({ role = "guest" }: NavbarProps) => {
+	const { t } = useTranslation();
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
 	const { logout } = useAuth();
 	const navigate = useNavigate();
 
-	const links = navigationLinks[role];
-	const actions = navigationActions[role];
+	const links = navigationLinks()[role];
+	const actions = navigationActions()[role];
 
 	const closeMenu = () => setIsMenuOpen(false);
 	const closeSearch = () => setIsSearchOpen(false);
@@ -50,7 +52,7 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 						to={ROUTES.HOME}
 						className="font-display text-xl font-bold tracking-tight text-text-primary"
 					>
-						Event Platform
+						{t("common.brandName")}
 					</Link>
 
 					<div className="hidden items-center gap-6 sm:flex">
@@ -60,6 +62,7 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 					</div>
 
 					<div className="hidden items-center gap-2 sm:flex">
+						<LanguageSwitcher />
 						{actions.map((item) => (
 							<NavAction
 								key={item.id ?? item.to}
@@ -74,7 +77,7 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 						size="sm"
 						iconOnly
 						onClick={() => setIsMenuOpen((open) => !open)}
-						title={isMenuOpen ? "Close menu" : "Open menu"}
+						title={isMenuOpen ? t("navigation.closeMenu") : t("navigation.openMenu")}
 						className="sm:hidden"
 					>
 						{isMenuOpen ? (
@@ -108,6 +111,10 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 									}}
 								/>
 							))}
+
+							<div className="my-2 border-t-thin border-border-default" />
+
+							<LanguageSwitcher />
 						</div>
 					</div>
 				)}

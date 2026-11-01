@@ -52,7 +52,7 @@ export const Button = ({
 				)}
 			</span>
 
-			{loading && <LuLoader className="animate-spin size-icon-sm ml-1" />}
+			{loading && <LuLoader className="animate-spin size-icon-sm ms-1" />}
 		</button>
 	);
 };

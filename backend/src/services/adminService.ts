@@ -2,7 +2,7 @@ import { prisma } from "../config/prisma.js";
 import { Prisma } from "@prisma/client";
 import type { UserRole } from "../types/auth.types.js";
 import type { User } from "../types/user.types.js";
-import type { Event, EventStatus, EventPayload } from "../types/event.types.js";
+import type { Event, EventStatus } from "../types/event.types.js";
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
 
@@ -25,6 +25,7 @@ const adminUserSelect = {
 	avatar_url: true,
 	bio: true,
 	user_lang: true,
+	user_theme: true,
 	user_role: true,
 	is_active: true,
 	created_at: true,
@@ -121,10 +122,15 @@ async function updateUserStatus(id: string, status: boolean): Promise<AdminUserV
 // Admin Event Management and Moderation
 
 export interface AdminEventDetail extends Event {
-	category_name: string | null;
-	organizer_id: string;
-	organizer_name: string;
-	organizer_email: string;
+	categories?: {
+		categorie_name: string;
+	} | null;
+	users: {
+		id: string;
+		display_name: string;
+		avatar_url: string | null;
+		email: string;
+	};
 }
 
 export interface AdminEventQueryParams {
@@ -139,7 +145,8 @@ const adminEventSelect = {
 	title: true,
 	event_desc: true,
 	cover_image: true,
-	event_date: true,
+	start_date: true,
+	end_date: true,
 	event_location: true,
 	event_capacity: true,
 	price: true,
@@ -157,34 +164,13 @@ const adminEventSelect = {
 	},
 	users: {
 		select: {
+			id: true,
 			display_name: true,
+			avatar_url: true,
 			email: true,
 		},
 	},
 } as const;
-
-function formatEvent(e: EventPayload): AdminEventDetail {
-	return {
-		id: e.id,
-		title: e.title,
-		event_desc: e.event_desc,
-		cover_image: e.cover_image,
-		event_date: e.event_date,
-		event_location: e.event_location,
-		event_capacity: e.event_capacity,
-		price: e.price.toString(),
-		is_published: e.is_published,
-		event_status: e.event_status,
-		rejection_reason: e.rejection_reason,
-		organizer_id: e.organizer_id,
-		category_id: e.category_id,
-		created_at: e.created_at,
-		updated_at: e.updated_at,
-		category_name: e.categories?.categorie_name ?? null,
-		organizer_name: e.users.display_name,
-		organizer_email: e.users.email,
-	};
-}
 
 async function adminFetchAllEvents({
 	page,
@@ -212,9 +198,13 @@ async function adminFetchAllEvents({
 		}),
 		prisma.events.count({ where }),
 	]);
+	const eventsPriceStr = events.map((e) => ({
+		...e,
+		price: e.price.toString(),
+	}));
 
 	return {
-		events: events.map(formatEvent),
+		events: eventsPriceStr,
 		totalEvents,
 	};
 }
@@ -227,7 +217,10 @@ async function adminFetchEventById(id: string): Promise<AdminEventDetail | null>
 
 	if (!event) return null;
 
-	return formatEvent(event);
+	return {
+		...event,
+		price: event.price.toString(),
+	};
 }
 
 async function adminApproveEventById(id: string): Promise<Event | null> {
