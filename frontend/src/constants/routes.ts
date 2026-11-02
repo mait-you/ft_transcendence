@@ -12,6 +12,7 @@ export const ROUTES = {
 	BECOME_ORGANIZER: "/become-organizer",
 	EVENT_DETAILS: "/events/:id",
 	DESIGN_SYSTEM: "/design-system",
+	FORGET_PASSWORD: "/forget-password",
 	ERROR: "*",
 } as const;
 

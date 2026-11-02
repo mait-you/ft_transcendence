@@ -1,0 +1,160 @@
+import { Field, Input, Button, Alert } from "@/components/ui";
+import { Link } from "react-router-dom";
+import { ROUTES } from "@/constants";
+import { FcGoogle } from "react-icons/fc";
+import { LuEyeOff, LuEye } from "react-icons/lu";
+import { useState } from "react";
+import axios from "axios";
+import { useAuth } from "@/hooks";
+import { useNavigate, useLocation } from "react-router-dom";
+import { loginSchema } from "@/validations/authValidation";
+import { z } from "zod";
+import { loginUser, getMe } from "@/services/authService";
+
+type FieldErrors = {
+	email?: string;
+	password?: string;
+};
+
+export const Login = () => {
+	const [showPassword, setShowPassword] = useState(false);
+	const [email, setEmail] = useState("");
+	const [password, setPassword] = useState("");
+	const [loading, setLoading] = useState(false);
+	const [error, setError] = useState<string | null>(null);
+	const [fieldErrors, setfieldErrors] = useState<FieldErrors>({});
+
+	const navigate = useNavigate();
+	const location = useLocation();
+	const { login } = useAuth();
+
+	const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+		e.preventDefault();
+		setLoading(true);
+		setError(null);
+		setfieldErrors({});
+		const validationRes = loginSchema.safeParse({ email, password });
+		if (!validationRes.success) {
+			const errors = z.flattenError(validationRes.error).fieldErrors;
+			setfieldErrors({
+				email: errors.email?.[0],
+				password: errors.password?.[0],
+			});
+			setLoading(false);
+			return;
+		}
+		try {
+			const { accessToken } = await loginUser({ email, password });
+			const user = await getMe(accessToken);
+			login(user, accessToken);
+			const destination = location.state?.from?.pathname || ROUTES.HOME;
+			navigate(destination, { replace: true });
+		} catch (err) {
+			if (axios.isAxiosError(err)) {
+				setError(err.response?.data.message);
+			} else {
+				setError("Invalid credentials. Please try again.");
+			}
+		} finally {
+			setLoading(false);
+		}
+	};
+
+	return (
+		<div className="max-w-md w-full mx-auto my-12 p-8 bg-bg-default border border-border-default rounded-2xl shadow-sm">
+			<div className="mb-6">
+				<span className="text-xs uppercase tracking-wider font-semibold text-text-primary">
+					Welcome back
+				</span>
+				<h1 className="font-display text-2xl font-bold text-text-default mt-1">Log in</h1>
+				<p className="text-sm text-text-secondary mt-1">
+					Login to manage tickets and discover your next event.
+				</p>
+			</div>
+
+			<form noValidate className="space-y-4" onSubmit={handleSubmit}>
+				{error && (
+					<Alert variant="error" title="Action Failed">
+						{error}
+					</Alert>
+				)}
+				<Field label="Email Address" error={fieldErrors.email} required>
+					<Input
+						type="email"
+						placeholder="you@example.com"
+						value={email}
+						onChange={(e) => {
+							setEmail(e.target.value);
+						}}
+					/>
+				</Field>
+
+				<Field label="Password" error={fieldErrors.password} required>
+					<Input
+						rightIcon={
+							<button
+								type="button"
+								onClick={() => setShowPassword(!showPassword)}
+								className="text-md text-text-secondary hover:text-text-primary cursor-pointer"
+							>
+								{showPassword ? <LuEyeOff /> : <LuEye />}
+							</button>
+						}
+						type={showPassword ? "text" : "password"}
+						placeholder="•••••••••"
+						value={password}
+						onChange={(e) => {
+							setPassword(e.target.value);
+						}}
+					/>
+				</Field>
+
+				<div className="flex justify-between items-center text-sm pt-1">
+					<label className="flex items-center gap-2 cursor-pointer select-none text-text-secondary">
+						<input
+							type="checkbox"
+							name="remember"
+							className="rounded border-border-default text-text-primary focus:ring-primary-500 cursor-pointer"
+						/>
+						<span>Remember me</span>
+					</label>
+					<Link
+						to={ROUTES.FORGET_PASSWORD}
+						className="text-text-primary hover:underline font-medium"
+					>
+						Forgot Password?
+					</Link>
+				</div>
+
+				<Button type="submit" loading={loading} className="w-full">
+					{loading ? "Logging in..." : "Log in"}
+				</Button>
+			</form>
+
+			<div className="mt-6 flex flex-col gap-4">
+				<div className="relative flex items-center justify-center">
+					<span className="absolute w-full border-t border-border-default"></span>
+					<span className="relative bg-bg-default px-3 text-xs uppercase tracking-wider text-text-secondary">
+						or continue with
+					</span>
+				</div>
+
+				<Button
+					type="button"
+					variant="outline"
+					className="w-full"
+					leftIcon={<FcGoogle size={20} />}
+				>
+					Continue with Google
+				</Button>
+			</div>
+
+			<p className="mt-6 text-center text-sm text-text-secondary">
+				Don't have an account?{" "}
+				<Link to={ROUTES.SIGNUP} className="font-medium text-text-primary hover:underline">
+					Create account
+				</Link>
+			</p>
+		</div>
+	);
+};

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import initials from "initials";
 import { variants, sizes } from "./avatarStyles";
 
@@ -20,6 +21,7 @@ export const Avatar = ({
 	className = "",
 	...props
 }: AvatarProps) => {
+	const { t } = useTranslation();
 	// Reset image error when src changes
 	const [hasErrorForSrc, setHasErrorForSrc] = useState<string | null>(null);
 	const currentSize = sizes[size];
@@ -34,7 +36,7 @@ export const Avatar = ({
 			{src && !(hasErrorForSrc === src) ? (
 				<img
 					src={src}
-					alt={name || "Avatar"}
+					alt={name || t("common.avatar")}
 					className="size-full object-cover"
 					onError={() => setHasErrorForSrc(src)}
 				/>

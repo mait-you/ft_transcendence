@@ -1,0 +1,164 @@
+{
+	"admin": {
+		"dashboard": {
+			"badge": "Admin Dashboard",
+			"description": "Manage users, events, and platform activity from one place.",
+			"title": "Manage your platform"
+		}
+	},
+	"becomeOrganizer": {
+		"benefits": {
+			"listHalls": {
+				"description": "Add your venues, photos and prices in one place.",
+				"title": "List your halls"
+			},
+			"manageBookings": {
+				"description": "See every request and answer clients quickly.",
+				"title": "Manage bookings"
+			},
+			"reachClients": {
+				"description": "Families and companies find your events on the platform.",
+				"title": "Reach more clients"
+			}
+		},
+		"description": "Submit your application to become an event organizer. We review every request and reply by phone.",
+		"form": {
+			"experience": {
+				"label": "Previous experience",
+				"placeholder": "Describe your previous event experience..."
+			},
+			"organizationName": {
+				"label": "Organization name",
+				"placeholder": "Your organization"
+			},
+			"phone": {
+				"label": "Phone number",
+				"placeholder": "+212 ..."
+			},
+			"privacyNote": "We only use your details to review this application.",
+			"reason": {
+				"label": "Why do you want to become an organizer?",
+				"placeholder": "Tell us why..."
+			},
+			"success": {
+				"message": "Thank you for applying. We will review your application and contact you soon.",
+				"title": "Application submitted!"
+			},
+			"title": "Your application"
+		},
+		"title": "Become an Organizer"
+	},
+	"common": {
+		"avatar": "Avatar",
+		"brandName": "Event Platform",
+		"currencyAmount": "{{amount}} MAD",
+		"dismissAlert": "Dismiss alert",
+		"submit": "Submit"
+	},
+	"errors": {
+		"notFound": {
+			"badge": "Error 404",
+			"description": "The page you are looking for does not exist or may have been moved.",
+			"title": "Page not found"
+		}
+	},
+	"events": {
+		"card": {
+			"free": "Free",
+			"locationNotProvided": "Location not provided",
+			"uncategorized": "Uncategorized",
+			"viewEvent": "View Event"
+		},
+		"details": {
+			"arrivalNotice": "Please arrive 15 minutes before the event starts for check-in and seating.",
+			"contactOrganizer": "Contact organizer",
+			"date": "Date",
+			"errorTitle": "Unable to display event",
+			"loadError": "Failed to load event.",
+			"loading": "Loading event...",
+			"location": "Location",
+			"missingId": "Missing event ID.",
+			"noDescription": "No description provided.",
+			"notFound": "Event not found.",
+			"organizer": "Organizer",
+			"price": "Price"
+		},
+		"search": {
+			"clear": "Clear search",
+			"close": "Close search",
+			"noResults": "No events found.",
+			"placeholder": "Search events..."
+		}
+	},
+	"footer": {
+		"columns": {
+			"account": "Account",
+			"administration": "Administration",
+			"organizer": "Organizer",
+			"platform": "Platform",
+			"support": "Support"
+		},
+		"copyright": "© Event Platform. All rights reserved.",
+		"links": {
+			"becomeOrganizer": "Become an Organizer",
+			"contact": "Contact",
+			"discoverEvents": "Discover Events",
+			"helpCenter": "Help Center"
+		},
+		"social": {
+			"instagram": "Instagram",
+			"twitter": "Twitter"
+		},
+		"tagline": "Discover, book, and manage events in one place."
+	},
+	"home": {
+		"badge": "Home",
+		"categories": {
+			"empty": "No categories available.",
+			"error": "Failed to load categories.",
+			"loading": "Loading categories..."
+		},
+		"description": "Search for what you need, or start exploring the platform.",
+		"events": {
+			"empty": "No events available.",
+			"error": "Failed to load events.",
+			"loading": "Loading events..."
+		},
+		"title": "Welcome back"
+	},
+	"navigation": {
+		"adminDashboard": "Admin Dashboard",
+		"closeMenu": "Close menu",
+		"createEvent": "Create event",
+		"dashboard": "Dashboard",
+		"discover": "Discover",
+		"login": "Log in",
+		"myTickets": "My Tickets",
+		"notifications": "Notifications",
+		"openMenu": "Open menu",
+		"profile": "Profile",
+		"search": "Search",
+		"signup": "Sign up"
+	},
+	"organizer": {
+		"dashboard": {
+			"badge": "Dashboard",
+			"description": "Manage your tickets, discover upcoming events, and keep track of your activities.",
+			"title": "Welcome to your dashboard"
+		}
+	},
+	"profile": {
+		"badge": "My Profile",
+		"description": "View and update your personal information, account settings, and preferences.",
+		"title": "Manage your profile"
+	},
+	"tickets": {
+		"badge": "My Tickets",
+		"description": "View your upcoming events and manage all the tickets you have purchased.",
+		"empty": {
+			"description": "You haven't booked any tickets yet. Explore upcoming events on the home page to find sessions that interest you.",
+			"title": "No tickets booked yet"
+		},
+		"title": "Your tickets, all in one place"
+	}
+}

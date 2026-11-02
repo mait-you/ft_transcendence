@@ -54,22 +54,22 @@ export const DesignSystemPreview = () => {
 					</div>
 
 					<div className="overflow-x-auto">
-						<table className="w-full text-left text-sm">
+						<table className="w-full text-start text-sm">
 							<thead>
 								<tr className="border-b-thin border-border-default text-text-tertiary">
-									<th className="py-2 pr-4 font-medium">Category</th>
-									<th className="py-2 pr-4 font-medium">Token / Utility Class</th>
-									<th className="py-2 pr-4 font-medium">Preview / Swatch</th>
+									<th className="py-2 pe-4 font-medium">Category</th>
+									<th className="py-2 pe-4 font-medium">Token / Utility Class</th>
+									<th className="py-2 pe-4 font-medium">Preview / Swatch</th>
 									<th className="py-2 font-medium">Description</th>
 								</tr>
 							</thead>
 							<tbody className="divide-y-thin divide-border-tertiary text-text-default">
 								<tr>
-									<td className="py-3 pr-4 font-medium">Primary Brand</td>
-									<td className="py-3 pr-4 font-mono text-xs text-text-primary">
+									<td className="py-3 pe-4 font-medium">Primary Brand</td>
+									<td className="py-3 pe-4 font-mono text-xs text-text-primary">
 										bg-bg-primary
 									</td>
-									<td className="py-3 pr-4">
+									<td className="py-3 pe-4">
 										<div className="size-6 rounded-md bg-bg-primary" />
 									</td>
 									<td className="py-3 text-text-secondary">
@@ -77,11 +77,11 @@ export const DesignSystemPreview = () => {
 									</td>
 								</tr>
 								<tr>
-									<td className="py-3 pr-4 font-medium">Brand Subdued</td>
-									<td className="py-3 pr-4 font-mono text-xs text-text-primary">
+									<td className="py-3 pe-4 font-medium">Brand Subdued</td>
+									<td className="py-3 pe-4 font-mono text-xs text-text-primary">
 										bg-bg-primary-subdued
 									</td>
-									<td className="py-3 pr-4">
+									<td className="py-3 pe-4">
 										<div className="size-6 rounded-md border-thin border-border-primary/30 bg-bg-primary-subdued" />
 									</td>
 									<td className="py-3 text-text-secondary">
@@ -89,9 +89,9 @@ export const DesignSystemPreview = () => {
 									</td>
 								</tr>
 								<tr>
-									<td className="py-3 pr-4 font-medium">Surface Default</td>
-									<td className="py-3 pr-4 font-mono text-xs">bg-bg-default</td>
-									<td className="py-3 pr-4">
+									<td className="py-3 pe-4 font-medium">Surface Default</td>
+									<td className="py-3 pe-4 font-mono text-xs">bg-bg-default</td>
+									<td className="py-3 pe-4">
 										<div className="size-6 rounded-md border-thin border-border-default bg-bg-default" />
 									</td>
 									<td className="py-3 text-text-secondary">
@@ -99,9 +99,9 @@ export const DesignSystemPreview = () => {
 									</td>
 								</tr>
 								<tr>
-									<td className="py-3 pr-4 font-medium">Surface Secondary</td>
-									<td className="py-3 pr-4 font-mono text-xs">bg-bg-secondary</td>
-									<td className="py-3 pr-4">
+									<td className="py-3 pe-4 font-medium">Surface Secondary</td>
+									<td className="py-3 pe-4 font-mono text-xs">bg-bg-secondary</td>
+									<td className="py-3 pe-4">
 										<div className="size-6 rounded-md border-thin border-border-default bg-bg-secondary" />
 									</td>
 									<td className="py-3 text-text-secondary">
@@ -109,9 +109,9 @@ export const DesignSystemPreview = () => {
 									</td>
 								</tr>
 								<tr>
-									<td className="py-3 pr-4 font-medium">Surface Tertiary</td>
-									<td className="py-3 pr-4 font-mono text-xs">bg-bg-tertiary</td>
-									<td className="py-3 pr-4">
+									<td className="py-3 pe-4 font-medium">Surface Tertiary</td>
+									<td className="py-3 pe-4 font-mono text-xs">bg-bg-tertiary</td>
+									<td className="py-3 pe-4">
 										<div className="size-6 rounded-md bg-bg-tertiary" />
 									</td>
 									<td className="py-3 text-text-secondary">
@@ -119,11 +119,11 @@ export const DesignSystemPreview = () => {
 									</td>
 								</tr>
 								<tr>
-									<td className="py-3 pr-4 font-medium">Success Status</td>
-									<td className="py-3 pr-4 font-mono text-xs text-text-success">
+									<td className="py-3 pe-4 font-medium">Success Status</td>
+									<td className="py-3 pe-4 font-mono text-xs text-text-success">
 										bg-bg-success-subdued
 									</td>
-									<td className="py-3 pr-4">
+									<td className="py-3 pe-4">
 										<div className="size-6 rounded-md bg-bg-success-subdued" />
 									</td>
 									<td className="py-3 text-text-secondary">
@@ -131,11 +131,11 @@ export const DesignSystemPreview = () => {
 									</td>
 								</tr>
 								<tr>
-									<td className="py-3 pr-4 font-medium">Warning Status</td>
-									<td className="py-3 pr-4 font-mono text-xs text-text-warning">
+									<td className="py-3 pe-4 font-medium">Warning Status</td>
+									<td className="py-3 pe-4 font-mono text-xs text-text-warning">
 										bg-bg-warning-subdued
 									</td>
-									<td className="py-3 pr-4">
+									<td className="py-3 pe-4">
 										<div className="size-6 rounded-md bg-bg-warning-subdued" />
 									</td>
 									<td className="py-3 text-text-secondary">
@@ -143,11 +143,11 @@ export const DesignSystemPreview = () => {
 									</td>
 								</tr>
 								<tr>
-									<td className="py-3 pr-4 font-medium">Error / Danger</td>
-									<td className="py-3 pr-4 font-mono text-xs text-text-error">
+									<td className="py-3 pe-4 font-medium">Error / Danger</td>
+									<td className="py-3 pe-4 font-mono text-xs text-text-error">
 										bg-bg-error-subdued
 									</td>
-									<td className="py-3 pr-4">
+									<td className="py-3 pe-4">
 										<div className="size-6 rounded-md bg-bg-error-subdued" />
 									</td>
 									<td className="py-3 text-text-secondary">
@@ -155,11 +155,11 @@ export const DesignSystemPreview = () => {
 									</td>
 								</tr>
 								<tr>
-									<td className="py-3 pr-4 font-medium">Icon Sizing</td>
-									<td className="py-3 pr-4 font-mono text-xs">
+									<td className="py-3 pe-4 font-medium">Icon Sizing</td>
+									<td className="py-3 pe-4 font-mono text-xs">
 										size-icon-sm / md / lg
 									</td>
-									<td className="py-3 pr-4">
+									<td className="py-3 pe-4">
 										<div className="flex items-center gap-2 text-icon-secondary">
 											<LuInfo className="size-icon-sm" />
 											<LuInfo className="size-icon-md" />
@@ -224,66 +224,66 @@ export const DesignSystemPreview = () => {
 
 					{/* Props Table */}
 					<div className="overflow-x-auto">
-						<table className="w-full text-left text-sm">
+						<table className="w-full text-start text-sm">
 							<thead>
 								<tr className="border-b-thin border-border-default text-text-tertiary">
-									<th className="py-2 pr-4 font-medium">Prop</th>
-									<th className="py-2 pr-4 font-medium">Type</th>
-									<th className="py-2 pr-4 font-medium">Default</th>
+									<th className="py-2 pe-4 font-medium">Prop</th>
+									<th className="py-2 pe-4 font-medium">Type</th>
+									<th className="py-2 pe-4 font-medium">Default</th>
 									<th className="py-2 font-medium">Description</th>
 								</tr>
 							</thead>
 							<tbody className="divide-y-thin divide-border-tertiary text-text-default font-mono text-xs">
 								<tr>
-									<td className="py-2.5 pr-4 font-semibold text-text-primary">
+									<td className="py-2.5 pe-4 font-semibold text-text-primary">
 										variant
 									</td>
-									<td className="py-2.5 pr-4 text-text-secondary">
+									<td className="py-2.5 pe-4 text-text-secondary">
 										'primary' | 'secondary' | 'outline' | 'danger' | 'link'
 									</td>
-									<td className="py-2.5 pr-4 text-text-tertiary">'primary'</td>
+									<td className="py-2.5 pe-4 text-text-tertiary">'primary'</td>
 									<td className="py-2.5 font-sans text-text-secondary">
 										Visual appearance theme
 									</td>
 								</tr>
 								<tr>
-									<td className="py-2.5 pr-4 font-semibold text-text-primary">
+									<td className="py-2.5 pe-4 font-semibold text-text-primary">
 										size
 									</td>
-									<td className="py-2.5 pr-4 text-text-secondary">
+									<td className="py-2.5 pe-4 text-text-secondary">
 										'sm' | 'md' | 'lg'
 									</td>
-									<td className="py-2.5 pr-4 text-text-tertiary">'md'</td>
+									<td className="py-2.5 pe-4 text-text-tertiary">'md'</td>
 									<td className="py-2.5 font-sans text-text-secondary">
 										Height, padding, and text size
 									</td>
 								</tr>
 								<tr>
-									<td className="py-2.5 pr-4 font-semibold text-text-primary">
+									<td className="py-2.5 pe-4 font-semibold text-text-primary">
 										loading
 									</td>
-									<td className="py-2.5 pr-4 text-text-secondary">boolean</td>
-									<td className="py-2.5 pr-4 text-text-tertiary">false</td>
+									<td className="py-2.5 pe-4 text-text-secondary">boolean</td>
+									<td className="py-2.5 pe-4 text-text-tertiary">false</td>
 									<td className="py-2.5 font-sans text-text-secondary">
 										Renders a spinner and disables interaction
 									</td>
 								</tr>
 								<tr>
-									<td className="py-2.5 pr-4 font-semibold text-text-primary">
+									<td className="py-2.5 pe-4 font-semibold text-text-primary">
 										iconOnly
 									</td>
-									<td className="py-2.5 pr-4 text-text-secondary">boolean</td>
-									<td className="py-2.5 pr-4 text-text-tertiary">false</td>
+									<td className="py-2.5 pe-4 text-text-secondary">boolean</td>
+									<td className="py-2.5 pe-4 text-text-tertiary">false</td>
 									<td className="py-2.5 font-sans text-text-secondary">
 										Formats button as square for standalone icons
 									</td>
 								</tr>
 								<tr>
-									<td className="py-2.5 pr-4 font-semibold text-text-primary">
+									<td className="py-2.5 pe-4 font-semibold text-text-primary">
 										leftIcon / rightIcon
 									</td>
-									<td className="py-2.5 pr-4 text-text-secondary">ReactNode</td>
-									<td className="py-2.5 pr-4 text-text-tertiary">-</td>
+									<td className="py-2.5 pe-4 text-text-secondary">ReactNode</td>
+									<td className="py-2.5 pe-4 text-text-tertiary">-</td>
 									<td className="py-2.5 font-sans text-text-secondary">
 										Slot for decorative or action icons
 									</td>
@@ -335,47 +335,47 @@ export const DesignSystemPreview = () => {
 
 					{/* Props Table */}
 					<div className="overflow-x-auto">
-						<table className="w-full text-left text-sm">
+						<table className="w-full text-start text-sm">
 							<thead>
 								<tr className="border-b-thin border-border-default text-text-tertiary">
-									<th className="py-2 pr-4 font-medium">Prop</th>
-									<th className="py-2 pr-4 font-medium">Type</th>
-									<th className="py-2 pr-4 font-medium">Default</th>
+									<th className="py-2 pe-4 font-medium">Prop</th>
+									<th className="py-2 pe-4 font-medium">Type</th>
+									<th className="py-2 pe-4 font-medium">Default</th>
 									<th className="py-2 font-medium">Description</th>
 								</tr>
 							</thead>
 							<tbody className="divide-y-thin divide-border-tertiary text-text-default font-mono text-xs">
 								<tr>
-									<td className="py-2.5 pr-4 font-semibold text-text-primary">
+									<td className="py-2.5 pe-4 font-semibold text-text-primary">
 										variant
 									</td>
-									<td className="py-2.5 pr-4 text-text-secondary">
+									<td className="py-2.5 pe-4 text-text-secondary">
 										'primary' | 'secondary' | 'neutral' | 'success' | 'warning'
 										| 'error' | 'outline'
 									</td>
-									<td className="py-2.5 pr-4 text-text-tertiary">'primary'</td>
+									<td className="py-2.5 pe-4 text-text-tertiary">'primary'</td>
 									<td className="py-2.5 font-sans text-text-secondary">
 										Color theme
 									</td>
 								</tr>
 								<tr>
-									<td className="py-2.5 pr-4 font-semibold text-text-primary">
+									<td className="py-2.5 pe-4 font-semibold text-text-primary">
 										shape
 									</td>
-									<td className="py-2.5 pr-4 text-text-secondary">
+									<td className="py-2.5 pe-4 text-text-secondary">
 										'pill' | 'rounded'
 									</td>
-									<td className="py-2.5 pr-4 text-text-tertiary">'pill'</td>
+									<td className="py-2.5 pe-4 text-text-tertiary">'pill'</td>
 									<td className="py-2.5 font-sans text-text-secondary">
 										'rounded-full' vs 'rounded-md'
 									</td>
 								</tr>
 								<tr>
-									<td className="py-2.5 pr-4 font-semibold text-text-primary">
+									<td className="py-2.5 pe-4 font-semibold text-text-primary">
 										withDot
 									</td>
-									<td className="py-2.5 pr-4 text-text-secondary">boolean</td>
-									<td className="py-2.5 pr-4 text-text-tertiary">false</td>
+									<td className="py-2.5 pe-4 text-text-secondary">boolean</td>
+									<td className="py-2.5 pe-4 text-text-tertiary">false</td>
 									<td className="py-2.5 font-sans text-text-secondary">
 										Displays a circular status indicator
 									</td>

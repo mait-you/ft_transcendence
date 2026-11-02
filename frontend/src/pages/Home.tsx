@@ -1,8 +1,10 @@
 import EventCard from "@/components/events/EventCard";
 import { Badge, Alert } from "@/components/ui";
 import { useEvents, useCategories } from "@/hooks";
+import { useTranslation } from "react-i18next";
 
 export const Home = () => {
+	const { t } = useTranslation();
 	const eventsState = useEvents();
 	const categoriesState = useCategories();
 
@@ -10,15 +12,15 @@ export const Home = () => {
 
 	switch (true) {
 		case eventsState.loading:
-			eventsMessage = "Loading events...";
+			eventsMessage = t("home.events.loading");
 			break;
 
 		case Boolean(eventsState.error):
-			eventsMessage = eventsState.error;
+			eventsMessage = t("home.events.error");
 			break;
 
 		case eventsState.events.length === 0:
-			eventsMessage = "No events available.";
+			eventsMessage = t("home.events.empty");
 			break;
 	}
 
@@ -26,27 +28,27 @@ export const Home = () => {
 
 	switch (true) {
 		case categoriesState.loading:
-			categoriesMessage = "Loading categories...";
+			categoriesMessage = t("home.categories.loading");
 			break;
 		case Boolean(categoriesState.error):
-			categoriesMessage = categoriesState.error;
+			categoriesMessage = t("home.categories.error");
 			break;
 		case categoriesState.categories.length === 0:
-			categoriesMessage = "No categories available.";
+			categoriesMessage = t("home.categories.empty");
 			break;
 	}
 
 	return (
 		<div>
 			<div className="flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
-				<Badge>Home</Badge>
+				<Badge>{t("home.badge")}</Badge>
 
 				<h1 className="font-display text-3xl font-bold tracking-tight text-text-default md:text-5xl lg:text-6xl">
-					Welcome back
+					{t("home.title")}
 				</h1>
 
 				<p className="max-w-md text-sm text-text-secondary md:text-base lg:text-lg">
-					Search for what you need, or start exploring the platform.
+					{t("home.description")}
 				</p>
 
 				{categoriesMessage && (

@@ -1,37 +1,38 @@
-import { LuBell, LuLogIn, LuPlus, LuSearch, LuUserPlus } from "react-icons/lu";
+import { LuBell, LuLogIn, LuPlus, LuSearch, LuUserPlus, LuLogOut } from "react-icons/lu";
+import i18n from "@/i18n";
 
 import type { UserRole, NavLinkItem, NavActionItem } from "@/types";
 
 import { ROUTES } from "@/constants";
 
-const navigationLinks: Record<UserRole, NavLinkItem[]> = {
-	guest: [{ label: "Discover", to: ROUTES.HOME }],
+const navigationLinks = (): Record<UserRole, NavLinkItem[]> => ({
+	guest: [{ label: i18n.t("navigation.discover"), to: ROUTES.HOME }],
 
 	user: [
-		{ label: "Discover", to: ROUTES.HOME },
-		{ label: "My Tickets", to: ROUTES.MY_TICKETS },
+		{ label: i18n.t("navigation.discover"), to: ROUTES.HOME },
+		{ label: i18n.t("navigation.myTickets"), to: ROUTES.MY_TICKETS },
 	],
 
 	organizer: [
-		{ label: "Discover", to: ROUTES.HOME },
-		{ label: "My Tickets", to: ROUTES.MY_TICKETS },
-		{ label: "Dashboard", to: ROUTES.DASHBOARD },
+		{ label: i18n.t("navigation.discover"), to: ROUTES.HOME },
+		{ label: i18n.t("navigation.myTickets"), to: ROUTES.MY_TICKETS },
+		{ label: i18n.t("navigation.dashboard"), to: ROUTES.DASHBOARD },
 	],
 
 	admin: [
-		{ label: "Discover", to: ROUTES.HOME },
-		{ label: "My Tickets", to: ROUTES.MY_TICKETS },
-		{ label: "Admin Dashboard", to: ROUTES.ADMIN_DASHBOARD },
+		{ label: i18n.t("navigation.discover"), to: ROUTES.HOME },
+		{ label: i18n.t("navigation.myTickets"), to: ROUTES.MY_TICKETS },
+		{ label: i18n.t("navigation.adminDashboard"), to: ROUTES.ADMIN_DASHBOARD },
 	],
-};
+});
 
-const navigationActions: Record<UserRole, NavActionItem[]> = {
+const navigationActions = (): Record<UserRole, NavActionItem[]> => ({
 	guest: [
-		{ type: "action", id: "search", icon: LuSearch, label: "Search" },
-		{ type: "link", label: "Log in", to: ROUTES.LOGIN, icon: LuLogIn },
+		{ type: "action", id: "search", icon: LuSearch, label: i18n.t("navigation.search") },
+		{ type: "link", label: i18n.t("navigation.login"), to: ROUTES.LOGIN, icon: LuLogIn },
 		{
 			type: "link",
-			label: "Sign up",
+			label: i18n.t("navigation.signup"),
 			to: ROUTES.SIGNUP,
 			icon: LuUserPlus,
 			variant: "primary",
@@ -39,57 +40,75 @@ const navigationActions: Record<UserRole, NavActionItem[]> = {
 	],
 
 	user: [
-		{ type: "action", id: "search", icon: LuSearch, label: "Search" },
+		{ type: "action", id: "search", icon: LuSearch, label: i18n.t("navigation.search") },
 		{
 			type: "action",
 			id: "notifications",
 			icon: LuBell,
-			label: "Notifications",
+			label: i18n.t("navigation.notifications"),
 		},
 		{
 			type: "link",
 			id: "profile",
-			label: "Profile",
+			label: i18n.t("navigation.profile"),
 			to: ROUTES.PROFILE,
 			variant: "primary",
+		},
+		{
+			type: "action",
+			id: "logout",
+			icon: LuLogOut,
+			label: "Log out",
 		},
 	],
 
 	organizer: [
-		{ type: "action", id: "search", icon: LuSearch, label: "Search" },
-		{ type: "action", id: "create", icon: LuPlus, label: "Create event" },
+		{ type: "action", id: "search", icon: LuSearch, label: i18n.t("navigation.search") },
+		{ type: "action", id: "create", icon: LuPlus, label: i18n.t("navigation.createEvent") },
 		{
 			type: "action",
 			id: "notifications",
 			icon: LuBell,
-			label: "Notifications",
+			label: i18n.t("navigation.notifications"),
 		},
 		{
 			type: "link",
 			id: "profile",
-			label: "Profile",
+			label: i18n.t("navigation.profile"),
 			to: ROUTES.PROFILE,
 			variant: "primary",
+		},
+		{
+			type: "action",
+			id: "logout",
+			icon: LuLogOut,
+			label: "Log out",
 		},
 	],
 
 	admin: [
-		{ type: "action", id: "search", icon: LuSearch, label: "Search" },
-		{ type: "action", id: "create", icon: LuPlus, label: "Create event" },
+		{ type: "action", id: "search", icon: LuSearch, label: i18n.t("navigation.search") },
+		{ type: "action", id: "create", icon: LuPlus, label: i18n.t("navigation.createEvent") },
 		{
 			type: "action",
 			id: "notifications",
 			icon: LuBell,
-			label: "Notifications",
+			label: i18n.t("navigation.notifications"),
 		},
 		{
 			type: "link",
 			id: "profile",
-			label: "Profile",
+			label: i18n.t("navigation.profile"),
 			to: ROUTES.PROFILE,
 			variant: "primary",
 		},
+		{
+			type: "action",
+			id: "logout",
+			icon: LuLogOut,
+			label: "Log out",
+		},
 	],
-};
+});
 
 export { navigationLinks, navigationActions };
