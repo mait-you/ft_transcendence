@@ -164,14 +164,14 @@ async function googleCallback(req: Request, res: Response): Promise<void | Respo
 			});
 		}
 
-		const refreshToken = generateRefreshToken(user.id);
+		const refreshToken = generateRefreshToken(user.id, true);
 		await updateRefreshToken(refreshToken, user.id);
 		res.cookie("refreshToken", refreshToken, {
 			httpOnly: true,
 			secure: process.env.NODE_ENV === "production",
 			sameSite: "lax",
 			path: "/api/auth",
-			maxAge: 7 * 24 * 60 * 60 * 1000,
+			maxAge: 30 * 24 * 60 * 60 * 1000,
 		});
 
 		// just to test google oauth in the backend
@@ -187,7 +187,7 @@ async function googleCallback(req: Request, res: Response): Promise<void | Respo
 			},
 		});
 		// real response
-		// const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
+		// const frontendUrl = process.env.FRONTEND_URL || "https://localhost:8443";
 		// return res.redirect(`${frontendUrl}/auth/callback`);
 	} catch (err: unknown) {
 		const error = err as HttpError;

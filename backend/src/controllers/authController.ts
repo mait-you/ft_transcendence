@@ -44,7 +44,7 @@ async function loginUser(req: Request, res: Response) {
 				.status(400)
 				.json({ status: "error", message: parsed.error.issues[0].message });
 		}
-		const { email, password } = parsed.data;
+		const { email, password, rememberMe } = parsed.data;
 		const user = await findUserByEmail(email);
 		if (!user) {
 			return res.status(401).json({ status: "error", message: "Invalid email or password" });
@@ -62,16 +62,16 @@ async function loginUser(req: Request, res: Response) {
 		}
 		if (await bcrypt.compare(password, user.hashed_password)) {
 			const accessToken = generateAccessToken(user.id, user.user_role);
-			const refreshToken = generateRefreshToken(user.id);
+			const refreshToken = generateRefreshToken(user.id, rememberMe);
 
 			await updateRefreshToken(refreshToken, user.id);
-
+			const cookieMaxAge = rememberMe ? 30 * 24 * 60 * 60 * 1000 : 24 * 60 * 60 * 1000;
 			res.cookie("refreshToken", refreshToken, {
 				httpOnly: true,
 				secure: process.env.NODE_ENV === "production",
 				sameSite: "lax",
 				path: "/api/auth",
-				maxAge: 7 * 24 * 60 * 60 * 1000,
+				maxAge: cookieMaxAge,
 			});
 			return res.status(200).json({ accessToken });
 		}

@@ -20,6 +20,7 @@ export const Login = () => {
 	const [showPassword, setShowPassword] = useState(false);
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
+	const [rememberMe, setRememberMe] = useState(false);
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 	const [fieldErrors, setfieldErrors] = useState<FieldErrors>({});
@@ -44,7 +45,7 @@ export const Login = () => {
 			return;
 		}
 		try {
-			const { accessToken } = await loginUser({ email, password });
+			const { accessToken } = await loginUser({ email, password, rememberMe });
 			const user = await getMe(accessToken);
 			login(user, accessToken);
 			const destination = location.state?.from?.pathname || ROUTES.HOME;
@@ -115,6 +116,8 @@ export const Login = () => {
 							type="checkbox"
 							name="remember"
 							className="rounded border-border-default text-text-primary focus:ring-primary-500 cursor-pointer"
+							checked={rememberMe}
+							onChange={(e) => setRememberMe(e.target.checked)}
 						/>
 						<span>Remember me</span>
 					</label>
