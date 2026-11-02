@@ -1,4 +1,4 @@
-import { LuBell, LuLogIn, LuPlus, LuSearch, LuUserPlus } from "react-icons/lu";
+import { LuBell, LuLogIn, LuPlus, LuSearch, LuUserPlus, LuLogOut } from "react-icons/lu";
 import i18n from "@/i18n";
 
 import type { UserRole, NavLinkItem, NavActionItem } from "@/types";
@@ -54,6 +54,12 @@ const navigationActions = (): Record<UserRole, NavActionItem[]> => ({
 			to: ROUTES.PROFILE,
 			variant: "primary",
 		},
+		{
+			type: "action",
+			id: "logout",
+			icon: LuLogOut,
+			label: "Log out",
+		},
 	],
 
 	organizer: [
@@ -72,6 +78,12 @@ const navigationActions = (): Record<UserRole, NavActionItem[]> => ({
 			to: ROUTES.PROFILE,
 			variant: "primary",
 		},
+		{
+			type: "action",
+			id: "logout",
+			icon: LuLogOut,
+			label: "Log out",
+		},
 	],
 
 	admin: [
@@ -89,6 +101,12 @@ const navigationActions = (): Record<UserRole, NavActionItem[]> => ({
 			label: i18n.t("navigation.profile"),
 			to: ROUTES.PROFILE,
 			variant: "primary",
+		},
+		{
+			type: "action",
+			id: "logout",
+			icon: LuLogOut,
+			label: "Log out",
 		},
 	],
 });

@@ -5,3 +5,4 @@ export * from "./ui/useFocusTrap";
 export * from "./events/useEvents";
 export * from "./events/useEventDetails";
 export * from "./categories/useCategories";
+export * from "./auth/useAuth";
