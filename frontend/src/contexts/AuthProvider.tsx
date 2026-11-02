@@ -12,14 +12,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 	const login = (u: MeUser, token: string) => {
 		setUser(u);
 		setAccessToken(token);
+		localStorage.setItem("is_logged_in", "true");
 	};
 
 	const logout = async () => {
 		try {
 			await logoutUser();
+		} catch {
+			// Ignore backend failure
 		} finally {
 			setUser(null);
 			setAccessToken(null);
+			localStorage.removeItem("is_logged_in");
 		}
 	};
 
