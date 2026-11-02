@@ -3,7 +3,12 @@ import { Prisma } from "@prisma/client";
 import type { UserRole } from "../types/auth.types.js";
 import type { User } from "../types/user.types.js";
 import type { Event, EventStatus } from "../types/event.types.js";
-import type { DashboardOverview, TicketStats } from "../types/adminDashboard.types.js";
+import type {
+	DashboardOverview,
+	TicketStats,
+	DashboardData,
+	ranges,
+} from "../types/adminDashboard.types.js";
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
 
@@ -364,7 +369,7 @@ async function getTicketStats(): Promise<TicketStats> {
 	}
 }
 
-export async function fetchOverview(): Promise<DashboardOverview> {
+async function fetchOverview(): Promise<DashboardOverview> {
 	try {
 		const [totalUsers, totalEvents, pendingEvents, tickets] = await Promise.all([
 			prisma.users.count(),
@@ -390,6 +395,64 @@ export async function fetchOverview(): Promise<DashboardOverview> {
 	}
 }
 
+async function fetchActivity(
+	range: ranges,
+): Promise<NonNullable<DashboardData["platformActivity"]>> {
+	try {
+		const now = new Date();
+		const startDate = new Date(now);
+
+		const rangeDays = {
+			"7d": 7,
+			"30d": 30,
+			"90d": 90,
+		};
+		const days = rangeDays[range];
+
+		startDate.setUTCHours(0, 0, 0, 0);
+		startDate.setUTCDate(startDate.getUTCDate() - (days - 1));
+
+		const tickets = await prisma.tickets.findMany({
+			where: {
+				created_at: {
+					gte: startDate,
+					lte: now,
+				},
+			},
+			select: {
+				created_at: true,
+			},
+		});
+
+		const Activity: DashboardData["platformActivity"] = {
+			range,
+			daily: [],
+		};
+
+		for (let i = 0; i < days; i++) {
+			const day = new Date(startDate);
+			day.setUTCDate(day.getUTCDate() + i);
+
+			Activity.daily.push({
+				date: day.toISOString().slice(0, 10),
+				count: 0,
+			});
+		}
+
+		for (const ticket of tickets) {
+			const date = ticket.created_at.toISOString().slice(0, 10);
+			const day = Activity.daily.find((item) => item.date === date);
+
+			if (day) day.count++;
+		}
+
+		return Activity;
+	} catch (error) {
+		console.error(error);
+		throw error;
+	}
+}
+
 export {
 	adminFetchAllUsers,
 	adminFetchUserById,
@@ -402,4 +465,6 @@ export {
 	adminSuspendEventById,
 	adminRestoreEventById,
 	adminDeleteById,
+	fetchOverview,
+	fetchActivity,
 };
