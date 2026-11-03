@@ -341,25 +341,18 @@ async function getTicketStats(): Promise<TicketStats> {
 			remaining_tickets: true,
 		},
 	});
+
+	const [totalReservations, checkedInTickets, cancelledTickets] = await Promise.all([
+		prisma.tickets.count({ where: { status: { in: ["active", "used"] } } }),
+		prisma.tickets.count({ where: { status: "used" } }),
+		prisma.tickets.count({ where: { status: "cancelled" } }),
+	]);
+
 	const ticketstats = {
-		totalReservations: await prisma.tickets.count({
-			where: {
-				status: {
-					in: ["active", "used"],
-				},
-			},
-		}),
+		totalReservations,
 		availableTickets: availability._sum.remaining_tickets,
-		checkedInTickets: await prisma.tickets.count({
-			where: {
-				status: "used",
-			},
-		}),
-		cancelledTickets: await prisma.tickets.count({
-			where: {
-				status: "cancelled",
-			},
-		}),
+		checkedInTickets,
+		cancelledTickets,
 	};
 
 	return ticketstats;
