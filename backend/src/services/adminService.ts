@@ -370,87 +370,100 @@ async function getTicketStats(): Promise<TicketStats> {
 }
 
 async function fetchOverview(): Promise<DashboardOverview> {
-	try {
-		const [totalUsers, totalEvents, pendingEvents, tickets] = await Promise.all([
-			prisma.users.count(),
-			prisma.events.count(),
-			prisma.events.count({
-				where: {
-					event_status: "pending",
-				},
-			}),
-			getTicketStats(),
-		]);
-		const overviewReport: DashboardOverview = {
-			totalUsers,
-			totalEvents,
-			pendingEvents,
-			tickets,
-		};
+	const [totalUsers, totalEvents, pendingEvents, tickets] = await Promise.all([
+		prisma.users.count(),
+		prisma.events.count(),
+		prisma.events.count({
+			where: {
+				event_status: "pending",
+			},
+		}),
+		getTicketStats(),
+	]);
+	const overviewReport: DashboardOverview = {
+		totalUsers,
+		totalEvents,
+		pendingEvents,
+		tickets,
+	};
 
-		return overviewReport;
-	} catch (error) {
-		console.error(error);
-		throw error;
-	}
+	return overviewReport;
 }
 
 async function fetchActivity(
 	range: ranges,
 ): Promise<NonNullable<DashboardData["platformActivity"]>> {
-	try {
-		const now = new Date();
-		const startDate = new Date(now);
+	const now = new Date();
+	const startDate = new Date(now);
+	const rangeDays = {
+		"7d": 7,
+		"30d": 30,
+		"90d": 90,
+	};
+	const days = rangeDays[range];
+	startDate.setUTCHours(0, 0, 0, 0);
+	startDate.setUTCDate(startDate.getUTCDate() - (days - 1));
+	const tickets = await prisma.tickets.findMany({
+		where: {
+			created_at: {
+				gte: startDate,
+				lte: now,
+			},
+		},
+		select: {
+			created_at: true,
+		},
+	});
+	const Activity: DashboardData["platformActivity"] = {
+		range,
+		daily: [],
+	};
+	for (let i = 0; i < days; i++) {
+		const day = new Date(startDate);
+		day.setUTCDate(day.getUTCDate() + i);
+		Activity.daily.push({
+			date: day.toISOString().slice(0, 10),
+			count: 0,
+		});
+	}
+	for (const ticket of tickets) {
+		const date = ticket.created_at.toISOString().slice(0, 10);
+		const day = Activity.daily.find((item) => item.date === date);
+		if (day) day.count++;
+	}
+	return Activity;
+}
 
-		const rangeDays = {
-			"7d": 7,
-			"30d": 30,
-			"90d": 90,
-		};
-		const days = rangeDays[range];
-
-		startDate.setUTCHours(0, 0, 0, 0);
-		startDate.setUTCDate(startDate.getUTCDate() - (days - 1));
-
-		const tickets = await prisma.tickets.findMany({
-			where: {
-				created_at: {
-					gte: startDate,
-					lte: now,
+async function fetchEvents(): Promise<NonNullable<DashboardData["recentEvents"]>> {
+	const recentEvents = await prisma.events.findMany({
+		orderBy: {
+			created_at: "desc",
+		},
+		select: {
+			id: true,
+			title: true,
+			event_status: true,
+			start_date: true,
+			cover_image: true,
+			_count: {
+				select: {
+					tickets: true,
 				},
 			},
-			select: {
-				created_at: true,
-			},
-		});
+		},
+		take: 5,
+	});
 
-		const Activity: DashboardData["platformActivity"] = {
-			range,
-			daily: [],
-		};
+	const FormattedEvents = recentEvents.map((event) => ({
+		id: event.id,
+		title: event.title,
+		status: event.event_status,
+		startDate: event.start_date.toISOString(),
+		coverImage: event.cover_image,
+		ticketCount: event._count.tickets,
+	}));
 
-		for (let i = 0; i < days; i++) {
-			const day = new Date(startDate);
-			day.setUTCDate(day.getUTCDate() + i);
-
-			Activity.daily.push({
-				date: day.toISOString().slice(0, 10),
-				count: 0,
-			});
-		}
-
-		for (const ticket of tickets) {
-			const date = ticket.created_at.toISOString().slice(0, 10);
-			const day = Activity.daily.find((item) => item.date === date);
-
-			if (day) day.count++;
-		}
-
-		return Activity;
-	} catch (error) {
-		console.error(error);
-		throw error;
-	}
+	return FormattedEvents;
 }
 
 export {
@@ -467,4 +480,5 @@ export {
 	adminDeleteById,
 	fetchOverview,
 	fetchActivity,
+	fetchEvents,
 };
