@@ -38,8 +38,3 @@ export interface DashboardData {
 	};
 	recentEvents?: RecentEvent[];
 }
-
-export interface DashboardResponse {
-	status: "success";
-	data: DashboardData;
-}
