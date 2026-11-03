@@ -1,5 +1,4 @@
 import { prisma } from "../src/config/prisma.js";
-import { backfillRemainingTickets } from "../src/services/eventService.js";
 
 import bcrypt from "bcrypt";
 
@@ -167,9 +166,6 @@ async function main() {
 		}
 	}
 	console.log(`Seeded ${events.length} events`);
-
-	const backfilled = await backfillRemainingTickets();
-	console.log(`Backfilled remaining tickets for ${backfilled} existing events`);
 
 	console.log("Seeding completed successfully!");
 }

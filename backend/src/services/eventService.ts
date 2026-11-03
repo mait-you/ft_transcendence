@@ -226,42 +226,6 @@ async function unpublishEventRecord(id: string): Promise<Event | null> {
 	}
 }
 
-/**
- * Fill remaining_tickets for events created before inventory tracking existed.
- * Events with a null capacity are unlimited and stay null. Cancelled tickets do
- * not count as sold, and inventory is clamped to zero if capacity was reduced.
- */
-async function backfillRemainingTickets(): Promise<number> {
-	const events = await prisma.events.findMany({
-		where: {
-			event_capacity: { not: null },
-			remaining_tickets: null,
-		},
-		select: {
-			id: true,
-			event_capacity: true,
-		},
-	});
-
-	let count = 0;
-	for (const event of events) {
-		const soldTickets = await prisma.tickets.count({
-			where: {
-				event_id: event.id,
-				status: { not: ticket_status.cancelled },
-			},
-		});
-		await prisma.events.update({
-			where: { id: event.id },
-			data: {
-				remaining_tickets: calculateRemainingTickets(event.event_capacity, soldTickets),
-			},
-		});
-		count++;
-	}
-	return count;
-}
-
 async function autoCompleteEvent(): Promise<number> {
 	const result = await prisma.events.updateMany({
 		where: {
@@ -285,6 +249,5 @@ export {
 	submitEventRecord,
 	publishEventRecord,
 	unpublishEventRecord,
-	backfillRemainingTickets,
 	autoCompleteEvent,
 };
