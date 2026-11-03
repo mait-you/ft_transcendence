@@ -7,6 +7,7 @@ import { useState } from "react";
 import axios from "axios";
 import { useAuth } from "@/hooks";
 import { useNavigate, useLocation } from "react-router-dom";
+// import { useSearchParams } from "react-router-dom";
 import { loginSchema } from "@/validations/authValidation";
 import { z } from "zod";
 import { loginUser, getMe } from "@/services/authService";
@@ -24,10 +25,12 @@ export const Login = () => {
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 	const [fieldErrors, setfieldErrors] = useState<FieldErrors>({});
+	// const [searchParams, setSearchParams] = useSearchParams();
 
 	const navigate = useNavigate();
 	const location = useLocation();
 	const { login } = useAuth();
+	// const errorFromUrl = searchParams.get("error");
 
 	const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
 		e.preventDefault();
@@ -61,6 +64,10 @@ export const Login = () => {
 		}
 	};
 
+	const handleGoogleLogin = () => {
+		window.location.href = `${import.meta.env.VITE_API_URL || ""}/api/auth/google`;
+	};
+
 	return (
 		<div className="max-w-md w-full mx-auto my-12 p-8 bg-bg-default border border-border-default rounded-2xl shadow-sm">
 			<div className="mb-6">
@@ -79,6 +86,11 @@ export const Login = () => {
 						{error}
 					</Alert>
 				)}
+				{/* {errorFromUrl && (
+					<Alert variant="error" title="Google authentication failed">
+						{errorFromUrl}
+					</Alert>
+				)} */}
 				<Field label="Email Address" error={fieldErrors.email} required>
 					<Input
 						type="email"
@@ -146,6 +158,7 @@ export const Login = () => {
 					type="button"
 					variant="outline"
 					className="w-full"
+					onClick={handleGoogleLogin}
 					leftIcon={<FcGoogle size={20} />}
 				>
 					Continue with Google

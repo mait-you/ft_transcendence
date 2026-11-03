@@ -130,10 +130,11 @@ async function findOrCreateGoogleUser(
 async function googleCallback(req: Request, res: Response): Promise<void | Response> {
 	try {
 		if (req.query.error) {
-			return res.status(400).json({
-				status: "error",
-				message: "Google authentication failed",
-			});
+			console.error("Google OAuth error:", req.query.error);
+			const frontendUrl = process.env.FRONTEND_URL || "https://localhost:8443";
+			return res.redirect(
+				`${frontendUrl}/login?error=${encodeURIComponent(req.query.error as string)}`,
+			);
 		}
 
 		const cookieState = req.cookies?.oauth_state;
@@ -158,10 +159,8 @@ async function googleCallback(req: Request, res: Response): Promise<void | Respo
 		const user = await findOrCreateGoogleUser(userInfoData);
 
 		if (!user.is_active) {
-			return res.status(403).json({
-				status: "error",
-				message: "Your account has been deactivated",
-			});
+			const frontendUrl = process.env.FRONTEND_URL || "https://localhost:8443";
+			return res.redirect(`${frontendUrl}/login?error=account_deactivated`);
 		}
 
 		const refreshToken = generateRefreshToken(user.id, true);
@@ -174,21 +173,8 @@ async function googleCallback(req: Request, res: Response): Promise<void | Respo
 			maxAge: 30 * 24 * 60 * 60 * 1000,
 		});
 
-		// just to test google oauth in the backend
-		return res.status(200).json({
-			status: "success",
-			message: "Google login successful",
-			refreshToken,
-			user: {
-				id: user.id,
-				email: user.email,
-				display_name: user.display_name,
-				user_role: user.user_role,
-			},
-		});
-		// real response
-		// const frontendUrl = process.env.FRONTEND_URL || "https://localhost:8443";
-		// return res.redirect(`${frontendUrl}/auth/callback`);
+		const frontendUrl = process.env.FRONTEND_URL || "https://localhost:8443";
+		return res.redirect(`${frontendUrl}/auth/callback`);
 	} catch (err: unknown) {
 		const error = err as HttpError;
 		console.error(error.message);
@@ -197,6 +183,7 @@ async function googleCallback(req: Request, res: Response): Promise<void | Respo
 			status: "error",
 			message: error.message || "Internal server error",
 		});
+		// res.redirect();
 	}
 }
 

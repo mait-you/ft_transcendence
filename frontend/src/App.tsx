@@ -17,6 +17,7 @@ import {
 	DesignSystemPreview,
 	NotFound,
 	Login,
+	OAuthCallback,
 } from "@/pages";
 
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
@@ -71,6 +72,7 @@ const App = () => {
 						<Route path={ROUTES.EVENT_DETAILS} element={<EventDetails />} />
 						<Route path={ROUTES.DESIGN_SYSTEM} element={<DesignSystemPreview />} />
 						<Route path={ROUTES.LOGIN} element={<Login />} />
+						<Route path={ROUTES.AUTH_CALLBACK} element={<OAuthCallback />} />
 						<Route path={ROUTES.ERROR} element={<NotFound />} />
 					</Routes>
 				</MainLayout>
