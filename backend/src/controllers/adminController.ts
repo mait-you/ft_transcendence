@@ -19,6 +19,9 @@ import {
 	adminSuspendEventById,
 	adminRestoreEventById,
 	adminDeleteById,
+	fetchOverview,
+	fetchActivity,
+	fetchEvents,
 } from "../services/adminService.js";
 import { uuidSchema } from "../validations/globalValidation.js";
 import {
@@ -27,6 +30,7 @@ import {
 	statusSchema,
 	EventQuerySchema,
 	rejectEventSchema,
+	rangeSchema,
 } from "../validations/adminValidation.js";
 import type { Request, Response } from "express";
 
@@ -374,6 +378,41 @@ async function adminGetStatus(req: Request, res: Response): Promise<void> {
 	res.status(overallStatus === "unhealthy" ? 503 : 200).json(report);
 }
 
+async function adminDashboard(req: Request, res: Response): Promise<void> {
+	const parsedRange = rangeSchema.safeParse(req.query.range);
+	if (!parsedRange.success) {
+		res.status(400).json({
+			status: "error",
+			message: "invalid Activity range. Use 7d, 30d or 90d",
+		});
+		return;
+	}
+
+	try {
+		const [overview, platformActivity, recentEvents] = await Promise.all([
+			fetchOverview(),
+			fetchActivity(parsedRange.data),
+			fetchEvents(),
+		]);
+
+		res.status(200).json({
+			status: "success",
+			data: {
+				overview,
+				platformActivity,
+				recentEvents,
+			},
+		});
+	} catch (error) {
+		console.error(error);
+
+		res.status(500).json({
+			status: "error",
+			message: "internal server error",
+		});
+	}
+}
+
 export {
 	adminGetUsers,
 	adminGetUser,
@@ -387,4 +426,5 @@ export {
 	adminRestoreEvent,
 	adminDeleteEvent,
 	adminGetStatus,
+	adminDashboard,
 };
