@@ -39,6 +39,42 @@ async function fetchAllEvents(): Promise<EventWithDetails[]> {
 	}));
 }
 
+async function fetchPublicEventById(id: string): Promise<EventWithDetails | null> {
+	const event = await prisma.events.findUnique({
+		where: { id, is_published: true, event_status: "published" },
+		select: {
+			id: true,
+			title: true,
+			event_desc: true,
+			cover_image: true,
+			start_date: true,
+			end_date: true,
+			event_location: true,
+			price: true,
+			is_published: true,
+			event_status: true,
+			organizer_id: true,
+			categories: {
+				select: {
+					categorie_name: true,
+				},
+			},
+			users: {
+				select: {
+					display_name: true,
+					avatar_url: true,
+					email: true,
+				},
+			},
+		},
+	});
+	if (!event) return null;
+	return {
+		...event,
+		price: event.price.toString(),
+	};
+}
+
 async function fetchEventById(id: string): Promise<EventWithDetails | null> {
 	const event = await prisma.events.findUnique({
 		where: { id },
@@ -221,6 +257,7 @@ async function autoCompleteEvent(): Promise<number> {
 
 export {
 	fetchAllEvents,
+	fetchPublicEventById,
 	fetchEventById,
 	createEventRecord,
 	updateEventRecord,

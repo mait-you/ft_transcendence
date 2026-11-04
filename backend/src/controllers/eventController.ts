@@ -1,5 +1,6 @@
 import {
 	fetchAllEvents,
+	fetchPublicEventById,
 	fetchEventById,
 	createEventRecord,
 	updateEventRecord,
@@ -30,7 +31,7 @@ async function getEvent(req: Request, res: Response) {
 		if (!parsed.success) {
 			return res.status(400).json({ status: "error", message: "Invalid event id" });
 		}
-		const event = await fetchEventById(parsed.data);
+		const event = await fetchPublicEventById(parsed.data);
 		if (!event) {
 			return res.status(404).json({ status: "error", message: "Event not found" });
 		}
