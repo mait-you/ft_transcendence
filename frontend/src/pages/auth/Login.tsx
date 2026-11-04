@@ -6,8 +6,7 @@ import { LuEyeOff, LuEye } from "react-icons/lu";
 import { useState } from "react";
 import axios from "axios";
 import { useAuth } from "@/hooks";
-import { useNavigate, useLocation } from "react-router-dom";
-// import { useSearchParams } from "react-router-dom";
+import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
 import { loginSchema } from "@/validations/authValidation";
 import { z } from "zod";
 import { loginUser, getMe } from "@/services/authService";
@@ -15,6 +14,13 @@ import { loginUser, getMe } from "@/services/authService";
 type FieldErrors = {
 	email?: string;
 	password?: string;
+};
+
+const oauthErrorMessages: Record<string, string> = {
+	access_denied: "Google sign-in was canceled. Please try again or use your email and password.",
+	account_deactivated: "Your account has been deactivated. Please contact support.",
+	session_expired: "Your sign-in session expired. Please try again.",
+	server_error: "Something went wrong on our end. Please try again later.",
 };
 
 export const Login = () => {
@@ -25,18 +31,19 @@ export const Login = () => {
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 	const [fieldErrors, setfieldErrors] = useState<FieldErrors>({});
-	// const [searchParams, setSearchParams] = useSearchParams();
+	const [searchParams, setSearchParams] = useSearchParams();
 
 	const navigate = useNavigate();
 	const location = useLocation();
 	const { login } = useAuth();
-	// const errorFromUrl = searchParams.get("error");
+	const errorFromUrl = searchParams.get("error");
 
 	const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
 		e.preventDefault();
 		setLoading(true);
 		setError(null);
 		setfieldErrors({});
+		setSearchParams({});
 		const validationRes = loginSchema.safeParse({ email, password });
 		if (!validationRes.success) {
 			const errors = z.flattenError(validationRes.error).fieldErrors;
@@ -82,15 +89,16 @@ export const Login = () => {
 
 			<form noValidate className="space-y-4" onSubmit={handleSubmit}>
 				{error && (
-					<Alert variant="error" title="Action Failed">
+					<Alert variant="error" title="Sign-in Failed">
 						{error}
 					</Alert>
 				)}
-				{/* {errorFromUrl && (
+				{errorFromUrl && (
 					<Alert variant="error" title="Google authentication failed">
-						{errorFromUrl}
+						{oauthErrorMessages[errorFromUrl] ||
+							"An unexpected error occurred during sign-in. Please try again."}
 					</Alert>
-				)} */}
+				)}
 				<Field label="Email Address" error={fieldErrors.email} required>
 					<Input
 						type="email"

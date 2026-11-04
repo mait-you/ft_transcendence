@@ -29,10 +29,6 @@ interface GoogleUserInfo {
 	error?: string;
 }
 
-interface HttpError extends Error {
-	statusCode?: number;
-}
-
 function googleOAuth(req: Request, res: Response): void {
 	try {
 		const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
@@ -78,9 +74,7 @@ async function exchangeGoogleCode(code: string): Promise<GoogleTokenResponse> {
 	const tokenData = (await response.json()) as GoogleTokenResponse;
 	if (!response.ok || tokenData.error) {
 		console.error("Token exchange failed:", tokenData.error, tokenData.error_description);
-		const err = new Error("Failed to exchange authorization code with Google") as HttpError;
-		err.statusCode = 400;
-		throw err;
+		throw new Error("Failed to exchange authorization code with Google");
 	}
 	return tokenData;
 }
@@ -95,15 +89,11 @@ async function fetchGoogleUserInfo(accessToken: string): Promise<GoogleUserInfo>
 	const userInfoData = (await userInfo.json()) as GoogleUserInfo;
 	if (!userInfo.ok || userInfoData.error) {
 		console.error("UserInfo failed:", userInfoData.error);
-		const err = new Error("Failed to fetch Google profile") as HttpError;
-		err.statusCode = 400;
-		throw err;
+		throw new Error("Failed to fetch Google profile");
 	}
 
 	if (!userInfoData.email || userInfoData.email_verified === false) {
-		const err = new Error("Your Google account email is not verified") as HttpError;
-		err.statusCode = 400;
-		throw err;
+		throw new Error("Your Google account email is not verified");
 	}
 	return userInfoData;
 }
@@ -128,10 +118,10 @@ async function findOrCreateGoogleUser(
 }
 
 async function googleCallback(req: Request, res: Response): Promise<void | Response> {
+	const frontendUrl = process.env.FRONTEND_URL || "https://localhost:8443";
 	try {
 		if (req.query.error) {
 			console.error("Google OAuth error:", req.query.error);
-			const frontendUrl = process.env.FRONTEND_URL || "https://localhost:8443";
 			return res.redirect(
 				`${frontendUrl}/login?error=${encodeURIComponent(req.query.error as string)}`,
 			);
@@ -140,16 +130,10 @@ async function googleCallback(req: Request, res: Response): Promise<void | Respo
 		const cookieState = req.cookies?.oauth_state;
 		const { state, code } = req.query as { state?: string; code?: string };
 		if (!state || !cookieState || state !== cookieState) {
-			return res.status(403).json({
-				status: "error",
-				message: "CSRF attack or expired session",
-			});
+			return res.redirect(`${frontendUrl}/login?error=session_expired`);
 		}
 		if (!code) {
-			return res.status(400).json({
-				status: "error",
-				message: "Missing authorization code",
-			});
+			return res.redirect(`${frontendUrl}/login?error=missing_authorization_code`);
 		}
 
 		res.clearCookie("oauth_state", { path: "/api/auth" });
@@ -159,7 +143,6 @@ async function googleCallback(req: Request, res: Response): Promise<void | Respo
 		const user = await findOrCreateGoogleUser(userInfoData);
 
 		if (!user.is_active) {
-			const frontendUrl = process.env.FRONTEND_URL || "https://localhost:8443";
 			return res.redirect(`${frontendUrl}/login?error=account_deactivated`);
 		}
 
@@ -172,18 +155,12 @@ async function googleCallback(req: Request, res: Response): Promise<void | Respo
 			path: "/api/auth",
 			maxAge: 30 * 24 * 60 * 60 * 1000,
 		});
-
-		const frontendUrl = process.env.FRONTEND_URL || "https://localhost:8443";
 		return res.redirect(`${frontendUrl}/auth/callback`);
 	} catch (err: unknown) {
-		const error = err as HttpError;
-		console.error(error.message);
-		const statusCode = error.statusCode || 500;
-		return res.status(statusCode).json({
-			status: "error",
-			message: error.message || "Internal server error",
-		});
-		// res.redirect();
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		return res.redirect(`${frontendUrl}/login?error=server_error`);
 	}
 }
 
