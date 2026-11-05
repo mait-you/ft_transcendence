@@ -7,12 +7,23 @@ export interface LoginCredentials {
 	rememberMe?: boolean;
 }
 
+export interface RegisterCredentials {
+	displayName: string;
+	email: string;
+	password: string;
+}
+
 export interface AuthResponse {
 	accessToken: string;
 }
 
 export const loginUser = async (credentials: LoginCredentials): Promise<AuthResponse> => {
 	const response = await api.post<AuthResponse>("/api/auth/login", credentials);
+	return response.data;
+};
+
+export const registerUser = async (credentials: RegisterCredentials): Promise<AuthResponse> => {
+	const response = await api.post<AuthResponse>("/api/auth/register", credentials);
 	return response.data;
 };
 
