@@ -24,7 +24,6 @@ export const Register = () => {
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
 	const [confirmPassword, setConfirmPassword] = useState("");
-	const [agree, setAgree] = useState(false);
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 	const [fieldErrors, setfieldErrors] = useState<FieldErrors>({});
@@ -51,11 +50,6 @@ export const Register = () => {
 				password: errors.password?.[0],
 				confirmPassword: errors.confirmPassword?.[0],
 			});
-			setLoading(false);
-			return;
-		}
-		if (!agree) {
-			setError("You must agree to Eventra's Terms and Privacy Policy.");
 			setLoading(false);
 			return;
 		}
@@ -161,19 +155,6 @@ export const Register = () => {
 					/>
 				</Field>
 
-				<div className="text-xs pt-1">
-					<label className="flex items-center gap-2 cursor-pointer select-none text-text-secondary">
-						<input
-							type="checkbox"
-							name="remember"
-							className="rounded border-border-default text-text-primary focus:ring-primary-500 cursor-pointer"
-							checked={agree}
-							onChange={(e) => setAgree(e.target.checked)}
-						/>
-						<span>I agree to Eventra's Terms and Privacy Policy.</span>
-					</label>
-				</div>
-
 				<Button type="submit" loading={loading} className="w-full">
 					{loading ? "Create Account..." : "Create Account"}
 				</Button>
@@ -196,6 +177,17 @@ export const Register = () => {
 				>
 					Continue with Google
 				</Button>
+				<p className="text-xs text-center text-text-secondary">
+					By creating an account, you agree to{" "}
+					<a href="#" className="underline hover:text-text-primary">
+						Terms
+					</a>{" "}
+					and{" "}
+					<a href="#" className="underline hover:text-text-primary">
+						Privacy Policy
+					</a>
+					.
+				</p>
 			</div>
 
 			<p className="mt-6 text-center text-sm text-text-secondary">
