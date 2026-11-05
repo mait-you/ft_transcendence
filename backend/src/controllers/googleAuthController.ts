@@ -24,7 +24,7 @@ interface GoogleUserInfo {
 	sub: string;
 	email: string;
 	email_verified: boolean;
-	name: string;
+	name?: string;
 	picture?: string;
 	error?: string;
 }
@@ -107,7 +107,8 @@ async function findOrCreateGoogleUser(
 		user = await findUserByEmail(email);
 	}
 	if (!user) {
-		const newUser = await createUser(email, null, name, sub);
+		const displayName = name?.trim() || email.split("@")[0];
+		const newUser = await createUser(email, null, displayName, sub);
 		if (picture) {
 			user = await updateAvatar(picture, newUser.id);
 		} else {
@@ -136,7 +137,12 @@ async function googleCallback(req: Request, res: Response): Promise<void | Respo
 			return res.redirect(`${frontendUrl}/login?error=missing_authorization_code`);
 		}
 
-		res.clearCookie("oauth_state", { path: "/api/auth" });
+		res.clearCookie("oauth_state", {
+			httpOnly: true,
+			secure: process.env.NODE_ENV === "production",
+			sameSite: "lax",
+			path: "/api/auth",
+		});
 
 		const tokenData = await exchangeGoogleCode(code);
 		const userInfoData = await fetchGoogleUserInfo(tokenData.access_token);
