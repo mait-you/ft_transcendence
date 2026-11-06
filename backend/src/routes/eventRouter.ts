@@ -1,5 +1,5 @@
 import express from "express";
-import { authenticateUser } from "../middleware/authMiddleware.js";
+import { authenticateUser, optionalAuthenticateUser } from "../middleware/authMiddleware.js";
 import { authorizeRoles } from "../middleware/authorizeRoles.js";
 import {
 	getEvents,
@@ -15,7 +15,7 @@ import {
 const router = express.Router();
 
 router.get("/", getEvents);
-router.get("/:id", getEvent);
+router.get("/:id", optionalAuthenticateUser, getEvent);
 router.post("/", authenticateUser, authorizeRoles("ORGANIZER", "ADMIN"), createEvent);
 router.put("/:id", authenticateUser, authorizeRoles("ORGANIZER", "ADMIN"), updateEvent);
 router.delete("/:id", authenticateUser, authorizeRoles("ORGANIZER", "ADMIN"), deleteEvent);

@@ -30,4 +30,25 @@ async function authenticateUser(
 	}
 }
 
-export { authenticateUser };
+async function optionalAuthenticateUser(
+	req: Request,
+	res: Response,
+	next: NextFunction,
+): Promise<void> {
+	const authHeader = req.headers["authorization"];
+	if (authHeader && authHeader.startsWith("Bearer ")) {
+		const token = authHeader.split(" ")[1];
+		try {
+			const payload = verifyAccessToken(token);
+			const user = await checkUserById(payload.id);
+			if (user && user.is_active) {
+				req.user = payload;
+			}
+		} catch {
+			// Ignore invalid or expired token
+		}
+	}
+	next();
+}
+
+export { authenticateUser, optionalAuthenticateUser };

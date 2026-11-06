@@ -12,7 +12,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 	const login = (u: MeUser, token: string) => {
 		setUser(u);
 		setAccessToken(token);
-		localStorage.setItem("is_logged_in", "true");
 	};
 
 	const logout = async () => {
@@ -23,7 +22,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 		} finally {
 			setUser(null);
 			setAccessToken(null);
-			localStorage.removeItem("is_logged_in");
 		}
 	};
 

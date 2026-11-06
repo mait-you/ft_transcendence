@@ -6,6 +6,7 @@ export const ROUTES = {
 	ADMIN_DASHBOARD: "/admin-dashboard",
 	LOGIN: "/login",
 	SIGNUP: "/signup",
+	AUTH_CALLBACK: "/auth/callback",
 	CREATE_EVENT: "/create-event",
 	HELP: "/help",
 	CONTACT: "/contact",

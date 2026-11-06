@@ -1,12 +1,13 @@
-import jwt from "jsonwebtoken";
+import jwt, { type SignOptions } from "jsonwebtoken";
 import type { UserRole, AccessTokenPayload, RefreshTokenPayload } from "../types/auth.types.js";
 
 const generateAccessToken = (id: string, role: UserRole): string => {
 	return jwt.sign({ id, role }, process.env.ACCESS_TOKEN_SECRET as string, { expiresIn: "30m" });
 };
 
-const generateRefreshToken = (id: string): string => {
-	return jwt.sign({ id }, process.env.REFRESH_TOKEN_SECRET as string, { expiresIn: "7d" });
+const generateRefreshToken = (id: string, rememberMe: boolean = false): string => {
+	const expiresIn: SignOptions["expiresIn"] = rememberMe ? "30d" : "24h";
+	return jwt.sign({ id }, process.env.REFRESH_TOKEN_SECRET as string, { expiresIn });
 };
 
 const verifyRefreshToken = (token: string): RefreshTokenPayload => {

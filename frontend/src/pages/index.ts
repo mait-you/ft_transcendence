@@ -8,3 +8,4 @@ export * from "./events/EventDetails";
 export * from "./internal-tools/DesignSystemPreview";
 export * from "./errors/NotFound";
 export * from "./auth/Login";
+export * from "./auth/OAuthCallback";

@@ -24,13 +24,9 @@ interface GoogleUserInfo {
 	sub: string;
 	email: string;
 	email_verified: boolean;
-	name: string;
+	name?: string;
 	picture?: string;
 	error?: string;
-}
-
-interface HttpError extends Error {
-	statusCode?: number;
 }
 
 function googleOAuth(req: Request, res: Response): void {
@@ -78,9 +74,7 @@ async function exchangeGoogleCode(code: string): Promise<GoogleTokenResponse> {
 	const tokenData = (await response.json()) as GoogleTokenResponse;
 	if (!response.ok || tokenData.error) {
 		console.error("Token exchange failed:", tokenData.error, tokenData.error_description);
-		const err = new Error("Failed to exchange authorization code with Google") as HttpError;
-		err.statusCode = 400;
-		throw err;
+		throw new Error("Failed to exchange authorization code with Google");
 	}
 	return tokenData;
 }
@@ -95,15 +89,11 @@ async function fetchGoogleUserInfo(accessToken: string): Promise<GoogleUserInfo>
 	const userInfoData = (await userInfo.json()) as GoogleUserInfo;
 	if (!userInfo.ok || userInfoData.error) {
 		console.error("UserInfo failed:", userInfoData.error);
-		const err = new Error("Failed to fetch Google profile") as HttpError;
-		err.statusCode = 400;
-		throw err;
+		throw new Error("Failed to fetch Google profile");
 	}
 
 	if (!userInfoData.email || userInfoData.email_verified === false) {
-		const err = new Error("Your Google account email is not verified") as HttpError;
-		err.statusCode = 400;
-		throw err;
+		throw new Error("Your Google account email is not verified");
 	}
 	return userInfoData;
 }
@@ -117,7 +107,8 @@ async function findOrCreateGoogleUser(
 		user = await findUserByEmail(email);
 	}
 	if (!user) {
-		const newUser = await createUser(email, null, name, sub);
+		const displayName = name?.trim() || email.split("@")[0];
+		const newUser = await createUser(email, null, displayName, sub);
 		if (picture) {
 			user = await updateAvatar(picture, newUser.id);
 		} else {
@@ -128,75 +119,54 @@ async function findOrCreateGoogleUser(
 }
 
 async function googleCallback(req: Request, res: Response): Promise<void | Response> {
+	const frontendUrl = process.env.FRONTEND_URL || "https://localhost:8443";
 	try {
 		if (req.query.error) {
-			return res.status(400).json({
-				status: "error",
-				message: "Google authentication failed",
-			});
+			console.error("Google OAuth error:", req.query.error);
+			return res.redirect(
+				`${frontendUrl}/login?error=${encodeURIComponent(req.query.error as string)}`,
+			);
 		}
 
 		const cookieState = req.cookies?.oauth_state;
 		const { state, code } = req.query as { state?: string; code?: string };
 		if (!state || !cookieState || state !== cookieState) {
-			return res.status(403).json({
-				status: "error",
-				message: "CSRF attack or expired session",
-			});
+			return res.redirect(`${frontendUrl}/login?error=session_expired`);
 		}
 		if (!code) {
-			return res.status(400).json({
-				status: "error",
-				message: "Missing authorization code",
-			});
+			return res.redirect(`${frontendUrl}/login?error=missing_authorization_code`);
 		}
 
-		res.clearCookie("oauth_state", { path: "/api/auth" });
+		res.clearCookie("oauth_state", {
+			httpOnly: true,
+			secure: process.env.NODE_ENV === "production",
+			sameSite: "lax",
+			path: "/api/auth",
+		});
 
 		const tokenData = await exchangeGoogleCode(code);
 		const userInfoData = await fetchGoogleUserInfo(tokenData.access_token);
 		const user = await findOrCreateGoogleUser(userInfoData);
 
 		if (!user.is_active) {
-			return res.status(403).json({
-				status: "error",
-				message: "Your account has been deactivated",
-			});
+			return res.redirect(`${frontendUrl}/login?error=account_deactivated`);
 		}
 
-		const refreshToken = generateRefreshToken(user.id);
+		const refreshToken = generateRefreshToken(user.id, true);
 		await updateRefreshToken(refreshToken, user.id);
 		res.cookie("refreshToken", refreshToken, {
 			httpOnly: true,
 			secure: process.env.NODE_ENV === "production",
 			sameSite: "lax",
 			path: "/api/auth",
-			maxAge: 7 * 24 * 60 * 60 * 1000,
+			maxAge: 30 * 24 * 60 * 60 * 1000,
 		});
-
-		// just to test google oauth in the backend
-		return res.status(200).json({
-			status: "success",
-			message: "Google login successful",
-			refreshToken,
-			user: {
-				id: user.id,
-				email: user.email,
-				display_name: user.display_name,
-				user_role: user.user_role,
-			},
-		});
-		// real response
-		// const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
-		// return res.redirect(`${frontendUrl}/auth/callback`);
+		return res.redirect(`${frontendUrl}/auth/callback`);
 	} catch (err: unknown) {
-		const error = err as HttpError;
-		console.error(error.message);
-		const statusCode = error.statusCode || 500;
-		return res.status(statusCode).json({
-			status: "error",
-			message: error.message || "Internal server error",
-		});
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		return res.redirect(`${frontendUrl}/login?error=server_error`);
 	}
 }
 

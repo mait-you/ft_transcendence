@@ -6,7 +6,7 @@ import { LuEyeOff, LuEye } from "react-icons/lu";
 import { useState } from "react";
 import axios from "axios";
 import { useAuth } from "@/hooks";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
 import { loginSchema } from "@/validations/authValidation";
 import { z } from "zod";
 import { loginUser, getMe } from "@/services/authService";
@@ -16,23 +16,34 @@ type FieldErrors = {
 	password?: string;
 };
 
+const oauthErrorMessages: Record<string, string> = {
+	access_denied: "Google sign-in was canceled. Please try again or use your email and password.",
+	account_deactivated: "Your account has been deactivated. Please contact support.",
+	session_expired: "Your sign-in session expired. Please try again.",
+	server_error: "Something went wrong on our end. Please try again later.",
+};
+
 export const Login = () => {
 	const [showPassword, setShowPassword] = useState(false);
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
+	const [rememberMe, setRememberMe] = useState(false);
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 	const [fieldErrors, setfieldErrors] = useState<FieldErrors>({});
+	const [searchParams, setSearchParams] = useSearchParams();
 
 	const navigate = useNavigate();
 	const location = useLocation();
 	const { login } = useAuth();
+	const errorFromUrl = searchParams.get("error");
 
 	const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
 		e.preventDefault();
 		setLoading(true);
 		setError(null);
 		setfieldErrors({});
+		setSearchParams({});
 		const validationRes = loginSchema.safeParse({ email, password });
 		if (!validationRes.success) {
 			const errors = z.flattenError(validationRes.error).fieldErrors;
@@ -44,7 +55,7 @@ export const Login = () => {
 			return;
 		}
 		try {
-			const { accessToken } = await loginUser({ email, password });
+			const { accessToken } = await loginUser({ email, password, rememberMe });
 			const user = await getMe(accessToken);
 			login(user, accessToken);
 			const destination = location.state?.from?.pathname || ROUTES.HOME;
@@ -58,6 +69,10 @@ export const Login = () => {
 		} finally {
 			setLoading(false);
 		}
+	};
+
+	const handleGoogleLogin = () => {
+		window.location.href = `${import.meta.env.VITE_API_URL || ""}/api/auth/google`;
 	};
 
 	return (
@@ -74,8 +89,14 @@ export const Login = () => {
 
 			<form noValidate className="space-y-4" onSubmit={handleSubmit}>
 				{error && (
-					<Alert variant="error" title="Action Failed">
+					<Alert variant="error" title="Sign-in Failed">
 						{error}
+					</Alert>
+				)}
+				{errorFromUrl && (
+					<Alert variant="error" title="Google authentication failed">
+						{oauthErrorMessages[errorFromUrl] ||
+							"An unexpected error occurred during sign-in. Please try again."}
 					</Alert>
 				)}
 				<Field label="Email Address" error={fieldErrors.email} required>
@@ -115,6 +136,8 @@ export const Login = () => {
 							type="checkbox"
 							name="remember"
 							className="rounded border-border-default text-text-primary focus:ring-primary-500 cursor-pointer"
+							checked={rememberMe}
+							onChange={(e) => setRememberMe(e.target.checked)}
 						/>
 						<span>Remember me</span>
 					</label>
@@ -143,6 +166,7 @@ export const Login = () => {
 					type="button"
 					variant="outline"
 					className="w-full"
+					onClick={handleGoogleLogin}
 					leftIcon={<FcGoogle size={20} />}
 				>
 					Continue with Google
