@@ -23,6 +23,8 @@ import {
 
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 
+import { GuestRoute } from "@/components/auth/GuestRoute";
+
 const App = () => {
 	return (
 		<BrowserRouter>
@@ -72,8 +74,22 @@ const App = () => {
 						/>
 						<Route path={ROUTES.EVENT_DETAILS} element={<EventDetails />} />
 						<Route path={ROUTES.DESIGN_SYSTEM} element={<DesignSystemPreview />} />
-						<Route path={ROUTES.LOGIN} element={<Login />} />
-						<Route path={ROUTES.SIGNUP} element={<Register />} />
+						<Route
+							path={ROUTES.LOGIN}
+							element={
+								<GuestRoute>
+									<Login />
+								</GuestRoute>
+							}
+						/>
+						<Route
+							path={ROUTES.SIGNUP}
+							element={
+								<GuestRoute>
+									<Register />
+								</GuestRoute>
+							}
+						/>
 						<Route path={ROUTES.AUTH_CALLBACK} element={<OAuthCallback />} />
 						<Route path={ROUTES.ERROR} element={<NotFound />} />
 					</Routes>
