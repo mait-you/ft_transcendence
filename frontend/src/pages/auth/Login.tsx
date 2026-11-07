@@ -20,6 +20,7 @@ const oauthErrorMessages: Record<string, string> = {
 	access_denied: "Google sign-in was canceled. Please try again or use your email and password.",
 	account_deactivated: "Your account has been deactivated. Please contact support.",
 	session_expired: "Your sign-in session expired. Please try again.",
+	missing_authorization_code: "Could not verify your Google account. Please try again.",
 	server_error: "Something went wrong on our end. Please try again later.",
 };
 
@@ -55,7 +56,11 @@ export const Login = () => {
 			return;
 		}
 		try {
-			const { accessToken } = await loginUser({ email, password, rememberMe });
+			const { accessToken } = await loginUser({
+				email: validationRes.data.email,
+				password: validationRes.data.password,
+				rememberMe,
+			});
 			const user = await getMe(accessToken);
 			login(user, accessToken);
 			const destination = location.state?.from?.pathname || ROUTES.HOME;

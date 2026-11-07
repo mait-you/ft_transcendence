@@ -54,7 +54,11 @@ export const Register = () => {
 			return;
 		}
 		try {
-			await registerUser({ displayName, email, password });
+			await registerUser({
+				displayName: validationRes.data.displayName,
+				email: validationRes.data.email,
+				password: validationRes.data.password,
+			});
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
 				setError(
@@ -68,7 +72,10 @@ export const Register = () => {
 			return;
 		}
 		try {
-			const { accessToken } = await loginUser({ email, password });
+			const { accessToken } = await loginUser({
+				email: validationRes.data.email,
+				password: validationRes.data.password,
+			});
 			const user = await getMe(accessToken);
 			login(user, accessToken);
 			navigate(ROUTES.HOME, { replace: true });
@@ -133,7 +140,7 @@ export const Register = () => {
 					/>
 				</Field>
 
-				{/* Passowrd */}
+				{/* password */}
 				<Field label="Password" error={fieldErrors.password} required>
 					<Input
 						name="password"
@@ -157,7 +164,7 @@ export const Register = () => {
 					/>
 				</Field>
 
-				{/* Confirm Passowrd */}
+				{/* Confirm password */}
 				<Field label="Confirm password" error={fieldErrors.confirmPassword} required>
 					<Input
 						name="confirmPassword"

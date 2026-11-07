@@ -9,6 +9,7 @@ import {
 import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from "../utils/jwt.js";
 import { registerSchema, loginSchema } from "../validations/authValidation.js";
 import type { Request, Response } from "express";
+import { Prisma } from "@prisma/client";
 
 async function registerUser(req: Request, res: Response) {
 	try {
@@ -30,6 +31,12 @@ async function registerUser(req: Request, res: Response) {
 		const newUser = await createUser(email, hashedPassword, displayName, null);
 		res.status(201).json({ status: "success", data: newUser });
 	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
+			return res
+				.status(409)
+				.json({ status: "error", message: "Email is already registered" });
+		}
+
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
