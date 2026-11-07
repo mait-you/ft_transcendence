@@ -106,7 +106,9 @@ export const Login = () => {
 				)}
 				<Field label="Email Address" error={fieldErrors.email} required>
 					<Input
+						name="email"
 						type="email"
+						autoComplete="email"
 						placeholder="you@example.com"
 						value={email}
 						onChange={(e) => {
@@ -117,6 +119,7 @@ export const Login = () => {
 
 				<Field label="Password" error={fieldErrors.password} required>
 					<Input
+						name="password"
 						rightIcon={
 							<button
 								type="button"
@@ -128,6 +131,7 @@ export const Login = () => {
 							</button>
 						}
 						type={showPassword ? "text" : "password"}
+						autoComplete="current-password"
 						placeholder="•••••••••"
 						value={password}
 						onChange={(e) => {

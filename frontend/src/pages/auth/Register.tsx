@@ -108,7 +108,9 @@ export const Register = () => {
 				{/* Name */}
 				<Field label="Name" error={fieldErrors.name} required>
 					<Input
+						name="displayName"
 						type="text"
+						autoComplete="name"
 						placeholder="your name"
 						value={displayName}
 						onChange={(e) => {
@@ -120,7 +122,9 @@ export const Register = () => {
 				{/* email */}
 				<Field label="Email Address" error={fieldErrors.email} required>
 					<Input
+						name="email"
 						type="email"
+						autoComplete="email"
 						placeholder="you@example.com"
 						value={email}
 						onChange={(e) => {
@@ -132,6 +136,7 @@ export const Register = () => {
 				{/* Passowrd */}
 				<Field label="Password" error={fieldErrors.password} required>
 					<Input
+						name="password"
 						rightIcon={
 							<button
 								type="button"
@@ -143,6 +148,7 @@ export const Register = () => {
 							</button>
 						}
 						type={showPassword ? "text" : "password"}
+						autoComplete="new-password"
 						placeholder="At least 6 characters"
 						value={password}
 						onChange={(e) => {
@@ -154,7 +160,9 @@ export const Register = () => {
 				{/* Confirm Passowrd */}
 				<Field label="Confirm password" error={fieldErrors.confirmPassword} required>
 					<Input
+						name="confirmPassword"
 						type="password"
+						autoComplete="new-password"
 						placeholder="Reapeat your password"
 						value={confirmPassword}
 						onChange={(e) => {
