@@ -118,7 +118,7 @@ export const Register = () => {
 						name="displayName"
 						type="text"
 						autoComplete="name"
-						placeholder="your name"
+						placeholder="Your name"
 						value={displayName}
 						onChange={(e) => {
 							setDisplayName(e.target.value);
@@ -170,7 +170,7 @@ export const Register = () => {
 						name="confirmPassword"
 						type="password"
 						autoComplete="new-password"
-						placeholder="Reapeat your password"
+						placeholder="Repeat your password"
 						value={confirmPassword}
 						onChange={(e) => {
 							setConfirmPassword(e.target.value);

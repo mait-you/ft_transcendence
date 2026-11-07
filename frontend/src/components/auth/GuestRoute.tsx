@@ -6,7 +6,7 @@ import { ROUTES } from "@/constants";
 export const GuestRoute = ({ children }: { children: ReactNode }) => {
 	const { isAuthenticated, isLoading } = useAuth();
 	if (isLoading) {
-		return null;
+		return <div className="p-8 text-center text-text-secondary">Loading...</div>;
 	}
 	if (isAuthenticated) {
 		return <Navigate to={ROUTES.HOME} replace />;
