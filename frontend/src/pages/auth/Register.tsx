@@ -137,6 +137,7 @@ export const Register = () => {
 								type="button"
 								onClick={() => setShowPassword(!showPassword)}
 								className="text-md text-text-secondary hover:text-text-primary cursor-pointer"
+								aria-label={showPassword ? "Hide password" : "Show password"}
 							>
 								{showPassword ? <LuEyeOff /> : <LuEye />}
 							</button>
