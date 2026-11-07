@@ -1,5 +1,5 @@
 import api from "./api";
-import type { MeUser, ApiSuccessResponse } from "@/types";
+import type { MeUser, NewUser, ApiSuccessResponse } from "@/types";
 
 export interface LoginCredentials {
 	email: string;
@@ -13,6 +13,8 @@ export interface RegisterCredentials {
 	password: string;
 }
 
+type registerResponse = ApiSuccessResponse<NewUser>;
+
 export interface AuthResponse {
 	accessToken: string;
 }
@@ -22,8 +24,8 @@ export const loginUser = async (credentials: LoginCredentials): Promise<AuthResp
 	return response.data;
 };
 
-export const registerUser = async (credentials: RegisterCredentials): Promise<AuthResponse> => {
-	const response = await api.post<AuthResponse>("/api/auth/register", credentials);
+export const registerUser = async (credentials: RegisterCredentials): Promise<registerResponse> => {
+	const response = await api.post<registerResponse>("/api/auth/register", credentials);
 	return response.data;
 };
 

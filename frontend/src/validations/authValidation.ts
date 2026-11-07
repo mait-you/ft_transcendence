@@ -20,8 +20,8 @@ export const registerSchema = z
 			.string()
 			.trim()
 			.min(1, "Name is required")
-			.min(2, "name must be at least 2 charcters")
-			.max(30, "Name is too long (max 30 characters"),
+			.min(2, "Name must be at least 2 characters")
+			.max(30, "Name is too long (max 30 characters)"),
 		email: z
 			.string()
 			.trim()
@@ -32,7 +32,7 @@ export const registerSchema = z
 			.string()
 			.min(1, "Password is required")
 			.min(6, "Password must be at least 6 characters")
-			.max(100, "Password is too long (max 100 characters"),
+			.max(100, "Password is too long (max 100 characters)"),
 		confirmPassword: z.string().min(1, "Please confirm your password"),
 	})
 	.refine((data) => data.password === data.confirmPassword, {

@@ -88,6 +88,11 @@ export const Login = () => {
 			</div>
 
 			<form noValidate className="space-y-4" onSubmit={handleSubmit}>
+				{searchParams.get("registered") === "true" && (
+					<Alert variant="success" title="Account created successfully!">
+						Please log in with your email and password.
+					</Alert>
+				)}
 				{error && (
 					<Alert variant="error" title="Sign-in Failed">
 						{error}

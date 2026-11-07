@@ -11,5 +11,5 @@ export const GuestRoute = ({ children }: { children: ReactNode }) => {
 	if (isAuthenticated) {
 		return <Navigate to={ROUTES.HOME} replace />;
 	}
-	return <>${children}</>;
+	return <>{children}</>;
 };

@@ -55,10 +55,6 @@ export const Register = () => {
 		}
 		try {
 			await registerUser({ displayName, email, password });
-			const { accessToken } = await loginUser({ email, password });
-			const user = await getMe(accessToken);
-			login(user, accessToken);
-			navigate(ROUTES.HOME, { replace: true });
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
 				setError(
@@ -68,6 +64,17 @@ export const Register = () => {
 			} else {
 				setError("Failed to create account. Please try again.");
 			}
+			setLoading(false);
+			return;
+		}
+		try {
+			const { accessToken } = await loginUser({ email, password });
+			const user = await getMe(accessToken);
+			login(user, accessToken);
+			navigate(ROUTES.HOME, { replace: true });
+		} catch (err) {
+			console.error("Auto-login failed after registration:", err);
+			navigate(`${ROUTES.LOGIN}?registered=true`, { replace: true });
 		} finally {
 			setLoading(false);
 		}
@@ -179,13 +186,13 @@ export const Register = () => {
 				</Button>
 				<p className="text-xs text-center text-text-secondary">
 					By creating an account, you agree to{" "}
-					<a href="#" className="underline hover:text-text-primary">
+					<Link to={ROUTES.TERMS} className="underline hover:text-text-primary">
 						Terms
-					</a>{" "}
+					</Link>{" "}
 					and{" "}
-					<a href="#" className="underline hover:text-text-primary">
+					<Link to={ROUTES.PRIVACY} className="underline hover:text-text-primary">
 						Privacy Policy
-					</a>
+					</Link>
 					.
 				</p>
 			</div>

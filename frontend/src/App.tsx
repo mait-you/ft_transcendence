@@ -19,6 +19,8 @@ import {
 	Login,
 	Register,
 	OAuthCallback,
+	Terms,
+	Privacy,
 } from "@/pages";
 
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
@@ -91,6 +93,8 @@ const App = () => {
 							}
 						/>
 						<Route path={ROUTES.AUTH_CALLBACK} element={<OAuthCallback />} />
+						<Route path={ROUTES.TERMS} element={<Terms />} />
+						<Route path={ROUTES.PRIVACY} element={<Privacy />} />
 						<Route path={ROUTES.ERROR} element={<NotFound />} />
 					</Routes>
 				</MainLayout>
