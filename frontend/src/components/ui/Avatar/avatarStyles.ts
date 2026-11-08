@@ -1,17 +1,34 @@
-const variants = {
-	primary: "bg-bg-primary-subdued text-text-primary border-border-primary/30",
-	secondary: "bg-bg-default text-text-secondary border-border-default",
-};
+import { avatarVariants, tv, type VariantProps } from "@heroui/styles";
 
-const sizes = {
-	sm: "size-8 text-xs",
-	md: "size-10 text-sm",
-	lg: "size-12 text-base",
-	xl: "size-16 text-lg",
-};
+export const avatarStyles = tv({
+	extend: avatarVariants,
 
-type AvatarVariant = keyof typeof variants;
-type AvatarSize = keyof typeof sizes;
+	variants: {
+		variant: {
+			primary: { fallback: "bg-primary text-on-bold" },
+			secondary: { fallback: "bg-surface-sunken text-primary" },
+			tertiary: { fallback: avatarVariants.variants.variant.default },
+		},
+		size: {
+			xl: { base: "size-16" },
+		},
+		radius: {
+			sm: { base: "rounded-sm" },
+			md: { base: "rounded-md" },
+			lg: { base: "rounded-lg" },
+			full: { base: "rounded-full" },
+		},
+	},
 
-export type { AvatarVariant, AvatarSize };
-export { variants, sizes };
+	defaultVariants: {
+		variant: "primary",
+		size: "md",
+		radius: "full",
+	},
+});
+
+type AvatarStyleProps = VariantProps<typeof avatarStyles>;
+
+export type AvatarVariant = Exclude<NonNullable<AvatarStyleProps["variant"]>, "default" | "soft">;
+export type AvatarSize = NonNullable<AvatarStyleProps["size"]>;
+export type AvatarRadius = NonNullable<AvatarStyleProps["radius"]>;

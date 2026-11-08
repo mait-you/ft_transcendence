@@ -5,7 +5,7 @@ A HeroUI Button wrapper with design system styles. [HeroUI Button documentation]
 ## Usage
 
 ```tsx
-import Button from "./Button";
+import { Button } from "@/components/ui";
 import { LuSearch } from "react-icons/lu";
 
 <Button variant="outline" size="sm" radius="full" isIconOnly onClick={handleSearch}>

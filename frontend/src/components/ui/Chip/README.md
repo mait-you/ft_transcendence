@@ -5,7 +5,7 @@ A HeroUI Chip wrapper with design system styles for labels, statuses, and catego
 ## Usage
 
 ```tsx
-import Chip from "./Chip";
+import { Chip } from "@/components/ui";
 import { LuCircleCheck } from "react-icons/lu";
 
 <Chip color="success" variant="outline" size="sm" radius="full">

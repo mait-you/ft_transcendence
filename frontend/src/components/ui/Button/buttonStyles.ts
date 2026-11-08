@@ -7,7 +7,7 @@ export const buttonStyles = tv({
 
 	variants: {
 		variant: {
-			outline: "border-primary",
+			outline: "border border-primary",
 			tertiary: "text-default",
 		},
 		size: {
