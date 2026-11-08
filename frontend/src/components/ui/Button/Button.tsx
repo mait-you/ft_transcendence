@@ -13,10 +13,10 @@ interface ButtonProps extends Omit<HeroButtonProps, "variant" | "className" | "s
 	className?: string;
 }
 
-export const Button = ({ variant, size, radius, isIconOnly, className, ...props }: ButtonProps) => {
-	const style = buttonStyles({ variant, size, radius, isIconOnly, className });
+export const Button = ({ variant, size, radius, className, ...props }: ButtonProps) => {
+	const style = buttonStyles({ variant, size, radius, className });
 
-	return <HeroButton {...props} isIconOnly={isIconOnly} className={style} />;
+	return <HeroButton className={style} {...props} />;
 };
 
 export default Button;
