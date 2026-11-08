@@ -25,11 +25,6 @@ import { LuSearch } from "react-icons/lu";
 | `isDisabled` | Disables the button                                                             | `false`   |
 | `isPending`  | Blocks activation while an action is loading                                    | `false`   |
 | `type`       | `button`, `submit`, `reset`                                                     | `button`  |
-| `onPress`    | HeroUI’s recommended activation handler                                         | —         |
-| `onClick`    | React Aria’s compatibility alias for `onPress`                                  | —         |
-| `children`   | Text, icons, or a function that renders content based on button state           | —         |
-| `className`  | Extra CSS classes                                                               | —         |
-| `aria-label` | Accessible name for an icon-only button                                         | —         |
 | `render`     | Custom rendering function for the root element                                  | —         |
 
 `outline` uses the primary border color. `tertiary` uses the default text color.

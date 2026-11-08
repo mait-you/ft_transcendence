@@ -1,22 +1,23 @@
 import { Button as HeroButton, type ButtonProps as HeroButtonProps } from "@heroui/react";
-import {
-	buttonStyles,
-	type ButtonVariant,
-	type ButtonSize,
-	type ButtonRadius,
-} from "./buttonStyles";
+import { buttonStyles, type ButtonVariant, type ButtonRadius } from "./buttonStyles";
 
-interface ButtonProps extends Omit<HeroButtonProps, "variant" | "className" | "size"> {
+interface ButtonProps extends Omit<HeroButtonProps, "variant" | "className"> {
 	variant?: ButtonVariant;
-	size?: ButtonSize;
 	radius?: ButtonRadius;
 	className?: string;
 }
 
-export const Button = ({ variant, size, radius, className, ...props }: ButtonProps) => {
-	const style = buttonStyles({ variant, size, radius, className });
+export const Button = ({ radius, className, ...props }: ButtonProps) => {
+	const style = buttonStyles({
+		variant: props.variant,
+		size: props.size,
+		fullWidth: props.fullWidth,
+		isIconOnly: props.isIconOnly,
+		radius,
+		className,
+	});
 
-	return <HeroButton className={style} {...props} />;
+	return <HeroButton {...props} className={style} />;
 };
 
 export default Button;

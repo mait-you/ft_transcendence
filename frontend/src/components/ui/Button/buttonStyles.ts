@@ -3,7 +3,7 @@ import { buttonVariants, tv, type VariantProps } from "@heroui/styles";
 export const buttonStyles = tv({
 	extend: buttonVariants,
 
-	base: "font-medium",
+	base: "disabled:pointer-events-auto data-pending:pointer-events-auto data-pending:cursor-wait",
 
 	variants: {
 		variant: {
@@ -29,5 +29,4 @@ export const buttonStyles = tv({
 });
 
 export type ButtonVariant = NonNullable<VariantProps<typeof buttonStyles>["variant"]>;
-export type ButtonSize = NonNullable<VariantProps<typeof buttonStyles>["size"]>;
 export type ButtonRadius = NonNullable<VariantProps<typeof buttonStyles>["radius"]>;
