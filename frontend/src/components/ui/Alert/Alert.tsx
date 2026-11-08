@@ -1,66 +1,58 @@
+import { Alert as HeroAlert, type AlertProps as HeroAlertProps } from "@heroui/react";
+import type { ReactNode } from "react";
+import { alertStyles, statusMap, type AlertRadius, type AlertVariant } from "./alertStyles";
 import { LuX } from "react-icons/lu";
-import { useTranslation } from "react-i18next";
-import Button from "../Button/Button";
+import { Button } from "@/components/ui";
 
-import type { HTMLAttributes, ReactNode } from "react";
-import { variants } from "./alertStyles";
-import type { AlertVariant } from "./alertStyles";
-
-interface AlertProps extends HTMLAttributes<HTMLDivElement> {
+export interface AlertProps extends Omit<
+	HeroAlertProps,
+	"status" | "title" | "children" | "onClose"
+> {
 	variant?: AlertVariant;
+	radius?: AlertRadius;
+	title?: string;
 	icon?: ReactNode;
+	children?: ReactNode;
 	onClose?: () => void;
 }
 
 export const Alert = ({
-	children,
-	variant = "info",
+	variant = "primary",
+	radius,
 	title,
-	icon = true,
+	icon,
+	children,
 	onClose,
-	className = "",
+	className,
 	...props
 }: AlertProps) => {
-	const { t } = useTranslation();
-	const current = variants[variant];
-	const VariantIcon = current.icon;
+	const status = statusMap[variant];
+	const styles = alertStyles({ variant, radius, status });
 
+	// TODO: Handle action placement below the message on mobile and beside it at sm and above.
 	return (
-		<div
-			className={`flex items-start gap-3 rounded-lg border-thin p-4 ${current.container} ${className}`}
-			{...props}
-		>
-			{icon && (
-				<span className={`shrink-0 mt-0.5 ${current.iconColor}`}>
-					{typeof icon === "boolean" ? (
-						<VariantIcon
-							className="size-icon-md"
-							strokeWidth="var(--icon-stroke-width)"
-						/>
-					) : (
-						icon
-					)}
-				</span>
+		<HeroAlert {...props} status={status} className={styles.base({ className })}>
+			{icon !== false && (
+				<HeroAlert.Indicator className={styles.indicator()}>
+					{icon === true ? undefined : icon}
+				</HeroAlert.Indicator>
 			)}
+			<HeroAlert.Content className={styles.content()}>
+				{title && <HeroAlert.Title className={styles.title()}>{title}</HeroAlert.Title>}
 
-			<div className="flex-1 text-sm leading-relaxed">
-				{title && <h5 className="font-semibold mb-1">{title}</h5>}
-				<div>{children}</div>
-			</div>
+				{children !== undefined && children !== null && (
+					<HeroAlert.Description className={styles.description()}>
+						{children}
+					</HeroAlert.Description>
+				)}
+			</HeroAlert.Content>
 
 			{onClose && (
-				<Button
-					variant="secondary"
-					size="sm"
-					iconOnly
-					onClick={onClose}
-					title={t("common.dismissAlert")}
-					className="shrink-0 opacity-70 hover:opacity-100"
-				>
-					<LuX className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />
+				<Button variant="ghost" isIconOnly aria-label="Close alert" onClick={onClose}>
+					<LuX />
 				</Button>
 			)}
-		</div>
+		</HeroAlert>
 	);
 };
 
