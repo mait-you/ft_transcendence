@@ -14,6 +14,8 @@ export const ROUTES = {
 	EVENT_DETAILS: "/events/:id",
 	DESIGN_SYSTEM: "/design-system",
 	FORGET_PASSWORD: "/forget-password",
+	TERMS: "/terms",
+	PRIVACY: "/privacy",
 	ERROR: "*",
 } as const;
 

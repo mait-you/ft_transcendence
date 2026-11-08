@@ -9,6 +9,7 @@ import {
 import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from "../utils/jwt.js";
 import { registerSchema, loginSchema } from "../validations/authValidation.js";
 import type { Request, Response } from "express";
+import { Prisma } from "@prisma/client";
 
 async function registerUser(req: Request, res: Response) {
 	try {
@@ -18,17 +19,24 @@ async function registerUser(req: Request, res: Response) {
 				.status(400)
 				.json({ status: "error", message: parsed.error.issues[0].message });
 		}
-		const { email, password } = parsed.data;
+		const { displayName, email, password } = parsed.data;
 		const existUser = await findUserByEmail(email);
 		if (existUser) {
-			return res.status(409).json({ status: "error", message: "Email is already registred" });
+			return res
+				.status(409)
+				.json({ status: "error", message: "Email is already registered" });
 		}
 		const saltRounds = 10;
 		const hashedPassword = await bcrypt.hash(password, saltRounds);
-		const displayName = email.split("@")[0];
 		const newUser = await createUser(email, hashedPassword, displayName, null);
 		res.status(201).json({ status: "success", data: newUser });
 	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
+			return res
+				.status(409)
+				.json({ status: "error", message: "Email is already registered" });
+		}
+
 		if (err instanceof Error) {
 			console.error(err.message);
 		}

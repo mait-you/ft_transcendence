@@ -17,10 +17,15 @@ import {
 	DesignSystemPreview,
 	NotFound,
 	Login,
+	Register,
 	OAuthCallback,
+	Terms,
+	Privacy,
 } from "@/pages";
 
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
+
+import { GuestRoute } from "@/components/auth/GuestRoute";
 
 const App = () => {
 	return (
@@ -71,8 +76,25 @@ const App = () => {
 						/>
 						<Route path={ROUTES.EVENT_DETAILS} element={<EventDetails />} />
 						<Route path={ROUTES.DESIGN_SYSTEM} element={<DesignSystemPreview />} />
-						<Route path={ROUTES.LOGIN} element={<Login />} />
+						<Route
+							path={ROUTES.LOGIN}
+							element={
+								<GuestRoute>
+									<Login />
+								</GuestRoute>
+							}
+						/>
+						<Route
+							path={ROUTES.SIGNUP}
+							element={
+								<GuestRoute>
+									<Register />
+								</GuestRoute>
+							}
+						/>
 						<Route path={ROUTES.AUTH_CALLBACK} element={<OAuthCallback />} />
+						<Route path={ROUTES.TERMS} element={<Terms />} />
+						<Route path={ROUTES.PRIVACY} element={<Privacy />} />
 						<Route path={ROUTES.ERROR} element={<NotFound />} />
 					</Routes>
 				</MainLayout>
