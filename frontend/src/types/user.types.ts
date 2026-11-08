@@ -35,3 +35,8 @@ export type MeUser = Pick<
 	| "created_at"
 	| "updated_at"
 >;
+
+export type NewUser = Pick<
+	User,
+	"id" | "email" | "display_name" | "avatar_url" | "user_role" | "is_active"
+>;
