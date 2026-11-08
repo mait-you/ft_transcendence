@@ -76,13 +76,13 @@ export const Login = () => {
 	};
 
 	return (
-		<div className="max-w-md w-full mx-auto my-12 p-8 bg-bg-default border border-border-default rounded-2xl shadow-sm">
+		<div className="max-w-md w-full mx-auto my-12 p-8 bg-surface-raised border border-default rounded-2xl shadow-raised">
 			<div className="mb-6">
-				<span className="text-xs uppercase tracking-wider font-semibold text-text-primary">
+				<span className="text-xs uppercase tracking-wider font-semibold text-primary">
 					Welcome back
 				</span>
-				<h1 className="font-display text-2xl font-bold text-text-default mt-1">Log in</h1>
-				<p className="text-sm text-text-secondary mt-1">
+				<h1 className="font-display text-2xl font-bold text-default mt-1">Log in</h1>
+				<p className="text-sm text-secondary mt-1">
 					Login to manage tickets and discover your next event.
 				</p>
 			</div>
@@ -116,7 +116,7 @@ export const Login = () => {
 							<button
 								type="button"
 								onClick={() => setShowPassword(!showPassword)}
-								className="text-md text-text-secondary hover:text-text-primary cursor-pointer"
+								className="text-md text-icon-secondary hover:text-icon-primary cursor-pointer"
 							>
 								{showPassword ? <LuEyeOff /> : <LuEye />}
 							</button>
@@ -131,11 +131,11 @@ export const Login = () => {
 				</Field>
 
 				<div className="flex justify-between items-center text-sm pt-1">
-					<label className="flex items-center gap-2 cursor-pointer select-none text-text-secondary">
+					<label className="flex items-center gap-2 cursor-pointer select-none text-secondary">
 						<input
 							type="checkbox"
 							name="remember"
-							className="rounded border-border-default text-text-primary focus:ring-primary-500 cursor-pointer"
+							className="rounded border-input text-primary focus:ring-focused cursor-pointer"
 							checked={rememberMe}
 							onChange={(e) => setRememberMe(e.target.checked)}
 						/>
@@ -143,7 +143,7 @@ export const Login = () => {
 					</label>
 					<Link
 						to={ROUTES.FORGET_PASSWORD}
-						className="text-text-primary hover:underline font-medium"
+						className="text-primary hover:underline font-medium"
 					>
 						Forgot Password?
 					</Link>
@@ -156,8 +156,8 @@ export const Login = () => {
 
 			<div className="mt-6 flex flex-col gap-4">
 				<div className="relative flex items-center justify-center">
-					<span className="absolute w-full border-t border-border-default"></span>
-					<span className="relative bg-bg-default px-3 text-xs uppercase tracking-wider text-text-secondary">
+					<span className="absolute w-full border-t border-default"></span>
+					<span className="relative bg-surface-raised px-3 text-xs uppercase tracking-wider text-secondary">
 						or continue with
 					</span>
 				</div>
@@ -173,9 +173,9 @@ export const Login = () => {
 				</Button>
 			</div>
 
-			<p className="mt-6 text-center text-sm text-text-secondary">
+			<p className="mt-6 text-center text-sm text-secondary">
 				Don't have an account?{" "}
-				<Link to={ROUTES.SIGNUP} className="font-medium text-text-primary hover:underline">
+				<Link to={ROUTES.SIGNUP} className="font-medium text-primary hover:underline">
 					Create account
 				</Link>
 			</p>

@@ -21,7 +21,7 @@ export const EventDetails = () => {
 
 	if (error || !event) {
 		return (
-			<section className="flex flex-1 items-center justify-center bg-bg-secondary px-4 py-16">
+			<section className="flex flex-1 items-center justify-center bg-surface px-4 py-16">
 				<div className="w-full max-w-md">
 					<Alert variant="error" title={t("events.details.errorTitle")}>
 						{error ?? t("events.details.notFound")}
@@ -32,7 +32,7 @@ export const EventDetails = () => {
 	}
 
 	return (
-		<section className="flex flex-1 bg-bg-secondary px-4 py-10 md:px-8 md:py-16 lg:py-24">
+		<section className="flex flex-1 bg-surface px-4 py-10 md:px-8 md:py-16 lg:py-24">
 			<div className="mx-auto w-full max-w-7xl">
 				{event.cover_image && (
 					<div className="overflow-hidden rounded-lg">
@@ -52,11 +52,11 @@ export const EventDetails = () => {
 							</Badge>
 						</div>
 
-						<h1 className="mt-3 text-3xl font-bold text-text-primary sm:text-4xl">
+						<h1 className="mt-3 text-3xl font-bold text-primary sm:text-4xl">
 							{event.title}
 						</h1>
 
-						<p className="mt-6 leading-7 text-text-secondary">
+						<p className="mt-6 leading-7 text-secondary">
 							{event.event_desc ?? t("events.details.noDescription")}
 						</p>
 
@@ -65,30 +65,24 @@ export const EventDetails = () => {
 						</Alert>
 					</div>
 
-					<div className="grid justify-items-center items-center gap-6 rounded-lg border-thin border-border-default bg-bg-default p-3 sm:grid-cols-3 lg:col-span-2">
+					<div className="grid justify-items-center items-center gap-6 rounded-lg border-thin border-default bg-surface-raised p-3 sm:grid-cols-3 lg:col-span-2">
 						<div>
-							<p className="text-sm text-text-secondary">
-								{t("events.details.date")}
-							</p>
-							<p className="mt-2 font-medium text-text-primary">
+							<p className="text-sm text-secondary">{t("events.details.date")}</p>
+							<p className="mt-2 font-medium text-primary">
 								{formatDate(event.start_date)} - {formatDate(event.end_date)}
 							</p>
 						</div>
 
 						<div>
-							<p className="text-sm text-text-secondary">
-								{t("events.details.location")}
-							</p>
-							<p className="mt-2 font-medium text-text-primary">
+							<p className="text-sm text-secondary">{t("events.details.location")}</p>
+							<p className="mt-2 font-medium text-primary">
 								{event.event_location ?? t("events.card.locationNotProvided")}
 							</p>
 						</div>
 
 						<div>
-							<p className="text-sm text-text-secondary">
-								{t("events.details.price")}
-							</p>
-							<p className="mt-2 font-medium text-text-primary">
+							<p className="text-sm text-secondary">{t("events.details.price")}</p>
+							<p className="mt-2 font-medium text-primary">
 								{Number(event.price) === 0 ? (
 									<Badge variant="success" size="sm">
 										{t("events.card.free")}
@@ -100,8 +94,8 @@ export const EventDetails = () => {
 						</div>
 					</div>
 
-					<div className="flex gap-2 h-full flex-col items-center justify-center rounded-lg border-thin border-border-default bg-bg-default p-8 text-center lg:col-start-3 lg:row-start-1 lg:row-span-2">
-						<p className="text-xs font-semibold uppercase tracking-widest text-text-secondary">
+					<div className="flex gap-2 h-full flex-col items-center justify-center rounded-lg border-thin border-default bg-surface-raised p-8 text-center lg:col-start-3 lg:row-start-1 lg:row-span-2">
+						<p className="text-xs font-semibold uppercase tracking-widest text-secondary">
 							{t("events.details.organizer")}
 						</p>
 
@@ -112,19 +106,19 @@ export const EventDetails = () => {
 							variant="secondary"
 						/>
 
-						<p className="mt-5 text-lg font-semibold text-text-primary">
+						<p className="mt-5 text-lg font-semibold text-primary">
 							{event.users.display_name}
 						</p>
 
-						<p className="mt-1 w-full truncate text-sm text-text-secondary">
+						<p className="mt-1 w-full truncate text-sm text-secondary">
 							{event.users.email}
 						</p>
 
-						<div className="my-6 h-px w-full bg-border-default" />
+						<div className="my-6 h-px w-full bg-secondary" />
 
 						<a
 							href={`mailto:${event.users.email}`}
-							className="w-full rounded-lg border-thin border-border-default px-4 py-2.5 text-center text-sm font-medium text-text-primary transition hover:opacity-70"
+							className="w-full rounded-lg border-thin border-default px-4 py-2.5 text-center text-sm font-medium text-primary transition hover:opacity-70"
 						>
 							{t("events.details.contactOrganizer")}
 						</a>

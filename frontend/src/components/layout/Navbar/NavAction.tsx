@@ -15,8 +15,8 @@ const NavAction = ({ item, mobile = false, onClick }: NavActionProps) => {
 			<Link
 				to={item.to}
 				onClick={onClick}
-				className={`inline-flex items-center rounded-full text-text-secondary transition-colors hover:bg-bg-tertiary ${
-					mobile ? "w-full gap-2 p-2 justify-start rounded-md text-base" : "ms-2 p-1"
+				className={`inline-flex items-center rounded-full text-secondary transition-colors hover:bg-neutral-secondary-hovered active:bg-neutral-secondary-pressed ${
+					mobile ? "w-full gap-2 p-2 justify-start rounded-md text-md" : "ms-2 p-1"
 				}`}
 			>
 				{/* TODO: Replace hardcoded user name and avatar with authenticated user profile data */}
@@ -29,10 +29,10 @@ const NavAction = ({ item, mobile = false, onClick }: NavActionProps) => {
 	if (item.type === "link") {
 		const isPrimary = item.variant === "primary";
 		const variantClasses = isPrimary
-			? "bg-bg-primary text-text-on-primary hover:bg-bg-primary-hover active:opacity-90"
-			: "border-thin border-border-primary text-text-primary hover:bg-bg-primary-subdued active:opacity-90";
+			? "bg-primary text-on-bold hover:bg-primary-hovered active:bg-primary-pressed"
+			: "border-thin border-primary text-primary hover:bg-primary-secondary active:bg-primary-secondary-hovered";
 
-		const sizeClasses = mobile ? "h-10 px-4 text-base w-full" : "h-8 px-3 text-sm";
+		const sizeClasses = mobile ? "h-10 px-4 text-md w-full" : "h-8 px-3 text-sm";
 
 		return (
 			<Link
@@ -40,9 +40,7 @@ const NavAction = ({ item, mobile = false, onClick }: NavActionProps) => {
 				onClick={onClick}
 				className={`relative inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors ${variantClasses} ${sizeClasses}`}
 			>
-				{item.icon && (
-					<item.icon className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />
-				)}
+				{item.icon && <item.icon className="size-4" />}
 				{item.label}
 			</Link>
 		);
@@ -57,10 +55,7 @@ const NavAction = ({ item, mobile = false, onClick }: NavActionProps) => {
 			title={item.label}
 			className={mobile ? "w-full justify-start" : ""}
 		>
-			<item.icon
-				className={mobile ? "size-icon-sm" : "size-icon-md"}
-				strokeWidth="var(--icon-stroke-width)"
-			/>
+			<item.icon className={mobile ? "size-4" : "size-5"} />
 			{mobile && item.label}
 		</Button>
 	);

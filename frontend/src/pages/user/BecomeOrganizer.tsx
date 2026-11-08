@@ -47,15 +47,15 @@ export const BecomeOrganizer = () => {
 	};
 
 	return (
-		<section className="flex flex-1 items-center justify-center bg-bg-secondary px-4 py-10 md:px-8 md:py-16 lg:py-24">
+		<section className="flex flex-1 items-center justify-center bg-surface px-4 py-10 md:px-8 md:py-16 lg:py-24">
 			<div className="mx-auto grid w-full max-w-5xl gap-10 lg:grid-cols-5 lg:gap-16">
 				<div className="flex flex-col gap-8 lg:col-span-2 lg:pt-4">
 					<div className="flex flex-col gap-3">
-						<h1 className="font-display text-3xl font-bold tracking-tight text-text-default md:text-4xl">
+						<h1 className="font-display text-3xl font-bold tracking-tight text-default md:text-4xl">
 							{t("becomeOrganizer.title")}
 						</h1>
 
-						<p className="max-w-sm text-sm text-text-secondary md:text-base">
+						<p className="max-w-sm text-sm text-secondary md:text-md">
 							{t("becomeOrganizer.description")}
 						</p>
 					</div>
@@ -64,12 +64,12 @@ export const BecomeOrganizer = () => {
 						{benefits.map((benefit) => (
 							<li
 								key={benefit.title}
-								className="flex flex-col gap-1 border-s-thick border-border-primary ps-4"
+								className="flex flex-col gap-1 border-s-thick border-primary ps-4"
 							>
-								<span className="font-display text-base font-semibold text-text-default">
+								<span className="font-display text-md font-semibold text-default">
 									{benefit.title}
 								</span>
-								<span className="text-sm text-text-tertiary">{benefit.text}</span>
+								<span className="text-sm text-tertiary">{benefit.text}</span>
 							</li>
 						))}
 					</ul>
@@ -77,10 +77,10 @@ export const BecomeOrganizer = () => {
 
 				<form
 					onSubmit={handleSubmit}
-					className="flex flex-col gap-5 rounded-xl border-thin border-border-default bg-bg-default p-6 shadow-sm md:p-8 lg:col-span-3"
+					className="flex flex-col gap-5 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised md:p-8 lg:col-span-3"
 				>
-					<div className="flex flex-col gap-1 border-b-thin border-border-tertiary pb-5">
-						<h2 className="font-display text-lg font-semibold text-text-default">
+					<div className="flex flex-col gap-1 border-b-thin border-secondary pb-5">
+						<h2 className="font-display text-lg font-semibold text-default">
 							{t("becomeOrganizer.form.title")}
 						</h2>
 					</div>
@@ -136,8 +136,8 @@ export const BecomeOrganizer = () => {
 						/>
 					</Field>
 
-					<div className="flex flex-col gap-3 border-t-thin border-border-tertiary pt-5 sm:flex-row sm:items-center sm:justify-between">
-						<p className="text-xs text-text-tertiary">
+					<div className="flex flex-col gap-3 border-t-thin border-secondary pt-5 sm:flex-row sm:items-center sm:justify-between">
+						<p className="text-xs text-tertiary">
 							{t("becomeOrganizer.form.privacyNote")}
 						</p>
 

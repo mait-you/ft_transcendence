@@ -46,11 +46,11 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 
 	return (
 		<>
-			<nav className="sticky top-0 z-50 border-b-thin border-border-default bg-bg-secondary/60 backdrop-blur rounded-b-md shadow-sm">
+			<nav className="sticky top-0 z-sticky border-b-thin border-default bg-surface/60 backdrop-blur rounded-b-md shadow-raised">
 				<div className="mx-auto flex h-14 items-center justify-between px-3">
 					<Link
 						to={ROUTES.HOME}
-						className="font-display text-xl font-bold tracking-tight text-text-primary"
+						className="font-display text-xl font-bold tracking-tight text-primary"
 					>
 						{t("common.brandName")}
 					</Link>
@@ -80,25 +80,18 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 						title={isMenuOpen ? t("navigation.closeMenu") : t("navigation.openMenu")}
 						className="sm:hidden"
 					>
-						{isMenuOpen ? (
-							<LuX className="size-icon-md" strokeWidth="var(--icon-stroke-width)" />
-						) : (
-							<LuMenu
-								className="size-icon-md"
-								strokeWidth="var(--icon-stroke-width)"
-							/>
-						)}
+						{isMenuOpen ? <LuX className="size-5" /> : <LuMenu className="size-5" />}
 					</Button>
 				</div>
 
 				{isMenuOpen && (
-					<div className="border-t-thin border-border-default bg-bg-default sm:hidden">
+					<div className="border-t-thin border-default bg-surface-raised sm:hidden">
 						<div className="flex flex-col gap-1 p-4">
 							{links.map((link) => (
 								<NavLink key={link.to} link={link} mobile onClick={closeMenu} />
 							))}
 
-							<div className="my-2 border-t-thin border-border-default" />
+							<div className="my-2 border-t-thin border-default" />
 
 							{actions.map((item) => (
 								<NavAction
@@ -112,7 +105,7 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 								/>
 							))}
 
-							<div className="my-2 border-t-thin border-border-default" />
+							<div className="my-2 border-t-thin border-default" />
 
 							<LanguageSwitcher />
 						</div>

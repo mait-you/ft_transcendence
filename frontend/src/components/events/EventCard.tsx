@@ -19,7 +19,7 @@ const EventCard = ({ event }: EventCardProps) => {
 
 	const date = startDate === endDate ? startDate : `${startDate} - ${endDate}`;
 	return (
-		<article className="overflow-hidden rounded-lg border-thin border-border-default bg-bg-default shadow-xl">
+		<article className="overflow-hidden rounded-lg border-thin border-default bg-surface-raised shadow-raised">
 			{event.cover_image && (
 				<img
 					src={event.cover_image}
@@ -43,20 +43,20 @@ const EventCard = ({ event }: EventCardProps) => {
 					)}
 				</div>
 
-				<h3 className="text-lg font-semibold text-text-primary">{event.title}</h3>
+				<h3 className="text-lg font-semibold text-primary">{event.title}</h3>
 
-				<p className="text-sm text-text-secondary">{date}</p>
+				<p className="text-sm text-secondary">{date}</p>
 
-				<p className="text-sm text-text-secondary">
+				<p className="text-sm text-secondary">
 					{event.event_location ?? t("events.card.locationNotProvided")}
 				</p>
 
 				<div className="flex items-center justify-between">
-					<p className="font-semibold text-text-primary">{formatPrice(event.price)}</p>
+					<p className="font-semibold text-primary">{formatPrice(event.price)}</p>
 
 					<Link
 						to={ROUTES.EVENT_DETAILS.replace(":id", event.id)}
-						className="inline-flex h-8 items-center justify-center rounded-md bg-bg-primary px-3 text-sm font-medium text-text-on-primary transition-colors hover:bg-bg-primary-hover"
+						className="inline-flex h-8 items-center justify-center rounded-md bg-primary px-3 text-sm font-medium text-on-bold transition-colors hover:bg-primary-hovered active:bg-primary-pressed"
 					>
 						{t("events.card.viewEvent")}
 					</Link>

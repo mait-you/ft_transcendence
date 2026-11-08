@@ -6,18 +6,18 @@ import type { NavLinkItem } from "@/types";
 const getNavigationLinkClasses = (isActive: boolean, mobile: boolean) => {
 	if (mobile) {
 		return [
-			"rounded-md px-3 py-2 text-base font-medium transition-colors",
+			"rounded-md px-3 py-2 text-md font-medium transition-colors",
 			isActive
-				? "bg-bg-primary-subdued text-text-primary"
-				: "text-text-default hover:bg-bg-secondary hover:text-text-primary",
+				? "bg-primary-secondary text-primary"
+				: "text-default hover:bg-surface-hovered hover:text-primary",
 		].join(" ");
 	}
 
 	return [
 		"relative py-1 text-sm font-medium transition-colors",
 		isActive
-			? "text-text-primary after:absolute after:-bottom-1 after:start-0 after:end-0 after:h-0.5 after:rounded-full after:bg-bg-primary"
-			: "text-text-default hover:text-text-primary",
+			? "text-primary after:absolute after:-bottom-1 after:start-0 after:end-0 after:h-0.5 after:rounded-full after:bg-primary"
+			: "text-default hover:text-primary",
 	].join(" ");
 };
 

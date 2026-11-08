@@ -63,7 +63,7 @@ const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalP
 		>
 			<Modal.Body
 				className={`flex items-center gap-3 px-3 py-2 ${
-					results.length > 0 ? "border-b-thin border-border-default" : ""
+					results.length > 0 ? "border-b-thin border-default" : ""
 				}`}
 			>
 				<Input
@@ -73,12 +73,7 @@ const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalP
 					onChange={(event) => setSearchTxt(event.target.value)}
 					placeholder={t("events.search.placeholder")}
 					focusStyle={false}
-					leftIcon={
-						<LuSearch
-							className="size-icon-sm text-icon-secondary"
-							strokeWidth="var(--icon-stroke-width)"
-						/>
-					}
+					leftIcon={<LuSearch className="size-4 text-icon-secondary" />}
 					autoFocus
 				/>
 
@@ -90,7 +85,7 @@ const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalP
 						onClick={() => setSearchTxt("")}
 						title={t("events.search.clear")}
 					>
-						<LuEraser className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />
+						<LuEraser className="size-4" />
 					</Button>
 				)}
 
@@ -101,7 +96,7 @@ const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalP
 					onClick={onClose}
 					title={t("events.search.close")}
 				>
-					<LuX className="size-icon-sm" strokeWidth="var(--icon-stroke-width)" />
+					<LuX className="size-4" />
 				</Button>
 			</Modal.Body>
 
@@ -112,10 +107,10 @@ const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalP
 							key={event.id}
 							to={ROUTES.EVENT_DETAILS.replace(":id", event.id)}
 							onClick={onClose}
-							className="block rounded-md px-4 py-2 transition-colors hover:bg-bg-secondary"
+							className="block rounded-md px-4 py-2 transition-colors hover:bg-surface-hovered"
 						>
-							<p className="font-medium text-text-default">{event.title}</p>
-							<p className="text-sm text-text-secondary">
+							<p className="font-medium text-default">{event.title}</p>
+							<p className="text-sm text-secondary">
 								{formatDate(event.start_date)} - {formatDate(event.end_date)}
 							</p>
 						</Link>
@@ -125,7 +120,7 @@ const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalP
 
 			{message && (
 				<div className="px-4 py-6 text-center">
-					<p className="text-sm text-text-secondary">{message}</p>
+					<p className="text-sm text-secondary">{message}</p>
 				</div>
 			)}
 		</Modal>
