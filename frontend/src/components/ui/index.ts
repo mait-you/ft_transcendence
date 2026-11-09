@@ -3,6 +3,7 @@ export * from "./Chip/Chip";
 export * from "./Alert/Alert";
 export * from "./Avatar/Avatar";
 export * from "./Link/Link";
+export * from "./SearchField/SearchField";
 export * from "./Badge/Badge";
 export * from "./Modal/Modal";
 export * from "./Form/Field";
