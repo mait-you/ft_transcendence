@@ -30,5 +30,5 @@ export const searchFieldStyles = tv({
 	},
 });
 
-export type SearchFieldVariant = NonNullable<VariantProps<typeof searchFieldStyles>["variant"]>;
+export type SearchFieldVariant = NonNullable<VariantProps<typeof searchFieldStyles>["variant"]>; // i don't need the NonNullable
 export type SearchFieldRadius = NonNullable<VariantProps<typeof searchFieldStyles>["radius"]>;
