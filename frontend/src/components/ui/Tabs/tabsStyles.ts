@@ -1,47 +1,73 @@
 import { tabsVariants, tv, type VariantProps } from "@heroui/react";
 
 export const tabsStyles = tv({
-	extend: tabsVariants,
+	slots: tabsVariants.slots,
 
-	slots: {
-		base: "tabs",
-		scrollNext: "tabs__list-container__scroll-next",
-		scrollPrev: "tabs__list-container__scroll-prev",
-		scroller: "tabs__list-container__scroller",
-		separator: "tabs__separator",
-		tab: "tabs__tab",
-		tabIndicator: "tabs__indicator",
-		tabList: "tabs__list",
-		tabListContainer: "tabs__list-container",
-		tabPanel: "tabs__panel",
+	defaultVariants: {
+		variant: "primary",
+		size: "md",
+		radius: "md",
 	},
 
 	variants: {
-		variant: {
-			tertiary: { base: tabsVariants.variants.variant.secondary.base },
-			ghost: { base: tabsVariants.variants.variant.secondary.base },
-		},
 		size: {
-			sm: { tab: "min-h-7 px-2 text-xs" },
-			md: { tab: "min-h-9 px-3 text-sm" },
-			lg: { tab: "min-h-11 px-4 text-base" },
+			sm: { tab: "h-6 px-2 text-xs" },
+			md: { tab: "h-8 px-3 text-sm" },
+			lg: { tab: "h-10 px-4 text-md" },
 		},
 		radius: {
-			sm: { tabListContainer: "rounded-sm", tabIndicator: "rounded-sm" },
-			md: { tabListContainer: "rounded-md", tabIndicator: "rounded-md" },
-			lg: { tabListContainer: "rounded-lg", tabIndicator: "rounded-lg" },
-			full: { tabListContainer: "rounded-full", tabIndicator: "rounded-full" },
+			sm: {
+				tabListContainer: "rounded-sm",
+				tabList: "rounded-sm",
+				tabIndicator: "rounded-sm",
+			},
+			md: {
+				tabListContainer: "rounded-md",
+				tabList: "rounded-md",
+				tabIndicator: "rounded-md",
+			},
+			lg: {
+				tabListContainer: "rounded-lg",
+				tabList: "rounded-lg",
+				tabIndicator: "rounded-lg",
+			},
+			full: {
+				tabListContainer: "rounded-full",
+				tabList: "rounded-full",
+				tabIndicator: "rounded-full",
+			},
 		},
-
-		fullWidth: {
-			true: { base: "w-full", list: "w-full", tab: "flex-1" },
+		variant: {
+			primary: {
+				tabList: "bg-surface-sunken",
+				tabIndicator: "bg-surface-raised",
+			},
+			secondary: {
+				tabList: "bg-transparent",
+				tabIndicator: "bg-surface-raised ",
+			},
+			tertiary: {
+				tab: "data-[selected=true]:text-primary",
+				tabList: "border border-default",
+				tabIndicator: "bg-primary-secondary",
+			},
+			ghost: {
+				base: tabsVariants.variants.variant.secondary.base,
+				tab: "data-[selected=true]:text-primary",
+				tabListContainer: "rounded-none",
+			},
 		},
-	},
-
-	defaultVariants: {
-		size: "md",
-		radius: "md",
-		variant: "primary",
+		fitContent: {
+			true: {
+				tabListContainer: "w-fit",
+				tab: "w-fit",
+			},
+		},
+		iconOnly: {
+			true: {
+				tab: "aspect-square px-0",
+			},
+		},
 	},
 });
 

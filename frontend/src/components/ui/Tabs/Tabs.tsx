@@ -1,7 +1,7 @@
 import { Tabs as HeroTabs, type TabsProps as HeroTabsProps } from "@heroui/react";
-import { tabsStyles, type TabsVariants } from "./tabsStyles";
-
 import type { ReactNode } from "react";
+
+import { tabsStyles, type TabsVariants } from "./tabsStyles";
 
 export interface TabItem {
 	id: string;
@@ -11,12 +11,9 @@ export interface TabItem {
 	ariaLabel?: string;
 }
 
-export interface TabsProps extends Omit<HeroTabsProps, "children" | "variant" | "className"> {
+export interface TabsProps
+	extends Omit<HeroTabsProps, "variant" | "children" | "className">, TabsVariants {
 	items: TabItem[];
-	size?: TabsVariants["size"];
-	radius?: TabsVariants["radius"];
-	variant?: TabsVariants["variant"];
-	fullWidth?: boolean;
 	showSeparator?: boolean;
 	label?: string;
 	className?: string;
@@ -27,18 +24,19 @@ export const Tabs = ({
 	size,
 	radius,
 	variant,
-	fullWidth,
+	fitContent,
+	iconOnly,
 	showSeparator = false,
 	label = "Options",
 	className,
 	...props
 }: TabsProps) => {
-	const styles = tabsStyles({ size, radius, fullWidth, variant });
+	const styles = tabsStyles({ size, radius, variant, fitContent, iconOnly });
 
 	return (
 		<HeroTabs {...props} className={styles.base({ className })}>
 			<HeroTabs.ListContainer className={styles.tabListContainer()}>
-				<HeroTabs.List aria-label={label}>
+				<HeroTabs.List aria-label={label} className={styles.tabList()}>
 					{items.map((item, index) => (
 						<HeroTabs.Tab
 							key={item.id}
@@ -47,11 +45,11 @@ export const Tabs = ({
 							aria-label={item.ariaLabel}
 							className={styles.tab()}
 						>
-							{showSeparator && index > 0 && <HeroTabs.Separator />}
-
+							{showSeparator && index > 0 && (
+								<HeroTabs.Separator className={styles.separator()} />
+							)}
 							{item.icon}
 							{item.label}
-
 							<HeroTabs.Indicator className={styles.tabIndicator()} />
 						</HeroTabs.Tab>
 					))}
