@@ -1,45 +1,27 @@
-import Avatar from "@/components/ui/Avatar/Avatar";
+import { Link } from "@/components/ui";
 
 export const Home = () => {
 	return (
-		<div className="mx-auto flex w-full max-w-sm flex-col items-start gap-4 p-6">
-			<div className="space-y-6">
-				<section>
-					<h2>Variants</h2>
-					<div className="flex flex-wrap gap-4">
-						{(["primary", "secondary", "tertiary"] as const).map((variant) => (
-							<div key={variant} className="grid justify-items-center gap-2">
-								<Avatar name="Mohamed Ali" variant={variant} />
-								<span>{variant}</span>
-							</div>
-						))}
-					</div>
-				</section>
+		<div className="flex flex-col items-center justify-center gap-6 p-8">
+			<Link href="/" variant="primary" showIcon>
+				Primary Link
+			</Link>
 
-				<section>
-					<h2>Sizes</h2>
-					<div className="flex flex-wrap items-end gap-4">
-						{(["sm", "md", "lg", "xl"] as const).map((size) => (
-							<div key={size} className="grid justify-items-center gap-2">
-								<Avatar name="Mohamed Ali" size={size} />
-								<span>{size}</span>
-							</div>
-						))}
-					</div>
-				</section>
+			<Link href="/" variant="secondary" showIcon>
+				Secondary Link
+			</Link>
 
-				<section>
-					<h2>Radii</h2>
-					<div className="flex flex-wrap gap-4">
-						{(["sm", "md", "lg", "full"] as const).map((radius) => (
-							<div key={radius} className="grid justify-items-center gap-2">
-								<Avatar name="Mohamed Ali" size="lg" radius={radius} />
-								<span>{radius}</span>
-							</div>
-						))}
-					</div>
-				</section>
-			</div>
+			<Link href="/" variant="tertiary" showIcon>
+				Tertiary Link
+			</Link>
+
+			<Link href="/" isDisabled showIcon>
+				Disabled Link
+			</Link>
+
+			<Link href="https://heroui.com" target="_blank" rel="noopener noreferrer" showIcon>
+				External Link
+			</Link>
 		</div>
 	);
 };

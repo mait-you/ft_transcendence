@@ -26,5 +26,3 @@ import { LuSearch } from "react-icons/lu";
 | `isPending`  | Blocks activation while an action is loading                                    | `false`   |
 | `type`       | `button`, `submit`, `reset`                                                     | `button`  |
 | `render`     | Custom rendering function for the root element                                  | —         |
-
-`outline` uses the primary border color. `tertiary` uses the default text color.

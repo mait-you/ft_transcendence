@@ -6,7 +6,7 @@ import { Button } from "@/components/ui";
 
 export interface AlertProps extends Omit<
 	HeroAlertProps,
-	"status" | "title" | "children" | "onClose"
+	"status" | "title" | "children" | "onClose" | "className"
 > {
 	variant?: AlertVariant;
 	radius?: AlertRadius;
@@ -14,6 +14,7 @@ export interface AlertProps extends Omit<
 	icon?: ReactNode;
 	children?: ReactNode;
 	onClose?: () => void;
+	className?: string;
 }
 
 export const Alert = ({

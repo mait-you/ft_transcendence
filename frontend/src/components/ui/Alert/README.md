@@ -23,5 +23,3 @@ import { Alert } from "@/components/ui";
 | `icon`      | Custom icon for the alert                                          | HeroUI status icon |
 | `onClose`   | Shows a close button and calls this function when pressed          | —                  |
 | `className` | Adds CSS classes to the alert                                      | —                  |
-
-When `onClose` is provided, the parent component controls when the alert is removed.

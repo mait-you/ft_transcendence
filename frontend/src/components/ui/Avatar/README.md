@@ -27,5 +27,3 @@ import { Avatar } from "@/components/ui";
 | `size`     | `sm`, `md`, `lg`, `xl`                        | `md`      |
 | `radius`   | `sm`, `md`, `lg`, `full`                      | `full`    |
 | `isOnline` | Shows a green dot at the bottom right         | `false`   |
-
-If the image is unavailable, the avatar shows the user’s initials. If no initials are available, it shows a person icon.
