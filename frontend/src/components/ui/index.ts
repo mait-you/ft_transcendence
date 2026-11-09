@@ -5,6 +5,7 @@ export * from "./Avatar/Avatar";
 export * from "./Link/Link";
 export * from "./SearchField/SearchField";
 export * from "./Tabs/Tabs";
+export * from "./Pagination/Pagination";
 export * from "./Badge/Badge";
 export * from "./Modal/Modal";
 export * from "./Form/Field";

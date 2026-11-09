@@ -47,13 +47,13 @@ export const tabsStyles = tv({
 				tabIndicator: "bg-surface-raised ",
 			},
 			tertiary: {
-				tab: "data-[selected=true]:text-primary",
+				tab: "data-[selected]:text-primary",
 				tabList: "border border-default",
 				tabIndicator: "bg-primary-secondary",
 			},
 			ghost: {
 				base: tabsVariants.variants.variant.secondary.base,
-				tab: "data-[selected=true]:text-primary",
+				tab: "data-[selected]:text-primary",
 				tabListContainer: "rounded-none",
 			},
 		},

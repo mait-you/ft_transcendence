@@ -9,7 +9,7 @@ export const buttonStyles = tv({
 		variant: {
 			outline: "border border-primary",
 			tertiary: "text-default",
-			ghost: "data-[hovered=true]:bg-transparent",
+			ghost: "data-[hovered]:bg-transparent",
 		},
 		size: {
 			sm: "text-sm",
