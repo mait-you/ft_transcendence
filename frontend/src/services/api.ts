@@ -34,15 +34,14 @@ api.interceptors.response.use(
 
 			try {
 				const response = await axios.post<{
-					status: string;
-					data: { accessToken: string };
+					accessToken: string;
 				}>(
 					`${import.meta.env.VITE_API_URL}/api/auth/refresh`,
 					{},
 					{ withCredentials: true },
 				);
 
-				const newAccessToken = response.data?.accessToken;
+				const newAccessToken = response.data.accessToken;
 				setApiToken(newAccessToken);
 
 				originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
