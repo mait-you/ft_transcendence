@@ -22,4 +22,3 @@ import { LuCircleCheck } from "react-icons/lu";
 | `size`    | `sm`, `md`, `lg`                                      | `md`      |
 | `radius`  | `sm`, `md`, `lg`, `full`                              | `lg`      |
 | `color`   | `primary`, `default`, `success`, `warning`, `danger`  | `primary` |
-| `render`  | Custom render function for the root element           | —         |

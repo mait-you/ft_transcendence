@@ -6,6 +6,7 @@ export * from "./Link/Link";
 export * from "./SearchField/SearchField";
 export * from "./Tabs/Tabs";
 export * from "./Pagination/Pagination";
+export * from "./Breadcrumbs/Breadcrumbs";
 export * from "./Badge/Badge";
 export * from "./Modal/Modal";
 export * from "./Form/Field";

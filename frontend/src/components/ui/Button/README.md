@@ -25,4 +25,3 @@ import { LuSearch } from "react-icons/lu";
 | `isDisabled` | Disables the button                                                             | `false`   |
 | `isPending`  | Blocks activation while an action is loading                                    | `false`   |
 | `type`       | `button`, `submit`, `reset`                                                     | `button`  |
-| `render`     | Custom rendering function for the root element                                  | —         |
