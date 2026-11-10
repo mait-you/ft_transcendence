@@ -10,8 +10,14 @@ export const MyTickets = () => {
 
 	const handleClick = async () => {
 		try {
-			const res = await api.get("/api/users/me");
-			setTestRes(`${res.status} Success`);
+			const res = await Promise.all([
+				api.get("/api/users/me"),
+				api.get("/api/users/me"),
+				api.get("/api/users/me"),
+			]);
+			setTestRes(`${res.map((r) => `${r.status} Success`).join(", ")}`);
+			// const res = await api.get("/api/users/me");
+			// setTestRes(`${res.status} Success`);
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
 				setTestRes(`${err.response?.status} ${err.response?.data?.message}`);

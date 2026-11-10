@@ -7,6 +7,8 @@ const api = axios.create({
 
 let accessToken: string | null = null;
 
+let refreshPromise: Promise<string> | null = null;
+
 export const setApiToken = (token: string | null) => {
 	accessToken = token;
 };
@@ -33,15 +35,20 @@ api.interceptors.response.use(
 			originalRequest._retry = true;
 
 			try {
-				const response = await axios.post<{
-					accessToken: string;
-				}>(
-					`${import.meta.env.VITE_API_URL}/api/auth/refresh`,
-					{},
-					{ withCredentials: true },
-				);
+				if (!refreshPromise) {
+					refreshPromise = axios
+						.post<{ accessToken: string }>(
+							`${import.meta.env.VITE_API_URL}/api/auth/refresh`,
+							{},
+							{ withCredentials: true },
+						)
+						.then((response) => response.data.accessToken)
+						.finally(() => {
+							refreshPromise = null;
+						});
+				}
 
-				const newAccessToken = response.data.accessToken;
+				const newAccessToken = await refreshPromise;
 				setApiToken(newAccessToken);
 
 				originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
