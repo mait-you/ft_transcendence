@@ -26,12 +26,17 @@ api.interceptors.response.use(
 	},
 	async (error) => {
 		const originalRequest = error.config;
+		const authEndpoint = [
+			"/api/auth/login",
+			"/api/auth/register",
+			"/api/auth/refresh",
+			"/api/auth/logout",
+		];
 
-		if (
-			error.response?.status === 401 &&
-			!originalRequest?._retry &&
-			!originalRequest?.url?.includes("/api/auth/refresh")
-		) {
+		const isAuthEndpoint = authEndpoint.some((endpoint) =>
+			originalRequest?.url?.includes(endpoint),
+		);
+		if (error.response?.status === 401 && !originalRequest?._retry && !isAuthEndpoint) {
 			originalRequest._retry = true;
 
 			try {
@@ -60,9 +65,7 @@ api.interceptors.response.use(
 					refreshError.response?.status === 403 &&
 					refreshError.response?.data?.message?.toLowerCase().includes("deactivated")
 				) {
-					if (!window.location.pathname.startsWith("/login")) {
-						window.location.href = "/login?error=account_deactivated";
-					}
+					window.location.href = "/login?error=account_deactivated";
 				}
 				return Promise.reject(refreshError);
 			}
