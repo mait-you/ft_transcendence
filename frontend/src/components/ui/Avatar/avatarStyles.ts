@@ -1,15 +1,25 @@
 import { avatarVariants, tv, type VariantProps } from "@heroui/styles";
 
+const { color, size } = avatarVariants.variants;
+
 export const avatarStyles = tv({
-	extend: avatarVariants,
+	defaultVariants: {
+		variant: "primary",
+		size: "md",
+		radius: "full",
+	},
+
+	slots: {
+		base: avatarVariants.slots.base,
+		fallback: `${avatarVariants.slots.fallback} ${color.default.fallback}`,
+		image: avatarVariants.slots.image,
+	},
 
 	variants: {
-		variant: {
-			primary: { fallback: "bg-primary text-on-bold" },
-			secondary: { fallback: "bg-surface-sunken text-primary" },
-			tertiary: { fallback: avatarVariants.variants.variant.default },
-		},
 		size: {
+			sm: { base: size.sm.base },
+			md: { base: size.md.base },
+			lg: { base: size.lg.base },
 			xl: { base: "size-16" },
 		},
 		radius: {
@@ -18,12 +28,11 @@ export const avatarStyles = tv({
 			lg: { base: "rounded-lg" },
 			full: { base: "rounded-full" },
 		},
-	},
-
-	defaultVariants: {
-		variant: "primary",
-		size: "md",
-		radius: "full",
+		variant: {
+			primary: { fallback: "bg-primary text-on-bold" },
+			secondary: { fallback: "bg-surface-sunken text-primary" },
+			tertiary: {},
+		},
 	},
 });
 

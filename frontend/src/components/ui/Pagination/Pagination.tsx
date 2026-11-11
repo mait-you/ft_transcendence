@@ -60,7 +60,7 @@ export const Pagination = ({
 		return null;
 	}
 
-	const styles = paginationStyles({ radius, variant, size: props.size });
+	const styles = paginationStyles({ radius, variant });
 	const pageItems = getPageItems(page, totalPages);
 
 	return (

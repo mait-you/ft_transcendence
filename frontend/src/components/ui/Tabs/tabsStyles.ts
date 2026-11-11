@@ -1,13 +1,13 @@
 import { tabsVariants, tv, type VariantProps } from "@heroui/react";
 
 export const tabsStyles = tv({
-	slots: tabsVariants.slots,
-
 	defaultVariants: {
 		variant: "primary",
 		size: "md",
 		radius: "md",
 	},
+
+	slots: tabsVariants.slots,
 
 	variants: {
 		size: {
@@ -37,6 +37,17 @@ export const tabsStyles = tv({
 				tabIndicator: "rounded-full",
 			},
 		},
+		fitContent: {
+			true: {
+				tabListContainer: "w-fit",
+				tab: "w-fit",
+			},
+		},
+		iconOnly: {
+			true: {
+				tab: "aspect-square px-0",
+			},
+		},
 		variant: {
 			primary: {
 				tabList: "bg-surface-sunken",
@@ -55,17 +66,6 @@ export const tabsStyles = tv({
 				base: tabsVariants.variants.variant.secondary.base,
 				tab: "data-[selected]:text-primary",
 				tabListContainer: "rounded-none",
-			},
-		},
-		fitContent: {
-			true: {
-				tabListContainer: "w-fit",
-				tab: "w-fit",
-			},
-		},
-		iconOnly: {
-			true: {
-				tab: "aspect-square px-0",
 			},
 		},
 	},

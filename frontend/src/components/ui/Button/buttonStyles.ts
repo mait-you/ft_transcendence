@@ -1,20 +1,21 @@
 import { buttonVariants, tv, type VariantProps } from "@heroui/styles";
 
-export const buttonStyles = tv({
-	extend: buttonVariants,
+const { size, variant } = buttonVariants.variants;
 
-	base: "disabled:pointer-events-auto data-pending:pointer-events-auto data-pending:cursor-wait",
+export const buttonStyles = tv({
+	defaultVariants: {
+		size: "md",
+		radius: "lg",
+		variant: "primary",
+	},
+
+	base: `${buttonVariants.base} disabled:pointer-events-auto data-pending:pointer-events-auto data-pending:cursor-wait`,
 
 	variants: {
-		variant: {
-			outline: "border border-primary",
-			tertiary: "text-default",
-			ghost: "data-[hovered]:bg-transparent",
-		},
 		size: {
-			sm: "text-sm",
-			md: "text-md",
-			lg: "text-lg font-semibold",
+			sm: `${size.sm} text-sm`,
+			md: `${size.md} text-md`,
+			lg: `${size.lg} text-lg font-semibold`,
 		},
 		radius: {
 			sm: "rounded-sm",
@@ -22,10 +23,15 @@ export const buttonStyles = tv({
 			lg: "rounded-lg",
 			full: "rounded-full",
 		},
-	},
-
-	defaultVariants: {
-		radius: "lg",
+		variant: {
+			primary: variant.primary,
+			secondary: variant.secondary,
+			tertiary: `${variant.tertiary} text-default`,
+			outline: `${variant.outline} border border-primary`,
+			ghost: `${variant.ghost} data-[hovered]:bg-transparent`,
+			danger: variant.danger,
+			"danger-soft": variant["danger-soft"],
+		},
 	},
 });
 

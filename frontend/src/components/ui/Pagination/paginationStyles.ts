@@ -1,15 +1,18 @@
 import { paginationVariants, tv, type VariantProps } from "@heroui/react";
 
 export const paginationStyles = tv({
-	extend: paginationVariants,
+	defaultVariants: {
+		radius: "full",
+		variant: "primary",
+	},
 
 	slots: {
-		base: "w-fit", // <HeroPagination>
-		content: "", // <HeroPagination.Content>
-		ellipsis: "", // <HeroPagination.Ellipsis>
-		item: "", // <HeroPagination.Item>
-		link: "", // <HeroPagination.Link>, .Previous, and .Next
-		summary: "", // <HeroPagination.Summary>
+		base: `${paginationVariants.slots.base} w-fit`, // <HeroPagination>
+		content: paginationVariants.slots.content, // <HeroPagination.Content>
+		ellipsis: paginationVariants.slots.ellipsis, // <HeroPagination.Ellipsis>
+		item: paginationVariants.slots.item, // <HeroPagination.Item>
+		link: paginationVariants.slots.link, // <HeroPagination.Link>, .Previous, and .Next
+		summary: paginationVariants.slots.summary, // <HeroPagination.Summary>
 	},
 
 	variants: {
@@ -34,11 +37,6 @@ export const paginationStyles = tv({
 				link: "data-[active]:bg-transparent data-[active]:text-primary",
 			},
 		},
-	},
-
-	defaultVariants: {
-		radius: "full",
-		variant: "primary",
 	},
 });
 

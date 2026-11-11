@@ -29,7 +29,7 @@ export const Alert = ({
 	...props
 }: AlertProps) => {
 	const status = statusMap[variant];
-	const styles = alertStyles({ variant, radius, status });
+	const styles = alertStyles({ variant, radius });
 
 	// TODO: Handle action placement below the message on mobile and beside it at sm and above.
 	return (

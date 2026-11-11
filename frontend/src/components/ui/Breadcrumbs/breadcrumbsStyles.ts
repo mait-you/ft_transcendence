@@ -1,20 +1,23 @@
-import { breadcrumbsVariants, tv } from "@heroui/react";
-
-const variants = {
-	primary: { separator: "text-icon-primary" },
-	secondary: {},
-};
+import { breadcrumbsVariants, tv, type VariantProps } from "@heroui/react";
 
 export const breadcrumbsStyles = tv({
-	extend: breadcrumbsVariants,
-	variants: {
-		variant: variants,
-	},
 	defaultVariants: {
 		variant: "primary",
 	},
+
+	slots: {
+		base: breadcrumbsVariants.slots.base,
+		item: breadcrumbsVariants.slots.item,
+		link: breadcrumbsVariants.slots.link,
+		separator: breadcrumbsVariants.slots.separator,
+	},
+
+	variants: {
+		variant: {
+			primary: { separator: "text-icon-primary" },
+			secondary: {},
+		},
+	},
 });
 
-export type BreadcrumbsStyleProps = {
-	variant?: keyof typeof variants;
-};
+export type BreadcrumbsStyleProps = VariantProps<typeof breadcrumbsStyles>;

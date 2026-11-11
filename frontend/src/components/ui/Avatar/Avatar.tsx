@@ -6,14 +6,10 @@ import { avatarStyles, type AvatarStyleProps } from "./avatarStyles";
 
 export interface AvatarProps
 	extends
-		Omit<
-			HeroAvatarProps,
-			keyof AvatarStyleProps | "color" | "asChild" | "children" | "className"
-		>,
+		Omit<HeroAvatarProps, keyof AvatarStyleProps | "asChild" | "children" | "className">,
 		AvatarStyleProps {
 	name?: string;
 	src?: string;
-	variant?: Exclude<AvatarStyleProps["variant"], "default" | "soft">;
 	isOnline?: boolean;
 	className?: string;
 }

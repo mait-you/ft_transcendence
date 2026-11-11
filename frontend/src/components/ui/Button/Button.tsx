@@ -10,8 +10,6 @@ export const Button = ({ radius, className, ...props }: ButtonProps) => {
 	const style = buttonStyles({
 		variant: props.variant,
 		size: props.size,
-		fullWidth: props.fullWidth,
-		isIconOnly: props.isIconOnly,
 		radius,
 		className,
 	});

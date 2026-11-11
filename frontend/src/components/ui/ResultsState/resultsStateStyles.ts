@@ -1,6 +1,10 @@
 import { tv, type VariantProps } from "@heroui/react";
 
 export const resultsStateStyles = tv({
+	defaultVariants: {
+		layout: "block",
+	},
+
 	slots: {
 		loading: "",
 		skeleton: "w-compact h-40 rounded-lg",
@@ -21,10 +25,6 @@ export const resultsStateStyles = tv({
 				skeleton: "w-full",
 			},
 		},
-	},
-
-	defaultVariants: {
-		layout: "block",
 	},
 });
 

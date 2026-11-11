@@ -1,27 +1,25 @@
-import { linkVariants, tv } from "@heroui/react";
-
-// Extract variant keys directly because linkVariants dos't have variants
-const variants = {
-	primary: { base: "text-primary" },
-	secondary: { base: "text-secondary" },
-	tertiary: {
-		base: "text-tertiary",
-		icon: "text-icon-primary",
-	},
-};
+import { linkVariants, tv, type VariantProps } from "@heroui/react";
 
 export const linkStyles = tv({
-	extend: linkVariants,
-
-	variants: {
-		variant: variants,
-	},
-
 	defaultVariants: {
 		variant: "primary",
 	},
+
+	slots: {
+		base: linkVariants.slots.base,
+		icon: linkVariants.slots.icon,
+	},
+
+	variants: {
+		variant: {
+			primary: { base: "text-primary" },
+			secondary: { base: "text-secondary" },
+			tertiary: {
+				base: "text-tertiary",
+				icon: "text-icon-primary",
+			},
+		},
+	},
 });
 
-export type LinkStyleProps = {
-	variant?: keyof typeof variants;
-};
+export type LinkStyleProps = VariantProps<typeof linkStyles>;

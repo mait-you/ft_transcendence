@@ -1,14 +1,26 @@
 import { chipVariants, tv, type VariantProps } from "@heroui/styles";
 
+const { color, variant } = chipVariants.variants;
+
 export const chipStyles = tv({
-	extend: chipVariants,
+	defaultVariants: {
+		color: "primary",
+		radius: "lg",
+		variant: "primary",
+	},
+
+	slots: {
+		base: chipVariants.slots.base,
+		label: chipVariants.slots.label,
+	},
 
 	variants: {
-		variant: {
-			outline: "border border-current",
-		},
 		color: {
-			primary: chipVariants.variants.color.accent,
+			primary: color.accent,
+			default: color.default,
+			success: color.success,
+			warning: color.warning,
+			danger: color.danger,
 		},
 		radius: {
 			sm: "rounded-sm",
@@ -16,12 +28,13 @@ export const chipStyles = tv({
 			lg: "rounded-lg",
 			full: "rounded-full",
 		},
-	},
-
-	defaultVariants: {
-		variant: "primary",
-		color: "primary",
-		radius: "lg",
+		variant: {
+			primary: variant.primary,
+			secondary: variant.secondary,
+			tertiary: variant.tertiary,
+			soft: variant.soft,
+			outline: "border border-current",
+		},
 	},
 });
 
