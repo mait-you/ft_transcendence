@@ -1,99 +1,102 @@
-import { Field, Input, Button, Alert } from "@/components/ui";
-import { Link } from "react-router-dom";
-import { ROUTES } from "@/constants";
-import { FcGoogle } from "react-icons/fc";
-import { LuEyeOff, LuEye } from "react-icons/lu";
-import { useState } from "react";
-import axios from "axios";
-import { useAuth } from "@/hooks";
-import { useNavigate } from "react-router-dom";
-import { registerSchema } from "@/validations/authValidation";
-import { z } from "zod";
-import { registerUser, loginUser, getMe } from "@/services/authService";
+// import { Button, Alert } from "@/components/ui";
+// import { Link } from "react-router-dom";
+// import { ROUTES } from "@/constants";
+// import { FcGoogle } from "react-icons/fc";
+// import { LuEyeOff, LuEye } from "react-icons/lu";
+// import { useState } from "react";
+// import axios from "axios";
+// import { useAuth } from "@/hooks";
+// import { useNavigate } from "react-router-dom";
+// import { registerSchema } from "@/validations/authValidation";
+// import { z } from "zod";
+// import { registerUser, loginUser, getMe } from "@/services/authService";
 
-type FieldErrors = {
-	name?: string;
-	email?: string;
-	password?: string;
-	confirmPassword?: string;
-};
+// type FieldErrors = {
+// 	name?: string;
+// 	email?: string;
+// 	password?: string;
+// 	confirmPassword?: string;
+// };
+
+// TODO: Replace the removed custom Field and Input components with HeroUI.
+// Temporarily commented out until the authentication forms are updated.
 
 export const Register = () => {
-	const [showPassword, setShowPassword] = useState(false);
-	const [displayName, setDisplayName] = useState("");
-	const [email, setEmail] = useState("");
-	const [password, setPassword] = useState("");
-	const [confirmPassword, setConfirmPassword] = useState("");
-	const [loading, setLoading] = useState(false);
-	const [error, setError] = useState<string | null>(null);
-	const [fieldErrors, setfieldErrors] = useState<FieldErrors>({});
+	// const [showPassword, setShowPassword] = useState(false);
+	// const [displayName, setDisplayName] = useState("");
+	// const [email, setEmail] = useState("");
+	// const [password, setPassword] = useState("");
+	// const [confirmPassword, setConfirmPassword] = useState("");
+	// const [loading, setLoading] = useState(false);
+	// const [error, setError] = useState<string | null>(null);
+	// const [fieldErrors, setfieldErrors] = useState<FieldErrors>({});
 
-	const navigate = useNavigate();
-	const { login } = useAuth();
+	// const navigate = useNavigate();
+	// const { login } = useAuth();
 
-	const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
-		e.preventDefault();
-		setLoading(true);
-		setError(null);
-		setfieldErrors({});
-		const validationRes = registerSchema.safeParse({
-			displayName,
-			email,
-			password,
-			confirmPassword,
-		});
-		if (!validationRes.success) {
-			const errors = z.flattenError(validationRes.error).fieldErrors;
-			setfieldErrors({
-				name: errors.displayName?.[0],
-				email: errors.email?.[0],
-				password: errors.password?.[0],
-				confirmPassword: errors.confirmPassword?.[0],
-			});
-			setLoading(false);
-			return;
-		}
-		try {
-			await registerUser({
-				displayName: validationRes.data.displayName,
-				email: validationRes.data.email,
-				password: validationRes.data.password,
-			});
-		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setError(
-					err.response?.data.message ||
-						"Failed to create account. Please check your connection.",
-				);
-			} else {
-				setError("Failed to create account. Please try again.");
-			}
-			setLoading(false);
-			return;
-		}
-		try {
-			const { accessToken } = await loginUser({
-				email: validationRes.data.email,
-				password: validationRes.data.password,
-			});
-			const user = await getMe(accessToken);
-			login(user, accessToken);
-			navigate(ROUTES.HOME, { replace: true });
-		} catch (err) {
-			console.error("Auto-login failed after registration:", err);
-			navigate(`${ROUTES.LOGIN}?registered=true`, { replace: true });
-		} finally {
-			setLoading(false);
-		}
-	};
+	// const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+	// 	e.preventDefault();
+	// 	setLoading(true);
+	// 	setError(null);
+	// 	setfieldErrors({});
+	// 	const validationRes = registerSchema.safeParse({
+	// 		displayName,
+	// 		email,
+	// 		password,
+	// 		confirmPassword,
+	// 	});
+	// 	if (!validationRes.success) {
+	// 		const errors = z.flattenError(validationRes.error).fieldErrors;
+	// 		setfieldErrors({
+	// 			name: errors.displayName?.[0],
+	// 			email: errors.email?.[0],
+	// 			password: errors.password?.[0],
+	// 			confirmPassword: errors.confirmPassword?.[0],
+	// 		});
+	// 		setLoading(false);
+	// 		return;
+	// 	}
+	// 	try {
+	// 		await registerUser({
+	// 			displayName: validationRes.data.displayName,
+	// 			email: validationRes.data.email,
+	// 			password: validationRes.data.password,
+	// 		});
+	// 	} catch (err) {
+	// 		if (axios.isAxiosError(err)) {
+	// 			setError(
+	// 				err.response?.data.message ||
+	// 					"Failed to create account. Please check your connection.",
+	// 			);
+	// 		} else {
+	// 			setError("Failed to create account. Please try again.");
+	// 		}
+	// 		setLoading(false);
+	// 		return;
+	// 	}
+	// 	try {
+	// 		const { accessToken } = await loginUser({
+	// 			email: validationRes.data.email,
+	// 			password: validationRes.data.password,
+	// 		});
+	// 		const user = await getMe(accessToken);
+	// 		login(user, accessToken);
+	// 		navigate(ROUTES.HOME, { replace: true });
+	// 	} catch (err) {
+	// 		console.error("Auto-login failed after registration:", err);
+	// 		navigate(`${ROUTES.LOGIN}?registered=true`, { replace: true });
+	// 	} finally {
+	// 		setLoading(false);
+	// 	}
+	// };
 
-	const handleGoogleLogin = () => {
-		window.location.href = `${import.meta.env.VITE_API_URL || ""}/api/auth/google`;
-	};
+	// const handleGoogleLogin = () => {
+	// 	window.location.href = `${import.meta.env.VITE_API_URL || ""}/api/auth/google`;
+	// };
 
 	return (
 		<div className="max-w-md w-full mx-auto my-12 p-8 bg-bg-default border border-border-default rounded-2xl shadow-sm">
-			<div className="mb-6">
+			{/* <div className="mb-6">
 				<span className="text-xs uppercase tracking-wider font-semibold text-text-primary">
 					Join Eventra
 				</span>
@@ -107,12 +110,11 @@ export const Register = () => {
 
 			<form noValidate className="space-y-4" onSubmit={handleSubmit}>
 				{error && (
-					<Alert variant="error" title="Sign-up Failed">
+					<Alert variant="danger" title="Sign-up Failed">
 						{error}
 					</Alert>
 				)}
 
-				{/* Name */}
 				<Field label="Name" error={fieldErrors.name} required>
 					<Input
 						name="displayName"
@@ -126,7 +128,6 @@ export const Register = () => {
 					/>
 				</Field>
 
-				{/* email */}
 				<Field label="Email Address" error={fieldErrors.email} required>
 					<Input
 						name="email"
@@ -140,7 +141,6 @@ export const Register = () => {
 					/>
 				</Field>
 
-				{/* password */}
 				<Field label="Password" error={fieldErrors.password} required>
 					<Input
 						name="password"
@@ -164,7 +164,6 @@ export const Register = () => {
 					/>
 				</Field>
 
-				{/* Confirm password */}
 				<Field label="Confirm password" error={fieldErrors.confirmPassword} required>
 					<Input
 						name="confirmPassword"
@@ -178,7 +177,7 @@ export const Register = () => {
 					/>
 				</Field>
 
-				<Button type="submit" loading={loading} className="w-full">
+				<Button type="submit" isPending={loading} className="w-full">
 					{loading ? "Create Account..." : "Create Account"}
 				</Button>
 			</form>
@@ -196,8 +195,8 @@ export const Register = () => {
 					variant="outline"
 					className="w-full"
 					onClick={handleGoogleLogin}
-					leftIcon={<FcGoogle size={20} />}
 				>
+					<FcGoogle size={20} />
 					Continue with Google
 				</Button>
 				<p className="text-xs text-center text-text-secondary">
@@ -218,7 +217,7 @@ export const Register = () => {
 				<Link to={ROUTES.LOGIN} className="font-medium text-text-primary hover:underline">
 					Log in
 				</Link>
-			</p>
+			</p> */}
 		</div>
 	);
 };

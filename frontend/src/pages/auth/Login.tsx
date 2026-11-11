@@ -1,88 +1,91 @@
-import { Field, Input, Button, Alert } from "@/components/ui";
-import { Link } from "react-router-dom";
-import { ROUTES } from "@/constants";
-import { FcGoogle } from "react-icons/fc";
-import { LuEyeOff, LuEye } from "react-icons/lu";
-import { useState } from "react";
-import axios from "axios";
-import { useAuth } from "@/hooks";
-import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
-import { loginSchema } from "@/validations/authValidation";
-import { z } from "zod";
-import { loginUser, getMe } from "@/services/authService";
+// import { Button, Alert } from "@/components/ui";
+// import { Link } from "react-router-dom";
+// import { ROUTES } from "@/constants";
+// import { FcGoogle } from "react-icons/fc";
+// import { LuEyeOff, LuEye } from "react-icons/lu";
+// import { useState } from "react";
+// import axios from "axios";
+// import { useAuth } from "@/hooks";
+// import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
+// import { loginSchema } from "@/validations/authValidation";
+// import { z } from "zod";
+// import { loginUser, getMe } from "@/services/authService";
 
-type FieldErrors = {
-	email?: string;
-	password?: string;
-};
+// type FieldErrors = {
+// 	email?: string;
+// 	password?: string;
+// };
 
-const oauthErrorMessages: Record<string, string> = {
-	access_denied: "Google sign-in was canceled. Please try again or use your email and password.",
-	account_deactivated: "Your account has been deactivated. Please contact support.",
-	session_expired: "Your sign-in session expired. Please try again.",
-	missing_authorization_code: "Could not verify your Google account. Please try again.",
-	server_error: "Something went wrong on our end. Please try again later.",
-};
+// const oauthErrorMessages: Record<string, string> = {
+// 	access_denied: "Google sign-in was canceled. Please try again or use your email and password.",
+// 	account_deactivated: "Your account has been deactivated. Please contact support.",
+// 	session_expired: "Your sign-in session expired. Please try again.",
+// 	missing_authorization_code: "Could not verify your Google account. Please try again.",
+// 	server_error: "Something went wrong on our end. Please try again later.",
+// };
+
+// TODO: Replace the removed custom Field and Input components with HeroUI.
+// Temporarily commented out until the authentication forms are updated.
 
 export const Login = () => {
-	const [showPassword, setShowPassword] = useState(false);
-	const [email, setEmail] = useState("");
-	const [password, setPassword] = useState("");
-	const [rememberMe, setRememberMe] = useState(false);
-	const [loading, setLoading] = useState(false);
-	const [error, setError] = useState<string | null>(null);
-	const [fieldErrors, setfieldErrors] = useState<FieldErrors>({});
-	const [searchParams, setSearchParams] = useSearchParams();
+	// const [showPassword, setShowPassword] = useState(false);
+	// const [email, setEmail] = useState("");
+	// const [password, setPassword] = useState("");
+	// const [rememberMe, setRememberMe] = useState(false);
+	// const [loading, setLoading] = useState(false);
+	// const [error, setError] = useState<string | null>(null);
+	// const [fieldErrors, setfieldErrors] = useState<FieldErrors>({});
+	// const [searchParams, setSearchParams] = useSearchParams();
 
-	const navigate = useNavigate();
-	const location = useLocation();
-	const { login } = useAuth();
-	const errorFromUrl = searchParams.get("error");
+	// const navigate = useNavigate();
+	// const location = useLocation();
+	// const { login } = useAuth();
+	// const errorFromUrl = searchParams.get("error");
 
-	const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
-		e.preventDefault();
-		setLoading(true);
-		setError(null);
-		setfieldErrors({});
-		setSearchParams({});
-		const validationRes = loginSchema.safeParse({ email, password });
-		if (!validationRes.success) {
-			const errors = z.flattenError(validationRes.error).fieldErrors;
-			setfieldErrors({
-				email: errors.email?.[0],
-				password: errors.password?.[0],
-			});
-			setLoading(false);
-			return;
-		}
-		try {
-			const { accessToken } = await loginUser({
-				email: validationRes.data.email,
-				password: validationRes.data.password,
-				rememberMe,
-			});
-			const user = await getMe(accessToken);
-			login(user, accessToken);
-			const destination = location.state?.from?.pathname || ROUTES.HOME;
-			navigate(destination, { replace: true });
-		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setError(err.response?.data.message);
-			} else {
-				setError("Invalid credentials. Please try again.");
-			}
-		} finally {
-			setLoading(false);
-		}
-	};
+	// const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+	// 	e.preventDefault();
+	// 	setLoading(true);
+	// 	setError(null);
+	// 	setfieldErrors({});
+	// 	setSearchParams({});
+	// 	const validationRes = loginSchema.safeParse({ email, password });
+	// 	if (!validationRes.success) {
+	// 		const errors = z.flattenError(validationRes.error).fieldErrors;
+	// 		setfieldErrors({
+	// 			email: errors.email?.[0],
+	// 			password: errors.password?.[0],
+	// 		});
+	// 		setLoading(false);
+	// 		return;
+	// 	}
+	// 	try {
+	// 		const { accessToken } = await loginUser({
+	// 			email: validationRes.data.email,
+	// 			password: validationRes.data.password,
+	// 			rememberMe,
+	// 		});
+	// 		const user = await getMe(accessToken);
+	// 		login(user, accessToken);
+	// 		const destination = location.state?.from?.pathname || ROUTES.HOME;
+	// 		navigate(destination, { replace: true });
+	// 	} catch (err) {
+	// 		if (axios.isAxiosError(err)) {
+	// 			setError(err.response?.data.message);
+	// 		} else {
+	// 			setError("Invalid credentials. Please try again.");
+	// 		}
+	// 	} finally {
+	// 		setLoading(false);
+	// 	}
+	// };
 
-	const handleGoogleLogin = () => {
-		window.location.href = `${import.meta.env.VITE_API_URL || ""}/api/auth/google`;
-	};
+	// const handleGoogleLogin = () => {
+	// 	window.location.href = `${import.meta.env.VITE_API_URL || ""}/api/auth/google`;
+	// };
 
 	return (
 		<div className="max-w-md w-full mx-auto my-12 p-8 bg-surface-raised border border-default rounded-2xl shadow-raised">
-			<div className="mb-6">
+			{/* <div className="mb-6">
 				<span className="text-xs uppercase tracking-wider font-semibold text-primary">
 					Welcome back
 				</span>
@@ -99,12 +102,12 @@ export const Login = () => {
 					</Alert>
 				)}
 				{error && (
-					<Alert variant="error" title="Sign-in Failed">
+					<Alert variant="danger" title="Sign-in Failed">
 						{error}
 					</Alert>
 				)}
 				{errorFromUrl && (
-					<Alert variant="error" title="Google authentication failed">
+					<Alert variant="danger" title="Google authentication failed">
 						{oauthErrorMessages[errorFromUrl] ||
 							"An unexpected error occurred during sign-in. Please try again."}
 					</Alert>
@@ -164,7 +167,7 @@ export const Login = () => {
 					</Link>
 				</div>
 
-				<Button type="submit" loading={loading} className="w-full">
+				<Button type="submit" isPending={loading} className="w-full">
 					{loading ? "Logging in..." : "Log in"}
 				</Button>
 			</form>
@@ -182,8 +185,8 @@ export const Login = () => {
 					variant="outline"
 					className="w-full"
 					onClick={handleGoogleLogin}
-					leftIcon={<FcGoogle size={20} />}
 				>
+					<FcGoogle size={20} />
 					Continue with Google
 				</Button>
 			</div>
@@ -193,7 +196,7 @@ export const Login = () => {
 				<Link to={ROUTES.SIGNUP} className="font-medium text-primary hover:underline">
 					Create account
 				</Link>
-			</p>
+			</p> */}
 		</div>
 	);
 };
