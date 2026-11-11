@@ -1,102 +1,100 @@
-// import { Button, Alert } from "@/components/ui";
-// import { Link } from "react-router-dom";
-// import { ROUTES } from "@/constants";
-// import { FcGoogle } from "react-icons/fc";
-// import { LuEyeOff, LuEye } from "react-icons/lu";
-// import { useState } from "react";
-// import axios from "axios";
-// import { useAuth } from "@/hooks";
-// import { useNavigate } from "react-router-dom";
-// import { registerSchema } from "@/validations/authValidation";
-// import { z } from "zod";
-// import { registerUser, loginUser, getMe } from "@/services/authService";
+import { Button, Alert } from "@/components/ui";
+import { Link } from "react-router-dom";
+import { ROUTES } from "@/constants";
+import { FcGoogle } from "react-icons/fc";
+import { LuEyeOff, LuEye } from "react-icons/lu";
+import { useState } from "react";
+import axios from "axios";
+import { useAuth } from "@/hooks";
+import { useNavigate } from "react-router-dom";
+import { registerSchema } from "@/validations/authValidation";
+import { z } from "zod";
+import { registerUser, loginUser, getMe } from "@/services/authService";
+import { TextField, Input, Label, FieldError, InputGroup } from "@heroui/react";
 
-// type FieldErrors = {
-// 	name?: string;
-// 	email?: string;
-// 	password?: string;
-// 	confirmPassword?: string;
-// };
-
-// TODO: Replace the removed custom Field and Input components with HeroUI.
-// Temporarily commented out until the authentication forms are updated.
+type FieldErrors = {
+	name?: string;
+	email?: string;
+	password?: string;
+	confirmPassword?: string;
+};
 
 export const Register = () => {
-	// const [showPassword, setShowPassword] = useState(false);
-	// const [displayName, setDisplayName] = useState("");
-	// const [email, setEmail] = useState("");
-	// const [password, setPassword] = useState("");
-	// const [confirmPassword, setConfirmPassword] = useState("");
-	// const [loading, setLoading] = useState(false);
-	// const [error, setError] = useState<string | null>(null);
-	// const [fieldErrors, setfieldErrors] = useState<FieldErrors>({});
+	const [showPassword, setShowPassword] = useState(false);
+	const [displayName, setDisplayName] = useState("");
+	const [email, setEmail] = useState("");
+	const [password, setPassword] = useState("");
+	const [confirmPassword, setConfirmPassword] = useState("");
+	const [loading, setLoading] = useState(false);
+	const [error, setError] = useState<string | null>(null);
+	const [fieldErrors, setfieldErrors] = useState<FieldErrors>({});
 
-	// const navigate = useNavigate();
-	// const { login } = useAuth();
+	const navigate = useNavigate();
+	const { login } = useAuth();
 
-	// const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
-	// 	e.preventDefault();
-	// 	setLoading(true);
-	// 	setError(null);
-	// 	setfieldErrors({});
-	// 	const validationRes = registerSchema.safeParse({
-	// 		displayName,
-	// 		email,
-	// 		password,
-	// 		confirmPassword,
-	// 	});
-	// 	if (!validationRes.success) {
-	// 		const errors = z.flattenError(validationRes.error).fieldErrors;
-	// 		setfieldErrors({
-	// 			name: errors.displayName?.[0],
-	// 			email: errors.email?.[0],
-	// 			password: errors.password?.[0],
-	// 			confirmPassword: errors.confirmPassword?.[0],
-	// 		});
-	// 		setLoading(false);
-	// 		return;
-	// 	}
-	// 	try {
-	// 		await registerUser({
-	// 			displayName: validationRes.data.displayName,
-	// 			email: validationRes.data.email,
-	// 			password: validationRes.data.password,
-	// 		});
-	// 	} catch (err) {
-	// 		if (axios.isAxiosError(err)) {
-	// 			setError(
-	// 				err.response?.data.message ||
-	// 					"Failed to create account. Please check your connection.",
-	// 			);
-	// 		} else {
-	// 			setError("Failed to create account. Please try again.");
-	// 		}
-	// 		setLoading(false);
-	// 		return;
-	// 	}
-	// 	try {
-	// 		const { accessToken } = await loginUser({
-	// 			email: validationRes.data.email,
-	// 			password: validationRes.data.password,
-	// 		});
-	// 		const user = await getMe(accessToken);
-	// 		login(user, accessToken);
-	// 		navigate(ROUTES.HOME, { replace: true });
-	// 	} catch (err) {
-	// 		console.error("Auto-login failed after registration:", err);
-	// 		navigate(`${ROUTES.LOGIN}?registered=true`, { replace: true });
-	// 	} finally {
-	// 		setLoading(false);
-	// 	}
-	// };
+	const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+		e.preventDefault();
+		setLoading(true);
+		setError(null);
+		setfieldErrors({});
+		const validationRes = registerSchema.safeParse({
+			displayName,
+			email,
+			password,
+			confirmPassword,
+		});
+		if (!validationRes.success) {
+			const errors = z.flattenError(validationRes.error).fieldErrors;
+			setfieldErrors({
+				name: errors.displayName?.[0],
+				email: errors.email?.[0],
+				password: errors.password?.[0],
+				confirmPassword: errors.confirmPassword?.[0],
+			});
+			setLoading(false);
+			return;
+		}
+		try {
+			await registerUser({
+				displayName: validationRes.data.displayName,
+				email: validationRes.data.email,
+				password: validationRes.data.password,
+			});
+		} catch (err) {
+			if (axios.isAxiosError(err)) {
+				setError(
+					err.response?.data.message ||
+						"Failed to create account. Please check your connection.",
+				);
+			} else {
+				setError("Failed to create account. Please try again.");
+			}
+			setLoading(false);
+			return;
+		}
+		try {
+			const { accessToken } = await loginUser({
+				email: validationRes.data.email,
+				password: validationRes.data.password,
+			});
+			const user = await getMe(accessToken);
+			login(user, accessToken);
+			navigate(ROUTES.HOME, { replace: true });
+		} catch (err) {
+			console.error("Auto-login failed after registration:", err);
+			navigate(`${ROUTES.LOGIN}?registered=true`, { replace: true });
+		} finally {
+			setLoading(false);
+		}
+	};
 
-	// const handleGoogleLogin = () => {
-	// 	window.location.href = `${import.meta.env.VITE_API_URL || ""}/api/auth/google`;
-	// };
+	const handleGoogleLogin = () => {
+		window.location.href = `${import.meta.env.VITE_API_URL || ""}/api/auth/google`;
+	};
 
 	return (
 		<div className="max-w-md w-full mx-auto my-12 p-8 bg-surface-raised border border-default rounded-2xl shadow-raised">
-			{/* <div className="mb-6">
+			<div className="mb-6">
 				<span className="text-xs uppercase tracking-wider font-semibold text-primary">
 					Join Eventra
 				</span>
@@ -115,7 +113,8 @@ export const Register = () => {
 					</Alert>
 				)}
 
-				<Field label="Name" error={fieldErrors.name} required>
+				<TextField isInvalid={!!fieldErrors.name} isRequired>
+					<Label className="text-sm font-medium text-default">Name</Label>
 					<Input
 						name="displayName"
 						type="text"
@@ -126,9 +125,11 @@ export const Register = () => {
 							setDisplayName(e.target.value);
 						}}
 					/>
-				</Field>
+					<FieldError>{fieldErrors.name}</FieldError>
+				</TextField>
 
-				<Field label="Email Address" error={fieldErrors.email} required>
+				<TextField isInvalid={!!fieldErrors.email} isRequired>
+					<Label className="text-sm font-medium text-default">Email Address</Label>
 					<Input
 						name="email"
 						type="email"
@@ -139,32 +140,38 @@ export const Register = () => {
 							setEmail(e.target.value);
 						}}
 					/>
-				</Field>
+					<FieldError>{fieldErrors.email}</FieldError>
+				</TextField>
 
-				<Field label="Password" error={fieldErrors.password} required>
-					<Input
-						name="password"
-						rightIcon={
+				<TextField isInvalid={!!fieldErrors.password} isRequired>
+					<Label className="text-sm font-medium text-default">Password</Label>
+					<InputGroup>
+						<InputGroup.Input
+							name="password"
+							type={showPassword ? "text" : "password"}
+							autoComplete="new-password"
+							placeholder="At least 6 characters"
+							value={password}
+							onChange={(e) => {
+								setPassword(e.target.value);
+							}}
+						/>
+						<InputGroup.Suffix>
 							<button
 								type="button"
 								onClick={() => setShowPassword(!showPassword)}
-								className="text-md text-secondary hover:text-primary cursor-pointer"
+								className="text-md text-icon-secondary hover:text-icon-primary cursor-pointer"
 								aria-label={showPassword ? "Hide password" : "Show password"}
 							>
 								{showPassword ? <LuEyeOff /> : <LuEye />}
 							</button>
-						}
-						type={showPassword ? "text" : "password"}
-						autoComplete="new-password"
-						placeholder="At least 6 characters"
-						value={password}
-						onChange={(e) => {
-							setPassword(e.target.value);
-						}}
-					/>
-				</Field>
+						</InputGroup.Suffix>
+					</InputGroup>
+					<FieldError>{fieldErrors.password}</FieldError>
+				</TextField>
 
-				<Field label="Confirm password" error={fieldErrors.confirmPassword} required>
+				<TextField isInvalid={!!fieldErrors.confirmPassword} isRequired>
+					<Label className="text-sm font-medium text-default">Confirm password</Label>
 					<Input
 						name="confirmPassword"
 						type="password"
@@ -175,7 +182,8 @@ export const Register = () => {
 							setConfirmPassword(e.target.value);
 						}}
 					/>
-				</Field>
+					<FieldError>{fieldErrors.confirmPassword}</FieldError>
+				</TextField>
 
 				<Button type="submit" isPending={loading} className="w-full">
 					{loading ? "Create Account..." : "Create Account"}
@@ -217,7 +225,7 @@ export const Register = () => {
 				<Link to={ROUTES.LOGIN} className="font-medium text-primary hover:underline">
 					Log in
 				</Link>
-			</p> */}
+			</p>
 		</div>
 	);
 };
