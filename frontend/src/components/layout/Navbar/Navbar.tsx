@@ -47,7 +47,7 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 	return (
 		<>
 			<nav className="sticky top-0 z-sticky border-b-thin border-default bg-surface/60 backdrop-blur rounded-b-md shadow-raised">
-				<div className="mx-auto flex h-14 items-center justify-between px-3">
+				<div className="mx-auto max-w-page flex h-14 items-center justify-between px-3">
 					<Link
 						to={ROUTES.HOME}
 						className="font-display text-xl font-bold tracking-tight text-primary"

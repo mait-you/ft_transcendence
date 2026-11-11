@@ -1,15 +1,13 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useEvents } from "@/hooks";
 import { Link } from "react-router-dom";
-import { LuSearch, LuX, LuEraser } from "react-icons/lu";
+import { LuX } from "react-icons/lu";
+import { Modal } from "@heroui/react";
 
-import { Modal, InputGroup } from "@heroui/react";
-import { Button } from "@/components/ui";
+import { Button, SearchField } from "@/components/ui";
+import { useEvents } from "@/hooks";
 import { ROUTES } from "@/constants";
 import { formatDate } from "@/utils/formatDate";
-
-import type { ChangeEvent } from "react";
 
 interface EventSearchModalProps {
 	open?: boolean;
@@ -22,7 +20,7 @@ const EventSearchModal = ({ open = false, onClose }: EventSearchModalProps) => {
 	const [prevOpen, setPrevOpen] = useState(open);
 	const [searchTxt, setSearchTxt] = useState("");
 
-	// Reset search text during render when closing to avoid stale queries on reopen
+	// Reset search text when closing the modal
 	if (prevOpen !== open) {
 		setPrevOpen(open);
 		if (!open) setSearchTxt("");
@@ -66,31 +64,14 @@ const EventSearchModal = ({ open = false, onClose }: EventSearchModalProps) => {
 								results.length > 0 ? "border-b-thin border-default" : ""
 							}`}
 						>
-							<InputGroup variant="secondary" className="flex-1">
-								<InputGroup.Prefix>
-									<LuSearch className="size-4 text-icon-secondary" />
-								</InputGroup.Prefix>
-								<InputGroup.Input
-									value={searchTxt}
-									onChange={(event: ChangeEvent<HTMLInputElement>) =>
-										setSearchTxt(event.target.value)
-									}
-									placeholder={t("events.search.placeholder")}
-									autoFocus
-								/>
-								{searchTxt && (
-									<InputGroup.Suffix>
-										<button
-											type="button"
-											onClick={() => setSearchTxt("")}
-											title={t("events.search.clear")}
-											className="cursor-pointer text-icon-secondary hover:text-icon-primary"
-										>
-											<LuEraser className="size-4" />
-										</button>
-									</InputGroup.Suffix>
-								)}
-							</InputGroup>
+							<SearchField
+								value={searchTxt}
+								onChange={setSearchTxt}
+								placeholder={t("events.search.placeholder")}
+								variant="secondary"
+								className="flex-1"
+								autoFocus
+							/>
 
 							<Button variant="secondary" size="sm" isIconOnly onPress={onClose}>
 								<LuX className="size-4" />
@@ -98,7 +79,7 @@ const EventSearchModal = ({ open = false, onClose }: EventSearchModalProps) => {
 						</Modal.Body>
 
 						{results.length > 0 && (
-							<Modal.Footer className="max-h-80 overflow-y-auto scrollbar-hide p-2 flex-col items-stretch">
+							<Modal.Footer className="max-h-80 flex-col items-stretch overflow-y-auto p-2 scrollbar-hide">
 								{results.map((event) => (
 									<Link
 										key={event.id}
