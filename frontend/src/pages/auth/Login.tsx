@@ -1,91 +1,89 @@
-// import { Button, Alert } from "@/components/ui";
-// import { Link } from "react-router-dom";
-// import { ROUTES } from "@/constants";
-// import { FcGoogle } from "react-icons/fc";
-// import { LuEyeOff, LuEye } from "react-icons/lu";
-// import { useState } from "react";
-// import axios from "axios";
-// import { useAuth } from "@/hooks";
-// import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
-// import { loginSchema } from "@/validations/authValidation";
-// import { z } from "zod";
-// import { loginUser, getMe } from "@/services/authService";
+import { Button, Alert } from "@/components/ui";
+import { Link } from "react-router-dom";
+import { ROUTES } from "@/constants";
+import { FcGoogle } from "react-icons/fc";
+import { LuEyeOff, LuEye } from "react-icons/lu";
+import { useState } from "react";
+import axios from "axios";
+import { useAuth } from "@/hooks";
+import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
+import { loginSchema } from "@/validations/authValidation";
+import { z } from "zod";
+import { loginUser, getMe } from "@/services/authService";
+import { Input, TextField, FieldError, Label, InputGroup } from "@heroui/react";
 
-// type FieldErrors = {
-// 	email?: string;
-// 	password?: string;
-// };
+type FieldErrors = {
+	email?: string;
+	password?: string;
+};
 
-// const oauthErrorMessages: Record<string, string> = {
-// 	access_denied: "Google sign-in was canceled. Please try again or use your email and password.",
-// 	account_deactivated: "Your account has been deactivated. Please contact support.",
-// 	session_expired: "Your sign-in session expired. Please try again.",
-// 	missing_authorization_code: "Could not verify your Google account. Please try again.",
-// 	server_error: "Something went wrong on our end. Please try again later.",
-// };
-
-// TODO: Replace the removed custom Field and Input components with HeroUI.
-// Temporarily commented out until the authentication forms are updated.
+const oauthErrorMessages: Record<string, string> = {
+	access_denied: "Google sign-in was canceled. Please try again or use your email and password.",
+	account_deactivated: "Your account has been deactivated. Please contact support.",
+	session_expired: "Your sign-in session expired. Please try again.",
+	missing_authorization_code: "Could not verify your Google account. Please try again.",
+	server_error: "Something went wrong on our end. Please try again later.",
+};
 
 export const Login = () => {
-	// const [showPassword, setShowPassword] = useState(false);
-	// const [email, setEmail] = useState("");
-	// const [password, setPassword] = useState("");
-	// const [rememberMe, setRememberMe] = useState(false);
-	// const [loading, setLoading] = useState(false);
-	// const [error, setError] = useState<string | null>(null);
-	// const [fieldErrors, setfieldErrors] = useState<FieldErrors>({});
-	// const [searchParams, setSearchParams] = useSearchParams();
+	const [showPassword, setShowPassword] = useState(false);
+	const [email, setEmail] = useState("");
+	const [password, setPassword] = useState("");
+	const [rememberMe, setRememberMe] = useState(false);
+	const [loading, setLoading] = useState(false);
+	const [error, setError] = useState<string | null>(null);
+	const [fieldErrors, setfieldErrors] = useState<FieldErrors>({});
+	const [searchParams, setSearchParams] = useSearchParams();
 
-	// const navigate = useNavigate();
-	// const location = useLocation();
-	// const { login } = useAuth();
-	// const errorFromUrl = searchParams.get("error");
+	const navigate = useNavigate();
+	const location = useLocation();
+	const { login } = useAuth();
+	const errorFromUrl = searchParams.get("error");
 
-	// const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
-	// 	e.preventDefault();
-	// 	setLoading(true);
-	// 	setError(null);
-	// 	setfieldErrors({});
-	// 	setSearchParams({});
-	// 	const validationRes = loginSchema.safeParse({ email, password });
-	// 	if (!validationRes.success) {
-	// 		const errors = z.flattenError(validationRes.error).fieldErrors;
-	// 		setfieldErrors({
-	// 			email: errors.email?.[0],
-	// 			password: errors.password?.[0],
-	// 		});
-	// 		setLoading(false);
-	// 		return;
-	// 	}
-	// 	try {
-	// 		const { accessToken } = await loginUser({
-	// 			email: validationRes.data.email,
-	// 			password: validationRes.data.password,
-	// 			rememberMe,
-	// 		});
-	// 		const user = await getMe(accessToken);
-	// 		login(user, accessToken);
-	// 		const destination = location.state?.from?.pathname || ROUTES.HOME;
-	// 		navigate(destination, { replace: true });
-	// 	} catch (err) {
-	// 		if (axios.isAxiosError(err)) {
-	// 			setError(err.response?.data.message);
-	// 		} else {
-	// 			setError("Invalid credentials. Please try again.");
-	// 		}
-	// 	} finally {
-	// 		setLoading(false);
-	// 	}
-	// };
+	const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+		e.preventDefault();
+		setLoading(true);
+		setError(null);
+		setfieldErrors({});
+		setSearchParams({});
+		const validationRes = loginSchema.safeParse({ email, password });
+		if (!validationRes.success) {
+			const errors = z.flattenError(validationRes.error).fieldErrors;
+			setfieldErrors({
+				email: errors.email?.[0],
+				password: errors.password?.[0],
+			});
+			setLoading(false);
+			return;
+		}
+		try {
+			const { accessToken } = await loginUser({
+				email: validationRes.data.email,
+				password: validationRes.data.password,
+				rememberMe,
+			});
+			const user = await getMe(accessToken);
+			login(user, accessToken);
+			const destination = location.state?.from?.pathname || ROUTES.HOME;
+			navigate(destination, { replace: true });
+		} catch (err) {
+			if (axios.isAxiosError(err)) {
+				setError(err.response?.data.message);
+			} else {
+				setError("Invalid credentials. Please try again.");
+			}
+		} finally {
+			setLoading(false);
+		}
+	};
 
-	// const handleGoogleLogin = () => {
-	// 	window.location.href = `${import.meta.env.VITE_API_URL || ""}/api/auth/google`;
-	// };
+	const handleGoogleLogin = () => {
+		window.location.href = `${import.meta.env.VITE_API_URL || ""}/api/auth/google`;
+	};
 
 	return (
 		<div className="max-w-md w-full mx-auto my-12 p-8 bg-surface-raised border border-default rounded-2xl shadow-raised">
-			{/* <div className="mb-6">
+			<div className="mb-6">
 				<span className="text-xs uppercase tracking-wider font-semibold text-primary">
 					Welcome back
 				</span>
@@ -112,7 +110,8 @@ export const Login = () => {
 							"An unexpected error occurred during sign-in. Please try again."}
 					</Alert>
 				)}
-				<Field label="Email Address" error={fieldErrors.email} required>
+				<TextField isInvalid={!!fieldErrors.email} isRequired>
+					<Label className="text-sm font-medium text-default">Email Address</Label>
 					<Input
 						name="email"
 						type="email"
@@ -123,12 +122,24 @@ export const Login = () => {
 							setEmail(e.target.value);
 						}}
 					/>
-				</Field>
+					<FieldError>{fieldErrors.email}</FieldError>
+				</TextField>
 
-				<Field label="Password" error={fieldErrors.password} required>
-					<Input
-						name="password"
-						rightIcon={
+				<TextField isInvalid={!!fieldErrors.password} isRequired>
+					<Label className="text-sm font-medium text-default">Password</Label>
+
+					<InputGroup>
+						<InputGroup.Input
+							name="password"
+							type={showPassword ? "text" : "password"}
+							autoComplete="current-password"
+							placeholder="•••••••••"
+							value={password}
+							onChange={(e) => {
+								setPassword(e.target.value);
+							}}
+						/>
+						<InputGroup.Suffix>
 							<button
 								type="button"
 								onClick={() => setShowPassword(!showPassword)}
@@ -137,16 +148,11 @@ export const Login = () => {
 							>
 								{showPassword ? <LuEyeOff /> : <LuEye />}
 							</button>
-						}
-						type={showPassword ? "text" : "password"}
-						autoComplete="current-password"
-						placeholder="•••••••••"
-						value={password}
-						onChange={(e) => {
-							setPassword(e.target.value);
-						}}
-					/>
-				</Field>
+						</InputGroup.Suffix>
+					</InputGroup>
+
+					<FieldError>{fieldErrors.password}</FieldError>
+				</TextField>
 
 				<div className="flex justify-between items-center text-sm pt-1">
 					<label className="flex items-center gap-2 cursor-pointer select-none text-secondary">
@@ -196,7 +202,7 @@ export const Login = () => {
 				<Link to={ROUTES.SIGNUP} className="font-medium text-primary hover:underline">
 					Create account
 				</Link>
-			</p> */}
+			</p>
 		</div>
 	);
 };
