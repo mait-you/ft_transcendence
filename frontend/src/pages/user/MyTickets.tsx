@@ -1,4 +1,4 @@
-import { Badge, Alert } from "@/components/ui";
+import { Chip, Alert } from "@/components/ui";
 import { useTranslation } from "react-i18next";
 
 export const MyTickets = () => {
@@ -8,7 +8,7 @@ export const MyTickets = () => {
 	return (
 		<div>
 			<div className="flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
-				<Badge>{t("tickets.badge")}</Badge>
+				<Chip>{t("tickets.badge")}</Chip>
 
 				<h1 className="font-display text-3xl font-bold tracking-tight text-default md:text-5xl lg:text-6xl">
 					{t("tickets.title")}

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Badge } from "@/components/ui";
+import { Chip } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { formatDateShort } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
@@ -32,14 +32,14 @@ const EventCard = ({ event }: EventCardProps) => {
 
 			<div className="flex flex-col gap-3 p-4">
 				<div className="flex items-center justify-between">
-					<Badge variant="secondary" size="sm">
+					<Chip variant="secondary" size="sm">
 						{event.categories?.categorie_name ?? t("events.card.uncategorized")}
-					</Badge>
+					</Chip>
 
 					{Number(event.price) === 0 && (
-						<Badge variant="success" size="sm">
+						<Chip color="success" variant="secondary" size="sm">
 							{t("events.card.free")}
-						</Badge>
+						</Chip>
 					)}
 				</div>
 

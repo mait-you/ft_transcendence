@@ -4,7 +4,7 @@ import { formatDate } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
 import { useEventDetails } from "@/hooks";
 
-import { Avatar, Badge, Alert } from "@/components/ui";
+import { Avatar, Chip, Alert } from "@/components/ui";
 
 export const EventDetails = () => {
 	const { t } = useTranslation();
@@ -47,9 +47,9 @@ export const EventDetails = () => {
 				<div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-3 lg:grid-rows-2">
 					<div className="lg:col-span-2">
 						<div className="flex items-center gap-3">
-							<Badge variant="secondary">
+							<Chip variant="secondary">
 								{event.categories?.categorie_name ?? t("events.card.uncategorized")}
-							</Badge>
+							</Chip>
 						</div>
 
 						<h1 className="mt-3 text-3xl font-bold text-primary sm:text-4xl">
@@ -84,9 +84,9 @@ export const EventDetails = () => {
 							<p className="text-sm text-secondary">{t("events.details.price")}</p>
 							<p className="mt-2 font-medium text-primary">
 								{Number(event.price) === 0 ? (
-									<Badge variant="success" size="sm">
+									<Chip color="success" variant="secondary" size="sm">
 										{t("events.card.free")}
-									</Badge>
+									</Chip>
 								) : (
 									formatPrice(event.price)
 								)}

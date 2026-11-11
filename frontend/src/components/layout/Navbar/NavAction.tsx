@@ -50,9 +50,8 @@ const NavAction = ({ item, mobile = false, onClick }: NavActionProps) => {
 		<Button
 			variant="secondary"
 			size="md"
-			iconOnly={!mobile}
-			onClick={onClick}
-			title={item.label}
+			isIconOnly={!mobile}
+			onPress={onClick}
 			className={mobile ? "w-full justify-start" : ""}
 		>
 			<item.icon className={mobile ? "size-4" : "size-5"} />

@@ -4,15 +4,19 @@ import { useEvents } from "@/hooks";
 import { Link } from "react-router-dom";
 import { LuSearch, LuX, LuEraser } from "react-icons/lu";
 
-import { Button, Input, Modal } from "@/components/ui";
+import { Modal, InputGroup } from "@heroui/react";
+import { Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { formatDate } from "@/utils/formatDate";
 
-import type { ComponentProps } from "react";
+import type { ChangeEvent } from "react";
 
-type EventSearchModalProps = ComponentProps<typeof Modal>;
+interface EventSearchModalProps {
+	open?: boolean;
+	onClose?: () => void;
+}
 
-const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalProps) => {
+const EventSearchModal = ({ open = false, onClose }: EventSearchModalProps) => {
 	const { t } = useTranslation();
 	const { events, loading, error } = useEvents();
 	const [prevOpen, setPrevOpen] = useState(open);
@@ -53,76 +57,73 @@ const EventSearchModal = ({ open = false, onClose, ...props }: EventSearchModalP
 	}
 
 	return (
-		<Modal
-			open={open}
-			onClose={onClose}
-			size="lg"
-			position="topCenter"
-			className="rounded-xl"
-			{...props}
-		>
-			<Modal.Body
-				className={`flex items-center gap-3 px-3 py-2 ${
-					results.length > 0 ? "border-b-thin border-default" : ""
-				}`}
-			>
-				<Input
-					variant="secondary"
-					size="sm"
-					value={searchTxt}
-					onChange={(event) => setSearchTxt(event.target.value)}
-					placeholder={t("events.search.placeholder")}
-					focusStyle={false}
-					leftIcon={<LuSearch className="size-4 text-icon-secondary" />}
-					autoFocus
-				/>
-
-				{searchTxt && (
-					<Button
-						variant="link"
-						size="sm"
-						iconOnly
-						onClick={() => setSearchTxt("")}
-						title={t("events.search.clear")}
-					>
-						<LuEraser className="size-4" />
-					</Button>
-				)}
-
-				<Button
-					variant="secondary"
-					size="sm"
-					iconOnly
-					onClick={onClose}
-					title={t("events.search.close")}
-				>
-					<LuX className="size-4" />
-				</Button>
-			</Modal.Body>
-
-			{results.length > 0 && (
-				<Modal.Footer className="max-h-80 overflow-y-auto scrollbar-hide p-2 flex-col items-stretch">
-					{results.map((event) => (
-						<Link
-							key={event.id}
-							to={ROUTES.EVENT_DETAILS.replace(":id", event.id)}
-							onClick={onClose}
-							className="block rounded-md px-4 py-2 transition-colors hover:bg-surface-hovered"
+		<Modal isOpen={open} onOpenChange={(isOpen) => !isOpen && onClose?.()}>
+			<Modal.Backdrop>
+				<Modal.Container placement="top" size="lg">
+					<Modal.Dialog>
+						<Modal.Body
+							className={`flex items-center gap-3 px-3 py-2 ${
+								results.length > 0 ? "border-b-thin border-default" : ""
+							}`}
 						>
-							<p className="font-medium text-default">{event.title}</p>
-							<p className="text-sm text-secondary">
-								{formatDate(event.start_date)} - {formatDate(event.end_date)}
-							</p>
-						</Link>
-					))}
-				</Modal.Footer>
-			)}
+							<InputGroup variant="secondary" className="flex-1">
+								<InputGroup.Prefix>
+									<LuSearch className="size-4 text-icon-secondary" />
+								</InputGroup.Prefix>
+								<InputGroup.Input
+									value={searchTxt}
+									onChange={(event: ChangeEvent<HTMLInputElement>) =>
+										setSearchTxt(event.target.value)
+									}
+									placeholder={t("events.search.placeholder")}
+									autoFocus
+								/>
+								{searchTxt && (
+									<InputGroup.Suffix>
+										<button
+											type="button"
+											onClick={() => setSearchTxt("")}
+											title={t("events.search.clear")}
+											className="cursor-pointer text-icon-secondary hover:text-icon-primary"
+										>
+											<LuEraser className="size-4" />
+										</button>
+									</InputGroup.Suffix>
+								)}
+							</InputGroup>
 
-			{message && (
-				<div className="px-4 py-6 text-center">
-					<p className="text-sm text-secondary">{message}</p>
-				</div>
-			)}
+							<Button variant="secondary" size="sm" isIconOnly onPress={onClose}>
+								<LuX className="size-4" />
+							</Button>
+						</Modal.Body>
+
+						{results.length > 0 && (
+							<Modal.Footer className="max-h-80 overflow-y-auto scrollbar-hide p-2 flex-col items-stretch">
+								{results.map((event) => (
+									<Link
+										key={event.id}
+										to={ROUTES.EVENT_DETAILS.replace(":id", event.id)}
+										onClick={onClose}
+										className="block rounded-md px-4 py-2 transition-colors hover:bg-surface-hovered"
+									>
+										<p className="font-medium text-default">{event.title}</p>
+										<p className="text-sm text-secondary">
+											{formatDate(event.start_date)} {" - "}
+											{formatDate(event.end_date)}
+										</p>
+									</Link>
+								))}
+							</Modal.Footer>
+						)}
+
+						{message && (
+							<div className="px-4 py-6 text-center">
+								<p className="text-sm text-secondary">{message}</p>
+							</div>
+						)}
+					</Modal.Dialog>
+				</Modal.Container>
+			</Modal.Backdrop>
 		</Modal>
 	);
 };

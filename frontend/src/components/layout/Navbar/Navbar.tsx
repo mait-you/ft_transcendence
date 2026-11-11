@@ -6,7 +6,7 @@ import { LuMenu, LuX } from "react-icons/lu";
 import NavLink from "./NavLink";
 import NavAction from "./NavAction";
 
-import { Button, LanguageSwitcher } from "@/components/ui";
+import { Button } from "@/components/ui";
 import EventSearchModal from "@/components/events/EventSearchModal";
 
 import { ROUTES } from "@/constants";
@@ -62,7 +62,6 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 					</div>
 
 					<div className="hidden items-center gap-2 sm:flex">
-						<LanguageSwitcher />
 						{actions.map((item) => (
 							<NavAction
 								key={item.id ?? item.to}
@@ -75,9 +74,8 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 					<Button
 						variant="secondary"
 						size="sm"
-						iconOnly
-						onClick={() => setIsMenuOpen((open) => !open)}
-						title={isMenuOpen ? t("navigation.closeMenu") : t("navigation.openMenu")}
+						isIconOnly
+						onPress={() => setIsMenuOpen((open) => !open)}
 						className="sm:hidden"
 					>
 						{isMenuOpen ? <LuX className="size-5" /> : <LuMenu className="size-5" />}
@@ -104,10 +102,6 @@ const Navbar = ({ role = "guest" }: NavbarProps) => {
 									}}
 								/>
 							))}
-
-							<div className="my-2 border-t-thin border-default" />
-
-							<LanguageSwitcher />
 						</div>
 					</div>
 				)}

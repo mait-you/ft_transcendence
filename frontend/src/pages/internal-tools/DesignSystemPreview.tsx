@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Button, Badge, Alert, Avatar, Modal, Field, Input, Textarea } from "@/components/ui";
-import { LuPlus, LuCheck, LuTrash2, LuMail, LuCalendar, LuInfo, LuUser } from "react-icons/lu";
+import { Button, Chip, Alert, Avatar } from "@/components/ui";
+import { TextField, Input, TextArea, Label, Description, FieldError, Modal } from "@heroui/react";
+import { LuPlus, LuCheck, LuTrash2, LuCalendar, LuInfo } from "react-icons/lu";
 
 export const DesignSystemPreview = () => {
 	// Modal demo state
@@ -23,9 +24,9 @@ export const DesignSystemPreview = () => {
 				{/* Header */}
 				<header className="flex flex-col gap-3 border-b-thin border-border-default pb-8">
 					<div className="flex items-center gap-3">
-						<Badge variant="primary" size="md">
+						<Chip variant="primary" size="md">
 							Internal Tool
-						</Badge>
+						</Chip>
 						<span className="text-xs font-mono text-text-tertiary">
 							/design-system (7itach hadi temp page generatha kamlha b AI :) )
 						</span>
@@ -293,11 +294,11 @@ export const DesignSystemPreview = () => {
 					</div>
 				</section>
 
-				{/* 3. Badge Component */}
+				{/* 3. Chip Component */}
 				<section className="space-y-6 rounded-xl border-thin border-border-default bg-bg-default p-6 shadow-sm">
 					<div>
 						<h2 className="font-display text-xl font-bold text-text-default">
-							3. Badge Component
+							3. Chip Component
 						</h2>
 						<p className="text-sm text-text-secondary">
 							Compact status tags and category pills.
@@ -310,26 +311,26 @@ export const DesignSystemPreview = () => {
 						</h3>
 
 						<div className="flex flex-wrap items-center gap-3">
-							<Badge variant="primary">Technology</Badge>
-							<Badge variant="secondary">Community</Badge>
-							<Badge variant="success" withDot>
+							<Chip variant="primary">Technology</Chip>
+							<Chip variant="secondary">Community</Chip>
+							<Chip color="success" variant="secondary">
 								Published
-							</Badge>
-							<Badge variant="warning" withDot>
+							</Chip>
+							<Chip color="warning" variant="secondary">
 								Pending Review
-							</Badge>
-							<Badge variant="error" withDot>
+							</Chip>
+							<Chip color="danger" variant="secondary">
 								Sold Out
-							</Badge>
-							<Badge variant="outline" shape="rounded">
+							</Chip>
+							<Chip variant="outline" radius="md">
 								Outline Rounded
-							</Badge>
-							<Badge size="sm" variant="success">
+							</Chip>
+							<Chip size="sm" color="success" variant="secondary">
 								Small
-							</Badge>
-							<Badge size="lg" variant="primary">
+							</Chip>
+							<Chip size="lg" variant="primary">
 								Large
-							</Badge>
+							</Chip>
 						</div>
 					</div>
 
@@ -472,7 +473,7 @@ export const DesignSystemPreview = () => {
 				<section className="space-y-6 rounded-xl border-thin border-border-default bg-bg-default p-6 shadow-sm">
 					<div>
 						<h2 className="font-display text-xl font-bold text-text-default">
-							6. Form Suite (Field, Input, Textarea)
+							6. Form Suite (TextField, Input, TextArea)
 						</h2>
 						<p className="text-sm text-text-secondary">
 							Simple, predictable form controls without hidden context or confusing ID
@@ -487,52 +488,66 @@ export const DesignSystemPreview = () => {
 								Live Interactive Form
 							</h3>
 
-							<Field label="Full Name" required hint="Enter your legal name">
+							<TextField isRequired className="flex flex-col gap-1.5">
+								<Label className="text-sm font-medium text-default">
+									Full Name
+								</Label>
 								<Input
 									placeholder="e.g. John Doe"
-									leftIcon={
-										<LuUser className="size-icon-sm text-icon-secondary" />
-									}
 									value={formData.name}
-									onChange={(e) =>
+									onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
 										setFormData({ ...formData, name: e.target.value })
 									}
 								/>
-							</Field>
+								<Description className="text-xs text-secondary">
+									Enter your legal name
+								</Description>
+							</TextField>
 
-							<Field
-								label="Email Address"
-								required
-								error={formError ? "Please enter a valid email address" : undefined}
+							<TextField
+								isRequired
+								isInvalid={formError}
+								className="flex flex-col gap-1.5"
 							>
+								<Label className="text-sm font-medium text-default">
+									Email Address
+								</Label>
 								<Input
 									type="email"
 									placeholder="john@example.com"
-									leftIcon={
-										<LuMail className="size-icon-sm text-icon-secondary" />
-									}
 									value={formData.email}
-									onChange={(e) =>
+									onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
 										setFormData({ ...formData, email: e.target.value })
 									}
 								/>
-							</Field>
+								{formError && (
+									<FieldError className="text-xs text-danger">
+										Please enter a valid email address
+									</FieldError>
+								)}
+							</TextField>
 
-							<Field label="Bio / Note" hint="Max 250 characters">
-								<Textarea
+							<TextField className="flex flex-col gap-1.5">
+								<Label className="text-sm font-medium text-default">
+									Bio / Note
+								</Label>
+								<TextArea
 									placeholder="Tell us a little about yourself..."
 									value={formData.bio}
-									onChange={(e) =>
+									onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
 										setFormData({ ...formData, bio: e.target.value })
 									}
 								/>
-							</Field>
+								<Description className="text-xs text-secondary">
+									Max 250 characters
+								</Description>
+							</TextField>
 
 							<div className="flex items-center gap-3 pt-2">
 								<Button
 									variant={formError ? "outline" : "danger"}
 									size="sm"
-									onClick={() => setFormError((prev) => !prev)}
+									onPress={() => setFormError((prev) => !prev)}
 								>
 									{formError ? "Clear Error State" : "Simulate Error State"}
 								</Button>
@@ -548,14 +563,14 @@ export const DesignSystemPreview = () => {
 							<div className="space-y-3 text-xs">
 								<div className="rounded-lg border-thin border-border-default p-3">
 									<h4 className="font-semibold text-text-default">
-										&lt;Field&gt;
+										&lt;TextField&gt;
 									</h4>
 									<p className="mt-1 text-text-secondary">
 										Layout wrapper providing{" "}
 										<code className="font-mono">label</code>, required{" "}
 										<span className="text-text-error">*</span>,{" "}
-										<code className="font-mono">hint</code>, and{" "}
-										<code className="font-mono">error</code> message.
+										<code className="font-mono">description</code>, and{" "}
+										<code className="font-mono">fieldError</code> message.
 									</p>
 								</div>
 
@@ -565,15 +580,14 @@ export const DesignSystemPreview = () => {
 									</h4>
 									<p className="mt-1 text-text-secondary">
 										Custom styled input supporting{" "}
-										<code className="font-mono">leftIcon</code>,{" "}
-										<code className="font-mono">rightIcon</code>, and{" "}
-										<code className="font-mono">size</code> (sm, md, lg).
+										<code className="font-mono">fullWidth</code> and{" "}
+										<code className="font-mono">variant</code>.
 									</p>
 								</div>
 
 								<div className="rounded-lg border-thin border-border-default p-3">
 									<h4 className="font-semibold text-text-default">
-										&lt;Textarea&gt;
+										&lt;TextArea&gt;
 									</h4>
 									<p className="mt-1 text-text-secondary">
 										Multiline resizable textarea sharing the same borders and
@@ -598,36 +612,48 @@ export const DesignSystemPreview = () => {
 					</div>
 
 					<div className="rounded-lg bg-bg-secondary p-4">
-						<Button variant="primary" onClick={() => setIsModalOpen(true)}>
+						<Button variant="primary" onPress={() => setIsModalOpen(true)}>
 							Open Demo Modal
 						</Button>
 
-						<Modal open={isModalOpen} onClose={() => setIsModalOpen(false)} size="md">
-							<Modal.Header>
-								<div className="flex items-center gap-2">
-									<LuCalendar className="size-icon-md text-icon-primary" />
-									<h3 className="font-display text-lg font-semibold text-text-default">
-										Event Details Dialog
-									</h3>
-								</div>
-							</Modal.Header>
+						<Modal isOpen={isModalOpen} onOpenChange={setIsModalOpen}>
+							<Modal.Backdrop>
+								<Modal.Container size="md">
+									<Modal.Dialog>
+										<Modal.Header>
+											<div className="flex items-center gap-2">
+												<LuCalendar className="size-icon-md text-icon-primary" />
+												<h3 className="font-display text-lg font-semibold text-text-default">
+													Event Details Dialog
+												</h3>
+											</div>
+										</Modal.Header>
 
-							<Modal.Body>
-								<p className="text-sm text-text-secondary leading-relaxed">
-									This is a demo of the compound Modal component. It features
-									Escape key closing, backdrop dismissal, and semantic design
-									tokens.
-								</p>
-							</Modal.Body>
+										<Modal.Body>
+											<p className="text-sm text-text-secondary leading-relaxed">
+												This is a demo of the compound Modal component. It
+												features Escape key closing, backdrop dismissal, and
+												semantic design tokens.
+											</p>
+										</Modal.Body>
 
-							<Modal.Footer className="flex justify-end gap-2 p-2">
-								<Button variant="outline" onClick={() => setIsModalOpen(false)}>
-									Cancel
-								</Button>
-								<Button variant="primary" onClick={() => setIsModalOpen(false)}>
-									Confirm
-								</Button>
-							</Modal.Footer>
+										<Modal.Footer className="flex justify-end gap-2 p-2">
+											<Button
+												variant="outline"
+												onPress={() => setIsModalOpen(false)}
+											>
+												Cancel
+											</Button>
+											<Button
+												variant="primary"
+												onPress={() => setIsModalOpen(false)}
+											>
+												Confirm
+											</Button>
+										</Modal.Footer>
+									</Modal.Dialog>
+								</Modal.Container>
+							</Modal.Backdrop>
 						</Modal>
 					</div>
 				</section>

@@ -2,7 +2,8 @@ import { useState } from "react";
 import { LuSend } from "react-icons/lu";
 import { useTranslation } from "react-i18next";
 
-import { Field, Input, Textarea, Button, Alert } from "@/components/ui";
+import { TextField, Input, TextArea, Label } from "@heroui/react";
+import { Button, Alert } from "@/components/ui";
 
 import type { ChangeEvent, SubmitEvent } from "react";
 
@@ -96,7 +97,10 @@ export const BecomeOrganizer = () => {
 					)}
 
 					<div className="grid gap-5 md:grid-cols-2">
-						<Field label={t("becomeOrganizer.form.organizationName.label")} required>
+						<TextField isRequired className="flex flex-col gap-1.5">
+							<Label className="text-sm font-medium text-default">
+								{t("becomeOrganizer.form.organizationName.label")}
+							</Label>
 							<Input
 								name="organizationName"
 								value={formData.organizationName}
@@ -104,9 +108,12 @@ export const BecomeOrganizer = () => {
 								placeholder={t("becomeOrganizer.form.organizationName.placeholder")}
 								required
 							/>
-						</Field>
+						</TextField>
 
-						<Field label={t("becomeOrganizer.form.phone.label")} required>
+						<TextField isRequired className="flex flex-col gap-1.5">
+							<Label className="text-sm font-medium text-default">
+								{t("becomeOrganizer.form.phone.label")}
+							</Label>
 							<Input
 								name="phone"
 								value={formData.phone}
@@ -114,35 +121,45 @@ export const BecomeOrganizer = () => {
 								placeholder={t("becomeOrganizer.form.phone.placeholder")}
 								required
 							/>
-						</Field>
+						</TextField>
 					</div>
 
-					<Field label={t("becomeOrganizer.form.reason.label")} required>
-						<Textarea
+					<TextField isRequired className="flex flex-col gap-1.5">
+						<Label className="text-sm font-medium text-default">
+							{t("becomeOrganizer.form.reason.label")}
+						</Label>
+						<TextArea
 							name="reason"
 							value={formData.reason}
 							onChange={handleChange}
 							placeholder={t("becomeOrganizer.form.reason.placeholder")}
 							required
 						/>
-					</Field>
+					</TextField>
 
-					<Field label={t("becomeOrganizer.form.experience.label")}>
-						<Textarea
+					<TextField className="flex flex-col gap-1.5">
+						<Label className="text-sm font-medium text-default">
+							{t("becomeOrganizer.form.experience.label")}
+						</Label>
+						<TextArea
 							name="experience"
 							value={formData.experience}
 							onChange={handleChange}
 							placeholder={t("becomeOrganizer.form.experience.placeholder")}
 						/>
-					</Field>
+					</TextField>
 
 					<div className="flex flex-col gap-3 border-t-thin border-secondary pt-5 sm:flex-row sm:items-center sm:justify-between">
 						<p className="text-xs text-tertiary">
 							{t("becomeOrganizer.form.privacyNote")}
 						</p>
 
-						<Button type="submit" className="w-full sm:w-auto" rightIcon={<LuSend />}>
+						<Button
+							type="submit"
+							className="w-full sm:w-auto flex items-center justify-center gap-2"
+						>
 							{t("common.submit")}
+							<LuSend />
 						</Button>
 					</div>
 				</form>
