@@ -10,7 +10,7 @@ import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
 import { loginSchema } from "@/validations/authValidation";
 import { z } from "zod";
 import { loginUser, getMe } from "@/services/authService";
-import { Input, TextField, FieldError, Label, InputGroup } from "@heroui/react";
+import { Checkbox, FieldError, Form, Input, InputGroup, Label, TextField } from "@heroui/react";
 
 type FieldErrors = {
 	email?: string;
@@ -40,7 +40,7 @@ export const Login = () => {
 	const { login } = useAuth();
 	const errorFromUrl = searchParams.get("error");
 
-	const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+	const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
 		e.preventDefault();
 		setLoading(true);
 		setError(null);
@@ -93,7 +93,7 @@ export const Login = () => {
 				</p>
 			</div>
 
-			<form noValidate className="space-y-4" onSubmit={handleSubmit}>
+			<Form validationBehavior="aria" className="space-y-4" onSubmit={handleSubmit}>
 				{searchParams.get("registered") === "true" && (
 					<Alert variant="success" title="Account created successfully!">
 						Please log in with your email and password.
@@ -155,16 +155,14 @@ export const Login = () => {
 				</TextField>
 
 				<div className="flex justify-between items-center text-sm pt-1">
-					<label className="flex items-center gap-2 cursor-pointer select-none text-secondary">
-						<input
-							type="checkbox"
-							name="remember"
-							className="rounded border-input text-primary focus:ring-focused cursor-pointer"
-							checked={rememberMe}
-							onChange={(e) => setRememberMe(e.target.checked)}
-						/>
-						<span>Remember me</span>
-					</label>
+					<Checkbox name="remember" isSelected={rememberMe} onChange={setRememberMe}>
+						<Checkbox.Content className="text-secondary">
+							<Checkbox.Control>
+								<Checkbox.Indicator />
+							</Checkbox.Control>
+							Remember me
+						</Checkbox.Content>
+					</Checkbox>
 					<Link
 						to={ROUTES.FORGET_PASSWORD}
 						className="text-primary hover:underline font-medium"
@@ -176,7 +174,7 @@ export const Login = () => {
 				<Button type="submit" isPending={loading} className="w-full">
 					{loading ? "Logging in..." : "Log in"}
 				</Button>
-			</form>
+			</Form>
 
 			<div className="mt-6 flex flex-col gap-4">
 				<div className="relative flex items-center justify-center">

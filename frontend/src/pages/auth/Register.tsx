@@ -10,7 +10,7 @@ import { useNavigate } from "react-router-dom";
 import { registerSchema } from "@/validations/authValidation";
 import { z } from "zod";
 import { registerUser, loginUser, getMe } from "@/services/authService";
-import { TextField, Input, Label, FieldError, InputGroup } from "@heroui/react";
+import { TextField, Input, Label, FieldError, InputGroup, Form } from "@heroui/react";
 
 type FieldErrors = {
 	name?: string;
@@ -32,7 +32,7 @@ export const Register = () => {
 	const navigate = useNavigate();
 	const { login } = useAuth();
 
-	const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+	const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
 		e.preventDefault();
 		setLoading(true);
 		setError(null);
@@ -106,7 +106,7 @@ export const Register = () => {
 				</p>
 			</div>
 
-			<form noValidate className="space-y-4" onSubmit={handleSubmit}>
+			<Form validationBehavior="aria" className="space-y-4" onSubmit={handleSubmit}>
 				{error && (
 					<Alert variant="danger" title="Sign-up Failed">
 						{error}
@@ -188,7 +188,7 @@ export const Register = () => {
 				<Button type="submit" isPending={loading} className="w-full">
 					{loading ? "Create Account..." : "Create Account"}
 				</Button>
-			</form>
+			</Form>
 
 			<div className="mt-6 flex flex-col gap-4">
 				<div className="relative flex items-center justify-center">
