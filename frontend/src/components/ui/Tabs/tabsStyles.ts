@@ -71,4 +71,4 @@ export const tabsStyles = tv({
 	},
 });
 
-export type TabsVariants = VariantProps<typeof tabsStyles>;
+export type TabsStyleProps = VariantProps<typeof tabsStyles>;

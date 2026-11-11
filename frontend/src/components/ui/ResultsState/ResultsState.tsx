@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 
 import { Alert, Button } from "@/components/ui";
 
-import { resultsStateStyles, type ResultsStateVariants } from "./resultsStateStyles";
+import { resultsStateStyles, type ResultsStateStyleProps } from "./resultsStateStyles";
 
-interface ResultsStateProps extends ResultsStateVariants {
+export interface ResultsStateProps extends ResultsStateStyleProps {
 	loading: boolean;
 	error?: { message: string } | null;
 	isEmpty: boolean;

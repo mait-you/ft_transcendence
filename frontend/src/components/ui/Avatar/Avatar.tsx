@@ -2,22 +2,18 @@ import { Avatar as HeroAvatar, Badge, type AvatarProps as HeroAvatarProps } from
 import initials from "initials";
 import { LuUser } from "react-icons/lu";
 
-import {
-	avatarStyles,
-	type AvatarRadius,
-	type AvatarSize,
-	type AvatarVariant,
-} from "./avatarStyles";
+import { avatarStyles, type AvatarStyleProps } from "./avatarStyles";
 
-export interface AvatarProps extends Omit<
-	HeroAvatarProps,
-	"size" | "variant" | "color" | "asChild" | "children" | "className"
-> {
+export interface AvatarProps
+	extends
+		Omit<
+			HeroAvatarProps,
+			keyof AvatarStyleProps | "color" | "asChild" | "children" | "className"
+		>,
+		AvatarStyleProps {
 	name?: string;
 	src?: string;
-	size?: AvatarSize;
-	variant?: AvatarVariant;
-	radius?: AvatarRadius;
+	variant?: Exclude<AvatarStyleProps["variant"], "default" | "soft">;
 	isOnline?: boolean;
 	className?: string;
 }

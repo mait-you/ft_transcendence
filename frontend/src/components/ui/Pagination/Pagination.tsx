@@ -4,10 +4,12 @@ import {
 } from "@heroui/react";
 import type { ReactNode } from "react";
 
-import { paginationStyles, type PaginationVariants } from "./paginationStyles";
+import { paginationStyles, type PaginationStyleProps } from "./paginationStyles";
 
 export interface PaginationProps
-	extends Omit<HeroPaginationProps, "children" | "className">, PaginationVariants {
+	extends
+		Omit<HeroPaginationProps, keyof PaginationStyleProps | "children" | "className">,
+		PaginationStyleProps {
 	page: number;
 	totalPages: number;
 	onPageChange: (page: number) => void;

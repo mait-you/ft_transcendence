@@ -28,4 +28,4 @@ export const resultsStateStyles = tv({
 	},
 });
 
-export type ResultsStateVariants = VariantProps<typeof resultsStateStyles>;
+export type ResultsStateStyleProps = VariantProps<typeof resultsStateStyles>;

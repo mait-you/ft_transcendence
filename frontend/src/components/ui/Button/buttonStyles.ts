@@ -29,5 +29,4 @@ export const buttonStyles = tv({
 	},
 });
 
-export type ButtonVariant = NonNullable<VariantProps<typeof buttonStyles>["variant"]>;
-export type ButtonRadius = NonNullable<VariantProps<typeof buttonStyles>["radius"]>;
+export type ButtonStyleProps = VariantProps<typeof buttonStyles>;

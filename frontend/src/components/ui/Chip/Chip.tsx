@@ -1,10 +1,9 @@
 import { Chip as HeroChip, type ChipProps as HeroChipProps } from "@heroui/react";
-import { chipStyles, type ChipRadius, type ChipColor, type ChipVariant } from "./chipStyles";
+import { chipStyles, type ChipStyleProps } from "./chipStyles";
 
-interface ChipProps extends Omit<HeroChipProps, "color" | "variant" | "className"> {
-	color?: ChipColor;
-	variant?: ChipVariant;
-	radius?: ChipRadius;
+export interface ChipProps
+	extends Omit<HeroChipProps, keyof ChipStyleProps | "className">, ChipStyleProps {
+	color?: Exclude<ChipStyleProps["color"], "accent">;
 	className?: string;
 }
 

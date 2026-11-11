@@ -22,4 +22,6 @@ export const linkStyles = tv({
 	},
 });
 
-export type LinkVariant = keyof typeof variants;
+export type LinkStyleProps = {
+	variant?: keyof typeof variants;
+};

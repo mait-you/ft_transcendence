@@ -25,6 +25,4 @@ export const chipStyles = tv({
 	},
 });
 
-export type ChipRadius = NonNullable<VariantProps<typeof chipStyles>["radius"]>;
-export type ChipColor = Exclude<NonNullable<VariantProps<typeof chipStyles>["color"]>, "accent">;
-export type ChipVariant = NonNullable<VariantProps<typeof chipStyles>["variant"]>;
+export type ChipStyleProps = VariantProps<typeof chipStyles>;

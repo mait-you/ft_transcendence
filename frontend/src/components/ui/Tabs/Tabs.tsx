@@ -1,7 +1,7 @@
 import { Tabs as HeroTabs, type TabsProps as HeroTabsProps } from "@heroui/react";
 import type { ReactNode } from "react";
 
-import { tabsStyles, type TabsVariants } from "./tabsStyles";
+import { tabsStyles, type TabsStyleProps } from "./tabsStyles";
 
 export interface TabItem {
 	id: string;
@@ -12,7 +12,7 @@ export interface TabItem {
 }
 
 export interface TabsProps
-	extends Omit<HeroTabsProps, "variant" | "children" | "className">, TabsVariants {
+	extends Omit<HeroTabsProps, keyof TabsStyleProps | "children" | "className">, TabsStyleProps {
 	items: TabItem[];
 	showSeparator?: boolean;
 	label?: string;

@@ -27,8 +27,4 @@ export const avatarStyles = tv({
 	},
 });
 
-type AvatarStyleProps = VariantProps<typeof avatarStyles>;
-
-export type AvatarVariant = Exclude<NonNullable<AvatarStyleProps["variant"]>, "default" | "soft">;
-export type AvatarSize = NonNullable<AvatarStyleProps["size"]>;
-export type AvatarRadius = NonNullable<AvatarStyleProps["radius"]>;
+export type AvatarStyleProps = VariantProps<typeof avatarStyles>;

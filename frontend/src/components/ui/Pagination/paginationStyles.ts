@@ -42,4 +42,4 @@ export const paginationStyles = tv({
 	},
 });
 
-export type PaginationVariants = VariantProps<typeof paginationStyles>;
+export type PaginationStyleProps = VariantProps<typeof paginationStyles>;

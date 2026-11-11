@@ -36,13 +36,10 @@ export const alertStyles = tv({
 	},
 });
 
-type AlertStyleProps = VariantProps<typeof alertStyles>;
-
-export type AlertVariant = NonNullable<AlertStyleProps["variant"]>;
-export type AlertRadius = NonNullable<AlertStyleProps["radius"]>;
+export type AlertStyleProps = VariantProps<typeof alertStyles>;
 
 export const statusMap: Record<
-	AlertVariant,
+	NonNullable<AlertStyleProps["variant"]>,
 	NonNullable<VariantProps<typeof alertVariants>["status"]>
 > = {
 	primary: "accent",

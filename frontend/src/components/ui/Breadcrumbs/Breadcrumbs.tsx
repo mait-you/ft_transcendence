@@ -5,7 +5,7 @@ import {
 import type { ReactNode } from "react";
 import { LuChevronRight } from "react-icons/lu";
 
-import { breadcrumbsStyles, type BreadcrumbsVariants } from "./breadcrumbsStyles";
+import { breadcrumbsStyles, type BreadcrumbsStyleProps } from "./breadcrumbsStyles";
 
 export interface BreadcrumbItem {
 	id: string;
@@ -14,7 +14,12 @@ export interface BreadcrumbItem {
 }
 
 export interface BreadcrumbsProps
-	extends Omit<HeroBreadcrumbsProps, "children" | "items" | "className">, BreadcrumbsVariants {
+	extends
+		Omit<
+			HeroBreadcrumbsProps,
+			keyof BreadcrumbsStyleProps | "children" | "items" | "className"
+		>,
+		BreadcrumbsStyleProps {
 	items: BreadcrumbItem[];
 	className?: string;
 }

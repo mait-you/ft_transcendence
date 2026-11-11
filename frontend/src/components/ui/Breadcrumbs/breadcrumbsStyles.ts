@@ -15,6 +15,6 @@ export const breadcrumbsStyles = tv({
 	},
 });
 
-export type BreadcrumbsVariants = {
+export type BreadcrumbsStyleProps = {
 	variant?: keyof typeof variants;
 };

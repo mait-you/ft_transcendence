@@ -1,15 +1,16 @@
 import { Alert as HeroAlert, type AlertProps as HeroAlertProps } from "@heroui/react";
 import type { ReactNode } from "react";
-import { alertStyles, statusMap, type AlertRadius, type AlertVariant } from "./alertStyles";
+import { alertStyles, statusMap, type AlertStyleProps } from "./alertStyles";
 import { LuX } from "react-icons/lu";
 import { Button } from "@/components/ui";
 
-export interface AlertProps extends Omit<
-	HeroAlertProps,
-	"status" | "title" | "children" | "onClose" | "className"
-> {
-	variant?: AlertVariant;
-	radius?: AlertRadius;
+export interface AlertProps
+	extends
+		Omit<
+			HeroAlertProps,
+			keyof AlertStyleProps | "status" | "title" | "children" | "onClose" | "className"
+		>,
+		AlertStyleProps {
 	title?: string;
 	icon?: ReactNode;
 	children?: ReactNode;

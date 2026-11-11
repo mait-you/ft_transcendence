@@ -6,20 +6,14 @@ import {
 	type SearchFieldProps as HeroSearchFieldProps,
 } from "@heroui/react";
 
-import {
-	searchFieldStyles,
-	type SearchFieldVariant,
-	type SearchFieldRadius,
-} from "./searchFieldStyles";
+import { searchFieldStyles, type SearchFieldStyleProps } from "./searchFieldStyles";
 
 import type { ReactNode } from "react";
 
-export interface SearchFieldProps extends Omit<
-	HeroSearchFieldProps,
-	"children" | "variant" | "className"
-> {
-	variant?: SearchFieldVariant;
-	radius?: SearchFieldRadius;
+export interface SearchFieldProps
+	extends
+		Omit<HeroSearchFieldProps, keyof SearchFieldStyleProps | "children" | "className">,
+		SearchFieldStyleProps {
 	label?: string;
 	placeholder?: string;
 	description?: string;
