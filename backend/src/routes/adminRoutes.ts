@@ -1,5 +1,5 @@
 import express from "express";
-import { authenticateUser } from "../middleware/authMiddleware.js";
+import { authenticateUser, authAccessToken } from "../middleware/authMiddleware.js";
 import { authorizeRoles } from "../middleware/authorizeRoles.js";
 import {
 	adminGetUsers,
@@ -19,7 +19,7 @@ import {
 
 const router = express.Router();
 router.get("/dashboard", authenticateUser, authorizeRoles("ADMIN"), adminDashboard);
-router.get("/status", authenticateUser, authorizeRoles("ADMIN"), adminGetStatus);
+router.get("/status", authAccessToken, authorizeRoles("ADMIN"), adminGetStatus);
 router.get("/users", authenticateUser, authorizeRoles("ADMIN"), adminGetUsers);
 router.get("/users/:id", authenticateUser, authorizeRoles("ADMIN"), adminGetUser);
 router.patch("/users/:id/role", authenticateUser, authorizeRoles("ADMIN"), changeUserRole);

@@ -30,4 +30,32 @@ async function authenticateUser(
 	}
 }
 
-export { authenticateUser };
+function authAccessToken(req: Request, res: Response, next: NextFunction): void {
+	const authHeader = req.headers["authorization"];
+	if (!authHeader?.startsWith("Bearer ")) {
+		res.status(401).json({ status: "error", message: "access token required" });
+		return;
+	}
+	const token = authHeader.slice(7);
+	try {
+		const payload = verifyAccessToken(token);
+		req.user = payload;
+		if (typeof payload.id !== "string" || typeof payload.role !== "string") {
+			res.status(401).json({
+				status: "error",
+				message: "invalid access token",
+			});
+			return;
+		}
+	} catch {
+		res.status(401).json({
+			status: "error",
+			message: "invalid or expired token",
+		});
+		return;
+	}
+
+	next();
+}
+
+export { authenticateUser, authAccessToken };
