@@ -116,7 +116,7 @@ export function Home() {
 			<section className="space-y-4">
 				<h2>8. Full Width</h2>
 
-				<Tabs fullWidth defaultSelectedKey="overview" items={items} />
+				<Tabs defaultSelectedKey="overview" items={items} />
 			</section>
 
 			{/* 9. Language Switcher */}

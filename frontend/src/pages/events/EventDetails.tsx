@@ -14,7 +14,7 @@ export const EventDetails = () => {
 	if (loading) {
 		return (
 			<section className="px-4 py-16 text-center">
-				<Alert variant="info">{t("events.details.loading")}</Alert>
+				<Alert variant="primary">{t("events.details.loading")}</Alert>
 			</section>
 		);
 	}
@@ -23,7 +23,7 @@ export const EventDetails = () => {
 		return (
 			<section className="flex flex-1 items-center justify-center bg-surface px-4 py-16">
 				<div className="w-full max-w-md">
-					<Alert variant="error" title={t("events.details.errorTitle")}>
+					<Alert variant="danger" title={t("events.details.errorTitle")}>
 						{error ?? t("events.details.notFound")}
 					</Alert>
 				</div>
@@ -60,7 +60,7 @@ export const EventDetails = () => {
 							{event.event_desc ?? t("events.details.noDescription")}
 						</p>
 
-						<Alert variant="info" className="mt-6">
+						<Alert variant="primary" className="mt-6">
 							{t("events.details.arrivalNotice")}
 						</Alert>
 					</div>
@@ -114,7 +114,7 @@ export const EventDetails = () => {
 							{event.users.email}
 						</p>
 
-						<div className="my-6 h-px w-full bg-secondary" />
+						<div className="my-6 border-t-thin border-default w-full" />
 
 						<a
 							href={`mailto:${event.users.email}`}

@@ -95,15 +95,15 @@ export const Register = () => {
 	// };
 
 	return (
-		<div className="max-w-md w-full mx-auto my-12 p-8 bg-bg-default border border-border-default rounded-2xl shadow-sm">
+		<div className="max-w-md w-full mx-auto my-12 p-8 bg-surface-raised border border-default rounded-2xl shadow-raised">
 			{/* <div className="mb-6">
-				<span className="text-xs uppercase tracking-wider font-semibold text-text-primary">
+				<span className="text-xs uppercase tracking-wider font-semibold text-primary">
 					Join Eventra
 				</span>
-				<h1 className="font-display text-2xl font-bold text-text-default mt-1">
+				<h1 className="font-display text-2xl font-bold text-default mt-1">
 					Create your account
 				</h1>
-				<p className="text-sm text-text-secondary mt-1">
+				<p className="text-sm text-secondary mt-1">
 					Join Eventra and make every experience count.
 				</p>
 			</div>
@@ -148,7 +148,7 @@ export const Register = () => {
 							<button
 								type="button"
 								onClick={() => setShowPassword(!showPassword)}
-								className="text-md text-text-secondary hover:text-text-primary cursor-pointer"
+								className="text-md text-secondary hover:text-primary cursor-pointer"
 								aria-label={showPassword ? "Hide password" : "Show password"}
 							>
 								{showPassword ? <LuEyeOff /> : <LuEye />}
@@ -184,8 +184,8 @@ export const Register = () => {
 
 			<div className="mt-6 flex flex-col gap-4">
 				<div className="relative flex items-center justify-center">
-					<span className="absolute w-full border-t border-border-default"></span>
-					<span className="relative bg-bg-default px-3 text-xs uppercase tracking-wider text-text-secondary">
+					<span className="absolute w-full border-t border-default"></span>
+					<span className="relative bg-surface-raised px-3 text-xs uppercase tracking-wider text-secondary">
 						or continue with
 					</span>
 				</div>
@@ -199,22 +199,22 @@ export const Register = () => {
 					<FcGoogle size={20} />
 					Continue with Google
 				</Button>
-				<p className="text-xs text-center text-text-secondary">
+				<p className="text-xs text-center text-secondary">
 					By creating an account, you agree to{" "}
-					<Link to={ROUTES.TERMS} className="underline hover:text-text-primary">
+					<Link to={ROUTES.TERMS} className="underline hover:text-primary">
 						Terms
 					</Link>{" "}
 					and{" "}
-					<Link to={ROUTES.PRIVACY} className="underline hover:text-text-primary">
+					<Link to={ROUTES.PRIVACY} className="underline hover:text-primary">
 						Privacy Policy
 					</Link>
 					.
 				</p>
 			</div>
 
-			<p className="mt-6 text-center text-sm text-text-secondary">
+			<p className="mt-6 text-center text-sm text-secondary">
 				Already have an account?{" "}
-				<Link to={ROUTES.LOGIN} className="font-medium text-text-primary hover:underline">
+				<Link to={ROUTES.LOGIN} className="font-medium text-primary hover:underline">
 					Log in
 				</Link>
 			</p> */}

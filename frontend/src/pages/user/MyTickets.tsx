@@ -19,7 +19,7 @@ export const MyTickets = () => {
 				</p>
 
 				<div className="max-w-md px-4">
-					<Alert variant="neutral" title={t("tickets.empty.title")}>
+					<Alert variant="secondary" title={t("tickets.empty.title")}>
 						{t("tickets.empty.description")}
 					</Alert>
 				</div>
