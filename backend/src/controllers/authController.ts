@@ -131,6 +131,13 @@ async function refreshToken(req: Request, res: Response) {
 			return res.status(403).json({ status: "error", message: "Session expired or revoked" });
 		}
 		if (!user.is_active) {
+			await removeRefreshToken(refreshToken);
+			res.clearCookie("refreshToken", {
+				httpOnly: true,
+				secure: process.env.NODE_ENV === "production",
+				sameSite: "lax",
+				path: "/api/auth",
+			});
 			return res
 				.status(403)
 				.json({ status: "error", message: "Your account has been deactivated" });

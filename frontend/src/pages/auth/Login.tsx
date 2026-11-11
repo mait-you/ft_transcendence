@@ -106,7 +106,7 @@ export const Login = () => {
 					</Alert>
 				)}
 				{errorFromUrl && (
-					<Alert variant="error" title="Google authentication failed">
+					<Alert variant="error" title="authentication failed">
 						{oauthErrorMessages[errorFromUrl] ||
 							"An unexpected error occurred during sign-in. Please try again."}
 					</Alert>

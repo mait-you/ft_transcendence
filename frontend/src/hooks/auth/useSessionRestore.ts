@@ -26,6 +26,7 @@ export const useSessionRestore = ({
 			} catch {
 				setUser(null);
 				setAccessToken(null);
+				setApiToken(null);
 			} finally {
 				setIsLoading(false);
 			}

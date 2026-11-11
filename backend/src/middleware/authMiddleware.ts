@@ -1,5 +1,6 @@
 import { verifyAccessToken } from "../utils/jwt.js";
 import { checkUserById } from "../services/userService.js";
+import { removeRefreshToken } from "../services/authService.js";
 import type { Request, Response, NextFunction } from "express";
 
 async function authenticateUser(
@@ -17,6 +18,16 @@ async function authenticateUser(
 		req.user = payload;
 		const user = await checkUserById(payload.id);
 		if (!user || !user.is_active) {
+			const refreshToken = req.cookies?.refreshToken;
+			if (refreshToken) {
+				await removeRefreshToken(refreshToken);
+			}
+			res.clearCookie("refreshToken", {
+				httpOnly: true,
+				secure: process.env.NODE_ENV === "production",
+				sameSite: "lax",
+				path: "/api/auth",
+			});
 			return res
 				.status(403)
 				.json({ status: "error", message: "Your account has been deactivated" });

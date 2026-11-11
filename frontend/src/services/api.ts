@@ -55,7 +55,26 @@ api.interceptors.response.use(
 				return api(originalRequest);
 			} catch (refreshError) {
 				setApiToken(null);
+				if (
+					axios.isAxiosError(refreshError) &&
+					refreshError.response?.status === 403 &&
+					refreshError.response?.data?.message?.toLowerCase().includes("deactivated")
+				) {
+					if (!window.location.pathname.startsWith("/login")) {
+						window.location.href = "/login?error=account_deactivated";
+					}
+				}
 				return Promise.reject(refreshError);
+			}
+		}
+
+		if (
+			error.response?.status === 403 &&
+			error.response?.data?.message?.toLowerCase().includes("deactivated")
+		) {
+			setApiToken(null);
+			if (!window.location.pathname.startsWith("/login")) {
+				window.location.href = "/login?error=account_deactivated";
 			}
 		}
 
