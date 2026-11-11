@@ -1,10 +1,31 @@
-import { tv } from "@heroui/react";
+import { tv, type VariantProps } from "@heroui/react";
 
 export const resultsStateStyles = tv({
 	slots: {
-		loading: "h-24 w-full rounded-lg",
-		error: "w-full",
-		empty: "w-full rounded-lg border border-default bg-surface-sunken",
-		emptyContent: "px-4 py-6 text-center text-secondary",
+		loading: "",
+		skeleton: "w-compact h-40 rounded-lg",
+		error: "max-w-compact",
+		empty: "max-w-compact border border-dashed border-default",
+		emptyContent: "py-10 text-center text-sm text-secondary",
+	},
+
+	variants: {
+		layout: {
+			block: {},
+			list: {
+				loading: "flex w-full flex-col gap-3",
+				skeleton: "w-full",
+			},
+			grid: {
+				loading: "grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3",
+				skeleton: "w-full",
+			},
+		},
+	},
+
+	defaultVariants: {
+		layout: "block",
 	},
 });
+
+export type ResultsStateVariants = VariantProps<typeof resultsStateStyles>;
