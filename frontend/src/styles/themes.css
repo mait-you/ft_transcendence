@@ -1,0 +1,160 @@
+/*
+    SEMANTIC DESIGN TOKENS — LIGHT THEME
+   -----------------------------------------------------------------------------
+*/
+
+:root,
+:root[data-theme="light"] {
+	color-scheme: light;
+
+	/* Text & Icons */
+	--ds-text-default: var(--color-neutral-900);
+	--ds-text-secondary: var(--color-neutral-600);
+	--ds-text-tertiary: var(--color-neutral-500);
+	--ds-text-disabled: var(--color-neutral-400);
+	--ds-text-primary: var(--color-indigo-600);
+	--ds-text-success: var(--color-green-700);
+	--ds-text-warning: var(--color-amber-700);
+	--ds-text-danger: var(--color-red-700);
+	--ds-text-on-bold: var(--color-neutral-0);
+	--ds-text-on-warning: var(--color-neutral-1000);
+
+	/* Surfaces: sunken (100) < surface (50) < raised/overlay (0) */
+	--ds-surface-sunken: var(--color-neutral-100);
+	--ds-surface: var(--color-neutral-50);
+	--ds-surface-hovered: var(--color-neutral-150);
+	--ds-surface-raised: var(--color-neutral-0);
+	--ds-surface-raised-hovered: var(--color-neutral-100);
+	--ds-surface-overlay: var(--color-neutral-150);
+
+	/* Backgrounds — neutral */
+	--ds-background-neutral: var(--color-neutral-200);
+	--ds-background-neutral-secondary-hovered: var(--color-neutral-150);
+	--ds-background-neutral-secondary-pressed: var(--color-neutral-200);
+	--ds-background-neutral-bold: var(--color-neutral-800);
+
+	/* Backgrounds — primary */
+	--ds-background-primary: var(--color-indigo-500);
+	--ds-background-primary-hovered: var(--color-indigo-600);
+	--ds-background-primary-pressed: var(--color-indigo-700);
+	--ds-background-primary-secondary: var(--color-indigo-100);
+	--ds-background-primary-secondary-hovered: var(--color-indigo-200);
+
+	/* Backgrounds — status */
+	--ds-background-success: var(--color-green-600);
+	--ds-background-success-secondary: var(--color-green-100);
+	--ds-background-warning: var(--color-amber-400);
+	--ds-background-warning-secondary: var(--color-amber-100);
+	--ds-background-danger: var(--color-red-600);
+	--ds-background-danger-hovered: var(--color-red-700);
+	--ds-background-danger-pressed: var(--color-red-800);
+	--ds-background-danger-secondary: var(--color-red-100);
+
+	/* Backgrounds — form & state */
+	--ds-background-input: var(--color-neutral-0);
+	--ds-background-input-hovered: var(--color-neutral-50);
+	--ds-background-disabled: var(--color-neutral-150);
+	--ds-blanket: color-mix(in srgb, var(--color-neutral-1000) 45%, transparent);
+
+	/* Borders: secondary (200) < default (300) < input (400) */
+	--ds-border-secondary: var(--color-neutral-200);
+	--ds-border-default: var(--color-neutral-300);
+	--ds-border-input: var(--color-neutral-400);
+	--ds-border-disabled: var(--color-neutral-200);
+	--ds-border-focused: var(--color-indigo-500);
+	--ds-border-primary: var(--color-indigo-500);
+	--ds-border-success: var(--color-green-600);
+	--ds-border-warning: var(--color-amber-500);
+	--ds-border-danger: var(--color-red-600);
+
+	/* Elevation shadows */
+	--ds-shadow-raised:
+		0 1px 2px color-mix(in srgb, var(--color-neutral-1000) 8%, transparent),
+		0 0 1px color-mix(in srgb, var(--color-neutral-1000) 14%, transparent);
+	--ds-shadow-overflow:
+		0 0 8px color-mix(in srgb, var(--color-neutral-1000) 10%, transparent),
+		0 0 1px color-mix(in srgb, var(--color-neutral-1000) 16%, transparent);
+	--ds-shadow-overlay:
+		0 8px 24px -4px color-mix(in srgb, var(--color-neutral-1000) 16%, transparent),
+		0 0 1px color-mix(in srgb, var(--color-neutral-1000) 24%, transparent);
+}
+
+/*
+    SEMANTIC DESIGN TOKENS — DARK THEME
+   -----------------------------------------------------------------------------
+*/
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+
+	/* Text & Icons */
+	--ds-text-default: var(--color-neutral-100);
+	--ds-text-secondary: var(--color-neutral-400);
+	--ds-text-tertiary: var(--color-neutral-500);
+	--ds-text-disabled: var(--color-neutral-600);
+	--ds-text-primary: var(--color-indigo-400);
+	--ds-text-success: var(--color-green-300);
+	--ds-text-warning: var(--color-amber-300);
+	--ds-text-danger: var(--color-red-300);
+	--ds-text-on-bold: var(--color-neutral-0);
+	--ds-text-on-warning: var(--color-neutral-1000);
+
+	/* Surfaces: sunken (900) · surface (950) · raised (1000) · overlay (850) */
+	--ds-surface-sunken: var(--color-neutral-900);
+	--ds-surface: var(--color-neutral-950);
+	--ds-surface-hovered: var(--color-neutral-850);
+	--ds-surface-raised: var(--color-neutral-1000);
+	--ds-surface-raised-hovered: var(--color-neutral-900);
+	--ds-surface-overlay: var(--color-neutral-850);
+
+	/* Backgrounds — neutral */
+	--ds-background-neutral: var(--color-neutral-800);
+	--ds-background-neutral-secondary-hovered: var(--color-neutral-850);
+	--ds-background-neutral-secondary-pressed: var(--color-neutral-800);
+	--ds-background-neutral-bold: var(--color-neutral-200);
+
+	/* Backgrounds — primary */
+	--ds-background-primary: var(--color-indigo-500);
+	--ds-background-primary-hovered: var(--color-indigo-400);
+	--ds-background-primary-pressed: var(--color-indigo-300);
+	--ds-background-primary-secondary: var(--color-indigo-900);
+	--ds-background-primary-secondary-hovered: var(--color-indigo-800);
+
+	/* Backgrounds — status */
+	--ds-background-success: var(--color-green-400);
+	--ds-background-success-secondary: var(--color-green-900);
+	--ds-background-warning: var(--color-amber-600);
+	--ds-background-warning-secondary: var(--color-amber-900);
+	--ds-background-danger: var(--color-red-400);
+	--ds-background-danger-hovered: var(--color-red-300);
+	--ds-background-danger-pressed: var(--color-red-200);
+	--ds-background-danger-secondary: var(--color-red-900);
+
+	/* Backgrounds — form & state */
+	--ds-background-input: var(--color-neutral-1000);
+	--ds-background-input-hovered: var(--color-neutral-950);
+	--ds-background-disabled: var(--color-neutral-850);
+	--ds-blanket: color-mix(in srgb, var(--color-neutral-1000) 65%, transparent);
+
+	/* Borders: secondary (800) < default (700) < input (600) */
+	--ds-border-secondary: var(--color-neutral-800);
+	--ds-border-default: var(--color-neutral-700);
+	--ds-border-input: var(--color-neutral-600);
+	--ds-border-disabled: var(--color-neutral-800);
+	--ds-border-focused: var(--color-indigo-500);
+	--ds-border-primary: var(--color-indigo-500);
+	--ds-border-success: var(--color-green-400);
+	--ds-border-warning: var(--color-amber-500);
+	--ds-border-danger: var(--color-red-400);
+
+	/* Elevation shadows */
+	--ds-shadow-raised:
+		0 1px 2px color-mix(in srgb, var(--color-neutral-1000) 50%, transparent),
+		0 0 1px color-mix(in srgb, var(--color-neutral-1000) 50%, transparent);
+	--ds-shadow-overflow:
+		0 0 12px color-mix(in srgb, var(--color-neutral-1000) 56%, transparent),
+		0 0 1px color-mix(in srgb, var(--color-neutral-1000) 50%, transparent);
+	--ds-shadow-overlay:
+		inset 0 0 0 1px color-mix(in srgb, var(--color-neutral-0) 6%, transparent),
+		0 8px 24px -4px color-mix(in srgb, var(--color-neutral-1000) 60%, transparent);
+}

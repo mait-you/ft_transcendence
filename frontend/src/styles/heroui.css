@@ -1,0 +1,51 @@
+/*
+    HEROUI THEME INTEGRATION
+   -----------------------------------------------------------------------------
+*/
+
+:root {
+	/* Base & Surfaces */
+	--background: var(--ds-surface);
+	--foreground: var(--ds-text-default);
+	--muted: var(--ds-text-secondary);
+	--surface: var(--ds-surface-raised);
+	--surface-foreground: var(--ds-text-default);
+	--surface-secondary: var(--ds-surface);
+	--surface-secondary-foreground: var(--ds-text-default);
+	--surface-tertiary: var(--ds-surface-sunken);
+	--surface-tertiary-foreground: var(--ds-text-default);
+	--overlay: var(--ds-surface-overlay);
+	--overlay-foreground: var(--ds-text-default);
+
+	/* Interactive & Controls */
+	--accent: var(--ds-background-primary);
+	--accent-foreground: var(--ds-text-on-bold);
+	--default: var(--ds-background-neutral);
+	--default-foreground: var(--ds-text-default);
+	--segment: var(--ds-surface-raised);
+	--segment-foreground: var(--ds-text-default);
+
+	/* Form Fields */
+	--field-background: var(--ds-background-input);
+	--field-border: var(--ds-border-input);
+	--field-foreground: var(--ds-text-default);
+	--field-placeholder: var(--ds-text-tertiary);
+
+	/* Status */
+	--success: var(--ds-background-success);
+	--success-foreground: var(--ds-text-on-bold);
+	--warning: var(--ds-background-warning);
+	--warning-foreground: var(--ds-text-on-warning);
+	--danger: var(--ds-background-danger);
+	--danger-foreground: var(--ds-text-on-bold);
+
+	/* Borders & Misc */
+	--border: var(--ds-border-default);
+	--separator: var(--ds-border-secondary);
+	--focus: var(--ds-border-focused);
+	--scrollbar: var(--ds-border-default);
+
+	/* Border Radius */
+	--radius: var(--radius-sm);
+	--field-radius: var(--radius-lg);
+}

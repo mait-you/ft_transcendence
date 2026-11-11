@@ -1,0 +1,40 @@
+/*
+    BASE ELEMENT STYLES
+   -----------------------------------------------------------------------------
+*/
+
+@layer base {
+	*,
+	::before,
+	::after {
+		border-color: var(--ds-border-default);
+	}
+
+	html {
+		background-color: var(--ds-surface);
+		color: var(--ds-text-default);
+		accent-color: var(--ds-background-primary);
+	}
+
+	body {
+		min-height: 100dvh;
+		font-size: var(--text-md);
+		line-height: var(--text-md--line-height);
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-display);
+		font-weight: var(--font-weight-semibold);
+		letter-spacing: var(--tracking-tight);
+		text-wrap: balance;
+	}
+
+	p {
+		text-wrap: pretty;
+	}
+}
