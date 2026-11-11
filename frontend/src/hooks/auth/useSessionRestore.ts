@@ -16,13 +16,6 @@ export const useSessionRestore = ({
 	setIsLoading,
 }: UseSessionRestoreOptions) => {
 	useEffect(() => {
-		const IsLoggedIn = localStorage.getItem("is_logged_in") === "true";
-		if (!IsLoggedIn) {
-			setUser(null);
-			setAccessToken(null);
-			setIsLoading(false);
-			return;
-		}
 		const restoreSession = async () => {
 			try {
 				const { accessToken } = await refreshSession();
@@ -31,7 +24,6 @@ export const useSessionRestore = ({
 			} catch {
 				setUser(null);
 				setAccessToken(null);
-				localStorage.removeItem("is_logged_in");
 			} finally {
 				setIsLoading(false);
 			}

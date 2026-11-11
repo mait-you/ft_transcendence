@@ -6,6 +6,7 @@ export const ROUTES = {
 	ADMIN_DASHBOARD: "/admin-dashboard",
 	LOGIN: "/login",
 	SIGNUP: "/signup",
+	AUTH_CALLBACK: "/auth/callback",
 	CREATE_EVENT: "/create-event",
 	HELP: "/help",
 	CONTACT: "/contact",
@@ -13,6 +14,8 @@ export const ROUTES = {
 	EVENT_DETAILS: "/events/:id",
 	DESIGN_SYSTEM: "/design-system",
 	FORGET_PASSWORD: "/forget-password",
+	TERMS: "/terms",
+	PRIVACY: "/privacy",
 	ERROR: "*",
 } as const;
 

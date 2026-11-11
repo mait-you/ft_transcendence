@@ -3,6 +3,7 @@ import type { ticketPurchaseForm } from "../types/ticket.types.js";
 import { randomUUID } from "node:crypto";
 import { STATUS_CODES } from "node:http";
 import { AppError } from "../utils/errors.js";
+import { calculateRemainingTickets } from "../utils/ticketInventory.js";
 import { ticket_status } from "@prisma/client";
 import type { Prisma } from "@prisma/client";
 
@@ -61,14 +62,27 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 			},
 		});
 		if (new_status === ticket_status.cancelled) {
-			await db.events.update({
-				where: {
-					id: ticket.event_id,
-				},
-				data: {
-					remaining_tickets: { increment: 1 },
-				},
+			const event = await db.events.findUnique({
+				where: { id: ticket.event_id },
+				select: { event_capacity: true },
 			});
+			if (event?.event_capacity !== null && event?.event_capacity !== undefined) {
+				const soldTickets = await db.tickets.count({
+					where: {
+						event_id: ticket.event_id,
+						status: { not: ticket_status.cancelled },
+					},
+				});
+				await db.events.update({
+					where: { id: ticket.event_id },
+					data: {
+						remaining_tickets: calculateRemainingTickets(
+							event.event_capacity,
+							soldTickets,
+						),
+					},
+				});
+			}
 		}
 
 		return ticket;
@@ -86,24 +100,27 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 		if (!event) {
 			throw new AppError(404, `${STATUS_CODES[404]}`);
 		}
-		const invalid_purchase =
-			!event.is_published ||
-			event.event_status !== "published" ||
-			event.remaining_tickets === null ||
-			event.remaining_tickets <= 0;
-		if (invalid_purchase) {
-			throw new AppError(400, `${STATUS_CODES[400]}`);
+		if (!event.is_published || event.event_status !== "published") {
+			throw new AppError(400, "Event is not available for booking");
+		}
+		if (event.remaining_tickets !== null && event.remaining_tickets <= 0) {
+			throw new AppError(409, "No tickets remaining for this event");
 		}
 
-		await tx.events.update({
-			where: {
-				id: ticketData.eventId,
-				remaining_tickets: { gt: 0 },
-			},
-			data: {
-				remaining_tickets: { decrement: 1 },
-			},
-		});
+		if (event.remaining_tickets !== null && event.event_capacity !== null) {
+			const reservation = await tx.events.updateMany({
+				where: {
+					id: ticketData.eventId,
+					remaining_tickets: { gt: 0 },
+				},
+				data: {
+					remaining_tickets: { decrement: 1 },
+				},
+			});
+			if (reservation.count !== 1) {
+				throw new AppError(409, "No tickets remaining for this event");
+			}
+		}
 
 		return tx.tickets.create({
 			data: {

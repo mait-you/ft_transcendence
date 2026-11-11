@@ -155,6 +155,7 @@ const adminEventSelect = {
 	end_date: true,
 	event_location: true,
 	event_capacity: true,
+	remaining_tickets: true,
 	price: true,
 	is_published: true,
 	event_status: true,
