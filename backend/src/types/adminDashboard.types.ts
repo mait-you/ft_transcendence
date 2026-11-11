@@ -3,8 +3,9 @@ import type { event_status_enum } from "@prisma/client";
 export type ranges = "7d" | "30d" | "90d";
 
 export interface TicketStats {
-	totalReservations: number;
-	availableTickets: number | null;
+	totalValidReservations: number;
+	availableTickets: number;
+	unlimitedEvents: number;
 	checkedInTickets: number;
 	cancelledTickets: number;
 }

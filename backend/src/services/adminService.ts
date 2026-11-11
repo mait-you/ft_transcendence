@@ -330,28 +330,42 @@ async function adminDeleteById(id: string): Promise<{ id: string } | null> {
 }
 
 async function getTicketStats(): Promise<TicketStats> {
-	const availability = await prisma.events.aggregate({
-		where: {
-			is_published: true,
-			event_status: "published",
-			end_date: {
-				gt: new Date(),
+	const [availability, unlimitedEvents] = await Promise.all([
+		prisma.events.aggregate({
+			where: {
+				is_published: true,
+				event_status: "published",
+				end_date: {
+					gt: new Date(),
+				},
+				event_capacity: { not: null },
 			},
-		},
-		_sum: {
-			remaining_tickets: true,
-		},
-	});
+			_sum: {
+				remaining_tickets: true,
+			},
+		}),
+		prisma.events.count({
+			where: {
+				is_published: true,
+				event_status: "published",
+				end_date: {
+					gt: new Date(),
+				},
+				event_capacity: null,
+			},
+		}),
+	]);
 
-	const [totalReservations, checkedInTickets, cancelledTickets] = await Promise.all([
+	const [totalValidReservations, checkedInTickets, cancelledTickets] = await Promise.all([
 		prisma.tickets.count({ where: { status: { in: ["active", "used"] } } }),
 		prisma.tickets.count({ where: { status: "used" } }),
 		prisma.tickets.count({ where: { status: "cancelled" } }),
 	]);
 
 	const ticketstats = {
-		totalReservations,
-		availableTickets: availability._sum.remaining_tickets,
+		totalValidReservations,
+		availableTickets: availability._sum.remaining_tickets ?? 0,
+		unlimitedEvents,
 		checkedInTickets,
 		cancelledTickets,
 	};
