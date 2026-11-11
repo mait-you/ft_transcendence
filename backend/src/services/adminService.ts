@@ -399,43 +399,44 @@ async function fetchActivity(
 ): Promise<NonNullable<DashboardData["platformActivity"]>> {
 	const now = new Date();
 	const startDate = new Date(now);
+
 	const rangeDays = {
 		"7d": 7,
 		"30d": 30,
 		"90d": 90,
-	};
+	} as const;
+
 	const days = rangeDays[range];
+
 	startDate.setUTCHours(0, 0, 0, 0);
 	startDate.setUTCDate(startDate.getUTCDate() - (days - 1));
-	const tickets = await prisma.tickets.findMany({
-		where: {
-			created_at: {
-				gte: startDate,
-				lte: now,
-			},
-		},
-		select: {
-			created_at: true,
-		},
-	});
-	const Activity: DashboardData["platformActivity"] = {
-		range,
-		daily: [],
-	};
-	for (let i = 0; i < days; i++) {
+
+	const rows = await prisma.$queryRaw<{ date: string; count: number }[]>`
+        SELECT
+            (created_at AT TIME ZONE 'UTC')::date::text AS "date",
+            COUNT(*)::int AS "count"
+        FROM tickets
+        WHERE created_at >= ${startDate}
+          AND created_at <= ${now}
+        GROUP BY 1
+        ORDER BY 1
+    `;
+
+	const countsByDate = new Map(rows.map((row) => [row.date, row.count]));
+
+	const daily = Array.from({ length: days }, (_, i) => {
 		const day = new Date(startDate);
 		day.setUTCDate(day.getUTCDate() + i);
-		Activity.daily.push({
-			date: day.toISOString().slice(0, 10),
-			count: 0,
-		});
-	}
-	for (const ticket of tickets) {
-		const date = ticket.created_at.toISOString().slice(0, 10);
-		const day = Activity.daily.find((item) => item.date === date);
-		if (day) day.count++;
-	}
-	return Activity;
+
+		const date = day.toISOString().slice(0, 10);
+
+		return {
+			date,
+			count: countsByDate.get(date) ?? 0,
+		};
+	});
+
+	return { range, daily };
 }
 
 async function fetchEvents(): Promise<NonNullable<DashboardData["recentEvents"]>> {
