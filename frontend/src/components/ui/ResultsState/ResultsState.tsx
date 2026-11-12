@@ -1,5 +1,6 @@
 import { Card, Skeleton } from "@heroui/react";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 
 import { Alert, Button } from "@/components/ui";
 
@@ -21,7 +22,7 @@ export const ResultsState = ({
 	loading,
 	error,
 	isEmpty,
-	emptyMessage = "No results found.",
+	emptyMessage,
 	layout,
 	skeletonClassName,
 	skeletonCount = 3,
@@ -29,7 +30,9 @@ export const ResultsState = ({
 	onRetry,
 	children,
 }: ResultsStateProps) => {
+	const { t } = useTranslation();
 	const styles = resultsStateStyles({ layout });
+	const resolvedEmptyMessage = emptyMessage ?? t("common.noResults");
 
 	if (loading) {
 		const renderSkeleton = (key?: number) => (
@@ -56,7 +59,7 @@ export const ResultsState = ({
 			<Alert variant="danger" title={error.message} className={styles.error()}>
 				{onRetry && (
 					<Button size="sm" variant="primary" onPress={onRetry} className="mt-3">
-						Please try again
+						{t("common.tryAgain")}
 					</Button>
 				)}
 			</Alert>
@@ -66,7 +69,9 @@ export const ResultsState = ({
 	if (isEmpty) {
 		return (
 			<Card className={styles.empty()}>
-				<Card.Content className={styles.emptyContent()}>{emptyMessage}</Card.Content>
+				<Card.Content className={styles.emptyContent()}>
+					{resolvedEmptyMessage}
+				</Card.Content>
 			</Card>
 		);
 	}

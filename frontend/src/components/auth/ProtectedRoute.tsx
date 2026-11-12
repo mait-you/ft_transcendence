@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { ROUTES } from "@/constants";
@@ -10,11 +11,12 @@ interface ProtectedRouteProps {
 }
 
 export const ProtectedRoute = ({ children, allowedRoles }: ProtectedRouteProps) => {
+	const { t } = useTranslation();
 	const { isLoading, user, isAuthenticated } = useAuth();
 	const location = useLocation();
 
 	if (isLoading) {
-		return <div className="p-8 text-center text-secondary">Loading...</div>;
+		return <div className="p-8 text-center text-secondary">{t("common.loading")}</div>;
 	}
 
 	if (!isAuthenticated) {

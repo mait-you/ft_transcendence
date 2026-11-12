@@ -6,6 +6,91 @@
 			"title": "Gérez votre plateforme"
 		}
 	},
+	"auth": {
+		"continueWithGoogle": "Continuer avec Google",
+		"fields": {
+			"confirmPassword": {
+				"label": "Confirmer le mot de passe",
+				"placeholder": "Répétez votre mot de passe"
+			},
+			"email": {
+				"label": "Adresse e-mail",
+				"placeholder": "vous@exemple.com"
+			},
+			"name": {
+				"label": "Nom",
+				"placeholder": "Votre nom"
+			},
+			"password": {
+				"hidePassword": "Masquer le mot de passe",
+				"label": "Mot de passe",
+				"placeholder": "•••••••••",
+				"registerPlaceholder": "Au moins 6 caractères",
+				"showPassword": "Afficher le mot de passe"
+			}
+		},
+		"login": {
+			"alerts": {
+				"failedTitle": "Échec de la connexion",
+				"googleFailedTitle": "Échec de l'authentification Google",
+				"registeredMessage": "Veuillez vous connecter avec votre adresse e-mail et votre mot de passe.",
+				"registeredTitle": "Compte créé avec succès !"
+			},
+			"createAccount": "Créer un compte",
+			"description": "Connectez-vous pour gérer vos billets et découvrir votre prochain événement.",
+			"errors": {
+				"invalidCredentials": "Identifiants invalides. Veuillez réessayer."
+			},
+			"forgotPassword": "Mot de passe oublié ?",
+			"noAccount": "Vous n'avez pas de compte ?",
+			"rememberMe": "Se souvenir de moi",
+			"submitting": "Connexion en cours...",
+			"welcomeBack": "Bon retour"
+		},
+		"oauth": {
+			"completingGoogle": "Connexion avec Google en cours...",
+			"errors": {
+				"accessDenied": "La connexion avec Google a été annulée. Veuillez réessayer ou utiliser votre adresse e-mail et votre mot de passe.",
+				"accountDeactivated": "Votre compte a été désactivé. Veuillez contacter l'assistance.",
+				"missingCode": "Impossible de vérifier votre compte Google. Veuillez réessayer.",
+				"serverError": "Une erreur est survenue de notre côté. Veuillez réessayer plus tard.",
+				"sessionExpired": "Votre session de connexion a expiré. Veuillez réessayer.",
+				"unexpected": "Une erreur inattendue est survenue lors de la connexion. Veuillez réessayer."
+			}
+		},
+		"orContinueWith": "ou continuer avec",
+		"register": {
+			"alerts": {
+				"failedTitle": "Échec de l'inscription"
+			},
+			"alreadyHaveAccount": "Vous avez déjà un compte ?",
+			"badge": "Rejoignez Eventra",
+			"description": "Rejoignez Eventra et donnez de la valeur à chaque expérience.",
+			"errors": {
+				"defaultError": "Échec de la création du compte. Veuillez réessayer.",
+				"networkError": "Échec de la création du compte. Veuillez vérifier votre connexion."
+			},
+			"privacyLink": "Politique de confidentialité",
+			"submit": "Créer un compte",
+			"submitting": "Création du compte...",
+			"termsAgreement": "En créant un compte, vous acceptez les",
+			"termsLink": "Conditions d'utilisation",
+			"title": "Créez votre compte"
+		},
+		"validation": {
+			"confirmPasswordRequired": "Veuillez confirmer votre mot de passe",
+			"emailInvalid": "Format d'e-mail invalide",
+			"emailRequired": "L'e-mail est requis",
+			"nameMax": "Le nom est trop long (30 caractères max)",
+			"nameMin": "Le nom doit comporter au moins 2 caractères",
+			"nameRequired": "Le nom est requis",
+			"passwordInvalid": "Mot de passe invalide",
+			"passwordMax": "Le mot de passe est trop long (100 caractères max)",
+			"passwordMin": "Le mot de passe doit comporter au moins 6 caractères",
+			"passwordRequired": "Le mot de passe est requis",
+			"passwordsDoNotMatch": "Les mots de passe ne correspondent pas"
+		}
+	},
 	"becomeOrganizer": {
 		"benefits": {
 			"listHalls": {
@@ -49,11 +134,22 @@
 		"title": "Devenir organisateur"
 	},
 	"common": {
+		"analytics": "Analytique",
+		"and": "et",
 		"avatar": "Avatar",
-		"brandName": "Event Platform",
+		"brandName": "Eventra",
 		"currencyAmount": "{{amount}} MAD",
 		"dismissAlert": "Fermer l'alerte",
-		"submit": "Envoyer"
+		"language": "Langue",
+		"loading": "Chargement...",
+		"next": "Suivant",
+		"noResults": "Aucun résultat trouvé.",
+		"options": "Options",
+		"overview": "Aperçu",
+		"previous": "Précédent",
+		"settings": "Paramètres",
+		"submit": "Envoyer",
+		"tryAgain": "Veuillez réessayer"
 	},
 	"errors": {
 		"notFound": {
@@ -124,7 +220,33 @@
 			"error": "Échec du chargement des événements.",
 			"loading": "Chargement des événements..."
 		},
+		"tabsDemo": {
+			"controlled": "5. État contrôlé (sélecteur de thème)",
+			"darkTheme": "Thème sombre",
+			"disabled": "6. Onglet désactivé",
+			"fullWidth": "8. Pleine largeur",
+			"languageSwitcher": "9. Sélecteur de langue",
+			"lightTheme": "Thème clair",
+			"orientation": "4. Orientation verticale",
+			"radius": "3. Rayon",
+			"selectedTheme": "Thème sélectionné : {{theme}}",
+			"separators": "7. Séparateurs",
+			"sizes": "2. Tailles",
+			"systemTheme": "Thème système",
+			"title": "Tests du composant Tabs",
+			"variants": "1. Variantes"
+		},
 		"title": "Bon retour"
+	},
+	"legal": {
+		"privacy": {
+			"comingSoon": "Contenu de la politique de confidentialité bientôt disponible...",
+			"title": "Politique de confidentialité"
+		},
+		"terms": {
+			"comingSoon": "Contenu des conditions d'utilisation bientôt disponible...",
+			"title": "Conditions d'utilisation"
+		}
 	},
 	"navigation": {
 		"adminDashboard": "Tableau de bord administrateur",
@@ -133,6 +255,7 @@
 		"dashboard": "Tableau de bord",
 		"discover": "Découvrir",
 		"login": "Se connecter",
+		"logout": "Se déconnecter",
 		"myTickets": "Mes billets",
 		"notifications": "Notifications",
 		"openMenu": "Ouvrir le menu",
@@ -151,6 +274,12 @@
 		"badge": "Mon profil",
 		"description": "Consultez et mettez à jour vos informations personnelles, les paramètres de votre compte et vos préférences.",
 		"title": "Gérer votre profil"
+	},
+	"theme": {
+		"dark": "Sombre",
+		"label": "Thème",
+		"light": "Clair",
+		"system": "Système"
 	},
 	"tickets": {
 		"badge": "Mes billets",

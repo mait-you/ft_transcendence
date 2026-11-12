@@ -6,6 +6,91 @@
 			"title": "إدارة منصتك"
 		}
 	},
+	"auth": {
+		"continueWithGoogle": "المتابعة باستخدام Google",
+		"fields": {
+			"confirmPassword": {
+				"label": "تأكيد كلمة المرور",
+				"placeholder": "أعد إدخال كلمة المرور"
+			},
+			"email": {
+				"label": "البريد الإلكتروني",
+				"placeholder": "you@example.com"
+			},
+			"name": {
+				"label": "الاسم",
+				"placeholder": "اسمك"
+			},
+			"password": {
+				"hidePassword": "إخفاء كلمة المرور",
+				"label": "كلمة المرور",
+				"placeholder": "•••••••••",
+				"registerPlaceholder": "6 أحرف على الأقل",
+				"showPassword": "إظهار كلمة المرور"
+			}
+		},
+		"login": {
+			"alerts": {
+				"failedTitle": "فشل تسجيل الدخول",
+				"googleFailedTitle": "فشل تسجيل الدخول بواسطة Google",
+				"registeredMessage": "يرجى تسجيل الدخول باستخدام بريدك الإلكتروني وكلمة المرور.",
+				"registeredTitle": "تم إنشاء الحساب بنجاح!"
+			},
+			"createAccount": "إنشاء حساب",
+			"description": "سجّل الدخول لإدارة التذاكر واستكشاف فعاليتك القادمة.",
+			"errors": {
+				"invalidCredentials": "بيانات الاعتماد غير صالحة. يرجى المحاولة مرة أخرى."
+			},
+			"forgotPassword": "هل نسيت كلمة المرور؟",
+			"noAccount": "ليس لديك حساب؟",
+			"rememberMe": "تذكرني",
+			"submitting": "جاري تسجيل الدخول...",
+			"welcomeBack": "مرحباً بعودتك"
+		},
+		"oauth": {
+			"completingGoogle": "جاري إكمال تسجيل الدخول بواسطة Google...",
+			"errors": {
+				"accessDenied": "تم إلغاء تسجيل الدخول باستخدام Google. يرجى المحاولة مرة أخرى أو استخدام البريد الإلكتروني وكلمة المرور.",
+				"accountDeactivated": "تم تعطيل حسابك. يرجى التواصل مع الدعم.",
+				"missingCode": "تعذر التحقق من حساب Google الخاص بك. يرجى المحاولة مرة أخرى.",
+				"serverError": "حدث خطأ من جانبنا. يرجى المحاولة مرة أخرى لاحقاً.",
+				"sessionExpired": "انتهت صلاحية جلسة تسجيل الدخول. يرجى المحاولة مرة أخرى.",
+				"unexpected": "حدث خطأ غير متوقع أثناء تسجيل الدخول. يرجى المحاولة مرة أخرى."
+			}
+		},
+		"orContinueWith": "أو المتابعة باستخدام",
+		"register": {
+			"alerts": {
+				"failedTitle": "فشل إنشاء الحساب"
+			},
+			"alreadyHaveAccount": "هل لديك حساب بالفعل؟",
+			"badge": "انضم إلى Eventra",
+			"description": "انضم إلى Eventra واجعل كل تجربة ذات قيمة.",
+			"errors": {
+				"defaultError": "فشل إنشاء الحساب. يرجى المحاولة مرة أخرى.",
+				"networkError": "فشل إنشاء الحساب. يرجى التحقق من اتصالك بالإنترنت."
+			},
+			"privacyLink": "سياسة الخصوصية",
+			"submit": "إنشاء حساب",
+			"submitting": "جاري إنشاء الحساب...",
+			"termsAgreement": "بإنشاء حساب، فإنك توافق على",
+			"termsLink": "شروط الخدمة",
+			"title": "إنشاء حسابك"
+		},
+		"validation": {
+			"confirmPasswordRequired": "يرجى تأكيد كلمة المرور",
+			"emailInvalid": "صيغة البريد الإلكتروني غير صالحة",
+			"emailRequired": "البريد الإلكتروني مطلوب",
+			"nameMax": "الاسم طويل جداً (الحد الأقصى 30 حرفاً)",
+			"nameMin": "يجب أن يتكون الاسم من حرفين على الأقل",
+			"nameRequired": "الاسم مطلوب",
+			"passwordInvalid": "كلمة المرور غير صالحة",
+			"passwordMax": "كلمة المرور طويلة جداً (الحد الأقصى 100 حرف)",
+			"passwordMin": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل",
+			"passwordRequired": "كلمة المرور مطلوبة",
+			"passwordsDoNotMatch": "كلمتا المرور غير متطابقتين"
+		}
+	},
 	"becomeOrganizer": {
 		"benefits": {
 			"listHalls": {
@@ -49,11 +134,22 @@
 		"title": "كن منظم فعاليات"
 	},
 	"common": {
+		"analytics": "التحليلات",
+		"and": "و",
 		"avatar": "الصورة الرمزية",
-		"brandName": "Event Platform",
+		"brandName": "Eventra",
 		"currencyAmount": "{{amount}} د.م.",
 		"dismissAlert": "إغلاق التنبيه",
-		"submit": "إرسال"
+		"language": "اللغة",
+		"loading": "جاري التحميل...",
+		"next": "التالي",
+		"noResults": "لم يتم العثور على نتائج.",
+		"options": "خيارات",
+		"overview": "نظرة عامة",
+		"previous": "السابق",
+		"settings": "الإعدادات",
+		"submit": "إرسال",
+		"tryAgain": "يرجى المحاولة مرة أخرى"
 	},
 	"errors": {
 		"notFound": {
@@ -98,7 +194,7 @@
 			"platform": "المنصة",
 			"support": "الدعم"
 		},
-		"copyright": "© Event Platform. جميع الحقوق محفوظة.",
+		"copyright": "© Eventra. جميع الحقوق محفوظة.",
 		"links": {
 			"becomeOrganizer": "كن منظم فعاليات",
 			"contact": "اتصل بنا",
@@ -124,7 +220,33 @@
 			"error": "فشل تحميل الفعاليات.",
 			"loading": "جاري تحميل الفعاليات..."
 		},
+		"tabsDemo": {
+			"controlled": "5. حالة متحكم بها (مبدل المظهر)",
+			"darkTheme": "مظهر داكن",
+			"disabled": "6. تبويب معطل",
+			"fullWidth": "8. عرض كامل",
+			"languageSwitcher": "9. مبدل اللغة",
+			"lightTheme": "مظهر فاتح",
+			"orientation": "4. اتجاه عمودي",
+			"radius": "3. نصف القطر",
+			"selectedTheme": "المظهر المختار: {{theme}}",
+			"separators": "7. فواصل",
+			"sizes": "2. الأحجام",
+			"systemTheme": "مظهر النظام",
+			"title": "اختبارات مكون التبويبات",
+			"variants": "1. المتغيرات"
+		},
 		"title": "مرحباً بعودتك"
+	},
+	"legal": {
+		"privacy": {
+			"comingSoon": "محتوى سياسة الخصوصية قريباً...",
+			"title": "سياسة الخصوصية"
+		},
+		"terms": {
+			"comingSoon": "محتوى شروط الخدمة قريباً...",
+			"title": "شروط الخدمة"
+		}
 	},
 	"navigation": {
 		"adminDashboard": "لوحة تحكم المشرف",
@@ -133,6 +255,7 @@
 		"dashboard": "لوحة التحكم",
 		"discover": "استكشاف",
 		"login": "تسجيل الدخول",
+		"logout": "تسجيل الخروج",
 		"myTickets": "تذاكري",
 		"notifications": "الإشعارات",
 		"openMenu": "فتح القائمة",
@@ -151,6 +274,12 @@
 		"badge": "ملفي الشخصي",
 		"description": "اعرض معلوماتك الشخصية وإعدادات حسابك وتفضيلاتك وقم بتحديثها.",
 		"title": "إدارة ملفك الشخصي"
+	},
+	"theme": {
+		"dark": "داكن",
+		"label": "المظهر",
+		"light": "فاتح",
+		"system": "النظام"
 	},
 	"tickets": {
 		"badge": "تذاكري",

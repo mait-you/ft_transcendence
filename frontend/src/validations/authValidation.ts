@@ -1,41 +1,49 @@
 import { z } from "zod";
+import i18n from "@/i18n";
 
-export const loginSchema = z.object({
-	email: z
-		.string()
-		.trim()
-		.toLowerCase()
-		.min(1, "Email is required")
-		.pipe(z.email("Invalid email format")),
-	password: z
-		.string()
-		.min(1, "Password is required")
-		.min(6, "Password must be at least 6 characters")
-		.max(100, "Invalid Password"),
-});
+type Translator = (key: string) => string;
 
-export const registerSchema = z
-	.object({
-		displayName: z
-			.string()
-			.trim()
-			.min(1, "Name is required")
-			.min(2, "Name must be at least 2 characters")
-			.max(30, "Name is too long (max 30 characters)"),
+export const getLoginSchema = (t: Translator = (key) => i18n.t(key)) =>
+	z.object({
 		email: z
 			.string()
 			.trim()
 			.toLowerCase()
-			.min(1, "Email is required")
-			.pipe(z.email("Invalid email format")),
+			.min(1, t("auth.validation.emailRequired"))
+			.pipe(z.email(t("auth.validation.emailInvalid"))),
 		password: z
 			.string()
-			.min(1, "Password is required")
-			.min(6, "Password must be at least 6 characters")
-			.max(100, "Password is too long (max 100 characters)"),
-		confirmPassword: z.string().min(1, "Please confirm your password"),
-	})
-	.refine((data) => data.password === data.confirmPassword, {
-		message: "Passwords do not match",
-		path: ["confirmPassword"],
+			.min(1, t("auth.validation.passwordRequired"))
+			.min(6, t("auth.validation.passwordMin"))
+			.max(100, t("auth.validation.passwordInvalid")),
 	});
+
+export const getRegisterSchema = (t: Translator = (key) => i18n.t(key)) =>
+	z
+		.object({
+			displayName: z
+				.string()
+				.trim()
+				.min(1, t("auth.validation.nameRequired"))
+				.min(2, t("auth.validation.nameMin"))
+				.max(30, t("auth.validation.nameMax")),
+			email: z
+				.string()
+				.trim()
+				.toLowerCase()
+				.min(1, t("auth.validation.emailRequired"))
+				.pipe(z.email(t("auth.validation.emailInvalid"))),
+			password: z
+				.string()
+				.min(1, t("auth.validation.passwordRequired"))
+				.min(6, t("auth.validation.passwordMin"))
+				.max(100, t("auth.validation.passwordMax")),
+			confirmPassword: z.string().min(1, t("auth.validation.confirmPasswordRequired")),
+		})
+		.refine((data) => data.password === data.confirmPassword, {
+			message: t("auth.validation.passwordsDoNotMatch"),
+			path: ["confirmPassword"],
+		});
+
+export const loginSchema = getLoginSchema();
+export const registerSchema = getRegisterSchema();

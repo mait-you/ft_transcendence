@@ -60,7 +60,13 @@ export const EventSearchModal = ({ open, onClose }: EventSearchModalProps) => {
 								className="flex-1"
 								autoFocus
 							/>
-							<Button type="button" size="sm" variant="ghost" onClick={onClose}>
+							<Button
+								type="button"
+								size="sm"
+								variant="ghost"
+								onClick={onClose}
+								aria-label={t("events.search.close")}
+							>
 								<Kbd>
 									<Kbd.Content>Esc</Kbd.Content>
 								</Kbd>

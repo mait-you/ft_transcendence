@@ -3,6 +3,7 @@ import {
 	type PaginationProps as HeroPaginationProps,
 } from "@heroui/react";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 
 import { paginationStyles, type PaginationStyleProps } from "./paginationStyles";
 
@@ -51,11 +52,15 @@ export const Pagination = ({
 	variant,
 	radius,
 	icons = true,
-	previous = "Previous",
-	next = "Next",
+	previous,
+	next,
 	className,
 	...props
 }: PaginationProps) => {
+	const { t } = useTranslation();
+	const previousLabel = previous ?? t("common.previous");
+	const nextLabel = next ?? t("common.next");
+
 	if (totalPages <= 1) {
 		return null;
 	}
@@ -73,7 +78,7 @@ export const Pagination = ({
 						onPress={() => onPageChange(page - 1)}
 					>
 						{icons && <HeroPagination.PreviousIcon />}
-						<span>{previous}</span>
+						<span>{previousLabel}</span>
 					</HeroPagination.Previous>
 				</HeroPagination.Item>
 
@@ -99,7 +104,7 @@ export const Pagination = ({
 						isDisabled={page === totalPages}
 						onPress={() => onPageChange(page + 1)}
 					>
-						<span>{next}</span>
+						<span>{nextLabel}</span>
 						{icons && <HeroPagination.NextIcon />}
 					</HeroPagination.Next>
 				</HeroPagination.Item>

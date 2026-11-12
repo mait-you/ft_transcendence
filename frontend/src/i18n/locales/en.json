@@ -6,6 +6,91 @@
 			"title": "Manage your platform"
 		}
 	},
+	"auth": {
+		"continueWithGoogle": "Continue with Google",
+		"fields": {
+			"confirmPassword": {
+				"label": "Confirm password",
+				"placeholder": "Repeat your password"
+			},
+			"email": {
+				"label": "Email Address",
+				"placeholder": "you@example.com"
+			},
+			"name": {
+				"label": "Name",
+				"placeholder": "Your name"
+			},
+			"password": {
+				"hidePassword": "Hide password",
+				"label": "Password",
+				"placeholder": "•••••••••",
+				"registerPlaceholder": "At least 6 characters",
+				"showPassword": "Show password"
+			}
+		},
+		"login": {
+			"alerts": {
+				"failedTitle": "Sign-in Failed",
+				"googleFailedTitle": "Google authentication failed",
+				"registeredMessage": "Please log in with your email and password.",
+				"registeredTitle": "Account created successfully!"
+			},
+			"createAccount": "Create account",
+			"description": "Login to manage tickets and discover your next event.",
+			"errors": {
+				"invalidCredentials": "Invalid credentials. Please try again."
+			},
+			"forgotPassword": "Forgot Password?",
+			"noAccount": "Don't have an account?",
+			"rememberMe": "Remember me",
+			"submitting": "Logging in...",
+			"welcomeBack": "Welcome back"
+		},
+		"oauth": {
+			"completingGoogle": "Completing Google login...",
+			"errors": {
+				"accessDenied": "Google sign-in was canceled. Please try again or use your email and password.",
+				"accountDeactivated": "Your account has been deactivated. Please contact support.",
+				"missingCode": "Could not verify your Google account. Please try again.",
+				"serverError": "Something went wrong on our end. Please try again later.",
+				"sessionExpired": "Your sign-in session expired. Please try again.",
+				"unexpected": "An unexpected error occurred during sign-in. Please try again."
+			}
+		},
+		"orContinueWith": "or continue with",
+		"register": {
+			"alerts": {
+				"failedTitle": "Sign-up Failed"
+			},
+			"alreadyHaveAccount": "Already have an account?",
+			"badge": "Join Eventra",
+			"description": "Join Eventra and make every experience count.",
+			"errors": {
+				"defaultError": "Failed to create account. Please try again.",
+				"networkError": "Failed to create account. Please check your connection."
+			},
+			"privacyLink": "Privacy Policy",
+			"submit": "Create Account",
+			"submitting": "Create Account...",
+			"termsAgreement": "By creating an account, you agree to",
+			"termsLink": "Terms",
+			"title": "Create your account"
+		},
+		"validation": {
+			"confirmPasswordRequired": "Please confirm your password",
+			"emailInvalid": "Invalid email format",
+			"emailRequired": "Email is required",
+			"nameMax": "Name is too long (max 30 characters)",
+			"nameMin": "Name must be at least 2 characters",
+			"nameRequired": "Name is required",
+			"passwordInvalid": "Invalid Password",
+			"passwordMax": "Password is too long (max 100 characters)",
+			"passwordMin": "Password must be at least 6 characters",
+			"passwordRequired": "Password is required",
+			"passwordsDoNotMatch": "Passwords do not match"
+		}
+	},
 	"becomeOrganizer": {
 		"benefits": {
 			"listHalls": {
@@ -49,11 +134,22 @@
 		"title": "Become an Organizer"
 	},
 	"common": {
+		"analytics": "Analytics",
+		"and": "and",
 		"avatar": "Avatar",
 		"brandName": "Eventra",
 		"currencyAmount": "{{amount}} MAD",
 		"dismissAlert": "Dismiss alert",
-		"submit": "Submit"
+		"language": "Language",
+		"loading": "Loading...",
+		"next": "Next",
+		"noResults": "No results found.",
+		"options": "Options",
+		"overview": "Overview",
+		"previous": "Previous",
+		"settings": "Settings",
+		"submit": "Submit",
+		"tryAgain": "Please try again"
 	},
 	"errors": {
 		"notFound": {
@@ -98,7 +194,7 @@
 			"platform": "Platform",
 			"support": "Support"
 		},
-		"copyright": "© Event Platform. All rights reserved.",
+		"copyright": "© Eventra. All rights reserved.",
 		"links": {
 			"becomeOrganizer": "Become an Organizer",
 			"contact": "Contact",
@@ -124,7 +220,33 @@
 			"error": "Failed to load events.",
 			"loading": "Loading events..."
 		},
+		"tabsDemo": {
+			"controlled": "5. Controlled State (Theme Switcher)",
+			"darkTheme": "Dark theme",
+			"disabled": "6. Disabled Tab",
+			"fullWidth": "8. Full Width",
+			"languageSwitcher": "9. Language Switcher",
+			"lightTheme": "Light theme",
+			"orientation": "4. Vertical Orientation",
+			"radius": "3. Radius",
+			"selectedTheme": "Selected theme: {{theme}}",
+			"separators": "7. Separators",
+			"sizes": "2. Sizes",
+			"systemTheme": "System theme",
+			"title": "Tabs Component Tests",
+			"variants": "1. Variants"
+		},
 		"title": "Welcome back"
+	},
+	"legal": {
+		"privacy": {
+			"comingSoon": "Privacy Policy content coming soon...",
+			"title": "Privacy Policy"
+		},
+		"terms": {
+			"comingSoon": "Terms of Service content coming soon...",
+			"title": "Terms of Service"
+		}
 	},
 	"navigation": {
 		"adminDashboard": "Admin Dashboard",
@@ -133,6 +255,7 @@
 		"dashboard": "Dashboard",
 		"discover": "Discover",
 		"login": "Log in",
+		"logout": "Log out",
 		"myTickets": "My Tickets",
 		"notifications": "Notifications",
 		"openMenu": "Open menu",
@@ -151,6 +274,12 @@
 		"badge": "My Profile",
 		"description": "View and update your personal information, account settings, and preferences.",
 		"title": "Manage your profile"
+	},
+	"theme": {
+		"dark": "Dark",
+		"label": "Theme",
+		"light": "Light",
+		"system": "System"
 	},
 	"tickets": {
 		"badge": "My Tickets",

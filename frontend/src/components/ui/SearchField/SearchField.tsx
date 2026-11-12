@@ -5,6 +5,7 @@ import {
 	FieldError,
 	type SearchFieldProps as HeroSearchFieldProps,
 } from "@heroui/react";
+import { useTranslation } from "react-i18next";
 
 import { searchFieldStyles, type SearchFieldStyleProps } from "./searchFieldStyles";
 
@@ -35,6 +36,7 @@ export const SearchField = ({
 	className,
 	...props
 }: SearchFieldProps) => {
+	const { t } = useTranslation();
 	const styles = searchFieldStyles({ variant, radius });
 
 	return (
@@ -51,7 +53,10 @@ export const SearchField = ({
 				<HeroSearchField.Input placeholder={placeholder} className={styles.input()} />
 
 				{clearIcon && (
-					<HeroSearchField.ClearButton className={styles.clearButton()}>
+					<HeroSearchField.ClearButton
+						aria-label={t("events.search.clear")}
+						className={styles.clearButton()}
+					>
 						{clearIcon === true ? undefined : clearIcon}
 					</HeroSearchField.ClearButton>
 				)}

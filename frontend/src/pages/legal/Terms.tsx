@@ -1,13 +1,17 @@
+import { useTranslation } from "react-i18next";
+
 export const Terms = () => {
+	const { t } = useTranslation();
+
 	return (
 		<div className="max-w-3xl mx-auto py-16 px-4">
 			<h1
 				className="font-display text-3xl font-bold
 			text-default"
 			>
-				Terms of Service
+				{t("legal.terms.title")}
 			</h1>
-			<p className="mt-4 text-secondary">Terms of Service content coming soon...</p>
+			<p className="mt-4 text-secondary">{t("legal.terms.comingSoon")}</p>
 		</div>
 	);
 };

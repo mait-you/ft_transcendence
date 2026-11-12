@@ -73,11 +73,11 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 					{canCreateEvent && (
 						<Dropdown.Item
 							id="create-event"
-							textValue="Create Event"
+							textValue={t("navigation.createEvent")}
 							className="rounded-lg"
 						>
 							<div className="flex w-full items-center justify-between gap-2">
-								<Label>Create Event</Label>
+								<Label>{t("navigation.createEvent")}</Label>
 								<LuPlus className="size-3.5 text-muted" />
 							</div>
 						</Dropdown.Item>
@@ -85,7 +85,7 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 
 					<Dropdown.Item
 						id="LanguageSwitcher"
-						textValue="LanguageSwitcher"
+						textValue={t("common.language")}
 						className="rounded-lg"
 					>
 						<LanguageSwitcher />
@@ -93,7 +93,7 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 
 					<Dropdown.Item
 						id="ThemeSwitcher"
-						textValue="ThemeSwitcher"
+						textValue={t("theme.label")}
 						className="rounded-lg"
 					>
 						<ThemeSwitcher />
@@ -101,12 +101,12 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 
 					<Dropdown.Item
 						id="logout"
-						textValue="Log Out"
+						textValue={t("navigation.logout")}
 						variant="danger"
 						className="rounded-lg"
 					>
 						<div className="flex w-full items-center justify-between gap-2">
-							<Label>Log Out</Label>
+							<Label>{t("navigation.logout")}</Label>
 							<LuLogOut className="size-3.5 text-danger" />
 						</div>
 					</Dropdown.Item>

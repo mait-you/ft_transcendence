@@ -1,5 +1,6 @@
 import { Alert as HeroAlert, type AlertProps as HeroAlertProps } from "@heroui/react";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { alertStyles, statusMap, type AlertStyleProps } from "./alertStyles";
 import { LuX } from "react-icons/lu";
 import { Button } from "@/components/ui";
@@ -28,6 +29,7 @@ export const Alert = ({
 	className,
 	...props
 }: AlertProps) => {
+	const { t } = useTranslation();
 	const status = statusMap[variant];
 	const styles = alertStyles({ variant, radius });
 
@@ -50,7 +52,12 @@ export const Alert = ({
 			</HeroAlert.Content>
 
 			{onClose && (
-				<Button variant="ghost" isIconOnly aria-label="Close alert" onClick={onClose}>
+				<Button
+					variant="ghost"
+					isIconOnly
+					aria-label={t("common.dismissAlert")}
+					onClick={onClose}
+				>
 					<LuX />
 				</Button>
 			)}

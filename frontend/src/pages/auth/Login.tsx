@@ -7,7 +7,8 @@ import { useState } from "react";
 import axios from "axios";
 import { useAuth } from "@/hooks";
 import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
-import { loginSchema } from "@/validations/authValidation";
+import { useTranslation } from "react-i18next";
+import { getLoginSchema } from "@/validations/authValidation";
 import { z } from "zod";
 import { loginUser, getMe } from "@/services/authService";
 import {
@@ -26,15 +27,8 @@ type FieldErrors = {
 	password?: string;
 };
 
-const oauthErrorMessages: Record<string, string> = {
-	access_denied: "Google sign-in was canceled. Please try again or use your email and password.",
-	account_deactivated: "Your account has been deactivated. Please contact support.",
-	session_expired: "Your sign-in session expired. Please try again.",
-	missing_authorization_code: "Could not verify your Google account. Please try again.",
-	server_error: "Something went wrong on our end. Please try again later.",
-};
-
 export const Login = () => {
+	const { t } = useTranslation();
 	const [showPassword, setShowPassword] = useState(false);
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
@@ -49,13 +43,30 @@ export const Login = () => {
 	const { login } = useAuth();
 	const errorFromUrl = searchParams.get("error");
 
+	const getOAuthErrorMessage = (code: string) => {
+		switch (code) {
+			case "access_denied":
+				return t("auth.oauth.errors.accessDenied");
+			case "account_deactivated":
+				return t("auth.oauth.errors.accountDeactivated");
+			case "session_expired":
+				return t("auth.oauth.errors.sessionExpired");
+			case "missing_authorization_code":
+				return t("auth.oauth.errors.missingCode");
+			case "server_error":
+				return t("auth.oauth.errors.serverError");
+			default:
+				return t("auth.oauth.errors.unexpected");
+		}
+	};
+
 	const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
 		e.preventDefault();
 		setLoading(true);
 		setError(null);
 		setfieldErrors({});
 		setSearchParams({});
-		const validationRes = loginSchema.safeParse({ email, password });
+		const validationRes = getLoginSchema(t).safeParse({ email, password });
 		if (!validationRes.success) {
 			const errors = z.flattenError(validationRes.error).fieldErrors;
 			setfieldErrors({
@@ -79,7 +90,7 @@ export const Login = () => {
 			if (axios.isAxiosError(err)) {
 				setError(err.response?.data.message);
 			} else {
-				setError("Invalid credentials. Please try again.");
+				setError(t("auth.login.errors.invalidCredentials"));
 			}
 		} finally {
 			setLoading(false);
@@ -94,38 +105,39 @@ export const Login = () => {
 		<div className="max-w-md w-full mx-auto my-12 p-8 bg-surface-raised border border-default rounded-2xl shadow-raised">
 			<div className="mb-6">
 				<span className="text-xs uppercase tracking-wider font-semibold text-primary">
-					Welcome back
+					{t("auth.login.welcomeBack")}
 				</span>
-				<h1 className="font-display text-2xl font-bold text-default mt-1">Log in</h1>
-				<p className="text-sm text-secondary mt-1">
-					Login to manage tickets and discover your next event.
-				</p>
+				<h1 className="font-display text-2xl font-bold text-default mt-1">
+					{t("navigation.login")}
+				</h1>
+				<p className="text-sm text-secondary mt-1">{t("auth.login.description")}</p>
 			</div>
 
 			<Form validationBehavior="aria" className="space-y-4" onSubmit={handleSubmit}>
 				{searchParams.get("registered") === "true" && (
-					<Alert variant="success" title="Account created successfully!">
-						Please log in with your email and password.
+					<Alert variant="success" title={t("auth.login.alerts.registeredTitle")}>
+						{t("auth.login.alerts.registeredMessage")}
 					</Alert>
 				)}
 				{error && (
-					<Alert variant="danger" title="Sign-in Failed">
+					<Alert variant="danger" title={t("auth.login.alerts.failedTitle")}>
 						{error}
 					</Alert>
 				)}
 				{errorFromUrl && (
-					<Alert variant="danger" title="Google authentication failed">
-						{oauthErrorMessages[errorFromUrl] ||
-							"An unexpected error occurred during sign-in. Please try again."}
+					<Alert variant="danger" title={t("auth.login.alerts.googleFailedTitle")}>
+						{getOAuthErrorMessage(errorFromUrl)}
 					</Alert>
 				)}
 				<TextField isInvalid={!!fieldErrors.email} isRequired>
-					<Label className="text-sm font-medium text-default">Email Address</Label>
+					<Label className="text-sm font-medium text-default">
+						{t("auth.fields.email.label")}
+					</Label>
 					<Input
 						name="email"
 						type="email"
 						autoComplete="email"
-						placeholder="you@example.com"
+						placeholder={t("auth.fields.email.placeholder")}
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
 						className="border border-default"
@@ -134,14 +146,16 @@ export const Login = () => {
 				</TextField>
 
 				<TextField isInvalid={!!fieldErrors.password} isRequired>
-					<Label className="text-sm font-medium text-default">Password</Label>
+					<Label className="text-sm font-medium text-default">
+						{t("auth.fields.password.label")}
+					</Label>
 
 					<InputGroup className="border border-default">
 						<InputGroup.Input
 							name="password"
 							type={showPassword ? "text" : "password"}
 							autoComplete="current-password"
-							placeholder="•••••••••"
+							placeholder={t("auth.fields.password.placeholder")}
 							value={password}
 							onChange={(e) => setPassword(e.target.value)}
 						/>
@@ -150,7 +164,11 @@ export const Login = () => {
 								type="button"
 								onClick={() => setShowPassword(!showPassword)}
 								className="text-md text-icon-secondary hover:text-icon-primary cursor-pointer"
-								aria-label={showPassword ? "Hide password" : "Show password"}
+								aria-label={
+									showPassword
+										? t("auth.fields.password.hidePassword")
+										: t("auth.fields.password.showPassword")
+								}
 							>
 								{showPassword ? <LuEyeOff /> : <LuEye />}
 							</button>
@@ -166,26 +184,28 @@ export const Login = () => {
 							<Checkbox.Control>
 								<Checkbox.Indicator />
 							</Checkbox.Control>
-							Remember me
+							{t("auth.login.rememberMe")}
 						</Checkbox.Content>
 					</Checkbox>
 					<Link
 						to={ROUTES.FORGET_PASSWORD}
 						className="text-primary hover:underline font-medium"
 					>
-						Forgot Password?
+						{t("auth.login.forgotPassword")}
 					</Link>
 				</div>
 
 				<Button type="submit" isPending={loading} className="w-full">
-					{loading ? "Logging in..." : "Log in"}
+					{loading ? t("auth.login.submitting") : t("navigation.login")}
 				</Button>
 			</Form>
 
 			<div className="mt-6 flex flex-col gap-4">
 				<div className="flex items-center gap-3">
 					<Separator className="flex-1" />
-					<span className="text-xs text-secondary uppercase">or continue with</span>
+					<span className="text-xs text-secondary uppercase">
+						{t("auth.orContinueWith")}
+					</span>
 					<Separator className="flex-1" />
 				</div>
 
@@ -196,14 +216,14 @@ export const Login = () => {
 					onClick={handleGoogleLogin}
 				>
 					<FcGoogle size={20} />
-					Continue with Google
+					{t("auth.continueWithGoogle")}
 				</Button>
 			</div>
 
 			<p className="mt-6 text-center text-sm text-secondary">
-				Don't have an account?{" "}
+				{t("auth.login.noAccount")}{" "}
 				<Link to={ROUTES.SIGNUP} className="font-medium text-primary hover:underline">
-					Create account
+					{t("auth.login.createAccount")}
 				</Link>
 			</p>
 		</div>

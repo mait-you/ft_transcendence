@@ -31,7 +31,7 @@ const footerColumns = (): Record<UserRole, FooterColumn[]> => {
 	};
 
 	const organizer = {
-		title: i18n.t("footer.columns.ORGANIZER"),
+		title: i18n.t("footer.columns.organizer"),
 		links: [
 			{ label: i18n.t("navigation.dashboard"), to: ROUTES.DASHBOARD },
 			{ label: i18n.t("navigation.createEvent"), to: ROUTES.CREATE_EVENT },

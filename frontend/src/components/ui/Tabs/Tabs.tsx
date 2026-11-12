@@ -1,5 +1,6 @@
 import { Tabs as HeroTabs, type TabsProps as HeroTabsProps } from "@heroui/react";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 
 import { tabsStyles, type TabsStyleProps } from "./tabsStyles";
 
@@ -27,16 +28,18 @@ export const Tabs = ({
 	fitContent,
 	iconOnly,
 	showSeparator = false,
-	label = "Options",
+	label,
 	className,
 	...props
 }: TabsProps) => {
+	const { t } = useTranslation();
+	const resolvedLabel = label ?? t("common.options");
 	const styles = tabsStyles({ size, radius, variant, fitContent, iconOnly });
 
 	return (
 		<HeroTabs {...props} className={styles.base({ className })}>
 			<HeroTabs.ListContainer className={styles.tabListContainer()}>
-				<HeroTabs.List aria-label={label} className={styles.tabList()}>
+				<HeroTabs.List aria-label={resolvedLabel} className={styles.tabList()}>
 					{items.map((item, index) => (
 						<HeroTabs.Tab
 							key={item.id}
