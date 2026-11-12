@@ -11,17 +11,33 @@ import {
 	SearchField,
 	Tabs,
 } from "@/components/ui";
-import { Description, FieldError, Input, Label, Modal, TextArea, TextField } from "@heroui/react";
 import {
+	Description,
+	Dropdown,
+	FieldError,
+	Input,
+	Label,
+	Modal,
+	Separator,
+	TextArea,
+	TextField,
+} from "@heroui/react";
+import {
+	LuArrowRight,
 	LuCalendar,
 	LuCheck,
+	LuChevronDown,
 	LuInfo,
 	LuMonitor,
 	LuMoon,
 	LuPlus,
+	LuSettings,
 	LuSun,
 	LuTrash2,
+	LuUser,
 } from "react-icons/lu";
+import { LanguageSwitcher } from "@/components/settings/LanguageSwitcher";
+import { ThemeSwitcher } from "@/components/settings/ThemeSwitcher";
 
 export const DesignSystemPreview = () => {
 	// Modal demo state
@@ -53,15 +69,34 @@ export const DesignSystemPreview = () => {
 	const [formError, setFormError] = useState(false);
 
 	return (
-		<div className="min-h-screen bg-surface px-4 py-12 md:px-8 lg:px-12">
-			<div className="mx-auto max-w-6xl space-y-12">
-				{/* Header */}
-				<header className="flex flex-col gap-3 border-b-thin border-default pb-8">
-					<div className="flex items-center gap-3">
-						<Chip variant="primary" size="md">
-							Internal Tool
-						</Chip>
-						<span className="text-xs font-mono text-tertiary">/design-system</span>
+		<div className="min-h-screen bg-surface px-4 py-8 sm:py-12 md:px-8 lg:px-12">
+			<div className="mx-auto max-w-6xl space-y-8 sm:space-y-12">
+				{/* Top Bar with Quick Controls */}
+				<header className="flex flex-col gap-4 border-b-thin border-default pb-8">
+					<div className="flex flex-wrap items-center justify-between gap-4">
+						<div className="flex items-center gap-3">
+							<Chip variant="primary" size="md">
+								Internal Tool
+							</Chip>
+							<span className="font-mono text-xs text-tertiary">/design-system</span>
+						</div>
+
+						{/* Quick switches for Theme and Language */}
+						<div className="flex flex-wrap items-center gap-3">
+							<div className="w-36">
+								<LanguageSwitcher />
+							</div>
+							<div className="w-36">
+								<ThemeSwitcher />
+							</div>
+							<Link
+								href="/"
+								variant="primary"
+								className="inline-flex items-center gap-1 text-sm font-medium"
+							>
+								Back to App <LuArrowRight className="size-3.5 rtl:rotate-180" />
+							</Link>
+						</div>
 					</div>
 
 					<h1 className="font-display text-3xl font-bold tracking-tight text-default md:text-5xl">
@@ -69,20 +104,21 @@ export const DesignSystemPreview = () => {
 					</h1>
 
 					<p className="max-w-3xl text-sm text-secondary md:text-base">
-						A live visual inventory and reference table of all UI primitives, design
-						tokens, and form controls in Eventra. Use this catalog to verify styling
-						consistency and explore component APIs.
+						A live visual inventory and reference table of all 10 shared UI primitives
+						from <code className="font-mono text-xs">@/components/ui</code>, semantic
+						design tokens, and raw HeroUI primitives. Use this page to verify styling
+						consistency across light mode, dark mode, mobile viewports, and Arabic RTL.
 					</p>
 				</header>
 
 				{/* 1. Design Tokens Table */}
-				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised">
+				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-4 sm:p-6 shadow-raised">
 					<div>
 						<h2 className="font-display text-xl font-bold text-default">
 							1. Design Tokens Reference
 						</h2>
 						<p className="text-sm text-secondary">
-							Core semantic colors, typography, border widths, and icon sizing scales.
+							Core semantic colors, surfaces, status tokens, and icon sizing scale.
 						</p>
 					</div>
 
@@ -214,32 +250,26 @@ export const DesignSystemPreview = () => {
 				</section>
 
 				{/* 2. Button Component (Shared UI) */}
-				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised">
-					<div className="flex items-center justify-between">
-						<div>
-							<div className="flex items-center gap-2">
-								<h2 className="font-display text-xl font-bold text-default">
-									2. Button Component
-								</h2>
-								<Chip variant="soft" color="primary" size="sm">
-									@/components/ui
-								</Chip>
-							</div>
-							<p className="text-sm text-secondary">
-								Always renders a native{" "}
-								<code className="font-mono text-xs">&lt;button&gt;</code>. Supports
-								variants, sizes, icon-only layout, and loading states.
-							</p>
+				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-4 sm:p-6 shadow-raised">
+					<div>
+						<div className="flex items-center gap-2">
+							<h2 className="font-display text-xl font-bold text-default">
+								2. Button Component
+							</h2>
+							<Chip variant="soft" color="primary" size="sm">
+								@/components/ui
+							</Chip>
 						</div>
+						<p className="text-sm text-secondary">
+							Renders a native button. Supports 8 variants, 3 sizes, radii, icon-only
+							layout, pending and disabled states.
+						</p>
 					</div>
 
-					{/* Live Demos */}
 					<div className="space-y-4 rounded-lg bg-surface p-4">
 						<h3 className="text-xs font-semibold uppercase tracking-wider text-tertiary">
-							Live Examples
+							Variants
 						</h3>
-
-						{/* Variants */}
 						<div className="flex flex-wrap items-center gap-3">
 							<Button variant="primary">Primary</Button>
 							<Button variant="secondary">Secondary</Button>
@@ -251,20 +281,36 @@ export const DesignSystemPreview = () => {
 							<Button variant="danger-soft">Danger Soft</Button>
 						</div>
 
-						{/* Sizes */}
+						<h3 className="pt-2 text-xs font-semibold uppercase tracking-wider text-tertiary">
+							Sizes & Radii
+						</h3>
 						<div className="flex flex-wrap items-center gap-3">
 							<Button size="sm">Small (sm)</Button>
 							<Button size="md">Medium (md)</Button>
 							<Button size="lg">Large (lg)</Button>
+							<Button radius="sm" variant="outline">
+								Radius sm
+							</Button>
+							<Button radius="md" variant="outline">
+								Radius md
+							</Button>
+							<Button radius="lg" variant="outline">
+								Radius lg
+							</Button>
+							<Button radius="full" variant="outline">
+								Radius full
+							</Button>
 						</div>
 
-						{/* Icons & States */}
+						<h3 className="pt-2 text-xs font-semibold uppercase tracking-wider text-tertiary">
+							Icons & States
+						</h3>
 						<div className="flex flex-wrap items-center gap-3">
 							<Button>
 								<LuPlus className="size-4" /> Add Item
 							</Button>
-							<Button>
-								Saved <LuCheck className="size-4" />
+							<Button variant="secondary">
+								Saved <LuCheck className="size-4 text-success" />
 							</Button>
 							<Button isPending>Loading</Button>
 							<Button isDisabled>Disabled</Button>
@@ -276,7 +322,7 @@ export const DesignSystemPreview = () => {
 				</section>
 
 				{/* 3. Chip Component (Shared UI) */}
-				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised">
+				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-4 sm:p-6 shadow-raised">
 					<div>
 						<div className="flex items-center gap-2">
 							<h2 className="font-display text-xl font-bold text-default">
@@ -287,13 +333,13 @@ export const DesignSystemPreview = () => {
 							</Chip>
 						</div>
 						<p className="text-sm text-secondary">
-							Compact status tags, category pills, and indicators.
+							Compact status tags, category pills, and removable badges.
 						</p>
 					</div>
 
 					<div className="space-y-4 rounded-lg bg-surface p-4">
 						<h3 className="text-xs font-semibold uppercase tracking-wider text-tertiary">
-							Live Examples
+							Variants, Colors & Dismissible Demo
 						</h3>
 
 						<div className="flex flex-wrap items-center gap-3">
@@ -316,18 +362,24 @@ export const DesignSystemPreview = () => {
 								Sold Out
 							</Chip>
 							<Chip variant="outline" radius="md">
-								Outline Rounded
+								Radius md
 							</Chip>
 							<Chip size="sm" color="success" variant="soft">
-								Small
+								Size sm
 							</Chip>
 							<Chip size="lg" variant="primary">
-								Large
+								Size lg
+							</Chip>
+							<Chip variant="soft" color="default" radius="full">
+								Radius full
+							</Chip>
+							<Chip variant="outline" color="danger" size="sm">
+								Danger Outline
 							</Chip>
 						</div>
 					</div>
 
-					{/* Corrected Props Table */}
+					{/* Props Reference Table */}
 					<div className="overflow-x-auto">
 						<table className="w-full text-start text-sm">
 							<thead>
@@ -338,7 +390,7 @@ export const DesignSystemPreview = () => {
 									<th className="py-2 font-medium">Description</th>
 								</tr>
 							</thead>
-							<tbody className="divide-y-thin divide-default text-default font-mono text-xs">
+							<tbody className="divide-y-thin divide-default font-mono text-xs text-default">
 								<tr>
 									<td className="py-2.5 pe-4 font-semibold text-primary">
 										variant
@@ -348,7 +400,7 @@ export const DesignSystemPreview = () => {
 									</td>
 									<td className="py-2.5 pe-4 text-tertiary">'primary'</td>
 									<td className="py-2.5 font-sans text-secondary">
-										Variant style
+										Variant visual style
 									</td>
 								</tr>
 								<tr>
@@ -359,9 +411,7 @@ export const DesignSystemPreview = () => {
 										'primary' | 'default' | 'success' | 'warning' | 'danger'
 									</td>
 									<td className="py-2.5 pe-4 text-tertiary">'primary'</td>
-									<td className="py-2.5 font-sans text-secondary">
-										Color scheme
-									</td>
+									<td className="py-2.5 font-sans text-secondary">Color theme</td>
 								</tr>
 								<tr>
 									<td className="py-2.5 pe-4 font-semibold text-primary">
@@ -372,7 +422,7 @@ export const DesignSystemPreview = () => {
 									</td>
 									<td className="py-2.5 pe-4 text-tertiary">'lg'</td>
 									<td className="py-2.5 font-sans text-secondary">
-										Corner radius
+										Corner border radius
 									</td>
 								</tr>
 								<tr>
@@ -389,7 +439,7 @@ export const DesignSystemPreview = () => {
 				</section>
 
 				{/* 4. Alert Component (Shared UI) */}
-				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised">
+				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-4 sm:p-6 shadow-raised">
 					<div>
 						<div className="flex items-center gap-2">
 							<h2 className="font-display text-xl font-bold text-default">
@@ -400,7 +450,7 @@ export const DesignSystemPreview = () => {
 							</Chip>
 						</div>
 						<p className="text-sm text-secondary">
-							Contextual feedback, system alerts, and notification banners.
+							Contextual feedback, system banners, and dismissible notifications.
 						</p>
 					</div>
 
@@ -431,7 +481,7 @@ export const DesignSystemPreview = () => {
 								title="Dismissible Alert"
 								onClose={() => setShowAlert(false)}
 							>
-								Click the close icon to dismiss this message.
+								Click the close icon on the trailing edge to dismiss this message.
 							</Alert>
 						) : (
 							<Button size="sm" variant="outline" onPress={() => setShowAlert(true)}>
@@ -442,7 +492,7 @@ export const DesignSystemPreview = () => {
 				</section>
 
 				{/* 5. Avatar Component (Shared UI) */}
-				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised">
+				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-4 sm:p-6 shadow-raised">
 					<div>
 						<div className="flex items-center gap-2">
 							<h2 className="font-display text-xl font-bold text-default">
@@ -453,8 +503,8 @@ export const DesignSystemPreview = () => {
 							</Chip>
 						</div>
 						<p className="text-sm text-secondary">
-							User profile picture with automatic fallback to user initials,
-							proportional icon fallback, and RTL-aware online indicator.
+							User profile picture with automatic initials, proportionally scaled icon
+							fallback, and RTL-aware trailing online badge.
 						</p>
 					</div>
 
@@ -481,18 +531,18 @@ export const DesignSystemPreview = () => {
 
 						<div className="flex flex-col items-center gap-1">
 							<Avatar size="sm" />
-							<span className="text-xs text-tertiary">Icon fallback (sm)</span>
+							<span className="text-xs text-tertiary">Fallback 16px (sm)</span>
 						</div>
 
 						<div className="flex flex-col items-center gap-1">
 							<Avatar size="xl" />
-							<span className="text-xs text-tertiary">Scaled fallback (xl)</span>
+							<span className="text-xs text-tertiary">Fallback 32px (xl)</span>
 						</div>
 					</div>
 				</section>
 
 				{/* 6. Breadcrumbs Component (Shared UI) */}
-				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised">
+				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-4 sm:p-6 shadow-raised">
 					<div>
 						<div className="flex items-center gap-2">
 							<h2 className="font-display text-xl font-bold text-default">
@@ -541,7 +591,7 @@ export const DesignSystemPreview = () => {
 				</section>
 
 				{/* 7. Link Component (Shared UI) */}
-				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised">
+				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-4 sm:p-6 shadow-raised">
 					<div>
 						<div className="flex items-center gap-2">
 							<h2 className="font-display text-xl font-bold text-default">
@@ -552,8 +602,8 @@ export const DesignSystemPreview = () => {
 							</Chip>
 						</div>
 						<p className="text-sm text-secondary">
-							Accessible navigation links with semantic color variants and opt-in icon
-							support.
+							Accessible navigation links with semantic variants and opt-in external
+							icons (defaults to no icon).
 						</p>
 					</div>
 
@@ -582,7 +632,7 @@ export const DesignSystemPreview = () => {
 				</section>
 
 				{/* 8. Pagination Component (Shared UI) */}
-				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised">
+				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-4 sm:p-6 shadow-raised">
 					<div>
 						<div className="flex items-center gap-2">
 							<h2 className="font-display text-xl font-bold text-default">
@@ -593,15 +643,16 @@ export const DesignSystemPreview = () => {
 							</Chip>
 						</div>
 						<p className="text-sm text-secondary">
-							Accessible pagination controls supporting sizes, radii, and
-							auto-ellipses.
+							Accessible pagination controls supporting sizes (`sm`, `md`, `lg`),
+							radii (`none`, `sm`, `md`, `lg`, `xl`, `full`), and auto-ellipses.
 						</p>
 					</div>
 
 					<div className="space-y-4 rounded-lg bg-surface p-4">
 						<div>
 							<span className="text-xs font-semibold text-tertiary">
-								Interactive Pagination (Page: {currentPage})
+								Interactive Pagination (Current Page: {currentPage}) — Size md,
+								Radius full
 							</span>
 							<Pagination
 								page={currentPage}
@@ -616,14 +667,14 @@ export const DesignSystemPreview = () => {
 
 						<div>
 							<span className="text-xs font-semibold text-tertiary">
-								Small Size (sm) + Secondary Variant
+								Small Size (sm) + Secondary Variant + Radius xl
 							</span>
 							<Pagination
 								page={currentPage}
 								totalPages={8}
 								onPageChange={setCurrentPage}
 								size="sm"
-								radius="md"
+								radius="xl"
 								variant="secondary"
 								className="mt-2"
 							/>
@@ -632,7 +683,7 @@ export const DesignSystemPreview = () => {
 				</section>
 
 				{/* 9. ResultsState Component (Shared UI) */}
-				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised">
+				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-4 sm:p-6 shadow-raised">
 					<div>
 						<div className="flex items-center gap-2">
 							<h2 className="font-display text-xl font-bold text-default">
@@ -644,7 +695,7 @@ export const DesignSystemPreview = () => {
 						</div>
 						<p className="text-sm text-secondary">
 							Unified handler for loading skeletons, errors with retry, empty states,
-							and results.
+							and rendered results.
 						</p>
 					</div>
 
@@ -698,27 +749,27 @@ export const DesignSystemPreview = () => {
 								onRetry={() => setResultsStatus("results")}
 							>
 								<div className="grid gap-4 sm:grid-cols-3">
-									<div className="rounded-lg border-thin border-default p-4 bg-surface-raised">
+									<div className="rounded-lg border-thin border-default bg-surface-raised p-4">
 										<h4 className="font-semibold text-default">
 											Tech Conference 2026
 										</h4>
-										<p className="text-sm text-secondary mt-1">
+										<p className="mt-1 text-sm text-secondary">
 											Marrakech, Morocco
 										</p>
 									</div>
-									<div className="rounded-lg border-thin border-default p-4 bg-surface-raised">
+									<div className="rounded-lg border-thin border-default bg-surface-raised p-4">
 										<h4 className="font-semibold text-default">
 											Design Summit
 										</h4>
-										<p className="text-sm text-secondary mt-1">
+										<p className="mt-1 text-sm text-secondary">
 											Casablanca, Morocco
 										</p>
 									</div>
-									<div className="rounded-lg border-thin border-default p-4 bg-surface-raised">
+									<div className="rounded-lg border-thin border-default bg-surface-raised p-4">
 										<h4 className="font-semibold text-default">
 											Startup Weekend
 										</h4>
-										<p className="text-sm text-secondary mt-1">
+										<p className="mt-1 text-sm text-secondary">
 											Rabat, Morocco
 										</p>
 									</div>
@@ -729,7 +780,7 @@ export const DesignSystemPreview = () => {
 				</section>
 
 				{/* 10. SearchField Component (Shared UI) */}
-				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised">
+				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-4 sm:p-6 shadow-raised">
 					<div>
 						<div className="flex items-center gap-2">
 							<h2 className="font-display text-xl font-bold text-default">
@@ -744,7 +795,7 @@ export const DesignSystemPreview = () => {
 						</p>
 					</div>
 
-					<div className="grid gap-6 md:grid-cols-2 rounded-lg bg-surface p-4">
+					<div className="grid gap-6 rounded-lg bg-surface p-4 md:grid-cols-2">
 						<SearchField
 							label="Search Events"
 							placeholder="Search by title, location..."
@@ -766,7 +817,7 @@ export const DesignSystemPreview = () => {
 				</section>
 
 				{/* 11. Tabs Component (Shared UI) */}
-				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised">
+				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-4 sm:p-6 shadow-raised">
 					<div>
 						<div className="flex items-center gap-2">
 							<h2 className="font-display text-xl font-bold text-default">
@@ -777,8 +828,8 @@ export const DesignSystemPreview = () => {
 							</Chip>
 						</div>
 						<p className="text-sm text-secondary">
-							Segmented controllers and navigation tablists supporting text and icon
-							tabs.
+							Segmented controllers and navigation tablists supporting text, icons,
+							and navbar defaults.
 						</p>
 					</div>
 
@@ -853,7 +904,7 @@ export const DesignSystemPreview = () => {
 				</section>
 
 				{/* 12. Raw HeroUI: Form Suite */}
-				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised">
+				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-4 sm:p-6 shadow-raised">
 					<div>
 						<div className="flex items-center gap-2">
 							<h2 className="font-display text-xl font-bold text-default">
@@ -866,7 +917,7 @@ export const DesignSystemPreview = () => {
 						<p className="text-sm text-secondary">
 							Unwrapped primitives directly imported from{" "}
 							<code className="font-mono text-xs">@heroui/react</code> for custom form
-							layout.
+							layouts.
 						</p>
 					</div>
 
@@ -877,17 +928,16 @@ export const DesignSystemPreview = () => {
 								Live Interactive Form
 							</h3>
 
-							<TextField isRequired className="flex flex-col gap-1.5">
+							<TextField
+								isRequired
+								value={formData.name}
+								onChange={(val) => setFormData({ ...formData, name: val })}
+								className="flex flex-col gap-1.5"
+							>
 								<Label className="text-sm font-medium text-default">
 									Full Name
 								</Label>
-								<Input
-									placeholder="e.g. John Doe"
-									value={formData.name}
-									onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-										setFormData({ ...formData, name: e.target.value })
-									}
-								/>
+								<Input placeholder="e.g. John Doe" />
 								<Description className="text-xs text-secondary">
 									Enter your legal name
 								</Description>
@@ -896,19 +946,14 @@ export const DesignSystemPreview = () => {
 							<TextField
 								isRequired
 								isInvalid={formError}
+								value={formData.email}
+								onChange={(val) => setFormData({ ...formData, email: val })}
 								className="flex flex-col gap-1.5"
 							>
 								<Label className="text-sm font-medium text-default">
 									Email Address
 								</Label>
-								<Input
-									type="email"
-									placeholder="john@example.com"
-									value={formData.email}
-									onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-										setFormData({ ...formData, email: e.target.value })
-									}
-								/>
+								<Input type="email" placeholder="john@example.com" />
 								{formError && (
 									<FieldError className="text-xs text-danger">
 										Please enter a valid email address
@@ -916,17 +961,15 @@ export const DesignSystemPreview = () => {
 								)}
 							</TextField>
 
-							<TextField className="flex flex-col gap-1.5">
+							<TextField
+								value={formData.bio}
+								onChange={(val) => setFormData({ ...formData, bio: val })}
+								className="flex flex-col gap-1.5"
+							>
 								<Label className="text-sm font-medium text-default">
 									Bio / Note
 								</Label>
-								<TextArea
-									placeholder="Tell us a little about yourself..."
-									value={formData.bio}
-									onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
-										setFormData({ ...formData, bio: e.target.value })
-									}
-								/>
+								<TextArea placeholder="Tell us a little about yourself..." />
 								<Description className="text-xs text-secondary">
 									Max 250 characters
 								</Description>
@@ -955,28 +998,24 @@ export const DesignSystemPreview = () => {
 										&lt;TextField&gt;
 									</h4>
 									<p className="mt-1 text-secondary">
-										Layout wrapper providing{" "}
-										<code className="font-mono">label</code>, required{" "}
-										<span className="text-danger">*</span>,{" "}
-										<code className="font-mono">description</code>, and{" "}
-										<code className="font-mono">fieldError</code> message.
+										Compound container managing value, validation state, label,
+										description, and error messaging.
 									</p>
 								</div>
 
 								<div className="rounded-lg border-thin border-default p-3">
 									<h4 className="font-semibold text-default">&lt;Input&gt;</h4>
 									<p className="mt-1 text-secondary">
-										Custom styled input supporting{" "}
-										<code className="font-mono">fullWidth</code> and{" "}
-										<code className="font-mono">variant</code>.
+										Underlying text input styled with design token borders,
+										focus ring, and background colors.
 									</p>
 								</div>
 
 								<div className="rounded-lg border-thin border-default p-3">
 									<h4 className="font-semibold text-default">&lt;TextArea&gt;</h4>
 									<p className="mt-1 text-secondary">
-										Multiline resizable textarea sharing the same borders and
-										focus ring as Input.
+										Multiline resizable textarea sharing consistent styling with
+										Input.
 									</p>
 								</div>
 							</div>
@@ -984,29 +1023,70 @@ export const DesignSystemPreview = () => {
 					</div>
 				</section>
 
-				{/* 13. Raw HeroUI: Modal Component */}
-				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised">
+				{/* 13. Raw HeroUI: Modal & Dropdown Components */}
+				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-4 sm:p-6 shadow-raised">
 					<div>
 						<div className="flex items-center gap-2">
 							<h2 className="font-display text-xl font-bold text-default">
-								13. Raw HeroUI: Modal Component
+								13. Raw HeroUI: Overlays (Modal & Dropdown)
 							</h2>
 							<Chip variant="outline" color="default" size="sm">
 								@heroui/react primitive
 							</Chip>
 						</div>
 						<p className="text-sm text-secondary">
-							Portal-based dialog with backdrop blur, escape key listener, and
-							compound subcomponents directly from{" "}
-							<code className="font-mono text-xs">@heroui/react</code>.
+							Overlay primitives from{" "}
+							<code className="font-mono text-xs">@heroui/react</code> featuring
+							backdrop blur, focus trap, and keyboard accessibility.
 						</p>
 					</div>
 
-					<div className="rounded-lg bg-surface p-4">
+					<div className="flex flex-wrap items-center gap-4 rounded-lg bg-surface p-4">
+						{/* Modal Demo Button */}
 						<Button variant="primary" onPress={() => setIsModalOpen(true)}>
 							Open Demo Modal
 						</Button>
 
+						{/* Dropdown Demo */}
+						<Dropdown className="bg-transparent">
+							<Button variant="secondary" className="inline-flex items-center gap-2">
+								<LuSettings className="size-4" /> Options{" "}
+								<LuChevronDown className="size-3.5" />
+							</Button>
+							<Dropdown.Popover
+								placement="bottom start"
+								className="m-1 rounded-lg bg-surface-sunken p-1 shadow-raised"
+							>
+								<Dropdown.Menu
+									aria-label="Options Menu"
+									className="bg-surface-sunken p-2"
+								>
+									<Dropdown.Item id="profile" className="rounded-md">
+										<div className="inline-flex items-center gap-2 text-sm">
+											<LuUser className="size-4 text-tertiary" /> User Profile
+										</div>
+									</Dropdown.Item>
+									<Dropdown.Item id="settings" className="rounded-md">
+										<div className="inline-flex items-center gap-2 text-sm">
+											<LuSettings className="size-4 text-tertiary" /> Account
+											Settings
+										</div>
+									</Dropdown.Item>
+									<Separator variant="secondary" className="my-1" />
+									<Dropdown.Item
+										id="delete"
+										variant="danger"
+										className="rounded-md"
+									>
+										<div className="inline-flex items-center gap-2 text-sm text-danger">
+											<LuTrash2 className="size-4" /> Delete Account
+										</div>
+									</Dropdown.Item>
+								</Dropdown.Menu>
+							</Dropdown.Popover>
+						</Dropdown>
+
+						{/* Modal Dialog */}
 						<Modal isOpen={isModalOpen} onOpenChange={setIsModalOpen}>
 							<Modal.Backdrop>
 								<Modal.Container size="md">
@@ -1021,7 +1101,7 @@ export const DesignSystemPreview = () => {
 										</Modal.Header>
 
 										<Modal.Body>
-											<p className="text-sm text-secondary leading-relaxed">
+											<p className="text-sm leading-relaxed text-secondary">
 												This is a demo of the compound Modal component from
 												HeroUI. It features Escape key closing, backdrop
 												dismissal, and semantic design tokens.
