@@ -11,7 +11,7 @@ interface EventCardProps {
 	event: Event;
 }
 
-const EventCard = ({ event }: EventCardProps) => {
+export const EventCard = ({ event }: EventCardProps) => {
 	const { t } = useTranslation();
 
 	const startDate = formatDateShort(event.start_date);
