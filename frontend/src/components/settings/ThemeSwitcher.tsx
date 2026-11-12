@@ -1,17 +1,12 @@
-import { useContext } from "react";
 import { LuMonitor, LuMoon, LuSun } from "react-icons/lu";
 import { useTranslation } from "react-i18next";
+import { useTheme } from "next-themes";
 
 import { Tabs } from "@/components/ui";
-import { ThemeContext } from "@/contexts/themeContext";
 
 export const ThemeSwitcher = () => {
 	const { t } = useTranslation();
-	const context = useContext(ThemeContext);
-
-	if (!context) return null;
-
-	const { theme, setTheme } = context;
+	const { theme, setTheme } = useTheme();
 
 	const themes = [
 		{
