@@ -56,6 +56,7 @@ export const EventSearchModal = ({ open, onClose }: EventSearchModalProps) => {
 								variant="ghost"
 								value={searchTxt}
 								onChange={setSearchTxt}
+								aria-label={t("events.search.placeholder")}
 								placeholder={t("events.search.placeholder")}
 								className="flex-1"
 								autoFocus

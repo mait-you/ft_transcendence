@@ -67,7 +67,7 @@ export const tabsStyles = tv({
 			},
 			secondary: {
 				tabList: "bg-transparent",
-				tabIndicator: "bg-surface-raised ",
+				tabIndicator: "bg-surface-raised",
 			},
 			tertiary: {
 				tab: "data-[selected]:text-primary",

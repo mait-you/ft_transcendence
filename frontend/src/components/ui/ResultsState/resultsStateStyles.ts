@@ -10,7 +10,7 @@ export const resultsStateStyles = tv({
 		skeleton: "w-compact h-40 rounded-lg",
 		error: "max-w-compact",
 		empty: "w-full",
-		emptyContent: " text-center text-sm text-secondary",
+		emptyContent: "text-center text-sm text-secondary",
 	},
 
 	variants: {

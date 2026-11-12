@@ -15,19 +15,31 @@ export interface AvatarProps
 	className?: string;
 }
 
+const iconSizes: Record<NonNullable<AvatarStyleProps["size"]>, number> = {
+	sm: 16,
+	md: 20,
+	lg: 24,
+	xl: 32,
+};
+
 export const Avatar = ({
 	name,
 	src,
-	size,
+	size = "md",
 	variant,
 	radius,
 	isOnline,
 	className,
 	...props
 }: AvatarProps) => {
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
 	const styles = avatarStyles({ size, variant, radius });
-	const fallback = (name && initials(name).slice(0, 2).toUpperCase()) || <LuUser size={16} />;
+	const iconSize = iconSizes[size] ?? 20;
+	const fallback = (name && initials(name).slice(0, 2).toUpperCase()) || (
+		<LuUser size={iconSize} />
+	);
+	const isRtl = i18n.dir() === "rtl";
+	const badgePlacement = isRtl ? "bottom-left" : "bottom-right";
 
 	return (
 		<Badge.Anchor>
@@ -41,7 +53,7 @@ export const Avatar = ({
 				)}
 				<HeroAvatar.Fallback className={styles.fallback()}>{fallback}</HeroAvatar.Fallback>
 			</HeroAvatar>
-			{isOnline && <Badge color="success" placement="bottom-right" size="sm" />}
+			{isOnline && <Badge color="success" placement={badgePlacement} size="sm" />}
 		</Badge.Anchor>
 	);
 };

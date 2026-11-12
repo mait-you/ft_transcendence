@@ -1,6 +1,6 @@
 import { Link as HeroLink, type LinkProps as HeroLinkProps } from "@heroui/react";
 import type { ReactNode } from "react";
-import { linkStyles, type LinkStyleProps } from "./linkStyle";
+import { linkStyles, type LinkStyleProps } from "./linkStyles";
 
 export interface LinkProps
 	extends Omit<HeroLinkProps, keyof LinkStyleProps | "className" | "children">, LinkStyleProps {
@@ -9,7 +9,7 @@ export interface LinkProps
 	className?: string;
 }
 
-export const Link = ({ variant, showIcon = true, className, children, ...props }: LinkProps) => {
+export const Link = ({ variant, showIcon = false, className, children, ...props }: LinkProps) => {
 	const styles = linkStyles({ variant });
 
 	return (

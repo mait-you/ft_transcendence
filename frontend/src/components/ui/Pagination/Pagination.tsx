@@ -49,6 +49,7 @@ export const Pagination = ({
 	page,
 	totalPages,
 	onPageChange,
+	size,
 	variant,
 	radius,
 	icons = true,
@@ -65,7 +66,7 @@ export const Pagination = ({
 		return null;
 	}
 
-	const styles = paginationStyles({ radius, variant });
+	const styles = paginationStyles({ size, radius, variant });
 	const pageItems = getPageItems(page, totalPages);
 
 	return (

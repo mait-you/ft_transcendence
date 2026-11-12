@@ -6,17 +6,23 @@ export interface ChipProps
 	className?: string;
 }
 
-export const Chip = ({ color, variant, radius, className, children, ...rest }: ChipProps) => {
-	const { base } = chipStyles({ color, variant, radius });
+export const Chip = ({
+	color = "primary",
+	variant = "primary",
+	radius = "lg",
+	className,
+	children,
+	...rest
+}: ChipProps) => {
+	const heroColor = color === "primary" ? "accent" : color;
+	const heroVariant = variant === "outline" ? "soft" : variant;
+	const customClass = chipStyles({ radius, variant, className });
 
-	const props: HeroChipProps = {
-		...rest,
-		color: color === "primary" ? "accent" : color,
-		variant: variant === "outline" ? "soft" : variant,
-		children,
-	};
-
-	return <HeroChip {...props} className={base({ className })} />;
+	return (
+		<HeroChip {...rest} color={heroColor} variant={heroVariant} className={customClass}>
+			{children}
+		</HeroChip>
+	);
 };
 
 export default Chip;

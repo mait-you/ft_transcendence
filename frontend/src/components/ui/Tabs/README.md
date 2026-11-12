@@ -27,7 +27,7 @@ import { LuMoon, LuSun } from "react-icons/lu";
 | Prop                 | Options or purpose                                     | Default   |
 | -------------------- | ------------------------------------------------------ | --------- |
 | `items`              | Array of tabs with an `id` and a `label`               | Required  |
-| `variant`            | `primary`, `secondary`, `tertiary`, `ghost`            | `primary` |
+| `variant`            | `primary`, `secondary`, `tertiary`, `default`, `ghost` | `primary` |
 | `size`               | `sm`, `md`, `lg`                                       | `md`      |
 | `radius`             | `sm`, `md`, `lg`, `full`                               | `md`      |
 | `fitContent`         | Fits the tab bar and each tab to their content         | `false`   |

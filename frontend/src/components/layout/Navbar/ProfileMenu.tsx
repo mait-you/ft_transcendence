@@ -84,22 +84,6 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 					)}
 
 					<Dropdown.Item
-						id="LanguageSwitcher"
-						textValue={t("common.language")}
-						className="rounded-lg"
-					>
-						<LanguageSwitcher />
-					</Dropdown.Item>
-
-					<Dropdown.Item
-						id="ThemeSwitcher"
-						textValue={t("theme.label")}
-						className="rounded-lg"
-					>
-						<ThemeSwitcher />
-					</Dropdown.Item>
-
-					<Dropdown.Item
 						id="logout"
 						textValue={t("navigation.logout")}
 						variant="danger"
@@ -111,6 +95,13 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 						</div>
 					</Dropdown.Item>
 				</Dropdown.Menu>
+
+				<Separator variant="secondary" className="mx-3 my-1" />
+
+				<div className="flex flex-col gap-2 p-3 pt-1">
+					<LanguageSwitcher />
+					<ThemeSwitcher />
+				</div>
 			</Dropdown.Popover>
 		</Dropdown>
 	);

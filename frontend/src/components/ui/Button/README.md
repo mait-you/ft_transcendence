@@ -15,13 +15,13 @@ import { LuSearch } from "react-icons/lu";
 
 ## Props
 
-| Prop         | Options or purpose                                                              | Default   |
-| ------------ | ------------------------------------------------------------------------------- | --------- |
-| `variant`    | `primary`, `secondary`, `tertiary`, `outline`, `ghost`, `danger`, `danger-soft` | `primary` |
-| `size`       | `sm`, `md`, `lg`                                                                | `md`      |
-| `radius`     | `sm`, `md`, `lg`, `full`                                                        | `lg`      |
-| `fullWidth`  | Fills the available width                                                       | `false`   |
-| `isIconOnly` | Fits a single icon                                                              | `false`   |
-| `isDisabled` | Disables the button                                                             | `false`   |
-| `isPending`  | Blocks activation while an action is loading                                    | `false`   |
-| `type`       | `button`, `submit`, `reset`                                                     | `button`  |
+| Prop         | Options or purpose                                                                            | Default   |
+| ------------ | --------------------------------------------------------------------------------------------- | --------- |
+| `variant`    | `primary`, `secondary`, `tertiary`, `outline`, `ghost`, `ghost-soft`, `danger`, `danger-soft` | `primary` |
+| `size`       | `sm`, `md`, `lg`                                                                              | `md`      |
+| `radius`     | `sm`, `md`, `lg`, `full`                                                                      | `lg`      |
+| `fullWidth`  | Fills the available width                                                                     | `false`   |
+| `isIconOnly` | Fits a single icon                                                                            | `false`   |
+| `isDisabled` | Disables the button                                                                           | `false`   |
+| `isPending`  | Blocks activation while an action is loading                                                  | `false`   |
+| `type`       | `button`, `submit`, `reset`                                                                   | `button`  |

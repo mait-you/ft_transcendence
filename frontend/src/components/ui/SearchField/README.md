@@ -12,14 +12,15 @@ import { SearchField } from "@/components/ui";
 
 ## Props
 
-| Prop           | Options or purpose                          | Default            |
-| -------------- | ------------------------------------------- | ------------------ |
-| `variant`      | `primary`, `secondary`, `tertiary`, `ghost` | `primary`          |
-| `radius`       | `sm`, `md`, `lg`, `full`                    | `lg`               |
-| `label`        | Label displayed above the search field      | —                  |
-| `placeholder`  | Input placeholder text                      | —                  |
-| `description`  | Helper text below the search field          | —                  |
-| `errorMessage` | Validation error message                    | —                  |
-| `startIcon`    | Custom icon or `false` to hide              | HeroUI search icon |
-| `clearIcon`    | Custom icon or `false` to hide              | HeroUI clear icon  |
-| `className`    | Adds CSS classes to the search field        | —                  |
+| Prop             | Options or purpose                          | Default            |
+| ---------------- | ------------------------------------------- | ------------------ |
+| `variant`        | `primary`, `secondary`, `tertiary`, `ghost` | `primary`          |
+| `radius`         | `sm`, `md`, `lg`, `full`                    | `lg`               |
+| `label`          | Label displayed above the search field      | —                  |
+| `placeholder`    | Input placeholder text                      | —                  |
+| `description`    | Helper text below the search field          | —                  |
+| `errorMessage`   | Validation error message                    | —                  |
+| `startIcon`      | Custom icon or `false` to hide              | HeroUI search icon |
+| `clearIcon`      | Custom icon or `false` to hide              | HeroUI clear icon  |
+| `clearAriaLabel` | Accessible label for the clear button       | `"Clear search"`   |
+| `className`      | Adds CSS classes to the search field        | —                  |

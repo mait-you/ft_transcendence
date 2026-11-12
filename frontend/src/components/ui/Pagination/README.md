@@ -6,7 +6,7 @@ A [HeroUI Pagination](https://heroui.com/en/docs/react/components/pagination) wr
 
 ```tsx
 import { useState } from "react";
-import Pagination from "./Pagination";
+import { Pagination } from "@/components/ui";
 
 export function EventsPagination() {
 	const [page, setPage] = useState(1);
@@ -33,7 +33,7 @@ export function EventsPagination() {
 | `onPageChange` | Called with the requested page number       | Required   |
 | `variant`      | `primary`, `secondary`, `tertiary`, `ghost` | `primary`  |
 | `size`         | `sm`, `md`, `lg`                            | `md`       |
-| `radius`       | `sm`, `md`, `lg`, `lx`, `full`              | `full`     |
+| `radius`       | `sm`, `md`, `lg`, `xl`, `full`              | `full`     |
 | `icons`        | Shows the Previous and Next arrows          | `true`     |
 | `previous`     | Content for the Previous button             | `Previous` |
 | `next`         | Content for the Next button                 | `Next`     |

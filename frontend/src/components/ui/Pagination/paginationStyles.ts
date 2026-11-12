@@ -1,7 +1,10 @@
 import { paginationVariants, tv, type VariantProps } from "@heroui/react";
 
+const { size: heroSize } = paginationVariants.variants;
+
 export const paginationStyles = tv({
 	defaultVariants: {
+		size: "md",
 		radius: "full",
 		variant: "primary",
 	},
@@ -16,11 +19,16 @@ export const paginationStyles = tv({
 	},
 
 	variants: {
+		size: {
+			sm: { base: heroSize.sm.base },
+			md: { base: heroSize.md.base },
+			lg: { base: heroSize.lg.base },
+		},
 		radius: {
 			sm: { link: "rounded-sm" },
 			md: { link: "rounded-md" },
 			lg: { link: "rounded-lg" },
-			lx: { link: "rounded-lx" },
+			xl: { link: "rounded-xl" },
 			full: { link: "rounded-full" },
 		},
 		variant: {

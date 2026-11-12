@@ -5,7 +5,7 @@ A [HeroUI Breadcrumbs](https://heroui.com/en/docs/react/components/breadcrumbs) 
 ## Usage
 
 ```tsx
-import Breadcrumbs from "./Breadcrumbs";
+import { Breadcrumbs } from "@/components/ui";
 
 <Breadcrumbs
 	items={[

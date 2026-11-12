@@ -21,6 +21,7 @@ export interface SearchFieldProps
 	errorMessage?: string;
 	startIcon?: ReactNode;
 	clearIcon?: ReactNode;
+	clearAriaLabel?: string;
 	className?: string;
 }
 
@@ -33,14 +34,21 @@ export const SearchField = ({
 	errorMessage,
 	startIcon = true,
 	clearIcon = true,
+	clearAriaLabel,
 	className,
 	...props
 }: SearchFieldProps) => {
 	const { t } = useTranslation();
 	const styles = searchFieldStyles({ variant, radius });
+	const resolvedClearAriaLabel =
+		clearAriaLabel ?? t("common.clearSearch", { defaultValue: "Clear search" });
 
 	return (
-		<HeroSearchField {...props} className={styles.base({ className })}>
+		<HeroSearchField
+			aria-label={props["aria-label"] ?? (!label ? placeholder : undefined)}
+			{...props}
+			className={styles.base({ className })}
+		>
 			{label && <Label>{label}</Label>}
 
 			<HeroSearchField.Group className={styles.group()}>
@@ -54,7 +62,7 @@ export const SearchField = ({
 
 				{clearIcon && (
 					<HeroSearchField.ClearButton
-						aria-label={t("events.search.clear")}
+						aria-label={resolvedClearAriaLabel}
 						className={styles.clearButton()}
 					>
 						{clearIcon === true ? undefined : clearIcon}
