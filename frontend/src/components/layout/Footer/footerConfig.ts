@@ -10,6 +10,7 @@ const footerGridColumns: Record<UserRole, string> = {
 	ORGANIZER: "sm:grid-cols-6",
 	ADMIN: "sm:grid-cols-6",
 };
+
 const footerColumns = (): Record<UserRole, FooterColumn[]> => {
 	const platform = {
 		title: i18n.t("footer.columns.platform"),

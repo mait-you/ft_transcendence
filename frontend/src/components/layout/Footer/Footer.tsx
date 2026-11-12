@@ -23,7 +23,7 @@ const Footer = ({ user }: FooterProps) => {
 	const gridColumns = footerGridColumns[userRole];
 
 	return (
-		<footer className="w-full border-t-thin border-default bg-surface-sunken">
+		<footer className="w-full border-t-thin border-default bg-surface-overlay">
 			<div className="mx-auto max-w-page">
 				<div className={`grid grid-cols-2 gap-8 px-4 py-8 ${gridColumns}`}>
 					<div className="col-span-2">
@@ -45,7 +45,7 @@ const Footer = ({ user }: FooterProps) => {
 								{column.links.map((link) => (
 									<li key={link.to}>
 										<Link
-											href={link.to}
+											onClick={() => navigate(link.to)}
 											className="text-sm text-secondary transition-colors hover:text-primary"
 										>
 											{link.label}
