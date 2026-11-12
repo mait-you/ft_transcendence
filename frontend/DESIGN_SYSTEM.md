@@ -1,6 +1,6 @@
-# Event Platform Design System
+# Eventra Design System
 
-Welcome to the **Event Platform Design System**! This guide is for all frontend team members to ensure consistent, accessible, and maintainable UI across the entire application.
+Welcome to the **Eventra Design System**! This guide is for all frontend team members to ensure consistent, accessible, and maintainable UI across the entire application.
 
 > [!TIP]
 > **Interactive Catalog**: Explore live examples, visual swatches, and test all components in your browser at:  

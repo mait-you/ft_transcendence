@@ -80,3 +80,9 @@
 	--shadow-overflow: var(--ds-shadow-overflow);
 	--shadow-overlay: var(--ds-shadow-overlay);
 }
+
+.os-scrollbar.os-theme-dark {
+	--os-handle-bg: var(--ds-background-primary);
+	--os-handle-bg-hover: var(--ds-background-primary-hovered);
+	--os-handle-bg-active: var(--ds-background-primary-pressed);
+}

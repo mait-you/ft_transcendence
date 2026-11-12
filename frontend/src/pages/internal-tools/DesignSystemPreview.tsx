@@ -38,8 +38,8 @@ export const DesignSystemPreview = () => {
 
 					<p className="max-w-3xl text-sm text-secondary md:text-base">
 						A live visual inventory and reference table of all UI primitives, design
-						tokens, and form controls in the Event Platform. Use this catalog to verify
-						styling consistency and understand component APIs.
+						tokens, and form controls in the Eventra. Use this catalog to verify styling
+						consistency and understand component APIs.
 					</p>
 				</header>
 

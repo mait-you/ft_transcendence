@@ -6,9 +6,9 @@ export interface ButtonProps
 	className?: string;
 }
 
-export const Button = ({ radius, className, ...props }: ButtonProps) => {
+export const Button = ({ variant, radius, className, ...props }: ButtonProps) => {
 	const style = buttonStyles({
-		variant: props.variant,
+		variant,
 		size: props.size,
 		radius,
 		className,

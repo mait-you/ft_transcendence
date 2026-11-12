@@ -44,7 +44,7 @@ export const SearchField = ({
 			<HeroSearchField.Group className={styles.group()}>
 				{startIcon && (
 					<HeroSearchField.SearchIcon className={styles.searchIcon()}>
-						{startIcon}
+						{startIcon === true ? undefined : startIcon}
 					</HeroSearchField.SearchIcon>
 				)}
 
@@ -52,7 +52,7 @@ export const SearchField = ({
 
 				{clearIcon && (
 					<HeroSearchField.ClearButton className={styles.clearButton()}>
-						{clearIcon}
+						{clearIcon === true ? undefined : clearIcon}
 					</HeroSearchField.ClearButton>
 				)}
 			</HeroSearchField.Group>

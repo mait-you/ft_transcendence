@@ -1,10 +1,8 @@
 import Navbar from "@/components/layout/Navbar/Navbar";
 import Footer from "@/components/layout/Footer/Footer";
+import { useAuth } from "@/hooks/auth/useAuth";
 
 import type { ReactNode } from "react";
-import type { UserRole } from "@/types";
-
-import { useAuth } from "@/hooks/auth/useAuth";
 
 interface MainLayoutProps {
 	children: ReactNode;
@@ -12,12 +10,15 @@ interface MainLayoutProps {
 
 const MainLayout = ({ children }: MainLayoutProps) => {
 	const { user } = useAuth();
-	const role: UserRole = user ? (user.user_role.toLowerCase() as UserRole) : "guest";
+
+	// const signedInUser = isAuthenticated ? user : null;
+	// const userRole = signedInUser?.user_role ?? "GUEST";
+
 	return (
 		<div className="min-h-screen flex flex-col">
-			<Navbar role={role} />
+			<Navbar user={user} />
 			<main className="flex flex-1 flex-col">{children}</main>
-			<Footer role={role} />
+			<Footer user={user} />
 		</div>
 	);
 };

@@ -1,31 +1,38 @@
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ROUTES } from "@/constants";
-import { footerColumns, socialLinks, footerGridColumns } from "./footerConfig";
+import { useNavigate } from "react-router-dom";
+import { Separator } from "@heroui/react";
 
-import type { UserRole } from "@/types";
+import logo from "@/assets/logo.svg";
+import { Link, Button } from "@/components/ui";
+import { ROUTES } from "@/constants";
+import type { MeUser } from "@/types";
+
+import { footerColumns, footerGridColumns, socialLinks } from "./footerConfig";
 
 interface FooterProps {
-	role?: UserRole;
+	user: MeUser | null;
 }
 
-const Footer = ({ role = "guest" }: FooterProps) => {
+const Footer = ({ user }: FooterProps) => {
 	const { t } = useTranslation();
-	const columns = footerColumns()[role];
+	const navigate = useNavigate();
+
+	const userRole = user?.user_role ?? "GUEST";
+	const columns = footerColumns()[userRole];
 	const socials = socialLinks();
-	const gridColumns = footerGridColumns[role];
+	const gridColumns = footerGridColumns[userRole];
 
 	return (
 		<footer className="w-full border-t-thin border-default bg-surface-sunken">
 			<div className="mx-auto max-w-page">
-				<div className={`grid gap-8 px-4 py-8 grid-cols-2 ${gridColumns}`}>
+				<div className={`grid grid-cols-2 gap-8 px-4 py-8 ${gridColumns}`}>
 					<div className="col-span-2">
-						<Link
-							to={ROUTES.HOME}
-							className="font-display text-xl font-bold tracking-tight text-primary"
-						>
-							{t("common.brandName")}
-						</Link>
+						<Button variant="ghost" onClick={() => navigate(ROUTES.HOME)}>
+							<span className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-primary">
+								<img src={logo} alt="" className="size-8" />
+								{t("common.brandName")}
+							</span>
+						</Button>
 
 						<p className="mt-2 text-sm text-secondary">{t("footer.tagline")}</p>
 					</div>
@@ -38,7 +45,7 @@ const Footer = ({ role = "guest" }: FooterProps) => {
 								{column.links.map((link) => (
 									<li key={link.to}>
 										<Link
-											to={link.to}
+											href={link.to}
 											className="text-sm text-secondary transition-colors hover:text-primary"
 										>
 											{link.label}
@@ -50,22 +57,25 @@ const Footer = ({ role = "guest" }: FooterProps) => {
 					))}
 				</div>
 
-				<div className="border-t-thin border-default">
-					<div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-4 px-4 py-2">
-						<p className="text-xs text-disabled">{t("footer.copyright")}</p>
-						<div className="flex items-center gap-1">
-							{socials.map((social) => (
-								<a
-									key={social.label}
-									href={social.href}
-									target="_blank"
-									title={social.label}
-									className="p-2 text-icon-secondary transition-colors hover:text-icon-primary"
-								>
-									<social.icon className="size-4" />
-								</a>
-							))}
-						</div>
+				<Separator variant="secondary" />
+
+				<div className="flex flex-col-reverse items-center justify-between gap-4 px-4 py-2 sm:flex-row">
+					<p className="text-xs text-disabled">{t("footer.copyright")}</p>
+
+					<div className="flex items-center gap-1">
+						{socials.map((social) => (
+							<Link
+								key={social.label}
+								showIcon={false}
+								href={social.href}
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label={social.label}
+								className="p-2 text-icon-secondary transition-colors hover:text-icon-primary"
+							>
+								<social.icon className="size-4" aria-hidden />
+							</Link>
+						))}
 					</div>
 				</div>
 			</div>

@@ -1,23 +1,5 @@
 import type { IconType } from "react-icons";
 
-type NavActionItem = {
-	label: string;
-	variant?: "primary" | "secondary";
-} & (
-	| {
-			type: "link";
-			to: string;
-			id?: string;
-			icon?: IconType;
-	  }
-	| {
-			type: "action";
-			id: string;
-			icon: IconType;
-			to?: never;
-	  }
-);
-
 interface NavLinkItem {
 	label: string;
 	to: string;
@@ -34,4 +16,4 @@ interface SocialLink {
 	icon: IconType;
 }
 
-export type { NavLinkItem, NavActionItem, FooterColumn, SocialLink };
+export type { NavLinkItem, FooterColumn, SocialLink };

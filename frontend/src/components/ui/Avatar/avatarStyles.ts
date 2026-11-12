@@ -31,7 +31,7 @@ export const avatarStyles = tv({
 		variant: {
 			primary: { fallback: "bg-primary text-on-bold" },
 			secondary: { fallback: "bg-surface-sunken text-primary" },
-			tertiary: {},
+			tertiary: { base: "bg-transparent" },
 		},
 	},
 });

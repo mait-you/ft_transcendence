@@ -1,113 +1,94 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { LuBell, LuLogIn, LuSearch, LuUserPlus } from "react-icons/lu";
 import { useTranslation } from "react-i18next";
-import { LuMenu, LuX } from "react-icons/lu";
+import { useLocation, useNavigate } from "react-router-dom";
 
-import NavLink from "./NavLink";
-import NavAction from "./NavAction";
-
-import { Button } from "@/components/ui";
-import EventSearchModal from "@/components/events/EventSearchModal";
-
+import logo from "@/assets/logo.svg";
+import { EventSearchModal } from "@/components/events/EventSearchModal";
+import { Button, Tabs } from "@/components/ui";
 import { ROUTES } from "@/constants";
-import { navigationLinks, navigationActions } from "./navbarConfig";
+import type { MeUser } from "@/types";
 
-import type { UserRole } from "@/types";
-
-import { useAuth } from "@/hooks/auth/useAuth";
-import { useNavigate } from "react-router-dom";
+import { navigationLinks } from "./navbarConfig";
+import { ProfileMenu } from "./ProfileMenu";
 
 interface NavbarProps {
-	role?: UserRole;
+	user: MeUser | null;
 }
 
-const Navbar = ({ role = "guest" }: NavbarProps) => {
+const Navbar = ({ user }: NavbarProps) => {
 	const { t } = useTranslation();
-	const [isMenuOpen, setIsMenuOpen] = useState(false);
-	const [isSearchOpen, setIsSearchOpen] = useState(false);
-	const { logout } = useAuth();
 	const navigate = useNavigate();
+	const location = useLocation();
+	const [isSearchOpen, setIsSearchOpen] = useState(false);
 
-	const links = navigationLinks()[role];
-	const actions = navigationActions()[role];
-
-	const closeMenu = () => setIsMenuOpen(false);
-	const closeSearch = () => setIsSearchOpen(false);
-
-	const handleAction = async (id?: string) => {
-		if (id === "search") setIsSearchOpen(true);
-		// TODO: Implement notifications action
-		// TODO: Implement create action
-		if (id === "logout") {
-			await logout();
-			navigate(ROUTES.LOGIN);
-		}
-	};
+	const userRole = user?.user_role ?? "GUEST";
+	const links = navigationLinks()[userRole];
 
 	return (
-		<>
-			<nav className="sticky top-0 z-sticky border-b-thin border-default bg-surface/60 backdrop-blur rounded-b-md shadow-raised">
-				<div className="mx-auto max-w-page flex h-14 items-center justify-between px-3">
-					<Link
-						to={ROUTES.HOME}
-						className="font-display text-xl font-bold tracking-tight text-primary"
-					>
+		<nav className="sticky top-0 z-sticky shadow-raised bg-surface-sunken backdrop-blur">
+			<div className="mx-auto flex max-w-page items-center justify-between p-3">
+				<Button variant="ghost" onClick={() => navigate(ROUTES.HOME)}>
+					<span className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-primary">
+						<img src={logo} alt="" className="size-8" />
 						{t("common.brandName")}
-					</Link>
+					</span>
+				</Button>
 
-					<div className="hidden items-center gap-6 sm:flex">
-						{links.map((link) => (
-							<NavLink key={link.to} link={link} />
-						))}
-					</div>
+				<Tabs
+					fitContent
+					items={links}
+					variant="default"
+					selectedKey={location.pathname}
+					onSelectionChange={(key) => navigate(String(key))}
+				/>
 
-					<div className="hidden items-center gap-2 sm:flex">
-						{actions.map((item) => (
-							<NavAction
-								key={item.id ?? item.to}
-								item={item}
-								onClick={() => handleAction(item.id)}
-							/>
-						))}
-					</div>
-
+				<div className="inline-flex items-center gap-2">
 					<Button
-						variant="secondary"
-						size="sm"
+						variant="ghost-soft"
 						isIconOnly
-						onPress={() => setIsMenuOpen((open) => !open)}
-						className="sm:hidden"
+						aria-label={t("navigation.search")}
+						onClick={() => setIsSearchOpen(true)}
 					>
-						{isMenuOpen ? <LuX className="size-5" /> : <LuMenu className="size-5" />}
+						<LuSearch size={18} />
 					</Button>
+
+					{userRole === "GUEST" ? (
+						<>
+							<Button
+								variant="outline"
+								size="sm"
+								onClick={() => navigate(ROUTES.LOGIN)}
+							>
+								<LuLogIn size={16} aria-hidden />
+								{t("navigation.login")}
+							</Button>
+
+							<Button
+								variant="primary"
+								size="sm"
+								onClick={() => navigate(ROUTES.SIGNUP)}
+							>
+								<LuUserPlus size={16} aria-hidden />
+								{t("navigation.signup")}
+							</Button>
+						</>
+					) : (
+						<Button
+							variant="ghost-soft"
+							isIconOnly
+							aria-label={t("navigation.notifications")}
+						>
+							<LuBell size={18} />
+						</Button>
+					)}
+
+					{user && <ProfileMenu user={user} />}
 				</div>
+			</div>
 
-				{isMenuOpen && (
-					<div className="border-t-thin border-default bg-surface-raised sm:hidden">
-						<div className="flex flex-col gap-1 p-4">
-							{links.map((link) => (
-								<NavLink key={link.to} link={link} mobile onClick={closeMenu} />
-							))}
-
-							<div className="my-2 border-t-thin border-default" />
-
-							{actions.map((item) => (
-								<NavAction
-									key={item.id ?? item.to}
-									item={item}
-									mobile
-									onClick={() => {
-										handleAction(item.id);
-										closeMenu();
-									}}
-								/>
-							))}
-						</div>
-					</div>
-				)}
-			</nav>
-			{isSearchOpen && <EventSearchModal open={isSearchOpen} onClose={closeSearch} />}
-		</>
+			<EventSearchModal open={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+		</nav>
 	);
 };
 

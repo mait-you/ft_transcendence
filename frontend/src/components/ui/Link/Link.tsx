@@ -9,7 +9,7 @@ export interface LinkProps
 	className?: string;
 }
 
-export const Link = ({ variant, showIcon, className, children, ...props }: LinkProps) => {
+export const Link = ({ variant, showIcon = true, className, children, ...props }: LinkProps) => {
 	const styles = linkStyles({ variant });
 
 	return (

@@ -61,7 +61,7 @@ const App = () => {
 						<Route
 							path={ROUTES.DASHBOARD}
 							element={
-								<ProtectedRoute allowedRoles={["organizer"]}>
+								<ProtectedRoute allowedRoles={["ORGANIZER"]}>
 									<Dashboard />
 								</ProtectedRoute>
 							}
@@ -69,7 +69,7 @@ const App = () => {
 						<Route
 							path={ROUTES.ADMIN_DASHBOARD}
 							element={
-								<ProtectedRoute allowedRoles={["admin"]}>
+								<ProtectedRoute allowedRoles={["ADMIN"]}>
 									<AdminDashboard />
 								</ProtectedRoute>
 							}

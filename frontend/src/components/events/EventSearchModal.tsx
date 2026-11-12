@@ -1,24 +1,25 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
-import { LuX } from "react-icons/lu";
-import { Modal } from "@heroui/react";
+import { useNavigate } from "react-router-dom";
+import { Description, Label, ListBox, Modal, Kbd } from "@heroui/react";
 
-import { Button, SearchField } from "@/components/ui";
-import { useEvents } from "@/hooks";
+import { ResultsState, SearchField, Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
+import { useEvents } from "@/hooks";
 import { formatDate } from "@/utils/formatDate";
+import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 
 interface EventSearchModalProps {
-	open?: boolean;
-	onClose?: () => void;
+	open: boolean;
+	onClose: () => void;
 }
 
-const EventSearchModal = ({ open = false, onClose }: EventSearchModalProps) => {
+export const EventSearchModal = ({ open, onClose }: EventSearchModalProps) => {
 	const { t } = useTranslation();
 	const { events, loading, error } = useEvents();
 	const [prevOpen, setPrevOpen] = useState(open);
 	const [searchTxt, setSearchTxt] = useState("");
+	const navigate = useNavigate();
 
 	// Reset search text when closing the modal
 	if (prevOpen !== open) {
@@ -26,81 +27,89 @@ const EventSearchModal = ({ open = false, onClose }: EventSearchModalProps) => {
 		if (!open) setSearchTxt("");
 	}
 
-	const results = useMemo(() => {
-		const normalized = searchTxt.trim().toLowerCase();
+	const query = searchTxt.trim().toLowerCase();
+	const hasQuery = query.length > 0;
 
-		if (!normalized) return [];
+	const filteredEvents = useMemo(
+		() => (query ? events.filter((event) => event.title.toLowerCase().includes(query)) : []),
+		[events, query],
+	);
 
-		return events.filter((event) => event.title.toLowerCase().includes(normalized));
-	}, [events, searchTxt]);
-
-	let message: string | null = null;
-
-	switch (true) {
-		case loading:
-			message = t("home.events.loading");
-			break;
-
-		case Boolean(error):
-			message = t("home.events.error");
-			break;
-
-		case events.length === 0:
-			message = t("home.events.empty");
-			break;
-
-		case Boolean(searchTxt.trim()) && results.length === 0:
-			message = t("events.search.noResults");
-			break;
-	}
+	const openEvent = (id: string) => {
+		onClose();
+		navigate(ROUTES.EVENT_DETAILS.replace(":id", id));
+	};
 
 	return (
-		<Modal isOpen={open} onOpenChange={(isOpen) => !isOpen && onClose?.()}>
-			<Modal.Backdrop>
-				<Modal.Container placement="top" size="lg">
-					<Modal.Dialog>
-						<Modal.Body
-							className={`flex items-center gap-3 px-3 py-2 ${
-								results.length > 0 ? "border-b-thin border-default" : ""
-							}`}
-						>
+		<Modal>
+			<Modal.Backdrop
+				variant="blur"
+				isOpen={open}
+				onOpenChange={(isOpen) => {
+					if (!isOpen) onClose();
+				}}
+			>
+				<Modal.Container placement="top" size="md" className="pt-14">
+					<Modal.Dialog className="p-2 rounded-lg">
+						<Modal.Header className="flex flex-row items-center  gap-1">
 							<SearchField
+								variant="ghost"
 								value={searchTxt}
 								onChange={setSearchTxt}
 								placeholder={t("events.search.placeholder")}
-								variant="secondary"
 								className="flex-1"
 								autoFocus
 							/>
-
-							<Button variant="secondary" size="sm" isIconOnly onPress={onClose}>
-								<LuX className="size-4" />
+							<Button type="button" size="sm" variant="ghost" onClick={onClose}>
+								<Kbd>
+									<Kbd.Content>Esc</Kbd.Content>
+								</Kbd>
 							</Button>
-						</Modal.Body>
+						</Modal.Header>
 
-						{results.length > 0 && (
-							<Modal.Footer className="max-h-80 flex-col items-stretch overflow-y-auto p-2 scrollbar-hide">
-								{results.map((event) => (
-									<Link
-										key={event.id}
-										to={ROUTES.EVENT_DETAILS.replace(":id", event.id)}
-										onClick={onClose}
-										className="block rounded-md px-4 py-2 transition-colors hover:bg-surface-hovered"
-									>
-										<p className="font-medium text-default">{event.title}</p>
-										<p className="text-sm text-secondary">
-											{formatDate(event.start_date)} {" - "}
-											{formatDate(event.end_date)}
-										</p>
-									</Link>
-								))}
-							</Modal.Footer>
-						)}
-
-						{message && (
-							<div className="px-4 py-6 text-center">
-								<p className="text-sm text-secondary">{message}</p>
-							</div>
+						{hasQuery && (
+							<Modal.Body>
+								<ResultsState
+									loading={loading}
+									error={error ? { message: t("home.events.error") } : null}
+									isEmpty={filteredEvents.length === 0}
+									emptyMessage={
+										events.length === 0
+											? t("home.events.empty")
+											: t("events.search.noResults")
+									}
+									layout="list"
+									skeletonClassName="h-12 w-full"
+								>
+									<OverlayScrollbarsComponent className="max-h-84 w-full">
+										<ListBox
+											aria-label={t("events.search.placeholder")}
+											selectionMode="none"
+											onAction={(key) => openEvent(String(key))}
+											className="w-full px-4"
+										>
+											{filteredEvents.map((event) => (
+												<ListBox.Item
+													key={event.id}
+													id={event.id}
+													textValue={event.title}
+													className="rounded-lg"
+												>
+													<div className="flex flex-col">
+														<Label className="font-medium text-default">
+															{event.title}
+														</Label>
+														<Description className="text-sm text-secondary">
+															{formatDate(event.start_date)} -{" "}
+															{formatDate(event.end_date)}
+														</Description>
+													</div>
+												</ListBox.Item>
+											))}
+										</ListBox>
+									</OverlayScrollbarsComponent>
+								</ResultsState>
+							</Modal.Body>
 						)}
 					</Modal.Dialog>
 				</Modal.Container>

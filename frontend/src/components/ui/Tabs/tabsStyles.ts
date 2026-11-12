@@ -7,7 +7,17 @@ export const tabsStyles = tv({
 		radius: "md",
 	},
 
-	slots: tabsVariants.slots,
+	slots: {
+		base: tabsVariants.slots.base, // <HeroTabs> root
+		scrollNext: tabsVariants.slots.scrollNext, // Next scroll button
+		scrollPrev: tabsVariants.slots.scrollPrev, // Previous scroll button
+		scroller: tabsVariants.slots.scroller, // Scrollable area inside <HeroTabs.ListContainer>
+		separator: tabsVariants.slots.separator, // <HeroTabs.Separator>
+		tab: tabsVariants.slots.tab, // <HeroTabs.Tab>
+		tabIndicator: tabsVariants.slots.tabIndicator, // <HeroTabs.Indicator>
+		tabList: tabsVariants.slots.tabList, // <HeroTabs.List>
+		tabListContainer: tabsVariants.slots.tabListContainer, // <HeroTabs.ListContainer>
+	},
 
 	variants: {
 		size: {
@@ -45,6 +55,8 @@ export const tabsStyles = tv({
 		},
 		iconOnly: {
 			true: {
+				tabListContainer: "w-fit",
+				tabList: "w-fit gap-2",
 				tab: "aspect-square px-0",
 			},
 		},
@@ -62,10 +74,15 @@ export const tabsStyles = tv({
 				tabList: "border border-default",
 				tabIndicator: "bg-primary-secondary",
 			},
-			ghost: {
+			default: {
 				base: tabsVariants.variants.variant.secondary.base,
+				tabListContainer: "rounded-none border-none",
 				tab: "data-[selected]:text-primary",
-				tabListContainer: "rounded-none",
+			},
+			ghost: {
+				tabListContainer: "bg-transparent",
+				tabList: "bg-transparent",
+				tabIndicator: "bg-transparent shadow-none border-none",
 			},
 		},
 	},

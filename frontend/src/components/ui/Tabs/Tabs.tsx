@@ -6,9 +6,9 @@ import { tabsStyles, type TabsStyleProps } from "./tabsStyles";
 export interface TabItem {
 	id: string;
 	label: ReactNode;
-	icon?: ReactNode;
 	isDisabled?: boolean;
 	ariaLabel?: string;
+	className?: string;
 }
 
 export interface TabsProps
@@ -43,12 +43,11 @@ export const Tabs = ({
 							id={item.id}
 							isDisabled={item.isDisabled}
 							aria-label={item.ariaLabel}
-							className={styles.tab()}
+							className={styles.tab({ className: item.className })}
 						>
 							{showSeparator && index > 0 && (
 								<HeroTabs.Separator className={styles.separator()} />
 							)}
-							{item.icon}
 							{item.label}
 							<HeroTabs.Indicator className={styles.tabIndicator()} />
 						</HeroTabs.Tab>

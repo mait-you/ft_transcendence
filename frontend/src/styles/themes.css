@@ -19,7 +19,7 @@
 	--ds-text-on-bold: var(--color-neutral-0);
 	--ds-text-on-warning: var(--color-neutral-1000);
 
-	/* Surfaces: sunken (100) < surface (50) < raised/overlay (0) */
+	/* Surfaces */
 	--ds-surface-sunken: var(--color-neutral-100);
 	--ds-surface: var(--color-neutral-50);
 	--ds-surface-hovered: var(--color-neutral-150);

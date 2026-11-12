@@ -50,7 +50,7 @@
 	},
 	"common": {
 		"avatar": "Avatar",
-		"brandName": "Event Platform",
+		"brandName": "Eventra",
 		"currencyAmount": "{{amount}} MAD",
 		"dismissAlert": "Dismiss alert",
 		"submit": "Submit"

@@ -10,7 +10,16 @@ import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
 import { loginSchema } from "@/validations/authValidation";
 import { z } from "zod";
 import { loginUser, getMe } from "@/services/authService";
-import { Checkbox, FieldError, Form, Input, InputGroup, Label, TextField } from "@heroui/react";
+import {
+	Checkbox,
+	FieldError,
+	Form,
+	Input,
+	InputGroup,
+	Label,
+	TextField,
+	Separator,
+} from "@heroui/react";
 
 type FieldErrors = {
 	email?: string;
@@ -118,9 +127,8 @@ export const Login = () => {
 						autoComplete="email"
 						placeholder="you@example.com"
 						value={email}
-						onChange={(e) => {
-							setEmail(e.target.value);
-						}}
+						onChange={(e) => setEmail(e.target.value)}
+						className="border border-default"
 					/>
 					<FieldError>{fieldErrors.email}</FieldError>
 				</TextField>
@@ -128,16 +136,14 @@ export const Login = () => {
 				<TextField isInvalid={!!fieldErrors.password} isRequired>
 					<Label className="text-sm font-medium text-default">Password</Label>
 
-					<InputGroup>
+					<InputGroup className="border border-default">
 						<InputGroup.Input
 							name="password"
 							type={showPassword ? "text" : "password"}
 							autoComplete="current-password"
 							placeholder="•••••••••"
 							value={password}
-							onChange={(e) => {
-								setPassword(e.target.value);
-							}}
+							onChange={(e) => setPassword(e.target.value)}
 						/>
 						<InputGroup.Suffix>
 							<button
@@ -177,11 +183,10 @@ export const Login = () => {
 			</Form>
 
 			<div className="mt-6 flex flex-col gap-4">
-				<div className="relative flex items-center justify-center">
-					<span className="absolute w-full border-t border-default"></span>
-					<span className="relative bg-surface-raised px-3 text-xs uppercase tracking-wider text-secondary">
-						or continue with
-					</span>
+				<div className="flex items-center gap-3">
+					<Separator className="flex-1" />
+					<span className="text-xs text-secondary uppercase">or continue with</span>
+					<Separator className="flex-1" />
 				</div>
 
 				<Button

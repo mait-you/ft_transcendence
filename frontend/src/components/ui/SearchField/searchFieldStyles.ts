@@ -32,7 +32,9 @@ export const searchFieldStyles = tv({
 				clearButton: "text-icon-primary",
 			},
 			ghost: {
-				group: "bg-transparent shadow-none",
+				group: "bg-transparent shadow-none focus-within:ring-0",
+				searchIcon: "text-icon-primary",
+				clearButton: "text-icon-primary m-0 p-0",
 			},
 		},
 	},

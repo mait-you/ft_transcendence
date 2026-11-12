@@ -29,6 +29,7 @@ export const buttonStyles = tv({
 			tertiary: `${variant.tertiary} text-default`,
 			outline: `${variant.outline} border border-primary`,
 			ghost: `${variant.ghost} data-[hovered]:bg-transparent`,
+			"ghost-soft": `${variant.ghost}`,
 			danger: variant.danger,
 			"danger-soft": variant["danger-soft"],
 		},

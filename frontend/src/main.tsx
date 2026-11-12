@@ -3,15 +3,19 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App";
 import "./i18n";
+import "overlayscrollbars/overlayscrollbars.css";
 
 const root = document.getElementById("root");
-
 if (!root) {
 	throw new Error("Root element not found");
 }
 
+import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
+
 createRoot(root).render(
 	<StrictMode>
-		<App />
+		<OverlayScrollbarsComponent className="h-dvh">
+			<App />
+		</OverlayScrollbarsComponent>
 	</StrictMode>,
 );

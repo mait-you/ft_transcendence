@@ -25,7 +25,7 @@ export const Avatar = ({
 	...props
 }: AvatarProps) => {
 	const styles = avatarStyles({ size, variant, radius });
-	const fallback = (name && initials(name).slice(0, 2).toUpperCase()) || <LuUser />;
+	const fallback = (name && initials(name).slice(0, 2).toUpperCase()) || <LuUser size={16} />;
 
 	return (
 		<Badge.Anchor>

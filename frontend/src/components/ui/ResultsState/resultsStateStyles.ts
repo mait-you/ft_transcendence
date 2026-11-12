@@ -9,8 +9,8 @@ export const resultsStateStyles = tv({
 		loading: "",
 		skeleton: "w-compact h-40 rounded-lg",
 		error: "max-w-compact",
-		empty: "max-w-compact border border-dashed border-default",
-		emptyContent: "py-10 text-center text-sm text-secondary",
+		empty: "w-full",
+		emptyContent: " text-center text-sm text-secondary",
 	},
 
 	variants: {
