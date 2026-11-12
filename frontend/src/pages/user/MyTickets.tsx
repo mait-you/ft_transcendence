@@ -1,29 +1,33 @@
-import { Badge, Alert, Button } from "@/components/ui";
+import { Badge, Alert } from "@/components/ui";
 import { useTranslation } from "react-i18next";
-import { useState } from "react";
-import api from "@/services/api";
-import axios from "axios";
+
+// import { useState } from "react";
+// import { Button } from "@/components/ui";
+// import api from "@/services/api";
+// import axios from "axios";
 
 export const MyTickets = () => {
 	const { t } = useTranslation();
-	const [testRes, setTestRes] = useState<string | null>(null);
+	// const [testRes, setTestRes] = useState<string | null>(null);
 
-	const handleClick = async () => {
-		try {
-			const res = await Promise.all([
-				api.get("/api/users/me"),
-				api.get("/api/users/me"),
-				api.get("/api/users/me"),
-			]);
-			setTestRes(`${res.map((r) => `${r.status} Success`).join(", ")}`);
-			// const res = await api.get("/api/users/me");
-			// setTestRes(`${res.status} Success`);
-		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setTestRes(`${err.response?.status} ${err.response?.data?.message}`);
-			}
-		}
-	};
+	// just for test axios interceptors
+	// const handleClick = async () => {
+	// 	try {
+	// 		const res = await Promise.all([
+	// 			api.get("/api/users/me"),
+	// 			api.get("/api/users/me"),
+	// 			api.get("/api/users/me"),
+	// 		]);
+	// 		setTestRes(`${res.map((r) => `${r.status} Success`).join(", ")}`);
+	// 		// const res = await api.get("/api/users/me");
+	// 		// setTestRes(`${res.status} Success`);
+	// 	} catch (err) {
+	// 		if (axios.isAxiosError(err)) {
+	// 			setTestRes(`${err.response?.status} ${err.response?.data?.message}`);
+	// 		}
+	// 	}
+	// };
+
 	// TODO: Fetch user's booked tickets from backend API
 	return (
 		<div>
@@ -37,9 +41,9 @@ export const MyTickets = () => {
 				<p className="max-w-md text-sm text-text-secondary md:text-base lg:text-lg">
 					{t("tickets.description")}
 				</p>
-
-				<Button onClick={handleClick}>Fetch me</Button>
-				{testRes && <div>{testRes}</div>}
+				{/* just for test axios interceptors */}
+				{/* <Button onClick={handleClick}>Fetch me</Button>
+				{testRes && <div>{testRes}</div>} */}
 				<div className="max-w-md px-4">
 					<Alert variant="neutral" title={t("tickets.empty.title")}>
 						{t("tickets.empty.description")}
