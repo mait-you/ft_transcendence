@@ -34,10 +34,8 @@ export const refreshSession = async (): Promise<AuthResponse> => {
 	return response.data;
 };
 
-export const getMe = async (accessToken: string): Promise<MeUser> => {
-	const response = await api.get<ApiSuccessResponse<MeUser>>("/api/users/me", {
-		headers: { Authorization: `Bearer ${accessToken}` },
-	});
+export const getMe = async (): Promise<MeUser> => {
+	const response = await api.get<ApiSuccessResponse<MeUser>>("/api/users/me");
 	return response.data.data;
 };
 

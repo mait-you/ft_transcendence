@@ -10,6 +10,7 @@ import { useNavigate } from "react-router-dom";
 import { registerSchema } from "@/validations/authValidation";
 import { z } from "zod";
 import { registerUser, loginUser, getMe } from "@/services/authService";
+import { setApiToken } from "@/services/api";
 
 type FieldErrors = {
 	name?: string;
@@ -76,7 +77,8 @@ export const Register = () => {
 				email: validationRes.data.email,
 				password: validationRes.data.password,
 			});
-			const user = await getMe(accessToken);
+			setApiToken(accessToken);
+			const user = await getMe();
 			login(user, accessToken);
 			navigate(ROUTES.HOME, { replace: true });
 		} catch (err) {
