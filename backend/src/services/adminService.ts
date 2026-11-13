@@ -365,15 +365,13 @@ async function getTicketStats(): Promise<TicketStats> {
 		prisma.tickets.count({ where: { status: "cancelled" } }),
 	]);
 
-	const ticketstats: TicketStats = {
+	return {
 		totalValidReservations,
 		availableTickets: availability._sum.remaining_tickets ?? 0,
 		unlimitedEvents,
 		checkedInTickets,
 		cancelledTickets,
 	};
-
-	return ticketstats;
 }
 
 async function fetchOverview(): Promise<DashboardOverview> {
@@ -387,14 +385,13 @@ async function fetchOverview(): Promise<DashboardOverview> {
 		}),
 		getTicketStats(),
 	]);
-	const overviewReport: DashboardOverview = {
+
+	return {
 		totalUsers,
 		totalEvents,
 		pendingEvents,
 		tickets,
 	};
-
-	return overviewReport;
 }
 
 async function fetchActivity(
