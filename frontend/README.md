@@ -11,7 +11,7 @@ The frontend for **Eventra**, a modern event discovery, ticketing, and managemen
 - **Styling & Tokens**: [Tailwind CSS v4](https://tailwindcss.com/) with semantic CSS variable tokens (`--ds-*`)
 - **UI Components**: Shared design system in `src/components/ui` wrapping [@heroui/react](https://heroui.com/) v3 and [@heroui/styles](https://heroui.com/)
 - **Routing**: [React Router v7](https://reactrouter.com/)
-- **Theming**: [next-themes](https://github.com/pacocoursey/next-themes) (`data-theme="light|dark|system"`, storage key `app-theme`)
+- **Theming**: Custom ThemeProvider (`data-theme="light|dark"`, storage key `app-theme`)
 - **Internationalization**: [i18next](https://www.i18next.com/) & [react-i18next](https://react.i18next.com/) with full RTL support (English, French, Arabic)
 - **Validation**: [Zod](https://zod.dev/) v4
 - **HTTP Client**: [Axios](https://axios-http.com/)

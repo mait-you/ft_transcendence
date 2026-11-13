@@ -1,7 +1,7 @@
 import { LuMonitor, LuMoon, LuSun } from "react-icons/lu";
 import { useTranslation } from "react-i18next";
-import { useTheme } from "next-themes";
 
+import { useTheme } from "@/hooks";
 import { Tabs } from "@/components/ui";
 
 export const ThemeSwitcher = () => {
