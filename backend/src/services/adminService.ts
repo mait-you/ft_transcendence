@@ -330,7 +330,13 @@ async function adminDeleteById(id: string): Promise<{ id: string } | null> {
 }
 
 async function getTicketStats(): Promise<TicketStats> {
-	const [availability, unlimitedEvents] = await Promise.all([
+	const [
+		availability,
+		unlimitedEvents,
+		totalValidReservations,
+		checkedInTickets,
+		cancelledTickets,
+	] = await Promise.all([
 		prisma.events.aggregate({
 			where: {
 				is_published: true,
@@ -354,15 +360,12 @@ async function getTicketStats(): Promise<TicketStats> {
 				event_capacity: null,
 			},
 		}),
-	]);
-
-	const [totalValidReservations, checkedInTickets, cancelledTickets] = await Promise.all([
 		prisma.tickets.count({ where: { status: { in: ["active", "used"] } } }),
 		prisma.tickets.count({ where: { status: "used" } }),
 		prisma.tickets.count({ where: { status: "cancelled" } }),
 	]);
 
-	const ticketstats = {
+	const ticketstats: TicketStats = {
 		totalValidReservations,
 		availableTickets: availability._sum.remaining_tickets ?? 0,
 		unlimitedEvents,
@@ -424,17 +427,22 @@ async function fetchActivity(
 
 	const countsByDate = new Map(rows.map((row) => [row.date, row.count]));
 
-	const daily = Array.from({ length: days }, (_, i) => {
+	const daily: { date: string; count: number }[] = [];
+
+	for (let i = 0; i < days; i++) {
 		const day = new Date(startDate);
+
 		day.setUTCDate(day.getUTCDate() + i);
 
 		const date = day.toISOString().slice(0, 10);
 
-		return {
+		const count = countsByDate.get(date) ?? 0;
+
+		daily.push({
 			date,
-			count: countsByDate.get(date) ?? 0,
-		};
-	});
+			count,
+		});
+	}
 
 	return { range, daily };
 }
@@ -459,14 +467,20 @@ async function fetchEvents(): Promise<NonNullable<DashboardData["recentEvents"]>
 		take: 5,
 	});
 
-	const FormattedEvents = recentEvents.map((event) => ({
-		id: event.id,
-		title: event.title,
-		status: event.event_status,
-		startDate: event.start_date.toISOString(),
-		coverImage: event.cover_image,
-		ticketCount: event._count.tickets,
-	}));
+	const FormattedEvents: NonNullable<DashboardData["recentEvents"]> = [];
+
+	for (const event of recentEvents) {
+		const FormattedEvent = {
+			id: event.id,
+			title: event.title,
+			status: event.event_status,
+			startDate: event.start_date.toISOString(),
+			coverImage: event.cover_image,
+			ticketCount: event._count.tickets,
+		};
+
+		FormattedEvents.push(FormattedEvent);
+	}
 
 	return FormattedEvents;
 }
