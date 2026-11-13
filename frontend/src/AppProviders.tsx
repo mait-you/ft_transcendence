@@ -1,9 +1,9 @@
+import type { ReactNode } from "react";
 import { I18nProvider } from "@heroui/react";
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 import { useTranslation } from "react-i18next";
 import { BrowserRouter } from "react-router-dom";
 import { useMediaQuery } from "usehooks-ts";
-import type { ReactNode } from "react";
 
 import { AuthProvider } from "@/contexts/AuthProvider";
 import { ThemeProvider } from "@/contexts/ThemeProvider";

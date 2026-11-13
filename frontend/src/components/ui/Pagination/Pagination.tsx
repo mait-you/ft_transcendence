@@ -1,11 +1,11 @@
+import type { ReactNode } from "react";
 import {
 	Pagination as HeroPagination,
 	type PaginationProps as HeroPaginationProps,
 } from "@heroui/react";
-import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-import { paginationStyles, type PaginationStyleProps } from "./paginationStyles";
+import { type PaginationStyleProps, paginationStyles } from "./paginationStyles";
 
 export interface PaginationProps
 	extends

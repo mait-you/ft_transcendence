@@ -1,16 +1,4 @@
-import { Button, Alert } from "@/components/ui";
-import { Link } from "react-router-dom";
-import { ROUTES } from "@/constants";
-import { FcGoogle } from "react-icons/fc";
-import { LuEyeOff, LuEye } from "react-icons/lu";
 import { useState } from "react";
-import axios from "axios";
-import { useAuth } from "@/hooks";
-import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import { getLoginSchema } from "@/validations/authValidation";
-import { z } from "zod";
-import { loginUser, getMe } from "@/services/authService";
 import {
 	Checkbox,
 	FieldError,
@@ -18,9 +6,21 @@ import {
 	Input,
 	InputGroup,
 	Label,
-	TextField,
 	Separator,
+	TextField,
 } from "@heroui/react";
+import axios from "axios";
+import { useTranslation } from "react-i18next";
+import { FcGoogle } from "react-icons/fc";
+import { LuEye, LuEyeOff } from "react-icons/lu";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { z } from "zod";
+
+import { Alert, Button } from "@/components/ui";
+import { ROUTES } from "@/constants";
+import { useAuth } from "@/hooks";
+import { getMe, loginUser } from "@/services/authService";
+import { getLoginSchema } from "@/validations/authValidation";
 
 type FieldErrors = {
 	email?: string;

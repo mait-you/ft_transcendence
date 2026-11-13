@@ -1,9 +1,9 @@
-import { Avatar as HeroAvatar, Badge, type AvatarProps as HeroAvatarProps } from "@heroui/react";
+import { Avatar as HeroAvatar, type AvatarProps as HeroAvatarProps, Badge } from "@heroui/react";
 import initials from "initials";
-import { LuUser } from "react-icons/lu";
 import { useTranslation } from "react-i18next";
+import { LuUser } from "react-icons/lu";
 
-import { avatarStyles, type AvatarStyleProps } from "./avatarStyles";
+import { type AvatarStyleProps, avatarStyles } from "./avatarStyles";
 
 export interface AvatarProps
 	extends

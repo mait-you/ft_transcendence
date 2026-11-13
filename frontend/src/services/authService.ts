@@ -1,5 +1,6 @@
+import type { ApiSuccessResponse, MeUser, NewUser } from "@/types";
+
 import api from "./api";
-import type { MeUser, NewUser, ApiSuccessResponse } from "@/types";
 
 export interface LoginCredentials {
 	email: string;

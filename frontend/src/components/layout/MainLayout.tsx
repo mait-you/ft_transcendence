@@ -1,8 +1,8 @@
-import Navbar from "@/components/layout/Navbar/Navbar";
-import Footer from "@/components/layout/Footer/Footer";
-import { useAuth } from "@/hooks/auth/useAuth";
-
 import type { ReactNode } from "react";
+
+import Footer from "@/components/layout/Footer/Footer";
+import Navbar from "@/components/layout/Navbar/Navbar";
+import { useAuth } from "@/hooks/auth/useAuth";
 
 interface MainLayoutProps {
 	children: ReactNode;

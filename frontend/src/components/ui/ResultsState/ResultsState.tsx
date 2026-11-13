@@ -1,10 +1,10 @@
-import { Card, Skeleton } from "@heroui/react";
 import type { ReactNode } from "react";
+import { Card, Skeleton } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 
 import { Alert, Button } from "@/components/ui";
 
-import { resultsStateStyles, type ResultsStateStyleProps } from "./resultsStateStyles";
+import { type ResultsStateStyleProps, resultsStateStyles } from "./resultsStateStyles";
 
 export interface ResultsStateProps extends ResultsStateStyleProps {
 	loading: boolean;

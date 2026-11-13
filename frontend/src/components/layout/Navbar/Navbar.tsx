@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { LuBell, LuLogIn, LuSearch, LuUserPlus } from "react-icons/lu";
 import { useTranslation } from "react-i18next";
+import { LuBell, LuLogIn, LuSearch, LuUserPlus } from "react-icons/lu";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import logo from "@/assets/logo.svg";

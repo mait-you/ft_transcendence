@@ -1,11 +1,11 @@
+import type { ReactNode } from "react";
 import {
 	Breadcrumbs as HeroBreadcrumbs,
 	type BreadcrumbsProps as HeroBreadcrumbsProps,
 } from "@heroui/react";
-import type { ReactNode } from "react";
 import { LuChevronRight } from "react-icons/lu";
 
-import { breadcrumbsStyles, type BreadcrumbsStyleProps } from "./breadcrumbsStyles";
+import { type BreadcrumbsStyleProps, breadcrumbsStyles } from "./breadcrumbsStyles";
 
 export interface BreadcrumbItem {
 	id: string;

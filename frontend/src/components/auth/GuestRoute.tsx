@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { useAuth } from "@/hooks";
 import { Navigate } from "react-router-dom";
+
 import { ROUTES } from "@/constants";
+import { useAuth } from "@/hooks";
 
 export const GuestRoute = ({ children }: { children: ReactNode }) => {
 	const { t } = useTranslation();

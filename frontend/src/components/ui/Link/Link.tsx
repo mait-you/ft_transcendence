@@ -1,6 +1,7 @@
-import { Link as HeroLink, type LinkProps as HeroLinkProps } from "@heroui/react";
 import type { ReactNode } from "react";
-import { linkStyles, type LinkStyleProps } from "./linkStyles";
+import { Link as HeroLink, type LinkProps as HeroLinkProps } from "@heroui/react";
+
+import { type LinkStyleProps, linkStyles } from "./linkStyles";
 
 export interface LinkProps
 	extends Omit<HeroLinkProps, keyof LinkStyleProps | "className" | "children">, LinkStyleProps {

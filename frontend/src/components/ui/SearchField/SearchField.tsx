@@ -1,15 +1,14 @@
+import type { ReactNode } from "react";
 import {
-	SearchField as HeroSearchField,
-	Label,
 	Description,
 	FieldError,
+	Label,
+	SearchField as HeroSearchField,
 	type SearchFieldProps as HeroSearchFieldProps,
 } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 
-import { searchFieldStyles, type SearchFieldStyleProps } from "./searchFieldStyles";
-
-import type { ReactNode } from "react";
+import { type SearchFieldStyleProps, searchFieldStyles } from "./searchFieldStyles";
 
 export interface SearchFieldProps
 	extends

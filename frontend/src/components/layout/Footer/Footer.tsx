@@ -1,9 +1,9 @@
+import { Separator } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Separator } from "@heroui/react";
 
 import logo from "@/assets/logo.svg";
-import { Link, Button } from "@/components/ui";
+import { Button, Link } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import type { MeUser } from "@/types";
 

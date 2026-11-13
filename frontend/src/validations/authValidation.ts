@@ -1,4 +1,5 @@
 import { z } from "zod";
+
 import i18n from "@/i18n";
 
 type Translator = (key: string) => string;

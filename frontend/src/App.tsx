@@ -4,7 +4,6 @@ import { GuestRoute } from "@/components/auth/GuestRoute";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import MainLayout from "@/components/layout/MainLayout";
 import { ROUTES } from "@/constants";
-import { AppProviders } from "./AppProviders";
 import {
 	AdminDashboard,
 	BecomeOrganizer,
@@ -21,6 +20,8 @@ import {
 	Register,
 	Terms,
 } from "@/pages";
+
+import { AppProviders } from "./AppProviders";
 
 const App = () => {
 	return (

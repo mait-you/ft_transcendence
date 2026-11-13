@@ -1,5 +1,6 @@
-import type { MeUser } from "@/types";
 import { createContext } from "react";
+
+import type { MeUser } from "@/types";
 
 interface AuthContextType {
 	user: MeUser | null;

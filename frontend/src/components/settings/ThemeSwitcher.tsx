@@ -1,8 +1,8 @@
-import { LuMonitor, LuMoon, LuSun } from "react-icons/lu";
 import { useTranslation } from "react-i18next";
+import { LuMonitor, LuMoon, LuSun } from "react-icons/lu";
 
-import { useTheme } from "@/hooks";
 import { Tabs } from "@/components/ui";
+import { useTheme } from "@/hooks";
 
 export const ThemeSwitcher = () => {
 	const { t } = useTranslation();

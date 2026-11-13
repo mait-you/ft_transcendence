@@ -1,7 +1,8 @@
-import EventCard from "@/components/events/EventCard";
-import { Chip, Alert } from "@/components/ui";
-import { useEvents, useCategories } from "@/hooks";
 import { useTranslation } from "react-i18next";
+
+import EventCard from "@/components/events/EventCard";
+import { Alert, Chip } from "@/components/ui";
+import { useCategories, useEvents } from "@/hooks";
 
 export const Home = () => {
 	const { t } = useTranslation();

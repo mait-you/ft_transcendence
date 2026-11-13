@@ -1,8 +1,8 @@
-import { Tabs as HeroTabs, type TabsProps as HeroTabsProps } from "@heroui/react";
 import type { ReactNode } from "react";
+import { Tabs as HeroTabs, type TabsProps as HeroTabsProps } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 
-import { tabsStyles, type TabsStyleProps } from "./tabsStyles";
+import { type TabsStyleProps, tabsStyles } from "./tabsStyles";
 
 export interface TabItem {
 	id: string;

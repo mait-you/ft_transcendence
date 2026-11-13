@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { LuSend } from "react-icons/lu";
+import { Form, Input, Label, TextArea, TextField } from "@heroui/react";
 import { useTranslation } from "react-i18next";
-import { Form, TextField, Input, TextArea, Label } from "@heroui/react";
-import { Button, Alert } from "@/components/ui";
+import { LuSend } from "react-icons/lu";
+
+import { Alert, Button } from "@/components/ui";
 
 export const BecomeOrganizer = () => {
 	const { t } = useTranslation();

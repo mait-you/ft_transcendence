@@ -1,5 +1,6 @@
 import { Chip as HeroChip, type ChipProps as HeroChipProps } from "@heroui/react";
-import { chipStyles, type ChipStyleProps } from "./chipStyles";
+
+import { type ChipStyleProps, chipStyles } from "./chipStyles";
 
 export interface ChipProps
 	extends Omit<HeroChipProps, keyof ChipStyleProps | "className">, ChipStyleProps {

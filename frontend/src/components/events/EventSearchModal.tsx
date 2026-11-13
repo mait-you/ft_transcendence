@@ -1,13 +1,13 @@
 import { useMemo, useState } from "react";
+import { Description, Kbd, Label, ListBox, Modal } from "@heroui/react";
+import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Description, Label, ListBox, Modal, Kbd } from "@heroui/react";
 
-import { ResultsState, SearchField, Button } from "@/components/ui";
+import { Button, ResultsState, SearchField } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useEvents } from "@/hooks";
 import { formatDate } from "@/utils/formatDate";
-import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 
 interface EventSearchModalProps {
 	open: boolean;

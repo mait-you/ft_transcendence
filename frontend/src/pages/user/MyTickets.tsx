@@ -1,5 +1,6 @@
-import { Chip, Alert } from "@/components/ui";
 import { useTranslation } from "react-i18next";
+
+import { Alert, Chip } from "@/components/ui";
 
 export const MyTickets = () => {
 	const { t } = useTranslation();

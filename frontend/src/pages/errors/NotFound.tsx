@@ -1,5 +1,6 @@
-import { Chip } from "@/components/ui";
 import { useTranslation } from "react-i18next";
+
+import { Chip } from "@/components/ui";
 
 export const NotFound = () => {
 	const { t } = useTranslation();

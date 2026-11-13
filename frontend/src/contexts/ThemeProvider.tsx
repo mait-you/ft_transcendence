@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { useMediaQuery } from "usehooks-ts";
+
 import { type ResolvedTheme, type Theme, ThemeContext } from "./ThemeContext";
 
 const STORAGE_KEY = "app-theme";

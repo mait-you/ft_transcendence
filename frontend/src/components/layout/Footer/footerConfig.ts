@@ -1,8 +1,8 @@
-import { FaTwitter, FaInstagram } from "react-icons/fa";
-import i18n from "@/i18n";
-import { ROUTES } from "@/constants";
+import { FaInstagram, FaTwitter } from "react-icons/fa";
 
-import type { UserRole, FooterColumn, SocialLink } from "@/types";
+import { ROUTES } from "@/constants";
+import i18n from "@/i18n";
+import type { FooterColumn, SocialLink, UserRole } from "@/types";
 
 const footerGridColumns: Record<UserRole, string> = {
 	GUEST: "sm:grid-cols-4",

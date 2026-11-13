@@ -1,17 +1,17 @@
-import { Button, Alert } from "@/components/ui";
-import { Link } from "react-router-dom";
-import { ROUTES } from "@/constants";
-import { FcGoogle } from "react-icons/fc";
-import { LuEyeOff, LuEye } from "react-icons/lu";
 import { useState } from "react";
+import { FieldError, Form, Input, InputGroup, Label, TextField } from "@heroui/react";
 import axios from "axios";
-import { useAuth } from "@/hooks";
-import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { getRegisterSchema } from "@/validations/authValidation";
+import { FcGoogle } from "react-icons/fc";
+import { LuEye, LuEyeOff } from "react-icons/lu";
+import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
-import { registerUser, loginUser, getMe } from "@/services/authService";
-import { TextField, Input, Label, FieldError, InputGroup, Form } from "@heroui/react";
+
+import { Alert, Button } from "@/components/ui";
+import { ROUTES } from "@/constants";
+import { useAuth } from "@/hooks";
+import { getMe, loginUser, registerUser } from "@/services/authService";
+import { getRegisterSchema } from "@/validations/authValidation";
 
 type FieldErrors = {
 	name?: string;

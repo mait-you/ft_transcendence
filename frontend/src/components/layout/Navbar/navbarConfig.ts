@@ -1,9 +1,7 @@
-import i18n from "@/i18n";
-
-import { ROUTES } from "@/constants";
-
-import type { UserRole } from "@/types";
 import type { TabItem } from "@/components/ui";
+import { ROUTES } from "@/constants";
+import i18n from "@/i18n";
+import type { UserRole } from "@/types";
 
 const navigationLinks = (): Record<UserRole, TabItem[]> => {
 	const discover = {

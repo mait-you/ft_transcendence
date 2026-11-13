@@ -1,11 +1,11 @@
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+
 import { Chip } from "@/components/ui";
 import { ROUTES } from "@/constants";
+import type { Event } from "@/types";
 import { formatDateShort } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
-
-import type { Event } from "@/types";
 
 interface EventCardProps {
 	event: Event;

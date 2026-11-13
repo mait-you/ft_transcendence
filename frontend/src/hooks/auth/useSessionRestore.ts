@@ -1,6 +1,7 @@
-import type { MeUser } from "@/types";
 import { useEffect } from "react";
-import { refreshSession, getMe } from "@/services/authService";
+
+import { getMe, refreshSession } from "@/services/authService";
+import type { MeUser } from "@/types";
 
 interface UseSessionRestoreOptions {
 	login: (user: MeUser, token: string) => void;

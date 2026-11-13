@@ -1,10 +1,10 @@
-import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useParams } from "react-router-dom";
+
+import { Alert, Avatar, Chip } from "@/components/ui";
+import { useEventDetails } from "@/hooks";
 import { formatDate } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
-import { useEventDetails } from "@/hooks";
-
-import { Avatar, Chip, Alert } from "@/components/ui";
 
 export const EventDetails = () => {
 	const { t } = useTranslation();

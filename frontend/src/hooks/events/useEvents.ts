@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { fetchEvents } from "@/services/eventService";
 import { isAxiosError } from "axios";
+
 import i18n from "@/i18n";
-import type { Event, ApiErrorResponse } from "@/types";
+import { fetchEvents } from "@/services/eventService";
+import type { ApiErrorResponse, Event } from "@/types";
 
 export const useEvents = () => {
 	const [events, setEvents] = useState<Event[]>([]);

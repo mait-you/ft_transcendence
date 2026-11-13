@@ -1,5 +1,6 @@
 import { Button as HeroButton, type ButtonProps as HeroButtonProps } from "@heroui/react";
-import { buttonStyles, type ButtonStyleProps } from "./buttonStyles";
+
+import { type ButtonStyleProps, buttonStyles } from "./buttonStyles";
 
 export interface ButtonProps
 	extends Omit<HeroButtonProps, keyof ButtonStyleProps | "className">, ButtonStyleProps {

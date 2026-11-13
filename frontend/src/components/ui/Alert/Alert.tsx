@@ -1,9 +1,11 @@
-import { Alert as HeroAlert, type AlertProps as HeroAlertProps } from "@heroui/react";
 import type { ReactNode } from "react";
+import { Alert as HeroAlert, type AlertProps as HeroAlertProps } from "@heroui/react";
 import { useTranslation } from "react-i18next";
-import { alertStyles, statusMap, type AlertStyleProps } from "./alertStyles";
 import { LuX } from "react-icons/lu";
+
 import { Button } from "@/components/ui";
+
+import { type AlertStyleProps, alertStyles, statusMap } from "./alertStyles";
 
 export interface AlertProps
 	extends

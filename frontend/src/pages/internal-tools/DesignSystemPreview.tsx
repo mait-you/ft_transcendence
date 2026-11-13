@@ -1,17 +1,5 @@
 import { useState } from "react";
 import {
-	Alert,
-	Avatar,
-	Breadcrumbs,
-	Button,
-	Chip,
-	Link,
-	Pagination,
-	ResultsState,
-	SearchField,
-	Tabs,
-} from "@/components/ui";
-import {
 	Description,
 	Dropdown,
 	FieldError,
@@ -36,8 +24,21 @@ import {
 	LuTrash2,
 	LuUser,
 } from "react-icons/lu";
+
 import { LanguageSwitcher } from "@/components/settings/LanguageSwitcher";
 import { ThemeSwitcher } from "@/components/settings/ThemeSwitcher";
+import {
+	Alert,
+	Avatar,
+	Breadcrumbs,
+	Button,
+	Chip,
+	Link,
+	Pagination,
+	ResultsState,
+	SearchField,
+	Tabs,
+} from "@/components/ui";
 
 export const DesignSystemPreview = () => {
 	// Modal demo state

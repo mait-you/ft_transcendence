@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Popover, Separator } from "@heroui/react";
-import { LuLogOut, LuPlus } from "react-icons/lu";
 import { useTranslation } from "react-i18next";
+import { LuLogOut, LuPlus } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
 
 import { LanguageSwitcher } from "@/components/settings/LanguageSwitcher";

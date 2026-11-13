@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { fetchCategories } from "@/services/categoryService";
 import { isAxiosError } from "axios";
+
 import i18n from "@/i18n";
-import type { Category, ApiErrorResponse } from "@/types";
+import { fetchCategories } from "@/services/categoryService";
+import type { ApiErrorResponse, Category } from "@/types";
 
 export const useCategories = () => {
 	const [categories, setCategories] = useState<Category[]>([]);
