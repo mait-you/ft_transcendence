@@ -21,7 +21,7 @@ export const LanguageSwitcher = () => {
 			selectedKey={i18n.resolvedLanguage ?? "en"}
 			onSelectionChange={(key) => {
 				const language = String(key);
-				localStorage.setItem("language", language);
+				localStorage.setItem("app-lang", language);
 				void i18n.changeLanguage(language);
 			}}
 			className="w-full"

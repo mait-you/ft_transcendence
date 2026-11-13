@@ -7,7 +7,7 @@ import fr from "./locales/fr.json";
 
 const defaultLang = "en";
 const supportedLanguages = ["en", "fr", "ar"];
-const savedLanguage = localStorage.getItem("language");
+const savedLanguage = localStorage.getItem("app-lang");
 const browserLanguage = navigator.language.split("-")[0];
 
 let initialLanguage = defaultLang;

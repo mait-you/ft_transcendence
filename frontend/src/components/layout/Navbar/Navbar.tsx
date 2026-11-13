@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { Popover } from "@heroui/react";
 import { useTranslation } from "react-i18next";
-import { LuBell, LuLogIn, LuSearch, LuUserPlus } from "react-icons/lu";
+import { LuBell, LuSlidersHorizontal, LuLogIn, LuSearch, LuUserPlus } from "react-icons/lu";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import logo from "@/assets/logo.svg";
 import { EventSearchModal } from "@/components/events/EventSearchModal";
+import { PreferenceControls } from "@/components/settings/PreferenceControls";
 import { Button, Tabs } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import type { MeUser } from "@/types";
@@ -57,6 +59,28 @@ const Navbar = ({ user }: NavbarProps) => {
 
 						{userRole === "GUEST" ? (
 							<>
+								<Popover>
+									<Button
+										variant="ghost-soft"
+										isIconOnly
+										aria-label={t("navigation.preferences")}
+									>
+										<LuSlidersHorizontal size={18} />
+									</Button>
+
+									<Popover.Content
+										placement="bottom end"
+										className="rounded-lg bg-surface-sunken"
+									>
+										<Popover.Dialog
+											aria-label={t("navigation.preferences")}
+											className="grid w-48 gap-3 p-3"
+										>
+											<PreferenceControls />
+										</Popover.Dialog>
+									</Popover.Content>
+								</Popover>
+
 								<Button
 									variant="outline"
 									size="sm"
