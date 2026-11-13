@@ -1,7 +1,11 @@
 import { redisClient } from "../config/redis.js";
 import { checkPostgres } from "../services/healthService.js";
-import type { HealthReport, ServiceHealth, SystemStatus } from "../types/health.types.js";
+import type { ServiceHealth } from "../types/health.types.js";
 import type { Request, Response } from "express";
+import packageJson from "../../package.json" with { type: "json" };
+
+const appVersion: string = packageJson.version;
+const appName: string = packageJson.name;
 
 function timeoutAfter(ms: number): Promise<never> {
 	return new Promise((_, reject) => {
@@ -10,7 +14,7 @@ function timeoutAfter(ms: number): Promise<never> {
 }
 
 async function checkRedis(): Promise<ServiceHealth> {
-	if (!redisClient.isReady) return { status: "down", responseTimeMs: null, uptime: null };
+	if (!redisClient.isReady) return { status: "down", responseTimeMs: null, uptime30d: null };
 
 	const start = performance.now();
 
@@ -20,15 +24,15 @@ async function checkRedis(): Promise<ServiceHealth> {
 		return {
 			status: "up",
 			responseTimeMs: Math.round((performance.now() - start) * 100) / 100,
-			uptime: null,
+			uptime30d: null,
 		};
 	} catch (error) {
 		console.error("Redis check failed", error);
-		return { status: "down", responseTimeMs: null, uptime: null };
+		return { status: "down", responseTimeMs: null, uptime30d: null };
 	}
 }
 
-export const getHealth = async (req: Request, res: Response): Promise<void> => {
+export const getHealth = async (_: Request, res: Response): Promise<void> => {
 	const result = await getDockerHealth();
 	res.status(result.status === "unhealthy" ? 503 : 200).json(result);
 };
@@ -44,14 +48,14 @@ async function checkFrontend(): Promise<ServiceHealth> {
 		return {
 			status: response.ok ? "up" : "down",
 			responseTimeMs: Math.floor(resTimeMs * 100) / 100,
-			uptime: null,
+			uptime30d: null,
 		};
 	} catch (error) {
 		console.error("frontend check failed", error);
 		return {
 			status: "down",
 			responseTimeMs: null,
-			uptime: null,
+			uptime30d: null,
 		};
 	}
 }
@@ -60,7 +64,7 @@ function checkBackend(): ServiceHealth {
 	return {
 		status: "up",
 		responseTimeMs: null,
-		uptime: Math.floor(process.uptime()),
+		uptime30d: null,
 	};
 }
 
@@ -77,31 +81,12 @@ async function getDockerHealth() {
 	return { status };
 }
 
-async function getSysHealth(): Promise<HealthReport> {
-	const [frontendStatus, postgreStatus, redisStatus] = await Promise.all([
-		checkFrontend(),
-		checkPostgres(),
-		checkRedis(),
-	]);
-
-	const backendStatus = checkBackend();
-
-	let overallStatus: SystemStatus;
-	if (postgreStatus.status === "down") overallStatus = "unhealthy";
-	else if (frontendStatus.status === "down" || redisStatus.status === "down")
-		overallStatus = "degraded";
-	else overallStatus = "healthy";
-
-	return {
-		status: overallStatus,
-		dependencies: {
-			backend: backendStatus,
-			frontend: frontendStatus,
-			postgresql: postgreStatus,
-			redis: redisStatus,
-		},
-		timestamp: new Date().toISOString(),
-	};
-}
-
-export { getSysHealth, getDockerHealth };
+export {
+	getDockerHealth,
+	checkBackend,
+	checkFrontend,
+	checkPostgres,
+	checkRedis,
+	appVersion,
+	appName,
+};
