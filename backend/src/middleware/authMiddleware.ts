@@ -40,13 +40,6 @@ function authAccessToken(req: Request, res: Response, next: NextFunction): void 
 	try {
 		const payload = verifyAccessToken(token);
 		req.user = payload;
-		if (typeof payload.id !== "string" || typeof payload.role !== "string") {
-			res.status(401).json({
-				status: "error",
-				message: "invalid access token",
-			});
-			return;
-		}
 	} catch {
 		res.status(401).json({
 			status: "error",
