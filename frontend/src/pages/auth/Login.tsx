@@ -21,6 +21,7 @@ import { ROUTES } from "@/constants";
 import { useAuth } from "@/hooks";
 import { getMe, loginUser } from "@/services/authService";
 import { getLoginSchema } from "@/validations/authValidation";
+import { setApiToken } from "@/services/api";
 
 type FieldErrors = {
 	email?: string;
@@ -82,7 +83,8 @@ export const Login = () => {
 				password: validationRes.data.password,
 				rememberMe,
 			});
-			const user = await getMe(accessToken);
+			setApiToken(accessToken);
+			const user = await getMe();
 			login(user, accessToken);
 			const destination = location.state?.from?.pathname || ROUTES.HOME;
 			navigate(destination, { replace: true });

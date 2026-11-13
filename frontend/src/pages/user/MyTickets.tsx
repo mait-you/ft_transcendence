@@ -2,8 +2,32 @@ import { useTranslation } from "react-i18next";
 
 import { Alert, Chip } from "@/components/ui";
 
+// import { useState } from "react";
+// import { Button } from "@/components/ui";
+// import api from "@/services/api";
+// import axios from "axios";
+
 export const MyTickets = () => {
 	const { t } = useTranslation();
+	// const [testRes, setTestRes] = useState<string | null>(null);
+
+	// just for test axios interceptors
+	// const handleClick = async () => {
+	// 	try {
+	// 		const res = await Promise.all([
+	// 			api.get("/api/users/me"),
+	// 			api.get("/api/users/me"),
+	// 			api.get("/api/users/me"),
+	// 		]);
+	// 		setTestRes(`${res.map((r) => `${r.status} Success`).join(", ")}`);
+	// 		// const res = await api.get("/api/users/me");
+	// 		// setTestRes(`${res.status} Success`);
+	// 	} catch (err) {
+	// 		if (axios.isAxiosError(err)) {
+	// 			setTestRes(`${err.response?.status} ${err.response?.data?.message}`);
+	// 		}
+	// 	}
+	// };
 
 	// TODO: Fetch user's booked tickets from backend API
 	return (
@@ -18,7 +42,9 @@ export const MyTickets = () => {
 				<p className="max-w-md text-sm text-secondary md:text-md lg:text-lg">
 					{t("tickets.description")}
 				</p>
-
+				{/* just for test axios interceptors */}
+				{/* <Button onClick={handleClick}>Fetch me</Button>
+				{testRes && <div>{testRes}</div>} */}
 				<div className="max-w-md px-4">
 					<Alert variant="secondary" title={t("tickets.empty.title")}>
 						{t("tickets.empty.description")}

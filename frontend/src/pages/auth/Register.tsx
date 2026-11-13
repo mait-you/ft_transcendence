@@ -12,6 +12,7 @@ import { ROUTES } from "@/constants";
 import { useAuth } from "@/hooks";
 import { getMe, loginUser, registerUser } from "@/services/authService";
 import { getRegisterSchema } from "@/validations/authValidation";
+import { setApiToken } from "@/services/api";
 
 type FieldErrors = {
 	name?: string;
@@ -76,7 +77,8 @@ export const Register = () => {
 				email: validationRes.data.email,
 				password: validationRes.data.password,
 			});
-			const user = await getMe(accessToken);
+			setApiToken(accessToken);
+			const user = await getMe();
 			login(user, accessToken);
 			navigate(ROUTES.HOME, { replace: true });
 		} catch (err) {

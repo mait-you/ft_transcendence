@@ -2,6 +2,7 @@ import { useEffect } from "react";
 
 import { getMe, refreshSession } from "@/services/authService";
 import type { MeUser } from "@/types";
+import { setApiToken } from "@/services/api";
 
 interface UseSessionRestoreOptions {
 	login: (user: MeUser, token: string) => void;
@@ -20,11 +21,13 @@ export const useSessionRestore = ({
 		const restoreSession = async () => {
 			try {
 				const { accessToken } = await refreshSession();
-				const user = await getMe(accessToken);
+				setApiToken(accessToken);
+				const user = await getMe();
 				login(user, accessToken);
 			} catch {
 				setUser(null);
 				setAccessToken(null);
+				setApiToken(null);
 			} finally {
 				setIsLoading(false);
 			}

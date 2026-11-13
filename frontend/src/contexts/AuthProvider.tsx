@@ -5,6 +5,7 @@ import { logoutUser } from "@/services/authService";
 import type { MeUser } from "@/types";
 
 import { AuthContext } from "./AuthContext";
+import { setApiToken } from "@/services/api";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
 	const [user, setUser] = useState<MeUser | null>(null);
@@ -24,6 +25,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 		} finally {
 			setUser(null);
 			setAccessToken(null);
+			setApiToken(null);
 		}
 	};
 
