@@ -3,6 +3,12 @@ import { Prisma } from "@prisma/client";
 import type { UserRole } from "../types/auth.types.js";
 import type { User } from "../types/user.types.js";
 import type { Event, EventStatus } from "../types/event.types.js";
+import type {
+	DashboardOverview,
+	TicketStats,
+	DashboardData,
+	ranges,
+} from "../types/adminDashboard.types.js";
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
 
@@ -323,6 +329,159 @@ async function adminDeleteById(id: string): Promise<{ id: string } | null> {
 	}
 }
 
+async function getTicketStats(): Promise<TicketStats> {
+	const [
+		availability,
+		unlimitedEvents,
+		totalValidReservations,
+		checkedInTickets,
+		cancelledTickets,
+	] = await Promise.all([
+		prisma.events.aggregate({
+			where: {
+				is_published: true,
+				event_status: "published",
+				end_date: {
+					gt: new Date(),
+				},
+				event_capacity: { not: null },
+			},
+			_sum: {
+				remaining_tickets: true,
+			},
+		}),
+		prisma.events.count({
+			where: {
+				is_published: true,
+				event_status: "published",
+				end_date: {
+					gt: new Date(),
+				},
+				event_capacity: null,
+			},
+		}),
+		prisma.tickets.count({ where: { status: { in: ["active", "used"] } } }),
+		prisma.tickets.count({ where: { status: "used" } }),
+		prisma.tickets.count({ where: { status: "cancelled" } }),
+	]);
+
+	return {
+		totalValidReservations,
+		availableTickets: availability._sum.remaining_tickets ?? 0,
+		unlimitedEvents,
+		checkedInTickets,
+		cancelledTickets,
+	};
+}
+
+async function fetchOverview(): Promise<DashboardOverview> {
+	const [totalUsers, totalEvents, pendingEvents, tickets] = await Promise.all([
+		prisma.users.count(),
+		prisma.events.count(),
+		prisma.events.count({
+			where: {
+				event_status: "pending",
+			},
+		}),
+		getTicketStats(),
+	]);
+
+	return {
+		totalUsers,
+		totalEvents,
+		pendingEvents,
+		tickets,
+	};
+}
+
+async function fetchActivity(
+	range: ranges,
+): Promise<NonNullable<DashboardData["platformActivity"]>> {
+	const now = new Date();
+	const startDate = new Date(now);
+
+	const rangeDays = {
+		"7d": 7,
+		"30d": 30,
+		"90d": 90,
+	} as const;
+
+	const days = rangeDays[range];
+
+	startDate.setUTCHours(0, 0, 0, 0);
+	startDate.setUTCDate(startDate.getUTCDate() - (days - 1));
+
+	const rows = await prisma.$queryRaw<{ date: string; count: number }[]>`
+        SELECT
+            (created_at AT TIME ZONE 'UTC')::date::text AS "date",
+            COUNT(*)::int AS "count"
+        FROM tickets
+        WHERE created_at >= ${startDate}
+          AND created_at <= ${now}
+        GROUP BY 1
+        ORDER BY 1
+    `;
+
+	const countsByDate = new Map(rows.map((row) => [row.date, row.count]));
+
+	const daily: { date: string; count: number }[] = [];
+
+	for (let i = 0; i < days; i++) {
+		const day = new Date(startDate);
+
+		day.setUTCDate(day.getUTCDate() + i);
+
+		const date = day.toISOString().slice(0, 10);
+
+		const count = countsByDate.get(date) ?? 0;
+
+		daily.push({
+			date,
+			count,
+		});
+	}
+
+	return { range, daily };
+}
+
+async function fetchEvents(): Promise<NonNullable<DashboardData["recentEvents"]>> {
+	const recentEvents = await prisma.events.findMany({
+		orderBy: {
+			created_at: "desc",
+		},
+		select: {
+			id: true,
+			title: true,
+			event_status: true,
+			start_date: true,
+			cover_image: true,
+			_count: {
+				select: {
+					tickets: true,
+				},
+			},
+		},
+		take: 5,
+	});
+
+	const FormattedEvents: NonNullable<DashboardData["recentEvents"]> = [];
+
+	for (const event of recentEvents) {
+		const FormattedEvent = {
+			id: event.id,
+			title: event.title,
+			status: event.event_status,
+			startDate: event.start_date.toISOString(),
+			coverImage: event.cover_image,
+			ticketCount: event._count.tickets,
+		};
+
+		FormattedEvents.push(FormattedEvent);
+	}
+
+	return FormattedEvents;
+}
+
 export {
 	adminFetchAllUsers,
 	adminFetchUserById,
@@ -335,4 +494,7 @@ export {
 	adminSuspendEventById,
 	adminRestoreEventById,
 	adminDeleteById,
+	fetchOverview,
+	fetchActivity,
+	fetchEvents,
 };

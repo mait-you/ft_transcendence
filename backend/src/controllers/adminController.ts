@@ -1,3 +1,12 @@
+import type { HealthReport, SystemStatus } from "../types/health.types.js";
+import {
+	checkPostgres,
+	checkFrontend,
+	checkRedis,
+	checkBackend,
+	appVersion,
+	appName,
+} from "./healthController.js";
 import {
 	adminFetchAllUsers,
 	adminFetchUserById,
@@ -10,6 +19,9 @@ import {
 	adminSuspendEventById,
 	adminRestoreEventById,
 	adminDeleteById,
+	fetchOverview,
+	fetchActivity,
+	fetchEvents,
 } from "../services/adminService.js";
 import { uuidSchema } from "../validations/globalValidation.js";
 import {
@@ -18,6 +30,7 @@ import {
 	statusSchema,
 	EventQuerySchema,
 	rejectEventSchema,
+	rangeSchema,
 } from "../validations/adminValidation.js";
 import type { Request, Response } from "express";
 
@@ -334,6 +347,72 @@ async function adminDeleteEvent(req: Request, res: Response) {
 	}
 }
 
+async function adminGetStatus(req: Request, res: Response): Promise<void> {
+	const [frontendStatus, postgreStatus, redisStatus] = await Promise.all([
+		checkFrontend(),
+		checkPostgres(),
+		checkRedis(),
+	]);
+
+	const backendStatus = checkBackend();
+
+	let overallStatus: SystemStatus;
+	if (postgreStatus.status === "down") overallStatus = "unhealthy";
+	else if (frontendStatus.status === "down" || redisStatus.status === "down")
+		overallStatus = "degraded";
+	else overallStatus = "healthy";
+
+	const report: HealthReport = {
+		status: overallStatus,
+		version: appVersion,
+		name: appName,
+		dependencies: {
+			backend: backendStatus,
+			frontend: frontendStatus,
+			postgresql: postgreStatus,
+			redis: redisStatus,
+		},
+		timestamp: new Date().toISOString(),
+	};
+
+	res.status(overallStatus === "unhealthy" ? 503 : 200).json(report);
+}
+
+async function adminDashboard(req: Request, res: Response): Promise<void> {
+	const parsedRange = rangeSchema.safeParse(req.query.range);
+	if (!parsedRange.success) {
+		res.status(400).json({
+			status: "error",
+			message: "invalid Activity range. Use 7d, 30d or 90d",
+		});
+		return;
+	}
+
+	try {
+		const [overview, platformActivity, recentEvents] = await Promise.all([
+			fetchOverview(),
+			fetchActivity(parsedRange.data),
+			fetchEvents(),
+		]);
+
+		res.status(200).json({
+			status: "success",
+			data: {
+				overview,
+				platformActivity,
+				recentEvents,
+			},
+		});
+	} catch (error) {
+		console.error(error);
+
+		res.status(500).json({
+			status: "error",
+			message: "internal server error",
+		});
+	}
+}
+
 export {
 	adminGetUsers,
 	adminGetUser,
@@ -346,4 +425,6 @@ export {
 	adminSuspendEvent,
 	adminRestoreEvent,
 	adminDeleteEvent,
+	adminGetStatus,
+	adminDashboard,
 };
