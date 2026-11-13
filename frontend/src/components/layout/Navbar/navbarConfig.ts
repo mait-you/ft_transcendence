@@ -23,7 +23,7 @@ const navigationLinks = (): Record<UserRole, TabItem[]> => {
 	};
 	const adminDashboard = {
 		id: ROUTES.ADMIN_DASHBOARD,
-		label: i18n.t("navigation.adminDashboard"),
+		label: i18n.t("navigation.dashboard"),
 		ariaLabel: i18n.t("navigation.adminDashboard"),
 	};
 

@@ -45,6 +45,8 @@ const Footer = ({ user }: FooterProps) => {
 								{column.links.map((link) => (
 									<li key={link.to}>
 										<Link
+											variant="tertiary"
+											showIcon
 											onClick={() => navigate(link.to)}
 											className="text-sm text-secondary transition-colors hover:text-primary"
 										>
@@ -66,7 +68,6 @@ const Footer = ({ user }: FooterProps) => {
 						{socials.map((social) => (
 							<Link
 								key={social.label}
-								showIcon={false}
 								href={social.href}
 								target="_blank"
 								rel="noopener noreferrer"

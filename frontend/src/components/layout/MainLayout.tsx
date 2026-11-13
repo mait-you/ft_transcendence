@@ -11,11 +11,8 @@ interface MainLayoutProps {
 const MainLayout = ({ children }: MainLayoutProps) => {
 	const { user } = useAuth();
 
-	// const signedInUser = isAuthenticated ? user : null;
-	// const userRole = signedInUser?.user_role ?? "GUEST";
-
 	return (
-		<div className="min-h-screen flex flex-col">
+		<div className="flex min-h-screen flex-col pb-16 md:pb-0">
 			<Navbar user={user} />
 			<main className="flex flex-1 flex-col">{children}</main>
 			<Footer user={user} />

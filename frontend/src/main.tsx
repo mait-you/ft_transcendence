@@ -10,12 +10,8 @@ if (!root) {
 	throw new Error("Root element not found");
 }
 
-import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
-
 createRoot(root).render(
 	<StrictMode>
-		<OverlayScrollbarsComponent className="h-dvh">
-			<App />
-		</OverlayScrollbarsComponent>
+		<App />
 	</StrictMode>,
 );

@@ -1,21 +1,22 @@
-import { Description, Dropdown, Label, Separator } from "@heroui/react";
+import { useState } from "react";
+import { Popover, Separator } from "@heroui/react";
 import { LuLogOut, LuPlus } from "react-icons/lu";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
+import { LanguageSwitcher } from "@/components/settings/LanguageSwitcher";
+import { ThemeSwitcher } from "@/components/settings/ThemeSwitcher";
 import { Avatar, Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useAuth } from "@/hooks";
 import type { MeUser } from "@/types";
-
-import { LanguageSwitcher } from "@/components/settings/LanguageSwitcher";
-import { ThemeSwitcher } from "@/components/settings/ThemeSwitcher";
 
 interface ProfileMenuProps {
 	user: MeUser;
 }
 
 export const ProfileMenu = ({ user }: ProfileMenuProps) => {
+	const [isOpen, setIsOpen] = useState(false);
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 	const { logout } = useAuth();
@@ -32,77 +33,55 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 		/>
 	);
 
-	const handleMenuAction = async (id: string) => {
-		if (id === "profile") {
-			navigate(ROUTES.PROFILE);
-		}
+	const handleProfileClick = () => {
+		setIsOpen(false);
+		navigate(ROUTES.PROFILE);
+	};
 
-		if (id === "logout") {
-			await logout();
-			navigate(ROUTES.LOGIN, { replace: true });
-		}
+	const handleLogout = async () => {
+		await logout();
+		setIsOpen(false);
+		navigate(ROUTES.LOGIN, { replace: true });
 	};
 
 	return (
-		<Dropdown className="bg-transparent">
-			<Button variant="ghost-soft" isIconOnly aria-label={profileLabel}>
+		<Popover isOpen={isOpen} onOpenChange={setIsOpen}>
+			<Button isIconOnly variant="ghost-soft" aria-label={profileLabel}>
 				{avatar}
 			</Button>
 
-			<Dropdown.Popover placement="bottom end" className="m-1.5 rounded-lg bg-surface-sunken">
-				<Dropdown.Menu
-					aria-label={profileLabel}
-					className="bg-surface-sunken p-3"
-					disabledKeys={["create-event"]}
-					onAction={(id) => void handleMenuAction(String(id))}
-				>
-					<Dropdown.Item id="profile" textValue={profileLabel} className="rounded-lg">
-						<div className="flex items-center gap-2">
-							{avatar}
-							<div className="flex flex-col text-start">
-								<Label>{user.display_name}</Label>
-								<Description>
-									<bdi dir="ltr">{user.email}</bdi>
-								</Description>
-							</div>
-						</div>
-					</Dropdown.Item>
+			<Popover.Content placement="bottom end" className="rounded-lg bg-surface-sunken">
+				<Popover.Dialog aria-label={profileLabel} className="grid gap-3 p-3">
+					<Button variant="ghost-soft" onClick={handleProfileClick} className="py-7">
+						{avatar}
+						<span className="flex flex-col text-start p-2">
+							<span>{user.display_name}</span>
+							<span className="text-sm text-secondary">{user.email}</span>
+						</span>
+					</Button>
 
-					<Separator variant="secondary" className="m-2" />
+					<Separator variant="secondary" />
 
 					{canCreateEvent && (
-						<Dropdown.Item
-							id="create-event"
-							textValue={t("navigation.createEvent")}
-							className="rounded-lg"
-						>
-							<div className="flex w-full items-center justify-between gap-2">
-								<Label>{t("navigation.createEvent")}</Label>
-								<LuPlus className="size-3.5 text-muted" />
-							</div>
-						</Dropdown.Item>
+						<Button variant="ghost-soft" className="w-full justify-between" isDisabled>
+							{t("navigation.createEvent")}
+							<LuPlus className="size-3.5" />
+						</Button>
 					)}
 
-					<Dropdown.Item
-						id="logout"
-						textValue={t("navigation.logout")}
-						variant="danger"
-						className="rounded-lg"
-					>
-						<div className="flex w-full items-center justify-between gap-2">
-							<Label>{t("navigation.logout")}</Label>
-							<LuLogOut className="size-3.5 text-danger" />
-						</div>
-					</Dropdown.Item>
-				</Dropdown.Menu>
-
-				<Separator variant="secondary" className="mx-3 my-1" />
-
-				<div className="flex flex-col gap-2 p-3 pt-1">
 					<LanguageSwitcher />
 					<ThemeSwitcher />
-				</div>
-			</Dropdown.Popover>
-		</Dropdown>
+
+					<Button
+						variant="danger-soft"
+						className="w-full justify-between"
+						onClick={() => void handleLogout()}
+					>
+						{t("navigation.logout")}
+						<LuLogOut className="size-3.5" />
+					</Button>
+				</Popover.Dialog>
+			</Popover.Content>
+		</Popover>
 	);
 };
