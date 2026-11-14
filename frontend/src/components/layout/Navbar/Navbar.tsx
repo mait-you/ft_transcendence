@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Popover } from "@heroui/react";
+import { Modal, Popover } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuBell, LuSlidersHorizontal, LuLogIn, LuSearch, LuUserPlus } from "react-icons/lu";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -22,7 +21,6 @@ const Navbar = ({ user }: NavbarProps) => {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 	const location = useLocation();
-	const [isSearchOpen, setIsSearchOpen] = useState(false);
 
 	const userRole = user?.user_role ?? "GUEST";
 	const links = navigationLinks(t)[userRole];
@@ -48,14 +46,13 @@ const Navbar = ({ user }: NavbarProps) => {
 					/>
 
 					<div className="inline-flex items-center gap-2">
-						<Button
-							variant="ghost-soft"
-							isIconOnly
-							aria-label={t("Navbar.search")}
-							onClick={() => setIsSearchOpen(true)}
-						>
-							<LuSearch size={18} />
-						</Button>
+						<Modal>
+							<Button variant="ghost-soft" isIconOnly aria-label={t("Navbar.search")}>
+								<LuSearch size={18} />
+							</Button>
+
+							<EventSearchModal />
+						</Modal>
 
 						{userRole === "GUEST" ? (
 							<>
@@ -112,8 +109,6 @@ const Navbar = ({ user }: NavbarProps) => {
 						{user && <ProfileMenu user={user} />}
 					</div>
 				</div>
-
-				<EventSearchModal open={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
 			</nav>
 			<nav className="fixed inset-x-0 bottom-0 z-sticky flex h-16 items-center  px-3 md:hidden">
 				<Tabs
