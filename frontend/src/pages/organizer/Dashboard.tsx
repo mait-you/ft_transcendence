@@ -1,25 +1,34 @@
-import { useTranslation } from "react-i18next";
-
-import { Chip } from "@/components/ui";
+import DashboardLayout, { type NavItem } from "@/components/layout/DashboardLayout";
+import { ROUTES } from "@/constants";
+import { RxDashboard } from "react-icons/rx";
 
 export const Dashboard = () => {
-	const { t } = useTranslation();
-
-	// TODO: Fetch organizer dashboard events from backend API
+	const organizerLinks: NavItem[] = [
+		{
+			to: ROUTES.DASHBOARD,
+			label: "overiew",
+			icon: <RxDashboard className="size-5" />,
+		},
+		{
+			to: "my-events",
+			label: "my events",
+			icon: <RxDashboard className="size-5" />,
+		},
+		{
+			to: "create-event",
+			label: "create event",
+			icon: <RxDashboard className="size-5" />,
+		},
+		{
+			to: "my-tickets",
+			label: "my tickets",
+			icon: <RxDashboard className="size-5" />,
+		},
+	];
 	return (
-		<div>
-			<div className="flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
-				<Chip>{t("organizer.dashboard.badge")}</Chip>
-
-				<h1 className="font-display text-3xl font-bold tracking-tight text-default md:text-5xl lg:text-6xl">
-					{t("organizer.dashboard.title")}
-				</h1>
-
-				<p className="max-w-md text-sm text-secondary md:text-md lg:text-lg">
-					{t("organizer.dashboard.description")}
-				</p>
-			</div>
-		</div>
+		<DashboardLayout links={organizerLinks}>
+			<h1 className="text-2xl font-bold">Dashboard content</h1>
+		</DashboardLayout>
 	);
 };
 
