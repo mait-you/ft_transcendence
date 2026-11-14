@@ -10,8 +10,13 @@ const STORAGE_KEY = "app-lang";
 const isLanguage = (value: string | null): value is Language =>
 	value === "en" || value === "fr" || value === "ar";
 
+const updateDocumentLanguage = (lang: Language) => {
+	document.documentElement.lang = lang;
+	document.documentElement.dir = i18n.dir(lang);
+};
+
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-	const [language, setLanguage] = useLocalStorage<Language>(
+	const [language, setStoredLanguage] = useLocalStorage<Language>(
 		STORAGE_KEY,
 		() => {
 			const browserLang = navigator.language.split("-")[0];
@@ -24,11 +29,14 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
 	);
 
 	useEffect(() => {
+		updateDocumentLanguage(language);
 		void i18n.changeLanguage(language);
-
-		document.documentElement.lang = language;
-		document.documentElement.dir = i18n.dir(language);
 	}, [language]);
+
+	const setLanguage = (lang: Language) => {
+		updateDocumentLanguage(lang);
+		setStoredLanguage(lang);
+	};
 
 	return (
 		<LanguageContext.Provider value={{ language, setLanguage }}>
