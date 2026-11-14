@@ -24,3 +24,5 @@ export const OAuthCallback = () => {
 		</div>
 	);
 };
+
+export default OAuthCallback;
