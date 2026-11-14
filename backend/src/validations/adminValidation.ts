@@ -37,3 +37,5 @@ export const EventQuerySchema = z.object({
 export const rejectEventSchema = z.object({
 	reason: z.string().trim().min(5).max(500),
 });
+
+export const rangeSchema = z.enum(["7d", "30d", "90d"]).default("7d");
