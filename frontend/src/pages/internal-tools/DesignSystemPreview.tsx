@@ -95,7 +95,7 @@ export const DesignSystemPreview = () => {
 								variant="primary"
 								className="inline-flex items-center gap-1 text-sm font-medium"
 							>
-								Back to App <LuArrowRight className="size-3.5 rtl:rotate-180" />
+								Back to App <LuArrowRight className="size-3.5 rtl:-scale-x-100" />
 							</Link>
 						</div>
 					</div>

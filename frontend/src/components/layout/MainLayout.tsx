@@ -2,20 +2,17 @@ import type { ReactNode } from "react";
 
 import Footer from "@/components/layout/Footer/Footer";
 import Navbar from "@/components/layout/Navbar/Navbar";
-import { useAuth } from "@/hooks/auth/useAuth";
 
 interface MainLayoutProps {
 	children: ReactNode;
 }
 
 const MainLayout = ({ children }: MainLayoutProps) => {
-	const { user } = useAuth();
-
 	return (
 		<div className="flex min-h-screen flex-col pb-16 md:pb-0">
-			<Navbar user={user} />
+			<Navbar />
 			<main className="flex flex-1 flex-col">{children}</main>
-			<Footer user={user} />
+			<Footer />
 		</div>
 	);
 };

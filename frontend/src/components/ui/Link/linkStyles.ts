@@ -7,7 +7,7 @@ export const linkStyles = tv({
 
 	slots: {
 		base: linkVariants.slots.base,
-		icon: linkVariants.slots.icon,
+		icon: `${linkVariants.slots.icon} rtl:-scale-x-100`,
 	},
 
 	variants: {

@@ -8,16 +8,13 @@ import { EventSearchModal } from "@/components/events/EventSearchModal";
 import { PreferenceControls } from "@/components/settings/PreferenceControls";
 import { Button, Tabs } from "@/components/ui";
 import { ROUTES } from "@/constants";
-import type { MeUser } from "@/types";
+import { useAuth } from "@/hooks";
 
 import { navigationLinks } from "./navbarConfig";
 import { ProfileMenu } from "./ProfileMenu";
 
-interface NavbarProps {
-	user: MeUser | null;
-}
-
-const Navbar = ({ user }: NavbarProps) => {
+const Navbar = () => {
+	const { user, isLoading } = useAuth();
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 	const location = useLocation();
@@ -55,47 +52,53 @@ const Navbar = ({ user }: NavbarProps) => {
 						</Modal>
 
 						{userRole === "GUEST" ? (
-							<>
-								<Popover>
+							!isLoading && (
+								<>
+									<Popover>
+										<Button
+											variant="ghost-soft"
+											isIconOnly
+											aria-label={t("Navbar.preferences")}
+										>
+											<LuSlidersHorizontal size={18} />
+										</Button>
+
+										<Popover.Content
+											placement="bottom end"
+											className="rounded-lg bg-surface-sunken"
+										>
+											<Popover.Dialog
+												aria-label={t("Navbar.preferences")}
+												className="grid w-48 gap-3 p-3"
+											>
+												<PreferenceControls />
+											</Popover.Dialog>
+										</Popover.Content>
+									</Popover>
+
 									<Button
-										variant="ghost-soft"
-										isIconOnly
-										aria-label={t("Navbar.preferences")}
+										variant="outline"
+										size="sm"
+										onClick={() => navigate(ROUTES.LOGIN)}
 									>
-										<LuSlidersHorizontal size={18} />
+										<LuLogIn
+											size={16}
+											className="rtl:-scale-x-100"
+											aria-hidden
+										/>
+										{t("Navbar.login")}
 									</Button>
 
-									<Popover.Content
-										placement="bottom end"
-										className="rounded-lg bg-surface-sunken"
+									<Button
+										variant="primary"
+										size="sm"
+										onClick={() => navigate(ROUTES.SIGNUP)}
 									>
-										<Popover.Dialog
-											aria-label={t("Navbar.preferences")}
-											className="grid w-48 gap-3 p-3"
-										>
-											<PreferenceControls />
-										</Popover.Dialog>
-									</Popover.Content>
-								</Popover>
-
-								<Button
-									variant="outline"
-									size="sm"
-									onClick={() => navigate(ROUTES.LOGIN)}
-								>
-									<LuLogIn size={16} aria-hidden />
-									{t("Navbar.login")}
-								</Button>
-
-								<Button
-									variant="primary"
-									size="sm"
-									onClick={() => navigate(ROUTES.SIGNUP)}
-								>
-									<LuUserPlus size={16} aria-hidden />
-									{t("Navbar.signup")}
-								</Button>
-							</>
+										<LuUserPlus size={16} aria-hidden />
+										{t("Navbar.signup")}
+									</Button>
+								</>
+							)
 						) : (
 							<Button
 								variant="ghost-soft"

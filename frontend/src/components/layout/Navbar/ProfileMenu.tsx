@@ -76,7 +76,7 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 						onClick={() => void handleLogout()}
 					>
 						{t("ProfileMenu.logout")}
-						<LuLogOut className="size-3.5" />
+						<LuLogOut className="size-3.5 rtl:-scale-x-100" />
 					</Button>
 				</Popover.Dialog>
 			</Popover.Content>

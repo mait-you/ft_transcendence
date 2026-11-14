@@ -121,7 +121,7 @@ export const BecomeOrganizer = () => {
 
 						<Button type="submit">
 							{t("BecomeOrganizer.submit")}
-							<LuSend />
+							<LuSend className="rtl:-scale-x-100" />
 						</Button>
 					</div>
 				</Form>

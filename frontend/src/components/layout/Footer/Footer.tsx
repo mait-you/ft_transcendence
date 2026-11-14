@@ -5,15 +5,12 @@ import { useNavigate } from "react-router-dom";
 import logo from "@/assets/logo.svg";
 import { Button, Link } from "@/components/ui";
 import { ROUTES } from "@/constants";
-import type { MeUser } from "@/types";
+import { useAuth } from "@/hooks";
 
 import { footerColumns, footerGridColumns, socialLinks } from "./footerConfig";
 
-interface FooterProps {
-	user: MeUser | null;
-}
-
-const Footer = ({ user }: FooterProps) => {
+const Footer = () => {
+	const { user } = useAuth();
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 
