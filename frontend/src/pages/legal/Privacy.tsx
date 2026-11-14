@@ -9,9 +9,9 @@ export const Privacy = () => {
 				className="font-display text-3xl font-bold
 			text-default"
 			>
-				{t("legal.privacy.title")}
+				{t("Privacy.title")}
 			</h1>
-			<p className="mt-4 text-secondary">{t("legal.privacy.comingSoon")}</p>
+			<p className="mt-4 text-secondary">{t("Privacy.comingSoon")}</p>
 		</div>
 	);
 };

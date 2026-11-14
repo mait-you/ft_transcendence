@@ -59,8 +59,8 @@ export const Pagination = ({
 	...props
 }: PaginationProps) => {
 	const { t } = useTranslation();
-	const previousLabel = previous ?? t("common.previous");
-	const nextLabel = next ?? t("common.next");
+	const previousLabel = previous ?? t("Pagination.previous");
+	const nextLabel = next ?? t("Pagination.next");
 
 	if (totalPages <= 1) {
 		return null;

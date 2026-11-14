@@ -39,8 +39,7 @@ export const SearchField = ({
 }: SearchFieldProps) => {
 	const { t } = useTranslation();
 	const styles = searchFieldStyles({ variant, radius });
-	const resolvedClearAriaLabel =
-		clearAriaLabel ?? t("common.clearSearch", { defaultValue: "Clear search" });
+	const resolvedClearAriaLabel = clearAriaLabel ?? t("SearchField.clearSearch");
 
 	return (
 		<HeroSearchField

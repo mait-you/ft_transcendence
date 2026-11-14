@@ -1,28 +1,27 @@
 import type { TabItem } from "@/components/ui";
 import { ROUTES } from "@/constants";
-import i18n from "@/i18n";
 import type { UserRole } from "@/types";
 
-const navigationLinks = (): Record<UserRole, TabItem[]> => {
+const navigationLinks = (t: (key: string) => string): Record<UserRole, TabItem[]> => {
 	const discover = {
 		id: ROUTES.HOME,
-		label: i18n.t("navigation.discover"),
-		ariaLabel: i18n.t("navigation.discover"),
+		label: t("Navbar.discover"),
+		ariaLabel: t("Navbar.discover"),
 	};
 	const myTickets = {
 		id: ROUTES.MY_TICKETS,
-		label: i18n.t("navigation.myTickets"),
-		ariaLabel: i18n.t("navigation.myTickets"),
+		label: t("Navbar.myTickets"),
+		ariaLabel: t("Navbar.myTickets"),
 	};
 	const dashboard = {
 		id: ROUTES.DASHBOARD,
-		label: i18n.t("navigation.dashboard"),
-		ariaLabel: i18n.t("navigation.dashboard"),
+		label: t("Navbar.dashboard"),
+		ariaLabel: t("Navbar.dashboard"),
 	};
 	const adminDashboard = {
 		id: ROUTES.ADMIN_DASHBOARD,
-		label: i18n.t("navigation.dashboard"),
-		ariaLabel: i18n.t("navigation.adminDashboard"),
+		label: t("Navbar.dashboard"),
+		ariaLabel: t("Navbar.adminDashboard"),
 	};
 
 	return {

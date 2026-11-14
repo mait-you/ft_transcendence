@@ -33,7 +33,7 @@ export const Tabs = ({
 	...props
 }: TabsProps) => {
 	const { t } = useTranslation();
-	const resolvedLabel = label ?? t("common.options");
+	const resolvedLabel = label ?? t("Tabs.options");
 	const styles = tabsStyles({ size, radius, variant, fitContent, iconOnly });
 
 	return (

@@ -32,7 +32,7 @@ export const ResultsState = ({
 }: ResultsStateProps) => {
 	const { t } = useTranslation();
 	const styles = resultsStateStyles({ layout });
-	const resolvedEmptyMessage = emptyMessage ?? t("common.noResults");
+	const resolvedEmptyMessage = emptyMessage ?? t("ResultsState.noResults");
 
 	if (loading) {
 		const renderSkeleton = (key?: number) => (
@@ -59,7 +59,7 @@ export const ResultsState = ({
 			<Alert variant="danger" title={error.message} className={styles.error()}>
 				{onRetry && (
 					<Button size="sm" variant="primary" onPress={onRetry} className="mt-3">
-						{t("common.tryAgain")}
+						{t("ResultsState.tryAgain")}
 					</Button>
 				)}
 			</Alert>

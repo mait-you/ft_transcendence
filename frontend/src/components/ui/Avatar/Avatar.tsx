@@ -47,7 +47,7 @@ export const Avatar = ({
 				{src && (
 					<HeroAvatar.Image
 						src={src}
-						alt={name || t("common.avatar")}
+						alt={name || t("Avatar.avatar")}
 						className={styles.image()}
 					/>
 				)}

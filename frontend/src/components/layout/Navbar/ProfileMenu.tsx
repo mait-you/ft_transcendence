@@ -15,12 +15,12 @@ interface ProfileMenuProps {
 }
 
 export const ProfileMenu = ({ user }: ProfileMenuProps) => {
-	const [isOpen, setIsOpen] = useState(false);
 	const { t } = useTranslation();
+	const [isOpen, setIsOpen] = useState(false);
 	const navigate = useNavigate();
 	const { logout } = useAuth();
 
-	const profileLabel = t("navigation.profile");
+	const profileLabel = t("ProfileMenu.profile");
 	const canCreateEvent = user.user_role === "ADMIN" || user.user_role === "ORGANIZER";
 
 	const avatar = (
@@ -63,7 +63,7 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 
 					{canCreateEvent && (
 						<Button variant="ghost-soft" className="w-full justify-between" isDisabled>
-							{t("navigation.createEvent")}
+							{t("ProfileMenu.createEvent")}
 							<LuPlus className="size-3.5" />
 						</Button>
 					)}
@@ -75,7 +75,7 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 						className="w-full justify-between"
 						onClick={() => void handleLogout()}
 					>
-						{t("navigation.logout")}
+						{t("ProfileMenu.logout")}
 						<LuLogOut className="size-3.5" />
 					</Button>
 				</Popover.Dialog>

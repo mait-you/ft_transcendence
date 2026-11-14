@@ -20,7 +20,7 @@ export const useCategories = () => {
 				if (active) setCategories(data);
 			} catch (error) {
 				if (!active) return;
-				let message = i18n.t("home.categories.error");
+				let message = i18n.t("UseCategories.error");
 				if (isAxiosError<ApiErrorResponse>(error)) {
 					message = error.response?.data?.message ?? message;
 				}

@@ -12,17 +12,17 @@ export const ThemeSwitcher = () => {
 		{
 			id: "light",
 			label: <LuSun size={16} />,
-			ariaLabel: t("theme.light", { defaultValue: "Light" }),
+			ariaLabel: t("ThemeSwitcher.light"),
 		},
 		{
 			id: "dark",
 			label: <LuMoon size={16} />,
-			ariaLabel: t("theme.dark", { defaultValue: "Dark" }),
+			ariaLabel: t("ThemeSwitcher.dark"),
 		},
 		{
 			id: "system",
 			label: <LuMonitor size={16} />,
-			ariaLabel: t("theme.system", { defaultValue: "System" }),
+			ariaLabel: t("ThemeSwitcher.system"),
 		},
 	];
 
@@ -32,7 +32,7 @@ export const ThemeSwitcher = () => {
 			size="sm"
 			radius="full"
 			items={themes}
-			label={t("theme.label", { defaultValue: "Theme" })}
+			label={t("ThemeSwitcher.theme")}
 			selectedKey={theme}
 			onSelectionChange={(key) => {
 				if (key === "light" || key === "dark" || key === "system") {

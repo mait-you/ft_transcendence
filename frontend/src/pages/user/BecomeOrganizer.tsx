@@ -11,16 +11,16 @@ export const BecomeOrganizer = () => {
 
 	const benefits = [
 		{
-			title: t("becomeOrganizer.benefits.listHalls.title"),
-			text: t("becomeOrganizer.benefits.listHalls.description"),
+			title: t("BecomeOrganizer.listHallsTitle"),
+			text: t("BecomeOrganizer.listHallsDescription"),
 		},
 		{
-			title: t("becomeOrganizer.benefits.manageBookings.title"),
-			text: t("becomeOrganizer.benefits.manageBookings.description"),
+			title: t("BecomeOrganizer.manageBookingsTitle"),
+			text: t("BecomeOrganizer.manageBookingsDescription"),
 		},
 		{
-			title: t("becomeOrganizer.benefits.reachClients.title"),
-			text: t("becomeOrganizer.benefits.reachClients.description"),
+			title: t("BecomeOrganizer.reachClientsTitle"),
+			text: t("BecomeOrganizer.reachClientsDescription"),
 		},
 	];
 
@@ -36,18 +36,18 @@ export const BecomeOrganizer = () => {
 				<div className="flex flex-col gap-8 lg:col-span-2 lg:pt-4">
 					<div className="flex flex-col gap-3">
 						<h1 className="font-display text-3xl font-bold tracking-tight text-default md:text-4xl">
-							{t("becomeOrganizer.title")}
+							{t("BecomeOrganizer.title")}
 						</h1>
 
 						<p className="max-w-sm text-sm text-secondary md:text-md">
-							{t("becomeOrganizer.description")}
+							{t("BecomeOrganizer.description")}
 						</p>
 					</div>
 
 					<ul className="flex flex-col gap-5">
-						{benefits.map((benefit) => (
+						{benefits.map((benefit, index) => (
 							<li
-								key={benefit.title}
+								key={index}
 								className="flex flex-col gap-1 border-s-thick border-primary ps-4"
 							>
 								<span className="font-display text-md font-semibold text-default">
@@ -64,65 +64,63 @@ export const BecomeOrganizer = () => {
 					className="flex flex-col gap-5 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised md:p-8 lg:col-span-3"
 				>
 					<h2 className="w-full border-b-thin border-secondary pb-5 font-display text-lg font-semibold text-default">
-						{t("becomeOrganizer.form.title")}
+						{t("BecomeOrganizer.formTitle")}
 					</h2>
 
 					{submitted && (
 						<Alert
 							variant="success"
-							title={t("becomeOrganizer.form.success.title")}
+							title={t("BecomeOrganizer.successTitle")}
 							onClose={() => setSubmitted(false)}
 						>
-							{t("becomeOrganizer.form.success.message")}
+							{t("BecomeOrganizer.successMessage")}
 						</Alert>
 					)}
 
 					<div className="grid w-full gap-5 md:grid-cols-2">
 						<TextField isRequired>
-							<Label>{t("becomeOrganizer.form.organizationName.label")}</Label>
+							<Label>{t("BecomeOrganizer.organizationNameLabel")}</Label>
 							<Input
 								name="organizationName"
 								variant="secondary"
-								placeholder={t("becomeOrganizer.form.organizationName.placeholder")}
+								placeholder={t("BecomeOrganizer.organizationNamePlaceholder")}
 							/>
 						</TextField>
 
 						<TextField isRequired>
-							<Label>{t("becomeOrganizer.form.phone.label")}</Label>
+							<Label>{t("BecomeOrganizer.phoneLabel")}</Label>
 							<Input
 								name="phone"
 								type="tel"
 								variant="secondary"
-								placeholder={t("becomeOrganizer.form.phone.placeholder")}
+								placeholder={t("BecomeOrganizer.phonePlaceholder")}
 							/>
 						</TextField>
 					</div>
 
 					<TextField isRequired className="w-full">
-						<Label>{t("becomeOrganizer.form.reason.label")}</Label>
+						<Label>{t("BecomeOrganizer.reasonLabel")}</Label>
 						<TextArea
 							name="reason"
 							variant="secondary"
-							placeholder={t("becomeOrganizer.form.reason.placeholder")}
+							placeholder={t("BecomeOrganizer.reasonPlaceholder")}
 						/>
 					</TextField>
 
 					<TextField className="w-full">
-						<Label>{t("becomeOrganizer.form.experience.label")}</Label>
+						<Label>{t("BecomeOrganizer.experienceLabel")}</Label>
 						<TextArea
 							name="experience"
 							variant="secondary"
-							placeholder={t("becomeOrganizer.form.experience.placeholder")}
+							placeholder={t("BecomeOrganizer.experiencePlaceholder")}
 						/>
 					</TextField>
 
 					<div className="flex w-full flex-col gap-3 border-t-thin border-secondary pt-5 sm:flex-row sm:items-center sm:justify-between">
-						<p className="text-xs text-tertiary">
-							{t("becomeOrganizer.form.privacyNote")}
-						</p>
+						<p className="text-xs text-tertiary">{t("BecomeOrganizer.privacyNote")}</p>
 
 						<Button type="submit">
-							{t("common.submit")}
+							{t("BecomeOrganizer.submit")}
 							<LuSend />
 						</Button>
 					</div>

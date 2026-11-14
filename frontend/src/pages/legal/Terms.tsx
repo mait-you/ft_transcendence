@@ -9,9 +9,9 @@ export const Terms = () => {
 				className="font-display text-3xl font-bold
 			text-default"
 			>
-				{t("legal.terms.title")}
+				{t("Terms.title")}
 			</h1>
-			<p className="mt-4 text-secondary">{t("legal.terms.comingSoon")}</p>
+			<p className="mt-4 text-secondary">{t("Terms.comingSoon")}</p>
 		</div>
 	);
 };

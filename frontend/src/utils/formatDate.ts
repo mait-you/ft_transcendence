@@ -1,7 +1,7 @@
-import i18n from "@/i18n";
+import type { Language } from "@/contexts/LanguageContext";
 
-const formatDate = (date: string): string => {
-	return new Date(date).toLocaleString(i18n.resolvedLanguage, {
+const formatDate = (date: string, lan: Language): string => {
+	return new Date(date).toLocaleString(lan, {
 		year: "numeric",
 		month: "numeric",
 		day: "numeric",
@@ -10,8 +10,8 @@ const formatDate = (date: string): string => {
 	});
 };
 
-const formatDateShort = (date: string): string => {
-	return new Date(date).toLocaleString(i18n.resolvedLanguage, {
+const formatDateShort = (date: string, lan: Language): string => {
+	return new Date(date).toLocaleString(lan, {
 		year: "numeric",
 		month: "numeric",
 		day: "numeric",

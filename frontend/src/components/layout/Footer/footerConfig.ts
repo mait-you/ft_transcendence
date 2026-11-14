@@ -1,7 +1,6 @@
 import { FaInstagram, FaTwitter } from "react-icons/fa";
 
 import { ROUTES } from "@/constants";
-import i18n from "@/i18n";
 import type { FooterColumn, SocialLink, UserRole } from "@/types";
 
 const footerGridColumns: Record<UserRole, string> = {
@@ -11,36 +10,36 @@ const footerGridColumns: Record<UserRole, string> = {
 	ADMIN: "sm:grid-cols-6",
 };
 
-const footerColumns = (): Record<UserRole, FooterColumn[]> => {
+const footerColumns = (t: (key: string) => string): Record<UserRole, FooterColumn[]> => {
 	const platform = {
-		title: i18n.t("footer.columns.platform"),
-		links: [{ label: i18n.t("footer.links.discoverEvents"), to: ROUTES.HOME }],
+		title: t("Footer.platform"),
+		links: [{ label: t("Footer.discoverEvents"), to: ROUTES.HOME }],
 	};
 
 	const account = {
-		title: i18n.t("footer.columns.account"),
-		links: [{ label: i18n.t("navigation.profile"), to: ROUTES.PROFILE }],
+		title: t("Footer.account"),
+		links: [{ label: t("Footer.profile"), to: ROUTES.PROFILE }],
 	};
 
 	const support = {
-		title: i18n.t("footer.columns.support"),
+		title: t("Footer.support"),
 		links: [
-			{ label: i18n.t("footer.links.helpCenter"), to: ROUTES.HELP },
-			{ label: i18n.t("footer.links.contact"), to: ROUTES.CONTACT },
+			{ label: t("Footer.helpCenter"), to: ROUTES.HELP },
+			{ label: t("Footer.contact"), to: ROUTES.CONTACT },
 		],
 	};
 
 	const organizer = {
-		title: i18n.t("footer.columns.organizer"),
+		title: t("Footer.organizer"),
 		links: [
-			{ label: i18n.t("navigation.dashboard"), to: ROUTES.DASHBOARD },
-			{ label: i18n.t("navigation.createEvent"), to: ROUTES.CREATE_EVENT },
+			{ label: t("Footer.dashboard"), to: ROUTES.DASHBOARD },
+			{ label: t("Footer.createEvent"), to: ROUTES.CREATE_EVENT },
 		],
 	};
 
 	const administration = {
-		title: i18n.t("footer.columns.administration"),
-		links: [{ label: i18n.t("navigation.adminDashboard"), to: ROUTES.ADMIN_DASHBOARD }],
+		title: t("Footer.administration"),
+		links: [{ label: t("Footer.adminDashboard"), to: ROUTES.ADMIN_DASHBOARD }],
 	};
 
 	return {
@@ -49,8 +48,8 @@ const footerColumns = (): Record<UserRole, FooterColumn[]> => {
 				...platform,
 				links: [
 					...platform.links,
-					{ label: i18n.t("navigation.signup"), to: ROUTES.SIGNUP },
-					{ label: i18n.t("navigation.login"), to: ROUTES.LOGIN },
+					{ label: t("Footer.signup"), to: ROUTES.SIGNUP },
+					{ label: t("Footer.login"), to: ROUTES.LOGIN },
 				],
 			},
 			support,
@@ -60,15 +59,12 @@ const footerColumns = (): Record<UserRole, FooterColumn[]> => {
 				...platform,
 				links: [
 					...platform.links,
-					{ label: i18n.t("footer.links.becomeOrganizer"), to: ROUTES.BECOME_ORGANIZER },
+					{ label: t("Footer.becomeOrganizer"), to: ROUTES.BECOME_ORGANIZER },
 				],
 			},
 			{
 				...account,
-				links: [
-					{ label: i18n.t("navigation.myTickets"), to: ROUTES.MY_TICKETS },
-					...account.links,
-				],
+				links: [{ label: t("Footer.myTickets"), to: ROUTES.MY_TICKETS }, ...account.links],
 			},
 			support,
 		],
@@ -77,14 +73,14 @@ const footerColumns = (): Record<UserRole, FooterColumn[]> => {
 	};
 };
 
-const socialLinks = (): SocialLink[] => [
+const socialLinks = (t: (key: string) => string): SocialLink[] => [
 	{
-		label: i18n.t("footer.social.twitter"),
+		label: t("Footer.twitter"),
 		href: "https://twitter.com",
 		icon: FaTwitter,
 	},
 	{
-		label: i18n.t("footer.social.instagram"),
+		label: t("Footer.instagram"),
 		href: "https://instagram.com",
 		icon: FaInstagram,
 	},

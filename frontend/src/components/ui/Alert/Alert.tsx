@@ -57,7 +57,7 @@ export const Alert = ({
 				<Button
 					variant="ghost"
 					isIconOnly
-					aria-label={t("common.dismissAlert")}
+					aria-label={t("Alert.dismissAlert")}
 					onClick={onClose}
 				>
 					<LuX />

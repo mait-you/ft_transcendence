@@ -25,7 +25,7 @@ const Navbar = ({ user }: NavbarProps) => {
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
 
 	const userRole = user?.user_role ?? "GUEST";
-	const links = navigationLinks()[userRole];
+	const links = navigationLinks(t)[userRole];
 
 	return (
 		<>
@@ -34,7 +34,7 @@ const Navbar = ({ user }: NavbarProps) => {
 					<Button variant="ghost" onClick={() => navigate(ROUTES.HOME)}>
 						<span className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-primary">
 							<img src={logo} alt="" className="size-8" />
-							{t("common.brandName")}
+							{t("Navbar.brandName")}
 						</span>
 					</Button>
 
@@ -51,7 +51,7 @@ const Navbar = ({ user }: NavbarProps) => {
 						<Button
 							variant="ghost-soft"
 							isIconOnly
-							aria-label={t("navigation.search")}
+							aria-label={t("Navbar.search")}
 							onClick={() => setIsSearchOpen(true)}
 						>
 							<LuSearch size={18} />
@@ -63,7 +63,7 @@ const Navbar = ({ user }: NavbarProps) => {
 									<Button
 										variant="ghost-soft"
 										isIconOnly
-										aria-label={t("navigation.preferences")}
+										aria-label={t("Navbar.preferences")}
 									>
 										<LuSlidersHorizontal size={18} />
 									</Button>
@@ -73,7 +73,7 @@ const Navbar = ({ user }: NavbarProps) => {
 										className="rounded-lg bg-surface-sunken"
 									>
 										<Popover.Dialog
-											aria-label={t("navigation.preferences")}
+											aria-label={t("Navbar.preferences")}
 											className="grid w-48 gap-3 p-3"
 										>
 											<PreferenceControls />
@@ -87,7 +87,7 @@ const Navbar = ({ user }: NavbarProps) => {
 									onClick={() => navigate(ROUTES.LOGIN)}
 								>
 									<LuLogIn size={16} aria-hidden />
-									{t("navigation.login")}
+									{t("Navbar.login")}
 								</Button>
 
 								<Button
@@ -96,14 +96,14 @@ const Navbar = ({ user }: NavbarProps) => {
 									onClick={() => navigate(ROUTES.SIGNUP)}
 								>
 									<LuUserPlus size={16} aria-hidden />
-									{t("navigation.signup")}
+									{t("Navbar.signup")}
 								</Button>
 							</>
 						) : (
 							<Button
 								variant="ghost-soft"
 								isIconOnly
-								aria-label={t("navigation.notifications")}
+								aria-label={t("Navbar.notifications")}
 							>
 								<LuBell size={18} />
 							</Button>

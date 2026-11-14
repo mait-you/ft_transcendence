@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 import { Chip } from "@/components/ui";
 import { ROUTES } from "@/constants";
+import { useLanguage } from "@/hooks";
 import type { Event } from "@/types";
 import { formatDateShort } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
@@ -13,9 +14,10 @@ interface EventCardProps {
 
 export const EventCard = ({ event }: EventCardProps) => {
 	const { t } = useTranslation();
+	const { language } = useLanguage();
 
-	const startDate = formatDateShort(event.start_date);
-	const endDate = formatDateShort(event.end_date);
+	const startDate = formatDateShort(event.start_date, language);
+	const endDate = formatDateShort(event.end_date, language);
 
 	const date = startDate === endDate ? startDate : `${startDate} - ${endDate}`;
 	return (
@@ -33,12 +35,12 @@ export const EventCard = ({ event }: EventCardProps) => {
 			<div className="flex flex-col gap-3 p-4">
 				<div className="flex items-center justify-between">
 					<Chip variant="secondary" size="sm">
-						{event.categories?.categorie_name ?? t("events.card.uncategorized")}
+						{event.categories?.categorie_name ?? t("EventCard.uncategorized")}
 					</Chip>
 
 					{Number(event.price) === 0 && (
 						<Chip color="success" variant="secondary" size="sm">
-							{t("events.card.free")}
+							{t("EventCard.free")}
 						</Chip>
 					)}
 				</div>
@@ -48,17 +50,19 @@ export const EventCard = ({ event }: EventCardProps) => {
 				<p className="text-sm text-secondary">{date}</p>
 
 				<p className="text-sm text-secondary">
-					{event.event_location ?? t("events.card.locationNotProvided")}
+					{event.event_location ?? t("EventCard.locationNotProvided")}
 				</p>
 
 				<div className="flex items-center justify-between">
-					<p className="font-semibold text-primary">{formatPrice(event.price)}</p>
+					<p className="font-semibold text-primary">
+						{formatPrice(event.price, language)}
+					</p>
 
 					<Link
 						to={ROUTES.EVENT_DETAILS.replace(":id", event.id)}
 						className="inline-flex h-8 items-center justify-center rounded-md bg-primary px-3 text-sm font-medium text-on-bold transition-colors hover:bg-primary-hovered active:bg-primary-pressed"
 					>
-						{t("events.card.viewEvent")}
+						{t("EventCard.viewEvent")}
 					</Link>
 				</div>
 			</div>

@@ -18,8 +18,8 @@ const Footer = ({ user }: FooterProps) => {
 	const navigate = useNavigate();
 
 	const userRole = user?.user_role ?? "GUEST";
-	const columns = footerColumns()[userRole];
-	const socials = socialLinks();
+	const columns = footerColumns(t)[userRole];
+	const socials = socialLinks(t);
 	const gridColumns = footerGridColumns[userRole];
 
 	return (
@@ -30,11 +30,11 @@ const Footer = ({ user }: FooterProps) => {
 						<Button variant="ghost" onClick={() => navigate(ROUTES.HOME)}>
 							<span className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-primary">
 								<img src={logo} alt="" className="size-8" />
-								{t("common.brandName")}
+								{t("Footer.brandName")}
 							</span>
 						</Button>
 
-						<p className="mt-2 text-sm text-secondary">{t("footer.tagline")}</p>
+						<p className="mt-2 text-sm text-secondary">{t("Footer.tagline")}</p>
 					</div>
 
 					{columns.map((column) => (
@@ -62,7 +62,7 @@ const Footer = ({ user }: FooterProps) => {
 				<Separator variant="secondary" />
 
 				<div className="flex flex-col-reverse items-center justify-between gap-4 px-4 py-2 sm:flex-row">
-					<p className="text-xs text-disabled">{t("footer.copyright")}</p>
+					<p className="text-xs text-disabled">{t("Footer.copyright")}</p>
 
 					<div className="flex items-center gap-1">
 						{socials.map((social) => (

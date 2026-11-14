@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 
 import { Button, ResultsState, SearchField } from "@/components/ui";
 import { ROUTES } from "@/constants";
-import { useEvents } from "@/hooks";
+import { useEvents, useLanguage } from "@/hooks";
 import { formatDate } from "@/utils/formatDate";
 
 interface EventSearchModalProps {
@@ -19,6 +19,7 @@ export const EventSearchModal = ({ open, onClose }: EventSearchModalProps) => {
 	const { events, loading, error } = useEvents();
 	const [prevOpen, setPrevOpen] = useState(open);
 	const [searchTxt, setSearchTxt] = useState("");
+	const { language } = useLanguage();
 	const navigate = useNavigate();
 
 	// Reset search text when closing the modal
@@ -56,8 +57,8 @@ export const EventSearchModal = ({ open, onClose }: EventSearchModalProps) => {
 								variant="ghost"
 								value={searchTxt}
 								onChange={setSearchTxt}
-								aria-label={t("events.search.placeholder")}
-								placeholder={t("events.search.placeholder")}
+								aria-label={t("EventSearchModal.searchPlaceholder")}
+								placeholder={t("EventSearchModal.searchPlaceholder")}
 								className="flex-1"
 								autoFocus
 							/>
@@ -66,7 +67,7 @@ export const EventSearchModal = ({ open, onClose }: EventSearchModalProps) => {
 								size="sm"
 								variant="ghost"
 								onClick={onClose}
-								aria-label={t("events.search.close")}
+								aria-label={t("EventSearchModal.closeSearch")}
 							>
 								<Kbd>
 									<Kbd.Content>Esc</Kbd.Content>
@@ -78,19 +79,23 @@ export const EventSearchModal = ({ open, onClose }: EventSearchModalProps) => {
 							<Modal.Body>
 								<ResultsState
 									loading={loading}
-									error={error ? { message: t("home.events.error") } : null}
+									error={
+										error
+											? { message: t("EventSearchModal.eventsError") }
+											: null
+									}
 									isEmpty={filteredEvents.length === 0}
 									emptyMessage={
 										events.length === 0
-											? t("home.events.empty")
-											: t("events.search.noResults")
+											? t("EventSearchModal.eventsEmpty")
+											: t("EventSearchModal.noResults")
 									}
 									layout="list"
 									skeletonClassName="h-12 w-full"
 								>
 									<OverlayScrollbarsComponent className="max-h-84 w-full">
 										<ListBox
-											aria-label={t("events.search.placeholder")}
+											aria-label={t("EventSearchModal.searchPlaceholder")}
 											selectionMode="none"
 											onAction={(key) => openEvent(String(key))}
 											className="w-full px-4"
@@ -107,8 +112,9 @@ export const EventSearchModal = ({ open, onClose }: EventSearchModalProps) => {
 															{event.title}
 														</Label>
 														<Description className="text-sm text-secondary">
-															{formatDate(event.start_date)} -{" "}
-															{formatDate(event.end_date)}
+															{formatDate(event.start_date, language)}
+															{" - "}
+															{formatDate(event.end_date, language)}
 														</Description>
 													</div>
 												</ListBox.Item>

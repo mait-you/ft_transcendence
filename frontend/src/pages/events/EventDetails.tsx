@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 
 import { Alert, Avatar, Chip } from "@/components/ui";
-import { useEventDetails } from "@/hooks";
+import { useEventDetails, useLanguage } from "@/hooks";
 import { formatDate } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
 
@@ -10,11 +10,12 @@ export const EventDetails = () => {
 	const { t } = useTranslation();
 	const { id } = useParams();
 	const { event, loading, error } = useEventDetails(id);
+	const { language } = useLanguage();
 
 	if (loading) {
 		return (
 			<section className="px-4 py-16 text-center">
-				<Alert variant="primary">{t("events.details.loading")}</Alert>
+				<Alert variant="primary">{t("EventDetails.loading")}</Alert>
 			</section>
 		);
 	}
@@ -23,8 +24,8 @@ export const EventDetails = () => {
 		return (
 			<section className="flex flex-1 items-center justify-center bg-surface px-4 py-16">
 				<div className="w-full max-w-md">
-					<Alert variant="danger" title={t("events.details.errorTitle")}>
-						{error ?? t("events.details.notFound")}
+					<Alert variant="danger" title={t("EventDetails.errorTitle")}>
+						{error ?? t("EventDetails.notFound")}
 					</Alert>
 				</div>
 			</section>
@@ -48,7 +49,8 @@ export const EventDetails = () => {
 					<div className="lg:col-span-2">
 						<div className="flex items-center gap-3">
 							<Chip variant="secondary">
-								{event.categories?.categorie_name ?? t("events.card.uncategorized")}
+								{event.categories?.categorie_name ??
+									t("EventDetails.uncategorized")}
 							</Chip>
 						</div>
 
@@ -57,38 +59,39 @@ export const EventDetails = () => {
 						</h1>
 
 						<p className="mt-6 leading-7 text-secondary">
-							{event.event_desc ?? t("events.details.noDescription")}
+							{event.event_desc ?? t("EventDetails.noDescription")}
 						</p>
 
 						<Alert variant="primary" className="mt-6">
-							{t("events.details.arrivalNotice")}
+							{t("EventDetails.arrivalNotice")}
 						</Alert>
 					</div>
 
 					<div className="grid justify-items-center items-center gap-6 rounded-lg border-thin border-default bg-surface-raised p-3 sm:grid-cols-3 lg:col-span-2">
 						<div>
-							<p className="text-sm text-secondary">{t("events.details.date")}</p>
+							<p className="text-sm text-secondary">{t("EventDetails.date")}</p>
 							<p className="mt-2 font-medium text-primary">
-								{formatDate(event.start_date)} - {formatDate(event.end_date)}
+								{formatDate(event.start_date, language)} -{" "}
+								{formatDate(event.end_date, language)}
 							</p>
 						</div>
 
 						<div>
-							<p className="text-sm text-secondary">{t("events.details.location")}</p>
+							<p className="text-sm text-secondary">{t("EventDetails.location")}</p>
 							<p className="mt-2 font-medium text-primary">
-								{event.event_location ?? t("events.card.locationNotProvided")}
+								{event.event_location ?? t("EventDetails.locationNotProvided")}
 							</p>
 						</div>
 
 						<div>
-							<p className="text-sm text-secondary">{t("events.details.price")}</p>
+							<p className="text-sm text-secondary">{t("EventDetails.price")}</p>
 							<p className="mt-2 font-medium text-primary">
 								{Number(event.price) === 0 ? (
 									<Chip color="success" variant="secondary" size="sm">
-										{t("events.card.free")}
+										{t("EventDetails.free")}
 									</Chip>
 								) : (
-									formatPrice(event.price)
+									formatPrice(event.price, language)
 								)}
 							</p>
 						</div>
@@ -96,7 +99,7 @@ export const EventDetails = () => {
 
 					<div className="flex gap-2 h-full flex-col items-center justify-center rounded-lg border-thin border-default bg-surface-raised p-8 text-center lg:col-start-3 lg:row-start-1 lg:row-span-2">
 						<p className="text-xs font-semibold uppercase tracking-widest text-secondary">
-							{t("events.details.organizer")}
+							{t("EventDetails.organizer")}
 						</p>
 
 						<Avatar
@@ -120,7 +123,7 @@ export const EventDetails = () => {
 							href={`mailto:${event.users.email}`}
 							className="w-full rounded-lg border-thin border-default px-4 py-2.5 text-center text-sm font-medium text-primary transition hover:opacity-70"
 						>
-							{t("events.details.contactOrganizer")}
+							{t("EventDetails.contactOrganizer")}
 						</a>
 					</div>
 				</div>
