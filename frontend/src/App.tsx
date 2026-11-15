@@ -1,7 +1,7 @@
 import { Route, Routes } from "react-router-dom";
-
 import { GuestRoute } from "@/components/auth/GuestRoute";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
+import { organizerLinks } from "@/components/layout/organizerNavConfig";
 import MainLayout from "@/components/layout/MainLayout";
 import { ROUTES } from "@/constants";
 import {
@@ -20,8 +20,8 @@ import {
 	Register,
 	Terms,
 } from "@/pages";
-
 import { AppProviders } from "./AppProviders";
+import DashboardLayout from "./components/layout/DashboardLayout";
 
 const App = () => {
 	return (
@@ -54,13 +54,33 @@ const App = () => {
 						}
 					/>
 					<Route
-						path={ROUTES.DASHBOARD}
 						element={
 							<ProtectedRoute allowedRoles={["ORGANIZER"]}>
-								<Dashboard />
+								<DashboardLayout links={organizerLinks} />
 							</ProtectedRoute>
 						}
-					/>
+					>
+						<Route path={ROUTES.DASHBOARD} element={<Dashboard />} />
+						<Route
+							path={ROUTES.DASHBOARD_MY_EVENTS}
+							element={
+								<h1
+									className="text-2xl
+						font-bold"
+								>
+									My Events List
+								</h1>
+							}
+						/>
+						<Route
+							path={ROUTES.DASHBOARD_CREATE_EVENT}
+							element={<h1 className="text-2xl font-bold">Create Event Page</h1>}
+						/>
+						<Route
+							path={ROUTES.DASHBOARD_MY_TICKETS}
+							element={<h1 className="text-2xl font-bold">Organizer Tickets Page</h1>}
+						/>
+					</Route>
 					<Route
 						path={ROUTES.ADMIN_DASHBOARD}
 						element={
