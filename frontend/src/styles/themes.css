@@ -19,18 +19,18 @@
 	--ds-text-on-bold: var(--color-neutral-0);
 	--ds-text-on-warning: var(--color-neutral-1000);
 
-	/* Surfaces */
-	--ds-surface-sunken: var(--color-neutral-50);
-	--ds-surface: var(--color-neutral-0);
+	/* Surfaces: sunken (100) · surface (50) · raised (0) · overlay (0) */
+	--ds-surface-sunken: var(--color-neutral-100);
+	--ds-surface: var(--color-neutral-50);
 	--ds-surface-hovered: var(--color-neutral-150);
 	--ds-surface-raised: var(--color-neutral-0);
-	--ds-surface-raised-hovered: var(--color-neutral-50);
+	--ds-surface-raised-hovered: var(--color-neutral-100);
 	--ds-surface-overlay: var(--color-neutral-0);
 
 	/* Backgrounds — neutral */
 	--ds-background-neutral: var(--color-neutral-150);
-	--ds-background-neutral-secondary-hovered: var(--color-neutral-50);
-	--ds-background-neutral-secondary-pressed: var(--color-neutral-200);
+	--ds-background-neutral-secondary-hovered: var(--color-neutral-200);
+	--ds-background-neutral-secondary-pressed: var(--color-neutral-150);
 	--ds-background-neutral-bold: var(--color-neutral-850);
 
 	/* Backgrounds — primary */
@@ -72,11 +72,11 @@
 		0 1px 2px color-mix(in srgb, var(--color-neutral-1000) 8%, transparent),
 		0 0 1px color-mix(in srgb, var(--color-neutral-1000) 14%, transparent);
 	--ds-shadow-overflow:
-		0 0 8px color-mix(in srgb, var(--color-neutral-1000) 10%, transparent),
+		0 0 12px color-mix(in srgb, var(--color-neutral-1000) 10%, transparent),
 		0 0 1px color-mix(in srgb, var(--color-neutral-1000) 16%, transparent);
 	--ds-shadow-overlay:
-		0 8px 24px -4px color-mix(in srgb, var(--color-neutral-1000) 16%, transparent),
-		0 0 1px color-mix(in srgb, var(--color-neutral-1000) 24%, transparent);
+		inset 0 0 0 1px color-mix(in srgb, var(--color-neutral-1000) 8%, transparent),
+		0 8px 24px -4px color-mix(in srgb, var(--color-neutral-1000) 16%, transparent);
 }
 
 /*
