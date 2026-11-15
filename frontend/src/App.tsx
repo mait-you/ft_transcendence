@@ -25,16 +25,16 @@ const Privacy = lazy(() => import("@/pages/legal/Privacy"));
 const NotFound = lazy(() => import("@/pages/errors/NotFound"));
 
 const PageLoadingFallback = () => (
-	<div className="flex flex-1 items-center justify-center p-8">
-		<Spinner size="lg" />
+	<div className="flex items-center justify-center min-h-screen">
+		<Spinner size="xl" />
 	</div>
 );
 
 const App = () => {
 	return (
 		<AppProviders>
-			<MainLayout>
-				<Suspense fallback={<PageLoadingFallback />}>
+			<Suspense fallback={<PageLoadingFallback />}>
+				<MainLayout>
 					<Routes>
 						<Route path={ROUTES.HOME} element={<Home />} />
 						<Route
@@ -100,8 +100,8 @@ const App = () => {
 						<Route path={ROUTES.PRIVACY} element={<Privacy />} />
 						<Route path={ROUTES.ERROR} element={<NotFound />} />
 					</Routes>
-				</Suspense>
-			</MainLayout>
+				</MainLayout>
+			</Suspense>
 		</AppProviders>
 	);
 };
