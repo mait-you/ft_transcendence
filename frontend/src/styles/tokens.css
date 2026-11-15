@@ -144,6 +144,7 @@
 	--container-page: 80rem; /* 1280px */
 
 	/* Stacking layers → z-dropdown … z-tooltip */
+	--z-index-content: 10;
 	--z-index-sticky: 100;
 	--z-index-dropdown: 200;
 	--z-index-blanket: 300;
