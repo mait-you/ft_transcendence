@@ -5,7 +5,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 import logo from "@/assets/logo.svg";
 import { EventSearchModal } from "@/components/events/EventSearchModal";
-import { PreferenceControls } from "@/components/settings/PreferenceControls";
+import { PreferenceControls } from "@/components/settings";
 import { Button, Tabs } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useAuth } from "@/hooks";

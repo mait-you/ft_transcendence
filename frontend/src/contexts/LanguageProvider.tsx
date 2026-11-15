@@ -29,7 +29,6 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
 	);
 
 	useEffect(() => {
-		updateDocumentLanguage(language);
 		void i18n.changeLanguage(language);
 	}, [language]);
 

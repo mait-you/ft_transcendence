@@ -23,9 +23,5 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
 		document.documentElement.dataset.theme = resolvedTheme;
 	}, [resolvedTheme]);
 
-	return (
-		<ThemeContext.Provider value={{ theme, resolvedTheme, setTheme }}>
-			{children}
-		</ThemeContext.Provider>
-	);
+	return <ThemeContext.Provider value={{ theme, setTheme }}>{children}</ThemeContext.Provider>;
 };

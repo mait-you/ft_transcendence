@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { LuLogOut, LuPlus } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
 
-import { PreferenceControls } from "@/components/settings/PreferenceControls";
+import { PreferenceControls } from "@/components/settings";
 import { Avatar, Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useAuth } from "@/hooks";
