@@ -1,6 +1,12 @@
 import type { ReactNode } from "react";
 import Sidebar from "@/components/layout/Sidebar";
 import { Outlet } from "react-router-dom";
+import { Drawer, Separator, useOverlayState } from "@heroui/react";
+import { Button, Avatar } from "@/components/ui";
+import { LuMenu, LuArrowLeft, LuArrowRight } from "react-icons/lu";
+import { NavLink, Link } from "react-router-dom";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { useTranslation } from "react-i18next";
 
 export interface NavItem {
 	to: string;
@@ -13,10 +19,114 @@ interface DashboardLayoutProps {
 }
 
 const DashboardLayout = ({ links }: DashboardLayoutProps) => {
+	const { user } = useAuth();
+	const { i18n } = useTranslation();
+	const isRtl = i18n.dir() === "rtl";
+	const state = useOverlayState();
 	return (
 		<div className="flex flex-1">
 			<Sidebar links={links} />
 			<div className="flex-1 bg-surface-sunken p-6 md:p-8">
+				<Drawer state={state}>
+					<Button variant="tertiary" size="sm" className="mb-4 flex md:hidden">
+						<LuMenu size={20} aria-hidden />
+						Organizer menu
+					</Button>
+					<Drawer.Backdrop variant="blur">
+						<Drawer.Content
+							placement={isRtl ? "right" : "left"}
+							className="w-72 max-w-[80vw]"
+						>
+							<Drawer.Dialog className="flex flex-col bg-surface p-3 pb-0">
+								<Drawer.Header className="pb-3">
+									<Drawer.Heading className="flex items-center gap-3 p-3">
+										<Avatar
+											src={
+												user?.avatar_url ||
+												`https://ui-avatars.com/api/?name=${encodeURIComponent(user?.display_name ?? "User")}`
+											}
+											name={user?.display_name}
+											size="md"
+											className="rounded-md"
+										/>
+										<div className="flex flex-col min-w-0">
+											<span
+												className="uppercase text-[10px] font-semibold tracking-wider
+											text-secondary leading-none"
+											>
+												Workspace
+											</span>
+											<span
+												className="text-sm font-semibold text-default capitalize
+											truncate mt-1"
+											>
+												{user?.user_role?.toLowerCase() ?? "Guest"}
+											</span>
+										</div>
+									</Drawer.Heading>
+								</Drawer.Header>
+								<Separator />
+								<Drawer.Body className="flex-1 py-3">
+									<nav className="mt-3">
+										<ul className="flex flex-col gap-1">
+											{links.map((link) => (
+												<li key={link.to}>
+													<NavLink
+														to={link.to}
+														className={({ isActive }) =>
+															isActive
+																? `flex items-center gap-3 rounded-lg px-3
+														py-2 text-sm font-medium text-primary bg-primary-secondary
+														transition-colors`
+																: `flex items-center gap-3 rounded-lg px-3
+														py-2 text-sm font-medium text-secondary
+														hover:bg-surface-hovered hover:text-default
+														transition-colors`
+														}
+														end
+														onClick={() =>
+															setTimeout(() => state.close(), 300)
+														}
+													>
+														{({ isActive }) => (
+															<>
+																<span
+																	className={`flex items-center justify-center rounded-md p-1.5
+															transition-colors ${isActive ? "bg-primary text-white shadow-xs" : "text-secondary"}`}
+																>
+																	{link.icon}
+																</span>
+																<span
+																	className={`font-medium text-sm ${isActive ? "text-primary" : ""}`}
+																>
+																	{link.label}
+																</span>
+															</>
+														)}
+													</NavLink>
+												</li>
+											))}
+										</ul>
+									</nav>
+								</Drawer.Body>
+								<Separator />
+								<Drawer.Footer>
+									<Link
+										to="/"
+										className="flex items-center justify-start text-secondary w-full gap-2 text-sm py-4"
+									>
+										{isRtl ? (
+											<LuArrowRight size={16} aria-hidden />
+										) : (
+											<LuArrowLeft size={16} aria-hidden />
+										)}
+										<span>Back to Eventra</span>
+									</Link>
+								</Drawer.Footer>
+							</Drawer.Dialog>
+						</Drawer.Content>
+					</Drawer.Backdrop>
+				</Drawer>
 				<Outlet />
 			</div>
 		</div>

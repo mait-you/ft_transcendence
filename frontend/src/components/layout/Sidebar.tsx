@@ -17,7 +17,9 @@ const Sidebar = ({ links }: SidebarProps) => {
 	};
 	return (
 		<aside
-			className={`transition-[width] duration-200 overflow-x-hidden ${isCollapsed ? "w-20" : "w-64"} flex flex-col border-e border-default bg-surface p-4 sticky top-16 self-start h-[calc(100vh-8rem)] md:min-h-[calc(100vh-4rem)]`}
+			className={`hidden md:flex md:flex-col transition-[width] duration-200 overflow-x-hidden ${
+				isCollapsed ? "w-20" : "w-64"
+			} border-e border-default bg-surface p-4 pb-0 sticky top-16 self-start h-[calc(100vh-4rem)]`}
 		>
 			<Tooltip isDisabled={!isCollapsed} delay={0}>
 				<Tooltip.Trigger className="w-full block">
@@ -45,7 +47,7 @@ const Sidebar = ({ links }: SidebarProps) => {
 				</Tooltip.Trigger>
 				<Tooltip.Content
 					offset={20}
-					className="bg-neutral-bold text-white text-xs rounded-lg px-2.5 py-1.5"
+					className="bg-neutral-bold text-white text-xs rounded-lg px-2.5 py-1"
 					placement="end"
 				>
 					<p>Expand Sidebar</p>
@@ -122,7 +124,7 @@ const Sidebar = ({ links }: SidebarProps) => {
 								</Tooltip.Trigger>
 								<Tooltip.Content
 									offset={20}
-									className="bg-neutral-bold text-white text-xs rounded-lg px-2.5 py-1.5"
+									className="bg-neutral-bold text-white text-xs rounded-lg px-2.5 py-1"
 									placement="end"
 								>
 									<p>{link.label}</p>
@@ -132,30 +134,26 @@ const Sidebar = ({ links }: SidebarProps) => {
 					))}
 				</ul>
 			</nav>
-			<div className="mt-auto pt-4">
+			<div className="mt-auto">
+				<Separator />
 				<Tooltip isDisabled={!isCollapsed} delay={0}>
 					<Tooltip.Trigger className="w-full block">
-						<Link to="/">
-							<Button
-								variant="ghost-soft"
-								size="sm"
-								className={`text-secondary w-full ${
-									isCollapsed ? "justify-center gap-0" : "justify-start gap-2"
-								}`}
+						<Link
+							to="/"
+							className={`flex items-center text-sm py-4 text-secondary w-full ${isCollapsed ? "justify-center gap-0" : "justify-start gap-2"}`}
+						>
+							<LuArrowLeft size={16} aria-hidden />
+							<span
+								className={`overflow-hidden whitespace-nowrap transition-all
+							duration-200 ${isCollapsed ? "max-w-0 opacity-0" : "max-w-40 opacity-100"}`}
 							>
-								<LuArrowLeft size={16} aria-hidden className="shrink-0" />
-								<span
-									className={`overflow-hidden whitespace-nowrap transition-all
-								duration-200 ${isCollapsed ? "max-w-0 opacity-0" : "max-w-40 opacity-100"}`}
-								>
-									Back to Eventra
-								</span>
-							</Button>
+								Back to Eventra
+							</span>
 						</Link>
 					</Tooltip.Trigger>
 					<Tooltip.Content
 						offset={20}
-						className="bg-neutral-bold text-white text-xs rounded-lg px-2.5 py-1.5"
+						className="bg-neutral-bold text-white text-xs rounded-lg px-2.5 py-1"
 						placement="end"
 					>
 						<p>Back to Eventra</p>
