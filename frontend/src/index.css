@@ -1,208 +1,25 @@
+/*
+   DESIGN SYSTEM FOUNDATION
+   -----------------------------------------------------------------------------
+   Architecture :
+     Primitive tokens  →  raw values ("what it is")
+     Semantic tokens   →  purpose ("what it does")
+     Utilities         →  Tailwind classes over semantics
+*/
+
+/*
+    TAILWIND IMPORTS & CONFIGURATION
+*/
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
+@import "@heroui/styles";
 @plugin "tailwind-scrollbar-hide";
 
-@theme {
-	/* == Primitive tokens (primitive tokens = what the value is)== */
-	/* Neutral */
-	--color-neutral-900: #0f172a;
-	--color-neutral-800: #192334;
-	--color-neutral-700: #334155;
-	--color-neutral-600: #475569;
-	--color-neutral-500: #64748b;
-	--color-neutral-400: #94a3b8;
-	--color-neutral-300: #cbd5e1;
-	--color-neutral-200: #e2e8f0;
-	--color-neutral-100: #edf0f4;
-	--color-neutral-050: #fcfcfc;
-	--color-neutral-000: #ffffff;
-
-	/* Primary */
-	--color-primary-900: #272a72;
-	--color-primary-800: #353a9a;
-	--color-primary-700: #464bc2;
-	--color-primary-600: #555ad8;
-	--color-primary-500: #5e63ee;
-	--color-primary-400: #8589f2;
-	--color-primary-300: #a9acf6;
-	--color-primary-200: #c7c9f9;
-	--color-primary-100: #dedffc;
-	--color-primary-050: #f5f5ff;
-
-	/* Secondary */
-	--color-secondary-900: #16387b;
-	--color-secondary-800: #1c489e;
-	--color-secondary-700: #2257be;
-	--color-secondary-600: #2763d8;
-	--color-secondary-500: #2c71f6;
-	--color-secondary-400: #6496f8;
-	--color-secondary-300: #95b7fa;
-	--color-secondary-200: #bbd1fc;
-	--color-secondary-100: #d9e5fd;
-	--color-secondary-050: #f5f8ff;
-
-	/* Status: Warning (Yellow) */
-	--color-warning-900: #805f0c;
-	--color-warning-700: #b3860e;
-	--color-warning-500: #ffbe18;
-	--color-warning-100: #fdf0c7;
-	--color-warning-050: #fdfaf3;
-
-	/* Status: Success (Green) */
-	--color-success-900: #0c5b18;
-	--color-success-700: #128a26;
-	--color-success-500: #17b530;
-	--color-success-100: #d7f2dc;
-	--color-success-050: #f1f9f4;
-
-	/* Status: Danger / Error (Red) */
-	--color-danger-900: #7c1e1e;
-	--color-danger-700: #c62d2d;
-	--color-danger-500: #f73b3b;
-	--color-danger-100: #fbd6d6;
-	--color-danger-050: #fcf6f8;
-
-	/* == Semantic tokens (semantic tokens = what the value does) == */
-	/* ============================================================
-		BACKGROUND TOKENS
-	============================================================ */
-
-	/* Neutral & base surfaces */
-	--color-bg-default: var(--color-neutral-000); /* → bg-bg-default */
-	--color-bg-secondary: var(--color-neutral-050); /* → bg-bg-secondary */
-	--color-bg-tertiary: var(--color-neutral-100); /* → bg-bg-tertiary */
-	--color-bg-disabled: var(--color-neutral-300); /* → bg-bg-disabled */
-
-	/* Primary brand */
-	--color-bg-primary: var(--color-primary-500); /* → bg-bg-primary */
-	--color-bg-primary-hover: var(--color-primary-600); /* → bg-bg-primary-hover */
-	--color-bg-primary-disable: var(--color-primary-200); /* → bg-bg-primary-disable */
-	--color-bg-primary-subdued: var(--color-primary-050); /* → bg-bg-primary-subdued */
-
-	/* Success */
-	--color-bg-success: var(--color-success-500); /* → bg-bg-success */
-	--color-bg-success-subdued: var(--color-success-100); /* → bg-bg-success-subdued */
-	--color-bg-success-subdued-plus: var(--color-success-050); /* → bg-bg-success-subdued-plus */
-
-	/* Warning */
-	--color-bg-warning: var(--color-warning-500); /* → bg-bg-warning */
-	--color-bg-warning-subdued: var(--color-warning-100); /* → bg-bg-warning-subdued */
-	--color-bg-warning-subdued-plus: var(--color-warning-050); /* → bg-bg-warning-subdued-plus */
-
-	/* Error / Danger */
-	--color-bg-error: var(--color-danger-500); /* → bg-bg-error */
-	--color-bg-error-subdued: var(--color-danger-100); /* → bg-bg-error-subdued */
-	--color-bg-error-subdued-plus: var(--color-danger-050); /* → bg-bg-error-subdued-plus */
-
-	/* ============================================================
-		TEXT TOKENS
-	============================================================ */
-
-	--color-text-default: var(--color-neutral-900); /* → text-text-default */
-	--color-text-secondary: var(--color-neutral-600); /* → text-text-secondary */
-	--color-text-tertiary: var(--color-neutral-500); /* → text-text-tertiary */
-	--color-text-disabled: var(--color-neutral-400); /* → text-text-disabled */
-
-	--color-text-primary: var(--color-primary-600); /* → text-text-primary */
-	--color-text-on-primary: var(--color-neutral-000); /* → text-text-on-primary */
-
-	--color-text-success: var(--color-success-900); /* → text-text-success */
-	--color-text-warning: var(--color-warning-900); /* → text-text-warning */
-	--color-text-error: var(--color-danger-900); /* → text-text-error */
-
-	/* ============================================================
-		ICON TOKENS
-	============================================================ */
-
-	--color-icon-default: var(--color-neutral-700); /* → text-icon-default */
-	--color-icon-secondary: var(--color-neutral-500); /* → text-icon-secondary */
-	--color-icon-tertiary: var(--color-neutral-000); /* → text-icon-tertiary */
-	--color-icon-disabled: var(--color-neutral-300); /* → text-icon-disabled */
-
-	--color-icon-primary: var(--color-primary-500); /* → text-icon-primary */
-	--color-icon-on-primary: var(--color-neutral-000); /* → text-icon-on-primary */
-
-	--color-icon-success: var(--color-success-700); /* → text-icon-success */
-	--color-icon-warning: var(--color-warning-700); /* → text-icon-warning */
-	--color-icon-error: var(--color-danger-700); /* → text-icon-error */
-
-	/* Icon sizing */
-	--size-icon-xs: 0.75rem; /* 12px → size-icon-xs */
-	--size-icon-sm: 1rem; /* 16px → size-icon-sm */
-	--size-icon-md: 1.25rem; /* 20px → size-icon-md */
-	--size-icon-lg: 1.5rem; /* 24px → size-icon-lg */
-	--size-icon-xl: 2rem; /* 32px → size-icon-xl */
-
-	/* Not a Tailwind class — there is no utility for SVG stroke
-	   width. Read it as a CSS variable instead, e.g. in a React
-	   icon component: strokeWidth={"var(--icon-stroke-width)"} */
-	--icon-stroke-width: 1.75;
-
-	/* ============================================================
-		BORDER TOKENS
-	============================================================ */
-
-	--color-border-default: var(--color-neutral-200); /* → border-border-default */
-	--color-border-secondary: var(--color-neutral-300); /* → border-border-secondary */
-	--color-border-tertiary: var(--color-neutral-100); /* → border-border-tertiary */
-	--color-border-disabled: var(--color-neutral-200); /* → border-border-disabled */
-
-	--color-border-primary: var(--color-primary-500); /* → border-border-primary */
-	--color-border-primary-hover: var(--color-primary-600); /* → border-border-primary-hover */
-
-	--color-border-success: var(--color-success-500); /* → border-border-success */
-	--color-border-warning: var(--color-warning-500); /* → border-border-warning */
-	--color-border-error: var(--color-danger-500); /* → border-border-error */
-
-	/* Border width */
-	--border-width-thin: 1px; /* → border-thin */
-	--border-width-regular: 1.5px; /* → border-regular */
-	--border-width-thick: 2px; /* → border-thick */
-
-	/* Radius */
-	--radius-sm: 0.25rem; /* 4px  → rounded-sm */
-	--radius-md: 0.5rem; /* 8px  → rounded-md */
-	--radius-lg: 0.75rem; /* 12px → rounded-lg */
-	--radius-xl: 1rem; /* 16px → rounded-xl */
-	--radius-full: 9999px; /* → rounded-full */
-
-	/* ============================================================
-		TYPOGRAPHY
-	============================================================ */
-
-	/* Font family */
-	--font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif; /* → font-sans */
-	--font-display: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif; /* → font-display */
-	--font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace; /* → font-mono */
-
-	/* Font size + line-height */
-	--text-xs: 0.75rem; /* → text-xs */
-	--text-xs--line-height: 1rem;
-	--text-sm: 0.875rem; /* → text-sm */
-	--text-sm--line-height: 1.25rem;
-	--text-base: 1rem; /* → text-base */
-	--text-base--line-height: 1.5rem;
-	--text-md: 1.125rem; /* → text-md */
-	--text-md--line-height: 1.75rem;
-	--text-lg: 1.25rem; /* → text-lg */
-	--text-lg--line-height: 1.75rem;
-	--text-xl: 1.5rem; /* → text-xl */
-	--text-xl--line-height: 2rem;
-	--text-2xl: 1.875rem; /* → text-2xl */
-	--text-2xl--line-height: 2.25rem;
-	--text-3xl: 2.25rem; /* → text-3xl */
-	--text-3xl--line-height: 2.5rem;
-	--text-4xl: 3rem; /* → text-4xl */
-	--text-4xl--line-height: 3.25rem;
-
-	/* Font weight */
-	--font-weight-regular: 400; /* → font-normal */
-	--font-weight-medium: 500; /* → font-medium */
-	--font-weight-semibold: 600; /* → font-semibold */
-	--font-weight-bold: 700; /* → font-bold */
-
-	/* Letter spacing */
-	--tracking-tight: -0.02em; /* → tracking-tight */
-	--tracking-normal: 0em; /* → tracking-normal */
-	--tracking-wide: 0.02em; /* → tracking-wide */
-}
+/*
+    DESIGN SYSTEM MODULES
+*/
+@import "./styles/tokens.css";
+@import "./styles/themes.css";
+@import "./styles/utilities.css";
+@import "./styles/heroui.css";
+@import "./styles/base.css";

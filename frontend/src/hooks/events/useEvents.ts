@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
-import { fetchEvents } from "@/services/eventService";
 import { isAxiosError } from "axios";
-import type { Event, ApiErrorResponse } from "@/types";
+
+import i18n from "@/i18n";
+import { fetchEvents } from "@/services/eventService";
+import type { ApiErrorResponse, Event } from "@/types";
 
 export const useEvents = () => {
 	const [events, setEvents] = useState<Event[]>([]);
@@ -17,7 +19,7 @@ export const useEvents = () => {
 				if (active) setEvents(data);
 			} catch (error) {
 				if (!active) return;
-				let message = "Failed to load events.";
+				let message = i18n.t("UseEvents.error");
 				if (isAxiosError<ApiErrorResponse>(error)) {
 					message = error.response?.data?.message ?? message;
 				}

@@ -1,16 +1,18 @@
-import { Field, Input, Button, Alert } from "@/components/ui";
-import { Link } from "react-router-dom";
-import { ROUTES } from "@/constants";
-import { FcGoogle } from "react-icons/fc";
-import { LuEyeOff, LuEye } from "react-icons/lu";
 import { useState } from "react";
+import { FieldError, Form, Input, InputGroup, Label, TextField } from "@heroui/react";
 import axios from "axios";
-import { useAuth } from "@/hooks";
-import { useNavigate } from "react-router-dom";
-import { registerSchema } from "@/validations/authValidation";
+import { FcGoogle } from "react-icons/fc";
+import { useTranslation } from "react-i18next";
+import { LuEye, LuEyeOff } from "react-icons/lu";
+import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
-import { registerUser, loginUser, getMe } from "@/services/authService";
+
+import { Alert, Button } from "@/components/ui";
+import { ROUTES } from "@/constants";
+import { useAuth } from "@/hooks";
 import { setApiToken } from "@/services/api";
+import { getMe, loginUser, registerUser } from "@/services/authService";
+import { getRegisterSchema } from "@/validations/authValidation";
 
 type FieldErrors = {
 	name?: string;
@@ -20,6 +22,7 @@ type FieldErrors = {
 };
 
 export const Register = () => {
+	const { t } = useTranslation();
 	const [showPassword, setShowPassword] = useState(false);
 	const [displayName, setDisplayName] = useState("");
 	const [email, setEmail] = useState("");
@@ -32,12 +35,12 @@ export const Register = () => {
 	const navigate = useNavigate();
 	const { login } = useAuth();
 
-	const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+	const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
 		e.preventDefault();
 		setLoading(true);
 		setError(null);
 		setfieldErrors({});
-		const validationRes = registerSchema.safeParse({
+		const validationRes = getRegisterSchema(t).safeParse({
 			displayName,
 			email,
 			password,
@@ -62,12 +65,9 @@ export const Register = () => {
 			});
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
-				setError(
-					err.response?.data.message ||
-						"Failed to create account. Please check your connection.",
-				);
+				setError(err.response?.data.message || t("Register.networkError"));
 			} else {
-				setError("Failed to create account. Please try again.");
+				setError(t("Register.defaultError"));
 			}
 			setLoading(false);
 			return;
@@ -94,102 +94,123 @@ export const Register = () => {
 	};
 
 	return (
-		<div className="max-w-md w-full mx-auto my-12 p-8 bg-bg-default border border-border-default rounded-2xl shadow-sm">
+		<div className="max-w-md w-full mx-auto my-12 p-8 bg-surface-raised border border-default rounded-2xl shadow-raised">
 			<div className="mb-6">
-				<span className="text-xs uppercase tracking-wider font-semibold text-text-primary">
-					Join Eventra
+				<span className="text-xs uppercase tracking-wider font-semibold text-primary">
+					{t("Register.badge")}
 				</span>
-				<h1 className="font-display text-2xl font-bold text-text-default mt-1">
-					Create your account
+				<h1 className="font-display text-2xl font-bold text-default mt-1">
+					{t("Register.title")}
 				</h1>
-				<p className="text-sm text-text-secondary mt-1">
-					Join Eventra and make every experience count.
-				</p>
+				<p className="text-sm text-secondary mt-1">{t("Register.description")}</p>
 			</div>
 
-			<form noValidate className="space-y-4" onSubmit={handleSubmit}>
+			<Form validationBehavior="aria" className="space-y-4" onSubmit={handleSubmit}>
 				{error && (
-					<Alert variant="error" title="Sign-up Failed">
+					<Alert variant="danger" title={t("Register.failedTitle")}>
 						{error}
 					</Alert>
 				)}
 
-				{/* Name */}
-				<Field label="Name" error={fieldErrors.name} required>
+				<TextField isInvalid={!!fieldErrors.name} isRequired>
+					<Label className="text-sm font-medium text-default">
+						{t("Register.nameLabel")}
+					</Label>
 					<Input
 						name="displayName"
 						type="text"
 						autoComplete="name"
-						placeholder="Your name"
+						placeholder={t("Register.namePlaceholder")}
 						value={displayName}
 						onChange={(e) => {
 							setDisplayName(e.target.value);
 						}}
+						className="border border-default"
 					/>
-				</Field>
+					<FieldError>{fieldErrors.name}</FieldError>
+				</TextField>
 
-				{/* email */}
-				<Field label="Email Address" error={fieldErrors.email} required>
+				<TextField isInvalid={!!fieldErrors.email} isRequired>
+					<Label className="text-sm font-medium text-default">
+						{t("Register.emailLabel")}
+					</Label>
 					<Input
 						name="email"
 						type="email"
 						autoComplete="email"
-						placeholder="you@example.com"
+						placeholder={t("Register.emailPlaceholder")}
 						value={email}
 						onChange={(e) => {
 							setEmail(e.target.value);
 						}}
+						className="border border-default"
 					/>
-				</Field>
+					<FieldError>{fieldErrors.email}</FieldError>
+				</TextField>
 
-				{/* password */}
-				<Field label="Password" error={fieldErrors.password} required>
-					<Input
-						name="password"
-						rightIcon={
-							<button
-								type="button"
+				<TextField isInvalid={!!fieldErrors.password} isRequired>
+					<Label className="text-sm font-medium text-default">
+						{t("Register.passwordLabel")}
+					</Label>
+					<InputGroup className="border border-default">
+						<InputGroup.Input
+							name="password"
+							type={showPassword ? "text" : "password"}
+							autoComplete="new-password"
+							placeholder={t("Register.passwordPlaceholder")}
+							value={password}
+							onChange={(e) => {
+								setPassword(e.target.value);
+							}}
+						/>
+						<InputGroup.Suffix>
+							<Button
+								variant="ghost"
+								size="sm"
+								isIconOnly
 								onClick={() => setShowPassword(!showPassword)}
-								className="text-md text-text-secondary hover:text-text-primary cursor-pointer"
-								aria-label={showPassword ? "Hide password" : "Show password"}
+								aria-label={
+									showPassword
+										? t("Register.hidePassword")
+										: t("Register.showPassword")
+								}
+								className="ml-30"
 							>
 								{showPassword ? <LuEyeOff /> : <LuEye />}
-							</button>
-						}
-						type={showPassword ? "text" : "password"}
-						autoComplete="new-password"
-						placeholder="At least 6 characters"
-						value={password}
-						onChange={(e) => {
-							setPassword(e.target.value);
-						}}
-					/>
-				</Field>
+							</Button>
+						</InputGroup.Suffix>
+					</InputGroup>
+					<FieldError>{fieldErrors.password}</FieldError>
+				</TextField>
 
-				{/* Confirm password */}
-				<Field label="Confirm password" error={fieldErrors.confirmPassword} required>
+				<TextField isInvalid={!!fieldErrors.confirmPassword} isRequired>
+					<Label className="text-sm font-medium text-default">
+						{t("Register.confirmPasswordLabel")}
+					</Label>
 					<Input
 						name="confirmPassword"
 						type="password"
 						autoComplete="new-password"
-						placeholder="Repeat your password"
+						placeholder={t("Register.confirmPasswordPlaceholder")}
 						value={confirmPassword}
 						onChange={(e) => {
 							setConfirmPassword(e.target.value);
 						}}
+						className="border border-default"
 					/>
-				</Field>
+					<FieldError>{fieldErrors.confirmPassword}</FieldError>
+				</TextField>
 
-				<Button type="submit" loading={loading} className="w-full">
-					{loading ? "Create Account..." : "Create Account"}
+				<Button type="submit" isPending={loading} className="w-full">
+					{loading ? t("Register.submitting") : t("Register.submit")}
 				</Button>
-			</form>
+			</Form>
 
 			<div className="mt-6 flex flex-col gap-4">
 				<div className="relative flex items-center justify-center">
-					<span className="absolute w-full border-t border-border-default"></span>
-					<span className="relative bg-bg-default px-3 text-xs uppercase tracking-wider text-text-secondary">
-						or continue with
+					<span className="absolute w-full border-t border-default"></span>
+					<span className="relative bg-surface-raised px-3 text-xs uppercase tracking-wider text-secondary">
+						{t("Register.orContinueWith")}
 					</span>
 				</div>
 
@@ -198,29 +219,31 @@ export const Register = () => {
 					variant="outline"
 					className="w-full"
 					onClick={handleGoogleLogin}
-					leftIcon={<FcGoogle size={20} />}
 				>
-					Continue with Google
+					<FcGoogle size={20} />
+					{t("Register.continueWithGoogle")}
 				</Button>
-				<p className="text-xs text-center text-text-secondary">
-					By creating an account, you agree to{" "}
-					<Link to={ROUTES.TERMS} className="underline hover:text-text-primary">
-						Terms
+				<p className="text-xs text-center text-secondary">
+					{t("Register.termsAgreement")}{" "}
+					<Link to={ROUTES.TERMS} className="underline hover:text-primary">
+						{t("Register.termsLink")}
 					</Link>{" "}
-					and{" "}
-					<Link to={ROUTES.PRIVACY} className="underline hover:text-text-primary">
-						Privacy Policy
+					{t("Register.and")}{" "}
+					<Link to={ROUTES.PRIVACY} className="underline hover:text-primary">
+						{t("Register.privacyLink")}
 					</Link>
 					.
 				</p>
 			</div>
 
-			<p className="mt-6 text-center text-sm text-text-secondary">
-				Already have an account?{" "}
-				<Link to={ROUTES.LOGIN} className="font-medium text-text-primary hover:underline">
-					Log in
+			<p className="mt-6 text-center text-sm text-secondary">
+				{t("Register.alreadyHaveAccount")}{" "}
+				<Link to={ROUTES.LOGIN} className="font-medium text-primary hover:underline">
+					{t("Register.loginLink")}
 				</Link>
 			</p>
 		</div>
 	);
 };
+
+export default Register;

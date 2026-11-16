@@ -1,36 +1,39 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-
-import { ROUTES } from "@/constants";
-
-import MainLayout from "@/components/layout/MainLayout";
-
-import { AuthProvider } from "@/contexts/AuthProvider";
-
-import {
-	Home,
-	Profile,
-	MyTickets,
-	BecomeOrganizer,
-	AdminDashboard,
-	Dashboard,
-	EventDetails,
-	DesignSystemPreview,
-	NotFound,
-	Login,
-	Register,
-	OAuthCallback,
-	Terms,
-	Privacy,
-} from "@/pages";
-
-import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
+import { lazy, Suspense } from "react";
+import { Spinner } from "@heroui/react";
+import { Route, Routes } from "react-router-dom";
 
 import { GuestRoute } from "@/components/auth/GuestRoute";
+import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
+import MainLayout from "@/components/layout/MainLayout";
+import { ROUTES } from "@/constants";
+
+import { AppProviders } from "./AppProviders";
+
+const Home = lazy(() => import("@/pages/Home"));
+const Profile = lazy(() => import("@/pages/user/Profile"));
+const MyTickets = lazy(() => import("@/pages/user/MyTickets"));
+const BecomeOrganizer = lazy(() => import("@/pages/user/BecomeOrganizer"));
+const Dashboard = lazy(() => import("@/pages/organizer/Dashboard"));
+const AdminDashboard = lazy(() => import("@/pages/admin/AdminDashboard"));
+const EventDetails = lazy(() => import("@/pages/events/EventDetails"));
+const DesignSystemPreview = lazy(() => import("@/pages/internal-tools/DesignSystemPreview"));
+const Login = lazy(() => import("@/pages/auth/Login"));
+const Register = lazy(() => import("@/pages/auth/Register"));
+const OAuthCallback = lazy(() => import("@/pages/auth/OAuthCallback"));
+const Terms = lazy(() => import("@/pages/legal/Terms"));
+const Privacy = lazy(() => import("@/pages/legal/Privacy"));
+const NotFound = lazy(() => import("@/pages/errors/NotFound"));
+
+const PageLoadingFallback = () => (
+	<div className="flex items-center justify-center min-h-screen">
+		<Spinner size="xl" />
+	</div>
+);
 
 const App = () => {
 	return (
-		<BrowserRouter>
-			<AuthProvider>
+		<AppProviders>
+			<Suspense fallback={<PageLoadingFallback />}>
 				<MainLayout>
 					<Routes>
 						<Route path={ROUTES.HOME} element={<Home />} />
@@ -61,7 +64,7 @@ const App = () => {
 						<Route
 							path={ROUTES.DASHBOARD}
 							element={
-								<ProtectedRoute allowedRoles={["organizer"]}>
+								<ProtectedRoute allowedRoles={["ORGANIZER"]}>
 									<Dashboard />
 								</ProtectedRoute>
 							}
@@ -69,7 +72,7 @@ const App = () => {
 						<Route
 							path={ROUTES.ADMIN_DASHBOARD}
 							element={
-								<ProtectedRoute allowedRoles={["admin"]}>
+								<ProtectedRoute allowedRoles={["ADMIN"]}>
 									<AdminDashboard />
 								</ProtectedRoute>
 							}
@@ -98,8 +101,8 @@ const App = () => {
 						<Route path={ROUTES.ERROR} element={<NotFound />} />
 					</Routes>
 				</MainLayout>
-			</AuthProvider>
-		</BrowserRouter>
+			</Suspense>
+		</AppProviders>
 	);
 };
 

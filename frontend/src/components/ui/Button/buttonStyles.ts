@@ -1,41 +1,39 @@
-const baseClasses =
-	"relative inline-flex items-center justify-center rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-primary disabled:cursor-not-allowed";
+import { buttonVariants, tv, type VariantProps } from "@heroui/styles";
 
-const sizes = {
-	sm: "h-8 px-2 text-sm",
-	md: "h-10 px-3 text-base",
-	lg: "h-12 px-6 text-lg",
-};
+const { size, variant } = buttonVariants.variants;
 
-const iconOnlySizes = {
-	sm: "size-6",
-	md: "size-8",
-	lg: "size-12",
-};
+export const buttonStyles = tv({
+	defaultVariants: {
+		size: "md",
+		radius: "lg",
+		variant: "primary",
+	},
 
-const variants = {
-	primary:
-		"bg-bg-primary text-text-on-primary hover:bg-bg-primary-hover active:opacity-90 disabled:bg-bg-primary-disable disabled:text-text-disabled disabled:hover:bg-bg-primary-disable",
+	base: `${buttonVariants.base} disabled:pointer-events-auto data-pending:pointer-events-auto data-pending:cursor-wait`,
 
-	secondary:
-		"text-text-secondary hover:bg-bg-tertiary active:opacity-90 disabled:bg-bg-disabled disabled:text-text-disabled disabled:border-border-disabled disabled:hover:bg-bg-disabled",
+	variants: {
+		size: {
+			sm: `${size.sm} text-sm`,
+			md: `${size.md} text-md`,
+			lg: `${size.lg} text-lg font-semibold`,
+		},
+		radius: {
+			sm: "rounded-sm",
+			md: "rounded-md",
+			lg: "rounded-lg",
+			full: "rounded-full",
+		},
+		variant: {
+			primary: variant.primary,
+			secondary: variant.secondary,
+			tertiary: `${variant.tertiary} text-default`,
+			outline: `${variant.outline} border border-primary`,
+			ghost: `${variant.ghost} data-[hovered]:bg-transparent`,
+			"ghost-soft": `${variant.ghost}`,
+			danger: variant.danger,
+			"danger-soft": variant["danger-soft"],
+		},
+	},
+});
 
-	outline:
-		"border-thin border-border-primary text-text-primary hover:bg-bg-primary-subdued active:opacity-90 disabled:bg-transparent disabled:border-border-disabled disabled:text-text-disabled disabled:hover:bg-transparent",
-
-	danger: "bg-bg-error text-text-on-primary hover:opacity-90 active:opacity-80 disabled:bg-bg-disabled disabled:text-text-disabled disabled:hover:bg-bg-disabled",
-
-	link: "text-text-primary hover:underline active:opacity-80 disabled:no-underline disabled:text-text-disabled",
-};
-
-// Standardize with other components that use "error" for danger variant
-const buttonVariant = {
-	...variants,
-	error: variants.danger,
-};
-
-type ButtonSize = keyof typeof sizes;
-type ButtonVariant = keyof typeof buttonVariant;
-
-export type { ButtonSize, ButtonVariant };
-export { baseClasses, sizes, iconOnlySizes, buttonVariant as variants };
+export type ButtonStyleProps = VariantProps<typeof buttonStyles>;

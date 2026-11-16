@@ -1,5 +1,6 @@
+import type { ApiSuccessResponse, Event } from "@/types";
+
 import api from "./api";
-import type { Event, ApiSuccessResponse } from "@/types";
 
 type EventResponse = ApiSuccessResponse<Event>;
 

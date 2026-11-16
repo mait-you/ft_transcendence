@@ -1,31 +1,35 @@
-import { Field, Input, Button, Alert } from "@/components/ui";
-import { Link } from "react-router-dom";
-import { ROUTES } from "@/constants";
-import { FcGoogle } from "react-icons/fc";
-import { LuEyeOff, LuEye } from "react-icons/lu";
 import { useState } from "react";
+import {
+	Checkbox,
+	FieldError,
+	Form,
+	Input,
+	InputGroup,
+	Label,
+	Separator,
+	TextField,
+} from "@heroui/react";
 import axios from "axios";
-import { useAuth } from "@/hooks";
-import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
-import { loginSchema } from "@/validations/authValidation";
+import { FcGoogle } from "react-icons/fc";
+import { useTranslation } from "react-i18next";
+import { LuEye, LuEyeOff } from "react-icons/lu";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { z } from "zod";
-import { loginUser, getMe } from "@/services/authService";
+
+import { Alert, Button } from "@/components/ui";
+import { ROUTES } from "@/constants";
+import { useAuth } from "@/hooks";
 import { setApiToken } from "@/services/api";
+import { getMe, loginUser } from "@/services/authService";
+import { getLoginSchema } from "@/validations/authValidation";
 
 type FieldErrors = {
 	email?: string;
 	password?: string;
 };
 
-const oauthErrorMessages: Record<string, string> = {
-	access_denied: "Google sign-in was canceled. Please try again or use your email and password.",
-	account_deactivated: "Your account has been deactivated. Please contact support.",
-	session_expired: "Your sign-in session expired. Please try again.",
-	missing_authorization_code: "Could not verify your Google account. Please try again.",
-	server_error: "Something went wrong on our end. Please try again later.",
-};
-
 export const Login = () => {
+	const { t } = useTranslation();
 	const [showPassword, setShowPassword] = useState(false);
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
@@ -40,13 +44,25 @@ export const Login = () => {
 	const { login } = useAuth();
 	const errorFromUrl = searchParams.get("error");
 
-	const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+	const oauthErrorMessages: Record<string, string> = {
+		access_denied: t("Login.oauthAccessDenied"),
+		account_deactivated: t("Login.oauthAccountDeactivated"),
+		session_expired: t("Login.oauthSessionExpired"),
+		missing_authorization_code: t("Login.oauthMissingCode"),
+		server_error: t("Login.oauthServerError"),
+	};
+
+	const getOAuthErrorMessage = (code: string) => {
+		return oauthErrorMessages[code] ?? t("Login.oauthUnexpected");
+	};
+
+	const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
 		e.preventDefault();
 		setLoading(true);
 		setError(null);
 		setfieldErrors({});
 		setSearchParams({});
-		const validationRes = loginSchema.safeParse({ email, password });
+		const validationRes = getLoginSchema(t).safeParse({ email, password });
 		if (!validationRes.success) {
 			const errors = z.flattenError(validationRes.error).fieldErrors;
 			setfieldErrors({
@@ -71,7 +87,7 @@ export const Login = () => {
 			if (axios.isAxiosError(err)) {
 				setError(err.response?.data.message);
 			} else {
-				setError("Invalid credentials. Please try again.");
+				setError(t("Login.invalidCredentials"));
 			}
 		} finally {
 			setLoading(false);
@@ -83,100 +99,109 @@ export const Login = () => {
 	};
 
 	return (
-		<div className="max-w-md w-full mx-auto my-12 p-8 bg-bg-default border border-border-default rounded-2xl shadow-sm">
+		<div className="max-w-md w-full mx-auto my-12 p-8 bg-surface-raised border border-default rounded-2xl shadow-raised">
 			<div className="mb-6">
-				<span className="text-xs uppercase tracking-wider font-semibold text-text-primary">
-					Welcome back
+				<span className="text-xs uppercase tracking-wider font-semibold text-primary">
+					{t("Login.welcomeBack")}
 				</span>
-				<h1 className="font-display text-2xl font-bold text-text-default mt-1">Log in</h1>
-				<p className="text-sm text-text-secondary mt-1">
-					Login to manage tickets and discover your next event.
-				</p>
+				<h1 className="font-display text-2xl font-bold text-default mt-1">
+					{t("Login.title")}
+				</h1>
+				<p className="text-sm text-secondary mt-1">{t("Login.description")}</p>
 			</div>
 
-			<form noValidate className="space-y-4" onSubmit={handleSubmit}>
+			<Form validationBehavior="aria" className="space-y-4" onSubmit={handleSubmit}>
 				{searchParams.get("registered") === "true" && (
-					<Alert variant="success" title="Account created successfully!">
-						Please log in with your email and password.
+					<Alert variant="success" title={t("Login.registeredTitle")}>
+						{t("Login.registeredMessage")}
 					</Alert>
 				)}
 				{error && (
-					<Alert variant="error" title="Sign-in Failed">
+					<Alert variant="danger" title={t("Login.failedTitle")}>
 						{error}
 					</Alert>
 				)}
 				{errorFromUrl && (
-					<Alert variant="error" title="authentication failed">
-						{oauthErrorMessages[errorFromUrl] ||
-							"An unexpected error occurred during sign-in. Please try again."}
+					<Alert variant="danger" title={t("Login.googleFailedTitle")}>
+						{getOAuthErrorMessage(errorFromUrl)}
 					</Alert>
 				)}
-				<Field label="Email Address" error={fieldErrors.email} required>
+				<TextField isInvalid={!!fieldErrors.email} isRequired>
+					<Label className="text-sm font-medium text-default">
+						{t("Login.emailLabel")}
+					</Label>
 					<Input
 						name="email"
 						type="email"
 						autoComplete="email"
-						placeholder="you@example.com"
+						placeholder={t("Login.emailPlaceholder")}
 						value={email}
-						onChange={(e) => {
-							setEmail(e.target.value);
-						}}
+						onChange={(e) => setEmail(e.target.value)}
+						className="border border-default"
 					/>
-				</Field>
+					<FieldError>{fieldErrors.email}</FieldError>
+				</TextField>
 
-				<Field label="Password" error={fieldErrors.password} required>
-					<Input
-						name="password"
-						rightIcon={
+				<TextField isInvalid={!!fieldErrors.password} isRequired>
+					<Label className="text-sm font-medium text-default">
+						{t("Login.passwordLabel")}
+					</Label>
+
+					<InputGroup className="border border-default">
+						<InputGroup.Input
+							name="password"
+							type={showPassword ? "text" : "password"}
+							autoComplete="current-password"
+							placeholder={t("Login.passwordPlaceholder")}
+							value={password}
+							onChange={(e) => setPassword(e.target.value)}
+						/>
+						<InputGroup.Suffix>
 							<button
 								type="button"
 								onClick={() => setShowPassword(!showPassword)}
-								className="text-md text-text-secondary hover:text-text-primary cursor-pointer"
-								aria-label={showPassword ? "Hide password" : "Show password"}
+								className="text-md text-icon-secondary hover:text-icon-primary cursor-pointer"
+								aria-label={
+									showPassword ? t("Login.hidePassword") : t("Login.showPassword")
+								}
 							>
 								{showPassword ? <LuEyeOff /> : <LuEye />}
 							</button>
-						}
-						type={showPassword ? "text" : "password"}
-						autoComplete="current-password"
-						placeholder="•••••••••"
-						value={password}
-						onChange={(e) => {
-							setPassword(e.target.value);
-						}}
-					/>
-				</Field>
+						</InputGroup.Suffix>
+					</InputGroup>
+
+					<FieldError>{fieldErrors.password}</FieldError>
+				</TextField>
 
 				<div className="flex justify-between items-center text-sm pt-1">
-					<label className="flex items-center gap-2 cursor-pointer select-none text-text-secondary">
-						<input
-							type="checkbox"
-							name="remember"
-							className="rounded border-border-default text-text-primary focus:ring-primary-500 cursor-pointer"
-							checked={rememberMe}
-							onChange={(e) => setRememberMe(e.target.checked)}
-						/>
-						<span>Remember me</span>
-					</label>
+					<Checkbox name="remember" isSelected={rememberMe} onChange={setRememberMe}>
+						<Checkbox.Content className="text-secondary">
+							<Checkbox.Control>
+								<Checkbox.Indicator />
+							</Checkbox.Control>
+							{t("Login.rememberMe")}
+						</Checkbox.Content>
+					</Checkbox>
 					<Link
 						to={ROUTES.FORGET_PASSWORD}
-						className="text-text-primary hover:underline font-medium"
+						className="text-primary hover:underline font-medium"
 					>
-						Forgot Password?
+						{t("Login.forgotPassword")}
 					</Link>
 				</div>
 
-				<Button type="submit" loading={loading} className="w-full">
-					{loading ? "Logging in..." : "Log in"}
+				<Button type="submit" isPending={loading} className="w-full">
+					{loading ? t("Login.submitting") : t("Login.title")}
 				</Button>
-			</form>
+			</Form>
 
 			<div className="mt-6 flex flex-col gap-4">
-				<div className="relative flex items-center justify-center">
-					<span className="absolute w-full border-t border-border-default"></span>
-					<span className="relative bg-bg-default px-3 text-xs uppercase tracking-wider text-text-secondary">
-						or continue with
+				<div className="flex items-center gap-3">
+					<Separator className="flex-1" />
+					<span className="text-xs text-secondary uppercase">
+						{t("Login.orContinueWith")}
 					</span>
+					<Separator className="flex-1" />
 				</div>
 
 				<Button
@@ -184,18 +209,20 @@ export const Login = () => {
 					variant="outline"
 					className="w-full"
 					onClick={handleGoogleLogin}
-					leftIcon={<FcGoogle size={20} />}
 				>
-					Continue with Google
+					<FcGoogle size={20} />
+					{t("Login.continueWithGoogle")}
 				</Button>
 			</div>
 
-			<p className="mt-6 text-center text-sm text-text-secondary">
-				Don't have an account?{" "}
-				<Link to={ROUTES.SIGNUP} className="font-medium text-text-primary hover:underline">
-					Create account
+			<p className="mt-6 text-center text-sm text-secondary">
+				{t("Login.noAccount")}{" "}
+				<Link to={ROUTES.SIGNUP} className="font-medium text-primary hover:underline">
+					{t("Login.createAccount")}
 				</Link>
 			</p>
 		</div>
 	);
 };
+
+export default Login;

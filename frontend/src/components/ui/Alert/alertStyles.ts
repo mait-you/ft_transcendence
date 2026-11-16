@@ -1,41 +1,54 @@
-import { LuInfo, LuCircleCheck, LuTriangleAlert, LuCircleAlert } from "react-icons/lu";
+import { alertVariants, tv, type VariantProps } from "@heroui/styles";
 
-const variants = {
-	info: {
-		container: "bg-bg-primary-subdued border-border-primary/40 text-text-primary",
-		icon: LuInfo,
-		iconColor: "text-icon-primary",
+const { status } = alertVariants.variants;
+
+export const alertStyles = tv({
+	defaultVariants: {
+		variant: "primary",
+		radius: "lg",
 	},
-	success: {
-		container: "bg-bg-success-subdued border-border-success/40 text-text-success",
-		icon: LuCircleCheck,
-		iconColor: "text-icon-success",
+
+	slots: {
+		base: `${alertVariants.slots.base} border`,
+		content: alertVariants.slots.content,
+		indicator: alertVariants.slots.indicator,
+		title: `${alertVariants.slots.title} font-semibold`,
+		description: `${alertVariants.slots.description} text-default text-sm`,
 	},
-	warning: {
-		container: "bg-bg-warning-subdued border-border-warning/40 text-text-warning",
-		icon: LuTriangleAlert,
-		iconColor: "text-icon-warning",
+
+	variants: {
+		radius: {
+			sm: { base: "rounded-sm" },
+			md: { base: "rounded-md" },
+			lg: { base: "rounded-lg" },
+			full: { base: "rounded-full" },
+		},
+		// Each variant includes the HeroUI status class it maps to (see `statusMap`).
+		variant: {
+			primary: { base: `${status.accent.base} bg-primary-secondary border-primary` },
+			secondary: { base: `${status.default.base} bg-surface-sunken border-secondary` },
+			tertiary: {
+				base: `${status.default.base} bg-surface-sunken`,
+				title: "text-primary",
+				indicator: "text-icon-primary",
+			},
+			success: { base: `${status.success.base} bg-success-secondary border-success` },
+			warning: { base: `${status.warning.base} bg-warning-secondary border-warning` },
+			danger: { base: `${status.danger.base} bg-danger-secondary border-danger` },
+		},
 	},
-	error: {
-		container: "bg-bg-error-subdued border-border-error/40 text-text-error",
-		icon: LuCircleAlert,
-		iconColor: "text-icon-error",
-	},
-	neutral: {
-		container: "bg-bg-secondary border-border-default text-text-default",
-		icon: LuInfo,
-		iconColor: "text-icon-secondary",
-	},
+});
+
+export type AlertStyleProps = VariantProps<typeof alertStyles>;
+
+export const statusMap: Record<
+	NonNullable<AlertStyleProps["variant"]>,
+	NonNullable<VariantProps<typeof alertVariants>["status"]>
+> = {
+	primary: "accent",
+	secondary: "default",
+	tertiary: "default",
+	success: "success",
+	warning: "warning",
+	danger: "danger",
 };
-
-// Semantic aliases mapped to core token styles
-const alertVariants = {
-	...variants,
-	primary: variants.info,
-	danger: variants.error,
-};
-
-type AlertVariant = keyof typeof alertVariants;
-
-export type { AlertVariant };
-export { alertVariants as variants };

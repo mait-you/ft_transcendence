@@ -1,5 +1,6 @@
-import { Badge } from "@/components/ui";
 import { useTranslation } from "react-i18next";
+
+import { Chip } from "@/components/ui";
 
 export const AdminDashboard = () => {
 	const { t } = useTranslation();
@@ -8,14 +9,14 @@ export const AdminDashboard = () => {
 	return (
 		<div>
 			<div className="flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
-				<Badge>{t("admin.dashboard.badge")}</Badge>
+				<Chip>{t("AdminDashboard.badge")}</Chip>
 
-				<h1 className="font-display text-3xl font-bold tracking-tight text-text-default md:text-5xl lg:text-6xl">
-					{t("admin.dashboard.title")}
+				<h1 className="font-display text-3xl font-bold tracking-tight text-default md:text-5xl lg:text-6xl">
+					{t("AdminDashboard.title")}
 				</h1>
 
-				<p className="max-w-md text-sm text-text-secondary md:text-base lg:text-lg">
-					{t("admin.dashboard.description")}
+				<p className="max-w-md text-sm text-secondary md:text-md lg:text-lg">
+					{t("AdminDashboard.description")}
 				</p>
 			</div>
 		</div>

@@ -1,60 +1,21 @@
-import { LuLoader } from "react-icons/lu";
-import { baseClasses, sizes, iconOnlySizes, variants } from "./buttonStyles";
+import { Button as HeroButton, type ButtonProps as HeroButtonProps } from "@heroui/react";
 
-import type { ButtonHTMLAttributes, ReactNode } from "react";
-import type { ButtonSize, ButtonVariant } from "./buttonStyles";
+import { type ButtonStyleProps, buttonStyles } from "./buttonStyles";
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-	variant?: ButtonVariant;
-	size?: ButtonSize;
-	loading?: boolean;
-	leftIcon?: ReactNode;
-	rightIcon?: ReactNode;
-	iconOnly?: boolean;
+export interface ButtonProps
+	extends Omit<HeroButtonProps, keyof ButtonStyleProps | "className">, ButtonStyleProps {
+	className?: string;
 }
 
-export const Button = ({
-	children,
-	variant = "primary",
-	size = "md",
-	loading = false,
-	leftIcon,
-	rightIcon,
-	iconOnly = false,
-	disabled = false,
-	type = "button",
-	className = "",
-	onClick,
-	...props
-}: ButtonProps) => {
-	const isDisabled = loading || disabled;
+export const Button = ({ variant, radius, className, ...props }: ButtonProps) => {
+	const style = buttonStyles({
+		variant,
+		size: props.size,
+		radius,
+		className,
+	});
 
-	const currentSize = iconOnly ? iconOnlySizes[size] : sizes[size];
-	const currentVariant = variants[variant];
-
-	return (
-		<button
-			type={type}
-			disabled={isDisabled}
-			className={`${baseClasses} ${currentVariant} ${currentSize} ${className}`}
-			onClick={onClick}
-			{...props}
-		>
-			<span className="inline-flex items-center justify-center gap-2">
-				{iconOnly ? (
-					children
-				) : (
-					<>
-						{leftIcon}
-						{children}
-						{rightIcon}
-					</>
-				)}
-			</span>
-
-			{loading && <LuLoader className="animate-spin size-icon-sm ms-1" />}
-		</button>
-	);
+	return <HeroButton {...props} className={style} />;
 };
 
 export default Button;

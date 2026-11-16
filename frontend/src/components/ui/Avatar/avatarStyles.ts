@@ -1,17 +1,39 @@
-const variants = {
-	primary: "bg-bg-primary-subdued text-text-primary border-border-primary/30",
-	secondary: "bg-bg-default text-text-secondary border-border-default",
-};
+import { avatarVariants, tv, type VariantProps } from "@heroui/styles";
 
-const sizes = {
-	sm: "size-8 text-xs",
-	md: "size-10 text-sm",
-	lg: "size-12 text-base",
-	xl: "size-16 text-lg",
-};
+const { color, size } = avatarVariants.variants;
 
-type AvatarVariant = keyof typeof variants;
-type AvatarSize = keyof typeof sizes;
+export const avatarStyles = tv({
+	defaultVariants: {
+		variant: "primary",
+		size: "md",
+		radius: "full",
+	},
 
-export type { AvatarVariant, AvatarSize };
-export { variants, sizes };
+	slots: {
+		base: avatarVariants.slots.base,
+		fallback: `${avatarVariants.slots.fallback} ${color.default.fallback}`,
+		image: avatarVariants.slots.image,
+	},
+
+	variants: {
+		size: {
+			sm: { base: size.sm.base },
+			md: { base: size.md.base },
+			lg: { base: size.lg.base },
+			xl: { base: "size-16" },
+		},
+		radius: {
+			sm: { base: "rounded-sm" },
+			md: { base: "rounded-md" },
+			lg: { base: "rounded-lg" },
+			full: { base: "rounded-full" },
+		},
+		variant: {
+			primary: { fallback: "bg-primary text-on-bold" },
+			secondary: { fallback: "bg-surface-sunken text-primary" },
+			tertiary: { base: "bg-transparent" },
+		},
+	},
+});
+
+export type AvatarStyleProps = VariantProps<typeof avatarStyles>;

@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
-import { fetchEventById } from "@/services/eventService";
 import { isAxiosError } from "axios";
-import type { Event, ApiErrorResponse } from "@/types";
+
+import i18n from "@/i18n";
+import { fetchEventById } from "@/services/eventService";
+import type { ApiErrorResponse, Event } from "@/types";
 
 export const useEventDetails = (id: string | undefined) => {
 	const [event, setEvent] = useState<Event | null>(null);
@@ -23,7 +25,7 @@ export const useEventDetails = (id: string | undefined) => {
 				}
 			} catch (error) {
 				if (!active) return;
-				let message = "Failed to load event.";
+				let message = i18n.t("UseEventDetails.loadError");
 				if (isAxiosError<ApiErrorResponse>(error)) {
 					message = error.response?.data?.message ?? message;
 				}
@@ -46,7 +48,7 @@ export const useEventDetails = (id: string | undefined) => {
 	}, [id]);
 
 	if (!id) {
-		return { event: null, loading: false, error: "Missing event ID." };
+		return { event: null, loading: false, error: i18n.t("UseEventDetails.missingId") };
 	}
 
 	if (loadedId !== id) {

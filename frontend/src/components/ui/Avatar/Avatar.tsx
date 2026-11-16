@@ -1,49 +1,60 @@
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { Avatar as HeroAvatar, type AvatarProps as HeroAvatarProps, Badge } from "@heroui/react";
 import initials from "initials";
-import { variants, sizes } from "./avatarStyles";
+import { useTranslation } from "react-i18next";
+import { LuUser } from "react-icons/lu";
 
-import type { HTMLAttributes } from "react";
-import type { AvatarVariant, AvatarSize } from "./avatarStyles";
+import { type AvatarStyleProps, avatarStyles } from "./avatarStyles";
 
-interface AvatarProps extends HTMLAttributes<HTMLDivElement> {
-	src?: string;
+export interface AvatarProps
+	extends
+		Omit<HeroAvatarProps, keyof AvatarStyleProps | "asChild" | "children" | "className">,
+		AvatarStyleProps {
 	name?: string;
-	size?: AvatarSize;
-	variant?: AvatarVariant;
+	src?: string;
+	isOnline?: boolean;
+	className?: string;
 }
 
+const iconSizes: Record<NonNullable<AvatarStyleProps["size"]>, number> = {
+	sm: 16,
+	md: 20,
+	lg: 24,
+	xl: 32,
+};
+
 export const Avatar = ({
+	name,
 	src,
-	name = "",
-	variant = "primary",
 	size = "md",
-	className = "",
+	variant,
+	radius,
+	isOnline,
+	className,
 	...props
 }: AvatarProps) => {
-	const { t } = useTranslation();
-	// Reset image error when src changes
-	const [hasErrorForSrc, setHasErrorForSrc] = useState<string | null>(null);
-	const currentSize = sizes[size];
-	const currentVariant = variants[variant];
-	const currentFallback = name ? initials(name).slice(0, 2).toUpperCase() : "?";
+	const { t, i18n } = useTranslation();
+	const styles = avatarStyles({ size, variant, radius });
+	const iconSize = iconSizes[size] ?? 20;
+	const fallback = (name && initials(name).slice(0, 2).toUpperCase()) || (
+		<LuUser size={iconSize} />
+	);
+	const isRtl = i18n.dir() === "rtl";
+	const badgePlacement = isRtl ? "bottom-left" : "bottom-right";
 
 	return (
-		<div
-			className={`flex items-center justify-center overflow-hidden rounded-full border-thin ${currentSize} ${currentVariant} ${className}`}
-			{...props}
-		>
-			{src && !(hasErrorForSrc === src) ? (
-				<img
-					src={src}
-					alt={name || t("common.avatar")}
-					className="size-full object-cover"
-					onError={() => setHasErrorForSrc(src)}
-				/>
-			) : (
-				<span>{currentFallback}</span>
-			)}
-		</div>
+		<Badge.Anchor>
+			<HeroAvatar {...props} className={styles.base({ className })}>
+				{src && (
+					<HeroAvatar.Image
+						src={src}
+						alt={name || t("Avatar.avatar")}
+						className={styles.image()}
+					/>
+				)}
+				<HeroAvatar.Fallback className={styles.fallback()}>{fallback}</HeroAvatar.Fallback>
+			</HeroAvatar>
+			{isOnline && <Badge color="success" placement={badgePlacement} size="sm" />}
+		</Badge.Anchor>
 	);
 };
 

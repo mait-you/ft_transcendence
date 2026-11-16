@@ -1,71 +1,78 @@
-import { Link } from "react-router-dom";
+import { Separator } from "@heroui/react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+
+import logo from "@/assets/logo.svg";
+import { Button, Link } from "@/components/ui";
 import { ROUTES } from "@/constants";
-import { footerColumns, socialLinks, footerGridColumns } from "./footerConfig";
+import { useAuth } from "@/hooks";
 
-import type { UserRole } from "@/types";
+import { footerColumns, footerGridColumns, socialLinks } from "./footerConfig";
 
-interface FooterProps {
-	role?: UserRole;
-}
-
-const Footer = ({ role = "guest" }: FooterProps) => {
+const Footer = () => {
+	const { user } = useAuth();
 	const { t } = useTranslation();
-	const columns = footerColumns()[role];
-	const socials = socialLinks();
-	const gridColumns = footerGridColumns[role];
+	const navigate = useNavigate();
+
+	const userRole = user?.user_role ?? "GUEST";
+	const columns = footerColumns(t)[userRole];
+	const socials = socialLinks(t);
+	const gridColumns = footerGridColumns[userRole];
 
 	return (
-		<footer className="w-full border-t-thin border-border-default bg-bg-tertiary">
-			<div className={`grid gap-8 px-4 py-8 grid-cols-2 ${gridColumns}`}>
-				<div className="col-span-2">
-					<Link
-						to={ROUTES.HOME}
-						className="font-display text-xl font-bold tracking-tight text-text-primary"
-					>
-						{t("common.brandName")}
-					</Link>
+		<footer className="w-full border-t-thin border-default bg-surface-overlay">
+			<div className="mx-auto max-w-page">
+				<div className={`grid grid-cols-2 gap-8 px-4 py-8 ${gridColumns}`}>
+					<div className="col-span-2">
+						<Button variant="ghost" onClick={() => navigate(ROUTES.HOME)}>
+							<span className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-primary">
+								<img src={logo} alt="" className="size-8" />
+								{t("Footer.brandName")}
+							</span>
+						</Button>
 
-					<p className="mt-2 text-sm text-text-secondary">{t("footer.tagline")}</p>
+						<p className="mt-2 text-sm text-secondary">{t("Footer.tagline")}</p>
+					</div>
+
+					{columns.map((column) => (
+						<div key={column.title}>
+							<h3 className="text-sm font-semibold text-default">{column.title}</h3>
+
+							<ul className="mt-3 flex flex-col gap-2">
+								{column.links.map((link) => (
+									<li key={link.to}>
+										<Link
+											variant="tertiary"
+											showIcon
+											onClick={() => navigate(link.to)}
+											className="text-sm text-secondary transition-colors hover:text-primary"
+										>
+											{link.label}
+										</Link>
+									</li>
+								))}
+							</ul>
+						</div>
+					))}
 				</div>
 
-				{columns.map((column) => (
-					<div key={column.title}>
-						<h3 className="text-sm font-semibold text-text-default">{column.title}</h3>
+				<Separator variant="secondary" />
 
-						<ul className="mt-3 flex flex-col gap-2">
-							{column.links.map((link) => (
-								<li key={link.to}>
-									<Link
-										to={link.to}
-										className="text-sm text-text-secondary transition-colors hover:text-text-primary"
-									>
-										{link.label}
-									</Link>
-								</li>
-							))}
-						</ul>
-					</div>
-				))}
-			</div>
+				<div className="flex flex-col-reverse items-center justify-between gap-4 px-4 py-2 sm:flex-row">
+					<p className="text-xs text-disabled">{t("Footer.copyright")}</p>
 
-			<div className="border-t-thin border-border-default">
-				<div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-4 px-4 py-2">
-					<p className="text-xs text-text-disabled">{t("footer.copyright")}</p>
 					<div className="flex items-center gap-1">
 						{socials.map((social) => (
-							<a
+							<Link
 								key={social.label}
 								href={social.href}
 								target="_blank"
-								title={social.label}
+								rel="noopener noreferrer"
+								aria-label={social.label}
 								className="p-2 text-icon-secondary transition-colors hover:text-icon-primary"
 							>
-								<social.icon
-									className="size-icon-sm"
-									strokeWidth="var(--icon-stroke-width)"
-								/>
-							</a>
+								<social.icon className="size-4" aria-hidden />
+							</Link>
 						))}
 					</div>
 				</div>

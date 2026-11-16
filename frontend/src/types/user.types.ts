@@ -1,7 +1,7 @@
 export type UserLang = "en" | "ar" | "fr";
 export type UserTheme = "light" | "dark" | "system";
 
-export type UserRole = "guest" | "user" | "organizer" | "admin";
+export type UserRole = "GUEST" | "USER" | "ORGANIZER" | "ADMIN";
 
 export interface User {
 	id: string;

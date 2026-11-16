@@ -1,125 +1,127 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Modal, Popover } from "@heroui/react";
 import { useTranslation } from "react-i18next";
-import { LuMenu, LuX } from "react-icons/lu";
+import { LuBell, LuSlidersHorizontal, LuLogIn, LuSearch, LuUserPlus } from "react-icons/lu";
+import { useLocation, useNavigate } from "react-router-dom";
 
-import NavLink from "./NavLink";
-import NavAction from "./NavAction";
-
-import { Button, LanguageSwitcher } from "@/components/ui";
-import EventSearchModal from "@/components/events/EventSearchModal";
-
+import logo from "@/assets/logo.svg";
+import { EventSearchModal } from "@/components/events/EventSearchModal";
+import { PreferenceControls } from "@/components/settings";
+import { Button, Tabs } from "@/components/ui";
 import { ROUTES } from "@/constants";
-import { navigationLinks, navigationActions } from "./navbarConfig";
+import { useAuth } from "@/hooks";
 
-import type { UserRole } from "@/types";
+import { navigationLinks } from "./navbarConfig";
+import { ProfileMenu } from "./ProfileMenu";
 
-import { useAuth } from "@/hooks/auth/useAuth";
-import { useNavigate } from "react-router-dom";
-
-interface NavbarProps {
-	role?: UserRole;
-}
-
-const Navbar = ({ role = "guest" }: NavbarProps) => {
+const Navbar = () => {
+	const { user, isLoading } = useAuth();
 	const { t } = useTranslation();
-	const [isMenuOpen, setIsMenuOpen] = useState(false);
-	const [isSearchOpen, setIsSearchOpen] = useState(false);
-	const { logout } = useAuth();
 	const navigate = useNavigate();
+	const location = useLocation();
 
-	const links = navigationLinks()[role];
-	const actions = navigationActions()[role];
-
-	const closeMenu = () => setIsMenuOpen(false);
-	const closeSearch = () => setIsSearchOpen(false);
-
-	const handleAction = async (id?: string) => {
-		if (id === "search") setIsSearchOpen(true);
-		// TODO: Implement notifications action
-		// TODO: Implement create action
-		if (id === "logout") {
-			await logout();
-			navigate(ROUTES.LOGIN);
-		}
-	};
+	const userRole = user?.user_role ?? "GUEST";
+	const links = navigationLinks(t)[userRole];
 
 	return (
 		<>
-			<nav className="sticky top-0 z-50 border-b-thin border-border-default bg-bg-secondary/60 backdrop-blur rounded-b-md shadow-sm">
-				<div className="mx-auto flex h-14 items-center justify-between px-3">
-					<Link
-						to={ROUTES.HOME}
-						className="font-display text-xl font-bold tracking-tight text-text-primary"
-					>
-						{t("common.brandName")}
-					</Link>
-
-					<div className="hidden items-center gap-6 sm:flex">
-						{links.map((link) => (
-							<NavLink key={link.to} link={link} />
-						))}
-					</div>
-
-					<div className="hidden items-center gap-2 sm:flex">
-						<LanguageSwitcher />
-						{actions.map((item) => (
-							<NavAction
-								key={item.id ?? item.to}
-								item={item}
-								onClick={() => handleAction(item.id)}
-							/>
-						))}
-					</div>
-
-					<Button
-						variant="secondary"
-						size="sm"
-						iconOnly
-						onClick={() => setIsMenuOpen((open) => !open)}
-						title={isMenuOpen ? t("navigation.closeMenu") : t("navigation.openMenu")}
-						className="sm:hidden"
-					>
-						{isMenuOpen ? (
-							<LuX className="size-icon-md" strokeWidth="var(--icon-stroke-width)" />
-						) : (
-							<LuMenu
-								className="size-icon-md"
-								strokeWidth="var(--icon-stroke-width)"
-							/>
-						)}
+			<nav className="sticky top-0 z-sticky shadow-raised bg-surface-sunken backdrop-blur">
+				<div className="mx-auto flex max-w-page items-center justify-between p-3">
+					<Button variant="ghost" onClick={() => navigate(ROUTES.HOME)}>
+						<span className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-primary">
+							<img src={logo} alt="" className="size-8" />
+							{t("Navbar.brandName")}
+						</span>
 					</Button>
-				</div>
 
-				{isMenuOpen && (
-					<div className="border-t-thin border-border-default bg-bg-default sm:hidden">
-						<div className="flex flex-col gap-1 p-4">
-							{links.map((link) => (
-								<NavLink key={link.to} link={link} mobile onClick={closeMenu} />
-							))}
+					<Tabs
+						fitContent
+						items={links}
+						variant="default"
+						selectedKey={location.pathname}
+						onSelectionChange={(key) => navigate(String(key))}
+						className="hidden md:flex"
+					/>
 
-							<div className="my-2 border-t-thin border-border-default" />
+					<div className="inline-flex items-center gap-2">
+						<Modal>
+							<Button variant="ghost-soft" isIconOnly aria-label={t("Navbar.search")}>
+								<LuSearch size={18} />
+							</Button>
 
-							{actions.map((item) => (
-								<NavAction
-									key={item.id ?? item.to}
-									item={item}
-									mobile
-									onClick={() => {
-										handleAction(item.id);
-										closeMenu();
-									}}
-								/>
-							))}
+							<EventSearchModal />
+						</Modal>
 
-							<div className="my-2 border-t-thin border-border-default" />
+						{userRole === "GUEST" ? (
+							!isLoading && (
+								<>
+									<Popover>
+										<Button
+											variant="ghost-soft"
+											isIconOnly
+											aria-label={t("Navbar.preferences")}
+										>
+											<LuSlidersHorizontal size={18} />
+										</Button>
 
-							<LanguageSwitcher />
-						</div>
+										<Popover.Content
+											placement="bottom end"
+											className="rounded-lg bg-surface-sunken"
+										>
+											<Popover.Dialog
+												aria-label={t("Navbar.preferences")}
+												className="grid w-48 gap-3 p-3"
+											>
+												<PreferenceControls />
+											</Popover.Dialog>
+										</Popover.Content>
+									</Popover>
+
+									<Button
+										variant="outline"
+										size="sm"
+										onClick={() => navigate(ROUTES.LOGIN)}
+									>
+										<LuLogIn
+											size={16}
+											className="rtl:-scale-x-100"
+											aria-hidden
+										/>
+										{t("Navbar.login")}
+									</Button>
+
+									<Button
+										variant="primary"
+										size="sm"
+										onClick={() => navigate(ROUTES.SIGNUP)}
+									>
+										<LuUserPlus size={16} aria-hidden />
+										{t("Navbar.signup")}
+									</Button>
+								</>
+							)
+						) : (
+							<Button
+								variant="ghost-soft"
+								isIconOnly
+								aria-label={t("Navbar.notifications")}
+							>
+								<LuBell size={18} />
+							</Button>
+						)}
+
+						{user && <ProfileMenu user={user} />}
 					</div>
-				)}
+				</div>
 			</nav>
-			{isSearchOpen && <EventSearchModal open={isSearchOpen} onClose={closeSearch} />}
+			<nav className="fixed inset-x-0 bottom-0 z-sticky flex h-14 items-center px-2 md:hidden">
+				<Tabs
+					items={links}
+					variant="secondary"
+					selectedKey={location.pathname}
+					onSelectionChange={(key) => navigate(String(key))}
+					className="w-full"
+				/>
+			</nav>
 		</>
 	);
 };

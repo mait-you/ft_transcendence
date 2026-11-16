@@ -1,151 +1,134 @@
 import { useState } from "react";
-import { LuSend } from "react-icons/lu";
+import { Form, Input, Label, TextArea, TextField } from "@heroui/react";
 import { useTranslation } from "react-i18next";
+import { LuSend } from "react-icons/lu";
 
-import { Field, Input, Textarea, Button, Alert } from "@/components/ui";
-
-import type { ChangeEvent, SubmitEvent } from "react";
+import { Alert, Button } from "@/components/ui";
 
 export const BecomeOrganizer = () => {
 	const { t } = useTranslation();
 	const [submitted, setSubmitted] = useState(false);
-	const [formData, setFormData] = useState({
-		organizationName: "",
-		phone: "",
-		reason: "",
-		experience: "",
-	});
 
 	const benefits = [
 		{
-			title: t("becomeOrganizer.benefits.listHalls.title"),
-			text: t("becomeOrganizer.benefits.listHalls.description"),
+			title: t("BecomeOrganizer.listHallsTitle"),
+			text: t("BecomeOrganizer.listHallsDescription"),
 		},
 		{
-			title: t("becomeOrganizer.benefits.manageBookings.title"),
-			text: t("becomeOrganizer.benefits.manageBookings.description"),
+			title: t("BecomeOrganizer.manageBookingsTitle"),
+			text: t("BecomeOrganizer.manageBookingsDescription"),
 		},
 		{
-			title: t("becomeOrganizer.benefits.reachClients.title"),
-			text: t("becomeOrganizer.benefits.reachClients.description"),
+			title: t("BecomeOrganizer.reachClientsTitle"),
+			text: t("BecomeOrganizer.reachClientsDescription"),
 		},
 	];
 
-	const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-		const { name, value } = event.target;
-
-		setFormData((previous) => ({
-			...previous,
-			[name]: value,
-		}));
-	};
-
-	const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+	const handleSubmit: React.ComponentProps<typeof Form>["onSubmit"] = (event) => {
 		event.preventDefault();
 		// TODO: Submit organizer application form data to backend API
 		setSubmitted(true);
 	};
 
 	return (
-		<section className="flex flex-1 items-center justify-center bg-bg-secondary px-4 py-10 md:px-8 md:py-16 lg:py-24">
+		<section className="flex flex-1 items-center justify-center bg-surface px-4 py-10 md:px-8 md:py-16 lg:py-24">
 			<div className="mx-auto grid w-full max-w-5xl gap-10 lg:grid-cols-5 lg:gap-16">
 				<div className="flex flex-col gap-8 lg:col-span-2 lg:pt-4">
 					<div className="flex flex-col gap-3">
-						<h1 className="font-display text-3xl font-bold tracking-tight text-text-default md:text-4xl">
-							{t("becomeOrganizer.title")}
+						<h1 className="font-display text-3xl font-bold tracking-tight text-default md:text-4xl">
+							{t("BecomeOrganizer.title")}
 						</h1>
 
-						<p className="max-w-sm text-sm text-text-secondary md:text-base">
-							{t("becomeOrganizer.description")}
+						<p className="max-w-sm text-sm text-secondary md:text-md">
+							{t("BecomeOrganizer.description")}
 						</p>
 					</div>
 
 					<ul className="flex flex-col gap-5">
-						{benefits.map((benefit) => (
+						{benefits.map((benefit, index) => (
 							<li
-								key={benefit.title}
-								className="flex flex-col gap-1 border-s-thick border-border-primary ps-4"
+								key={index}
+								className="flex flex-col gap-1 border-s-thick border-primary ps-4"
 							>
-								<span className="font-display text-base font-semibold text-text-default">
+								<span className="font-display text-md font-semibold text-default">
 									{benefit.title}
 								</span>
-								<span className="text-sm text-text-tertiary">{benefit.text}</span>
+								<span className="text-sm text-tertiary">{benefit.text}</span>
 							</li>
 						))}
 					</ul>
 				</div>
 
-				<form
+				<Form
 					onSubmit={handleSubmit}
-					className="flex flex-col gap-5 rounded-xl border-thin border-border-default bg-bg-default p-6 shadow-sm md:p-8 lg:col-span-3"
+					className="flex flex-col gap-5 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised md:p-8 lg:col-span-3"
 				>
-					<div className="flex flex-col gap-1 border-b-thin border-border-tertiary pb-5">
-						<h2 className="font-display text-lg font-semibold text-text-default">
-							{t("becomeOrganizer.form.title")}
-						</h2>
-					</div>
+					<h2 className="w-full border-b-thin border-secondary pb-5 font-display text-lg font-semibold text-default">
+						{t("BecomeOrganizer.formTitle")}
+					</h2>
 
 					{submitted && (
 						<Alert
 							variant="success"
-							title={t("becomeOrganizer.form.success.title")}
+							title={t("BecomeOrganizer.successTitle")}
 							onClose={() => setSubmitted(false)}
 						>
-							{t("becomeOrganizer.form.success.message")}
+							{t("BecomeOrganizer.successMessage")}
 						</Alert>
 					)}
 
-					<div className="grid gap-5 md:grid-cols-2">
-						<Field label={t("becomeOrganizer.form.organizationName.label")} required>
+					<div className="grid w-full gap-5 md:grid-cols-2">
+						<TextField isRequired>
+							<Label>{t("BecomeOrganizer.organizationNameLabel")}</Label>
 							<Input
 								name="organizationName"
-								value={formData.organizationName}
-								onChange={handleChange}
-								placeholder={t("becomeOrganizer.form.organizationName.placeholder")}
-								required
+								variant="secondary"
+								placeholder={t("BecomeOrganizer.organizationNamePlaceholder")}
+								className="border border-default"
 							/>
-						</Field>
+						</TextField>
 
-						<Field label={t("becomeOrganizer.form.phone.label")} required>
+						<TextField isRequired>
+							<Label>{t("BecomeOrganizer.phoneLabel")}</Label>
 							<Input
 								name="phone"
-								value={formData.phone}
-								onChange={handleChange}
-								placeholder={t("becomeOrganizer.form.phone.placeholder")}
-								required
+								type="tel"
+								variant="secondary"
+								placeholder={t("BecomeOrganizer.phonePlaceholder")}
+								className="border border-default"
 							/>
-						</Field>
+						</TextField>
 					</div>
 
-					<Field label={t("becomeOrganizer.form.reason.label")} required>
-						<Textarea
+					<TextField isRequired className="w-full">
+						<Label>{t("BecomeOrganizer.reasonLabel")}</Label>
+						<TextArea
 							name="reason"
-							value={formData.reason}
-							onChange={handleChange}
-							placeholder={t("becomeOrganizer.form.reason.placeholder")}
-							required
+							variant="secondary"
+							placeholder={t("BecomeOrganizer.reasonPlaceholder")}
+							className="border border-default"
 						/>
-					</Field>
+					</TextField>
 
-					<Field label={t("becomeOrganizer.form.experience.label")}>
-						<Textarea
+					<TextField className="w-full">
+						<Label>{t("BecomeOrganizer.experienceLabel")}</Label>
+						<TextArea
 							name="experience"
-							value={formData.experience}
-							onChange={handleChange}
-							placeholder={t("becomeOrganizer.form.experience.placeholder")}
+							variant="secondary"
+							placeholder={t("BecomeOrganizer.experiencePlaceholder")}
+							className="border border-default"
 						/>
-					</Field>
+					</TextField>
 
-					<div className="flex flex-col gap-3 border-t-thin border-border-tertiary pt-5 sm:flex-row sm:items-center sm:justify-between">
-						<p className="text-xs text-text-tertiary">
-							{t("becomeOrganizer.form.privacyNote")}
-						</p>
+					<div className="flex w-full flex-col gap-3 border-t-thin border-secondary pt-5 sm:flex-row sm:items-center sm:justify-between">
+						<p className="text-xs text-tertiary">{t("BecomeOrganizer.privacyNote")}</p>
 
-						<Button type="submit" className="w-full sm:w-auto" rightIcon={<LuSend />}>
-							{t("common.submit")}
+						<Button type="submit">
+							{t("BecomeOrganizer.submit")}
+							<LuSend className="rtl:-scale-x-100" />
 						</Button>
 					</div>
-				</form>
+				</Form>
 			</div>
 		</section>
 	);

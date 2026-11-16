@@ -1,119 +1,112 @@
-# Frontend
+# Eventra Frontend
 
-## Run the Frontend
+Frontend for **Eventra**, an event discovery and ticket management platform.
 
-After cloning the repository, run:
+Built with React, TypeScript, Tailwind CSS, HeroUI, and Vite.
 
-```bash
-docker compose up -d frontend
-```
+## Tech Stack
 
-The frontend will be available at:
+- **React 19** + TypeScript
+- **Vite 8** – Development and build
+- **Tailwind CSS v4** – Styling
+- **HeroUI v3** – UI components
+- **React Router v7** – Routing
+- **Axios** – API requests
+- **i18next** – English, French, and Arabic (RTL)
+- **Zod** – Validation
+- **React Icons** – Icons
+- **OverlayScrollbars** – Custom scrollbars
 
-```text
-http://localhost:5173
-```
-
-The `frontend` service installs the npm dependencies and starts the Vite development server according to the root `docker-compose.yml`.
-
-## Frontend Structure
+## Project Structure
 
 ```text
 frontend/
-├── eslint.config.js       # ESLint rules/configuration
-├── index.html             # Main HTML page loaded by the browser
-├── node_modules/          # Installed npm packages
-├── package.json           # Project information, scripts, and dependencies
-├── package-lock.json      # Exact dependency versions
-├── public/                # Static files
-│   └── favicon.svg        # Browser tab icon
-├── README.md              # Frontend documentation
-├── src/                   # Main React source code
-│   ├── App.jsx            # Application routing
-│   ├── assets/            # Images, icons, fonts, etc.
-│   ├── components/        # Reusable UI components
-│   ├── hooks/             # Reusable React hooks
-│   ├── index.css          # Global CSS and Tailwind CSS
-│   ├── main.jsx           # React entry point
-│   ├── pages/             # Application pages
-│   │   ├── errors/        # Error pages
-│   │   │   └── NotFound.jsx
-│   │   ├── Home.jsx
-│   │   └── Profile.jsx
-│   └── services/          # API/backend communication
-│       └── api.js
-└── vite.config.js         # Vite and Tailwind configuration
+├── public/          # Public assets
+├── src/
+│   ├── assets/      # Images and icons
+│   ├── components/  # Reusable components
+│   │   ├── auth/
+│   │   ├── events/
+│   │   ├── layout/
+│   │   ├── settings/
+│   │   └── ui/
+│   ├── constants/   # Routes and constants
+│   ├── contexts/    # Authentication
+│   ├── hooks/       # Custom hooks
+│   ├── i18n/        # Translations
+│   ├── pages/       # Application pages
+│   ├── services/    # API requests
+│   ├── styles/      # Themes and tokens
+│   ├── types/       # TypeScript types
+│   ├── utils/       # Helper functions
+│   ├── App.tsx
+│   └── main.tsx
+├── package.json
+└── vite.config.ts
 ```
 
-## Main Technologies
+## Getting Started
 
-### React
+### Using Docker (Recommended)
 
-React is a JavaScript library for building user interfaces.
-It allows us to create reusable components and pages.
-
-### React Router
-
-React Router manages navigation between pages without reloading the entire application.
-
-### Tailwind CSS
-
-Tailwind CSS is a CSS framework that provides utility classes for styling the application directly in JSX.
-
-### Axios
-
-Axios is used for communication between the frontend and backend API.
-
-### Vite
-
-Vite is the development and build tool used for the React application.It provides the development server and creates the production build.
-
-### ESLint
-
-ESLint checks the JavaScript and JSX code for problems and helps keep the code consistent.
-
-## Design System
-
-The frontend uses a shared design system built with Tailwind CSS.
-
-Design tokens such as colors, typography, borders, and radius are defined in `src/index.css`.
-
-For the rules and usage of the design system, see:
-
-[DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md)
-
-## Environment Variables
-
-The frontend uses Vite environment variables.
-
-Create a local `.env` using `.env.example` it should contain the variable names without private values:
-
-Frontend variables exposed through Vite must use the `VITE_` prefix.
-
-## Development
-
-The frontend is developed inside Docker using the `frontend` service.
-
-Start:
+From the project root:
 
 ```bash
-docker compose up -d frontend
+docker compose up -d
 ```
 
-Stop:
+Open: `https://localhost:8443`
+
+### Without Docker
+
+Requires Node.js 24+.
 
 ```bash
-docker compose stop frontend
+cd frontend
+npm install
+npm run dev
 ```
 
-View logs:
+Open: `http://localhost:5173`
 
-```bash
-docker compose logs -f frontend
-```
+## Useful Commands
 
-Run the linter:
+| Command             | Description              |
+| ------------------- | ------------------------ |
+| `npm run dev`       | Start development server |
+| `npm run build`     | Build for production     |
+| `npm run typecheck` | Check TypeScript         |
+| `npm run lint`      | Check code issues        |
+| `npm run lint:fix`  | Fix lint issues          |
+| `npm run format`    | Format code              |
+| `npm run preview`   | Preview production build |
+
+With Docker, run commands using:
 
 ```bash
 docker compose exec frontend npm run lint
 ```
+
+## Design System
+
+The frontend uses shared UI components with light and dark themes.
+
+**Components:** Alert, Avatar, Breadcrumbs, Button, Chip, Link, Pagination, ResultsState, SearchField, Tabs.
+
+Preview components at:
+
+`http://localhost:5173/design-system`
+
+For more details, see [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md).
+
+## Environment Variables
+
+Copy `.env.example` to `.env` in the project root.
+
+Main variable:
+
+```env
+VITE_API_URL=/api
+```
+
+Frontend environment variables must start with `VITE_`.

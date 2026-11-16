@@ -1,164 +1,261 @@
 {
-	"admin": {
-		"dashboard": {
-			"badge": "لوحة تحكم المشرف",
-			"description": "أدر المستخدمين والفعاليات ونشاط المنصة من مكان واحد.",
-			"title": "إدارة منصتك"
-		}
+	"AdminDashboard": {
+		"badge": "لوحة تحكم المشرف",
+		"description": "أدر المستخدمين والفعاليات ونشاط المنصة من مكان واحد.",
+		"title": "إدارة منصتك"
 	},
-	"becomeOrganizer": {
-		"benefits": {
-			"listHalls": {
-				"description": "أضف قاعاتك وصورك وأسعارك في مكان واحد.",
-				"title": "أدرج قاعاتك"
-			},
-			"manageBookings": {
-				"description": "اطّلع على كل طلب وردّ على العملاء بسرعة.",
-				"title": "إدارة الحجوزات"
-			},
-			"reachClients": {
-				"description": "تجد العائلات والشركات فعالياتك على المنصة.",
-				"title": "الوصول إلى مزيد من العملاء"
-			}
-		},
+	"Alert": {
+		"dismissAlert": "إغلاق التنبيه"
+	},
+	"AuthValidation": {
+		"confirmPasswordRequired": "يرجى تأكيد كلمة المرور",
+		"emailInvalid": "صيغة البريد الإلكتروني غير صالحة",
+		"emailRequired": "البريد الإلكتروني مطلوب",
+		"nameMax": "الاسم طويل جداً (الحد الأقصى 30 حرفاً)",
+		"nameMin": "يجب أن يتكون الاسم من حرفين على الأقل",
+		"nameRequired": "الاسم مطلوب",
+		"passwordInvalid": "كلمة المرور غير صالحة",
+		"passwordMax": "كلمة المرور طويلة جداً (الحد الأقصى 100 حرف)",
+		"passwordMin": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل",
+		"passwordRequired": "كلمة المرور مطلوبة",
+		"passwordsDoNotMatch": "كلمتا المرور غير متطابقتين"
+	},
+	"Avatar": {
+		"avatar": "الصورة الرمزية"
+	},
+	"BecomeOrganizer": {
 		"description": "قدّم طلبك لتصبح منظم فعاليات. نراجع كل طلب ونردّ عبر الهاتف.",
-		"form": {
-			"experience": {
-				"label": "الخبرة السابقة",
-				"placeholder": "صِف خبرتك السابقة في تنظيم الفعاليات..."
-			},
-			"organizationName": {
-				"label": "اسم المؤسسة",
-				"placeholder": "مؤسستك"
-			},
-			"phone": {
-				"label": "رقم الهاتف",
-				"placeholder": "+212 ..."
-			},
-			"privacyNote": "نستخدم بياناتك فقط لمراجعة هذا الطلب.",
-			"reason": {
-				"label": "لماذا ترغب في أن تصبح منظم فعاليات؟",
-				"placeholder": "أخبرنا بالسبب..."
-			},
-			"success": {
-				"message": "شكراً لتقديم طلبك. سنراجع طلبك ونتواصل معك قريباً.",
-				"title": "تم إرسال الطلب!"
-			},
-			"title": "طلبك"
-		},
+		"experienceLabel": "الخبرة السابقة",
+		"experiencePlaceholder": "صِف خبرتك السابقة في تنظيم الفعاليات...",
+		"formTitle": "طلبك",
+		"listHallsDescription": "أضف قاعاتك وصورك وأسعارك في مكان واحد.",
+		"listHallsTitle": "أدرج قاعاتك",
+		"manageBookingsDescription": "اطّلع على كل طلب وردّ على العملاء بسرعة.",
+		"manageBookingsTitle": "إدارة الحجوزات",
+		"organizationNameLabel": "اسم المؤسسة",
+		"organizationNamePlaceholder": "مؤسستك",
+		"phoneLabel": "رقم الهاتف",
+		"phonePlaceholder": "+212 ...",
+		"privacyNote": "نستخدم بياناتك فقط لمراجعة هذا الطلب.",
+		"reachClientsDescription": "تجد العائلات والشركات فعالياتك على المنصة.",
+		"reachClientsTitle": "الوصول إلى مزيد من العملاء",
+		"reasonLabel": "لماذا ترغب في أن تصبح منظم فعاليات؟",
+		"reasonPlaceholder": "أخبرنا بالسبب...",
+		"submit": "إرسال",
+		"successMessage": "شكراً لتقديم طلبك. سنراجع طلبك ونتواصل معك قريباً.",
+		"successTitle": "تم إرسال الطلب!",
 		"title": "كن منظم فعاليات"
 	},
-	"common": {
-		"avatar": "الصورة الرمزية",
-		"brandName": "Event Platform",
-		"currencyAmount": "{{amount}} د.م.",
-		"dismissAlert": "إغلاق التنبيه",
-		"submit": "إرسال"
+	"Dashboard": {
+		"badge": "لوحة التحكم",
+		"description": "أدر تذاكرك، واستكشف الفعاليات القادمة، وتابع أنشطتك.",
+		"title": "مرحباً بك في لوحة التحكم"
 	},
-	"errors": {
-		"notFound": {
-			"badge": "خطأ 404",
-			"description": "الصفحة التي تبحث عنها غير موجودة أو ربما تم نقلها.",
-			"title": "الصفحة غير موجودة"
-		}
+	"EventCard": {
+		"free": "مجاني",
+		"locationNotProvided": "الموقع غير محدد",
+		"uncategorized": "غير مصنف",
+		"viewEvent": "عرض الفعالية"
 	},
-	"events": {
-		"card": {
-			"free": "مجاني",
-			"locationNotProvided": "الموقع غير محدد",
-			"uncategorized": "غير مصنف",
-			"viewEvent": "عرض الفعالية"
-		},
-		"details": {
-			"arrivalNotice": "يُرجى الحضور قبل 15 دقيقة من بدء الفعالية لتسجيل الدخول والجلوس.",
-			"contactOrganizer": "التواصل مع المنظم",
-			"date": "التاريخ",
-			"errorTitle": "تعذّر عرض الفعالية",
-			"loadError": "فشل تحميل الفعالية.",
-			"loading": "جاري تحميل الفعالية...",
-			"location": "الموقع",
-			"missingId": "معرّف الفعالية مفقود.",
-			"noDescription": "لا يوجد وصف متاح.",
-			"notFound": "الفعالية غير موجودة.",
-			"organizer": "المنظم",
-			"price": "السعر"
-		},
-		"search": {
-			"clear": "مسح البحث",
-			"close": "إغلاق البحث",
-			"noResults": "لم يتم العثور على فعاليات.",
-			"placeholder": "ابحث عن الفعاليات..."
-		}
+	"EventDetails": {
+		"arrivalNotice": "يُرجى الحضور قبل 15 دقيقة من بدء الفعالية لتسجيل الدخول والجلوس.",
+		"contactOrganizer": "التواصل مع المنظم",
+		"date": "التاريخ",
+		"errorTitle": "تعذّر عرض الفعالية",
+		"free": "مجاني",
+		"loading": "جاري تحميل الفعالية...",
+		"location": "الموقع",
+		"locationNotProvided": "الموقع غير محدد",
+		"noDescription": "لا يوجد وصف متاح.",
+		"notFound": "الفعالية غير موجودة.",
+		"organizer": "المنظم",
+		"price": "السعر",
+		"uncategorized": "غير مصنف"
 	},
-	"footer": {
-		"columns": {
-			"account": "الحساب",
-			"administration": "الإدارة",
-			"organizer": "المنظم",
-			"platform": "المنصة",
-			"support": "الدعم"
-		},
-		"copyright": "© Event Platform. جميع الحقوق محفوظة.",
-		"links": {
-			"becomeOrganizer": "كن منظم فعاليات",
-			"contact": "اتصل بنا",
-			"discoverEvents": "استكشف الفعاليات",
-			"helpCenter": "مركز المساعدة"
-		},
-		"social": {
-			"instagram": "إنستغرام",
-			"twitter": "تويتر"
-		},
-		"tagline": "استكشف الفعاليات واحجزها وأدرها في مكان واحد."
+	"EventSearchModal": {
+		"closeSearch": "إغلاق البحث",
+		"eventsEmpty": "لا توجد فعاليات متاحة.",
+		"eventsError": "فشل تحميل الفعاليات.",
+		"noResults": "لم يتم العثور على فعاليات.",
+		"searchPlaceholder": "ابحث عن الفعاليات..."
 	},
-	"home": {
-		"badge": "الرئيسية",
-		"categories": {
-			"empty": "لا توجد فئات متاحة.",
-			"error": "فشل تحميل الفئات.",
-			"loading": "جاري تحميل الفئات..."
-		},
-		"description": "ابحث عما تحتاجه، أو ابدأ في استكشاف المنصة.",
-		"events": {
-			"empty": "لا توجد فعاليات متاحة.",
-			"error": "فشل تحميل الفعاليات.",
-			"loading": "جاري تحميل الفعاليات..."
-		},
-		"title": "مرحباً بعودتك"
-	},
-	"navigation": {
-		"adminDashboard": "لوحة تحكم المشرف",
-		"closeMenu": "إغلاق القائمة",
+	"Footer": {
+		"account": "الحساب",
+		"adminDashboard": "الإدارة",
+		"administration": "الإدارة",
+		"becomeOrganizer": "كن منظم فعاليات",
+		"brandName": "Eventra",
+		"contact": "اتصل بنا",
+		"copyright": "© Eventra. جميع الحقوق محفوظة.",
 		"createEvent": "إنشاء فعالية",
+		"dashboard": "لوحة التحكم",
+		"discoverEvents": "استكشف الفعاليات",
+		"helpCenter": "مركز المساعدة",
+		"instagram": "إنستغرام",
+		"login": "تسجيل الدخول",
+		"myTickets": "تذاكري",
+		"organizer": "المنظم",
+		"platform": "المنصة",
+		"profile": "الملف الشخصي",
+		"signup": "إنشاء حساب",
+		"support": "الدعم",
+		"tagline": "استكشف الفعاليات واحجزها وأدرها في مكان واحد.",
+		"twitter": "تويتر"
+	},
+	"FormatPrice": {
+		"currencyAmount": "{{amount}} د.م.",
+		"free": "مجاني"
+	},
+	"GuestRoute": {
+		"loading": "جاري التحميل..."
+	},
+	"Home": {
+		"badge": "الرئيسية",
+		"categoriesEmpty": "لا توجد فئات متاحة.",
+		"categoriesError": "فشل تحميل الفئات.",
+		"categoriesLoading": "جاري تحميل الفئات...",
+		"description": "ابحث عما تحتاجه، أو ابدأ في استكشاف المنصة.",
+		"eventsEmpty": "لا توجد فعاليات متاحة.",
+		"eventsError": "فشل تحميل الفعاليات.",
+		"eventsLoading": "جاري تحميل الفعاليات...",
+		"welcomeBack": "مرحباً بعودتك"
+	},
+	"LanguageSwitcher": {
+		"language": "اللغة"
+	},
+	"Login": {
+		"continueWithGoogle": "المتابعة باستخدام Google",
+		"createAccount": "إنشاء حساب",
+		"description": "سجّل الدخول لإدارة التذاكر واستكشاف فعاليتك القادمة.",
+		"emailLabel": "البريد الإلكتروني",
+		"emailPlaceholder": "you@example.com",
+		"failedTitle": "فشل تسجيل الدخول",
+		"forgotPassword": "هل نسيت كلمة المرور؟",
+		"googleFailedTitle": "فشل تسجيل الدخول بواسطة Google",
+		"hidePassword": "إخفاء كلمة المرور",
+		"invalidCredentials": "بيانات الاعتماد غير صالحة. يرجى المحاولة مرة أخرى.",
+		"noAccount": "ليس لديك حساب؟",
+		"oauthAccessDenied": "تم إلغاء تسجيل الدخول باستخدام Google. يرجى المحاولة مرة أخرى أو استخدام البريد الإلكتروني وكلمة المرور.",
+		"oauthAccountDeactivated": "تم تعطيل حسابك. يرجى التواصل مع الدعم.",
+		"oauthMissingCode": "تعذر التحقق من حساب Google الخاص بك. يرجى المحاولة مرة أخرى.",
+		"oauthServerError": "حدث خطأ من جانبنا. يرجى المحاولة مرة أخرى لاحقاً.",
+		"oauthSessionExpired": "انتهت صلاحية جلسة تسجيل الدخول. يرجى المحاولة مرة أخرى.",
+		"oauthUnexpected": "حدث خطأ غير متوقع أثناء تسجيل الدخول. يرجى المحاولة مرة أخرى.",
+		"orContinueWith": "أو المتابعة باستخدام",
+		"passwordLabel": "كلمة المرور",
+		"passwordPlaceholder": "•••••••••",
+		"registeredMessage": "يرجى تسجيل الدخول باستخدام بريدك الإلكتروني وكلمة المرور.",
+		"registeredTitle": "تم إنشاء الحساب بنجاح!",
+		"rememberMe": "تذكرني",
+		"showPassword": "إظهار كلمة المرور",
+		"submitting": "جاري تسجيل الدخول...",
+		"title": "تسجيل الدخول",
+		"welcomeBack": "مرحباً بعودتك"
+	},
+	"MyTickets": {
+		"badge": "تذاكري",
+		"description": "اعرض فعالياتك القادمة وأدر جميع التذاكر التي اشتريتها.",
+		"emptyDescription": "لم تحجز أي تذاكر بعد. استكشف الفعاليات القادمة في الصفحة الرئيسية للعثور على الجلسات التي تهمك.",
+		"emptyTitle": "لا توجد تذاكر محجوزة بعد",
+		"title": "تذاكرك، كلها في مكان واحد"
+	},
+	"Navbar": {
+		"adminDashboard": "لوحة تحكم المشرف",
+		"brandName": "Eventra",
 		"dashboard": "لوحة التحكم",
 		"discover": "استكشاف",
 		"login": "تسجيل الدخول",
 		"myTickets": "تذاكري",
 		"notifications": "الإشعارات",
-		"openMenu": "فتح القائمة",
-		"profile": "الملف الشخصي",
+		"preferences": "التفضيلات",
 		"search": "بحث",
 		"signup": "إنشاء حساب"
 	},
-	"organizer": {
-		"dashboard": {
-			"badge": "لوحة التحكم",
-			"description": "أدر تذاكرك، واستكشف الفعاليات القادمة، وتابع أنشطتك.",
-			"title": "مرحباً بك في لوحة التحكم"
-		}
+	"NotFound": {
+		"badge": "خطأ 404",
+		"description": "الصفحة التي تبحث عنها غير موجودة أو ربما تم نقلها.",
+		"title": "الصفحة غير موجودة"
 	},
-	"profile": {
+	"OAuthCallback": {
+		"completingGoogle": "جاري إكمال تسجيل الدخول بواسطة Google..."
+	},
+	"Pagination": {
+		"next": "التالي",
+		"previous": "السابق"
+	},
+	"Privacy": {
+		"comingSoon": "محتوى سياسة الخصوصية قريباً...",
+		"title": "سياسة الخصوصية"
+	},
+	"Profile": {
 		"badge": "ملفي الشخصي",
 		"description": "اعرض معلوماتك الشخصية وإعدادات حسابك وتفضيلاتك وقم بتحديثها.",
 		"title": "إدارة ملفك الشخصي"
 	},
-	"tickets": {
-		"badge": "تذاكري",
-		"description": "اعرض فعالياتك القادمة وأدر جميع التذاكر التي اشتريتها.",
-		"empty": {
-			"description": "لم تحجز أي تذاكر بعد. استكشف الفعاليات القادمة في الصفحة الرئيسية للعثور على الجلسات التي تهمك.",
-			"title": "لا توجد تذاكر محجوزة بعد"
-		},
-		"title": "تذاكرك، كلها في مكان واحد"
+	"ProfileMenu": {
+		"createEvent": "إنشاء فعالية",
+		"logout": "تسجيل الخروج",
+		"profile": "الملف الشخصي"
+	},
+	"ProtectedRoute": {
+		"loading": "جاري التحميل..."
+	},
+	"Register": {
+		"alreadyHaveAccount": "هل لديك حساب بالفعل؟",
+		"and": "و",
+		"badge": "انضم إلى Eventra",
+		"confirmPasswordLabel": "تأكيد كلمة المرور",
+		"confirmPasswordPlaceholder": "أعد إدخال كلمة المرور",
+		"continueWithGoogle": "المتابعة باستخدام Google",
+		"defaultError": "فشل إنشاء الحساب. يرجى المحاولة مرة أخرى.",
+		"description": "انضم إلى Eventra واجعل كل تجربة ذات قيمة.",
+		"emailLabel": "البريد الإلكتروني",
+		"emailPlaceholder": "you@example.com",
+		"failedTitle": "فشل إنشاء الحساب",
+		"hidePassword": "إخفاء كلمة المرور",
+		"loginLink": "تسجيل الدخول",
+		"nameLabel": "الاسم",
+		"namePlaceholder": "اسمك",
+		"networkError": "فشل إنشاء الحساب. يرجى التحقق من اتصالك بالإنترنت.",
+		"orContinueWith": "أو المتابعة باستخدام",
+		"passwordLabel": "كلمة المرور",
+		"passwordPlaceholder": "6 أحرف على الأقل",
+		"privacyLink": "سياسة الخصوصية",
+		"showPassword": "إظهار كلمة المرور",
+		"submit": "إنشاء حساب",
+		"submitting": "جاري إنشاء الحساب...",
+		"termsAgreement": "بإنشاء حساب، فإنك توافق على",
+		"termsLink": "شروط الخدمة",
+		"title": "إنشاء حسابك"
+	},
+	"ResultsState": {
+		"noResults": "لم يتم العثور على نتائج.",
+		"tryAgain": "يرجى المحاولة مرة أخرى"
+	},
+	"SearchField": {
+		"clearSearch": "مسح البحث"
+	},
+	"Tabs": {
+		"options": "خيارات"
+	},
+	"Terms": {
+		"comingSoon": "محتوى شروط الخدمة قريباً...",
+		"title": "شروط الخدمة"
+	},
+	"ThemeSwitcher": {
+		"dark": "داكن",
+		"light": "فاتح",
+		"system": "النظام",
+		"theme": "المظهر"
+	},
+	"UseCategories": {
+		"error": "فشل تحميل الفئات."
+	},
+	"UseEventDetails": {
+		"loadError": "فشل تحميل الفعالية.",
+		"missingId": "معرّف الفعالية مفقود."
+	},
+	"UseEvents": {
+		"error": "فشل تحميل الفعاليات."
 	}
 }

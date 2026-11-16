@@ -1,7 +1,9 @@
-import type { MeUser } from "@/types";
 import { type ReactNode, useState } from "react";
+
 import { useSessionRestore } from "@/hooks/auth/useSessionRestore";
 import { logoutUser } from "@/services/authService";
+import type { MeUser } from "@/types";
+
 import { AuthContext } from "./AuthContext";
 import { setApiToken } from "@/services/api";
 
