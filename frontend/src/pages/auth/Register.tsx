@@ -125,6 +125,7 @@ export const Register = () => {
 						onChange={(e) => {
 							setDisplayName(e.target.value);
 						}}
+						className="border border-default"
 					/>
 					<FieldError>{fieldErrors.name}</FieldError>
 				</TextField>
@@ -142,6 +143,7 @@ export const Register = () => {
 						onChange={(e) => {
 							setEmail(e.target.value);
 						}}
+						className="border border-default"
 					/>
 					<FieldError>{fieldErrors.email}</FieldError>
 				</TextField>
@@ -150,7 +152,7 @@ export const Register = () => {
 					<Label className="text-sm font-medium text-default">
 						{t("Register.passwordLabel")}
 					</Label>
-					<InputGroup>
+					<InputGroup className="border border-default">
 						<InputGroup.Input
 							name="password"
 							type={showPassword ? "text" : "password"}
@@ -162,18 +164,20 @@ export const Register = () => {
 							}}
 						/>
 						<InputGroup.Suffix>
-							<button
-								type="button"
+							<Button
+								variant="ghost"
+								size="sm"
+								isIconOnly
 								onClick={() => setShowPassword(!showPassword)}
-								className="text-md text-icon-secondary hover:text-icon-primary cursor-pointer"
 								aria-label={
 									showPassword
 										? t("Register.hidePassword")
 										: t("Register.showPassword")
 								}
+								className="ml-32"
 							>
 								{showPassword ? <LuEyeOff /> : <LuEye />}
-							</button>
+							</Button>
 						</InputGroup.Suffix>
 					</InputGroup>
 					<FieldError>{fieldErrors.password}</FieldError>
@@ -192,6 +196,7 @@ export const Register = () => {
 						onChange={(e) => {
 							setConfirmPassword(e.target.value);
 						}}
+						className="border border-default"
 					/>
 					<FieldError>{fieldErrors.confirmPassword}</FieldError>
 				</TextField>

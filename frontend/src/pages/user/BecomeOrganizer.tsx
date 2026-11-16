@@ -84,6 +84,7 @@ export const BecomeOrganizer = () => {
 								name="organizationName"
 								variant="secondary"
 								placeholder={t("BecomeOrganizer.organizationNamePlaceholder")}
+								className="border border-default"
 							/>
 						</TextField>
 
@@ -94,6 +95,7 @@ export const BecomeOrganizer = () => {
 								type="tel"
 								variant="secondary"
 								placeholder={t("BecomeOrganizer.phonePlaceholder")}
+								className="border border-default"
 							/>
 						</TextField>
 					</div>
@@ -104,6 +106,7 @@ export const BecomeOrganizer = () => {
 							name="reason"
 							variant="secondary"
 							placeholder={t("BecomeOrganizer.reasonPlaceholder")}
+							className="border border-default"
 						/>
 					</TextField>
 
@@ -113,6 +116,7 @@ export const BecomeOrganizer = () => {
 							name="experience"
 							variant="secondary"
 							placeholder={t("BecomeOrganizer.experiencePlaceholder")}
+							className="border border-default"
 						/>
 					</TextField>
 
