@@ -37,7 +37,7 @@ export const EventCard = ({ event }: EventCardProps) => {
 				/>
 			)}
 
-			<div className="absolute inset-0 bg-linear-to-t from-surface-raised via-surface-raised/90 to-surface-raised/10" />
+			<div className="absolute inset-0 bg-linear-to-t from-surface-raised via-surface-raised/95 via-40% to-surface-raised/10" />
 
 			<div className="z-content flex flex-col gap-4">
 				<Card.Header className="flex-row items-start justify-between gap-3 p-0">
