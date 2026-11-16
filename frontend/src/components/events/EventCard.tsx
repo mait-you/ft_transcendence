@@ -1,7 +1,7 @@
 import { Card } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuArrowRight, LuCalendar, LuMapPin } from "react-icons/lu";
-import { Glass } from "glisse";
+// import { Glass } from "glisse";
 import { useNavigate } from "react-router-dom";
 
 import { Button, Chip } from "@/components/ui";
@@ -38,13 +38,13 @@ export const EventCard = ({ event }: EventCardProps) => {
 				/>
 			)}
 
-			<div className="absolute inset-0 bg-linear-to-t from-surface via-surface/80 to-surface/10" />
+			<div className="absolute inset-0 bg-linear-to-t from-surface-raised via-surface-raised/90 to-surface-raised/10" />
 
 			<div className="flex flex-col z-content">
 				<Card.Header className="flex-row items-start justify-between gap-2 p-2">
-					<Glass className="rounded-full px-3 py-1 text-xs font-medium">
+					<span className="rounded-full px-3 py-1 text-xs font-medium border-thin border-white/20 bg-white/15 text-white backdrop-blur-md">
 						{event.categories?.categorie_name ?? t("EventCard.uncategorized")}
-					</Glass>
+					</span>
 					<Chip className="bg-neutral-0 px-3 py-1 font-bold text-primary shadow-raised">
 						{price}
 					</Chip>
