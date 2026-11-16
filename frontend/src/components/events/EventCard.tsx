@@ -2,6 +2,7 @@ import { Card } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuArrowRight, LuClock, LuMapPin } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
+import { Separator } from "@heroui/react";
 
 import { Button, Chip } from "@/components/ui";
 import { ROUTES } from "@/constants";
@@ -25,7 +26,7 @@ export const EventCard = ({ event }: EventCardProps) => {
 		Number(event.price) === 0 ? t("EventCard.free") : formatPrice(event.price, language);
 
 	return (
-		<Card className="group relative flex aspect-4/5 flex-col justify-end overflow-hidden rounded-2xl border shadow-raised transition-all duration-700 hover:scale-101 hover:shadow-overlay">
+		<Card className="group relative flex sm:h-125 flex-col justify-end overflow-hidden rounded-2xl border shadow-raised transition-all duration-700 hover:scale-101 hover:shadow-overlay">
 			{event.cover_image && (
 				<img
 					src={event.cover_image}
@@ -68,6 +69,8 @@ export const EventCard = ({ event }: EventCardProps) => {
 								</span>
 							</div>
 						)}
+
+						<Separator orientation="vertical" variant="secondary" />
 
 						<div className="flex min-w-0 flex-col gap-2">
 							{startDate && (
