@@ -1,14 +1,13 @@
 import { Card } from "@heroui/react";
 import { useTranslation } from "react-i18next";
-import { LuArrowRight, LuCalendar, LuMapPin } from "react-icons/lu";
-// import { Glass } from "glisse";
+import { LuArrowRight, LuClock, LuMapPin } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
 
 import { Button, Chip } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useLanguage } from "@/hooks";
 import type { Event } from "@/types";
-import { formatDateShort } from "@/utils/formatDate";
+import { formatDate } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
 
 interface EventCardProps {
@@ -20,65 +19,83 @@ export const EventCard = ({ event }: EventCardProps) => {
 	const { language } = useLanguage();
 	const navigate = useNavigate();
 
-	const startDate = formatDateShort(event.start_date, language);
-	const endDate = formatDateShort(event.end_date, language);
-	const date = startDate === endDate ? startDate : `${startDate} - ${endDate}`;
+	const startDate = event.start_date ? formatDate(event.start_date, language) : null;
+
 	const price =
 		Number(event.price) === 0 ? t("EventCard.free") : formatPrice(event.price, language);
 
 	return (
-		<Card className="group relative flex justify-end aspect-4/5 flex-col overflow-hidden rounded-2xl border shadow-raised transition-shadow duration-700 hover:shadow-overlay">
+		<Card className="group relative flex aspect-4/5 flex-col justify-end overflow-hidden rounded-2xl border shadow-raised transition-all duration-700 hover:scale-101 hover:shadow-overlay">
 			{event.cover_image && (
 				<img
 					src={event.cover_image}
 					alt={event.title}
 					loading="lazy"
 					decoding="async"
-					className="absolute inset-0 size-full object-cover transition-transform group-hover:scale-105"
+					className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
 				/>
 			)}
 
 			<div className="absolute inset-0 bg-linear-to-t from-surface-raised via-surface-raised/90 to-surface-raised/10" />
 
-			<div className="flex flex-col z-content">
-				<Card.Header className="flex-row items-start justify-between gap-2 p-2">
-					<span className="rounded-full px-3 py-1 text-xs font-medium border-thin border-white/20 bg-white/15 text-white backdrop-blur-md">
+			<div className="z-content flex flex-col gap-4">
+				<Card.Header className="flex-row items-start justify-between gap-3 p-0">
+					<span className="rounded-full px-3 py-1 text-xs font-medium border-thin border-inverse/20 bg-inverse/15 backdrop-blur-md">
 						{event.categories?.categorie_name ?? t("EventCard.uncategorized")}
 					</span>
-					<Chip className="bg-neutral-0 px-3 py-1 font-bold text-primary shadow-raised">
+
+					<Chip
+						radius="full"
+						className="bg-highlight px-3 py-1 text-sx font-bold text-on-highlight shadow-raised"
+					>
 						{price}
 					</Chip>
 				</Card.Header>
 
-				<Card.Content className="flex-col gap-2 p-2">
+				<Card.Content className="flex-col gap-3 p-0">
 					<Card.Title className="font-display text-xl font-semibold">
 						{event.title}
 					</Card.Title>
 
-					{event.start_date && event.end_date && (
-						<Card.Description className="flex items-center gap-2">
-							<LuCalendar size={20} />
-							<span>{date}</span>
-						</Card.Description>
-					)}
+					<div className="flex items-center gap-4">
+						{startDate && (
+							<div className="flex flex-col items-center px-3 py-2">
+								<span className="text-xl font-bold text-default">
+									{startDate.day}
+								</span>
+								<span className="text-xs font-semibold text-highlight">
+									{startDate.month}
+								</span>
+							</div>
+						)}
 
-					<Card.Description className="flex items-center gap-2">
-						<LuMapPin size={20} />
-						<span className="truncate">
-							{event.event_location ?? t("EventCard.locationNotProvided")}
-						</span>
-					</Card.Description>
+						<div className="flex min-w-0 flex-col gap-2">
+							{startDate && (
+								<Card.Description className="flex items-center gap-2">
+									<LuClock size={16} />
+									<span>{startDate.time}</span>
+								</Card.Description>
+							)}
+
+							<Card.Description className="flex items-center gap-2">
+								<LuMapPin size={16} />
+								<span className="truncate">
+									{event.event_location ?? t("EventCard.locationNotProvided")}
+								</span>
+							</Card.Description>
+						</div>
+					</div>
 				</Card.Content>
 
-				<Card.Footer className="pt-2">
+				<Card.Footer className="p-0">
 					<Button
 						onClick={() => navigate(ROUTES.EVENT_DETAILS.replace(":id", event.id))}
-						className="group w-full text-sm"
+						className="w-full text-sm"
 					>
 						{t("EventCard.viewEvent")}
 						<LuArrowRight
 							size={20}
-							className="transition-transform group-hover:translate-x-1  rtl:group-hover:-translate-x-1 rtl:-scale-x-100 "
+							className="transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
 						/>
 					</Button>
 				</Card.Footer>

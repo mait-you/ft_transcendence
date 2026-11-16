@@ -115,15 +115,15 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 																{event.title}
 															</Label>
 															<Description className="text-sm text-secondary">
-																{formatDate(
-																	event.start_date,
-																	language,
-																)}
-																{" - "}
-																{formatDate(
-																	event.end_date,
-																	language,
-																)}
+																{[event.start_date, event.end_date]
+																	.map((date) => {
+																		const d = formatDate(
+																			date,
+																			language,
+																		);
+																		return `${d.day} ${d.month}, ${d.hour}:${d.minute}`;
+																	})
+																	.join(" to ")}
 															</Description>
 														</div>
 													</ListBox.Item>

@@ -21,7 +21,13 @@
 	--color-neutral-950: #0d1117;
 	--color-neutral-1000: #010409;
 
-	/* Indigo — primary brand scale. 500 is the main brand color (#5847d8), 400 is the secondary accent (#8476ee). */
+	/* Brand palette follows the 60-30-10 rule (applied to brand presence, not to every surface;
+	   neutrals still carry the layout):
+	     60% → indigo-500 (#5847d8)  dominant: primary actions, focus, links, selected states
+	     30% → indigo-400 (#8476ee)  secondary: brand borders, dark-mode brand text, soft tints
+	     10% → coral-500  (#ff745d)  accent: "highlight" role — prices, badges, promotional CTAs */
+
+	/* Indigo — primary brand scale. 500 is the main brand color (#5847d8), 400 is the secondary brand color (#8476ee). */
 	--color-indigo-100: #eae8fd;
 	--color-indigo-200: #d4cffb;
 	--color-indigo-300: #b0a7f5;
@@ -31,6 +37,19 @@
 	--color-indigo-700: #392ba3;
 	--color-indigo-800: #2d2282;
 	--color-indigo-900: #221a63;
+
+	/* Coral — accent scale (10%). 500 is the accent color (#ff745d).
+	   Bold coral fills need dark text (white on coral-500 is only 2.7:1). */
+	--color-coral-100: #ffece8;
+	--color-coral-200: #ffd5cc;
+	--color-coral-300: #ffb3a5;
+	--color-coral-400: #ff927f;
+	--color-coral-500: #ff745d;
+	--color-coral-600: #e9563e;
+	--color-coral-700: #d94a33;
+	--color-coral-800: #b13a26;
+	--color-coral-900: #7a2a1f;
+	--color-coral-950: #3d1610;
 
 	/* Green — success. */
 	--color-green-100: #d8f3e2;

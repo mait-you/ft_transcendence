@@ -32,6 +32,9 @@ export const EventDetails = () => {
 		);
 	}
 
+	const startDate = formatDate(event.start_date, language);
+	const endDate = formatDate(event.end_date, language);
+
 	return (
 		<section className="flex flex-1 bg-surface px-4 py-10 md:px-8 md:py-16 lg:py-24">
 			<div className="mx-auto w-full max-w-7xl">
@@ -69,10 +72,10 @@ export const EventDetails = () => {
 
 					<div className="grid justify-items-center items-center gap-6 rounded-lg border-thin border-default bg-surface-raised p-3 sm:grid-cols-3 lg:col-span-2">
 						<div>
-							<p className="text-sm text-secondary">{t("EventDetails.date")}</p>
 							<p className="mt-2 font-medium text-primary">
-								{formatDate(event.start_date, language)} -{" "}
-								{formatDate(event.end_date, language)}
+								{`${startDate.day} ${startDate.month} ${startDate.year}, ${startDate.hour}:${startDate.minute}`}
+								{" - "}
+								{`${endDate.day} ${endDate.month} ${endDate.year}, ${endDate.hour}:${endDate.minute}`}
 							</p>
 						</div>
 

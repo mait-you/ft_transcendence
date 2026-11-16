@@ -18,6 +18,7 @@
 	--surface-tertiary-foreground: var(--ds-text-default);
 	--overlay: var(--ds-surface-overlay);
 	--overlay-foreground: var(--ds-text-default);
+	--background-inverse: var(--ds-background-inverse);
 
 	/* Interactive & Controls */
 	--accent: var(--ds-background-primary);
