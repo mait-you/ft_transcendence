@@ -46,11 +46,6 @@
 		"successTitle": "Application submitted!",
 		"title": "Become an Organizer"
 	},
-	"Dashboard": {
-		"badge": "Dashboard",
-		"description": "Manage your tickets, discover upcoming events, and keep track of your activities.",
-		"title": "Welcome to your dashboard"
-	},
 	"EventCard": {
 		"free": "Free",
 		"locationNotProvided": "Location not provided",
@@ -60,7 +55,6 @@
 	"EventDetails": {
 		"arrivalNotice": "Please arrive 15 minutes before the event starts for check-in and seating.",
 		"contactOrganizer": "Contact organizer",
-		"date": "Date",
 		"errorTitle": "Unable to display event",
 		"free": "Free",
 		"loading": "Loading event...",
@@ -113,11 +107,9 @@
 		"badge": "Home",
 		"categoriesEmpty": "No categories available.",
 		"categoriesError": "Failed to load categories.",
-		"categoriesLoading": "Loading categories...",
 		"description": "Search for what you need, or start exploring the platform.",
 		"eventsEmpty": "No events available.",
 		"eventsError": "Failed to load events.",
-		"eventsLoading": "Loading events...",
 		"welcomeBack": "Welcome back"
 	},
 	"LanguageSwitcher": {
@@ -234,6 +226,18 @@
 	},
 	"SearchField": {
 		"clearSearch": "Clear search"
+	},
+	"Sidebar": {
+		"backToEventra": "Back to Eventra",
+		"collapse": "Collapse Sidebar",
+		"createEvent": "Create Event",
+		"expand": "Expand Sidebar",
+		"guest": "Guest",
+		"myEvents": "My Events",
+		"myTickets": "My Tickets",
+		"organizerMenu": "Organizer menu",
+		"overview": "Overview",
+		"workspace": "Workspace"
 	},
 	"Tabs": {
 		"options": "Options"

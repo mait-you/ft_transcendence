@@ -46,11 +46,6 @@
 		"successTitle": "Candidature envoyée !",
 		"title": "Devenir organisateur"
 	},
-	"Dashboard": {
-		"badge": "Tableau de bord",
-		"description": "Gérez vos billets, découvrez les événements à venir et suivez vos activités.",
-		"title": "Bienvenue sur votre tableau de bord"
-	},
 	"EventCard": {
 		"free": "Gratuit",
 		"locationNotProvided": "Lieu non renseigné",
@@ -60,7 +55,6 @@
 	"EventDetails": {
 		"arrivalNotice": "Veuillez arriver 15 minutes avant le début de l'événement pour l'enregistrement et le placement.",
 		"contactOrganizer": "Contacter l'organisateur",
-		"date": "Date",
 		"errorTitle": "Impossible d'afficher l'événement",
 		"free": "Gratuit",
 		"loading": "Chargement de l'événement...",
@@ -113,11 +107,9 @@
 		"badge": "Accueil",
 		"categoriesEmpty": "Aucune catégorie disponible.",
 		"categoriesError": "Échec du chargement des catégories.",
-		"categoriesLoading": "Chargement des catégories...",
 		"description": "Recherchez ce dont vous avez besoin ou commencez à explorer la plateforme.",
 		"eventsEmpty": "Aucun événement disponible.",
 		"eventsError": "Échec du chargement des événements.",
-		"eventsLoading": "Chargement des événements...",
 		"welcomeBack": "Bon retour"
 	},
 	"LanguageSwitcher": {
@@ -234,6 +226,18 @@
 	},
 	"SearchField": {
 		"clearSearch": "Effacer la recherche"
+	},
+	"Sidebar": {
+		"backToEventra": "Retour à Eventra",
+		"collapse": "Réduire la barre",
+		"createEvent": "Créer un événement",
+		"expand": "Agrandir la barre",
+		"guest": "Invité",
+		"myEvents": "Mes événements",
+		"myTickets": "Mes billets",
+		"organizerMenu": "Menu organisateur",
+		"overview": "Aperçu",
+		"workspace": "Espace de travail"
 	},
 	"Tabs": {
 		"options": "Options"

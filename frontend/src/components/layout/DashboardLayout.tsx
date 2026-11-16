@@ -7,6 +7,7 @@ import { LuMenu, LuArrowLeft, LuArrowRight } from "react-icons/lu";
 import { NavLink, Link } from "react-router-dom";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useTranslation } from "react-i18next";
+import { getOrganizerLinks } from "@/components/layout/organizerNavConfig";
 
 export interface NavItem {
 	to: string;
@@ -14,15 +15,12 @@ export interface NavItem {
 	icon?: ReactNode;
 }
 
-interface DashboardLayoutProps {
-	links: NavItem[];
-}
-
-const DashboardLayout = ({ links }: DashboardLayoutProps) => {
+const DashboardLayout = () => {
 	const { user } = useAuth();
-	const { i18n } = useTranslation();
+	const { t, i18n } = useTranslation();
 	const isRtl = i18n.dir() === "rtl";
 	const state = useOverlayState();
+	const links = getOrganizerLinks(t);
 	return (
 		<div className="flex flex-1">
 			<Sidebar links={links} />
@@ -30,7 +28,7 @@ const DashboardLayout = ({ links }: DashboardLayoutProps) => {
 				<Drawer state={state}>
 					<Button variant="tertiary" size="sm" className="mb-4 flex md:hidden">
 						<LuMenu size={20} aria-hidden />
-						Organizer menu
+						{t("Sidebar.organizerMenu")}
 					</Button>
 					<Drawer.Backdrop variant="blur">
 						<Drawer.Content
@@ -54,13 +52,14 @@ const DashboardLayout = ({ links }: DashboardLayoutProps) => {
 												className="uppercase text-[10px] font-semibold tracking-wider
 											text-secondary leading-none"
 											>
-												Workspace
+												{t("Sidebar.workspace")}
 											</span>
 											<span
 												className="text-sm font-semibold text-default capitalize
 											truncate mt-1"
 											>
-												{user?.user_role?.toLowerCase() ?? "Guest"}
+												{user?.user_role?.toLowerCase() ??
+													t("Sidebar.guest")}
 											</span>
 										</div>
 									</Drawer.Heading>
@@ -120,7 +119,7 @@ const DashboardLayout = ({ links }: DashboardLayoutProps) => {
 										) : (
 											<LuArrowLeft size={16} aria-hidden />
 										)}
-										<span>Back to Eventra</span>
+										<span>{t("Sidebar.backToEventra")}</span>
 									</Link>
 								</Drawer.Footer>
 							</Drawer.Dialog>

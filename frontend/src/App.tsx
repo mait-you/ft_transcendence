@@ -3,7 +3,6 @@ import { Spinner } from "@heroui/react";
 import { Route, Routes } from "react-router-dom";
 import { GuestRoute } from "@/components/auth/GuestRoute";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
-import { organizerLinks } from "@/components/layout/organizerNavConfig";
 import MainLayout from "@/components/layout/MainLayout";
 import { ROUTES } from "@/constants";
 import { AppProviders } from "./AppProviders";
@@ -64,7 +63,7 @@ const App = () => {
 						<Route
 							element={
 								<ProtectedRoute allowedRoles={["ORGANIZER"]}>
-									<DashboardLayout links={organizerLinks} />
+									<DashboardLayout />
 								</ProtectedRoute>
 							}
 						>
