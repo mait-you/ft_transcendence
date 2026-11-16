@@ -1,9 +1,11 @@
 import { useTranslation } from "react-i18next";
 
 import { Tabs } from "@/components/ui";
+import { useLanguage } from "@/hooks";
 
 export const LanguageSwitcher = () => {
-	const { t, i18n } = useTranslation();
+	const { t } = useTranslation();
+	const { language, setLanguage } = useLanguage();
 
 	const languages = [
 		{ id: "ar", label: "AR", ariaLabel: "العربية" },
@@ -17,12 +19,12 @@ export const LanguageSwitcher = () => {
 			size="sm"
 			radius="full"
 			items={languages}
-			label={t("common.language", { defaultValue: "Language" })}
-			selectedKey={i18n.resolvedLanguage ?? "en"}
+			label={t("LanguageSwitcher.language")}
+			selectedKey={language}
 			onSelectionChange={(key) => {
-				const language = String(key);
-				localStorage.setItem("language", language);
-				void i18n.changeLanguage(language);
+				if (key === "ar" || key === "fr" || key === "en") {
+					setLanguage(key);
+				}
 			}}
 			className="w-full"
 		/>

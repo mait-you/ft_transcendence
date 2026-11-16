@@ -40,7 +40,7 @@ export const Breadcrumbs = ({
 			separator={
 				<span>
 					<span className={styles.separator()}>
-						{separator ?? <LuChevronRight className="size-full rtl:rotate-180" />}
+						{separator ?? <LuChevronRight className="size-full" />}
 					</span>
 				</span>
 			}

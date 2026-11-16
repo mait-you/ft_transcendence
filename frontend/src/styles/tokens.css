@@ -6,31 +6,50 @@
 @theme {
 	/* Neutral */
 	--color-neutral-0: #ffffff;
-	--color-neutral-50: #f7f7fb;
-	--color-neutral-100: #eff0f6;
-	--color-neutral-150: #e8eaf1;
-	--color-neutral-200: #e2e3ec;
-	--color-neutral-300: #c9cbd8;
-	--color-neutral-400: #a3a6b8;
-	--color-neutral-500: #6b6e84;
-	--color-neutral-600: #555869;
-	--color-neutral-700: #45485b;
-	--color-neutral-800: #2f3142;
-	--color-neutral-850: #252736;
-	--color-neutral-900: #1c1d2a;
-	--color-neutral-950: #14151f;
-	--color-neutral-1000: #0e0f17;
+	--color-neutral-50: #f6f8fa;
+	--color-neutral-100: #f0f6fc;
+	--color-neutral-150: #eff2f5;
+	--color-neutral-200: #d1d9e0;
+	--color-neutral-300: #9198a1;
+	--color-neutral-400: #818b98;
+	--color-neutral-500: #656c76;
+	--color-neutral-600: #59636e;
+	--color-neutral-700: #3d444d;
+	--color-neutral-800: #212830;
+	--color-neutral-850: #1f2328;
+	--color-neutral-900: #151b23;
+	--color-neutral-950: #0d1117;
+	--color-neutral-1000: #010409;
 
-	/* Indigo — primary brand scale. 500 is the brand color. */
-	--color-indigo-100: #e6e7fd;
-	--color-indigo-200: #cfd0fb;
-	--color-indigo-300: #aeb0f7;
-	--color-indigo-400: #8a8df3;
-	--color-indigo-500: #5e63ee;
-	--color-indigo-600: #4b4fd9;
-	--color-indigo-700: #3d40b5;
-	--color-indigo-800: #32348f;
-	--color-indigo-900: #282a6e;
+	/* Brand palette follows the 60-30-10 rule (applied to brand presence, not to every surface;
+	   neutrals still carry the layout):
+	     60% → indigo-500 (#5847d8)  dominant: primary actions, focus, links, selected states
+	     30% → indigo-400 (#8476ee)  secondary: brand borders, dark-mode brand text, soft tints
+	     10% → coral-500  (#ff745d)  accent: "highlight" role — prices, badges, promotional CTAs */
+
+	/* Indigo — primary brand scale. 500 is the main brand color (#5847d8), 400 is the secondary brand color (#8476ee). */
+	--color-indigo-100: #eae8fd;
+	--color-indigo-200: #d4cffb;
+	--color-indigo-300: #b0a7f5;
+	--color-indigo-400: #8476ee;
+	--color-indigo-500: #5847d8;
+	--color-indigo-600: #4736c4;
+	--color-indigo-700: #392ba3;
+	--color-indigo-800: #2d2282;
+	--color-indigo-900: #221a63;
+
+	/* Coral — accent scale (10%). 500 is the accent color (#ff745d).
+	   Bold coral fills need dark text (white on coral-500 is only 2.7:1). */
+	--color-coral-100: #ffece8;
+	--color-coral-200: #ffd5cc;
+	--color-coral-300: #ffb3a5;
+	--color-coral-400: #ff927f;
+	--color-coral-500: #ff745d;
+	--color-coral-600: #e9563e;
+	--color-coral-700: #d94a33;
+	--color-coral-800: #b13a26;
+	--color-coral-900: #7a2a1f;
+	--color-coral-950: #3d1610;
 
 	/* Green — success. */
 	--color-green-100: #d8f3e2;
@@ -50,7 +69,7 @@
 	--color-amber-400: #f5a524;
 	--color-amber-500: #e08a0b;
 	--color-amber-600: #bb6c06;
-	--color-amber-700: #955309;
+	--color-amber-700: #925008;
 	--color-amber-800: #78420e;
 	--color-amber-900: #62370f;
 
@@ -144,6 +163,7 @@
 	--container-page: 80rem; /* 1280px */
 
 	/* Stacking layers → z-dropdown … z-tooltip */
+	--z-index-content: 10;
 	--z-index-sticky: 100;
 	--z-index-dropdown: 200;
 	--z-index-blanket: 300;

@@ -13,8 +13,11 @@
 	--text-color-success: var(--ds-text-success);
 	--text-color-warning: var(--ds-text-warning);
 	--text-color-danger: var(--ds-text-danger);
+	--text-color-highlight: var(--ds-text-highlight);
 	--text-color-on-bold: var(--ds-text-on-bold);
 	--text-color-on-warning: var(--ds-text-on-warning);
+	--text-color-on-highlight: var(--ds-text-on-highlight);
+	--text-color-inverse: var(--ds-text-inverse);
 
 	/* Icons */
 	--text-color-icon: var(--ds-text-default);
@@ -24,7 +27,10 @@
 	--text-color-icon-success: var(--ds-text-success);
 	--text-color-icon-warning: var(--ds-text-warning);
 	--text-color-icon-danger: var(--ds-text-danger);
+	--text-color-icon-highlight: var(--ds-text-highlight);
 	--text-color-icon-on-bold: var(--ds-text-on-bold);
+	--text-color-icon-on-highlight: var(--ds-text-on-highlight);
+	--text-color-icon-inverse: var(--ds-text-inverse);
 
 	/* Surfaces */
 	--background-color-surface: var(--ds-surface);
@@ -46,6 +52,19 @@
 	--background-color-primary-pressed: var(--ds-background-primary-pressed);
 	--background-color-primary-secondary: var(--ds-background-primary-secondary);
 	--background-color-primary-secondary-hovered: var(--ds-background-primary-secondary-hovered);
+
+	/* Backgrounds — highlight (coral accent) */
+	--background-color-highlight: var(--ds-background-highlight);
+	--background-color-highlight-hovered: var(--ds-background-highlight-hovered);
+	--background-color-highlight-pressed: var(--ds-background-highlight-pressed);
+	--background-color-highlight-secondary: var(--ds-background-highlight-secondary);
+	--background-color-highlight-secondary-hovered: var(
+		--ds-background-highlight-secondary-hovered
+	);
+
+	/* Backgrounds — inverse (opposite theme) */
+	--background-color-inverse: var(--ds-background-inverse);
+	--background-color-inverse-hovered: var(--ds-background-inverse-hovered);
 
 	/* Backgrounds — status */
 	--background-color-success: var(--ds-background-success);
@@ -73,6 +92,8 @@
 	--border-color-success: var(--ds-border-success);
 	--border-color-warning: var(--ds-border-warning);
 	--border-color-danger: var(--ds-border-danger);
+	--border-color-highlight: var(--ds-border-highlight);
+	--border-color-inverse: var(--ds-border-inverse);
 	--ring-color-focused: var(--ds-border-focused);
 
 	/* Shadows → shadow-raised · shadow-overflow · shadow-overlay */

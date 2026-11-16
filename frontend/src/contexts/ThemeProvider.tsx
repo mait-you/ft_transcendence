@@ -1,32 +1,27 @@
-import { type ReactNode, useEffect, useState } from "react";
-import { useMediaQuery } from "usehooks-ts";
+import { type ReactNode, useEffect } from "react";
+import { useLocalStorage, useMediaQuery } from "usehooks-ts";
 
 import { type ResolvedTheme, type Theme, ThemeContext } from "./ThemeContext";
 
 const STORAGE_KEY = "app-theme";
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-	const [theme, setThemeState] = useState<Theme>(() => {
-		const stored = localStorage.getItem(STORAGE_KEY);
-		return stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
+const isTheme = (value: string): value is Theme =>
+	value === "light" || value === "dark" || value === "system";
+
+export const ThemeProvider = ({ children }: { children: ReactNode }) => {
+	const [theme, setTheme] = useLocalStorage<Theme>(STORAGE_KEY, "system", {
+		serializer: (value) => value,
+		deserializer: (value) => (isTheme(value) ? value : "system"),
 	});
 
 	const prefersDark = useMediaQuery("(prefers-color-scheme: dark)");
+
 	const resolvedTheme: ResolvedTheme =
 		theme === "system" ? (prefersDark ? "dark" : "light") : theme;
-
-	const setTheme = (newTheme: Theme) => {
-		setThemeState(newTheme);
-		localStorage.setItem(STORAGE_KEY, newTheme);
-	};
 
 	useEffect(() => {
 		document.documentElement.dataset.theme = resolvedTheme;
 	}, [resolvedTheme]);
 
-	return (
-		<ThemeContext.Provider value={{ theme, resolvedTheme, setTheme }}>
-			{children}
-		</ThemeContext.Provider>
-	);
-}
+	return <ThemeContext.Provider value={{ theme, setTheme }}>{children}</ThemeContext.Provider>;
+};

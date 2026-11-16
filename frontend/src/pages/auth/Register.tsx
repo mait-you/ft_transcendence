@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { FieldError, Form, Input, InputGroup, Label, TextField } from "@heroui/react";
 import axios from "axios";
-import { useTranslation } from "react-i18next";
 import { FcGoogle } from "react-icons/fc";
+import { useTranslation } from "react-i18next";
 import { LuEye, LuEyeOff } from "react-icons/lu";
 import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
@@ -10,9 +10,9 @@ import { z } from "zod";
 import { Alert, Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useAuth } from "@/hooks";
+import { setApiToken } from "@/services/api";
 import { getMe, loginUser, registerUser } from "@/services/authService";
 import { getRegisterSchema } from "@/validations/authValidation";
-import { setApiToken } from "@/services/api";
 
 type FieldErrors = {
 	name?: string;
@@ -65,9 +65,9 @@ export const Register = () => {
 			});
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
-				setError(err.response?.data.message || t("auth.register.errors.networkError"));
+				setError(err.response?.data.message || t("Register.networkError"));
 			} else {
-				setError(t("auth.register.errors.defaultError"));
+				setError(t("Register.defaultError"));
 			}
 			setLoading(false);
 			return;
@@ -97,83 +97,87 @@ export const Register = () => {
 		<div className="max-w-md w-full mx-auto my-12 p-8 bg-surface-raised border border-default rounded-2xl shadow-raised">
 			<div className="mb-6">
 				<span className="text-xs uppercase tracking-wider font-semibold text-primary">
-					{t("auth.register.badge")}
+					{t("Register.badge")}
 				</span>
 				<h1 className="font-display text-2xl font-bold text-default mt-1">
-					{t("auth.register.title")}
+					{t("Register.title")}
 				</h1>
-				<p className="text-sm text-secondary mt-1">{t("auth.register.description")}</p>
+				<p className="text-sm text-secondary mt-1">{t("Register.description")}</p>
 			</div>
 
 			<Form validationBehavior="aria" className="space-y-4" onSubmit={handleSubmit}>
 				{error && (
-					<Alert variant="danger" title={t("auth.register.alerts.failedTitle")}>
+					<Alert variant="danger" title={t("Register.failedTitle")}>
 						{error}
 					</Alert>
 				)}
 
 				<TextField isInvalid={!!fieldErrors.name} isRequired>
 					<Label className="text-sm font-medium text-default">
-						{t("auth.fields.name.label")}
+						{t("Register.nameLabel")}
 					</Label>
 					<Input
 						name="displayName"
 						type="text"
 						autoComplete="name"
-						placeholder={t("auth.fields.name.placeholder")}
+						placeholder={t("Register.namePlaceholder")}
 						value={displayName}
 						onChange={(e) => {
 							setDisplayName(e.target.value);
 						}}
+						className="border border-default"
 					/>
 					<FieldError>{fieldErrors.name}</FieldError>
 				</TextField>
 
 				<TextField isInvalid={!!fieldErrors.email} isRequired>
 					<Label className="text-sm font-medium text-default">
-						{t("auth.fields.email.label")}
+						{t("Register.emailLabel")}
 					</Label>
 					<Input
 						name="email"
 						type="email"
 						autoComplete="email"
-						placeholder={t("auth.fields.email.placeholder")}
+						placeholder={t("Register.emailPlaceholder")}
 						value={email}
 						onChange={(e) => {
 							setEmail(e.target.value);
 						}}
+						className="border border-default"
 					/>
 					<FieldError>{fieldErrors.email}</FieldError>
 				</TextField>
 
 				<TextField isInvalid={!!fieldErrors.password} isRequired>
 					<Label className="text-sm font-medium text-default">
-						{t("auth.fields.password.label")}
+						{t("Register.passwordLabel")}
 					</Label>
-					<InputGroup>
+					<InputGroup className="border border-default">
 						<InputGroup.Input
 							name="password"
 							type={showPassword ? "text" : "password"}
 							autoComplete="new-password"
-							placeholder={t("auth.fields.password.registerPlaceholder")}
+							placeholder={t("Register.passwordPlaceholder")}
 							value={password}
 							onChange={(e) => {
 								setPassword(e.target.value);
 							}}
 						/>
 						<InputGroup.Suffix>
-							<button
-								type="button"
+							<Button
+								variant="ghost"
+								size="sm"
+								isIconOnly
 								onClick={() => setShowPassword(!showPassword)}
-								className="text-md text-icon-secondary hover:text-icon-primary cursor-pointer"
 								aria-label={
 									showPassword
-										? t("auth.fields.password.hidePassword")
-										: t("auth.fields.password.showPassword")
+										? t("Register.hidePassword")
+										: t("Register.showPassword")
 								}
+								className="ml-30"
 							>
 								{showPassword ? <LuEyeOff /> : <LuEye />}
-							</button>
+							</Button>
 						</InputGroup.Suffix>
 					</InputGroup>
 					<FieldError>{fieldErrors.password}</FieldError>
@@ -181,23 +185,24 @@ export const Register = () => {
 
 				<TextField isInvalid={!!fieldErrors.confirmPassword} isRequired>
 					<Label className="text-sm font-medium text-default">
-						{t("auth.fields.confirmPassword.label")}
+						{t("Register.confirmPasswordLabel")}
 					</Label>
 					<Input
 						name="confirmPassword"
 						type="password"
 						autoComplete="new-password"
-						placeholder={t("auth.fields.confirmPassword.placeholder")}
+						placeholder={t("Register.confirmPasswordPlaceholder")}
 						value={confirmPassword}
 						onChange={(e) => {
 							setConfirmPassword(e.target.value);
 						}}
+						className="border border-default"
 					/>
 					<FieldError>{fieldErrors.confirmPassword}</FieldError>
 				</TextField>
 
 				<Button type="submit" isPending={loading} className="w-full">
-					{loading ? t("auth.register.submitting") : t("auth.register.submit")}
+					{loading ? t("Register.submitting") : t("Register.submit")}
 				</Button>
 			</Form>
 
@@ -205,7 +210,7 @@ export const Register = () => {
 				<div className="relative flex items-center justify-center">
 					<span className="absolute w-full border-t border-default"></span>
 					<span className="relative bg-surface-raised px-3 text-xs uppercase tracking-wider text-secondary">
-						{t("auth.orContinueWith")}
+						{t("Register.orContinueWith")}
 					</span>
 				</div>
 
@@ -216,27 +221,29 @@ export const Register = () => {
 					onClick={handleGoogleLogin}
 				>
 					<FcGoogle size={20} />
-					{t("auth.continueWithGoogle")}
+					{t("Register.continueWithGoogle")}
 				</Button>
 				<p className="text-xs text-center text-secondary">
-					{t("auth.register.termsAgreement")}{" "}
+					{t("Register.termsAgreement")}{" "}
 					<Link to={ROUTES.TERMS} className="underline hover:text-primary">
-						{t("auth.register.termsLink")}
+						{t("Register.termsLink")}
 					</Link>{" "}
-					{t("common.and")}{" "}
+					{t("Register.and")}{" "}
 					<Link to={ROUTES.PRIVACY} className="underline hover:text-primary">
-						{t("auth.register.privacyLink")}
+						{t("Register.privacyLink")}
 					</Link>
 					.
 				</p>
 			</div>
 
 			<p className="mt-6 text-center text-sm text-secondary">
-				{t("auth.register.alreadyHaveAccount")}{" "}
+				{t("Register.alreadyHaveAccount")}{" "}
 				<Link to={ROUTES.LOGIN} className="font-medium text-primary hover:underline">
-					{t("navigation.login")}
+					{t("Register.loginLink")}
 				</Link>
 			</p>
 		</div>
 	);
 };
+
+export default Register;

@@ -1,294 +1,261 @@
 {
-	"admin": {
-		"dashboard": {
-			"badge": "Tableau de bord administrateur",
-			"description": "Gérez les utilisateurs, les événements et l'activité de la plateforme depuis un seul endroit.",
-			"title": "Gérez votre plateforme"
-		}
+	"AdminDashboard": {
+		"badge": "Tableau de bord administrateur",
+		"description": "Gérez les utilisateurs, les événements et l'activité de la plateforme depuis un seul endroit.",
+		"title": "Gérez votre plateforme"
 	},
-	"auth": {
-		"continueWithGoogle": "Continuer avec Google",
-		"fields": {
-			"confirmPassword": {
-				"label": "Confirmer le mot de passe",
-				"placeholder": "Répétez votre mot de passe"
-			},
-			"email": {
-				"label": "Adresse e-mail",
-				"placeholder": "vous@exemple.com"
-			},
-			"name": {
-				"label": "Nom",
-				"placeholder": "Votre nom"
-			},
-			"password": {
-				"hidePassword": "Masquer le mot de passe",
-				"label": "Mot de passe",
-				"placeholder": "•••••••••",
-				"registerPlaceholder": "Au moins 6 caractères",
-				"showPassword": "Afficher le mot de passe"
-			}
-		},
-		"login": {
-			"alerts": {
-				"failedTitle": "Échec de la connexion",
-				"googleFailedTitle": "Échec de l'authentification Google",
-				"registeredMessage": "Veuillez vous connecter avec votre adresse e-mail et votre mot de passe.",
-				"registeredTitle": "Compte créé avec succès !"
-			},
-			"createAccount": "Créer un compte",
-			"description": "Connectez-vous pour gérer vos billets et découvrir votre prochain événement.",
-			"errors": {
-				"invalidCredentials": "Identifiants invalides. Veuillez réessayer."
-			},
-			"forgotPassword": "Mot de passe oublié ?",
-			"noAccount": "Vous n'avez pas de compte ?",
-			"rememberMe": "Se souvenir de moi",
-			"submitting": "Connexion en cours...",
-			"welcomeBack": "Bon retour"
-		},
-		"oauth": {
-			"completingGoogle": "Connexion avec Google en cours...",
-			"errors": {
-				"accessDenied": "La connexion avec Google a été annulée. Veuillez réessayer ou utiliser votre adresse e-mail et votre mot de passe.",
-				"accountDeactivated": "Votre compte a été désactivé. Veuillez contacter l'assistance.",
-				"missingCode": "Impossible de vérifier votre compte Google. Veuillez réessayer.",
-				"serverError": "Une erreur est survenue de notre côté. Veuillez réessayer plus tard.",
-				"sessionExpired": "Votre session de connexion a expiré. Veuillez réessayer.",
-				"unexpected": "Une erreur inattendue est survenue lors de la connexion. Veuillez réessayer."
-			}
-		},
-		"orContinueWith": "ou continuer avec",
-		"register": {
-			"alerts": {
-				"failedTitle": "Échec de l'inscription"
-			},
-			"alreadyHaveAccount": "Vous avez déjà un compte ?",
-			"badge": "Rejoignez Eventra",
-			"description": "Rejoignez Eventra et donnez de la valeur à chaque expérience.",
-			"errors": {
-				"defaultError": "Échec de la création du compte. Veuillez réessayer.",
-				"networkError": "Échec de la création du compte. Veuillez vérifier votre connexion."
-			},
-			"privacyLink": "Politique de confidentialité",
-			"submit": "Créer un compte",
-			"submitting": "Création du compte...",
-			"termsAgreement": "En créant un compte, vous acceptez les",
-			"termsLink": "Conditions d'utilisation",
-			"title": "Créez votre compte"
-		},
-		"validation": {
-			"confirmPasswordRequired": "Veuillez confirmer votre mot de passe",
-			"emailInvalid": "Format d'e-mail invalide",
-			"emailRequired": "L'e-mail est requis",
-			"nameMax": "Le nom est trop long (30 caractères max)",
-			"nameMin": "Le nom doit comporter au moins 2 caractères",
-			"nameRequired": "Le nom est requis",
-			"passwordInvalid": "Mot de passe invalide",
-			"passwordMax": "Le mot de passe est trop long (100 caractères max)",
-			"passwordMin": "Le mot de passe doit comporter au moins 6 caractères",
-			"passwordRequired": "Le mot de passe est requis",
-			"passwordsDoNotMatch": "Les mots de passe ne correspondent pas"
-		}
+	"Alert": {
+		"dismissAlert": "Fermer l'alerte"
 	},
-	"becomeOrganizer": {
-		"benefits": {
-			"listHalls": {
-				"description": "Ajoutez vos salles, photos et tarifs en un seul endroit.",
-				"title": "Référencez vos salles"
-			},
-			"manageBookings": {
-				"description": "Consultez chaque demande et répondez rapidement aux clients.",
-				"title": "Gérez les réservations"
-			},
-			"reachClients": {
-				"description": "Les familles et les entreprises trouvent vos événements sur la plateforme.",
-				"title": "Touchez plus de clients"
-			}
-		},
+	"AuthValidation": {
+		"confirmPasswordRequired": "Veuillez confirmer votre mot de passe",
+		"emailInvalid": "Format d'e-mail invalide",
+		"emailRequired": "L'e-mail est requis",
+		"nameMax": "Le nom est trop long (30 caractères max)",
+		"nameMin": "Le nom doit comporter au moins 2 caractères",
+		"nameRequired": "Le nom est requis",
+		"passwordInvalid": "Mot de passe invalide",
+		"passwordMax": "Le mot de passe est trop long (100 caractères max)",
+		"passwordMin": "Le mot de passe doit comporter au moins 6 caractères",
+		"passwordRequired": "Le mot de passe est requis",
+		"passwordsDoNotMatch": "Les mots de passe ne correspondent pas"
+	},
+	"Avatar": {
+		"avatar": "Avatar"
+	},
+	"BecomeOrganizer": {
 		"description": "Soumettez votre candidature pour devenir organisateur d'événements. Nous examinons chaque demande et répondons par téléphone.",
-		"form": {
-			"experience": {
-				"label": "Expérience précédente",
-				"placeholder": "Décrivez votre expérience précédente dans l'événementiel..."
-			},
-			"organizationName": {
-				"label": "Nom de l'organisation",
-				"placeholder": "Votre organisation"
-			},
-			"phone": {
-				"label": "Numéro de téléphone",
-				"placeholder": "+212 ..."
-			},
-			"privacyNote": "Nous utilisons vos informations uniquement pour examiner cette candidature.",
-			"reason": {
-				"label": "Pourquoi souhaitez-vous devenir organisateur ?",
-				"placeholder": "Dites-nous pourquoi..."
-			},
-			"success": {
-				"message": "Merci pour votre candidature. Nous l'examinerons et vous contacterons prochainement.",
-				"title": "Candidature envoyée !"
-			},
-			"title": "Votre candidature"
-		},
+		"experienceLabel": "Expérience précédente",
+		"experiencePlaceholder": "Décrivez votre expérience précédente dans l'événementiel...",
+		"formTitle": "Votre candidature",
+		"listHallsDescription": "Ajoutez vos salles, photos et tarifs en un seul endroit.",
+		"listHallsTitle": "Référencez vos salles",
+		"manageBookingsDescription": "Consultez chaque demande et répondez rapidement aux clients.",
+		"manageBookingsTitle": "Gérez les réservations",
+		"organizationNameLabel": "Nom de l'organisation",
+		"organizationNamePlaceholder": "Votre organisation",
+		"phoneLabel": "Numéro de téléphone",
+		"phonePlaceholder": "+212 ...",
+		"privacyNote": "Nous utilisons vos informations uniquement pour examiner cette candidature.",
+		"reachClientsDescription": "Les familles et les entreprises trouvent vos événements sur la plateforme.",
+		"reachClientsTitle": "Touchez plus de clients",
+		"reasonLabel": "Pourquoi souhaitez-vous devenir organisateur ?",
+		"reasonPlaceholder": "Dites-nous pourquoi...",
+		"submit": "Envoyer",
+		"successMessage": "Merci pour votre candidature. Nous l'examinerons et vous contacterons prochainement.",
+		"successTitle": "Candidature envoyée !",
 		"title": "Devenir organisateur"
 	},
-	"common": {
-		"analytics": "Analytique",
-		"and": "et",
-		"avatar": "Avatar",
+	"Dashboard": {
+		"badge": "Tableau de bord",
+		"description": "Gérez vos billets, découvrez les événements à venir et suivez vos activités.",
+		"title": "Bienvenue sur votre tableau de bord"
+	},
+	"EventCard": {
+		"free": "Gratuit",
+		"locationNotProvided": "Lieu non renseigné",
+		"uncategorized": "Non catégorisé",
+		"viewEvent": "Voir l'événement"
+	},
+	"EventDetails": {
+		"arrivalNotice": "Veuillez arriver 15 minutes avant le début de l'événement pour l'enregistrement et le placement.",
+		"contactOrganizer": "Contacter l'organisateur",
+		"date": "Date",
+		"errorTitle": "Impossible d'afficher l'événement",
+		"free": "Gratuit",
+		"loading": "Chargement de l'événement...",
+		"location": "Lieu",
+		"locationNotProvided": "Lieu non renseigné",
+		"noDescription": "Aucune description fournie.",
+		"notFound": "Événement introuvable.",
+		"organizer": "Organisateur",
+		"price": "Prix",
+		"uncategorized": "Non catégorisé"
+	},
+	"EventSearchModal": {
+		"closeSearch": "Fermer la recherche",
+		"eventsEmpty": "Aucun événement disponible.",
+		"eventsError": "Échec du chargement des événements.",
+		"noResults": "Aucun événement trouvé.",
+		"searchPlaceholder": "Rechercher des événements..."
+	},
+	"Footer": {
+		"account": "Compte",
+		"adminDashboard": "Administration",
+		"administration": "Administration",
+		"becomeOrganizer": "Devenir organisateur",
 		"brandName": "Eventra",
-		"clearSearch": "Effacer la recherche",
-		"currencyAmount": "{{amount}} MAD",
-		"dismissAlert": "Fermer l'alerte",
-		"language": "Langue",
-		"loading": "Chargement...",
-		"next": "Suivant",
-		"noResults": "Aucun résultat trouvé.",
-		"options": "Options",
-		"overview": "Aperçu",
-		"previous": "Précédent",
-		"settings": "Paramètres",
-		"submit": "Envoyer",
-		"tryAgain": "Veuillez réessayer"
-	},
-	"errors": {
-		"notFound": {
-			"badge": "Erreur 404",
-			"description": "La page que vous recherchez n'existe pas ou a peut-être été déplacée.",
-			"title": "Page introuvable"
-		}
-	},
-	"events": {
-		"card": {
-			"free": "Gratuit",
-			"locationNotProvided": "Lieu non renseigné",
-			"uncategorized": "Non catégorisé",
-			"viewEvent": "Voir l'événement"
-		},
-		"details": {
-			"arrivalNotice": "Veuillez arriver 15 minutes avant le début de l'événement pour l'enregistrement et le placement.",
-			"contactOrganizer": "Contacter l'organisateur",
-			"date": "Date",
-			"errorTitle": "Impossible d'afficher l'événement",
-			"loadError": "Échec du chargement de l'événement.",
-			"loading": "Chargement de l'événement...",
-			"location": "Lieu",
-			"missingId": "Identifiant de l'événement manquant.",
-			"noDescription": "Aucune description fournie.",
-			"notFound": "Événement introuvable.",
-			"organizer": "Organisateur",
-			"price": "Prix"
-		},
-		"search": {
-			"clear": "Effacer la recherche",
-			"close": "Fermer la recherche",
-			"noResults": "Aucun événement trouvé.",
-			"placeholder": "Rechercher des événements..."
-		}
-	},
-	"footer": {
-		"columns": {
-			"account": "Compte",
-			"administration": "Administration",
-			"organizer": "Organisateur",
-			"platform": "Plateforme",
-			"support": "Assistance"
-		},
+		"contact": "Contact",
 		"copyright": "© Eventra. Tous droits réservés.",
-		"links": {
-			"becomeOrganizer": "Devenir organisateur",
-			"contact": "Contact",
-			"discoverEvents": "Découvrir les événements",
-			"helpCenter": "Centre d'aide"
-		},
-		"social": {
-			"instagram": "Instagram",
-			"twitter": "Twitter"
-		},
-		"tagline": "Découvrez, réservez et gérez des événements en un seul endroit."
-	},
-	"home": {
-		"badge": "Accueil",
-		"categories": {
-			"empty": "Aucune catégorie disponible.",
-			"error": "Échec du chargement des catégories.",
-			"loading": "Chargement des catégories..."
-		},
-		"description": "Recherchez ce dont vous avez besoin ou commencez à explorer la plateforme.",
-		"events": {
-			"empty": "Aucun événement disponible.",
-			"error": "Échec du chargement des événements.",
-			"loading": "Chargement des événements..."
-		},
-		"tabsDemo": {
-			"controlled": "5. État contrôlé (sélecteur de thème)",
-			"darkTheme": "Thème sombre",
-			"disabled": "6. Onglet désactivé",
-			"fullWidth": "8. Pleine largeur",
-			"languageSwitcher": "9. Sélecteur de langue",
-			"lightTheme": "Thème clair",
-			"orientation": "4. Orientation verticale",
-			"radius": "3. Rayon",
-			"selectedTheme": "Thème sélectionné : {{theme}}",
-			"separators": "7. Séparateurs",
-			"sizes": "2. Tailles",
-			"systemTheme": "Thème système",
-			"title": "Tests du composant Tabs",
-			"variants": "1. Variantes"
-		},
-		"title": "Bon retour"
-	},
-	"legal": {
-		"privacy": {
-			"comingSoon": "Contenu de la politique de confidentialité bientôt disponible...",
-			"title": "Politique de confidentialité"
-		},
-		"terms": {
-			"comingSoon": "Contenu des conditions d'utilisation bientôt disponible...",
-			"title": "Conditions d'utilisation"
-		}
-	},
-	"navigation": {
-		"adminDashboard": "Tableau de bord administrateur",
-		"closeMenu": "Fermer le menu",
 		"createEvent": "Créer un événement",
+		"dashboard": "Tableau de bord",
+		"discoverEvents": "Découvrir les événements",
+		"helpCenter": "Centre d'aide",
+		"instagram": "Instagram",
+		"login": "Se connecter",
+		"myTickets": "Mes billets",
+		"organizer": "Organisateur",
+		"platform": "Plateforme",
+		"profile": "Profil",
+		"signup": "S'inscrire",
+		"support": "Assistance",
+		"tagline": "Découvrez, réservez et gérez des événements en un seul endroit.",
+		"twitter": "Twitter"
+	},
+	"FormatPrice": {
+		"currencyAmount": "{{amount}} MAD",
+		"free": "Gratuit"
+	},
+	"GuestRoute": {
+		"loading": "Chargement..."
+	},
+	"Home": {
+		"badge": "Accueil",
+		"categoriesEmpty": "Aucune catégorie disponible.",
+		"categoriesError": "Échec du chargement des catégories.",
+		"categoriesLoading": "Chargement des catégories...",
+		"description": "Recherchez ce dont vous avez besoin ou commencez à explorer la plateforme.",
+		"eventsEmpty": "Aucun événement disponible.",
+		"eventsError": "Échec du chargement des événements.",
+		"eventsLoading": "Chargement des événements...",
+		"welcomeBack": "Bon retour"
+	},
+	"LanguageSwitcher": {
+		"language": "Langue"
+	},
+	"Login": {
+		"continueWithGoogle": "Continuer avec Google",
+		"createAccount": "Créer un compte",
+		"description": "Connectez-vous pour gérer vos billets et découvrir votre prochain événement.",
+		"emailLabel": "Adresse e-mail",
+		"emailPlaceholder": "vous@exemple.com",
+		"failedTitle": "Échec de la connexion",
+		"forgotPassword": "Mot de passe oublié ?",
+		"googleFailedTitle": "Échec de l'authentification Google",
+		"hidePassword": "Masquer le mot de passe",
+		"invalidCredentials": "Identifiants invalides. Veuillez réessayer.",
+		"noAccount": "Vous n'avez pas de compte ?",
+		"oauthAccessDenied": "La connexion avec Google a été annulée. Veuillez réessayer ou utiliser votre adresse e-mail et votre mot de passe.",
+		"oauthAccountDeactivated": "Votre compte a été désactivé. Veuillez contacter l'assistance.",
+		"oauthMissingCode": "Impossible de vérifier votre compte Google. Veuillez réessayer.",
+		"oauthServerError": "Une erreur est survenue de notre côté. Veuillez réessayer plus tard.",
+		"oauthSessionExpired": "Votre session de connexion a expiré. Veuillez réessayer.",
+		"oauthUnexpected": "Une erreur inattendue est survenue lors de la connexion. Veuillez réessayer.",
+		"orContinueWith": "ou continuer avec",
+		"passwordLabel": "Mot de passe",
+		"passwordPlaceholder": "•••••••••",
+		"registeredMessage": "Veuillez vous connecter avec votre adresse e-mail et votre mot de passe.",
+		"registeredTitle": "Compte créé avec succès !",
+		"rememberMe": "Se souvenir de moi",
+		"showPassword": "Afficher le mot de passe",
+		"submitting": "Connexion en cours...",
+		"title": "Se connecter",
+		"welcomeBack": "Bon retour"
+	},
+	"MyTickets": {
+		"badge": "Mes billets",
+		"description": "Consultez vos événements à venir et gérez tous les billets que vous avez achetés.",
+		"emptyDescription": "Vous n'avez encore réservé aucun billet. Explorez les événements à venir sur la page d'accueil pour trouver les sessions qui vous intéressent.",
+		"emptyTitle": "Aucun billet réservé pour le moment",
+		"title": "Vos billets, réunis au même endroit"
+	},
+	"Navbar": {
+		"adminDashboard": "Tableau de bord administrateur",
+		"brandName": "Eventra",
 		"dashboard": "Tableau de bord",
 		"discover": "Découvrir",
 		"login": "Se connecter",
-		"logout": "Se déconnecter",
 		"myTickets": "Mes billets",
 		"notifications": "Notifications",
-		"openMenu": "Ouvrir le menu",
-		"profile": "Profil",
+		"preferences": "Préférences",
 		"search": "Rechercher",
 		"signup": "S'inscrire"
 	},
-	"organizer": {
-		"dashboard": {
-			"badge": "Tableau de bord",
-			"description": "Gérez vos billets, découvrez les événements à venir et suivez vos activités.",
-			"title": "Bienvenue sur votre tableau de bord"
-		}
+	"NotFound": {
+		"badge": "Erreur 404",
+		"description": "La page que vous recherchez n'existe pas ou a peut-être été déplacée.",
+		"title": "Page introuvable"
 	},
-	"profile": {
+	"OAuthCallback": {
+		"completingGoogle": "Connexion avec Google en cours..."
+	},
+	"Pagination": {
+		"next": "Suivant",
+		"previous": "Précédent"
+	},
+	"Privacy": {
+		"comingSoon": "Contenu de la politique de confidentialité bientôt disponible...",
+		"title": "Politique de confidentialité"
+	},
+	"Profile": {
 		"badge": "Mon profil",
 		"description": "Consultez et mettez à jour vos informations personnelles, les paramètres de votre compte et vos préférences.",
 		"title": "Gérer votre profil"
 	},
-	"theme": {
-		"dark": "Sombre",
-		"label": "Thème",
-		"light": "Clair",
-		"system": "Système"
+	"ProfileMenu": {
+		"createEvent": "Créer un événement",
+		"logout": "Se déconnecter",
+		"profile": "Profil"
 	},
-	"tickets": {
-		"badge": "Mes billets",
-		"description": "Consultez vos événements à venir et gérez tous les billets que vous avez achetés.",
-		"empty": {
-			"description": "Vous n'avez encore réservé aucun billet. Explorez les événements à venir sur la page d'accueil pour trouver les sessions qui vous intéressent.",
-			"title": "Aucun billet réservé pour le moment"
-		},
-		"title": "Vos billets, réunis au même endroit"
+	"ProtectedRoute": {
+		"loading": "Chargement..."
+	},
+	"Register": {
+		"alreadyHaveAccount": "Vous avez déjà un compte ?",
+		"and": "et",
+		"badge": "Rejoignez Eventra",
+		"confirmPasswordLabel": "Confirmer le mot de passe",
+		"confirmPasswordPlaceholder": "Répétez votre mot de passe",
+		"continueWithGoogle": "Continuer avec Google",
+		"defaultError": "Échec de la création du compte. Veuillez réessayer.",
+		"description": "Rejoignez Eventra et donnez de la valeur à chaque expérience.",
+		"emailLabel": "Adresse e-mail",
+		"emailPlaceholder": "vous@exemple.com",
+		"failedTitle": "Échec de l'inscription",
+		"hidePassword": "Masquer le mot de passe",
+		"loginLink": "Se connecter",
+		"nameLabel": "Nom",
+		"namePlaceholder": "Votre nom",
+		"networkError": "Échec de la création du compte. Veuillez vérifier votre connexion.",
+		"orContinueWith": "ou continuer avec",
+		"passwordLabel": "Mot de passe",
+		"passwordPlaceholder": "Au moins 6 caractères",
+		"privacyLink": "Politique de confidentialité",
+		"showPassword": "Afficher le mot de passe",
+		"submit": "Créer un compte",
+		"submitting": "Création du compte...",
+		"termsAgreement": "En créant un compte, vous acceptez les",
+		"termsLink": "Conditions d'utilisation",
+		"title": "Créez votre compte"
+	},
+	"ResultsState": {
+		"noResults": "Aucun résultat trouvé.",
+		"tryAgain": "Veuillez réessayer"
+	},
+	"SearchField": {
+		"clearSearch": "Effacer la recherche"
+	},
+	"Tabs": {
+		"options": "Options"
+	},
+	"Terms": {
+		"comingSoon": "Contenu des conditions d'utilisation bientôt disponible...",
+		"title": "Conditions d'utilisation"
+	},
+	"ThemeSwitcher": {
+		"dark": "Sombre",
+		"light": "Clair",
+		"system": "Système",
+		"theme": "Thème"
+	},
+	"UseCategories": {
+		"error": "Échec du chargement des catégories."
+	},
+	"UseEventDetails": {
+		"loadError": "Échec du chargement de l'événement.",
+		"missingId": "Identifiant de l'événement manquant."
+	},
+	"UseEvents": {
+		"error": "Échec du chargement des événements."
 	}
 }

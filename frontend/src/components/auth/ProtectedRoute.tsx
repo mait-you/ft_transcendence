@@ -17,7 +17,7 @@ export const ProtectedRoute = ({ children, allowedRoles }: ProtectedRouteProps) 
 	const location = useLocation();
 
 	if (isLoading) {
-		return <div className="p-8 text-center text-secondary">{t("common.loading")}</div>;
+		return <div className="p-8 text-center text-secondary">{t("ProtectedRoute.loading")}</div>;
 	}
 
 	if (!isAuthenticated) {

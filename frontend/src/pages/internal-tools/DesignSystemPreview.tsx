@@ -95,7 +95,7 @@ export const DesignSystemPreview = () => {
 								variant="primary"
 								className="inline-flex items-center gap-1 text-sm font-medium"
 							>
-								Back to App <LuArrowRight className="size-3.5 rtl:rotate-180" />
+								Back to App <LuArrowRight className="size-3.5 rtl:-scale-x-100" />
 							</Link>
 						</div>
 					</div>
@@ -156,6 +156,34 @@ export const DesignSystemPreview = () => {
 									</td>
 									<td className="py-3 text-secondary">
 										Tinted surface for badges, alerts, active nav items
+									</td>
+								</tr>
+								<tr>
+									<td className="py-3 pe-4 font-medium">Highlight (Accent)</td>
+									<td className="py-3 pe-4 font-mono text-xs text-highlight">
+										bg-highlight / text-on-highlight
+									</td>
+									<td className="py-3 pe-4">
+										<div className="flex size-6 items-center justify-center rounded-md bg-highlight text-xs font-bold text-on-highlight">
+											A
+										</div>
+									</td>
+									<td className="py-3 text-secondary">
+										10% coral accent: prices, promo badges, standout CTAs
+									</td>
+								</tr>
+								<tr>
+									<td className="py-3 pe-4 font-medium">Inverse</td>
+									<td className="py-3 pe-4 font-mono text-xs">
+										bg-inverse / text-inverse / border-inverse
+									</td>
+									<td className="py-3 pe-4">
+										<div className="flex size-6 items-center justify-center rounded-md border-thin border-inverse bg-inverse text-icon-inverse">
+											<LuInfo className="size-4" />
+										</div>
+									</td>
+									<td className="py-3 text-secondary">
+										Opposite-theme colors: tooltips, snackbars, contrast blocks
 									</td>
 								</tr>
 								<tr>

@@ -1,294 +1,261 @@
 {
-	"admin": {
-		"dashboard": {
-			"badge": "Admin Dashboard",
-			"description": "Manage users, events, and platform activity from one place.",
-			"title": "Manage your platform"
-		}
+	"AdminDashboard": {
+		"badge": "Admin Dashboard",
+		"description": "Manage users, events, and platform activity from one place.",
+		"title": "Manage your platform"
 	},
-	"auth": {
-		"continueWithGoogle": "Continue with Google",
-		"fields": {
-			"confirmPassword": {
-				"label": "Confirm password",
-				"placeholder": "Repeat your password"
-			},
-			"email": {
-				"label": "Email Address",
-				"placeholder": "you@example.com"
-			},
-			"name": {
-				"label": "Name",
-				"placeholder": "Your name"
-			},
-			"password": {
-				"hidePassword": "Hide password",
-				"label": "Password",
-				"placeholder": "•••••••••",
-				"registerPlaceholder": "At least 6 characters",
-				"showPassword": "Show password"
-			}
-		},
-		"login": {
-			"alerts": {
-				"failedTitle": "Sign-in Failed",
-				"googleFailedTitle": "Google authentication failed",
-				"registeredMessage": "Please log in with your email and password.",
-				"registeredTitle": "Account created successfully!"
-			},
-			"createAccount": "Create account",
-			"description": "Login to manage tickets and discover your next event.",
-			"errors": {
-				"invalidCredentials": "Invalid credentials. Please try again."
-			},
-			"forgotPassword": "Forgot Password?",
-			"noAccount": "Don't have an account?",
-			"rememberMe": "Remember me",
-			"submitting": "Logging in...",
-			"welcomeBack": "Welcome back"
-		},
-		"oauth": {
-			"completingGoogle": "Completing Google login...",
-			"errors": {
-				"accessDenied": "Google sign-in was canceled. Please try again or use your email and password.",
-				"accountDeactivated": "Your account has been deactivated. Please contact support.",
-				"missingCode": "Could not verify your Google account. Please try again.",
-				"serverError": "Something went wrong on our end. Please try again later.",
-				"sessionExpired": "Your sign-in session expired. Please try again.",
-				"unexpected": "An unexpected error occurred during sign-in. Please try again."
-			}
-		},
-		"orContinueWith": "or continue with",
-		"register": {
-			"alerts": {
-				"failedTitle": "Sign-up Failed"
-			},
-			"alreadyHaveAccount": "Already have an account?",
-			"badge": "Join Eventra",
-			"description": "Join Eventra and make every experience count.",
-			"errors": {
-				"defaultError": "Failed to create account. Please try again.",
-				"networkError": "Failed to create account. Please check your connection."
-			},
-			"privacyLink": "Privacy Policy",
-			"submit": "Create Account",
-			"submitting": "Create Account...",
-			"termsAgreement": "By creating an account, you agree to",
-			"termsLink": "Terms",
-			"title": "Create your account"
-		},
-		"validation": {
-			"confirmPasswordRequired": "Please confirm your password",
-			"emailInvalid": "Invalid email format",
-			"emailRequired": "Email is required",
-			"nameMax": "Name is too long (max 30 characters)",
-			"nameMin": "Name must be at least 2 characters",
-			"nameRequired": "Name is required",
-			"passwordInvalid": "Invalid Password",
-			"passwordMax": "Password is too long (max 100 characters)",
-			"passwordMin": "Password must be at least 6 characters",
-			"passwordRequired": "Password is required",
-			"passwordsDoNotMatch": "Passwords do not match"
-		}
+	"Alert": {
+		"dismissAlert": "Dismiss alert"
 	},
-	"becomeOrganizer": {
-		"benefits": {
-			"listHalls": {
-				"description": "Add your venues, photos and prices in one place.",
-				"title": "List your halls"
-			},
-			"manageBookings": {
-				"description": "See every request and answer clients quickly.",
-				"title": "Manage bookings"
-			},
-			"reachClients": {
-				"description": "Families and companies find your events on the platform.",
-				"title": "Reach more clients"
-			}
-		},
+	"AuthValidation": {
+		"confirmPasswordRequired": "Please confirm your password",
+		"emailInvalid": "Invalid email format",
+		"emailRequired": "Email is required",
+		"nameMax": "Name is too long (max 30 characters)",
+		"nameMin": "Name must be at least 2 characters",
+		"nameRequired": "Name is required",
+		"passwordInvalid": "Invalid Password",
+		"passwordMax": "Password is too long (max 100 characters)",
+		"passwordMin": "Password must be at least 6 characters",
+		"passwordRequired": "Password is required",
+		"passwordsDoNotMatch": "Passwords do not match"
+	},
+	"Avatar": {
+		"avatar": "Avatar"
+	},
+	"BecomeOrganizer": {
 		"description": "Submit your application to become an event organizer. We review every request and reply by phone.",
-		"form": {
-			"experience": {
-				"label": "Previous experience",
-				"placeholder": "Describe your previous event experience..."
-			},
-			"organizationName": {
-				"label": "Organization name",
-				"placeholder": "Your organization"
-			},
-			"phone": {
-				"label": "Phone number",
-				"placeholder": "+212 ..."
-			},
-			"privacyNote": "We only use your details to review this application.",
-			"reason": {
-				"label": "Why do you want to become an organizer?",
-				"placeholder": "Tell us why..."
-			},
-			"success": {
-				"message": "Thank you for applying. We will review your application and contact you soon.",
-				"title": "Application submitted!"
-			},
-			"title": "Your application"
-		},
+		"experienceLabel": "Previous experience",
+		"experiencePlaceholder": "Describe your previous event experience...",
+		"formTitle": "Your application",
+		"listHallsDescription": "Add your venues, photos and prices in one place.",
+		"listHallsTitle": "List your halls",
+		"manageBookingsDescription": "See every request and answer clients quickly.",
+		"manageBookingsTitle": "Manage bookings",
+		"organizationNameLabel": "Organization name",
+		"organizationNamePlaceholder": "Your organization",
+		"phoneLabel": "Phone number",
+		"phonePlaceholder": "+212 ...",
+		"privacyNote": "We only use your details to review this application.",
+		"reachClientsDescription": "Families and companies find your events on the platform.",
+		"reachClientsTitle": "Reach more clients",
+		"reasonLabel": "Why do you want to become an organizer?",
+		"reasonPlaceholder": "Tell us why...",
+		"submit": "Submit",
+		"successMessage": "Thank you for applying. We will review your application and contact you soon.",
+		"successTitle": "Application submitted!",
 		"title": "Become an Organizer"
 	},
-	"common": {
-		"analytics": "Analytics",
-		"and": "and",
-		"avatar": "Avatar",
+	"Dashboard": {
+		"badge": "Dashboard",
+		"description": "Manage your tickets, discover upcoming events, and keep track of your activities.",
+		"title": "Welcome to your dashboard"
+	},
+	"EventCard": {
+		"free": "Free",
+		"locationNotProvided": "Location not provided",
+		"uncategorized": "Uncategorized",
+		"viewEvent": "View Event"
+	},
+	"EventDetails": {
+		"arrivalNotice": "Please arrive 15 minutes before the event starts for check-in and seating.",
+		"contactOrganizer": "Contact organizer",
+		"date": "Date",
+		"errorTitle": "Unable to display event",
+		"free": "Free",
+		"loading": "Loading event...",
+		"location": "Location",
+		"locationNotProvided": "Location not provided",
+		"noDescription": "No description provided.",
+		"notFound": "Event not found.",
+		"organizer": "Organizer",
+		"price": "Price",
+		"uncategorized": "Uncategorized"
+	},
+	"EventSearchModal": {
+		"closeSearch": "Close search",
+		"eventsEmpty": "No events available.",
+		"eventsError": "Failed to load events.",
+		"noResults": "No events found.",
+		"searchPlaceholder": "Search events..."
+	},
+	"Footer": {
+		"account": "Account",
+		"adminDashboard": "Administration",
+		"administration": "Administration",
+		"becomeOrganizer": "Become an Organizer",
 		"brandName": "Eventra",
-		"clearSearch": "Clear search",
-		"currencyAmount": "{{amount}} MAD",
-		"dismissAlert": "Dismiss alert",
-		"language": "Language",
-		"loading": "Loading...",
-		"next": "Next",
-		"noResults": "No results found.",
-		"options": "Options",
-		"overview": "Overview",
-		"previous": "Previous",
-		"settings": "Settings",
-		"submit": "Submit",
-		"tryAgain": "Please try again"
-	},
-	"errors": {
-		"notFound": {
-			"badge": "Error 404",
-			"description": "The page you are looking for does not exist or may have been moved.",
-			"title": "Page not found"
-		}
-	},
-	"events": {
-		"card": {
-			"free": "Free",
-			"locationNotProvided": "Location not provided",
-			"uncategorized": "Uncategorized",
-			"viewEvent": "View Event"
-		},
-		"details": {
-			"arrivalNotice": "Please arrive 15 minutes before the event starts for check-in and seating.",
-			"contactOrganizer": "Contact organizer",
-			"date": "Date",
-			"errorTitle": "Unable to display event",
-			"loadError": "Failed to load event.",
-			"loading": "Loading event...",
-			"location": "Location",
-			"missingId": "Missing event ID.",
-			"noDescription": "No description provided.",
-			"notFound": "Event not found.",
-			"organizer": "Organizer",
-			"price": "Price"
-		},
-		"search": {
-			"clear": "Clear search",
-			"close": "Close search",
-			"noResults": "No events found.",
-			"placeholder": "Search events..."
-		}
-	},
-	"footer": {
-		"columns": {
-			"account": "Account",
-			"administration": "Administration",
-			"organizer": "Organizer",
-			"platform": "Platform",
-			"support": "Support"
-		},
+		"contact": "Contact",
 		"copyright": "© Eventra. All rights reserved.",
-		"links": {
-			"becomeOrganizer": "Become an Organizer",
-			"contact": "Contact",
-			"discoverEvents": "Discover Events",
-			"helpCenter": "Help Center"
-		},
-		"social": {
-			"instagram": "Instagram",
-			"twitter": "Twitter"
-		},
-		"tagline": "Discover, book, and manage events in one place."
-	},
-	"home": {
-		"badge": "Home",
-		"categories": {
-			"empty": "No categories available.",
-			"error": "Failed to load categories.",
-			"loading": "Loading categories..."
-		},
-		"description": "Search for what you need, or start exploring the platform.",
-		"events": {
-			"empty": "No events available.",
-			"error": "Failed to load events.",
-			"loading": "Loading events..."
-		},
-		"tabsDemo": {
-			"controlled": "5. Controlled State (Theme Switcher)",
-			"darkTheme": "Dark theme",
-			"disabled": "6. Disabled Tab",
-			"fullWidth": "8. Full Width",
-			"languageSwitcher": "9. Language Switcher",
-			"lightTheme": "Light theme",
-			"orientation": "4. Vertical Orientation",
-			"radius": "3. Radius",
-			"selectedTheme": "Selected theme: {{theme}}",
-			"separators": "7. Separators",
-			"sizes": "2. Sizes",
-			"systemTheme": "System theme",
-			"title": "Tabs Component Tests",
-			"variants": "1. Variants"
-		},
-		"title": "Welcome back"
-	},
-	"legal": {
-		"privacy": {
-			"comingSoon": "Privacy Policy content coming soon...",
-			"title": "Privacy Policy"
-		},
-		"terms": {
-			"comingSoon": "Terms of Service content coming soon...",
-			"title": "Terms of Service"
-		}
-	},
-	"navigation": {
-		"adminDashboard": "Admin Dashboard",
-		"closeMenu": "Close menu",
 		"createEvent": "Create event",
+		"dashboard": "Dashboard",
+		"discoverEvents": "Discover Events",
+		"helpCenter": "Help Center",
+		"instagram": "Instagram",
+		"login": "Log in",
+		"myTickets": "My Tickets",
+		"organizer": "Organizer",
+		"platform": "Platform",
+		"profile": "Profile",
+		"signup": "Sign up",
+		"support": "Support",
+		"tagline": "Discover, book, and manage events in one place.",
+		"twitter": "Twitter"
+	},
+	"FormatPrice": {
+		"currencyAmount": "{{amount}} MAD",
+		"free": "Free"
+	},
+	"GuestRoute": {
+		"loading": "Loading..."
+	},
+	"Home": {
+		"badge": "Home",
+		"categoriesEmpty": "No categories available.",
+		"categoriesError": "Failed to load categories.",
+		"categoriesLoading": "Loading categories...",
+		"description": "Search for what you need, or start exploring the platform.",
+		"eventsEmpty": "No events available.",
+		"eventsError": "Failed to load events.",
+		"eventsLoading": "Loading events...",
+		"welcomeBack": "Welcome back"
+	},
+	"LanguageSwitcher": {
+		"language": "Language"
+	},
+	"Login": {
+		"continueWithGoogle": "Continue with Google",
+		"createAccount": "Create account",
+		"description": "Login to manage tickets and discover your next event.",
+		"emailLabel": "Email Address",
+		"emailPlaceholder": "you@example.com",
+		"failedTitle": "Sign-in Failed",
+		"forgotPassword": "Forgot Password?",
+		"googleFailedTitle": "Google authentication failed",
+		"hidePassword": "Hide password",
+		"invalidCredentials": "Invalid credentials. Please try again.",
+		"noAccount": "Don't have an account?",
+		"oauthAccessDenied": "Google sign-in was canceled. Please try again or use your email and password.",
+		"oauthAccountDeactivated": "Your account has been deactivated. Please contact support.",
+		"oauthMissingCode": "Could not verify your Google account. Please try again.",
+		"oauthServerError": "Something went wrong on our end. Please try again later.",
+		"oauthSessionExpired": "Your sign-in session expired. Please try again.",
+		"oauthUnexpected": "An unexpected error occurred during sign-in. Please try again.",
+		"orContinueWith": "or continue with",
+		"passwordLabel": "Password",
+		"passwordPlaceholder": "•••••••••",
+		"registeredMessage": "Please log in with your email and password.",
+		"registeredTitle": "Account created successfully!",
+		"rememberMe": "Remember me",
+		"showPassword": "Show password",
+		"submitting": "Logging in...",
+		"title": "Log in",
+		"welcomeBack": "Welcome back"
+	},
+	"MyTickets": {
+		"badge": "My Tickets",
+		"description": "View your upcoming events and manage all the tickets you have purchased.",
+		"emptyDescription": "You haven't booked any tickets yet. Explore upcoming events on the home page to find sessions that interest you.",
+		"emptyTitle": "No tickets booked yet",
+		"title": "Your tickets, all in one place"
+	},
+	"Navbar": {
+		"adminDashboard": "Admin Dashboard",
+		"brandName": "Eventra",
 		"dashboard": "Dashboard",
 		"discover": "Discover",
 		"login": "Log in",
-		"logout": "Log out",
 		"myTickets": "My Tickets",
 		"notifications": "Notifications",
-		"openMenu": "Open menu",
-		"profile": "Profile",
+		"preferences": "Preferences",
 		"search": "Search",
 		"signup": "Sign up"
 	},
-	"organizer": {
-		"dashboard": {
-			"badge": "Dashboard",
-			"description": "Manage your tickets, discover upcoming events, and keep track of your activities.",
-			"title": "Welcome to your dashboard"
-		}
+	"NotFound": {
+		"badge": "Error 404",
+		"description": "The page you are looking for does not exist or may have been moved.",
+		"title": "Page not found"
 	},
-	"profile": {
+	"OAuthCallback": {
+		"completingGoogle": "Completing Google login..."
+	},
+	"Pagination": {
+		"next": "Next",
+		"previous": "Previous"
+	},
+	"Privacy": {
+		"comingSoon": "Privacy Policy content coming soon...",
+		"title": "Privacy Policy"
+	},
+	"Profile": {
 		"badge": "My Profile",
 		"description": "View and update your personal information, account settings, and preferences.",
 		"title": "Manage your profile"
 	},
-	"theme": {
-		"dark": "Dark",
-		"label": "Theme",
-		"light": "Light",
-		"system": "System"
+	"ProfileMenu": {
+		"createEvent": "Create event",
+		"logout": "Log out",
+		"profile": "Profile"
 	},
-	"tickets": {
-		"badge": "My Tickets",
-		"description": "View your upcoming events and manage all the tickets you have purchased.",
-		"empty": {
-			"description": "You haven't booked any tickets yet. Explore upcoming events on the home page to find sessions that interest you.",
-			"title": "No tickets booked yet"
-		},
-		"title": "Your tickets, all in one place"
+	"ProtectedRoute": {
+		"loading": "Loading..."
+	},
+	"Register": {
+		"alreadyHaveAccount": "Already have an account?",
+		"and": "and",
+		"badge": "Join Eventra",
+		"confirmPasswordLabel": "Confirm password",
+		"confirmPasswordPlaceholder": "Repeat your password",
+		"continueWithGoogle": "Continue with Google",
+		"defaultError": "Failed to create account. Please try again.",
+		"description": "Join Eventra and make every experience count.",
+		"emailLabel": "Email Address",
+		"emailPlaceholder": "you@example.com",
+		"failedTitle": "Sign-up Failed",
+		"hidePassword": "Hide password",
+		"loginLink": "Log in",
+		"nameLabel": "Name",
+		"namePlaceholder": "Your name",
+		"networkError": "Failed to create account. Please check your connection.",
+		"orContinueWith": "or continue with",
+		"passwordLabel": "Password",
+		"passwordPlaceholder": "At least 6 characters",
+		"privacyLink": "Privacy Policy",
+		"showPassword": "Show password",
+		"submit": "Create Account",
+		"submitting": "Create Account...",
+		"termsAgreement": "By creating an account, you agree to",
+		"termsLink": "Terms",
+		"title": "Create your account"
+	},
+	"ResultsState": {
+		"noResults": "No results found.",
+		"tryAgain": "Please try again"
+	},
+	"SearchField": {
+		"clearSearch": "Clear search"
+	},
+	"Tabs": {
+		"options": "Options"
+	},
+	"Terms": {
+		"comingSoon": "Terms of Service content coming soon...",
+		"title": "Terms of Service"
+	},
+	"ThemeSwitcher": {
+		"dark": "Dark",
+		"light": "Light",
+		"system": "System",
+		"theme": "Theme"
+	},
+	"UseCategories": {
+		"error": "Failed to load categories."
+	},
+	"UseEventDetails": {
+		"loadError": "Failed to load event.",
+		"missingId": "Missing event ID."
+	},
+	"UseEvents": {
+		"error": "Failed to load events."
 	}
 }

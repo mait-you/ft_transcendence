@@ -25,7 +25,7 @@ export const useEventDetails = (id: string | undefined) => {
 				}
 			} catch (error) {
 				if (!active) return;
-				let message = i18n.t("events.details.loadError");
+				let message = i18n.t("UseEventDetails.loadError");
 				if (isAxiosError<ApiErrorResponse>(error)) {
 					message = error.response?.data?.message ?? message;
 				}
@@ -48,7 +48,7 @@ export const useEventDetails = (id: string | undefined) => {
 	}, [id]);
 
 	if (!id) {
-		return { event: null, loading: false, error: i18n.t("events.details.missingId") };
+		return { event: null, loading: false, error: i18n.t("UseEventDetails.missingId") };
 	}
 
 	if (loadedId !== id) {

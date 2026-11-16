@@ -19,7 +19,7 @@ export const useEvents = () => {
 				if (active) setEvents(data);
 			} catch (error) {
 				if (!active) return;
-				let message = i18n.t("home.events.error");
+				let message = i18n.t("UseEvents.error");
 				if (isAxiosError<ApiErrorResponse>(error)) {
 					message = error.response?.data?.message ?? message;
 				}

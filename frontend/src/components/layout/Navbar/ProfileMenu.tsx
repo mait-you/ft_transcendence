@@ -4,8 +4,7 @@ import { useTranslation } from "react-i18next";
 import { LuLogOut, LuPlus } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
 
-import { LanguageSwitcher } from "@/components/settings/LanguageSwitcher";
-import { ThemeSwitcher } from "@/components/settings/ThemeSwitcher";
+import { PreferenceControls } from "@/components/settings";
 import { Avatar, Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useAuth } from "@/hooks";
@@ -16,12 +15,12 @@ interface ProfileMenuProps {
 }
 
 export const ProfileMenu = ({ user }: ProfileMenuProps) => {
-	const [isOpen, setIsOpen] = useState(false);
 	const { t } = useTranslation();
+	const [isOpen, setIsOpen] = useState(false);
 	const navigate = useNavigate();
 	const { logout } = useAuth();
 
-	const profileLabel = t("navigation.profile");
+	const profileLabel = t("ProfileMenu.profile");
 	const canCreateEvent = user.user_role === "ADMIN" || user.user_role === "ORGANIZER";
 
 	const avatar = (
@@ -64,21 +63,20 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 
 					{canCreateEvent && (
 						<Button variant="ghost-soft" className="w-full justify-between" isDisabled>
-							{t("navigation.createEvent")}
+							{t("ProfileMenu.createEvent")}
 							<LuPlus className="size-3.5" />
 						</Button>
 					)}
 
-					<LanguageSwitcher />
-					<ThemeSwitcher />
+					<PreferenceControls />
 
 					<Button
 						variant="danger-soft"
 						className="w-full justify-between"
 						onClick={() => void handleLogout()}
 					>
-						{t("navigation.logout")}
-						<LuLogOut className="size-3.5" />
+						{t("ProfileMenu.logout")}
+						<LuLogOut className="size-3.5 rtl:-scale-x-100" />
 					</Button>
 				</Popover.Dialog>
 			</Popover.Content>

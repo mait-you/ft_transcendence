@@ -6,8 +6,8 @@ export const resultsStateStyles = tv({
 	},
 
 	slots: {
-		loading: "",
-		skeleton: "w-compact h-40 rounded-lg",
+		loading: "max-w-page",
+		skeleton: "max-w-compact h-40 rounded-lg",
 		error: "max-w-compact",
 		empty: "w-full",
 		emptyContent: "text-center text-sm text-secondary",

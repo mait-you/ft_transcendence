@@ -1,29 +1,26 @@
-import { useState } from "react";
+import { Modal, Popover } from "@heroui/react";
 import { useTranslation } from "react-i18next";
-import { LuBell, LuLogIn, LuSearch, LuUserPlus } from "react-icons/lu";
+import { LuBell, LuSlidersHorizontal, LuLogIn, LuSearch, LuUserPlus } from "react-icons/lu";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import logo from "@/assets/logo.svg";
 import { EventSearchModal } from "@/components/events/EventSearchModal";
+import { PreferenceControls } from "@/components/settings";
 import { Button, Tabs } from "@/components/ui";
 import { ROUTES } from "@/constants";
-import type { MeUser } from "@/types";
+import { useAuth } from "@/hooks";
 
 import { navigationLinks } from "./navbarConfig";
 import { ProfileMenu } from "./ProfileMenu";
 
-interface NavbarProps {
-	user: MeUser | null;
-}
-
-const Navbar = ({ user }: NavbarProps) => {
+const Navbar = () => {
+	const { user, isLoading } = useAuth();
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 	const location = useLocation();
-	const [isSearchOpen, setIsSearchOpen] = useState(false);
 
 	const userRole = user?.user_role ?? "GUEST";
-	const links = navigationLinks()[userRole];
+	const links = navigationLinks(t)[userRole];
 
 	return (
 		<>
@@ -32,7 +29,7 @@ const Navbar = ({ user }: NavbarProps) => {
 					<Button variant="ghost" onClick={() => navigate(ROUTES.HOME)}>
 						<span className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-primary">
 							<img src={logo} alt="" className="size-8" />
-							{t("common.brandName")}
+							{t("Navbar.brandName")}
 						</span>
 					</Button>
 
@@ -46,40 +43,67 @@ const Navbar = ({ user }: NavbarProps) => {
 					/>
 
 					<div className="inline-flex items-center gap-2">
-						<Button
-							variant="ghost-soft"
-							isIconOnly
-							aria-label={t("navigation.search")}
-							onClick={() => setIsSearchOpen(true)}
-						>
-							<LuSearch size={18} />
-						</Button>
+						<Modal>
+							<Button variant="ghost-soft" isIconOnly aria-label={t("Navbar.search")}>
+								<LuSearch size={18} />
+							</Button>
+
+							<EventSearchModal />
+						</Modal>
 
 						{userRole === "GUEST" ? (
-							<>
-								<Button
-									variant="outline"
-									size="sm"
-									onClick={() => navigate(ROUTES.LOGIN)}
-								>
-									<LuLogIn size={16} aria-hidden />
-									{t("navigation.login")}
-								</Button>
+							!isLoading && (
+								<>
+									<Popover>
+										<Button
+											variant="ghost-soft"
+											isIconOnly
+											aria-label={t("Navbar.preferences")}
+										>
+											<LuSlidersHorizontal size={18} />
+										</Button>
 
-								<Button
-									variant="primary"
-									size="sm"
-									onClick={() => navigate(ROUTES.SIGNUP)}
-								>
-									<LuUserPlus size={16} aria-hidden />
-									{t("navigation.signup")}
-								</Button>
-							</>
+										<Popover.Content
+											placement="bottom end"
+											className="rounded-lg bg-surface-sunken"
+										>
+											<Popover.Dialog
+												aria-label={t("Navbar.preferences")}
+												className="grid w-48 gap-3 p-3"
+											>
+												<PreferenceControls />
+											</Popover.Dialog>
+										</Popover.Content>
+									</Popover>
+
+									<Button
+										variant="outline"
+										size="sm"
+										onClick={() => navigate(ROUTES.LOGIN)}
+									>
+										<LuLogIn
+											size={16}
+											className="rtl:-scale-x-100"
+											aria-hidden
+										/>
+										{t("Navbar.login")}
+									</Button>
+
+									<Button
+										variant="primary"
+										size="sm"
+										onClick={() => navigate(ROUTES.SIGNUP)}
+									>
+										<LuUserPlus size={16} aria-hidden />
+										{t("Navbar.signup")}
+									</Button>
+								</>
+							)
 						) : (
 							<Button
 								variant="ghost-soft"
 								isIconOnly
-								aria-label={t("navigation.notifications")}
+								aria-label={t("Navbar.notifications")}
 							>
 								<LuBell size={18} />
 							</Button>
@@ -88,13 +112,11 @@ const Navbar = ({ user }: NavbarProps) => {
 						{user && <ProfileMenu user={user} />}
 					</div>
 				</div>
-
-				<EventSearchModal open={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
 			</nav>
-			<nav className="fixed inset-x-0 bottom-0 z-sticky flex h-16 items-center  px-3 md:hidden">
+			<nav className="fixed inset-x-0 bottom-0 z-sticky flex h-14 items-center px-2 md:hidden">
 				<Tabs
 					items={links}
-					variant="tertiary"
+					variant="secondary"
 					selectedKey={location.pathname}
 					onSelectionChange={(key) => navigate(String(key))}
 					className="w-full"
