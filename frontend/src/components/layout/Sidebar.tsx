@@ -22,11 +22,11 @@ const Sidebar = ({ links }: SidebarProps) => {
 			} border-e border-default bg-surface p-4 pb-0 sticky top-16 self-start h-[calc(100vh-4rem)]`}
 		>
 			<Tooltip isDisabled={!isCollapsed} delay={0}>
-				<Tooltip.Trigger className="w-full block">
+				<Tooltip.Trigger tabIndex={-1} className="w-full block">
 					<Button
 						variant="tertiary"
 						size="sm"
-						className={`text-secondary w-full ${isCollapsed ? "justify-center gap-0" : "justify-start gap-2"}`}
+						className={`text-secondary w-full ${isCollapsed ? "gap-0" : "justify-start gap-2"}`}
 						onClick={handleCollapse}
 					>
 						<LuArrowLeft
@@ -86,7 +86,7 @@ const Sidebar = ({ links }: SidebarProps) => {
 					{links.map((link) => (
 						<li key={link.to}>
 							<Tooltip isDisabled={!isCollapsed} delay={0}>
-								<Tooltip.Trigger className="w-full block">
+								<Tooltip.Trigger tabIndex={-1} className="w-full block">
 									<NavLink
 										to={link.to}
 										className={({ isActive }) =>
@@ -137,7 +137,7 @@ const Sidebar = ({ links }: SidebarProps) => {
 			<div className="mt-auto">
 				<Separator />
 				<Tooltip isDisabled={!isCollapsed} delay={0}>
-					<Tooltip.Trigger className="w-full block">
+					<Tooltip.Trigger tabIndex={-1} className="w-full block">
 						<Link
 							to="/"
 							className={`flex items-center text-sm py-4 text-secondary w-full ${isCollapsed ? "justify-center gap-0" : "justify-start gap-2"}`}
