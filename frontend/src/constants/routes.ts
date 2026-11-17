@@ -4,6 +4,7 @@ export const ROUTES = {
 	MY_TICKETS: "/my-tickets",
 	DASHBOARD: "/dashboard",
 	ADMIN_DASHBOARD: "/admin-dashboard",
+	SYSTEM_STATUS: "/admin/status",
 	LOGIN: "/login",
 	SIGNUP: "/signup",
 	AUTH_CALLBACK: "/auth/callback",
