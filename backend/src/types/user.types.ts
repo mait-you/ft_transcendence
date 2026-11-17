@@ -8,9 +8,12 @@ export interface User {
 	google_id: string | null;
 	email: string;
 	hashed_password: string | null;
+	username: string | null;
 	display_name: string;
 	avatar_url: string | null;
+	banner_url: string | null;
 	bio: string | null;
+	location: string | null;
 	user_lang: UserLang;
 	user_theme: UserTheme;
 	user_role: UserRole;
@@ -20,15 +23,29 @@ export interface User {
 	updated_at: Date;
 }
 
-export type PublicUser = Pick<User, "id" | "display_name" | "avatar_url" | "bio">;
+export type PublicUser = Pick<
+	User,
+	| "id"
+	| "username"
+	| "display_name"
+	| "avatar_url"
+	| "banner_url"
+	| "bio"
+	| "location"
+	| "user_role"
+	| "created_at"
+>;
 
 export type MeUser = Pick<
 	User,
 	| "id"
 	| "email"
+	| "username"
 	| "display_name"
 	| "avatar_url"
+	| "banner_url"
 	| "bio"
+	| "location"
 	| "user_lang"
 	| "user_theme"
 	| "user_role"

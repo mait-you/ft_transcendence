@@ -5,21 +5,30 @@ import type {
 	UpdateMeInput,
 	UpdatePreferencesInput,
 	UpdateAvatarInput,
+	UpdateBannerInput,
 } from "../validations/userValidation.js";
 
 const PUBLIC_USER_SELECT = {
 	id: true,
+	username: true,
 	display_name: true,
 	avatar_url: true,
+	banner_url: true,
 	bio: true,
+	location: true,
+	user_role: true,
+	created_at: true,
 } as const;
 
 const ME_USER_SELECT = {
 	id: true,
 	email: true,
+	username: true,
 	display_name: true,
 	avatar_url: true,
+	banner_url: true,
 	bio: true,
+	location: true,
 	user_lang: true,
 	user_theme: true,
 	user_role: true,
@@ -74,6 +83,8 @@ async function updateMe(id: string, data: UpdateMeInput): Promise<MeUser | null>
 			where: { id },
 			data: {
 				display_name: data.displayName,
+				bio: data.bio,
+				location: data.location,
 			},
 			select: ME_USER_SELECT,
 		});
@@ -123,6 +134,24 @@ async function updateUserAvatar(id: string, data: UpdateAvatarInput): Promise<Me
 	}
 }
 
+async function updateUserBanner(id: string, data: UpdateBannerInput): Promise<MeUser | null> {
+	try {
+		const user = await prisma.users.update({
+			where: { id },
+			data: {
+				banner_url: data.bannerUrl,
+			},
+			select: ME_USER_SELECT,
+		});
+		return user;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
+	}
+}
+
 export {
 	fetchAllUsers,
 	fetchUserById,
@@ -131,4 +160,5 @@ export {
 	updateMe,
 	updatePreferences,
 	updateUserAvatar,
+	updateUserBanner,
 };
