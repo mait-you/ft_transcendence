@@ -152,9 +152,10 @@ const Sidebar = ({ links }: SidebarProps) => {
 					<Tooltip.Trigger tabIndex={-1} className="w-full block">
 						<Link
 							to="/"
+							aria-label={t("Sidebar.backToEventra")}
 							className={`flex items-center text-sm py-4 px-2 rounded-lg text-secondary w-full focus:outline-none focus:ring-2 focus:ring-(--border-color-primary) ${isCollapsed ? "justify-center gap-0" : "justify-start gap-2"}`}
 						>
-							<LuArrowLeft className="rtl:rotate-180" size={16} aria-hidden />
+							<LuArrowLeft className="rtl:rotate-180" size={16} aria-hidden="true" />
 							<span
 								className={`overflow-hidden whitespace-nowrap transition-all
 							duration-200 ${isCollapsed ? "max-w-0 opacity-0" : "max-w-40 opacity-100"}`}

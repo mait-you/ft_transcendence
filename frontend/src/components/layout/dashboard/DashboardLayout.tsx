@@ -29,12 +29,13 @@ const DashboardLayout = () => {
 					<Button
 						aria-haspopup="dialog"
 						aria-expanded={state.isOpen}
+						aria-controls="mobile-organizer-drawer"
 						aria-label={t("Sidebar.organizerMenu")}
 						variant="tertiary"
 						size="sm"
 						className="mb-4 flex md:hidden"
 					>
-						<LuMenu size={20} aria-hidden />
+						<LuMenu size={20} aria-hidden="true" />
 						{t("Sidebar.organizerMenu")}
 					</Button>
 					<Drawer.Backdrop variant="blur">
@@ -42,7 +43,11 @@ const DashboardLayout = () => {
 							placement={isRtl ? "right" : "left"}
 							className="w-72 max-w-[80vw]"
 						>
-							<Drawer.Dialog className="flex flex-col bg-surface p-3 pb-0">
+							<Drawer.Dialog
+								id="mobile-organizer-drawer"
+								aria-label={t("Sidebar.organizerMenu")}
+								className="flex flex-col bg-surface p-3 pb-0"
+							>
 								<Drawer.Header className="pb-3">
 									<Drawer.Heading className="flex items-center gap-3 p-3">
 										<Avatar
@@ -100,7 +105,7 @@ const DashboardLayout = () => {
 																<span
 																	aria-hidden="true"
 																	className={`flex items-center justify-center rounded-md p-1.5
-															transition-colors ${isActive ? "bg-primary text-white shadow-xs" : "text-secondary"}`}
+															transition-colors ${isActive ? "bg-primary text-icon-on-bold shadow-xs" : "text-secondary"}`}
 																>
 																	{link.icon}
 																</span>
@@ -121,12 +126,13 @@ const DashboardLayout = () => {
 								<Drawer.Footer>
 									<Link
 										to="/"
+										aria-label={t("Sidebar.backToEventra")}
 										className="flex items-center justify-start text-secondary w-full gap-2 text-sm py-4 px-2 mb-0.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-(--border-color-primary)"
 									>
 										{isRtl ? (
-											<LuArrowRight size={16} aria-hidden />
+											<LuArrowRight size={16} aria-hidden="true" />
 										) : (
-											<LuArrowLeft size={16} aria-hidden />
+											<LuArrowLeft size={16} aria-hidden="true" />
 										)}
 										<span>{t("Sidebar.backToEventra")}</span>
 									</Link>
