@@ -1,7 +1,12 @@
 import { Prisma, ticket_status } from "@prisma/client";
 import { prisma } from "../config/prisma.js";
 import { calculateRemainingTickets } from "../utils/ticketInventory.js";
-import type { Event, EventWithDetails, CreateEventParams } from "../types/event.types.js";
+import type {
+	Event,
+	EventWithDetails,
+	CreateEventParams,
+	OrganizerEvent,
+} from "../types/event.types.js";
 
 async function fetchAllEvents(): Promise<EventWithDetails[]> {
 	const events = await prisma.events.findMany({
@@ -29,6 +34,44 @@ async function fetchAllEvents(): Promise<EventWithDetails[]> {
 					display_name: true,
 					avatar_url: true,
 					email: true,
+				},
+			},
+		},
+	});
+
+	return events.map((e) => ({
+		...e,
+		price: e.price.toString(),
+	}));
+}
+
+async function fetchEventsByOrganizer(organizerId: string): Promise<OrganizerEvent[]> {
+	const events = await prisma.events.findMany({
+		where: {
+			organizer_id: organizerId,
+		},
+		orderBy: { created_at: "desc" },
+		select: {
+			id: true,
+			title: true,
+			event_desc: true,
+			cover_image: true,
+			start_date: true,
+			end_date: true,
+			event_location: true,
+			event_capacity: true,
+			remaining_tickets: true,
+			price: true,
+			is_published: true,
+			event_status: true,
+			rejection_reason: true,
+			organizer_id: true,
+			category_id: true,
+			created_at: true,
+			updated_at: true,
+			categories: {
+				select: {
+					categorie_name: true,
 				},
 			},
 		},
@@ -242,6 +285,7 @@ async function autoCompleteEvent(): Promise<number> {
 
 export {
 	fetchAllEvents,
+	fetchEventsByOrganizer,
 	fetchEventById,
 	createEventRecord,
 	updateEventRecord,
