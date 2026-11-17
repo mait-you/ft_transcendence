@@ -1,9 +1,9 @@
 import type {
 	ApiSuccessResponse,
 	MeUser,
-	UpdateAvatarPayload,
-	UpdateBannerPayload,
-	UpdateProfilePayload,
+	UpdateAvatarInput,
+	UpdateBannerInput,
+	UpdateProfileInput,
 } from "@/types";
 
 import api from "./api";
@@ -13,17 +13,17 @@ export const fetchMyProfile = async (): Promise<MeUser> => {
 	return response.data.data;
 };
 
-export const updateMyProfile = async (payload: UpdateProfilePayload): Promise<MeUser> => {
-	const response = await api.put<ApiSuccessResponse<MeUser>>("/api/users/me", payload);
+export const updateMyProfile = async (data: UpdateProfileInput): Promise<MeUser> => {
+	const response = await api.put<ApiSuccessResponse<MeUser>>("/api/users/me", data);
 	return response.data.data;
 };
 
-export const updateMyAvatar = async (payload: UpdateAvatarPayload): Promise<MeUser> => {
-	const response = await api.put<ApiSuccessResponse<MeUser>>("/api/users/avatar", payload);
+export const updateMyAvatar = async (data: UpdateAvatarInput): Promise<MeUser> => {
+	const response = await api.put<ApiSuccessResponse<MeUser>>("/api/users/avatar", data);
 	return response.data.data;
 };
 
-export const updateMyBanner = async (payload: UpdateBannerPayload): Promise<MeUser> => {
-	const response = await api.put<ApiSuccessResponse<MeUser>>("/api/users/banner", payload);
+export const updateMyBanner = async (data: UpdateBannerInput): Promise<MeUser> => {
+	const response = await api.put<ApiSuccessResponse<MeUser>>("/api/users/banner", data);
 	return response.data.data;
 };

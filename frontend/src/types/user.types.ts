@@ -53,17 +53,17 @@ export type MeUser = Pick<
 	| "updated_at"
 >;
 
-export interface UpdateProfilePayload {
+export interface UpdateProfileInput {
 	displayName?: string;
 	bio?: string | null;
 	location?: string | null;
 }
 
-export interface UpdateAvatarPayload {
+export interface UpdateAvatarInput {
 	avatarUrl: string;
 }
 
-export interface UpdateBannerPayload {
+export interface UpdateBannerInput {
 	bannerUrl: string;
 }
 
