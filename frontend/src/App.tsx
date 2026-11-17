@@ -1,13 +1,12 @@
 import { lazy, Suspense } from "react";
 import { Spinner } from "@heroui/react";
 import { Route, Routes } from "react-router-dom";
-
 import { GuestRoute } from "@/components/auth/GuestRoute";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import MainLayout from "@/components/layout/MainLayout";
 import { ROUTES } from "@/constants";
-
 import { AppProviders } from "./AppProviders";
+import DashboardLayout from "./components/layout/dashboard/DashboardLayout";
 
 const Home = lazy(() => import("@/pages/Home"));
 const Profile = lazy(() => import("@/pages/user/Profile"));
@@ -25,7 +24,7 @@ const Privacy = lazy(() => import("@/pages/legal/Privacy"));
 const NotFound = lazy(() => import("@/pages/errors/NotFound"));
 
 const PageLoadingFallback = () => (
-	<div className="flex items-center justify-center min-h-screen">
+	<div className="flex min-h-screen items-center justify-center">
 		<Spinner size="xl" />
 	</div>
 );
@@ -62,13 +61,28 @@ const App = () => {
 							}
 						/>
 						<Route
-							path={ROUTES.DASHBOARD}
 							element={
 								<ProtectedRoute allowedRoles={["ORGANIZER"]}>
-									<Dashboard />
+									<DashboardLayout />
 								</ProtectedRoute>
 							}
-						/>
+						>
+							<Route path={ROUTES.DASHBOARD} element={<Dashboard />} />
+							<Route
+								path={ROUTES.DASHBOARD_MY_EVENTS}
+								element={<h1 className="text-2xl font-bold">My Events List</h1>}
+							/>
+							<Route
+								path={ROUTES.DASHBOARD_CREATE_EVENT}
+								element={<h1 className="text-2xl font-bold">Create Event Page</h1>}
+							/>
+							<Route
+								path={ROUTES.DASHBOARD_MY_TICKETS}
+								element={
+									<h1 className="text-2xl font-bold">Organizer Tickets Page</h1>
+								}
+							/>
+						</Route>
 						<Route
 							path={ROUTES.ADMIN_DASHBOARD}
 							element={

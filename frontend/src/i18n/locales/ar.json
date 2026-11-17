@@ -46,11 +46,6 @@
 		"successTitle": "تم إرسال الطلب!",
 		"title": "كن منظم فعاليات"
 	},
-	"Dashboard": {
-		"badge": "لوحة التحكم",
-		"description": "أدر تذاكرك، واستكشف الفعاليات القادمة، وتابع أنشطتك.",
-		"title": "مرحباً بك في لوحة التحكم"
-	},
 	"EventCard": {
 		"free": "مجاني",
 		"locationNotProvided": "الموقع غير محدد",
@@ -60,7 +55,6 @@
 	"EventDetails": {
 		"arrivalNotice": "يُرجى الحضور قبل 15 دقيقة من بدء الفعالية لتسجيل الدخول والجلوس.",
 		"contactOrganizer": "التواصل مع المنظم",
-		"date": "التاريخ",
 		"errorTitle": "تعذّر عرض الفعالية",
 		"free": "مجاني",
 		"loading": "جاري تحميل الفعالية...",
@@ -113,11 +107,9 @@
 		"badge": "الرئيسية",
 		"categoriesEmpty": "لا توجد فئات متاحة.",
 		"categoriesError": "فشل تحميل الفئات.",
-		"categoriesLoading": "جاري تحميل الفئات...",
 		"description": "ابحث عما تحتاجه، أو ابدأ في استكشاف المنصة.",
 		"eventsEmpty": "لا توجد فعاليات متاحة.",
 		"eventsError": "فشل تحميل الفعاليات.",
-		"eventsLoading": "جاري تحميل الفعاليات...",
 		"welcomeBack": "مرحباً بعودتك"
 	},
 	"LanguageSwitcher": {
@@ -234,6 +226,18 @@
 	},
 	"SearchField": {
 		"clearSearch": "مسح البحث"
+	},
+	"Sidebar": {
+		"backToEventra": "العودة إلى إيفنترا",
+		"collapse": "طي الشريط الجانبي",
+		"createEvent": "إنشاء فعالية",
+		"expand": "توسيع الشريط الجانبي",
+		"guest": "ضيف",
+		"myEvents": "فعالياتي",
+		"myTickets": "تذاكري",
+		"organizerMenu": "قائمة المنظم",
+		"overview": "نظرة عامة",
+		"workspace": "مساحة العمل"
 	},
 	"Tabs": {
 		"options": "خيارات"
