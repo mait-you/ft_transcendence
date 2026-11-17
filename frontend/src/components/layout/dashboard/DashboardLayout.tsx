@@ -22,11 +22,18 @@ const DashboardLayout = () => {
 	const state = useOverlayState();
 	const links = getOrganizerLinks(t);
 	return (
-		<div className="flex flex-1">
+		<div id="dashboard-content" className="flex flex-1">
 			<Sidebar links={links} />
 			<div className="flex-1 bg-surface-sunken p-6 md:p-8">
 				<Drawer state={state}>
-					<Button variant="tertiary" size="sm" className="mb-4 flex md:hidden">
+					<Button
+						aria-haspopup="dialog"
+						aria-expanded={state.isOpen}
+						aria-label={t("Sidebar.organizerMenu")}
+						variant="tertiary"
+						size="sm"
+						className="mb-4 flex md:hidden"
+					>
 						<LuMenu size={20} aria-hidden />
 						{t("Sidebar.organizerMenu")}
 					</Button>
@@ -66,17 +73,18 @@ const DashboardLayout = () => {
 								</Drawer.Header>
 								<Separator />
 								<Drawer.Body className="flex-1 py-3">
-									<nav className="mt-3">
+									<nav aria-label={t("Sidebar.organizerMenu")} className="mt-3">
 										<ul className="flex flex-col gap-1">
 											{links.map((link) => (
 												<li key={link.to}>
 													<NavLink
 														to={link.to}
+														aria-label={link.label}
 														className={({ isActive }) =>
 															isActive
 																? `flex items-center gap-3 rounded-lg px-3
 														py-2 text-sm font-medium text-primary bg-primary-secondary
-														transition-colors focus:outline-none focus:ring-2 focus:ring-(--border-color-primary`
+														transition-colors focus:outline-none focus:ring-2 focus:ring-(--border-color-primary)`
 																: `flex items-center gap-3 rounded-lg px-3
 														py-2 text-sm font-medium text-secondary
 														hover:bg-surface-hovered hover:text-default
@@ -90,6 +98,7 @@ const DashboardLayout = () => {
 														{({ isActive }) => (
 															<>
 																<span
+																	aria-hidden="true"
 																	className={`flex items-center justify-center rounded-md p-1.5
 															transition-colors ${isActive ? "bg-primary text-white shadow-xs" : "text-secondary"}`}
 																>

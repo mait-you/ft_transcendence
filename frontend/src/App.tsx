@@ -3,7 +3,7 @@ import { Spinner } from "@heroui/react";
 import { Route, Routes } from "react-router-dom";
 import { GuestRoute } from "@/components/auth/GuestRoute";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
-import MainLayout from "@/components/layout/dashboard/MainLayout";
+import MainLayout from "@/components/layout/MainLayout";
 import { ROUTES } from "@/constants";
 import { AppProviders } from "./AppProviders";
 import DashboardLayout from "./components/layout/dashboard/DashboardLayout";

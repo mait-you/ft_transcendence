@@ -19,6 +19,7 @@ const Sidebar = ({ links }: SidebarProps) => {
 	};
 	return (
 		<aside
+			aria-label={t("Sidebar.workspace")}
 			className={`hidden md:flex md:flex-col transition-[width] duration-200 overflow-x-hidden ${
 				isCollapsed ? "w-20" : "w-64"
 			} border-e border-default bg-surface p-4 pb-0 sticky top-15 self-start h-[calc(100vh-60px)]`}
@@ -28,6 +29,9 @@ const Sidebar = ({ links }: SidebarProps) => {
 					<Button
 						variant="tertiary"
 						size="sm"
+						aria-expanded={!isCollapsed}
+						aria-controls="organizer-sidebar-nav"
+						aria-label={isCollapsed ? t("Sidebar.expand") : t("Sidebar.collapse")}
 						className={`text-secondary w-full ${isCollapsed ? "gap-0" : "justify-start gap-2"}`}
 						onClick={handleCollapse}
 					>
@@ -83,7 +87,11 @@ const Sidebar = ({ links }: SidebarProps) => {
 				)}
 			</div>
 			<Separator />
-			<nav className="mt-4">
+			<nav
+				id="organizer-sidebar-nav"
+				aria-label={t("Sidebar.organizerMenu")}
+				className="mt-4"
+			>
 				<ul className="flex flex-col gap-1">
 					{links.map((link) => (
 						<li key={link.to}>
@@ -91,6 +99,7 @@ const Sidebar = ({ links }: SidebarProps) => {
 								<Tooltip.Trigger tabIndex={-1} className="w-full block">
 									<NavLink
 										to={link.to}
+										aria-label={link.label}
 										className={({ isActive }) =>
 											isActive
 												? `flex items-center ${isCollapsed ? "justify-center" : "gap-3"} rounded-lg px-3
@@ -106,6 +115,7 @@ const Sidebar = ({ links }: SidebarProps) => {
 										{({ isActive }) => (
 											<>
 												<span
+													aria-hidden="true"
 													className={`flex items-center justify-center rounded-md p-1.5
 												transition-colors ${isActive ? "bg-primary text-icon-on-bold shadow-xs" : "text-secondary"}`}
 												>
