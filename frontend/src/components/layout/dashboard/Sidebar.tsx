@@ -1,7 +1,7 @@
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useState, type ReactNode } from "react";
 import { NavLink, Link } from "react-router-dom";
-import { Button, Avatar } from "../ui";
+import { Button, Avatar } from "@/components/ui";
 import { LuArrowLeft } from "react-icons/lu";
 import { Separator, Tooltip } from "@heroui/react";
 import { useTranslation } from "react-i18next";
@@ -63,7 +63,7 @@ const Sidebar = ({ links }: SidebarProps) => {
 					}
 					name={user?.display_name}
 					size="md"
-					className="rounded-md"
+					radius="md"
 				/>
 				{!isCollapsed && (
 					<div className="flex flex-col min-w-0">
@@ -95,11 +95,11 @@ const Sidebar = ({ links }: SidebarProps) => {
 											isActive
 												? `flex items-center ${isCollapsed ? "justify-center" : "gap-3"} rounded-lg px-3
 											py-2 text-sm font-medium text-primary bg-primary-secondary
-											transition-colors`
+											transition-colors focus:outline-none focus:ring-2 focus:ring-(--border-color-primary)`
 												: `flex items-center ${isCollapsed ? "justify-center" : "gap-3"} rounded-lg px-3
 											py-2 text-sm font-medium text-secondary
 											hover:bg-surface-hovered hover:text-default
-											transition-colors`
+											transition-colors focus:outline-none focus:ring-2 focus:ring-(--border-color-primary)`
 										}
 										end
 									>
@@ -107,7 +107,7 @@ const Sidebar = ({ links }: SidebarProps) => {
 											<>
 												<span
 													className={`flex items-center justify-center rounded-md p-1.5
-												transition-colors ${isActive ? "bg-primary text-white shadow-xs" : "text-secondary"}`}
+												transition-colors ${isActive ? "bg-primary text-icon-on-bold shadow-xs" : "text-secondary"}`}
 												>
 													{link.icon}
 												</span>
@@ -136,13 +136,13 @@ const Sidebar = ({ links }: SidebarProps) => {
 					))}
 				</ul>
 			</nav>
-			<div className="mt-auto">
+			<div className="mt-auto mb-0.5">
 				<Separator />
 				<Tooltip isDisabled={!isCollapsed} delay={0}>
 					<Tooltip.Trigger tabIndex={-1} className="w-full block">
 						<Link
 							to="/"
-							className={`flex items-center text-sm py-4 text-secondary w-full ${isCollapsed ? "justify-center gap-0" : "justify-start gap-2"}`}
+							className={`flex items-center text-sm py-4 px-2 rounded-lg text-secondary w-full focus:outline-none focus:ring-2 focus:ring-(--border-color-primary) ${isCollapsed ? "justify-center gap-0" : "justify-start gap-2"}`}
 						>
 							<LuArrowLeft className="rtl:rotate-180" size={16} aria-hidden />
 							<span

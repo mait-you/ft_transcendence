@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Sidebar from "@/components/layout/Sidebar";
+import Sidebar from "@/components/layout/dashboard/Sidebar";
 import { Outlet } from "react-router-dom";
 import { Drawer, Separator, useOverlayState } from "@heroui/react";
 import { Button, Avatar } from "@/components/ui";
@@ -7,7 +7,7 @@ import { LuMenu, LuArrowLeft, LuArrowRight } from "react-icons/lu";
 import { NavLink, Link } from "react-router-dom";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useTranslation } from "react-i18next";
-import { getOrganizerLinks } from "@/components/layout/organizerNavConfig";
+import { getOrganizerLinks } from "@/components/layout/dashboard/organizerNavConfig";
 
 export interface NavItem {
 	to: string;
@@ -45,7 +45,7 @@ const DashboardLayout = () => {
 											}
 											name={user?.display_name}
 											size="md"
-											className="rounded-md"
+											radius="md"
 										/>
 										<div className="flex flex-col min-w-0">
 											<span
@@ -76,11 +76,11 @@ const DashboardLayout = () => {
 															isActive
 																? `flex items-center gap-3 rounded-lg px-3
 														py-2 text-sm font-medium text-primary bg-primary-secondary
-														transition-colors`
+														transition-colors focus:outline-none focus:ring-2 focus:ring-(--border-color-primary`
 																: `flex items-center gap-3 rounded-lg px-3
 														py-2 text-sm font-medium text-secondary
 														hover:bg-surface-hovered hover:text-default
-														transition-colors`
+														transition-colors focus:outline-none focus:ring-2 focus:ring-(--border-color-primary)`
 														}
 														end
 														onClick={() =>
@@ -112,7 +112,7 @@ const DashboardLayout = () => {
 								<Drawer.Footer>
 									<Link
 										to="/"
-										className="flex items-center justify-start text-secondary w-full gap-2 text-sm py-4"
+										className="flex items-center justify-start text-secondary w-full gap-2 text-sm py-4 px-2 mb-0.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-(--border-color-primary)"
 									>
 										{isRtl ? (
 											<LuArrowRight size={16} aria-hidden />
