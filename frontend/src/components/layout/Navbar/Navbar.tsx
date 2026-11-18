@@ -113,10 +113,10 @@ const Navbar = () => {
 					</div>
 				</div>
 			</nav>
-			<nav className="fixed inset-x-0 bottom-0 z-sticky flex h-16 items-center  px-3 md:hidden">
+			<nav className="fixed inset-x-0 bottom-0 z-sticky flex h-14 items-center px-2 md:hidden">
 				<Tabs
 					items={links}
-					variant="tertiary"
+					variant="secondary"
 					selectedKey={location.pathname}
 					onSelectionChange={(key) => navigate(String(key))}
 					className="w-full"

@@ -3,7 +3,9 @@
    -----------------------------------------------------------------------------
 */
 
-:root {
+:root,
+:root[data-theme="light"],
+:root[data-theme="dark"] {
 	/* Base & Surfaces */
 	--background: var(--ds-surface);
 	--foreground: var(--ds-text-default);
@@ -16,12 +18,21 @@
 	--surface-tertiary-foreground: var(--ds-text-default);
 	--overlay: var(--ds-surface-overlay);
 	--overlay-foreground: var(--ds-text-default);
+	--background-inverse: var(--ds-background-inverse);
 
 	/* Interactive & Controls */
 	--accent: var(--ds-background-primary);
+	--accent-hover: var(--ds-background-primary-hovered);
 	--accent-foreground: var(--ds-text-on-bold);
+	--accent-soft: var(--ds-background-primary-secondary);
+	--accent-soft-hover: var(--ds-background-primary-secondary-hovered);
+	--accent-soft-foreground: var(--ds-text-primary);
 	--default: var(--ds-background-neutral);
+	--default-hover: var(--ds-background-neutral-secondary-hovered);
 	--default-foreground: var(--ds-text-default);
+	--default-soft: var(--ds-surface-sunken);
+	--default-soft-hover: var(--ds-surface-hovered);
+	--default-soft-foreground: var(--ds-text-default);
 	--segment: var(--ds-surface-raised);
 	--segment-foreground: var(--ds-text-default);
 
@@ -34,10 +45,17 @@
 	/* Status */
 	--success: var(--ds-background-success);
 	--success-foreground: var(--ds-text-on-bold);
+	--success-soft: var(--ds-background-success-secondary);
+	--success-soft-foreground: var(--ds-text-success);
 	--warning: var(--ds-background-warning);
 	--warning-foreground: var(--ds-text-on-warning);
+	--warning-soft: var(--ds-background-warning-secondary);
+	--warning-soft-foreground: var(--ds-text-warning);
 	--danger: var(--ds-background-danger);
+	--danger-hover: var(--ds-background-danger-hovered);
 	--danger-foreground: var(--ds-text-on-bold);
+	--danger-soft: var(--ds-background-danger-secondary);
+	--danger-soft-foreground: var(--ds-text-danger);
 
 	/* Borders & Misc */
 	--border: var(--ds-border-default);
@@ -48,4 +66,8 @@
 	/* Border Radius */
 	--radius: var(--radius-sm);
 	--field-radius: var(--radius-lg);
+}
+
+:root[data-theme="dark"] {
+	--accent-soft-foreground: var(--color-indigo-300);
 }
