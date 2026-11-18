@@ -55,8 +55,8 @@ export type MeUser = Pick<
 
 export interface UpdateProfileInput {
 	displayName?: string;
-	bio?: string | null;
-	location?: string | null;
+	bio?: string;
+	location?: string;
 }
 
 export interface UpdateAvatarInput {
