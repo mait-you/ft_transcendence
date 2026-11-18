@@ -8,9 +8,11 @@ import { useTranslation } from "react-i18next";
 
 interface SidebarProps {
 	links: { to: string; label: string; icon?: ReactNode }[];
+
+	menuLabel: string;
 }
 
-const Sidebar = ({ links }: SidebarProps) => {
+const Sidebar = ({ links, menuLabel }: SidebarProps) => {
 	const { user } = useAuth();
 	const { t } = useTranslation();
 	const [isCollapsed, setIsCollapsed] = useState(false);
@@ -30,7 +32,7 @@ const Sidebar = ({ links }: SidebarProps) => {
 						variant="tertiary"
 						size="sm"
 						aria-expanded={!isCollapsed}
-						aria-controls="organizer-sidebar-nav"
+						aria-controls="dashboard-sidebar-nav"
 						aria-label={isCollapsed ? t("Sidebar.expand") : t("Sidebar.collapse")}
 						className={`text-secondary w-full ${isCollapsed ? "gap-0" : "justify-start gap-2"}`}
 						onClick={handleCollapse}
@@ -87,11 +89,7 @@ const Sidebar = ({ links }: SidebarProps) => {
 				)}
 			</div>
 			<Separator />
-			<nav
-				id="organizer-sidebar-nav"
-				aria-label={t("Sidebar.organizerMenu")}
-				className="mt-4"
-			>
+			<nav id="dashboard-sidebar-nav" aria-label={menuLabel} className="mt-4">
 				<ul className="flex flex-col gap-1">
 					{links.map((link) => (
 						<li key={link.to}>

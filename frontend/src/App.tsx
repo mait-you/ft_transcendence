@@ -85,21 +85,15 @@ const App = () => {
 							/>
 						</Route>
 						<Route
-							path={ROUTES.ADMIN_DASHBOARD}
 							element={
 								<ProtectedRoute allowedRoles={["ADMIN"]}>
-									<AdminDashboard />
+									<DashboardLayout />
 								</ProtectedRoute>
 							}
-						/>
-						<Route
-							path={ROUTES.SYSTEM_STATUS}
-							element={
-								<ProtectedRoute allowedRoles={["ADMIN"]}>
-									<SystemStatus />
-								</ProtectedRoute>
-							}
-						/>
+						>
+							<Route path={ROUTES.ADMIN_DASHBOARD} element={<AdminDashboard />} />
+							<Route path={ROUTES.SYSTEM_STATUS} element={<SystemStatus />} />
+						</Route>
 						<Route path={ROUTES.EVENT_DETAILS} element={<EventDetails />} />
 						<Route path={ROUTES.DESIGN_SYSTEM} element={<DesignSystemPreview />} />
 						<Route
