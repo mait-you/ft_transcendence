@@ -280,7 +280,8 @@
 		"myTickets": "My Tickets",
 		"organizerMenu": "Organizer menu",
 		"overview": "Overview",
-		"workspace": "Workspace"
+		"workspace": "Workspace",
+		"systemStatus": "System Status"
 	},
 	"Tabs": {
 		"options": "Options"

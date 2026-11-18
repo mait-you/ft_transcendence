@@ -280,7 +280,8 @@
 		"myTickets": "تذاكري",
 		"organizerMenu": "قائمة المنظم",
 		"overview": "نظرة عامة",
-		"workspace": "مساحة العمل"
+		"workspace": "مساحة العمل",
+		"systemStatus": "حالة النظام"
 	},
 	"Tabs": {
 		"options": "خيارات"

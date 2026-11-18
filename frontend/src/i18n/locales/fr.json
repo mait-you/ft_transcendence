@@ -275,7 +275,8 @@
 		"myTickets": "Mes billets",
 		"organizerMenu": "Menu organisateur",
 		"overview": "Aperçu",
-		"workspace": "Espace de travail"
+		"workspace": "Espace de travail",
+		"systemStatus": "État du système"
 	},
 	"Tabs": {
 		"options": "Options"
