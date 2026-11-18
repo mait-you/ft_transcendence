@@ -25,6 +25,8 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 
 	const avatar = (
 		<Avatar
+			animate="always"
+			followCursor
 			variant="tertiary"
 			size="sm"
 			name={user.display_name}

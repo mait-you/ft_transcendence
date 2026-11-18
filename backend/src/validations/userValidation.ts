@@ -18,7 +18,11 @@ export const updateMeSchema = z
 	.strict()
 	.refine(
 		(data) =>
-			data.displayName !== undefined || data.bio !== undefined || data.location !== undefined,
+			!(
+				data.displayName === undefined &&
+				data.bio === undefined &&
+				data.location === undefined
+			),
 		{
 			message: "Provide at least one field to update",
 		},
