@@ -4,17 +4,21 @@ import type { HealthReport, StatusColorTypes } from "@/types";
 import { Chip, Button, Alert } from "@/components/ui";
 import { fetchSystemStatus } from "@/services/systemStatusService";
 import { ServiceStatusCard } from "@/components/admin/ServiceStatusCard";
-
-const resourceNames = ["Open Grafana monitoring", "View Prometheus metrics"];
-
-const ServicesName: Record<string, string> = {
-	backend: "Backend API",
-	frontend: "FrontEnd",
-	postgresql: "PostgreSQL",
-	redis: "Redis",
-};
+import { useTranslation } from "react-i18next";
 
 export const SystemStatus = () => {
+	const { t, i18n } = useTranslation();
+
+	const resourceNames = [
+		t("SystemStatus.resources.grafana"),
+		t("SystemStatus.resources.prometheus"),
+	];
+	const ServicesName: Record<string, string> = {
+		backend: t("SystemStatus.services.backend"),
+		frontend: t("SystemStatus.services.frontend"),
+		postgresql: t("SystemStatus.services.postgresql"),
+		redis: t("SystemStatus.services.redis"),
+	};
 	const [report, setReport] = useState<HealthReport | null>(null);
 	const [loading, setLoading] = useState(true);
 	const [refreshCount, setRefreshCount] = useState(0);
@@ -61,18 +65,18 @@ export const SystemStatus = () => {
 		: [];
 
 	let statusColor: StatusColorTypes = "default";
-	let statusLabel = loading ? "Checking..." : "Status unavailable";
+	let statusLabel = loading ? t("SystemStatus.checking") : t("SystemStatus.statusUnavailable");
 
 	if (report) {
 		if (report.status === "healthy") {
 			statusColor = "success";
-			statusLabel = "All systems operational";
+			statusLabel = t("SystemStatus.healthy");
 		} else if (report.status === "degraded") {
 			statusColor = "warning";
-			statusLabel = "System degraded";
+			statusLabel = t("SystemStatus.degraded");
 		} else {
 			statusColor = "danger";
-			statusLabel = "System unhealthy";
+			statusLabel = t("SystemStatus.unhealthy");
 		}
 	}
 
@@ -82,18 +86,16 @@ export const SystemStatus = () => {
 				{/* PAGE HEADER */}
 				<header className="space-y-5">
 					<p className="text-xs font-bold uppercase tracking-widest text-primary">
-						Operations
+						{t("SystemStatus.operations")}
 					</p>
 
 					<div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
 						<div>
 							<h1 className="font-display text-4xl font-bold tracking-tight text-default sm:text-5xl">
-								System Status
+								{t("SystemStatus.title")}
 							</h1>
 
-							<p className="mt-3 text-secondary">
-								Health and performance from the latest service check.
-							</p>
+							<p className="mt-3 text-secondary">{t("SystemStatus.description")}</p>
 						</div>
 
 						<Chip color={statusColor} variant="soft" radius="full">
@@ -103,10 +105,10 @@ export const SystemStatus = () => {
 
 					<div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-secondary">
 						<p>
-							Last checked:{" "}
+							{t("SystemStatus.lastChecked")}:{" "}
 							<strong>
 								{report
-									? new Date(report.timestamp).toLocaleTimeString([], {
+									? new Date(report.timestamp).toLocaleString(i18n.language, {
 											day: "2-digit",
 											month: "long",
 											year: "numeric",
@@ -115,7 +117,7 @@ export const SystemStatus = () => {
 											second: "2-digit",
 											hour12: false,
 										})
-									: "Not Available"}
+									: t("SystemStatus.notAvailable")}
 							</strong>
 						</p>
 
@@ -125,24 +127,24 @@ export const SystemStatus = () => {
 							isDisabled={loading}
 							onPress={() => setRefreshCount((counter: number) => counter + 1)}
 						>
-							Refresh
+							{t("SystemStatus.refresh")}
 						</Button>
 					</div>
 				</header>
 				{/* SERVICE CARDS */}
 				<section aria-labelledby="services-heading">
 					<h2 id="services-heading" className="sr-only">
-						Monitored services
+						{t("SystemStatus.monitoredServices")}
 					</h2>
 					{loading && !report && (
 						<p role="status" className="text-secondary">
-							Checking service health...
+							{t("SystemStatus.loadingServices")}
 						</p>
 					)}
 
 					{error && (
-						<Alert variant="danger" title="Unable to check system health">
-							{error}
+						<Alert variant="danger" title={t("SystemStatus.errors.title")}>
+							{t(error)}
 						</Alert>
 					)}
 
@@ -164,7 +166,7 @@ export const SystemStatus = () => {
 				{/* OPERATIONS RESOURCES */}
 				<section className="rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised md:p-8">
 					<h2 className="font-display text-2xl font-semibold text-[20px]">
-						Operations resources
+						{t("SystemStatus.resources.title")}
 					</h2>
 
 					<div className="-mt-1 divide-y divide-default">
@@ -175,7 +177,9 @@ export const SystemStatus = () => {
 							>
 								<p className="font-medium text-[11px] text-primary">{resource}</p>
 
-								<span className="text-xs text-secondary">Link not configured</span>
+								<span className="text-xs text-secondary">
+									{t("SystemStatus.resources.notConfigured")}
+								</span>
 							</div>
 						))}
 					</div>
