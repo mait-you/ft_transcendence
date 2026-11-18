@@ -1,8 +1,45 @@
 {
-	"AdminDashboard": {
-		"badge": "Tableau de bord administrateur",
-		"description": "Gérez les utilisateurs, les événements et l'activité de la plateforme depuis un seul endroit.",
-		"title": "Gérez votre plateforme"
+	"SystemStatus": {
+		"operations": "Opérations",
+		"title": "État du système",
+		"description": "État et performances des services selon la dernière vérification.",
+		"checking": "Vérification...",
+		"statusUnavailable": "État indisponible",
+		"healthy": "Tous les systèmes sont opérationnels",
+		"degraded": "Système dégradé",
+		"unhealthy": "Dysfonctionnement du système",
+		"lastChecked": "Dernière vérification",
+		"notAvailable": "Non disponible",
+		"refresh": "Actualiser",
+		"refreshing": "Actualisation...",
+		"monitoredServices": "Services surveillés",
+		"loadingServices": "Vérification de l'état des services...",
+		"errors": {
+			"title": "Impossible de vérifier l'état du système",
+			"adminRequired": "Accès administrateur requis.",
+			"signInAgain": "Veuillez vous reconnecter.",
+			"fetchFailed": "Impossible de récupérer l'état du système."
+		},
+		"services": {
+			"backend": "API Backend",
+			"frontend": "Frontend",
+			"postgresql": "PostgreSQL",
+			"redis": "Redis"
+		},
+		"card": {
+			"operational": "Opérationnel",
+			"unavailable": "Indisponible",
+			"uptime": "Disponibilité (30 jours)",
+			"responseTime": "Temps de réponse",
+			"notMeasured": "Non mesuré",
+			"historyUnavailable": "L'historique quotidien de disponibilité n'est pas encore disponible."
+		},
+		"resources": {
+			"title": "Ressources d'exploitation",
+			"grafana": "Ouvrir la supervision Grafana",
+			"prometheus": "Voir les métriques Prometheus",
+			"notConfigured": "Lien non configuré"
+		}
 	},
 	"Alert": {
 		"dismissAlert": "Fermer l'alerte"
@@ -161,7 +198,8 @@
 		"notifications": "Notifications",
 		"preferences": "Préférences",
 		"search": "Rechercher",
-		"signup": "S'inscrire"
+		"signup": "S'inscrire",
+		"systemStatus": "État du système"
 	},
 	"NotFound": {
 		"badge": "Erreur 404",

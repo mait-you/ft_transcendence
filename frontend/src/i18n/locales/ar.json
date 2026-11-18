@@ -4,6 +4,48 @@
 		"description": "أدر المستخدمين والفعاليات ونشاط المنصة من مكان واحد.",
 		"title": "إدارة منصتك"
 	},
+	"SystemStatus": {
+		"operations": "التشغيل",
+		"title": "حالة النظام",
+		"description": "حالة الخدمات وأداؤها حسب آخر فحص.",
+		"checking": "جارٍ الفحص...",
+		"statusUnavailable": "حالة النظام غير متاحة",
+		"healthy": "جميع الأنظمة تعمل بشكل طبيعي",
+		"degraded": "تراجع في أداء النظام",
+		"unhealthy": "عطل في النظام",
+		"lastChecked": "آخر فحص",
+		"notAvailable": "غير متاح",
+		"refresh": "تحديث",
+		"refreshing": "جارٍ التحديث...",
+		"monitoredServices": "الخدمات الخاضعة للمراقبة",
+		"loadingServices": "جارٍ فحص حالة الخدمات...",
+		"errors": {
+			"title": "تعذّر فحص حالة النظام",
+			"adminRequired": "هذا الإجراء يتطلب صلاحيات المشرف.",
+			"signInAgain": "يرجى إعادة تسجيل الدخول.",
+			"fetchFailed": "تعذّر تحميل حالة النظام."
+		},
+		"services": {
+			"backend": "الواجهة الخلفية (API)",
+			"frontend": "الواجهة الأمامية",
+			"postgresql": "PostgreSQL",
+			"redis": "Redis"
+		},
+		"card": {
+			"operational": "يعمل",
+			"unavailable": "غير متاح",
+			"uptime": "نسبة التشغيل (30 يومًا)",
+			"responseTime": "زمن الاستجابة",
+			"notMeasured": "غير مقاس",
+			"historyUnavailable": "سجل التشغيل اليومي غير متاح بعد."
+		},
+		"resources": {
+			"title": "موارد التشغيل",
+			"grafana": "فتح لوحة مراقبة Grafana",
+			"prometheus": "عرض مؤشرات Prometheus",
+			"notConfigured": "الرابط غير مضبوط"
+		}
+	},
 	"Alert": {
 		"dismissAlert": "إغلاق التنبيه"
 	},
@@ -161,7 +203,8 @@
 		"notifications": "الإشعارات",
 		"preferences": "التفضيلات",
 		"search": "بحث",
-		"signup": "إنشاء حساب"
+		"signup": "إنشاء حساب",
+		"systemStatus": "حالة النظام"
 	},
 	"NotFound": {
 		"badge": "خطأ 404",
