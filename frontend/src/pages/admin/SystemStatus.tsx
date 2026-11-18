@@ -1,0 +1,188 @@
+import { isAxiosError } from "axios";
+import { useState, useEffect } from "react";
+import type { HealthReport, StatusColorTypes } from "@/types";
+import { Chip, Button, Alert } from "@/components/ui";
+import { fetchSystemStatus } from "@/services/systemStatusService";
+import { ServiceStatusCard } from "@/components/admin/ServiceStatusCard";
+
+const resourceNames = ["Open Grafana monitoring", "View Prometheus metrics"];
+
+const ServicesName: Record<string, string> = {
+	backend: "Backend API",
+	frontend: "FrontEnd",
+	postgresql: "PostgreSQL",
+	redis: "Redis",
+};
+
+export const SystemStatus = () => {
+	const [report, setReport] = useState<HealthReport | null>(null);
+	const [loading, setLoading] = useState(true);
+	const [refreshCount, setRefreshCount] = useState(0);
+	const [error, setError] = useState<string | null>(null);
+
+	useEffect(() => {
+		let active = true;
+
+		const loadStatus = async () => {
+			setLoading(true);
+			setError(null);
+
+			try {
+				const data = await fetchSystemStatus();
+				if (active) setReport(data);
+			} catch (error) {
+				if (!active) return;
+				setReport(null);
+
+				if (isAxiosError(error) && error.response?.status === 403)
+					setError("Administrator access is required.");
+				else if (isAxiosError(error) && error.response?.status === 401)
+					setError("Please sign in again.");
+				else setError("Unable to retrieve system status.");
+			} finally {
+				if (active) {
+					setLoading(false);
+				}
+			}
+		};
+		void loadStatus();
+
+		return () => {
+			active = false;
+		};
+	}, [refreshCount]);
+
+	const services = report
+		? Object.entries(report.dependencies).map(([id, health]) => ({
+				id,
+				name: ServicesName[id] ?? id,
+				...health,
+			}))
+		: [];
+
+	let statusColor: StatusColorTypes = "default";
+	let statusLabel = loading ? "Checking..." : "Status unavailable";
+
+	if (report) {
+		if (report.status === "healthy") {
+			statusColor = "success";
+			statusLabel = "All systems operational";
+		} else if (report.status === "degraded") {
+			statusColor = "warning";
+			statusLabel = "System degraded";
+		} else {
+			statusColor = "danger";
+			statusLabel = "System unhealthy";
+		}
+	}
+
+	return (
+		<section className="flex-1 bg-surface-sunken px-4 py-8 md:px-8 md:py-12">
+			<div className="mx-auto w-full max-w-page space-y-8">
+				{/* PAGE HEADER */}
+				<header className="space-y-5">
+					<p className="text-xs font-bold uppercase tracking-widest text-primary">
+						Operations
+					</p>
+
+					<div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+						<div>
+							<h1 className="font-display text-4xl font-bold tracking-tight text-default sm:text-5xl">
+								System Status
+							</h1>
+
+							<p className="mt-3 text-secondary">
+								Health and performance from the latest service check.
+							</p>
+						</div>
+
+						<Chip color={statusColor} variant="soft" radius="full">
+							{statusLabel}
+						</Chip>
+					</div>
+
+					<div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-secondary">
+						<p>
+							Last checked:{" "}
+							<strong>
+								{report
+									? new Date(report.timestamp).toLocaleTimeString([], {
+											day: "2-digit",
+											month: "long",
+											year: "numeric",
+											hour: "2-digit",
+											minute: "2-digit",
+											second: "2-digit",
+											hour12: false,
+										})
+									: "Not Available"}
+							</strong>
+						</p>
+
+						<Button
+							variant="outline"
+							size="sm"
+							isDisabled={loading}
+							onPress={() => setRefreshCount((counter: number) => counter + 1)}
+						>
+							Refresh
+						</Button>
+					</div>
+				</header>
+				{/* SERVICE CARDS */}
+				<section aria-labelledby="services-heading">
+					<h2 id="services-heading" className="sr-only">
+						Monitored services
+					</h2>
+					{loading && !report && (
+						<p role="status" className="text-secondary">
+							Checking service health...
+						</p>
+					)}
+
+					{error && (
+						<Alert variant="danger" title="Unable to check system health">
+							{error}
+						</Alert>
+					)}
+
+					{report && (
+						<div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+							{services.map((service) => (
+								<ServiceStatusCard
+									key={service.id}
+									name={service.name}
+									status={service.status}
+									responseTimeMs={service.responseTimeMs}
+									uptime30d={service.uptime30d}
+								/>
+							))}
+						</div>
+					)}
+				</section>
+
+				{/* OPERATIONS RESOURCES */}
+				<section className="rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised md:p-8">
+					<h2 className="font-display text-2xl font-semibold text-[20px]">
+						Operations resources
+					</h2>
+
+					<div className="-mt-1 divide-y divide-default">
+						{resourceNames.map((resource) => (
+							<div
+								key={resource}
+								className="flex flex-wrap items-center justify-between gap-3 py-4"
+							>
+								<p className="font-medium text-[11px] text-primary">{resource}</p>
+
+								<span className="text-xs text-secondary">Link not configured</span>
+							</div>
+						))}
+					</div>
+				</section>
+			</div>
+		</section>
+	);
+};
+
+export default SystemStatus;
