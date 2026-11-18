@@ -29,7 +29,7 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 			followCursor
 			variant="tertiary"
 			size="sm"
-			name={user.display_name}
+			name={user.username || undefined}
 			src={user.avatar_url ?? undefined}
 		/>
 	);
