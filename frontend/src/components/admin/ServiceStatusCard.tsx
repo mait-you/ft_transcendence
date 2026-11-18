@@ -1,4 +1,5 @@
 import { Chip } from "@/components/ui";
+import { useTranslation } from "react-i18next";
 
 type ServiceStatusCardProps = {
 	name: string;
@@ -13,6 +14,7 @@ export const ServiceStatusCard = ({
 	responseTimeMs,
 	uptime30d,
 }: ServiceStatusCardProps) => {
+	const { t } = useTranslation();
 	const isUp = status === "up";
 	return (
 		<article className="rounded-lg border-thin border-default bg-surface-raised p-5 shadow-raised">
@@ -35,32 +37,38 @@ export const ServiceStatusCard = ({
 					size="sm"
 					className="text-[10px] font-semibold uppercase"
 				>
-					{isUp ? "Operational" : "Unavailable"}
+					{isUp ? t("SystemStatus.card.operational") : t("SystemStatus.card.unavailable")}
 				</Chip>
 			</div>
 
 			{/* Service metrics */}
 			<div className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
 				<div>
-					<p className="text-[9px] text-secondary">30-day uptime</p>
+					<p className="text-[9px] text-secondary">{t("SystemStatus.card.uptime")}</p>
 
 					<p className="-mt-1 font-semibold text-[11px]">
-						{uptime30d !== null ? `${uptime30d}%` : "Not available"}
+						{uptime30d !== null ? `${uptime30d}%` : t("SystemStatus.notAvailable")}
 					</p>
 				</div>
 
 				<div>
-					<p className="text-[9px] text-secondary">Response time</p>
+					<p className="text-[9px] text-secondary">
+						{t("SystemStatus.card.responseTime")}
+					</p>
 
 					<p className="-mt-1 font-semibold text-[11px]">
-						{responseTimeMs !== null ? `${responseTimeMs} ms` : "Not measured"}
+						{responseTimeMs !== null
+							? `${responseTimeMs} ms`
+							: t("SystemStatus.card.notMeasured")}
 					</p>
 				</div>
 			</div>
 
 			{/* Progress Uptime history Bar */}
 			<div className="mt-4 rounded bg-surface-sunken p-3">
-				<p className="text-xs text-secondary">Daily uptime history is not yet available.</p>
+				<p className="text-xs text-secondary">
+					{t("SystemStatus.card.historyUnavailable")}
+				</p>
 			</div>
 		</article>
 	);
