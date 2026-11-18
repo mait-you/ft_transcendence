@@ -1,4 +1,4 @@
-import type { ApiSuccessResponse, Event } from "@/types";
+import type { ApiSuccessResponse, Event, OrganizerEvent } from "@/types";
 
 import api from "./api";
 
@@ -18,4 +18,11 @@ const fetchEvents = async (): Promise<Event[]> => {
 	return response.data.data;
 };
 
-export { fetchEventById, fetchEvents };
+type organizerEventsResponse = ApiSuccessResponse<OrganizerEvent[]>;
+
+const fetchOrganizerEvents = async (): Promise<OrganizerEvent[]> => {
+	const response = await api.get<organizerEventsResponse>("/api/events/organizer?limit=3");
+
+	return response.data.data;
+};
+export { fetchEventById, fetchEvents, fetchOrganizerEvents };
