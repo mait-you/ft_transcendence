@@ -92,7 +92,7 @@ export const Profile = () => {
 						size="sm"
 						isIconOnly
 						radius="full"
-						className="absolute end-3 top-3"
+						className="absolute inset-e-3 top-3"
 					>
 						<LuCamera />
 					</Button>
