@@ -281,7 +281,8 @@
 		"organizerMenu": "Organizer menu",
 		"overview": "Overview",
 		"workspace": "Workspace",
-		"systemStatus": "System Status"
+		"systemStatus": "System Status",
+		"adminMenu": "Admin menu"
 	},
 	"Tabs": {
 		"options": "Options"

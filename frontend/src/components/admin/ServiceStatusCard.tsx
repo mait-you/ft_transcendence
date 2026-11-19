@@ -18,7 +18,6 @@ export const ServiceStatusCard = ({
 	const isUp = status === "up";
 	return (
 		<article className="rounded-lg border-thin border-default bg-surface-raised p-5 shadow-raised">
-			{/* Service name and status */}
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<div className="flex items-center gap-2.5">
 					<span
@@ -41,7 +40,6 @@ export const ServiceStatusCard = ({
 				</Chip>
 			</div>
 
-			{/* Service metrics */}
 			<div className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
 				<div>
 					<p className="text-[9px] text-secondary">{t("SystemStatus.card.uptime")}</p>
@@ -64,7 +62,6 @@ export const ServiceStatusCard = ({
 				</div>
 			</div>
 
-			{/* Progress Uptime history Bar */}
 			<div className="mt-4 rounded bg-surface-sunken p-3">
 				<p className="text-xs text-secondary">
 					{t("SystemStatus.card.historyUnavailable")}

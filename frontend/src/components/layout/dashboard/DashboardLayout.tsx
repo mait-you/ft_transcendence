@@ -50,7 +50,7 @@ const DashboardLayout = () => {
 							className="w-72 max-w-[80vw]"
 						>
 							<Drawer.Dialog
-								id="mobile-organizer-drawer"
+								aria-controls="mobile-dashboard-drawer"
 								aria-label={menuLabel}
 								className="flex flex-col bg-surface p-3 pb-0"
 							>

@@ -39,10 +39,10 @@ export const SystemStatus = () => {
 				setReport(null);
 
 				if (isAxiosError(error) && error.response?.status === 403)
-					setError("Administrator access is required.");
+					setError("SystemStatus.errors.adminRequired");
 				else if (isAxiosError(error) && error.response?.status === 401)
-					setError("Please sign in again.");
-				else setError("Unable to retrieve system status.");
+					setError("SystemStatus.errors.signInAgain");
+				else setError("SystemStatus.errors.fetchFailed");
 			} finally {
 				if (active) {
 					setLoading(false);
@@ -83,7 +83,6 @@ export const SystemStatus = () => {
 	return (
 		<section className="flex-1 bg-surface-sunken px-4 py-8 md:px-8 md:py-12">
 			<div className="mx-auto w-full max-w-page space-y-8">
-				{/* PAGE HEADER */}
 				<header className="space-y-5">
 					<p className="text-xs font-bold uppercase tracking-widest text-primary">
 						{t("SystemStatus.operations")}
@@ -131,7 +130,7 @@ export const SystemStatus = () => {
 						</Button>
 					</div>
 				</header>
-				{/* SERVICE CARDS */}
+
 				<section aria-labelledby="services-heading">
 					<h2 id="services-heading" className="sr-only">
 						{t("SystemStatus.monitoredServices")}
@@ -163,7 +162,6 @@ export const SystemStatus = () => {
 					)}
 				</section>
 
-				{/* OPERATIONS RESOURCES */}
 				<section className="rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised md:p-8">
 					<h2 className="font-display text-2xl font-semibold text-[20px]">
 						{t("SystemStatus.resources.title")}

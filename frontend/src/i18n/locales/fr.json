@@ -276,7 +276,8 @@
 		"organizerMenu": "Menu organisateur",
 		"overview": "Aperçu",
 		"workspace": "Espace de travail",
-		"systemStatus": "État du système"
+		"systemStatus": "État du système",
+		"adminMenu": "Menu administrateur"
 	},
 	"Tabs": {
 		"options": "Options"

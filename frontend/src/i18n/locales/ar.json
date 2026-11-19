@@ -281,7 +281,8 @@
 		"organizerMenu": "قائمة المنظم",
 		"overview": "نظرة عامة",
 		"workspace": "مساحة العمل",
-		"systemStatus": "حالة النظام"
+		"systemStatus": "حالة النظام",
+		"adminMenu": "قائمة الإدارة"
 	},
 	"Tabs": {
 		"options": "خيارات"
