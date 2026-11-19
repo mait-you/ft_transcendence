@@ -9,9 +9,8 @@ import { formatDate } from "@/utils/formatDate";
 
 const panel = "rounded-xl border-thin border-default bg-surface-raised shadow-raised";
 const fieldText =
-	"p-2 text-sm font-normal text-secondary bg-transparent rounded-none " +
-	"shadow-none border-b border-primary " +
-	"focus:outline-none focus:ring-0 focus:border-highlight";
+	"p-2 text-sm font-normal text-secondary bg-transparent rounded-none shadow-none " +
+	"border-b border-primary focus:outline-none focus:ring-0 focus:border-highlight";
 
 type ProfileField = "bio" | "location" | "displayName";
 
@@ -239,7 +238,7 @@ export const Profile = () => {
 					</div>
 				</section>
 
-				<div className={`${panel} flex flex-col gap-5 p-4 sm:p-6 lg:flex-2`}>
+				<div className={`${panel} flex flex-col justify-around gap-5 p-4 sm:p-6 lg:flex-2`}>
 					<section>
 						<h2 className="mb-3 font-semibold">{t("Profile.community")}</h2>
 

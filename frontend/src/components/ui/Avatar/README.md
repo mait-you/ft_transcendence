@@ -1,30 +1,25 @@
 # Avatar
 
-A HeroUI Avatar wrapper with design system styles and an optional online indicator. Shows the user's image when `src` is set, and falls back to a [Blobatar](https://blobatar.dev/) generated from `name` when the image is missing or fails to load. [HeroUI Avatar documentation](https://heroui.com/en/docs/react/components/avatar)
+A [HeroUI Avatar](https://heroui.com/en/docs/react/components/avatar) styled with the design system. It shows the profile image when available and falls back to a [Blobatar](https://blobatar.dev/) when the image is missing or fails to load. The same name generates the same Blobatar.
 
 ## Usage
 
 ```tsx
 import { Avatar } from "@/components/ui";
 
-// Uploaded image
-<Avatar name="youssef enoki" src="/avatars/youssef.jpg" size="lg" isOnline />
-
-// No image: Blobatar generated from the name (same name, same Blobatar)
-<Avatar name="youssef enoki" variant="secondary" radius="md" />
-
-// Outline
-<Avatar name="youssef enoki" src="/avatars/youssef.jpg" outline />
+<Avatar name="Enoki" src="/avatars/youssef.jpg" size="lg" outline />;
 ```
 
 ## Props
 
-| Prop       | Options or purpose                               | Default   |
-| ---------- | ------------------------------------------------ | --------- |
-| `name`     | Image alt text and Blobatar seed                 | —         |
-| `src`      | Profile image URL                                | —         |
-| `variant`  | `primary`, `secondary`, `tertiary` (fallback bg) | `primary` |
-| `size`     | `sm`, `md`, `lg`, `xl`                           | `md`      |
-| `radius`   | `sm`, `md`, `lg`, `full`                         | `full`    |
-| `outline`  | Shows a border around the Avatar                 | `false`   |
-| `isOnline` | Shows a green dot at the bottom right            | `false`   |
+| Prop           | Options or purpose                                    | Default    |
+| -------------- | ----------------------------------------------------- | ---------- |
+| `name`         | Image alt text and Blobatar seed                      | `"avatar"` |
+| `src`          | Profile image URL                                     | —          |
+| `variant`      | Fallback style. `primary`, `secondary`, or `tertiary` | `primary`  |
+| `size`         | `sm`, `md`, `lg`, or `xl`                             | `md`       |
+| `radius`       | `sm`, `md`, `lg`, or `full`                           | `full`     |
+| `outline`      | Adds a border around the avatar                       | `false`    |
+| `animate`      | Animates the Blobatar `always` or on `hover`          | `hover`    |
+| `followCursor` | Makes the Blobatar look toward the pointer            | `false`    |
+| `className`    | Adds CSS classes to the avatar root                   | —          |

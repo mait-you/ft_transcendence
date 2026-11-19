@@ -25,18 +25,10 @@ export const avatarStyles = tv({
 			xl: { base: "size-16" },
 		},
 		radius: {
-			sm: {
-				base: "rounded-sm",
-			},
-			md: {
-				base: "rounded-md",
-			},
-			lg: {
-				base: "rounded-lg",
-			},
-			full: {
-				base: "rounded-full",
-			},
+			sm: { base: "rounded-sm" },
+			md: { base: "rounded-md" },
+			lg: { base: "rounded-lg" },
+			full: { base: "rounded-full" },
 		},
 		variant: {
 			primary: { fallback: "bg-primary-secondary" },
