@@ -156,8 +156,13 @@ export const MyEvents = () => {
 			event.title.toLowerCase().includes(searchQuery.trim().toLowerCase());
 		return matchTab && matchSearch;
 	});
-	// const sortedEvents = [...filteredEvents].sort((a, b) => a - b);
-	const paginatedEvents = filteredEvents.slice((currentPage - 1) * limit, currentPage * limit);
+	const sortedEvents = filteredEvents.toSorted((a, b) => {
+		if (sortBy === "date") {
+			return new Date(a.start_date).getTime() - new Date(b.start_date).getTime();
+		}
+		return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+	});
+	const paginatedEvents = sortedEvents.slice((currentPage - 1) * limit, currentPage * limit);
 	const totalPages = Math.ceil(filteredEvents.length / limit);
 	return (
 		<>
@@ -184,14 +189,16 @@ export const MyEvents = () => {
 				</Button>
 			</div>
 
-			{/* 2- a box od a search an and dropdown to filter by most recent or event start date i wil doo it later after i finish the page */}
 			<div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 md:gap-6 rounded-xl border-thin border-default bg-surface-raised p-4 shadow-sm">
 				{/* Search Input */}
 				<SearchField
 					aria-label="Search events"
 					placeholder="Search events by title"
 					value={searchQuery}
-					onChange={setSearchQuery}
+					onChange={(value) => {
+						setSearchQuery(value);
+						setCurrentPage(1);
+					}}
 					variant="primary"
 					fullWidth
 					size="lg"
@@ -244,7 +251,7 @@ export const MyEvents = () => {
 				</div>
 			</div>
 
-			{/* 3- Tabs */}
+			{/* Tabs */}
 			<Tabs
 				items={[
 					{ id: "all", label: "All" },
@@ -266,8 +273,7 @@ export const MyEvents = () => {
 				className="mb-8"
 			/>
 
-			{/* 4- ResultsState (handles loading skeletons & empty state)*/}
-			{/* 5- Table*/}
+			{/* ResultsState - Table )*/}
 			<div>
 				<ResultsState
 					loading={resultsStatus === "loading"}
@@ -372,7 +378,7 @@ export const MyEvents = () => {
 				</ResultsState>
 			</div>
 
-			{/* 6- pagination */}
+			{/* pagination */}
 			<Pagination
 				page={currentPage}
 				totalPages={totalPages}
