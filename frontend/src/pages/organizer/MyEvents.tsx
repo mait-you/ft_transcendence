@@ -8,6 +8,9 @@ import { fetchOrganizerEvents } from "@/services/eventService";
 import type { OrganizerEvent, EventStatus } from "@/types";
 
 type colorType = "default" | "primary" | "success" | "warning" | "danger";
+type ResultTypes = "results" | "loading" | "error" | "empty";
+
+type SortOption = "newest" | "date";
 
 const statusMap: Record<EventStatus, colorType> = {
 	published: "success",
@@ -41,9 +44,8 @@ export const MyEvents = () => {
 	const [events, setEvents] = useState<OrganizerEvent[]>([]);
 	const [activeTab, setActiveTab] = useState("all");
 	const [currentPage, setCurrentPage] = useState(1);
-	const [resultsStatus, setResultsStatus] = useState<"results" | "loading" | "error" | "empty">(
-		"empty",
-	);
+	const [resultsStatus, setResultsStatus] = useState<ResultTypes>("empty");
+	const [sortBy, setSortBy] = useState<SortOption>("newest");
 	const navigate = useNavigate();
 
 	useEffect(() => {
@@ -147,8 +149,14 @@ export const MyEvents = () => {
 				);
 		}
 	};
-	const filteredEvents =
-		activeTab === "all" ? events : events.filter((event) => event.event_status === activeTab);
+	const filteredEvents = events.filter((event) => {
+		const matchTab = activeTab === "all" || event.event_status === activeTab;
+		const matchSearch =
+			searchQuery === "" ||
+			event.title.toLowerCase().includes(searchQuery.trim().toLowerCase());
+		return matchTab && matchSearch;
+	});
+	// const sortedEvents = [...filteredEvents].sort((a, b) => a - b);
 	const paginatedEvents = filteredEvents.slice((currentPage - 1) * limit, currentPage * limit);
 	const totalPages = Math.ceil(filteredEvents.length / limit);
 	return (
@@ -201,7 +209,9 @@ export const MyEvents = () => {
 							size="lg"
 							className="inline-flex items-center justify-between gap-2 text-sm font-medium"
 						>
-							<span>Most Recent</span>
+							<span>
+								{sortBy === "newest" ? "Recently Created" : "Upcoming Events"}
+							</span>
 							<LuChevronDown className="size-4 text-tertiary" />
 						</Button>
 
@@ -209,20 +219,24 @@ export const MyEvents = () => {
 							<Dropdown.Menu
 								aria-label="Sort options"
 								className="flex flex-col gap-0.5"
+								onAction={(key) => {
+									setSortBy(key as SortOption);
+									setCurrentPage(1);
+								}}
 							>
 								<Dropdown.Item
 									id="newest"
 									className="cursor-pointer rounded-lg px-3 py-2 text-sm text-default hover:bg-surface-hovered
                             focus:bg-surface-hovered transition-colors"
 								>
-									Most Recent
+									Recently Created
 								</Dropdown.Item>
 								<Dropdown.Item
 									id="date"
 									className="cursor-pointer rounded-lg px-3 py-2 text-sm text-default hover:bg-surface-hovered
                             focus:bg-surface-hovered transition-colors"
 								>
-									Event Date
+									Upcoming Events
 								</Dropdown.Item>
 							</Dropdown.Menu>
 						</Dropdown.Popover>
