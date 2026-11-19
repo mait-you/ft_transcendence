@@ -180,8 +180,25 @@
 		"title": "Privacy Policy"
 	},
 	"Profile": {
+		"about": "About",
+		"accountInfo": "Account information",
 		"badge": "My Profile",
+		"bio": "Bio",
+		"community": "Community",
 		"description": "View and update your personal information, account settings, and preferences.",
+		"displayName": "Display name",
+		"displayNameRequired": "Display name cannot be empty",
+		"email": "Email",
+		"errorMessage": "We couldn't save your changes. Please try again.",
+		"errorTitle": "Profile not updated",
+		"events": "Events",
+		"friends": "Friends",
+		"location": "Location",
+		"memberSince": "Member since",
+		"noBio": "No bio yet.",
+		"noDisplayName": "No display name set.",
+		"noLocation": "No location added.",
+		"tickets": "Tickets",
 		"title": "Manage your profile"
 	},
 	"ProfileMenu": {

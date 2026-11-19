@@ -180,8 +180,25 @@
 		"title": "Politique de confidentialité"
 	},
 	"Profile": {
+		"about": "À propos",
+		"accountInfo": "Informations du compte",
 		"badge": "Mon profil",
+		"bio": "Bio",
+		"community": "Communauté",
 		"description": "Consultez et mettez à jour vos informations personnelles, les paramètres de votre compte et vos préférences.",
+		"displayName": "Nom d'affichage",
+		"displayNameRequired": "Le nom d'affichage ne peut pas être vide",
+		"email": "E-mail",
+		"errorMessage": "Impossible d'enregistrer vos modifications. Veuillez réessayer.",
+		"errorTitle": "Profil non mis à jour",
+		"events": "Événements",
+		"friends": "Amis",
+		"location": "Localisation",
+		"memberSince": "Membre depuis",
+		"noBio": "Aucune bio pour le moment.",
+		"noDisplayName": "Aucun nom d'affichage défini.",
+		"noLocation": "Aucune localisation ajoutée.",
+		"tickets": "Billets",
 		"title": "Gérer votre profil"
 	},
 	"ProfileMenu": {
