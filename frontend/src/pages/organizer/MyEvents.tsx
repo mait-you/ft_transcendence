@@ -36,6 +36,7 @@ const formatTickets = (remaining: number | null, capacity: number | null) => {
 };
 
 export const MyEvents = () => {
+	const limit = 4;
 	const [searchQuery, setSearchQuery] = useState("");
 	const [events, setEvents] = useState<OrganizerEvent[]>([]);
 	const [activeTab, setActiveTab] = useState("all");
@@ -148,6 +149,8 @@ export const MyEvents = () => {
 	};
 	const filteredEvents =
 		activeTab === "all" ? events : events.filter((event) => event.event_status === activeTab);
+	const paginatedEvents = filteredEvents.slice((currentPage - 1) * limit, currentPage * limit);
+	const totalPages = Math.ceil(filteredEvents.length / limit);
 	return (
 		<>
 			{/* 1- header */}
@@ -240,7 +243,10 @@ export const MyEvents = () => {
 					{ id: "completed", label: "Completed" },
 				]}
 				selectedKey={activeTab}
-				onSelectionChange={(key) => setActiveTab(String(key))}
+				onSelectionChange={(key) => {
+					setActiveTab(String(key));
+					setCurrentPage(1);
+				}}
 				variant="default"
 				fitContent
 				className="mb-8"
@@ -276,7 +282,7 @@ export const MyEvents = () => {
 									<Table.Column>Actions</Table.Column>
 								</Table.Header>
 								<Table.Body>
-									{filteredEvents.map((eventInfo) => {
+									{paginatedEvents.map((eventInfo) => {
 										return (
 											<Table.Row key={eventInfo.id}>
 												<Table.Cell className="font-medium">
@@ -355,10 +361,10 @@ export const MyEvents = () => {
 			{/* 6- pagination */}
 			<Pagination
 				page={currentPage}
-				totalPages={12}
+				totalPages={totalPages}
 				onPageChange={setCurrentPage}
 				size="md"
-				radius="full"
+				radius="md"
 				variant="primary"
 				className="mt-2 mx-auto"
 			/>
