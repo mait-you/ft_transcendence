@@ -1,4 +1,4 @@
-import type { ApiSuccessResponse, MeUser, NewUser } from "@/types";
+import type { ApiSuccessResponse, NewUser } from "@/types";
 
 import api from "./api";
 
@@ -33,11 +33,6 @@ export const registerUser = async (credentials: RegisterCredentials): Promise<re
 export const refreshSession = async (): Promise<AuthResponse> => {
 	const response = await api.post<AuthResponse>("/api/auth/refresh", {});
 	return response.data;
-};
-
-export const getMe = async (): Promise<MeUser> => {
-	const response = await api.get<ApiSuccessResponse<MeUser>>("/api/users/me");
-	return response.data.data;
 };
 
 export const logoutUser = async (): Promise<void> => {

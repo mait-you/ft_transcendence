@@ -11,7 +11,8 @@ import { Alert, Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useAuth } from "@/hooks";
 import { setApiToken } from "@/services/api";
-import { getMe, loginUser, registerUser } from "@/services/authService";
+import { loginUser, registerUser } from "@/services/authService";
+import { fetchMyProfile } from "@/services/userService";
 import { getRegisterSchema } from "@/validations/authValidation";
 
 type FieldErrors = {
@@ -78,7 +79,7 @@ export const Register = () => {
 				password: validationRes.data.password,
 			});
 			setApiToken(accessToken);
-			const user = await getMe();
+			const user = await fetchMyProfile();
 			login(user, accessToken);
 			navigate(ROUTES.HOME, { replace: true });
 		} catch (err) {
