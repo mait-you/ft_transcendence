@@ -31,7 +31,6 @@ export type PublicUser = Pick<
 	| "avatar_url"
 	| "banner_url"
 	| "bio"
-	| "location"
 	| "user_role"
 	| "created_at"
 >;

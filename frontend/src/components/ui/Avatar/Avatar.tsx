@@ -10,6 +10,7 @@ export interface AvatarProps
 		Omit<HeroAvatarProps, keyof AvatarStyleProps | "asChild" | "children" | "className">,
 		AvatarStyleProps {
 	name?: string;
+	alt?: string;
 	src?: string;
 	animate?: "always" | "hover";
 	followCursor?: boolean;
@@ -18,6 +19,7 @@ export interface AvatarProps
 
 export const Avatar = ({
 	name = "avatar",
+	alt,
 	src,
 	size,
 	variant,
@@ -34,11 +36,11 @@ export const Avatar = ({
 		lookAt: "pointer",
 	});
 	const styles = avatarStyles({ size, variant, radius, outline });
-	const alt = name || t("Avatar.avatar");
+	const imageAlt = alt || name || t("Avatar.avatar");
 
 	return (
 		<HeroAvatar {...props} className={styles.base({ className })}>
-			{src && <HeroAvatar.Image src={src} alt={alt} className={styles.image()} />}
+			{src && <HeroAvatar.Image src={src} alt={imageAlt} className={styles.image()} />}
 			<HeroAvatar.Fallback className={styles.fallback()}>
 				<Blobatar
 					ref={followCursor ? ref : undefined}

@@ -35,7 +35,8 @@ export const ProfileHeader = ({ user }: ProfileHeaderProps) => {
 			<div className="relative -mt-10 flex items-center gap-4 px-4 sm:gap-6 sm:px-6">
 				<Badge.Anchor>
 					<Avatar
-						name={user.username || undefined}
+						name={user.username || user.id}
+						alt={user.display_name}
 						src={user.avatar_url ?? undefined}
 						className="size-20"
 						animate="hover"

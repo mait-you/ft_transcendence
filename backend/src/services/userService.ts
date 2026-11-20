@@ -15,7 +15,6 @@ const PUBLIC_USER_SELECT = {
 	avatar_url: true,
 	banner_url: true,
 	bio: true,
-	location: true,
 	user_role: true,
 	created_at: true,
 } as const;
