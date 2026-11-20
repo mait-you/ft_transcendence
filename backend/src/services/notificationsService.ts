@@ -24,6 +24,14 @@ const createNotification = async (
 				payload: validatedPayload,
 				created_at: new Date(),
 			},
+			include: {
+				events: {
+					select: {
+						id: true,
+						title: true,
+					},
+				},
+			},
 		});
 	} catch (err) {
 		console.error("Failed to create notification:", err);
@@ -37,12 +45,23 @@ const fetchUserNotifications = async (userId: string, query: NotificationQuery) 
 	if (query.unreadOnly) {
 		where.is_read = false;
 	}
+	if (query.since) {
+		where.created_at = { gt: new Date(query.since) };
+	}
 	const [notifications, totalCount, unreadCount] = await Promise.all([
 		prisma.notifications.findMany({
 			where,
 			skip: (query.page - 1) * query.limit,
 			take: query.limit,
 			orderBy: [{ created_at: "desc" }, { id: "desc" }],
+			include: {
+				events: {
+					select: {
+						id: true,
+						title: true,
+					},
+				},
+			},
 		}),
 		prisma.notifications.count({
 			where,
@@ -73,11 +92,10 @@ const readUserNotifications = async (userId: string) => {
 
 const readUserNotificationById = async (userId: string, notificationId: string) => {
 	try {
-		return await prisma.notifications.update({
+		const result = await prisma.notifications.updateMany({
 			where: {
 				id: notificationId,
 				user_id: userId,
-				is_read: false,
 			},
 			data: {
 				is_read: true,
@@ -85,6 +103,16 @@ const readUserNotificationById = async (userId: string, notificationId: string) 
 				read_at: new Date(),
 			},
 		});
+		const notification = await prisma.notifications.findUniqueOrThrow({
+			where: {
+				id: notificationId,
+				user_id: userId,
+			},
+		});
+		if (result.count === 0) {
+			throw new AppError(404, "Notification not found");
+		}
+		return notification;
 	} catch (err) {
 		if (err instanceof PrismaClientKnownRequestError) {
 			if (err.code === "P2025") {

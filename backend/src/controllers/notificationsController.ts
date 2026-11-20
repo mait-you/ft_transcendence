@@ -4,6 +4,7 @@ import {
 	readUserNotifications,
 	readUserNotificationById,
 } from "../services/notificationsService.js";
+import { emitToUser } from "../config/socket.js";
 import { STATUS_CODES } from "node:http";
 import { uuidSchema } from "../validations/globalValidation.js";
 import { AppError } from "../utils/errors.js";
@@ -45,6 +46,7 @@ const readNotifications: RequestHandler = async (req: Request, res: Response) =>
 	try {
 		const userId = req.user!.id;
 		const notifications = await readUserNotifications(userId);
+		emitToUser(userId, "notification:read-all");
 		res.json({ status: "success", data: notifications });
 	} catch (err) {
 		console.error(`Error reading notifications: ${err}`);
@@ -56,8 +58,12 @@ const readNotificationById: RequestHandler = async (req: Request, res: Response)
 		const userId = req.user!.id;
 		const notificationId = uuidSchema.safeParse(req.params.id).data;
 		if (!notificationId) throw new AppError(400, "Invalid notification ID");
-		const notifications = await readUserNotificationById(userId, notificationId);
-		res.json({ status: "success", data: notifications });
+		const notification = await readUserNotificationById(userId, notificationId);
+		emitToUser(userId, "notification:read", {
+			id: notification.id,
+			readAt: notification.read_at,
+		});
+		res.json({ status: "success", data: notification });
 	} catch (err) {
 		if (err instanceof AppError)
 			return res.status(err.statusCode).json({ status: "error", message: err.message });

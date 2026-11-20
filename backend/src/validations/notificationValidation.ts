@@ -8,6 +8,7 @@ export const NotificationQuerySchema = z.object({
 		.enum(["true", "false"])
 		.transform((value) => value === "true")
 		.optional(),
+	since: z.iso.datetime().optional(),
 });
 
 export const NotificationPayloadSchema = z.discriminatedUnion("action", [

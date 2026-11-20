@@ -4,6 +4,15 @@ import { removeRefreshToken } from "../services/authService.js";
 import type { Request, Response, NextFunction } from "express";
 import type { Socket, ExtendedError } from "socket.io";
 
+type SocketAuthErrorCode =
+	"TOKEN_EXPIRED" | "TOKEN_INVALID" | "TOKEN_MISSING" | "USER_INACTIVE" | "AUTH_ERROR";
+
+const socketAuthError = (code: SocketAuthErrorCode, message: string): ExtendedError => {
+	const err = new Error(message) as ExtendedError;
+	err.data = { code };
+	return err;
+};
+
 async function authenticateUser(
 	req: Request,
 	res: Response,
@@ -95,13 +104,16 @@ async function authenticateSocketUser(
 	try {
 		const payload = verifyAccessToken(token);
 		const user = await checkUserById(payload.id);
-		if (!user || !user.is_active) {
-			return next(new Error("Authentication failed"));
+		if (!user) {
+			return next(socketAuthError("AUTH_ERROR", "Authentication failed"));
+		}
+		if (!user.is_active) {
+			return next(socketAuthError("USER_INACTIVE", "User is inactive"));
 		}
 		socket.data.userId = user.id;
 		next();
 	} catch {
-		return next(new Error("Authentication failed"));
+		return next(socketAuthError("AUTH_ERROR", "Authentication failed"));
 	}
 }
 
