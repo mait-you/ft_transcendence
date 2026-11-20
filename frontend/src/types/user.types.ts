@@ -58,14 +58,6 @@ export interface UpdateProfileInput {
 	location?: string;
 }
 
-export interface UpdateAvatarInput {
-	avatarUrl: string;
-}
-
-export interface UpdateBannerInput {
-	bannerUrl: string;
-}
-
 export type NewUser = Pick<
 	User,
 	"id" | "email" | "display_name" | "avatar_url" | "user_role" | "is_active"

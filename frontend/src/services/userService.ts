@@ -1,10 +1,4 @@
-import type {
-	ApiSuccessResponse,
-	MeUser,
-	UpdateAvatarInput,
-	UpdateBannerInput,
-	UpdateProfileInput,
-} from "@/types";
+import type { ApiSuccessResponse, MeUser, UpdateProfileInput } from "@/types";
 
 import api from "./api";
 
@@ -18,12 +12,16 @@ export const updateMyProfile = async (data: UpdateProfileInput): Promise<MeUser>
 	return response.data.data;
 };
 
-export const updateMyAvatar = async (data: UpdateAvatarInput): Promise<MeUser> => {
-	const response = await api.put<ApiSuccessResponse<MeUser>>("/api/users/avatar", data);
+export const updateMyAvatar = async (file: File): Promise<MeUser> => {
+	const formData = new FormData();
+	formData.append("image", file);
+	const response = await api.put<ApiSuccessResponse<MeUser>>("/api/users/avatar", formData);
 	return response.data.data;
 };
 
-export const updateMyBanner = async (data: UpdateBannerInput): Promise<MeUser> => {
-	const response = await api.put<ApiSuccessResponse<MeUser>>("/api/users/banner", data);
+export const updateMyBanner = async (file: File): Promise<MeUser> => {
+	const formData = new FormData();
+	formData.append("image", file);
+	const response = await api.put<ApiSuccessResponse<MeUser>>("/api/users/banner", formData);
 	return response.data.data;
 };
