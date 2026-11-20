@@ -51,7 +51,7 @@ export const MyEvents = () => {
 	const [events, setEvents] = useState<OrganizerEvent[]>([]);
 	const [activeTab, setActiveTab] = useState("all");
 	const [currentPage, setCurrentPage] = useState(1);
-	const [resultsStatus, setResultsStatus] = useState<ResultTypes>("empty");
+	const [resultsStatus, setResultsStatus] = useState<ResultTypes>("loading");
 	const [sortBy, setSortBy] = useState<SortOption>("newest");
 	const [loading, setLoading] = useState<string | null>(null);
 	const [actionError, setActionError] = useState<string | null>(null);
@@ -453,10 +453,10 @@ export const MyEvents = () => {
 					}
 					emptyMessage="No events match your current filter criteria."
 					layout="list"
-					skeletonCount={3}
-					onRetry={() => setResultsStatus("results")}
+					skeletonCount={4}
+					skeletonClassName="h-17 min-w-full bg-surface-raised"
 				>
-					<Table className=" mb-8">
+					<Table className="">
 						<Table.ScrollContainer>
 							<Table.Content aria-label="My Events table">
 								<Table.Header className="bg-surface-raised">
@@ -495,7 +495,12 @@ export const MyEvents = () => {
 															{eventInfo.event_status ===
 																"rejected" &&
 																eventInfo.rejection_reason && (
-																	<span className="text-xs text-danger truncate">
+																	<span
+																		className="text-xs text-danger truncate"
+																		title={
+																			eventInfo.rejection_reason
+																		}
+																	>
 																		Reason:{" "}
 																		{eventInfo.rejection_reason}
 																	</span>
@@ -551,7 +556,7 @@ export const MyEvents = () => {
 				size="md"
 				radius="md"
 				variant="primary"
-				className="mt-2 mx-auto"
+				className="mt-10 mx-auto"
 			/>
 			<Modal
 				isOpen={eventToDelete !== null}
@@ -609,7 +614,7 @@ export const MyEvents = () => {
 									isDisabled={isDeleting}
 									onClick={() => eventToDelete && handleDelete(eventToDelete.id)}
 								>
-									{loading === eventToDelete?.id ? "Deleting..." : "Delete"}
+									{isDeleting ? "Deleting..." : "Delete"}
 								</Button>
 							</Modal.Footer>
 						</Modal.Dialog>
