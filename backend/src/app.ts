@@ -11,6 +11,7 @@ import adminRouter from "./routes/adminRoutes.js";
 import ticketRouter from "./routes/ticketRoute.js";
 import friendshipRouter from "./routes/friendshipRoutes.js";
 import notificationsRouter from "./routes/notificationsRoutes.js";
+import { UPLOADS_ROOT } from "./utils/image.js";
 
 const app: Application = express();
 
@@ -24,6 +25,7 @@ app.use(
 );
 app.use(express.json());
 app.use(cookieParser());
+app.use("/api/uploads", express.static(UPLOADS_ROOT));
 
 app.use("/api/health", healthRouter);
 app.use("/api/categories", categoryRouter);

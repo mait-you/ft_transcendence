@@ -1,12 +1,8 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "../config/prisma.js";
 import type { User, PublicUser, MeUser } from "../types/user.types.js";
-import type {
-	UpdateMeInput,
-	UpdatePreferencesInput,
-	UpdateAvatarInput,
-	UpdateBannerInput,
-} from "../validations/userValidation.js";
+import { prepareImage, removeImage, saveImage } from "../utils/image.js";
+import type { UpdateMeInput, UpdatePreferencesInput } from "../validations/userValidation.js";
 
 const PUBLIC_USER_SELECT = {
 	id: true,
@@ -115,17 +111,30 @@ async function updatePreferences(id: string, data: UpdatePreferencesInput): Prom
 	}
 }
 
-async function updateUserAvatar(id: string, data: UpdateAvatarInput): Promise<MeUser | null> {
+async function updateUserAvatar(id: string, fileBuffer: Buffer): Promise<MeUser | null> {
+	const existingUser = await prisma.users.findUnique({
+		where: { id },
+		select: { avatar_url: true },
+	});
+	if (!existingUser) {
+		return null;
+	}
+
+	const processedBuffer = await prepareImage(fileBuffer, "avatar");
+	const avatarUrl = await saveImage(processedBuffer, "avatar");
+
 	try {
 		const user = await prisma.users.update({
 			where: { id },
 			data: {
-				avatar_url: data.avatarUrl,
+				avatar_url: avatarUrl,
 			},
 			select: ME_USER_SELECT,
 		});
+		await removeImage(existingUser.avatar_url, "avatar");
 		return user;
 	} catch (err: unknown) {
+		await removeImage(avatarUrl, "avatar");
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
 			return null;
 		}
@@ -133,17 +142,30 @@ async function updateUserAvatar(id: string, data: UpdateAvatarInput): Promise<Me
 	}
 }
 
-async function updateUserBanner(id: string, data: UpdateBannerInput): Promise<MeUser | null> {
+async function updateUserBanner(id: string, fileBuffer: Buffer): Promise<MeUser | null> {
+	const existingUser = await prisma.users.findUnique({
+		where: { id },
+		select: { banner_url: true },
+	});
+	if (!existingUser) {
+		return null;
+	}
+
+	const processedBuffer = await prepareImage(fileBuffer, "banner");
+	const bannerUrl = await saveImage(processedBuffer, "banner");
+
 	try {
 		const user = await prisma.users.update({
 			where: { id },
 			data: {
-				banner_url: data.bannerUrl,
+				banner_url: bannerUrl,
 			},
 			select: ME_USER_SELECT,
 		});
+		await removeImage(existingUser.banner_url, "banner");
 		return user;
 	} catch (err: unknown) {
+		await removeImage(bannerUrl, "banner");
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
 			return null;
 		}

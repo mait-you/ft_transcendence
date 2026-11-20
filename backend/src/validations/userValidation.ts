@@ -38,29 +38,5 @@ export const updatePreferencesSchema = z
 		message: "Provide at least one field to update",
 	});
 
-export const updateAvatarSchema = z
-	.object({
-		avatarUrl: z
-			.url("Invalid avatar URL")
-			.max(255, "Avatar URL must be less than 255 characters"),
-	})
-	.strict()
-	.refine((data) => data.avatarUrl.startsWith("https://"), {
-		message: "Avatar URL must start with https://",
-	});
-
-export const updateBannerSchema = z
-	.object({
-		bannerUrl: z
-			.url("Invalid banner URL")
-			.max(255, "Banner URL must be less than 255 characters"),
-	})
-	.strict()
-	.refine((data) => data.bannerUrl.startsWith("https://"), {
-		message: "Banner URL must start with https://",
-	});
-
 export type UpdateMeInput = z.infer<typeof updateMeSchema>;
 export type UpdatePreferencesInput = z.infer<typeof updatePreferencesSchema>;
-export type UpdateAvatarInput = z.infer<typeof updateAvatarSchema>;
-export type UpdateBannerInput = z.infer<typeof updateBannerSchema>;
