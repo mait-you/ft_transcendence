@@ -1,11 +1,18 @@
-import { Button, SearchField, Tabs, Pagination, Chip, ResultsState } from "@/components/ui";
-import { LuPlus, LuChevronDown } from "react-icons/lu";
-import { Dropdown, Table } from "@heroui/react";
+import { Button, SearchField, Tabs, Pagination, Chip, ResultsState, Alert } from "@/components/ui";
+import { LuPlus, LuChevronDown, LuTrash2 } from "react-icons/lu";
+import { Dropdown, Table, Modal } from "@heroui/react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "@/constants";
-import { fetchOrganizerEvents } from "@/services/eventService";
+import {
+	deleteEvent,
+	fetchOrganizerEvents,
+	PublishEvent,
+	submitEvent,
+	UnpublishEvent,
+} from "@/services/eventService";
 import type { OrganizerEvent, EventStatus } from "@/types";
+import axios from "axios";
 
 type colorType = "default" | "primary" | "success" | "warning" | "danger";
 type ResultTypes = "results" | "loading" | "error" | "empty";
@@ -46,21 +53,115 @@ export const MyEvents = () => {
 	const [currentPage, setCurrentPage] = useState(1);
 	const [resultsStatus, setResultsStatus] = useState<ResultTypes>("empty");
 	const [sortBy, setSortBy] = useState<SortOption>("newest");
+	const [loading, setLoading] = useState<string | null>(null);
+	const [actionError, setActionError] = useState<string | null>(null);
+	const [eventToDelete, setEventToDelete] = useState<OrganizerEvent | null>(null);
+	const [isDeleting, setIsDeleting] = useState(false);
 	const navigate = useNavigate();
 
 	useEffect(() => {
 		const loadEvents = async () => {
 			try {
+				setActionError(null);
 				setResultsStatus("loading");
 				const data = await fetchOrganizerEvents();
 				setEvents(data);
 				setResultsStatus(data.length === 0 ? "empty" : "results");
 			} catch {
 				setResultsStatus("error");
+				setActionError(null);
 			}
 		};
 		loadEvents();
 	}, []);
+
+	const handleSubmit = async (eventId: string) => {
+		try {
+			setActionError(null);
+			setLoading(eventId);
+			await submitEvent(eventId);
+			setEvents((prevEvents) =>
+				prevEvents.map((event) =>
+					event.id === eventId
+						? { ...event, event_status: "pending" as EventStatus }
+						: event,
+				),
+			);
+		} catch (err) {
+			if (axios.isAxiosError(err)) {
+				setActionError(err.response?.data.message);
+			} else {
+				setActionError("Failed to submit event");
+			}
+		} finally {
+			setLoading(null);
+		}
+	};
+
+	const handlePublish = async (eventId: string) => {
+		try {
+			setActionError(null);
+			setLoading(eventId);
+			await PublishEvent(eventId);
+			setEvents((prevEvents) =>
+				prevEvents.map((event) =>
+					event.id === eventId
+						? { ...event, event_status: "published" as EventStatus, is_published: true }
+						: event,
+				),
+			);
+		} catch (err) {
+			if (axios.isAxiosError(err)) {
+				setActionError(err.response?.data.message);
+			} else {
+				setActionError("Failed to publish event");
+			}
+		} finally {
+			setLoading(null);
+		}
+	};
+
+	const handleUnpublish = async (eventId: string) => {
+		try {
+			setActionError(null);
+			setLoading(eventId);
+			await UnpublishEvent(eventId);
+			setEvents((prevEvents) =>
+				prevEvents.map((event) =>
+					event.id === eventId
+						? { ...event, event_status: "draft" as EventStatus, is_published: false }
+						: event,
+				),
+			);
+		} catch (err) {
+			if (axios.isAxiosError(err)) {
+				setActionError(err.response?.data.message);
+			} else {
+				setActionError("Failed to unpublish event");
+			}
+		} finally {
+			setLoading(null);
+		}
+	};
+
+	const handleDelete = async (eventId: string) => {
+		try {
+			setActionError(null);
+			setIsDeleting(true);
+			await deleteEvent(eventId);
+			setEvents((prevEvents) => prevEvents.filter((event) => event.id !== eventId));
+			setEventToDelete(null);
+		} catch (err) {
+			if (axios.isAxiosError(err)) {
+				setActionError(err.response?.data?.message);
+			} else {
+				setActionError("Failed to delete event");
+			}
+		} finally {
+			setIsDeleting(false);
+		}
+	};
+
 	const renderActionButtons = (event: OrganizerEvent) => {
 		switch (event.event_status) {
 			case "draft":
@@ -73,8 +174,24 @@ export const MyEvents = () => {
 						>
 							Edit
 						</Button>
-						<Button variant="primary" size="sm">
-							Submit
+						<Button
+							variant="primary"
+							size="sm"
+							isPending={loading === event.id}
+							isDisabled={loading !== null}
+							onClick={() => handleSubmit(event.id)}
+						>
+							{loading === event.id ? "Submitting..." : "Submit"}
+						</Button>
+						<Button
+							variant="danger-soft"
+							size="sm"
+							isIconOnly
+							aria-label="Delete event"
+							isDisabled={isDeleting}
+							onClick={() => setEventToDelete(event)}
+						>
+							<LuTrash2 className="size-4" />
 						</Button>
 					</div>
 				);
@@ -100,8 +217,24 @@ export const MyEvents = () => {
 						>
 							Edit
 						</Button>
-						<Button variant="primary" size="sm">
-							Publish
+						<Button
+							variant="primary"
+							size="sm"
+							isPending={loading === event.id}
+							isDisabled={loading !== null}
+							onClick={() => handlePublish(event.id)}
+						>
+							{loading === event.id ? "Publishing..." : "Publish"}
+						</Button>
+						<Button
+							variant="danger-soft"
+							size="sm"
+							isIconOnly
+							aria-label="Delete event"
+							isDisabled={isDeleting}
+							onClick={() => setEventToDelete(event)}
+						>
+							<LuTrash2 className="size-4" />
 						</Button>
 					</div>
 				);
@@ -115,8 +248,14 @@ export const MyEvents = () => {
 						>
 							View
 						</Button>
-						<Button variant="tertiary" size="sm">
-							Unpublish
+						<Button
+							variant="primary"
+							size="sm"
+							isPending={loading === event.id}
+							isDisabled={loading !== null}
+							onClick={() => handleUnpublish(event.id)}
+						>
+							{loading === event.id ? "Unpublishing..." : "Unpublish"}
 						</Button>
 					</div>
 				);
@@ -130,8 +269,24 @@ export const MyEvents = () => {
 						>
 							Edit
 						</Button>
-						<Button variant="primary" size="sm">
-							Submit
+						<Button
+							variant="primary"
+							size="sm"
+							isPending={loading === event.id}
+							isDisabled={loading !== null}
+							onClick={() => handleSubmit(event.id)}
+						>
+							{loading === event.id ? "Submitting..." : "Submit"}
+						</Button>
+						<Button
+							variant="danger-soft"
+							size="sm"
+							isIconOnly
+							aria-label="Delete event"
+							isDisabled={isDeleting}
+							onClick={() => setEventToDelete(event)}
+						>
+							<LuTrash2 className="size-4" />
 						</Button>
 					</div>
 				);
@@ -251,6 +406,16 @@ export const MyEvents = () => {
 				</div>
 			</div>
 
+			{actionError && (
+				<Alert
+					variant="danger"
+					title="Action Failed"
+					onClose={() => setActionError(null)}
+					className="mb-6"
+				>
+					{actionError}
+				</Alert>
+			)}
 			{/* Tabs */}
 			<Tabs
 				items={[
@@ -388,6 +553,69 @@ export const MyEvents = () => {
 				variant="primary"
 				className="mt-2 mx-auto"
 			/>
+			<Modal
+				isOpen={eventToDelete !== null}
+				onOpenChange={(isOpen) => {
+					if (!isOpen) setEventToDelete(null);
+				}}
+			>
+				<Modal.Backdrop variant="opaque">
+					<Modal.Container size="sm" placement="center">
+						<Modal.Dialog
+							className="rounded-xl border-thin
+					border-default bg-surface-overlay p-6 shadow-raised"
+						>
+							<Modal.Header>
+								<h3
+									className="font-display text-lg font-bold
+							text-default"
+								>
+									Delete Event
+								</h3>
+							</Modal.Header>
+
+							<Modal.Body className="py-4">
+								<p
+									className="text-sm text-secondary
+							leading-relaxed"
+								>
+									Are you sure you want to delete{" "}
+									<span
+										className="font-semibold
+								text-default"
+									>
+										"{eventToDelete?.title}"
+									</span>{" "}
+									event? This action is permanent and cannot be undone.
+								</p>
+							</Modal.Body>
+
+							<Modal.Footer
+								className="flex justify-end gap-3
+						pt-4"
+							>
+								<Button
+									variant="secondary"
+									size="sm"
+									isDisabled={isDeleting}
+									onClick={() => setEventToDelete(null)}
+								>
+									Cancel
+								</Button>
+								<Button
+									variant="danger"
+									size="sm"
+									isPending={isDeleting}
+									isDisabled={isDeleting}
+									onClick={() => eventToDelete && handleDelete(eventToDelete.id)}
+								>
+									{loading === eventToDelete?.id ? "Deleting..." : "Delete"}
+								</Button>
+							</Modal.Footer>
+						</Modal.Dialog>
+					</Modal.Container>
+				</Modal.Backdrop>
+			</Modal>
 		</>
 	);
 };
