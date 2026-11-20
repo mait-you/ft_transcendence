@@ -1,8 +1,6 @@
 import { z } from "zod";
 
-import i18n from "@/i18n";
-
-export const getLoginSchema = (t: (key: string) => string = (key) => i18n.t(key)) =>
+export const getLoginSchema = (t: (key: string) => string) =>
 	z.object({
 		email: z
 			.string()
@@ -17,7 +15,7 @@ export const getLoginSchema = (t: (key: string) => string = (key) => i18n.t(key)
 			.max(100, t("AuthValidation.passwordInvalid")),
 	});
 
-export const getRegisterSchema = (t: (key: string) => string = (key) => i18n.t(key)) =>
+export const getRegisterSchema = (t: (key: string) => string) =>
 	z
 		.object({
 			displayName: z
@@ -43,6 +41,3 @@ export const getRegisterSchema = (t: (key: string) => string = (key) => i18n.t(k
 			message: t("AuthValidation.passwordsDoNotMatch"),
 			path: ["confirmPassword"],
 		});
-
-export const loginSchema = getLoginSchema();
-export const registerSchema = getRegisterSchema();

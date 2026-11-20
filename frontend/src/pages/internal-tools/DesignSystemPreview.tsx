@@ -543,13 +543,12 @@ export const DesignSystemPreview = () => {
 								src="https://images.unsplash.com/photo-1534528741775-53994a69daeb"
 								name="Sarah Connor"
 								size="lg"
-								isOnline
 							/>
 							<span className="text-xs text-tertiary">Image + Online (lg)</span>
 						</div>
 
 						<div className="flex flex-col items-center gap-1">
-							<Avatar name="Mohamed Ait Youssef" size="lg" isOnline />
+							<Avatar name="Mohamed Ait Youssef" size="lg" />
 							<span className="text-xs text-tertiary">Initials "MA" (lg)</span>
 						</div>
 

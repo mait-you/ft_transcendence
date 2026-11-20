@@ -9,6 +9,7 @@ interface AuthContextType {
 	isLoading?: boolean;
 	login: (user: MeUser, token: string) => void;
 	logout: () => Promise<void>;
+	updateUser: (user: MeUser) => void;
 }
 
 export const AuthContext = createContext<AuthContextType | null>(null);
