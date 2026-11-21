@@ -100,7 +100,7 @@
 	--font-weight-bold: 700;
 
 	/* Sizes → text-xs … text-6xl */
-	--text-xs: 0.75rem; /* 12px */
+	--text-xs: 0.625rem; /* 10px */
 	--text-xs--line-height: 1rem; /* 16px */
 	--text-sm: 0.875rem; /* 14px */
 	--text-sm--line-height: 1.25rem; /* 20px */
