@@ -85,7 +85,7 @@ export const SystemStatus = () => {
 	const date = report ? formatDate(report.timestamp, i18n.language as Language) : null;
 
 	return (
-		<section className="flex-1 bg-surface-sunken px-4 py-8 md:px-8 md:py-12">
+		<section className="flex-1">
 			<div className="mx-auto w-full max-w-page space-y-8">
 				<header className="space-y-5">
 					<p className="text-sm font-bold uppercase tracking-wider text-primary">
@@ -159,7 +159,7 @@ export const SystemStatus = () => {
 				</section>
 
 				<section className="rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised md:p-8">
-					<h2 className="font-display text-xl font-semibold text-[20px]">
+					<h2 className="font-display text-xl font-semibold">
 						{t("SystemStatus.resources.title")}
 					</h2>
 

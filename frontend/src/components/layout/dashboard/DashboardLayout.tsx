@@ -35,7 +35,7 @@ const DashboardLayout = () => {
 					<Button
 						aria-haspopup="dialog"
 						aria-expanded={state.isOpen}
-						aria-controls="mobile-dashboard-drawer"
+						aria-controls="dashboard-drawer"
 						aria-label={menuLabel}
 						variant="tertiary"
 						size="sm"
@@ -50,7 +50,7 @@ const DashboardLayout = () => {
 							className="w-72 max-w-[80vw]"
 						>
 							<Drawer.Dialog
-								aria-controls="mobile-dashboard-drawer"
+								id="mobile-dashboard-drawer"
 								aria-label={menuLabel}
 								className="flex flex-col bg-surface p-3 pb-0"
 							>
