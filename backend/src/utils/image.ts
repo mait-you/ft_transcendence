@@ -65,14 +65,12 @@ async function saveImage(buffer: Buffer, type: ImageType): Promise<string> {
 async function removeImage(url: string | null, type: ImageType): Promise<void> {
 	const folder = IMAGE_FOLDERS[type];
 	const parsed = uploadedImageUrlSchema(folder).safeParse(url);
-
 	if (!parsed.success) return;
+	const filePath = path.join(UPLOADS_ROOT, folder, `${parsed.data}.webp`);
 
-	await fs
-		.remove(path.join(UPLOADS_ROOT, folder, `${parsed.data}.webp`))
-		.catch((error: unknown) => {
-			console.error("Failed to delete uploaded image", error);
-		});
+	await fs.remove(filePath).catch((error: unknown) => {
+		console.error("Failed to delete uploaded image", error);
+	});
 }
 
 export { prepareImage, saveImage, removeImage, UPLOADS_ROOT };

@@ -19,7 +19,7 @@ interface ProfileAboutProps {
 
 export const ProfileAbout = ({ user }: ProfileAboutProps) => {
 	const { t } = useTranslation();
-	const { isSaving, error, saveProfile, clearError } = useProfile();
+	const { isSaving, error, clearError, saveProfile } = useProfile();
 	const [editingField, setEditingField] = useState<ProfileField | null>(null);
 	const [draft, setDraft] = useState("");
 	const [fieldError, setFieldError] = useState<string | null>(null);

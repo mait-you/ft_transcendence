@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useAuth } from "@/hooks/auth/useAuth";
 import i18n from "@/i18n";
 import { updateMyAvatar, updateMyBanner, updateMyProfile } from "@/services/userService";
-import type { ApiErrorResponse, MeUser, UpdateProfileInput } from "@/types";
+import type { ApiErrorResponse, MeUser } from "@/types";
+import type { ProfileInput } from "@/validations/userValidation";
 
 export const useProfile = () => {
 	const { user, updateUser } = useAuth();
@@ -34,11 +35,11 @@ export const useProfile = () => {
 		}
 	};
 
-	const saveProfile = (data: UpdateProfileInput) => runUpdate(() => updateMyProfile(data));
+	const saveProfile = (data: ProfileInput) => runUpdate(() => updateMyProfile(data));
 	const saveAvatar = (file: File) => runUpdate(() => updateMyAvatar(file));
 	const saveBanner = (file: File) => runUpdate(() => updateMyBanner(file));
 
-	return { user, isSaving, error, saveProfile, saveAvatar, saveBanner, clearError };
+	return { user, isSaving, error, clearError, saveProfile, saveAvatar, saveBanner };
 };
 
 export default useProfile;

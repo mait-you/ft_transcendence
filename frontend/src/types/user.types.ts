@@ -52,12 +52,6 @@ export type MeUser = Pick<
 	| "updated_at"
 >;
 
-export interface UpdateProfileInput {
-	displayName?: string;
-	bio?: string;
-	location?: string;
-}
-
 export type NewUser = Pick<
 	User,
 	"id" | "email" | "display_name" | "avatar_url" | "user_role" | "is_active"

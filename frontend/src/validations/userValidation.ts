@@ -19,3 +19,5 @@ export const getProfileSchema = (t: (key: string, options?: { max: number }) => 
 			.max(100, t("Profile.locationMax", { max: 100 }))
 			.optional(),
 	});
+
+export type ProfileInput = z.infer<ReturnType<typeof getProfileSchema>>;
