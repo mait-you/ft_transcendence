@@ -20,9 +20,19 @@ export const updateMyAvatar = async (file: File): Promise<MeUser> => {
 	return response.data.data;
 };
 
+export const removeAvatar = async (): Promise<MeUser> => {
+	const response = await api.delete<ApiSuccessResponse<MeUser>>("/api/users/avatar");
+	return response.data.data;
+};
+
 export const updateMyBanner = async (file: File): Promise<MeUser> => {
 	const formData = new FormData();
 	formData.append("image", file);
 	const response = await api.put<ApiSuccessResponse<MeUser>>("/api/users/banner", formData);
+	return response.data.data;
+};
+
+export const removeMyBanner = async (): Promise<MeUser> => {
+	const response = await api.delete<ApiSuccessResponse<MeUser>>("/api/users/banner");
 	return response.data.data;
 };

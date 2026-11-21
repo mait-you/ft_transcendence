@@ -142,6 +142,33 @@ async function updateUserAvatar(id: string, fileBuffer: Buffer): Promise<MeUser 
 	}
 }
 
+async function removeUserAvatar(id: string): Promise<MeUser | null> {
+	const existingUser = await prisma.users.findUnique({
+		where: { id },
+		select: { avatar_url: true },
+	});
+	if (!existingUser) {
+		return null;
+	}
+
+	try {
+		const user = await prisma.users.update({
+			where: { id },
+			data: {
+				avatar_url: null,
+			},
+			select: ME_USER_SELECT,
+		});
+		await removeImage(existingUser.avatar_url, "avatar");
+		return user;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
+	}
+}
+
 async function updateUserBanner(id: string, fileBuffer: Buffer): Promise<MeUser | null> {
 	const existingUser = await prisma.users.findUnique({
 		where: { id },
@@ -173,6 +200,33 @@ async function updateUserBanner(id: string, fileBuffer: Buffer): Promise<MeUser 
 	}
 }
 
+async function removeUserBanner(id: string): Promise<MeUser | null> {
+	const existingUser = await prisma.users.findUnique({
+		where: { id },
+		select: { banner_url: true },
+	});
+	if (!existingUser) {
+		return null;
+	}
+
+	try {
+		const user = await prisma.users.update({
+			where: { id },
+			data: {
+				banner_url: null,
+			},
+			select: ME_USER_SELECT,
+		});
+		await removeImage(existingUser.banner_url, "banner");
+		return user;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
+	}
+}
+
 export {
 	fetchAllUsers,
 	fetchUserById,
@@ -181,5 +235,7 @@ export {
 	updateMe,
 	updatePreferences,
 	updateUserAvatar,
+	removeUserAvatar,
 	updateUserBanner,
+	removeUserBanner,
 };

@@ -6,7 +6,9 @@ import {
 	putMe,
 	putPreferences,
 	putAvatar,
+	deleteAvatar,
 	putBanner,
+	deleteBanner,
 } from "../controllers/userController.js";
 import { authenticateUser } from "../middleware/authMiddleware.js";
 import { uploadImage } from "../middleware/uploadMiddleware.js";
@@ -17,7 +19,9 @@ router.get("/", getUsers);
 router.get("/me", authenticateUser, getMe);
 router.put("/me", authenticateUser, putMe);
 router.put("/avatar", authenticateUser, uploadImage, putAvatar);
+router.delete("/avatar", authenticateUser, deleteAvatar);
 router.put("/banner", authenticateUser, uploadImage, putBanner);
+router.delete("/banner", authenticateUser, deleteBanner);
 router.put("/preferences", authenticateUser, putPreferences);
 router.get("/:id", getUser);
 

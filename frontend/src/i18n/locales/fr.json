@@ -201,6 +201,8 @@
 		"noBio": "Aucune bio pour le moment.",
 		"noDisplayName": "Aucun nom d'affichage défini.",
 		"noLocation": "Aucune localisation ajoutée.",
+		"removeAvatar": "Supprimer l'avatar",
+		"removeBanner": "Supprimer la bannière",
 		"tickets": "Billets",
 		"title": "Gérer votre profil"
 	},

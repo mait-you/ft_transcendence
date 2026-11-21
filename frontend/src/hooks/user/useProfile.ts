@@ -3,7 +3,13 @@ import { useState } from "react";
 
 import { useAuth } from "@/hooks/auth/useAuth";
 import i18n from "@/i18n";
-import { updateMyAvatar, updateMyBanner, updateMyProfile } from "@/services/userService";
+import {
+	removeAvatar as removeMyAvatar,
+	removeMyBanner,
+	updateMyAvatar,
+	updateMyBanner,
+	updateMyProfile,
+} from "@/services/userService";
 import type { ApiErrorResponse, MeUser } from "@/types";
 import type { ProfileInput } from "@/validations/userValidation";
 
@@ -37,9 +43,21 @@ export const useProfile = () => {
 
 	const saveProfile = (data: ProfileInput) => runUpdate(() => updateMyProfile(data));
 	const saveAvatar = (file: File) => runUpdate(() => updateMyAvatar(file));
+	const removeAvatar = () => runUpdate(() => removeMyAvatar());
 	const saveBanner = (file: File) => runUpdate(() => updateMyBanner(file));
+	const removeBanner = () => runUpdate(() => removeMyBanner());
 
-	return { user, isSaving, error, clearError, saveProfile, saveAvatar, saveBanner };
+	return {
+		user,
+		isSaving,
+		error,
+		clearError,
+		saveProfile,
+		saveAvatar,
+		removeAvatar,
+		saveBanner,
+		removeBanner,
+	};
 };
 
 export default useProfile;

@@ -5,7 +5,9 @@ import {
 	updateMe,
 	updatePreferences,
 	updateUserAvatar,
+	removeUserAvatar,
 	updateUserBanner,
+	removeUserBanner,
 } from "../services/userService.js";
 import { uuidSchema } from "../validations/globalValidation.js";
 import { updateMeSchema, updatePreferencesSchema } from "../validations/userValidation.js";
@@ -127,6 +129,21 @@ async function putAvatar(req: Request, res: Response): Promise<void | Response> 
 	}
 }
 
+async function deleteAvatar(req: Request, res: Response): Promise<void | Response> {
+	try {
+		const user = await removeUserAvatar(req.user!.id);
+		if (!user) {
+			return res.status(404).json({ status: "error", message: "user not found" });
+		}
+		res.status(200).json({ status: "success", data: user });
+	} catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		res.status(500).json({ status: "error", message: "internal server error" });
+	}
+}
+
 async function putBanner(req: Request, res: Response): Promise<void | Response> {
 	try {
 		if (!req.file) {
@@ -149,4 +166,29 @@ async function putBanner(req: Request, res: Response): Promise<void | Response> 
 	}
 }
 
-export { getUsers, getUser, getMe, putMe, putPreferences, putAvatar, putBanner };
+async function deleteBanner(req: Request, res: Response): Promise<void | Response> {
+	try {
+		const user = await removeUserBanner(req.user!.id);
+		if (!user) {
+			return res.status(404).json({ status: "error", message: "user not found" });
+		}
+		res.status(200).json({ status: "success", data: user });
+	} catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		res.status(500).json({ status: "error", message: "internal server error" });
+	}
+}
+
+export {
+	getUsers,
+	getUser,
+	getMe,
+	putMe,
+	putPreferences,
+	putAvatar,
+	deleteAvatar,
+	putBanner,
+	deleteBanner,
+};

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Badge, Description, Form, Input } from "@heroui/react";
-import { LuCamera, LuCheck, LuX } from "react-icons/lu";
+import { useTranslation } from "react-i18next";
+import { LuCamera, LuCheck, LuTrash2, LuX } from "react-icons/lu";
 
 import { Alert, Avatar, Button, Chip } from "@/components/ui";
 import { useLanguage, useProfile } from "@/hooks";
@@ -13,8 +14,10 @@ interface ProfileHeaderProps {
 }
 
 export const ProfileHeader = ({ user }: ProfileHeaderProps) => {
+	const { t } = useTranslation();
 	const { language } = useLanguage();
-	const { isSaving, error, clearError, saveAvatar, saveBanner } = useProfile();
+	const { isSaving, error, clearError, saveAvatar, removeAvatar, saveBanner, removeBanner } =
+		useProfile();
 	const [preview, setPreview] = useState<{ field: ProfileField; url: string } | null>(null);
 
 	const editingField = preview?.field;
@@ -124,18 +127,35 @@ export const ProfileHeader = ({ user }: ProfileHeaderProps) => {
 						{editingField === "banner" ? (
 							editButtons
 						) : (
-							<Button
-								variant="secondary"
-								size="sm"
-								isIconOnly
-								radius="full"
-								type="button"
-								aria-label="Edit banner"
-								isDisabled={isSaving}
-								onClick={() => openPicker("banner")}
-							>
-								<LuCamera />
-							</Button>
+							<div className="flex shrink-0 gap-1">
+								<Button
+									variant="secondary"
+									size="sm"
+									isIconOnly
+									radius="full"
+									type="button"
+									aria-label="Edit banner"
+									isDisabled={isSaving}
+									onClick={() => openPicker("banner")}
+								>
+									<LuCamera />
+								</Button>
+
+								{user.banner_url && !preview && (
+									<Button
+										variant="danger-soft"
+										size="sm"
+										isIconOnly
+										radius="full"
+										type="button"
+										aria-label={t("Profile.removeBanner")}
+										isDisabled={isSaving}
+										onClick={() => void removeBanner()}
+									>
+										<LuTrash2 />
+									</Button>
+								)}
+							</div>
 						)}
 					</div>
 				</div>
@@ -158,19 +178,37 @@ export const ProfileHeader = ({ user }: ProfileHeaderProps) => {
 							{editingField === "avatar" ? (
 								editButtons
 							) : (
-								<Button
-									variant="secondary"
-									size="sm"
-									isIconOnly
-									radius="full"
-									type="button"
-									aria-label="Edit avatar"
-									isDisabled={isSaving}
-									className="size-8"
-									onClick={() => openPicker("avatar")}
-								>
-									<LuCamera />
-								</Button>
+								<div className="flex shrink-0 gap-1">
+									<Button
+										variant="secondary"
+										size="sm"
+										isIconOnly
+										radius="full"
+										type="button"
+										aria-label="Edit avatar"
+										isDisabled={isSaving}
+										className="size-8"
+										onClick={() => openPicker("avatar")}
+									>
+										<LuCamera />
+									</Button>
+
+									{user.avatar_url && !preview && (
+										<Button
+											variant="danger-soft"
+											size="sm"
+											isIconOnly
+											radius="full"
+											type="button"
+											aria-label={t("Profile.removeAvatar")}
+											isDisabled={isSaving}
+											className="size-8"
+											onClick={() => void removeAvatar()}
+										>
+											<LuTrash2 />
+										</Button>
+									)}
+								</div>
 							)}
 						</Badge>
 					</Badge.Anchor>

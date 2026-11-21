@@ -201,6 +201,8 @@
 		"noBio": "No bio yet.",
 		"noDisplayName": "No display name set.",
 		"noLocation": "No location added.",
+		"removeAvatar": "Remove avatar",
+		"removeBanner": "Remove banner",
 		"tickets": "Tickets",
 		"title": "Manage your profile"
 	},
