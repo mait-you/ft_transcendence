@@ -1,4 +1,9 @@
 {
+	"AdminDashboard": {
+		"badge": "Tableau de bord admin",
+		"description": "Gérez les utilisateurs, les événements et l'activité de la plateforme au même endroit.",
+		"title": "Gérez votre plateforme"
+	},
 	"SystemStatus": {
 		"operations": "Opérations",
 		"title": "État du système",
