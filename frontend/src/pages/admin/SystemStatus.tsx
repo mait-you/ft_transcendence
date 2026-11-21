@@ -5,6 +5,8 @@ import { Chip, Button, Alert } from "@/components/ui";
 import { fetchSystemStatus } from "@/services/systemStatusService";
 import { ServiceStatusCard } from "@/components/admin/ServiceStatusCard";
 import { useTranslation } from "react-i18next";
+import { formatDate } from "@/utils/formatDate";
+import type { Language } from "@/contexts/LanguageContext";
 
 export const SystemStatus = () => {
 	const { t, i18n } = useTranslation();
@@ -80,11 +82,13 @@ export const SystemStatus = () => {
 		}
 	}
 
+	const date = report ? formatDate(report.timestamp, i18n.language as Language) : null;
+
 	return (
 		<section className="flex-1 bg-surface-sunken px-4 py-8 md:px-8 md:py-12">
 			<div className="mx-auto w-full max-w-page space-y-8">
 				<header className="space-y-5">
-					<p className="text-xs font-bold uppercase tracking-widest text-primary">
+					<p className="text-sm font-bold uppercase tracking-wider text-primary">
 						{t("SystemStatus.operations")}
 					</p>
 
@@ -97,25 +101,17 @@ export const SystemStatus = () => {
 							<p className="mt-3 text-secondary">{t("SystemStatus.description")}</p>
 						</div>
 
-						<Chip color={statusColor} variant="soft" radius="full">
+						<Chip color={statusColor} variant="soft" radius="full" size="lg">
 							{statusLabel}
 						</Chip>
 					</div>
 
-					<div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-secondary">
+					<div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-secondary">
 						<p>
 							{t("SystemStatus.lastChecked")}:{" "}
 							<strong>
-								{report
-									? new Date(report.timestamp).toLocaleString(i18n.language, {
-											day: "2-digit",
-											month: "long",
-											year: "numeric",
-											hour: "2-digit",
-											minute: "2-digit",
-											second: "2-digit",
-											hour12: false,
-										})
+								{date
+									? `${date.day} ${date.month} ${date.year}, ${date.hour}:${date.minute}`
 									: t("SystemStatus.notAvailable")}
 							</strong>
 						</p>
@@ -163,17 +159,17 @@ export const SystemStatus = () => {
 				</section>
 
 				<section className="rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised md:p-8">
-					<h2 className="font-display text-2xl font-semibold text-[20px]">
+					<h2 className="font-display text-xl font-semibold text-[20px]">
 						{t("SystemStatus.resources.title")}
 					</h2>
 
-					<div className="-mt-1 divide-y divide-default">
+					<div className="divide-y divide-default">
 						{resourceNames.map((resource) => (
 							<div
 								key={resource}
 								className="flex flex-wrap items-center justify-between gap-3 py-4"
 							>
-								<p className="font-medium text-[11px] text-primary">{resource}</p>
+								<p className="mt-1 font-medium text-sm text-primary">{resource}</p>
 
 								<span className="text-xs text-secondary">
 									{t("SystemStatus.resources.notConfigured")}

@@ -34,27 +34,25 @@ export const ServiceStatusCard = ({
 					color={isUp ? "success" : "danger"}
 					variant="soft"
 					size="sm"
-					className="text-[10px] font-semibold uppercase"
+					className="text-xs font-semibold uppercase"
 				>
 					{isUp ? t("SystemStatus.card.operational") : t("SystemStatus.card.unavailable")}
 				</Chip>
 			</div>
 
-			<div className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
+			<div className="text-sm mt-6 flex flex-wrap gap-x-8 gap-y-4">
 				<div>
-					<p className="text-[9px] text-secondary">{t("SystemStatus.card.uptime")}</p>
+					<p className="text-secondary">{t("SystemStatus.card.uptime")}</p>
 
-					<p className="-mt-1 font-semibold text-[11px]">
+					<p className="mt-1 font-semibold">
 						{uptime30d !== null ? `${uptime30d}%` : t("SystemStatus.notAvailable")}
 					</p>
 				</div>
 
 				<div>
-					<p className="text-[9px] text-secondary">
-						{t("SystemStatus.card.responseTime")}
-					</p>
+					<p className="text-secondary">{t("SystemStatus.card.responseTime")}</p>
 
-					<p className="-mt-1 font-semibold text-[11px]">
+					<p className="mt-1 font-semibold">
 						{responseTimeMs !== null
 							? `${responseTimeMs} ms`
 							: t("SystemStatus.card.notMeasured")}
@@ -62,7 +60,7 @@ export const ServiceStatusCard = ({
 				</div>
 			</div>
 
-			<div className="mt-4 rounded bg-surface-sunken p-3">
+			<div className="mt-4 rounded-md bg-surface-sunken p-3">
 				<p className="text-xs text-secondary">
 					{t("SystemStatus.card.historyUnavailable")}
 				</p>
