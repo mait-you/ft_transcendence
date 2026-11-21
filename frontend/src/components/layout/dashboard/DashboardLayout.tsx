@@ -35,7 +35,7 @@ const DashboardLayout = () => {
 					<Button
 						aria-haspopup="dialog"
 						aria-expanded={state.isOpen}
-						aria-controls="dashboard-drawer"
+						aria-controls="mobile-dashboard-drawer"
 						aria-label={menuLabel}
 						variant="tertiary"
 						size="sm"
