@@ -3,52 +3,62 @@ import { Input, Label, Separator, TextArea, Form } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuCheck, LuPencil, LuX } from "react-icons/lu";
 
-import { Alert, Button } from "@/components/ui";
+import { Button } from "@/components/ui";
+import type { ProfileField } from "@/pages/user/Profile";
 import type { MeUser } from "@/types";
 import { getProfileSchema, type ProfileInput } from "@/validations/userValidation";
 
 const fieldText =
 	"p-2 text-sm font-normal text-secondary bg-transparent rounded-none shadow-none border-b border-primary focus:outline-none focus:ring-0 focus:border-highlight";
 
-type ProfileField = "bio" | "location" | "displayName";
+type AboutField = Extract<ProfileField, "displayName" | "bio" | "location">;
 
 interface ProfileAboutProps {
 	user: MeUser;
+	editingField: ProfileField | null;
+	setEditingField: (field: ProfileField | null) => void;
 	isSaving: boolean;
-	error: string | null;
 	clearError: () => void;
 	saveProfile: (data: ProfileInput) => Promise<boolean>;
 }
 
 export const ProfileAbout = ({
 	user,
+	editingField,
+	setEditingField,
 	isSaving,
-	error,
 	clearError,
 	saveProfile,
 }: ProfileAboutProps) => {
 	const { t } = useTranslation();
-	const [editingField, setEditingField] = useState<ProfileField | null>(null);
 	const [draft, setDraft] = useState("");
 	const [fieldError, setFieldError] = useState<string | null>(null);
 
+	const isEditingAbout =
+		editingField === "displayName" || editingField === "bio" || editingField === "location";
+
+	if (!isEditingAbout && (draft || fieldError)) {
+		setDraft("");
+		setFieldError(null);
+	}
+
 	const profileFields = [
 		{
-			field: "displayName" as ProfileField,
+			field: "displayName" as AboutField,
 			label: t("Profile.displayName"),
 			value: user.display_name,
 			fallback: t("Profile.noDisplayName"),
 			maxLength: 80,
 		},
 		{
-			field: "bio" as ProfileField,
+			field: "bio" as AboutField,
 			label: t("Profile.bio"),
 			value: user.bio,
 			fallback: t("Profile.noBio"),
 			maxLength: 400,
 		},
 		{
-			field: "location" as ProfileField,
+			field: "location" as AboutField,
 			label: t("Profile.location"),
 			value: user.location,
 			fallback: t("Profile.noLocation"),
@@ -56,7 +66,7 @@ export const ProfileAbout = ({
 		},
 	];
 
-	const handleEdit = (field: ProfileField, currentValue: string | null) => {
+	const handleEdit = (field: AboutField, currentValue: string | null) => {
 		clearError();
 		setFieldError(null);
 		setEditingField(field);
@@ -71,7 +81,7 @@ export const ProfileAbout = ({
 	};
 
 	const handleSave = async () => {
-		if (!editingField || isSaving) {
+		if (!isEditingAbout || isSaving) {
 			return;
 		}
 
@@ -92,17 +102,6 @@ export const ProfileAbout = ({
 	return (
 		<section className="rounded-xl border-thin border-default bg-surface-raised p-4 shadow-raised sm:p-6 lg:flex-4">
 			<h2 className="text-xl font-semibold">{t("Profile.about")}</h2>
-
-			{error && (
-				<Alert
-					variant="danger"
-					title={t("Profile.errorTitle")}
-					onClose={clearError}
-					className="mt-4"
-				>
-					{error}
-				</Alert>
-			)}
 
 			<Form
 				className="mt-4 flex flex-col gap-3"

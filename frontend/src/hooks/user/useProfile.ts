@@ -13,16 +13,14 @@ import {
 import type { ApiErrorResponse, MeUser } from "@/types";
 import type { ProfileInput } from "@/validations/userValidation";
 
-type ErrorSection = "header" | "about";
-
 export const useProfile = () => {
 	const { user, updateUser } = useAuth();
 	const [isSaving, setIsSaving] = useState(false);
-	const [error, setError] = useState<{ section: ErrorSection; message: string } | null>(null);
+	const [error, setError] = useState<string | null>(null);
 
 	const clearError = () => setError(null);
 
-	const runUpdate = async (section: ErrorSection, request: () => Promise<MeUser>) => {
+	const runUpdate = async (request: () => Promise<MeUser>) => {
 		setIsSaving(true);
 		clearError();
 
@@ -36,27 +34,23 @@ export const useProfile = () => {
 				: undefined;
 
 			const message = Array.isArray(apiMessage) ? apiMessage[0] : apiMessage;
-			setError({ section, message: message ?? i18n.t("Profile.errorMessage") });
+			setError(message ?? i18n.t("Profile.errorMessage"));
 			return false;
 		} finally {
 			setIsSaving(false);
 		}
 	};
 
-	const headerError = error?.section === "header" ? error.message : null;
-	const aboutError = error?.section === "about" ? error.message : null;
-
-	const saveProfile = (data: ProfileInput) => runUpdate("about", () => updateMyProfile(data));
-	const saveAvatar = (file: File) => runUpdate("header", () => updateMyAvatar(file));
-	const removeAvatar = () => runUpdate("header", () => removeMyAvatar());
-	const saveBanner = (file: File) => runUpdate("header", () => updateMyBanner(file));
-	const removeBanner = () => runUpdate("header", () => removeMyBanner());
+	const saveProfile = (data: ProfileInput) => runUpdate(() => updateMyProfile(data));
+	const saveAvatar = (file: File) => runUpdate(() => updateMyAvatar(file));
+	const removeAvatar = () => runUpdate(() => removeMyAvatar());
+	const saveBanner = (file: File) => runUpdate(() => updateMyBanner(file));
+	const removeBanner = () => runUpdate(() => removeMyBanner());
 
 	return {
 		user,
 		isSaving,
-		headerError,
-		aboutError,
+		error,
 		clearError,
 		saveProfile,
 		saveAvatar,

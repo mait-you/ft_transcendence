@@ -3,16 +3,18 @@ import { Badge, Description, Form, Input } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuCamera, LuCheck, LuTrash2, LuX } from "react-icons/lu";
 
-import { Alert, Avatar, Button, Chip } from "@/components/ui";
+import { Avatar, Button, Chip } from "@/components/ui";
 import { useLanguage } from "@/hooks";
+import type { ProfileField } from "@/pages/user/Profile";
 import type { MeUser } from "@/types";
 
-type ProfileField = "avatar" | "banner";
+type ImageField = Extract<ProfileField, "avatar" | "banner">;
 
 interface ProfileHeaderProps {
 	user: MeUser;
+	editingField: ProfileField | null;
+	setEditingField: (field: ProfileField | null) => void;
 	isSaving: boolean;
-	error: string | null;
 	clearError: () => void;
 	saveAvatar: (file: File) => Promise<boolean>;
 	removeAvatar: () => Promise<boolean>;
@@ -22,8 +24,9 @@ interface ProfileHeaderProps {
 
 export const ProfileHeader = ({
 	user,
+	editingField,
+	setEditingField,
 	isSaving,
-	error,
 	clearError,
 	saveAvatar,
 	removeAvatar,
@@ -32,10 +35,14 @@ export const ProfileHeader = ({
 }: ProfileHeaderProps) => {
 	const { t } = useTranslation();
 	const { language } = useLanguage();
-	const [preview, setPreview] = useState<{ field: ProfileField; url: string } | null>(null);
+	const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
-	const editingField = preview?.field;
-	const previewUrl = preview?.url;
+	const isEditingImage = editingField === "avatar" || editingField === "banner";
+
+	if (!isEditingImage && previewUrl) {
+		setPreviewUrl(null);
+	}
+
 	const avatarSrc = editingField === "avatar" ? previewUrl : user.avatar_url;
 	const bannerSrc = editingField === "banner" ? previewUrl : user.banner_url;
 
@@ -45,7 +52,7 @@ export const ProfileHeader = ({
 		return () => URL.revokeObjectURL(previewUrl);
 	}, [previewUrl]);
 
-	const openPicker = (field: ProfileField) => {
+	const openPicker = (field: ImageField) => {
 		const input = document.getElementById(`${field}-file`);
 		if (!(input instanceof HTMLInputElement)) return;
 
@@ -53,20 +60,22 @@ export const ProfileHeader = ({
 		input.click();
 	};
 
-	const handleSelect = (field: ProfileField, file: File | undefined) => {
+	const handleSelect = (field: ImageField, file: File | undefined) => {
 		if (!file) return;
 
 		clearError();
-		setPreview({ field, url: URL.createObjectURL(file) });
+		setPreviewUrl(URL.createObjectURL(file));
+		setEditingField(field);
 	};
 
 	const handleCancel = () => {
 		clearError();
-		setPreview(null);
+		setPreviewUrl(null);
+		setEditingField(null);
 	};
 
 	const handleSave = async (form: HTMLFormElement) => {
-		if (!editingField || isSaving) return;
+		if (!isEditingImage || isSaving) return;
 
 		const file = new FormData(form).get(editingField);
 		if (!(file instanceof File) || file.size === 0) return;
@@ -74,7 +83,10 @@ export const ProfileHeader = ({
 		const save = editingField === "avatar" ? saveAvatar : saveBanner;
 		const saved = await save(file);
 
-		if (saved) setPreview(null);
+		if (saved) {
+			setPreviewUrl(null);
+			setEditingField(null);
+		}
 	};
 
 	const editButtons = (
@@ -246,12 +258,6 @@ export const ProfileHeader = ({
 						)}
 					</div>
 				</div>
-
-				{error && (
-					<div className="px-4 pt-4 sm:px-6">
-						<Alert variant="danger">{error}</Alert>
-					</div>
-				)}
 			</Form>
 
 			<Description className="p-5 ps-10">{user.bio}</Description>
