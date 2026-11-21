@@ -4,9 +4,8 @@ import { useTranslation } from "react-i18next";
 import { LuCheck, LuPencil, LuX } from "react-icons/lu";
 
 import { Alert, Button } from "@/components/ui";
-import { useProfile } from "@/hooks";
 import type { MeUser } from "@/types";
-import { getProfileSchema } from "@/validations/userValidation";
+import { getProfileSchema, type ProfileInput } from "@/validations/userValidation";
 
 const fieldText =
 	"p-2 text-sm font-normal text-secondary bg-transparent rounded-none shadow-none border-b border-primary focus:outline-none focus:ring-0 focus:border-highlight";
@@ -15,11 +14,20 @@ type ProfileField = "bio" | "location" | "displayName";
 
 interface ProfileAboutProps {
 	user: MeUser;
+	isSaving: boolean;
+	error: string | null;
+	clearError: () => void;
+	saveProfile: (data: ProfileInput) => Promise<boolean>;
 }
 
-export const ProfileAbout = ({ user }: ProfileAboutProps) => {
+export const ProfileAbout = ({
+	user,
+	isSaving,
+	error,
+	clearError,
+	saveProfile,
+}: ProfileAboutProps) => {
 	const { t } = useTranslation();
-	const { isSaving, error, clearError, saveProfile } = useProfile();
 	const [editingField, setEditingField] = useState<ProfileField | null>(null);
 	const [draft, setDraft] = useState("");
 	const [fieldError, setFieldError] = useState<string | null>(null);

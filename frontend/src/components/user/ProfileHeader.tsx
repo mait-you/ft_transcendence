@@ -4,20 +4,34 @@ import { useTranslation } from "react-i18next";
 import { LuCamera, LuCheck, LuTrash2, LuX } from "react-icons/lu";
 
 import { Alert, Avatar, Button, Chip } from "@/components/ui";
-import { useLanguage, useProfile } from "@/hooks";
+import { useLanguage } from "@/hooks";
 import type { MeUser } from "@/types";
 
 type ProfileField = "avatar" | "banner";
 
 interface ProfileHeaderProps {
 	user: MeUser;
+	isSaving: boolean;
+	error: string | null;
+	clearError: () => void;
+	saveAvatar: (file: File) => Promise<boolean>;
+	removeAvatar: () => Promise<boolean>;
+	saveBanner: (file: File) => Promise<boolean>;
+	removeBanner: () => Promise<boolean>;
 }
 
-export const ProfileHeader = ({ user }: ProfileHeaderProps) => {
+export const ProfileHeader = ({
+	user,
+	isSaving,
+	error,
+	clearError,
+	saveAvatar,
+	removeAvatar,
+	saveBanner,
+	removeBanner,
+}: ProfileHeaderProps) => {
 	const { t } = useTranslation();
 	const { language } = useLanguage();
-	const { isSaving, error, clearError, saveAvatar, removeAvatar, saveBanner, removeBanner } =
-		useProfile();
 	const [preview, setPreview] = useState<{ field: ProfileField; url: string } | null>(null);
 
 	const editingField = preview?.field;
@@ -141,7 +155,7 @@ export const ProfileHeader = ({ user }: ProfileHeaderProps) => {
 									<LuCamera />
 								</Button>
 
-								{user.banner_url && !preview && (
+								{user.banner_url && !editingField && (
 									<Button
 										variant="danger-soft"
 										size="sm"
@@ -193,7 +207,7 @@ export const ProfileHeader = ({ user }: ProfileHeaderProps) => {
 										<LuCamera />
 									</Button>
 
-									{user.avatar_url && !preview && (
+									{user.avatar_url && !editingField && (
 										<Button
 											variant="danger-soft"
 											size="sm"
