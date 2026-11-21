@@ -3,15 +3,8 @@ import { checkUserById } from "../services/userService.js";
 import { removeRefreshToken } from "../services/authService.js";
 import type { Request, Response, NextFunction } from "express";
 import type { Socket, ExtendedError } from "socket.io";
-
-type SocketAuthErrorCode =
-	"TOKEN_EXPIRED" | "TOKEN_INVALID" | "TOKEN_MISSING" | "USER_INACTIVE" | "AUTH_ERROR";
-
-const socketAuthError = (code: SocketAuthErrorCode, message: string): ExtendedError => {
-	const err = new Error(message) as ExtendedError;
-	err.data = { code };
-	return err;
-};
+import jwt from "jsonwebtoken";
+import { socketAuthError } from "../utils/errors.js";
 
 async function authenticateUser(
 	req: Request,
@@ -98,21 +91,32 @@ async function authenticateSocketUser(
 	next: (err?: ExtendedError) => void,
 ): Promise<void> {
 	const token = socket.handshake.auth?.token;
+
 	if (typeof token !== "string") {
-		return next(new Error("Invalid token"));
+		return next(socketAuthError("TOKEN_MISSING", "Token missing"));
 	}
+
 	try {
 		const payload = verifyAccessToken(token);
 		const user = await checkUserById(payload.id);
+
 		if (!user) {
 			return next(socketAuthError("AUTH_ERROR", "Authentication failed"));
 		}
+
 		if (!user.is_active) {
 			return next(socketAuthError("USER_INACTIVE", "User is inactive"));
 		}
 		socket.data.userId = user.id;
 		next();
-	} catch {
+	} catch (e) {
+		if (e instanceof jwt.TokenExpiredError) {
+			return next(socketAuthError("TOKEN_EXPIRED", "Token expired"));
+		}
+
+		if (e instanceof jwt.JsonWebTokenError) {
+			return next(socketAuthError("TOKEN_INVALID", "Token invalid"));
+		}
 		return next(socketAuthError("AUTH_ERROR", "Authentication failed"));
 	}
 }
