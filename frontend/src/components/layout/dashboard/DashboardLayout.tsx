@@ -8,6 +8,7 @@ import { NavLink, Link } from "react-router-dom";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useTranslation } from "react-i18next";
 import { getOrganizerLinks } from "@/components/layout/dashboard/organizerNavConfig";
+import { getAdminLinks } from "./AdminDashboard";
 
 export interface NavItem {
 	to: string;
@@ -20,23 +21,28 @@ const DashboardLayout = () => {
 	const { t, i18n } = useTranslation();
 	const isRtl = i18n.dir() === "rtl";
 	const state = useOverlayState();
-	const links = getOrganizerLinks(t);
+
+	const isAdmin = user?.user_role === "ADMIN";
+
+	const links = isAdmin ? getAdminLinks(t) : getOrganizerLinks(t);
+	const menuLabel = isAdmin ? t("Sidebar.adminMenu") : t("Sidebar.organizerMenu");
+
 	return (
 		<div id="dashboard-content" className="flex flex-1">
-			<Sidebar links={links} />
+			<Sidebar links={links} menuLabel={menuLabel} />
 			<div className="flex-1 bg-surface-sunken p-6 md:p-8">
 				<Drawer state={state}>
 					<Button
 						aria-haspopup="dialog"
 						aria-expanded={state.isOpen}
-						aria-controls="mobile-organizer-drawer"
-						aria-label={t("Sidebar.organizerMenu")}
+						aria-controls="mobile-dashboard-drawer"
+						aria-label={menuLabel}
 						variant="tertiary"
 						size="sm"
 						className="mb-4 flex md:hidden"
 					>
 						<LuMenu size={20} aria-hidden="true" />
-						{t("Sidebar.organizerMenu")}
+						{menuLabel}
 					</Button>
 					<Drawer.Backdrop variant="blur">
 						<Drawer.Content
@@ -44,8 +50,8 @@ const DashboardLayout = () => {
 							className="w-72 max-w-[80vw]"
 						>
 							<Drawer.Dialog
-								id="mobile-organizer-drawer"
-								aria-label={t("Sidebar.organizerMenu")}
+								id="mobile-dashboard-drawer"
+								aria-label={menuLabel}
 								className="flex flex-col bg-surface p-3 pb-0"
 							>
 								<Drawer.Header className="pb-3">
@@ -78,7 +84,7 @@ const DashboardLayout = () => {
 								</Drawer.Header>
 								<Separator />
 								<Drawer.Body className="flex-1 py-3">
-									<nav aria-label={t("Sidebar.organizerMenu")} className="mt-3">
+									<nav aria-label={menuLabel} className="mt-3">
 										<ul className="flex flex-col gap-1">
 											{links.map((link) => (
 												<li key={link.to}>
