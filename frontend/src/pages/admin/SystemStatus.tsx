@@ -35,25 +35,33 @@ export const SystemStatus = () => {
 
 			try {
 				const data = await fetchSystemStatus();
-				if (active) setReport(data);
+				if (active) {
+					setReport(data);
+				}
 			} catch (error) {
-				if (!active) return;
+				if (!active) {
+					return;
+				}
 
 				setReport(null);
 
 				if (isAxiosError(error)) {
 					const isRefreshFailure = error.config?.url?.includes("/api/auth/refresh");
 
-					if (isRefreshFailure || error.response?.status === 401)
+					if (isRefreshFailure || error.response?.status === 401) {
 						setError("SystemStatus.errors.signInAgain");
-					else if (error.response?.status === 403)
+					} else if (error.response?.status === 403) {
 						setError("SystemStatus.errors.adminRequired");
-					else setError("SystemStatus.errors.fetchFailed");
+					} else {
+						setError("SystemStatus.errors.fetchFailed");
+					}
 				} else {
 					setError("SystemStatus.errors.fetchFailed");
 				}
 			} finally {
-				if (active) setLoading(false);
+				if (active) {
+					setLoading(false);
+				}
 			}
 		};
 
