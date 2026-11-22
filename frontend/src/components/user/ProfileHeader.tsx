@@ -211,12 +211,12 @@ export const ProfileHeader = ({
 				<div className="relative h-32 bg-primary sm:h-40">
 					{bannerSrc && <img src={bannerSrc} alt="" className="size-full object-cover" />}
 
-					<div className="absolute inset-0 bg-linear-to-t from-surface-raised via-transparent to-transparent" />
+					<div className="absolute inset-0 bg-linear-to-t from-surface-raised via-transparent via-90% to-transparent" />
 
 					<div className="absolute inset-e-3 top-3">{editButtons("banner")}</div>
 				</div>
 
-				<div className="relative -mt-10 flex items-center gap-4 px-4 sm:gap-6 sm:px-6">
+				<div className="relative -mt-10 flex items-center gap-4 px-4 flex-col sm:flex-row sm:gap-6 sm:px-6">
 					<Badge.Anchor>
 						<Avatar
 							variant="tertiary"
@@ -236,13 +236,13 @@ export const ProfileHeader = ({
 						</Badge>
 					</Badge.Anchor>
 
-					<div className="flex items-center justify-stretch gap-x-3 gap-y-1">
+					<div className="flex items-center flex-col sm:flex-row justify-center gap-x-3 gap-y-1 ">
 						<div className="flex flex-col gap-1">
 							<h1 className="max-w-content truncate text-2xl font-bold">
 								{user.display_name}
 							</h1>
 
-							<div className="flex items-center justify-start gap-x-2">
+							<div className="flex items-center justify-center sm:justify-start gap-x-2">
 								{user.username && <Description>@{user.username}</Description>}
 								<Chip variant="soft" size="sm">
 									{user.user_role}
@@ -251,13 +251,13 @@ export const ProfileHeader = ({
 						</div>
 
 						{user.location && (
-							<Description className="wrap-anywhere">{user.location}</Description>
+							<Description className="wrap-anywhere ">{user.location}</Description>
 						)}
 					</div>
 				</div>
 			</Form>
 
-			<Description className="p-5 ps-10">{user.bio}</Description>
+			<Description className="p-5 text-center sm:text-start sm:ps-10">{user.bio}</Description>
 		</header>
 	);
 };
