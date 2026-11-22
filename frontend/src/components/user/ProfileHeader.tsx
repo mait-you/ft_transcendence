@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Badge, Description, Form, Input } from "@heroui/react";
-import { LuCamera, LuCheck, LuTrash2, LuX } from "react-icons/lu";
+import { LuImageUp, LuCheck, LuSquarePen, LuTrash2, LuX } from "react-icons/lu";
 
 import { Avatar, Button, Chip } from "@/components/ui";
 import { useLanguage } from "@/hooks";
@@ -33,22 +33,26 @@ export const ProfileHeader = ({
 	removeBanner,
 }: ProfileHeaderProps) => {
 	const { language } = useLanguage();
-	const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+	const [preview, setPreview] = useState<{ field: ImageField; url: string } | null>(null);
 
-	const isEditingImage = editingField === "avatar" || editingField === "banner";
-
-	if (!isEditingImage && previewUrl) {
-		setPreviewUrl(null);
+	if (preview && preview.field !== editingField) {
+		setPreview(null);
 	}
 
-	const avatarSrc = editingField === "avatar" ? previewUrl : user.avatar_url;
-	const bannerSrc = editingField === "banner" ? previewUrl : user.banner_url;
+	const previewUrl = preview?.url;
+	const avatarSrc = preview?.field === "avatar" ? preview.url : user.avatar_url;
+	const bannerSrc = preview?.field === "banner" ? preview.url : user.banner_url;
 
 	useEffect(() => {
 		if (!previewUrl) return;
 
 		return () => URL.revokeObjectURL(previewUrl);
 	}, [previewUrl]);
+
+	const handleEdit = (field: ImageField) => {
+		clearError();
+		setEditingField(field);
+	};
 
 	const openPicker = (field: ImageField) => {
 		const input = document.getElementById(`${field}-file`);
@@ -62,57 +66,121 @@ export const ProfileHeader = ({
 		if (!file) return;
 
 		clearError();
-		setPreviewUrl(URL.createObjectURL(file));
+		setPreview({ field, url: URL.createObjectURL(file) });
 		setEditingField(field);
 	};
 
 	const handleCancel = () => {
 		clearError();
-		setPreviewUrl(null);
+		setPreview(null);
 		setEditingField(null);
 	};
 
 	const handleSave = async (form: HTMLFormElement) => {
-		if (!isEditingImage || isSaving) return;
+		if (!preview || preview.field !== editingField || isSaving) return;
 
-		const file = new FormData(form).get(editingField);
+		const file = new FormData(form).get(preview.field);
 		if (!(file instanceof File) || file.size === 0) return;
 
-		const save = editingField === "avatar" ? saveAvatar : saveBanner;
+		const save = preview.field === "avatar" ? saveAvatar : saveBanner;
 		const saved = await save(file);
 
-		if (saved) {
-			setPreviewUrl(null);
-			setEditingField(null);
-		}
+		if (saved) handleCancel();
 	};
 
-	const editButtons = (
-		<div className="flex shrink-0 gap-1">
-			<Button
-				variant="ghost-soft"
-				size="sm"
-				isIconOnly
-				radius="full"
-				type="submit"
-				isDisabled={isSaving}
-			>
-				<LuCheck className="text-icon-success" />
-			</Button>
+	const handleRemove = async (remove: () => Promise<boolean>) => {
+		const removed = await remove();
+		if (removed) setEditingField(null);
+	};
 
-			<Button
-				variant="ghost-soft"
-				size="sm"
-				isIconOnly
-				radius="full"
-				type="button"
-				isDisabled={isSaving}
-				onClick={handleCancel}
-			>
-				<LuX className="text-icon-danger" />
-			</Button>
-		</div>
-	);
+	const editButtons = (field: ImageField) => {
+		const isAvatar = field === "avatar";
+		const savedUrl = isAvatar ? user.avatar_url : user.banner_url;
+		const remove = isAvatar ? removeAvatar : removeBanner;
+		const buttonClassName = isAvatar ? "size-8" : undefined;
+
+		if (preview?.field === field) {
+			return (
+				<div className="flex shrink-0 gap-1">
+					<Button
+						variant="ghost-soft"
+						size="sm"
+						isIconOnly
+						radius="full"
+						type="submit"
+						isDisabled={isSaving}
+						aria-label="Save image"
+					>
+						<LuCheck className="text-icon-success" />
+					</Button>
+
+					<Button
+						variant="ghost-soft"
+						size="sm"
+						isIconOnly
+						radius="full"
+						type="button"
+						isDisabled={isSaving}
+						aria-label="Cancel image edit"
+						onClick={handleCancel}
+					>
+						<LuX className="text-icon-danger" />
+					</Button>
+				</div>
+			);
+		}
+
+		if (savedUrl && editingField !== field) {
+			return (
+				<Button
+					variant="secondary"
+					size="sm"
+					isIconOnly
+					radius="full"
+					type="button"
+					isDisabled={isSaving}
+					aria-label={`Edit ${field}`}
+					className={buttonClassName}
+					onClick={() => handleEdit(field)}
+				>
+					<LuSquarePen />
+				</Button>
+			);
+		}
+
+		return (
+			<div className="flex shrink-0 gap-1">
+				<Button
+					variant="secondary"
+					size="sm"
+					isIconOnly
+					radius="full"
+					type="button"
+					isDisabled={isSaving}
+					aria-label={`Choose ${field}`}
+					className={buttonClassName}
+					onClick={() => openPicker(field)}
+				>
+					<LuImageUp />
+				</Button>
+
+				{savedUrl && (
+					<Button
+						variant="danger-soft"
+						size="sm"
+						isIconOnly
+						radius="full"
+						type="button"
+						isDisabled={isSaving}
+						aria-label={`Remove ${field}`}
+						onClick={() => void handleRemove(remove)}
+					>
+						<LuTrash2 />
+					</Button>
+				)}
+			</div>
+		);
+	};
 
 	return (
 		<header className="flex flex-col overflow-hidden rounded-xl border-thin border-default bg-surface-raised shadow-raised">
@@ -145,89 +213,26 @@ export const ProfileHeader = ({
 
 					<div className="absolute inset-0 bg-linear-to-t from-surface-raised via-transparent to-transparent" />
 
-					<div className="absolute inset-e-3 top-3">
-						{editingField === "banner" ? (
-							editButtons
-						) : (
-							<div className="flex shrink-0 gap-1">
-								<Button
-									variant="secondary"
-									size="sm"
-									isIconOnly
-									radius="full"
-									type="button"
-									isDisabled={isSaving}
-									onClick={() => openPicker("banner")}
-								>
-									<LuCamera />
-								</Button>
-
-								{user.banner_url && !editingField && (
-									<Button
-										variant="danger-soft"
-										size="sm"
-										isIconOnly
-										radius="full"
-										type="button"
-										isDisabled={isSaving}
-										onClick={() => void removeBanner()}
-									>
-										<LuTrash2 />
-									</Button>
-								)}
-							</div>
-						)}
-					</div>
+					<div className="absolute inset-e-3 top-3">{editButtons("banner")}</div>
 				</div>
 
 				<div className="relative -mt-10 flex items-center gap-4 px-4 sm:gap-6 sm:px-6">
 					<Badge.Anchor>
 						<Avatar
+							variant="tertiary"
 							name={user.username || user.id}
 							alt={user.display_name}
 							src={avatarSrc ?? undefined}
 							className="size-20"
 							animate="hover"
-							outline
+							outline={Boolean(avatarSrc)}
 						/>
 
 						<Badge
 							placement={language === "ar" ? "bottom-left" : "bottom-right"}
 							className="h-8 min-w-8 rounded-full p-0"
 						>
-							{editingField === "avatar" ? (
-								editButtons
-							) : (
-								<div className="flex shrink-0 gap-1">
-									<Button
-										variant="secondary"
-										size="sm"
-										isIconOnly
-										radius="full"
-										type="button"
-										isDisabled={isSaving}
-										className="size-8"
-										onClick={() => openPicker("avatar")}
-									>
-										<LuCamera />
-									</Button>
-
-									{user.avatar_url && !editingField && (
-										<Button
-											variant="danger-soft"
-											size="sm"
-											isIconOnly
-											radius="full"
-											type="button"
-											isDisabled={isSaving}
-											className="size-8"
-											onClick={() => void removeAvatar()}
-										>
-											<LuTrash2 />
-										</Button>
-									)}
-								</div>
-							)}
+							{editButtons("avatar")}
 						</Badge>
 					</Badge.Anchor>
 
