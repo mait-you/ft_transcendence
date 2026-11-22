@@ -125,6 +125,9 @@ async function putAvatar(req: Request, res: Response): Promise<void | Response> 
 			console.error(err.message);
 			return res.status(err.statusCode).json({ status: "error", message: err.message });
 		}
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
 		res.status(500).json({ status: "error", message: "internal server error" });
 	}
 }
@@ -161,6 +164,9 @@ async function putBanner(req: Request, res: Response): Promise<void | Response> 
 		if (err instanceof AppError) {
 			console.error(err.message);
 			return res.status(err.statusCode).json({ status: "error", message: err.message });
+		}
+		if (err instanceof Error) {
+			console.error(err.message);
 		}
 		res.status(500).json({ status: "error", message: "internal server error" });
 	}

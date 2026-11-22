@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Badge, Description, Form, Input } from "@heroui/react";
+import { useTranslation } from "react-i18next";
 import { LuImageUp, LuCheck, LuSquarePen, LuTrash2, LuX } from "react-icons/lu";
 
 import { Avatar, Button, Chip } from "@/components/ui";
@@ -32,6 +33,7 @@ export const ProfileHeader = ({
 	saveBanner,
 	removeBanner,
 }: ProfileHeaderProps) => {
+	const { t } = useTranslation();
 	const { language } = useLanguage();
 	const [preview, setPreview] = useState<{ field: ImageField; url: string } | null>(null);
 
@@ -44,7 +46,9 @@ export const ProfileHeader = ({
 	const bannerSrc = preview?.field === "banner" ? preview.url : user.banner_url;
 
 	useEffect(() => {
-		if (!previewUrl) return;
+		if (!previewUrl) {
+			return;
+		}
 
 		return () => URL.revokeObjectURL(previewUrl);
 	}, [previewUrl]);
@@ -56,14 +60,18 @@ export const ProfileHeader = ({
 
 	const openPicker = (field: ImageField) => {
 		const input = document.getElementById(`${field}-file`);
-		if (!(input instanceof HTMLInputElement)) return;
+		if (!(input instanceof HTMLInputElement)) {
+			return;
+		}
 
 		input.value = "";
 		input.click();
 	};
 
 	const handleSelect = (field: ImageField, file: File | undefined) => {
-		if (!file) return;
+		if (!file) {
+			return;
+		}
 
 		clearError();
 		setPreview({ field, url: URL.createObjectURL(file) });
@@ -71,26 +79,41 @@ export const ProfileHeader = ({
 	};
 
 	const handleCancel = () => {
+		if (preview) {
+			const input = document.getElementById(`${preview.field}-file`);
+			if (input instanceof HTMLInputElement) {
+				input.value = "";
+			}
+		}
+
 		clearError();
 		setPreview(null);
 		setEditingField(null);
 	};
 
 	const handleSave = async (form: HTMLFormElement) => {
-		if (!preview || preview.field !== editingField || isSaving) return;
+		if (!preview || preview.field !== editingField || isSaving) {
+			return;
+		}
 
 		const file = new FormData(form).get(preview.field);
-		if (!(file instanceof File) || file.size === 0) return;
+		if (!(file instanceof File) || file.size === 0) {
+			return;
+		}
 
 		const save = preview.field === "avatar" ? saveAvatar : saveBanner;
 		const saved = await save(file);
 
-		if (saved) handleCancel();
+		if (saved) {
+			handleCancel();
+		}
 	};
 
 	const handleRemove = async (remove: () => Promise<boolean>) => {
 		const removed = await remove();
-		if (removed) setEditingField(null);
+		if (removed) {
+			setEditingField(null);
+		}
 	};
 
 	const editButtons = (field: ImageField) => {
@@ -109,7 +132,7 @@ export const ProfileHeader = ({
 						radius="full"
 						type="submit"
 						isDisabled={isSaving}
-						aria-label="Save image"
+						aria-label={t("Profile.saveImage")}
 					>
 						<LuCheck className="text-icon-success" />
 					</Button>
@@ -121,7 +144,7 @@ export const ProfileHeader = ({
 						radius="full"
 						type="button"
 						isDisabled={isSaving}
-						aria-label="Cancel image edit"
+						aria-label={t("Profile.cancelImageEdit")}
 						onClick={handleCancel}
 					>
 						<LuX className="text-icon-danger" />
@@ -139,7 +162,7 @@ export const ProfileHeader = ({
 					radius="full"
 					type="button"
 					isDisabled={isSaving}
-					aria-label={`Edit ${field}`}
+					aria-label={isAvatar ? t("Profile.editAvatar") : t("Profile.editBanner")}
 					className={buttonClassName}
 					onClick={() => handleEdit(field)}
 				>
@@ -157,7 +180,7 @@ export const ProfileHeader = ({
 					radius="full"
 					type="button"
 					isDisabled={isSaving}
-					aria-label={`Choose ${field}`}
+					aria-label={isAvatar ? t("Profile.chooseAvatar") : t("Profile.chooseBanner")}
 					className={buttonClassName}
 					onClick={() => openPicker(field)}
 				>
@@ -172,7 +195,9 @@ export const ProfileHeader = ({
 						radius="full"
 						type="button"
 						isDisabled={isSaving}
-						aria-label={`Remove ${field}`}
+						aria-label={
+							isAvatar ? t("Profile.removeAvatar") : t("Profile.removeBanner")
+						}
 						onClick={() => void handleRemove(remove)}
 					>
 						<LuTrash2 />
