@@ -8,9 +8,10 @@ import {
 	removeMyBanner,
 	updateMyAvatar,
 	updateMyBanner,
+	updateMyPreferences,
 	updateMyProfile,
 } from "@/services/userService";
-import type { ApiErrorResponse, MeUser } from "@/types";
+import type { ApiErrorResponse, MeUser, PreferencesInput } from "@/types";
 import type { ProfileInput } from "@/validations/userValidation";
 
 export const useProfile = () => {
@@ -47,6 +48,7 @@ export const useProfile = () => {
 		error,
 		clearError,
 		saveProfile: (data: ProfileInput) => runUpdate(() => updateMyProfile(data)),
+		savePreferences: (data: PreferencesInput) => runUpdate(() => updateMyPreferences(data)),
 		saveAvatar: (file: File) => runUpdate(() => updateMyAvatar(file)),
 		removeAvatar: () => runUpdate(() => removeMyAvatar()),
 		saveBanner: (file: File) => runUpdate(() => updateMyBanner(file)),

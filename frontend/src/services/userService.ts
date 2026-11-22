@@ -1,4 +1,4 @@
-import type { ApiSuccessResponse, MeUser } from "@/types";
+import type { ApiSuccessResponse, MeUser, PreferencesInput } from "@/types";
 import type { ProfileInput } from "@/validations/userValidation";
 
 import api from "./api";
@@ -10,6 +10,11 @@ export const fetchMyProfile = async (): Promise<MeUser> => {
 
 export const updateMyProfile = async (data: ProfileInput): Promise<MeUser> => {
 	const response = await api.put<ApiSuccessResponse<MeUser>>("/api/users/me", data);
+	return response.data.data;
+};
+
+export const updateMyPreferences = async (data: PreferencesInput): Promise<MeUser> => {
+	const response = await api.put<ApiSuccessResponse<MeUser>>("/api/users/preferences", data);
 	return response.data.data;
 };
 

@@ -2,8 +2,14 @@ import { useTranslation } from "react-i18next";
 
 import { Tabs } from "@/components/ui";
 import { useLanguage } from "@/hooks";
+import type { Language } from "@/contexts/LanguageContext";
 
-export const LanguageSwitcher = () => {
+interface LanguageSwitcherProps {
+	isDisabled?: boolean;
+	onChange?: (language: Language) => void;
+}
+
+export const LanguageSwitcher = ({ isDisabled, onChange }: LanguageSwitcherProps) => {
 	const { t } = useTranslation();
 	const { language, setLanguage } = useLanguage();
 
@@ -21,9 +27,10 @@ export const LanguageSwitcher = () => {
 			items={languages}
 			label={t("LanguageSwitcher.language")}
 			selectedKey={language}
+			isDisabled={isDisabled}
 			onSelectionChange={(key) => {
-				if (key === "ar" || key === "fr" || key === "en") {
-					setLanguage(key);
+				if ((key === "ar" || key === "fr" || key === "en") && key !== language) {
+					(onChange ?? setLanguage)(key);
 				}
 			}}
 			className="w-full"

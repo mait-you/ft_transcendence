@@ -12,8 +12,8 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
 
 	return (
 		<BrowserRouter>
-			<LanguageProvider>
-				<AuthProvider>
+			<AuthProvider>
+				<LanguageProvider>
 					<ThemeProvider>
 						<OverlayScrollbarsComponent
 							className="h-dvh"
@@ -24,8 +24,8 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
 							{children}
 						</OverlayScrollbarsComponent>
 					</ThemeProvider>
-				</AuthProvider>
-			</LanguageProvider>
+				</LanguageProvider>
+			</AuthProvider>
 		</BrowserRouter>
 	);
 };
