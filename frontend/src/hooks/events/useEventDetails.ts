@@ -12,7 +12,9 @@ export const useEventDetails = (id: string | undefined) => {
 	const [loadedId, setLoadedId] = useState<string | null>(null);
 
 	useEffect(() => {
-		if (!id) return;
+		if (!id) {
+			return;
+		}
 		let active = true;
 
 		const loadEvent = async () => {
@@ -24,7 +26,9 @@ export const useEventDetails = (id: string | undefined) => {
 					setError(null);
 				}
 			} catch (error) {
-				if (!active) return;
+				if (!active) {
+					return;
+				}
 				let message = i18n.t("UseEventDetails.loadError");
 				if (isAxiosError<ApiErrorResponse>(error)) {
 					message = error.response?.data?.message ?? message;

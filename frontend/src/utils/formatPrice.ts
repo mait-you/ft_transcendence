@@ -4,7 +4,9 @@ import i18n from "@/i18n";
 const formatPrice = (price: string | number, lan: Language): string => {
 	const numericPrice = Number(price);
 
-	if (numericPrice === 0) return i18n.t("FormatPrice.free");
+	if (numericPrice === 0) {
+		return i18n.t("FormatPrice.free");
+	}
 
 	const formattedAmount = numericPrice.toLocaleString(lan, {
 		minimumFractionDigits: 2,

@@ -24,7 +24,7 @@
 		"typescript-eslint": "^8.71.1"
 	},
 	"lint-staged": {
-		"*.{js,jsx,ts,tsx,mjs,cjs}": [
+		"*.{ts,tsx}": [
 			"eslint --fix",
 			"prettier --write"
 		],
