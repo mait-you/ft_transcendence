@@ -103,15 +103,23 @@ const readUserNotificationById = async (userId: string, notificationId: string) 
 				read_at: new Date(),
 			},
 		});
-		const notification = await prisma.notifications.findUniqueOrThrow({
+		if (result.count === 0) {
+			throw new AppError(404, "Notification not found");
+		}
+		const notification = await prisma.notifications.findFirstOrThrow({
 			where: {
 				id: notificationId,
 				user_id: userId,
 			},
+			include: {
+				events: {
+					select: {
+						id: true,
+						title: true,
+					},
+				},
+			},
 		});
-		if (result.count === 0) {
-			throw new AppError(404, "Notification not found");
-		}
 		return notification;
 	} catch (err) {
 		if (err instanceof PrismaClientKnownRequestError) {

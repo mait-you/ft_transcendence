@@ -4,6 +4,7 @@ import { calculateRemainingTickets } from "../utils/ticketInventory.js";
 import type { Event, EventWithDetails, CreateEventParams } from "../types/event.types.js";
 import { createNotification } from "./notificationsService.js";
 import { emitNotification } from "../config/socket.js";
+import { toNotificationDTO } from "../utils/notificationMapper.js";
 
 async function fetchAllEvents(): Promise<EventWithDetails[]> {
 	const events = await prisma.events.findMany({
@@ -187,7 +188,7 @@ async function submitEventRecord(id: string): Promise<Event | null> {
 			event.id,
 		);
 		if (organizerNotif) {
-			emitNotification(event.organizer_id, organizerNotif);
+			emitNotification(event.organizer_id, toNotificationDTO(organizerNotif));
 		}
 		try {
 			const admins = await prisma.users.findMany({
@@ -205,7 +206,7 @@ async function submitEventRecord(id: string): Promise<Event | null> {
 					event.id,
 				);
 				if (adminNotif) {
-					emitNotification(admin.id, adminNotif);
+					emitNotification(admin.id, toNotificationDTO(adminNotif));
 				}
 			}
 		} catch (err) {

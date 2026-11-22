@@ -2,6 +2,7 @@ import { type Server } from "node:http";
 import { Server as IOServer } from "socket.io";
 import { authenticateSocketUser } from "../middleware/authMiddleware.js";
 import { prisma } from "../config/prisma.js";
+import type { NotificationDTO } from "../types/notification.types.js";
 
 let io: IOServer | undefined;
 
@@ -50,7 +51,7 @@ export function getIo() {
 	return io;
 }
 
-export function emitToUser(userId: string, event: string, payload?: unknown) {
+export function emitToUser(userId: string, event: string, payload?: NotificationDTO) {
 	if (!io) {
 		console.error("io is not initialized");
 		return false;
@@ -59,6 +60,6 @@ export function emitToUser(userId: string, event: string, payload?: unknown) {
 	return true;
 }
 
-export function emitNotification(userId: string, notification: unknown) {
+export function emitNotification(userId: string, notification: NotificationDTO) {
 	return emitToUser(userId, "notification:new", notification);
 }

@@ -7,6 +7,7 @@ import { calculateRemainingTickets } from "../utils/ticketInventory.js";
 import { ticket_status } from "@prisma/client";
 import { createNotification } from "./notificationsService.js";
 import { emitNotification } from "../config/socket.js";
+import { toNotificationDTO } from "../utils/notificationMapper.js";
 
 async function fetchUserTickets(userId: string) {
 	return prisma.tickets.findMany({
@@ -102,7 +103,7 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 		);
 
 		if (notif) {
-			emitNotification(userId, notif);
+			emitNotification(userId, toNotificationDTO(notif));
 		}
 
 		if (organizerId) {
@@ -115,7 +116,7 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 			);
 
 			if (organizerNotif) {
-				emitNotification(organizerId, organizerNotif);
+				emitNotification(organizerId, toNotificationDTO(organizerNotif));
 			}
 		}
 	} else if (new_status === ticket_status.used) {
@@ -128,7 +129,7 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 		);
 
 		if (notif) {
-			emitNotification(userId, notif);
+			emitNotification(userId, toNotificationDTO(notif));
 		}
 	}
 
@@ -188,7 +189,7 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 		eventId,
 	);
 	if (attendeeNotif) {
-		emitNotification(userId, attendeeNotif);
+		emitNotification(userId, toNotificationDTO(attendeeNotif));
 	}
 
 	const organizerNotif = await createNotification(
@@ -202,7 +203,7 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 		eventId,
 	);
 	if (organizerNotif) {
-		emitNotification(organizerId, organizerNotif);
+		emitNotification(organizerId, toNotificationDTO(organizerNotif));
 	}
 	return ticket;
 }

@@ -10,6 +10,7 @@ import { uuidSchema } from "../validations/globalValidation.js";
 import { AppError } from "../utils/errors.js";
 import { NotificationQuerySchema } from "../validations/notificationValidation.js";
 import type { NotificationQuery } from "../types/notification.types.js";
+import { toNotificationDTO } from "../utils/notificationMapper.js";
 
 const getNotifications: RequestHandler = async (req: Request, res: Response) => {
 	try {
@@ -24,7 +25,7 @@ const getNotifications: RequestHandler = async (req: Request, res: Response) => 
 			query,
 		);
 		const resData = {
-			notifications,
+			notifications: notifications.map(toNotificationDTO),
 			unreadCount,
 			pagination: {
 				page: query.page,
@@ -59,11 +60,15 @@ const readNotificationById: RequestHandler = async (req: Request, res: Response)
 		const notificationId = uuidSchema.safeParse(req.params.id).data;
 		if (!notificationId) throw new AppError(400, "Invalid notification ID");
 		const notification = await readUserNotificationById(userId, notificationId);
-		emitToUser(userId, "notification:read", {
-			id: notification.id,
-			readAt: notification.read_at,
+		emitToUser(userId, "notification:read", toNotificationDTO(notification));
+		res.json({
+			status: "success",
+			data: {
+				id: notification.id,
+				read_at: notification.read_at?.toISOString() ?? null,
+				is_read: notification.is_read,
+			},
 		});
-		res.json({ status: "success", data: notification });
 	} catch (err) {
 		if (err instanceof AppError)
 			return res.status(err.statusCode).json({ status: "error", message: err.message });
