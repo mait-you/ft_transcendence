@@ -269,7 +269,7 @@ export const DesignSystemPreview = () => {
 										</div>
 									</td>
 									<td className="py-3 text-secondary">
-										Compact &amp; body scale: 11px / 14px (text-xs), 13px / 18px
+										Compact &amp; body scale: 10px / 14px (text-xs), 13px / 18px
 										(text-sm), 16px / 24px (text-md)
 									</td>
 								</tr>
