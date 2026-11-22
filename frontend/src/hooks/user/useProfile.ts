@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useAuth } from "@/hooks/auth/useAuth";
 import i18n from "@/i18n";
 import {
-	removeAvatar as removeMyAvatar,
+	removeMyAvatar,
 	removeMyBanner,
 	updateMyAvatar,
 	updateMyBanner,
@@ -41,22 +41,16 @@ export const useProfile = () => {
 		}
 	};
 
-	const saveProfile = (data: ProfileInput) => runUpdate(() => updateMyProfile(data));
-	const saveAvatar = (file: File) => runUpdate(() => updateMyAvatar(file));
-	const removeAvatar = () => runUpdate(() => removeMyAvatar());
-	const saveBanner = (file: File) => runUpdate(() => updateMyBanner(file));
-	const removeBanner = () => runUpdate(() => removeMyBanner());
-
 	return {
 		user,
 		isSaving,
 		error,
 		clearError,
-		saveProfile,
-		saveAvatar,
-		removeAvatar,
-		saveBanner,
-		removeBanner,
+		saveProfile: (data: ProfileInput) => runUpdate(() => updateMyProfile(data)),
+		saveAvatar: (file: File) => runUpdate(() => updateMyAvatar(file)),
+		removeAvatar: () => runUpdate(() => removeMyAvatar()),
+		saveBanner: (file: File) => runUpdate(() => updateMyBanner(file)),
+		removeBanner: () => runUpdate(() => removeMyBanner()),
 	};
 };
 

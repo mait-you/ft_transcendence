@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Badge, Description, Form, Input } from "@heroui/react";
-import { useTranslation } from "react-i18next";
 import { LuCamera, LuCheck, LuTrash2, LuX } from "react-icons/lu";
 
 import { Avatar, Button, Chip } from "@/components/ui";
@@ -33,7 +32,6 @@ export const ProfileHeader = ({
 	saveBanner,
 	removeBanner,
 }: ProfileHeaderProps) => {
-	const { t } = useTranslation();
 	const { language } = useLanguage();
 	const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
@@ -97,7 +95,6 @@ export const ProfileHeader = ({
 				isIconOnly
 				radius="full"
 				type="submit"
-				aria-label="Save image"
 				isDisabled={isSaving}
 			>
 				<LuCheck className="text-icon-success" />
@@ -109,7 +106,6 @@ export const ProfileHeader = ({
 				isIconOnly
 				radius="full"
 				type="button"
-				aria-label="Cancel image edit"
 				isDisabled={isSaving}
 				onClick={handleCancel}
 			>
@@ -160,7 +156,6 @@ export const ProfileHeader = ({
 									isIconOnly
 									radius="full"
 									type="button"
-									aria-label="Edit banner"
 									isDisabled={isSaving}
 									onClick={() => openPicker("banner")}
 								>
@@ -174,7 +169,6 @@ export const ProfileHeader = ({
 										isIconOnly
 										radius="full"
 										type="button"
-										aria-label={t("Profile.removeBanner")}
 										isDisabled={isSaving}
 										onClick={() => void removeBanner()}
 									>
@@ -211,7 +205,6 @@ export const ProfileHeader = ({
 										isIconOnly
 										radius="full"
 										type="button"
-										aria-label="Edit avatar"
 										isDisabled={isSaving}
 										className="size-8"
 										onClick={() => openPicker("avatar")}
@@ -226,7 +219,6 @@ export const ProfileHeader = ({
 											isIconOnly
 											radius="full"
 											type="button"
-											aria-label={t("Profile.removeAvatar")}
 											isDisabled={isSaving}
 											className="size-8"
 											onClick={() => void removeAvatar()}

@@ -8,11 +8,10 @@ import { AppError } from "./errors.js";
 type ImageType = "avatar" | "banner";
 
 const ALLOWED_FORMATS = ["jpeg", "png", "webp"];
-const MAX_INPUT_PIXELS = 4096 * 4096;
 const UPLOADS_ROOT = path.resolve("uploads");
 
 const IMAGE_DIMENSIONS = {
-	avatar: { width: 256, height: 256 },
+	avatar: { width: 512, height: 512 },
 	banner: { width: 1200, height: 360 },
 };
 
@@ -26,7 +25,7 @@ async function prepareImage(buffer: Buffer, type: ImageType): Promise<Buffer> {
 		throw new AppError(400, "Image file is required");
 	}
 
-	const image = sharp(buffer, { limitInputPixels: MAX_INPUT_PIXELS });
+	const image = sharp(buffer);
 
 	const { format, width, height } = await image.metadata().catch(() => {
 		throw new AppError(400, "Invalid or corrupted image file");
@@ -43,7 +42,6 @@ async function prepareImage(buffer: Buffer, type: ImageType): Promise<Buffer> {
 	const target = IMAGE_DIMENSIONS[type];
 
 	return image
-		.rotate()
 		.resize(target.width, target.height)
 		.webp()
 		.toBuffer()

@@ -20,7 +20,7 @@ export const updateMyAvatar = async (file: File): Promise<MeUser> => {
 	return response.data.data;
 };
 
-export const removeAvatar = async (): Promise<MeUser> => {
+export const removeMyAvatar = async (): Promise<MeUser> => {
 	const response = await api.delete<ApiSuccessResponse<MeUser>>("/api/users/avatar");
 	return response.data.data;
 };
