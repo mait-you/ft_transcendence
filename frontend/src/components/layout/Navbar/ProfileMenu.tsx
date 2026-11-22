@@ -25,9 +25,12 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 
 	const avatar = (
 		<Avatar
+			animate="always"
+			followCursor
 			variant="tertiary"
 			size="sm"
-			name={user.display_name}
+			name={user.username || user.id}
+			alt={user.display_name}
 			src={user.avatar_url ?? undefined}
 		/>
 	);
@@ -53,8 +56,8 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 				<Popover.Dialog aria-label={profileLabel} className="grid gap-3 p-3">
 					<Button variant="ghost-soft" onClick={handleProfileClick} className="py-7">
 						{avatar}
-						<span className="flex flex-col text-start p-2">
-							<span>{user.display_name}</span>
+						<span className="flex flex-col text-start p-2 max-w-xs">
+							<span className="truncate">{user.display_name}</span>
 							<span className="text-sm text-secondary">{user.email}</span>
 						</span>
 					</Button>

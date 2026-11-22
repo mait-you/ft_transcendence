@@ -257,6 +257,23 @@ export const DesignSystemPreview = () => {
 									</td>
 								</tr>
 								<tr>
+									<td className="py-3 pe-4 font-medium">Typography Scale</td>
+									<td className="py-3 pe-4 font-mono text-xs">
+										text-xs / text-sm / text-md
+									</td>
+									<td className="py-3 pe-4">
+										<div className="flex items-baseline gap-2 text-default">
+											<span className="text-xs">Aa</span>
+											<span className="text-sm">Aa</span>
+											<span className="text-md">Aa</span>
+										</div>
+									</td>
+									<td className="py-3 text-secondary">
+										Compact &amp; body scale: 10px / 14px (text-xs), 13px / 18px
+										(text-sm), 16px / 24px (text-md)
+									</td>
+								</tr>
+								<tr>
 									<td className="py-3 pe-4 font-medium">Icon Sizing</td>
 									<td className="py-3 pe-4 font-mono text-xs">
 										size-4 / size-5 / size-6
@@ -543,13 +560,12 @@ export const DesignSystemPreview = () => {
 								src="https://images.unsplash.com/photo-1534528741775-53994a69daeb"
 								name="Sarah Connor"
 								size="lg"
-								isOnline
 							/>
 							<span className="text-xs text-tertiary">Image + Online (lg)</span>
 						</div>
 
 						<div className="flex flex-col items-center gap-1">
-							<Avatar name="Mohamed Ait Youssef" size="lg" isOnline />
+							<Avatar name="Mohamed Ait Youssef" size="lg" />
 							<span className="text-xs text-tertiary">Initials "MA" (lg)</span>
 						</div>
 

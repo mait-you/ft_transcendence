@@ -1,23 +1,22 @@
-import { useTranslation } from "react-i18next";
-
-import { Chip } from "@/components/ui";
+import { ProfileAbout } from "@/components/user/ProfileAbout";
+import { ProfileHeader } from "@/components/user/ProfileHeader";
+import { ProfileCommunity } from "@/components/user/ProfileCommunity";
+import { useProfile } from "@/hooks";
 
 export const Profile = () => {
-	const { t } = useTranslation();
+	const { user } = useProfile();
 
-	// TODO: Fetch and manage user profile details from backend API
+	if (!user) {
+		return null;
+	}
+
 	return (
-		<div>
-			<div className="flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
-				<Chip>{t("Profile.badge")}</Chip>
+		<div className="max-w-page mx-auto flex w-full flex-col gap-4 px-4 py-4 sm:gap-6 sm:px-6 sm:py-8 lg:px-8">
+			<ProfileHeader user={user} />
 
-				<h1 className="font-display text-3xl font-bold tracking-tight text-default md:text-5xl lg:text-6xl">
-					{t("Profile.title")}
-				</h1>
-
-				<p className="max-w-md text-sm text-secondary md:text-md lg:text-lg">
-					{t("Profile.description")}
-				</p>
+			<div className="flex flex-col gap-4 sm:gap-6 lg:flex-row">
+				<ProfileAbout user={user} />
+				<ProfileCommunity user={user} />
 			</div>
 		</div>
 	);

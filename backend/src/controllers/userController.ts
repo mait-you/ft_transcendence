@@ -5,12 +5,14 @@ import {
 	updateMe,
 	updatePreferences,
 	updateUserAvatar,
+	updateUserBanner,
 } from "../services/userService.js";
 import { uuidSchema } from "../validations/globalValidation.js";
 import {
 	updateMeSchema,
 	updatePreferencesSchema,
 	updateAvatarSchema,
+	updateBannerSchema,
 } from "../validations/userValidation.js";
 import type { Request, Response } from "express";
 
@@ -129,4 +131,26 @@ async function putAvatar(req: Request, res: Response): Promise<void | Response> 
 	}
 }
 
-export { getUsers, getUser, getMe, putMe, putPreferences, putAvatar };
+async function putBanner(req: Request, res: Response): Promise<void | Response> {
+	try {
+		const parsed = updateBannerSchema.safeParse(req.body);
+		if (!parsed.success) {
+			return res.status(400).json({
+				status: "error",
+				message: parsed.error.issues.map((issue) => issue.message),
+			});
+		}
+		const user = await updateUserBanner(req.user!.id, parsed.data);
+		if (!user) {
+			return res.status(404).json({ status: "error", message: "user not found" });
+		}
+		res.status(200).json({ status: "success", data: user });
+	} catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		res.status(500).json({ status: "error", message: "internal server error" });
+	}
+}
+
+export { getUsers, getUser, getMe, putMe, putPreferences, putAvatar, putBanner };

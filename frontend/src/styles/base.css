@@ -4,9 +4,7 @@
 */
 
 @layer base {
-	*,
-	::before,
-	::after {
+	* {
 		border-color: var(--ds-border-default);
 	}
 

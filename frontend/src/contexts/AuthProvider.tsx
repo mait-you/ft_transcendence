@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 
 import { useSessionRestore } from "@/hooks/auth/useSessionRestore";
 import { logoutUser } from "@/services/authService";
@@ -11,29 +11,54 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 	const [user, setUser] = useState<MeUser | null>(null);
 	const [accessToken, setAccessToken] = useState<string | null>(null);
 	const [isLoading, setIsLoading] = useState(true);
+	const [sessionId, setSessionId] = useState<number | null>(null);
+	const sessionCounterRef = useRef(0);
+	const activeSessionIdRef = useRef<number | null>(null);
 
 	const login = (u: MeUser, token: string) => {
+		const nextSessionId = ++sessionCounterRef.current;
+		activeSessionIdRef.current = nextSessionId;
+		setSessionId(nextSessionId);
 		setUser(u);
 		setAccessToken(token);
 	};
 
 	const logout = async () => {
+		activeSessionIdRef.current = null;
+		setSessionId(null);
 		try {
 			await logoutUser();
 		} catch {
 			// Ignore backend failure
 		} finally {
+			activeSessionIdRef.current = null;
+			setSessionId(null);
 			setUser(null);
 			setAccessToken(null);
 			setApiToken(null);
 		}
 	};
 
+	const updateUser = (updatedUser: MeUser) => {
+		if (sessionId === null || activeSessionIdRef.current !== sessionId) {
+			return;
+		}
+		setUser(updatedUser);
+	};
+
 	useSessionRestore({ login, setUser, setAccessToken, setIsLoading });
 
 	return (
 		<AuthContext.Provider
-			value={{ user, accessToken, isAuthenticated: !!user, isLoading, login, logout }}
+			value={{
+				user,
+				accessToken,
+				isAuthenticated: !!user,
+				isLoading,
+				login,
+				logout,
+				updateUser,
+			}}
 		>
 			{children}
 		</AuthContext.Provider>
