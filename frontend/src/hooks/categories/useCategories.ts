@@ -17,9 +17,13 @@ export const useCategories = () => {
 			try {
 				const data = await fetchCategories();
 
-				if (active) setCategories(data);
+				if (active) {
+					setCategories(data);
+				}
 			} catch (error) {
-				if (!active) return;
+				if (!active) {
+					return;
+				}
 				let message = i18n.t("UseCategories.error");
 				if (isAxiosError<ApiErrorResponse>(error)) {
 					message = error.response?.data?.message ?? message;
@@ -27,7 +31,9 @@ export const useCategories = () => {
 
 				setError(message);
 			}
-			if (active) setLoading(false);
+			if (active) {
+				setLoading(false);
+			}
 		};
 
 		loadCategories();

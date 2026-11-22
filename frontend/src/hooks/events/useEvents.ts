@@ -16,9 +16,13 @@ export const useEvents = () => {
 		const loadEvents = async () => {
 			try {
 				const data = await fetchEvents();
-				if (active) setEvents(data);
+				if (active) {
+					setEvents(data);
+				}
 			} catch (error) {
-				if (!active) return;
+				if (!active) {
+					return;
+				}
 				let message = i18n.t("UseEvents.error");
 				if (isAxiosError<ApiErrorResponse>(error)) {
 					message = error.response?.data?.message ?? message;
@@ -26,7 +30,9 @@ export const useEvents = () => {
 
 				setError(message);
 			}
-			if (active) setLoading(false);
+			if (active) {
+				setLoading(false);
+			}
 		};
 
 		loadEvents();

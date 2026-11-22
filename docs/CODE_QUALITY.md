@@ -36,7 +36,7 @@ Run from the project root:
 | ------------------- | --------------------------------------- |
 | `.prettierrc.json`  | Shared formatting rules                 |
 | `.prettierignore`   | Files excluded from formatting          |
-| `eslint.config.mjs` | Shared ESLint and Airbnb-inspired rules |
+| `eslint.config.js`  | Shared ESLint and Airbnb-inspired rules |
 | `.vscode/`          | Editor settings and extensions          |
 | `.husky/pre-commit` | Pre-commit checks                       |
 
