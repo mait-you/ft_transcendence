@@ -257,6 +257,23 @@ export const DesignSystemPreview = () => {
 									</td>
 								</tr>
 								<tr>
+									<td className="py-3 pe-4 font-medium">Typography Scale</td>
+									<td className="py-3 pe-4 font-mono text-xs">
+										text-xs / text-sm / text-md
+									</td>
+									<td className="py-3 pe-4">
+										<div className="flex items-baseline gap-2 text-default">
+											<span className="text-xs">Aa</span>
+											<span className="text-sm">Aa</span>
+											<span className="text-md">Aa</span>
+										</div>
+									</td>
+									<td className="py-3 text-secondary">
+										Compact &amp; body scale: 11px / 14px (text-xs), 13px / 18px
+										(text-sm), 16px / 24px (text-md)
+									</td>
+								</tr>
+								<tr>
 									<td className="py-3 pe-4 font-medium">Icon Sizing</td>
 									<td className="py-3 pe-4 font-mono text-xs">
 										size-4 / size-5 / size-6

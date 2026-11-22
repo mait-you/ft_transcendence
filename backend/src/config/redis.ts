@@ -43,8 +43,9 @@ async function connectRedis(): Promise<void> {
 		await redisClient.connect();
 		console.log("[Redis] Connected");
 	} catch (error: unknown) {
-		if (error instanceof Error)
+		if (error instanceof Error) {
 			console.error("[Redis] initial connection failed:", error.message);
+		}
 		throw error;
 	}
 }

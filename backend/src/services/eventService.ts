@@ -71,7 +71,9 @@ async function fetchEventById(id: string): Promise<EventWithDetails | null> {
 			},
 		},
 	});
-	if (!event) return null;
+	if (!event) {
+		return null;
+	}
 	return {
 		...event,
 		price: event.price.toString(),

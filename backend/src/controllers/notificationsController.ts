@@ -55,12 +55,15 @@ const readNotificationById: RequestHandler = async (req: Request, res: Response)
 	try {
 		const userId = req.user!.id;
 		const notificationId = uuidSchema.safeParse(req.params.id).data;
-		if (!notificationId) throw new AppError(400, "Invalid notification ID");
+		if (!notificationId) {
+			throw new AppError(400, "Invalid notification ID");
+		}
 		const notifications = await readUserNotificationById(userId, notificationId);
 		res.json({ status: "success", data: notifications });
 	} catch (err) {
-		if (err instanceof AppError)
+		if (err instanceof AppError) {
 			return res.status(err.statusCode).json({ status: "error", message: err.message });
+		}
 		console.error(`Error reading notification: ${err}`);
 		res.status(500).json({ status: "error", message: STATUS_CODES[500] });
 	}

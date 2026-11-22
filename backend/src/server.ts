@@ -8,7 +8,9 @@ import { initSocket } from "./config/socket.js";
 const PORT: number = Number(process.env.PORT) || 3000;
 
 void connectRedis().catch((error: unknown) => {
-	if (error instanceof Error) console.error("[Redis] Startup connection failed:", error);
+	if (error instanceof Error) {
+		console.error("[Redis] Startup connection failed:", error);
+	}
 });
 
 const server = createServer(app);

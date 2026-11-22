@@ -59,7 +59,7 @@ Always choose colors based on their **semantic role**:
 <code className="font-mono">Code / Badges / Numbers (IBM Plex Mono)</code>
 ```
 
-- **Sizes**: `text-xs` (12px), `text-sm` (14px), `text-md` (16px), `text-lg` (18px), `text-xl` (20px), `text-2xl` (24px), `text-3xl` (30px), `text-4xl` (36px), `text-5xl` (48px), `text-6xl` (60px).
+- **Sizes**: `text-xs` (11px), `text-sm` (13px), `text-md` (16px), `text-lg` (18px), `text-xl` (20px), `text-2xl` (24px), `text-3xl` (30px), `text-4xl` (36px), `text-5xl` (48px), `text-6xl` (60px).
 - **Weights**: `font-normal` (400), `font-medium` (500), `font-semibold` (600), `font-bold` (700).
 
 ### Borders & Radius

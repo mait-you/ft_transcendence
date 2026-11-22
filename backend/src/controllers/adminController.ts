@@ -357,10 +357,13 @@ async function adminGetStatus(req: Request, res: Response): Promise<void> {
 	const backendStatus = checkBackend();
 
 	let overallStatus: SystemStatus;
-	if (postgreStatus.status === "down") overallStatus = "unhealthy";
-	else if (frontendStatus.status === "down" || redisStatus.status === "down")
+	if (postgreStatus.status === "down") {
+		overallStatus = "unhealthy";
+	} else if (frontendStatus.status === "down" || redisStatus.status === "down") {
 		overallStatus = "degraded";
-	else overallStatus = "healthy";
+	} else {
+		overallStatus = "healthy";
+	}
 
 	const report: HealthReport = {
 		status: overallStatus,
