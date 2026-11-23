@@ -21,22 +21,14 @@ const IMAGE_FOLDERS: Record<ImageType, string> = {
 };
 
 async function prepareImage(buffer: Buffer, type: ImageType): Promise<Buffer> {
-	if (!buffer || buffer.length === 0) {
-		throw new AppError(400, "Image file is required");
-	}
-
 	const image = sharp(buffer);
 
-	const { format, width, height } = await image.metadata().catch(() => {
+	const { format } = await image.metadata().catch(() => {
 		throw new AppError(400, "Invalid or corrupted image file");
 	});
 
 	if (!format || !ALLOWED_FORMATS.includes(format)) {
 		throw new AppError(400, "Only JPEG, PNG, and WebP images are allowed");
-	}
-
-	if (!width || !height) {
-		throw new AppError(400, "Invalid image dimensions");
 	}
 
 	const target = IMAGE_DIMENSIONS[type];

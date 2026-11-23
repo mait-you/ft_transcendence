@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Badge, Description, Form, Input } from "@heroui/react";
+import { Badge, Description, Form, Input, toast } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuImageUp, LuCheck, LuSquarePen, LuTrash2, LuX } from "react-icons/lu";
 
@@ -105,6 +105,7 @@ export const ProfileHeader = ({
 		const saved = await save(file);
 
 		if (saved) {
+			toast.success(t("Profile.imageUploadSuccess"));
 			handleCancel();
 		}
 	};
@@ -112,6 +113,7 @@ export const ProfileHeader = ({
 	const handleRemove = async (remove: () => Promise<boolean>) => {
 		const removed = await remove();
 		if (removed) {
+			toast.success(t("Profile.imageRemoveSuccess"));
 			setEditingField(null);
 		}
 	};
@@ -120,34 +122,37 @@ export const ProfileHeader = ({
 		const isAvatar = field === "avatar";
 		const savedUrl = isAvatar ? user.avatar_url : user.banner_url;
 		const remove = isAvatar ? removeAvatar : removeBanner;
+		const size = isAvatar ? "sm" : "md";
 		const buttonClassName = isAvatar ? "size-8" : undefined;
 
 		if (preview?.field === field) {
 			return (
 				<div className="flex shrink-0 gap-1">
 					<Button
-						variant="ghost-soft"
-						size="sm"
+						variant="primary"
+						size={size}
 						isIconOnly
 						radius="full"
 						type="submit"
 						isDisabled={isSaving}
 						aria-label={t("Profile.saveImage")}
+						className={buttonClassName}
 					>
-						<LuCheck className="text-icon-success" />
+						<LuCheck />
 					</Button>
 
 					<Button
-						variant="ghost-soft"
-						size="sm"
+						variant="tertiary"
+						size={size}
 						isIconOnly
 						radius="full"
 						type="button"
 						isDisabled={isSaving}
 						aria-label={t("Profile.cancelImageEdit")}
+						className={`${buttonClassName} text-icon-danger`}
 						onClick={handleCancel}
 					>
-						<LuX className="text-icon-danger" />
+						<LuX />
 					</Button>
 				</div>
 			);
@@ -157,7 +162,7 @@ export const ProfileHeader = ({
 			return (
 				<Button
 					variant="secondary"
-					size="sm"
+					size={size}
 					isIconOnly
 					radius="full"
 					type="button"
@@ -175,7 +180,7 @@ export const ProfileHeader = ({
 			<div className="flex shrink-0 gap-1">
 				<Button
 					variant="secondary"
-					size="sm"
+					size={size}
 					isIconOnly
 					radius="full"
 					type="button"
@@ -190,11 +195,12 @@ export const ProfileHeader = ({
 				{savedUrl && (
 					<Button
 						variant="danger-soft"
-						size="sm"
+						size={size}
 						isIconOnly
 						radius="full"
 						type="button"
 						isDisabled={isSaving}
+						className={buttonClassName}
 						aria-label={
 							isAvatar ? t("Profile.removeAvatar") : t("Profile.removeBanner")
 						}
@@ -255,7 +261,7 @@ export const ProfileHeader = ({
 
 						<Badge
 							placement={language === "ar" ? "bottom-left" : "bottom-right"}
-							className="h-8 min-w-8 rounded-full p-0"
+							className="h-8 min-w-8 rounded-full bg-transparent p-0"
 						>
 							{editButtons("avatar")}
 						</Badge>

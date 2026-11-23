@@ -109,13 +109,7 @@ async function putPreferences(req: Request, res: Response): Promise<void | Respo
 
 async function putAvatar(req: Request, res: Response): Promise<void | Response> {
 	try {
-		if (!req.file) {
-			return res.status(400).json({
-				status: "error",
-				message: "Image file is required",
-			});
-		}
-		const user = await updateUserAvatar(req.user!.id, req.file.buffer);
+		const user = await updateUserAvatar(req.user!.id, req.file!.buffer);
 		if (!user) {
 			return res.status(404).json({ status: "error", message: "user not found" });
 		}
@@ -149,13 +143,7 @@ async function deleteAvatar(req: Request, res: Response): Promise<void | Respons
 
 async function putBanner(req: Request, res: Response): Promise<void | Response> {
 	try {
-		if (!req.file) {
-			return res.status(400).json({
-				status: "error",
-				message: "Image file is required",
-			});
-		}
-		const user = await updateUserBanner(req.user!.id, req.file.buffer);
+		const user = await updateUserBanner(req.user!.id, req.file!.buffer);
 		if (!user) {
 			return res.status(404).json({ status: "error", message: "user not found" });
 		}

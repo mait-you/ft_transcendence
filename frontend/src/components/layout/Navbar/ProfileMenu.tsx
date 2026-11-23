@@ -56,7 +56,7 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 				<Popover.Dialog aria-label={profileLabel} className="grid gap-3 p-3">
 					<Button variant="ghost-soft" onClick={handleProfileClick} className="py-7">
 						{avatar}
-						<span className="flex flex-col text-start p-2 max-w-xs">
+						<span className="flex flex-col text-start p-2 max-w-3xs">
 							<span className="truncate">{user.display_name}</span>
 							<span className="text-sm text-secondary">{user.email}</span>
 						</span>

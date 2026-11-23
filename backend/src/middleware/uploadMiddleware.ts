@@ -10,32 +10,35 @@ const upload = multer({
 	},
 });
 
-const singleImageUpload = upload.single("image");
+const uploadMiddleware = upload.single("image");
 
 function uploadImage(req: Request, res: Response, next: NextFunction): void {
-	singleImageUpload(req, res, (err: unknown) => {
+	uploadMiddleware(req, res, (err: unknown) => {
 		if (err === undefined) {
-			next();
-			return;
-		}
-
-		if (err instanceof MulterError) {
+			if (!req.file || req.file.size === 0) {
+				res.status(400).json({
+					status: "error",
+					message: "A non-empty image file is required",
+				});
+				return;
+			} else {
+				next();
+			}
+		} else if (err instanceof MulterError) {
 			if (err.code === "LIMIT_FILE_SIZE") {
 				res.status(413).json({
 					status: "error",
 					message: "Image must be 3 MB or smaller",
 				});
-				return;
+			} else {
+				res.status(400).json({
+					status: "error",
+					message: err.message,
+				});
 			}
-
-			res.status(400).json({
-				status: "error",
-				message: err.message,
-			});
-			return;
+		} else {
+			next(err);
 		}
-
-		next(err);
 	});
 }
 
