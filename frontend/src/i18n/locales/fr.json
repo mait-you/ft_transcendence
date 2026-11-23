@@ -243,6 +243,8 @@
 		"errorTitle": "Profil non mis à jour",
 		"events": "Événements",
 		"friends": "Amis",
+		"imageRemoveSuccess": "Image supprimée.",
+		"imageUploadSuccess": "Image enregistrée.",
 		"location": "Localisation",
 		"locationMax": "La localisation doit comporter moins de {{max}} caractères",
 		"memberSince": "Membre depuis",
