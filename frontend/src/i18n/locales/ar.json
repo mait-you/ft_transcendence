@@ -4,48 +4,6 @@
 		"description": "أدر المستخدمين والفعاليات ونشاط المنصة من مكان واحد.",
 		"title": "إدارة منصتك"
 	},
-	"SystemStatus": {
-		"operations": "التشغيل",
-		"title": "حالة النظام",
-		"description": "حالة الخدمات وأداؤها حسب آخر فحص.",
-		"checking": "جارٍ الفحص...",
-		"statusUnavailable": "حالة النظام غير متاحة",
-		"healthy": "جميع الأنظمة تعمل بشكل طبيعي",
-		"degraded": "تراجع في أداء النظام",
-		"unhealthy": "عطل في النظام",
-		"lastChecked": "آخر فحص",
-		"notAvailable": "غير متاح",
-		"refresh": "تحديث",
-		"refreshing": "جارٍ التحديث...",
-		"monitoredServices": "الخدمات الخاضعة للمراقبة",
-		"loadingServices": "جارٍ فحص حالة الخدمات...",
-		"errors": {
-			"title": "تعذّر فحص حالة النظام",
-			"adminRequired": "هذا الإجراء يتطلب صلاحيات المشرف.",
-			"signInAgain": "يرجى إعادة تسجيل الدخول.",
-			"fetchFailed": "تعذّر تحميل حالة النظام."
-		},
-		"services": {
-			"backend": "الواجهة الخلفية (API)",
-			"frontend": "الواجهة الأمامية",
-			"postgresql": "PostgreSQL",
-			"redis": "Redis"
-		},
-		"card": {
-			"operational": "يعمل",
-			"unavailable": "غير متاح",
-			"uptime": "نسبة التشغيل (30 يومًا)",
-			"responseTime": "زمن الاستجابة",
-			"notMeasured": "غير مقاس",
-			"historyUnavailable": "سجل التشغيل اليومي غير متاح بعد."
-		},
-		"resources": {
-			"title": "موارد التشغيل",
-			"grafana": "فتح لوحة مراقبة Grafana",
-			"prometheus": "عرض مؤشرات Prometheus",
-			"notConfigured": "الرابط غير مضبوط"
-		}
-	},
 	"Alert": {
 		"dismissAlert": "إغلاق التنبيه"
 	},
@@ -225,14 +183,12 @@
 	"Profile": {
 		"about": "حول",
 		"accountInfo": "معلومات الحساب",
-		"badge": "ملفي الشخصي",
 		"bio": "نبذة",
 		"bioMax": "يجب ألا تتجاوز النبذة {{max}} حرفًا",
 		"cancelImageEdit": "إلغاء تعديل الصورة",
 		"chooseAvatar": "اختيار الصورة الرمزية",
 		"chooseBanner": "اختيار صورة الغلاف",
 		"community": "المجتمع",
-		"description": "اعرض معلوماتك الشخصية وإعدادات حسابك وتفضيلاتك وقم بتحديثها.",
 		"displayName": "الاسم المعروض",
 		"displayNameMax": "يجب ألا يتجاوز الاسم المعروض {{max}} حرفًا",
 		"displayNameRequired": "لا يمكن أن يكون الاسم المعروض فارغاً",
@@ -254,8 +210,7 @@
 		"removeAvatar": "إزالة الصورة الرمزية",
 		"removeBanner": "إزالة صورة الغلاف",
 		"saveImage": "حفظ الصورة",
-		"tickets": "التذاكر",
-		"title": "إدارة ملفك الشخصي"
+		"tickets": "التذاكر"
 	},
 	"ProfileMenu": {
 		"createEvent": "إنشاء فعالية",
@@ -301,6 +256,7 @@
 		"clearSearch": "مسح البحث"
 	},
 	"Sidebar": {
+		"adminMenu": "قائمة الإدارة",
 		"backToEventra": "العودة إلى إيفنترا",
 		"collapse": "طي الشريط الجانبي",
 		"createEvent": "إنشاء فعالية",
@@ -310,9 +266,47 @@
 		"myTickets": "تذاكري",
 		"organizerMenu": "قائمة المنظم",
 		"overview": "نظرة عامة",
-		"workspace": "مساحة العمل",
 		"systemStatus": "حالة النظام",
-		"adminMenu": "قائمة الإدارة"
+		"workspace": "مساحة العمل"
+	},
+	"SystemStatus": {
+		"card": {
+			"historyUnavailable": "سجل التشغيل اليومي غير متاح بعد.",
+			"notMeasured": "غير مقاس",
+			"operational": "يعمل",
+			"responseTime": "زمن الاستجابة",
+			"unavailable": "غير متاح",
+			"uptime": "نسبة التشغيل (30 يومًا)"
+		},
+		"checking": "جارٍ الفحص...",
+		"degraded": "تراجع في أداء النظام",
+		"description": "حالة الخدمات وأداؤها حسب آخر فحص.",
+		"errors": {
+			"title": "تعذّر فحص حالة النظام"
+		},
+		"healthy": "جميع الأنظمة تعمل بشكل طبيعي",
+		"lastChecked": "آخر فحص",
+		"loadingServices": "جارٍ فحص حالة الخدمات...",
+		"monitoredServices": "الخدمات الخاضعة للمراقبة",
+		"notAvailable": "غير متاح",
+		"operations": "التشغيل",
+		"refresh": "تحديث",
+		"refreshing": "جارٍ التحديث...",
+		"resources": {
+			"grafana": "فتح لوحة مراقبة Grafana",
+			"notConfigured": "الرابط غير مضبوط",
+			"prometheus": "عرض مؤشرات Prometheus",
+			"title": "موارد التشغيل"
+		},
+		"services": {
+			"backend": "الواجهة الخلفية (API)",
+			"frontend": "الواجهة الأمامية",
+			"postgresql": "PostgreSQL",
+			"redis": "Redis"
+		},
+		"statusUnavailable": "حالة النظام غير متاحة",
+		"title": "حالة النظام",
+		"unhealthy": "عطل في النظام"
 	},
 	"Tabs": {
 		"options": "خيارات"

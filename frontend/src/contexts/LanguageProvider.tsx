@@ -33,6 +33,10 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
 	updateDocumentLanguage(language);
 
 	useEffect(() => {
+		void i18n.changeLanguage(language);
+	}, [language]);
+
+	useEffect(() => {
 		if (user?.user_lang) {
 			updateDocumentLanguage(user.user_lang);
 			setStoredLanguage(user.user_lang);
@@ -42,7 +46,6 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
 	const setLanguage = (lang: Language) => {
 		updateDocumentLanguage(lang);
 		setStoredLanguage(lang);
-		void i18n.changeLanguage(lang);
 	};
 
 	return (
