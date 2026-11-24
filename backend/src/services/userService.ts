@@ -1,6 +1,15 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "../config/prisma.js";
-import type { User, PublicUser, MeUser } from "../types/user.types.js";
+import type {
+	User,
+	PublicUser,
+	MeUser,
+	UpdatedProfile,
+	UpdatedPreferences,
+	UpdatedAvatar,
+	UpdatedBanner,
+} from "../types/user.types.js";
+import { AppError } from "../utils/errors.js";
 import { prepareImage, removeImage, saveImage } from "../utils/image.js";
 import type { UpdateMeInput, UpdatePreferencesInput } from "../validations/userValidation.js";
 
@@ -39,7 +48,7 @@ async function fetchAllUsers(): Promise<PublicUser[]> {
 	return users;
 }
 
-async function fetchUserById(id: string): Promise<PublicUser | null> {
+async function fetchUserById(id: string): Promise<PublicUser> {
 	const user = await prisma.users.findFirst({
 		where: {
 			id,
@@ -47,14 +56,20 @@ async function fetchUserById(id: string): Promise<PublicUser | null> {
 		},
 		select: PUBLIC_USER_SELECT,
 	});
+	if (!user) {
+		throw new AppError(404, "User not found");
+	}
 	return user;
 }
 
-async function fetchMeById(id: string): Promise<MeUser | null> {
+async function fetchMeById(id: string): Promise<MeUser> {
 	const userMe = await prisma.users.findUnique({
 		where: { id },
 		select: ME_USER_SELECT,
 	});
+	if (!userMe) {
+		throw new AppError(404, "User not found");
+	}
 	return userMe;
 }
 
@@ -72,52 +87,60 @@ async function checkUserById(
 	return user;
 }
 
-async function updateMe(id: string, data: UpdateMeInput): Promise<MeUser | null> {
+async function updateMe(id: string, data: UpdateMeInput): Promise<UpdatedProfile> {
 	try {
-		const user = await prisma.users.update({
+		return await prisma.users.update({
 			where: { id },
 			data: {
 				display_name: data.displayName,
 				bio: data.bio,
 				location: data.location,
 			},
-			select: ME_USER_SELECT,
+			select: {
+				...(data.displayName !== undefined && { display_name: true }),
+				...(data.bio !== undefined && { bio: true }),
+				...(data.location !== undefined && { location: true }),
+			},
 		});
-		return user;
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			return null;
+			throw new AppError(404, "User not found");
 		}
 		throw err;
 	}
 }
 
-async function updatePreferences(id: string, data: UpdatePreferencesInput): Promise<MeUser | null> {
+async function updatePreferences(
+	id: string,
+	data: UpdatePreferencesInput,
+): Promise<UpdatedPreferences> {
 	try {
-		const user = await prisma.users.update({
+		return await prisma.users.update({
 			where: { id },
 			data: {
 				user_lang: data.userLang,
 				user_theme: data.userTheme,
 			},
-			select: ME_USER_SELECT,
+			select: {
+				...(data.userLang !== undefined && { user_lang: true }),
+				...(data.userTheme !== undefined && { user_theme: true }),
+			},
 		});
-		return user;
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			return null;
+			throw new AppError(404, "User not found");
 		}
 		throw err;
 	}
 }
 
-async function updateUserAvatar(id: string, fileBuffer: Buffer): Promise<MeUser | null> {
+async function updateUserAvatar(id: string, fileBuffer: Buffer): Promise<UpdatedAvatar> {
 	const existingUser = await prisma.users.findUnique({
 		where: { id },
 		select: { avatar_url: true },
 	});
 	if (!existingUser) {
-		return null;
+		throw new AppError(404, "User not found");
 	}
 
 	const processedBuffer = await prepareImage(fileBuffer, "avatar");
@@ -129,26 +152,26 @@ async function updateUserAvatar(id: string, fileBuffer: Buffer): Promise<MeUser 
 			data: {
 				avatar_url: avatarUrl,
 			},
-			select: ME_USER_SELECT,
+			select: { avatar_url: true },
 		});
 		await removeImage(existingUser.avatar_url, "avatar");
 		return user;
 	} catch (err: unknown) {
 		await removeImage(avatarUrl, "avatar");
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			return null;
+			throw new AppError(404, "User not found");
 		}
 		throw err;
 	}
 }
 
-async function removeUserAvatar(id: string): Promise<MeUser | null> {
+async function removeUserAvatar(id: string): Promise<UpdatedAvatar> {
 	const existingUser = await prisma.users.findUnique({
 		where: { id },
 		select: { avatar_url: true },
 	});
 	if (!existingUser) {
-		return null;
+		throw new AppError(404, "User not found");
 	}
 
 	try {
@@ -157,25 +180,25 @@ async function removeUserAvatar(id: string): Promise<MeUser | null> {
 			data: {
 				avatar_url: null,
 			},
-			select: ME_USER_SELECT,
+			select: { avatar_url: true },
 		});
 		await removeImage(existingUser.avatar_url, "avatar");
 		return user;
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			return null;
+			throw new AppError(404, "User not found");
 		}
 		throw err;
 	}
 }
 
-async function updateUserBanner(id: string, fileBuffer: Buffer): Promise<MeUser | null> {
+async function updateUserBanner(id: string, fileBuffer: Buffer): Promise<UpdatedBanner> {
 	const existingUser = await prisma.users.findUnique({
 		where: { id },
 		select: { banner_url: true },
 	});
 	if (!existingUser) {
-		return null;
+		throw new AppError(404, "User not found");
 	}
 
 	const processedBuffer = await prepareImage(fileBuffer, "banner");
@@ -187,26 +210,26 @@ async function updateUserBanner(id: string, fileBuffer: Buffer): Promise<MeUser 
 			data: {
 				banner_url: bannerUrl,
 			},
-			select: ME_USER_SELECT,
+			select: { banner_url: true },
 		});
 		await removeImage(existingUser.banner_url, "banner");
 		return user;
 	} catch (err: unknown) {
 		await removeImage(bannerUrl, "banner");
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			return null;
+			throw new AppError(404, "User not found");
 		}
 		throw err;
 	}
 }
 
-async function removeUserBanner(id: string): Promise<MeUser | null> {
+async function removeUserBanner(id: string): Promise<UpdatedBanner> {
 	const existingUser = await prisma.users.findUnique({
 		where: { id },
 		select: { banner_url: true },
 	});
 	if (!existingUser) {
-		return null;
+		throw new AppError(404, "User not found");
 	}
 
 	try {
@@ -215,13 +238,13 @@ async function removeUserBanner(id: string): Promise<MeUser | null> {
 			data: {
 				banner_url: null,
 			},
-			select: ME_USER_SELECT,
+			select: { banner_url: true },
 		});
 		await removeImage(existingUser.banner_url, "banner");
 		return user;
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			return null;
+			throw new AppError(404, "User not found");
 		}
 		throw err;
 	}

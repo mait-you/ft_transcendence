@@ -14,15 +14,23 @@ import { updateMeSchema, updatePreferencesSchema } from "../validations/userVali
 import { AppError } from "../utils/errors.js";
 import type { Request, Response } from "express";
 
-async function getUsers(req: Request, res: Response): Promise<void> {
+function handleError(res: Response, err: unknown): Response {
+	if (err instanceof AppError) {
+		console.error(err.message);
+		return res.status(err.statusCode).json({ status: "error", message: err.message });
+	}
+	if (err instanceof Error) {
+		console.error(err.message);
+	}
+	return res.status(500).json({ status: "error", message: "internal server error" });
+}
+
+async function getUsers(req: Request, res: Response): Promise<void | Response> {
 	try {
 		const users = await fetchAllUsers();
 		res.status(200).json({ status: "success", data: users });
 	} catch (err: unknown) {
-		if (err instanceof Error) {
-			console.error(err.message);
-		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		return handleError(res, err);
 	}
 }
 
@@ -33,33 +41,18 @@ async function getUser(req: Request, res: Response): Promise<void | Response> {
 			return res.status(400).json({ status: "error", message: "Invalid user id" });
 		}
 		const user = await fetchUserById(parsed.data);
-		if (!user) {
-			return res.status(404).json({ status: "error", message: "user not found" });
-		}
 		res.status(200).json({ status: "success", data: user });
 	} catch (err: unknown) {
-		if (err instanceof Error) {
-			console.error(err.message);
-		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		return handleError(res, err);
 	}
 }
 
 async function getMe(req: Request, res: Response): Promise<void | Response> {
 	try {
-		if (!req.user) {
-			return res.status(401).json({ status: "error", message: "Unauthorized" });
-		}
-		const user = await fetchMeById(req.user.id);
-		if (!user) {
-			return res.status(404).json({ status: "error", message: "user not found" });
-		}
+		const user = await fetchMeById(req.user!.id);
 		res.status(200).json({ status: "success", data: user });
 	} catch (err: unknown) {
-		if (err instanceof Error) {
-			console.error(err.message);
-		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		return handleError(res, err);
 	}
 }
 
@@ -73,15 +66,9 @@ async function putMe(req: Request, res: Response): Promise<void | Response> {
 			});
 		}
 		const user = await updateMe(req.user!.id, parsed.data);
-		if (!user) {
-			return res.status(404).json({ status: "error", message: "user not found" });
-		}
 		res.status(200).json({ status: "success", data: user });
 	} catch (err: unknown) {
-		if (err instanceof Error) {
-			console.error(err.message);
-		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		return handleError(res, err);
 	}
 }
 
@@ -95,83 +82,45 @@ async function putPreferences(req: Request, res: Response): Promise<void | Respo
 			});
 		}
 		const user = await updatePreferences(req.user!.id, parsed.data);
-		if (!user) {
-			return res.status(404).json({ status: "error", message: "user not found" });
-		}
 		res.status(200).json({ status: "success", data: user });
 	} catch (err: unknown) {
-		if (err instanceof Error) {
-			console.error(err.message);
-		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		return handleError(res, err);
 	}
 }
 
 async function putAvatar(req: Request, res: Response): Promise<void | Response> {
 	try {
 		const user = await updateUserAvatar(req.user!.id, req.file!.buffer);
-		if (!user) {
-			return res.status(404).json({ status: "error", message: "user not found" });
-		}
 		res.status(200).json({ status: "success", data: user });
 	} catch (err: unknown) {
-		if (err instanceof AppError) {
-			console.error(err.message);
-			return res.status(err.statusCode).json({ status: "error", message: err.message });
-		}
-		if (err instanceof Error) {
-			console.error(err.message);
-		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		return handleError(res, err);
 	}
 }
 
 async function deleteAvatar(req: Request, res: Response): Promise<void | Response> {
 	try {
 		const user = await removeUserAvatar(req.user!.id);
-		if (!user) {
-			return res.status(404).json({ status: "error", message: "user not found" });
-		}
 		res.status(200).json({ status: "success", data: user });
 	} catch (err: unknown) {
-		if (err instanceof Error) {
-			console.error(err.message);
-		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		return handleError(res, err);
 	}
 }
 
 async function putBanner(req: Request, res: Response): Promise<void | Response> {
 	try {
 		const user = await updateUserBanner(req.user!.id, req.file!.buffer);
-		if (!user) {
-			return res.status(404).json({ status: "error", message: "user not found" });
-		}
 		res.status(200).json({ status: "success", data: user });
 	} catch (err: unknown) {
-		if (err instanceof AppError) {
-			console.error(err.message);
-			return res.status(err.statusCode).json({ status: "error", message: err.message });
-		}
-		if (err instanceof Error) {
-			console.error(err.message);
-		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		return handleError(res, err);
 	}
 }
 
 async function deleteBanner(req: Request, res: Response): Promise<void | Response> {
 	try {
 		const user = await removeUserBanner(req.user!.id);
-		if (!user) {
-			return res.status(404).json({ status: "error", message: "user not found" });
-		}
 		res.status(200).json({ status: "success", data: user });
 	} catch (err: unknown) {
-		if (err instanceof Error) {
-			console.error(err.message);
-		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		return handleError(res, err);
 	}
 }
 

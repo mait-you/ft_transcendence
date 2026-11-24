@@ -11,7 +11,7 @@ import {
 	updateMyPreferences,
 	updateMyProfile,
 } from "@/services/userService";
-import type { ApiErrorResponse, MeUser, PreferencesInput } from "@/types";
+import type { ApiErrorResponse, PreferencesInput, UpdatedUserFields } from "@/types";
 import type { ProfileInput } from "@/validations/userValidation";
 
 export const useProfile = () => {
@@ -21,7 +21,7 @@ export const useProfile = () => {
 
 	const clearError = () => setError(null);
 
-	const runUpdate = async (request: () => Promise<MeUser>) => {
+	const runUpdate = async (request: () => Promise<UpdatedUserFields>) => {
 		setIsSaving(true);
 		clearError();
 
