@@ -197,11 +197,11 @@ export const MyEvents = () => {
 							variant="danger-soft"
 							size="sm"
 							isIconOnly
-							aria-label={t("MyEvents.actionDeleteEvent")}
+							aria-label={`${t("MyEvents.actionDeleteEvent")}: ${event.title}`}
 							isDisabled={isDeleting}
 							onClick={() => setEventToDelete(event)}
 						>
-							<LuTrash2 className="size-4" />
+							<LuTrash2 className="size-4" aria-hidden="true" />
 						</Button>
 					</div>
 				);
@@ -242,11 +242,11 @@ export const MyEvents = () => {
 							variant="danger-soft"
 							size="sm"
 							isIconOnly
-							aria-label={t("MyEvents.actionDeleteEvent")}
+							aria-label={`${t("MyEvents.actionDeleteEvent")}: ${event.title}`}
 							isDisabled={isDeleting}
 							onClick={() => setEventToDelete(event)}
 						>
-							<LuTrash2 className="size-4" />
+							<LuTrash2 className="size-4" aria-hidden="true" />
 						</Button>
 					</div>
 				);
@@ -298,11 +298,11 @@ export const MyEvents = () => {
 							variant="danger-soft"
 							size="sm"
 							isIconOnly
-							aria-label={t("MyEvents.actionDeleteEvent")}
+							aria-label={`${t("MyEvents.actionDeleteEvent")}: ${event.title}`}
 							isDisabled={isDeleting}
 							onClick={() => setEventToDelete(event)}
 						>
-							<LuTrash2 className="size-4" />
+							<LuTrash2 className="size-4" aria-hidden="true" />
 						</Button>
 					</div>
 				);
@@ -369,7 +369,7 @@ export const MyEvents = () => {
 					size="md"
 					onClick={() => navigate(ROUTES.DASHBOARD_CREATE_EVENT)}
 				>
-					<LuPlus className="size-4" />
+					<LuPlus className="size-4" aria-hidden="true" />
 					{t("MyEvents.createButton")}
 				</Button>
 			</div>
@@ -406,7 +406,7 @@ export const MyEvents = () => {
 									? t("MyEvents.sortNewest")
 									: t("MyEvents.sortDate")}
 							</span>
-							<LuChevronDown className="size-4 text-tertiary" />
+							<LuChevronDown className="size-4 text-tertiary" aria-hidden="true" />
 						</Button>
 
 						<Dropdown.Popover className="min-w-44 rounded-xl border-thin border-default bg-surface-overlay p-1 shadow-raised">
@@ -598,11 +598,15 @@ export const MyEvents = () => {
 				<Modal.Backdrop variant="opaque">
 					<Modal.Container size="sm" placement="center">
 						<Modal.Dialog
+							role="alertdialog"
+							aria-labelledby="delete-dialog-title"
+							aria-describedby="delete-dialog-description"
 							className="rounded-xl border-thin
 					border-default bg-surface-overlay p-6 shadow-raised"
 						>
 							<Modal.Header>
 								<h3
+									id="delete-dialog-title"
 									className="font-display text-lg font-bold
 							text-default"
 								>
@@ -612,6 +616,7 @@ export const MyEvents = () => {
 
 							<Modal.Body className="py-4">
 								<p
+									id="delete-dialog-description"
 									className="text-sm text-secondary
 							leading-relaxed"
 								>
