@@ -3,6 +3,7 @@ import { LuPlus, LuChevronDown, LuTrash2 } from "react-icons/lu";
 import { Dropdown, Table, Modal } from "@heroui/react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { ROUTES } from "@/constants";
 import {
 	deleteEvent,
@@ -13,6 +14,8 @@ import {
 } from "@/services/eventService";
 import type { OrganizerEvent, EventStatus } from "@/types";
 import axios from "axios";
+import { formatDate } from "@/utils/formatDate";
+import { useLanguage } from "@/hooks/language/useLanguage";
 
 type colorType = "default" | "primary" | "success" | "warning" | "danger";
 type ResultTypes = "results" | "loading" | "error" | "empty";
@@ -29,23 +32,8 @@ const statusMap: Record<EventStatus, colorType> = {
 	draft: "default",
 };
 
-const formatDate = (dateStr: string) => {
-	if (!dateStr) return "—";
-	const date = new Date(dateStr);
-	if (isNaN(date.getTime())) return dateStr;
-	return new Intl.DateTimeFormat("en-US", {
-		month: "short",
-		day: "numeric",
-		year: "numeric",
-	}).format(date);
-};
-
-const formatTickets = (remaining: number | null, capacity: number | null) => {
-	if (capacity === null || capacity === undefined) return "Unlimited";
-	return `${remaining ?? 0} / ${capacity}`;
-};
-
 export const MyEvents = () => {
+	const { t } = useTranslation();
 	const limit = 4;
 	const [searchQuery, setSearchQuery] = useState("");
 	const [events, setEvents] = useState<OrganizerEvent[]>([]);
@@ -58,6 +46,7 @@ export const MyEvents = () => {
 	const [eventToDelete, setEventToDelete] = useState<OrganizerEvent | null>(null);
 	const [isDeleting, setIsDeleting] = useState(false);
 	const navigate = useNavigate();
+	const { language } = useLanguage();
 
 	useEffect(() => {
 		const loadEvents = async () => {
@@ -91,7 +80,7 @@ export const MyEvents = () => {
 			if (axios.isAxiosError(err)) {
 				setActionError(err.response?.data.message);
 			} else {
-				setActionError("Failed to submit event");
+				setActionError(t("MyEvents.errorSubmit"));
 			}
 		} finally {
 			setLoading(null);
@@ -112,9 +101,9 @@ export const MyEvents = () => {
 			);
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data.message);
+				setActionError(err.response?.data.message || t("MyEvents.errorPublish"));
 			} else {
-				setActionError("Failed to publish event");
+				setActionError(t("MyEvents.errorPublish"));
 			}
 		} finally {
 			setLoading(null);
@@ -135,9 +124,9 @@ export const MyEvents = () => {
 			);
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data.message);
+				setActionError(err.response?.data?.message);
 			} else {
-				setActionError("Failed to unpublish event");
+				setActionError(t("MyEvents.errorUnpublish"));
 			}
 		} finally {
 			setLoading(null);
@@ -155,10 +144,29 @@ export const MyEvents = () => {
 			if (axios.isAxiosError(err)) {
 				setActionError(err.response?.data?.message);
 			} else {
-				setActionError("Failed to delete event");
+				setActionError(t("MyEvents.errorDelete"));
 			}
 		} finally {
 			setIsDeleting(false);
+		}
+	};
+
+	const getStatusLabel = (status: EventStatus) => {
+		switch (status) {
+			case "draft":
+				return t("MyEvents.statusDraft");
+			case "pending":
+				return t("MyEvents.statusPending");
+			case "approved":
+				return t("MyEvents.statusApproved");
+			case "published":
+				return t("MyEvents.statusPublished");
+			case "rejected":
+				return t("MyEvents.statusRejected");
+			case "suspended":
+				return t("MyEvents.statusSuspended");
+			case "completed":
+				return t("MyEvents.statusCompleted");
 		}
 	};
 
@@ -172,7 +180,7 @@ export const MyEvents = () => {
 							size="sm"
 							onClick={() => navigate(`/dashboard/events/${event.id}/edit`)}
 						>
-							Edit
+							{t("MyEvents.actionEdit")}
 						</Button>
 						<Button
 							variant="primary"
@@ -181,13 +189,15 @@ export const MyEvents = () => {
 							isDisabled={loading !== null}
 							onClick={() => handleSubmit(event.id)}
 						>
-							{loading === event.id ? "Submitting..." : "Submit"}
+							{loading === event.id
+								? t("MyEvents.actionSubmitting")
+								: t("MyEvents.actionSubmit")}
 						</Button>
 						<Button
 							variant="danger-soft"
 							size="sm"
 							isIconOnly
-							aria-label="Delete event"
+							aria-label={t("MyEvents.actionDeleteEvent")}
 							isDisabled={isDeleting}
 							onClick={() => setEventToDelete(event)}
 						>
@@ -203,7 +213,7 @@ export const MyEvents = () => {
 							size="sm"
 							onClick={() => navigate(`/events/${event.id}`)}
 						>
-							View
+							{t("MyEvents.actionView")}
 						</Button>
 					</div>
 				);
@@ -215,7 +225,7 @@ export const MyEvents = () => {
 							size="sm"
 							onClick={() => navigate(`/dashboard/events/${event.id}/edit`)}
 						>
-							Edit
+							{t("MyEvents.actionEdit")}
 						</Button>
 						<Button
 							variant="primary"
@@ -224,13 +234,15 @@ export const MyEvents = () => {
 							isDisabled={loading !== null}
 							onClick={() => handlePublish(event.id)}
 						>
-							{loading === event.id ? "Publishing..." : "Publish"}
+							{loading === event.id
+								? t("MyEvents.actionPublishing")
+								: t("MyEvents.actionPublish")}
 						</Button>
 						<Button
 							variant="danger-soft"
 							size="sm"
 							isIconOnly
-							aria-label="Delete event"
+							aria-label={t("MyEvents.actionDeleteEvent")}
 							isDisabled={isDeleting}
 							onClick={() => setEventToDelete(event)}
 						>
@@ -246,7 +258,7 @@ export const MyEvents = () => {
 							size="sm"
 							onClick={() => navigate(`/events/${event.id}`)}
 						>
-							View
+							{t("MyEvents.actionView")}
 						</Button>
 						<Button
 							variant="primary"
@@ -255,7 +267,9 @@ export const MyEvents = () => {
 							isDisabled={loading !== null}
 							onClick={() => handleUnpublish(event.id)}
 						>
-							{loading === event.id ? "Unpublishing..." : "Unpublish"}
+							{loading === event.id
+								? t("MyEvents.actionUnpublishing")
+								: t("MyEvents.actionUnpublish")}
 						</Button>
 					</div>
 				);
@@ -267,7 +281,7 @@ export const MyEvents = () => {
 							size="sm"
 							onClick={() => navigate(`/dashboard/events/${event.id}/edit`)}
 						>
-							Edit
+							{t("MyEvents.actionEdit")}
 						</Button>
 						<Button
 							variant="primary"
@@ -276,13 +290,15 @@ export const MyEvents = () => {
 							isDisabled={loading !== null}
 							onClick={() => handleSubmit(event.id)}
 						>
-							{loading === event.id ? "Submitting..." : "Submit"}
+							{loading === event.id
+								? t("MyEvents.actionSubmitting")
+								: t("MyEvents.actionSubmit")}
 						</Button>
 						<Button
 							variant="danger-soft"
 							size="sm"
 							isIconOnly
-							aria-label="Delete event"
+							aria-label={t("MyEvents.actionDeleteEvent")}
 							isDisabled={isDeleting}
 							onClick={() => setEventToDelete(event)}
 						>
@@ -298,7 +314,7 @@ export const MyEvents = () => {
 							size="sm"
 							onClick={() => navigate(`/events/${event.id}`)}
 						>
-							View
+							{t("MyEvents.actionView")}
 						</Button>
 					</div>
 				);
@@ -319,20 +335,34 @@ export const MyEvents = () => {
 	});
 	const paginatedEvents = sortedEvents.slice((currentPage - 1) * limit, currentPage * limit);
 	const totalPages = Math.ceil(filteredEvents.length / limit);
+	const statusTabs = [
+		{ id: "all", label: t("MyEvents.tabAll") },
+		{ id: "draft", label: t("MyEvents.tabDraft") },
+		{ id: "pending", label: t("MyEvents.tabPending") },
+		{ id: "approved", label: t("MyEvents.tabApproved") },
+		{ id: "published", label: t("MyEvents.tabPublished") },
+		{ id: "rejected", label: t("MyEvents.tabRejected") },
+		{ id: "suspended", label: t("MyEvents.tabSuspended") },
+		{ id: "completed", label: t("MyEvents.tabCompleted") },
+	];
+
+	const formatTickets = (remaining: number | null, capacity: number | null) => {
+		if (capacity === null || capacity === undefined) return t("MyEvents.tableUnlimited");
+		return `${remaining ?? 0} / ${capacity}`;
+	};
+
 	return (
 		<>
 			{/* 1- header */}
 			<div className="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-7 mb-10">
 				<div>
 					<span className="text-xs font-medium text-primary uppercase tracking-wider">
-						Organizer workspace
+						{t("MyEvents.workspaceBadge")}
 					</span>
 					<h1 className="font-display my-2 text-xl font-bold tracking-tight text-default md:text-3xl lg:text-4xl">
-						My Events
+						{t("MyEvents.title")}
 					</h1>
-					<p className="text-tertiary">
-						Create, review, and manage every stage of your events.
-					</p>
+					<p className="text-tertiary">{t("MyEvents.subtitle")}</p>
 				</div>
 				<Button
 					variant="primary"
@@ -340,15 +370,15 @@ export const MyEvents = () => {
 					onClick={() => navigate(ROUTES.DASHBOARD_CREATE_EVENT)}
 				>
 					<LuPlus className="size-4" />
-					Create Event
+					{t("MyEvents.createButton")}
 				</Button>
 			</div>
 
 			<div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 md:gap-6 rounded-xl border-thin border-default bg-surface-raised p-4 shadow-sm">
 				{/* Search Input */}
 				<SearchField
-					aria-label="Search events"
-					placeholder="Search events by title"
+					aria-label={t("MyEvents.searchAria")}
+					placeholder={t("MyEvents.searchPlaceholder")}
 					value={searchQuery}
 					onChange={(value) => {
 						setSearchQuery(value);
@@ -362,24 +392,26 @@ export const MyEvents = () => {
 				{/* Sort Dropdown */}
 				<div className="flex items-center gap-2">
 					<span className="text-xs font-medium text-tertiary hidden sm:inline-block whitespace-nowrap">
-						Sort by:
+						{t("MyEvents.sortBy")}
 					</span>
 					<Dropdown>
 						<Button
-							aria-label="Sort"
+							aria-label={t("MyEvents.sortAria")}
 							variant="secondary"
 							size="lg"
 							className="inline-flex items-center justify-between gap-2 text-sm font-medium"
 						>
 							<span>
-								{sortBy === "newest" ? "Recently Created" : "Upcoming Events"}
+								{sortBy === "newest"
+									? t("MyEvents.sortNewest")
+									: t("MyEvents.sortDate")}
 							</span>
 							<LuChevronDown className="size-4 text-tertiary" />
 						</Button>
 
 						<Dropdown.Popover className="min-w-44 rounded-xl border-thin border-default bg-surface-overlay p-1 shadow-raised">
 							<Dropdown.Menu
-								aria-label="Sort options"
+								aria-label={t("MyEvents.sortMenuAria")}
 								className="flex flex-col gap-0.5"
 								onAction={(key) => {
 									setSortBy(key as SortOption);
@@ -391,14 +423,14 @@ export const MyEvents = () => {
 									className="cursor-pointer rounded-lg px-3 py-2 text-sm text-default hover:bg-surface-hovered
                             focus:bg-surface-hovered transition-colors"
 								>
-									Recently Created
+									{t("MyEvents.sortNewest")}
 								</Dropdown.Item>
 								<Dropdown.Item
 									id="date"
 									className="cursor-pointer rounded-lg px-3 py-2 text-sm text-default hover:bg-surface-hovered
                             focus:bg-surface-hovered transition-colors"
 								>
-									Upcoming Events
+									{t("MyEvents.sortDate")}
 								</Dropdown.Item>
 							</Dropdown.Menu>
 						</Dropdown.Popover>
@@ -409,7 +441,7 @@ export const MyEvents = () => {
 			{actionError && (
 				<Alert
 					variant="danger"
-					title="Action Failed"
+					title={t("MyEvents.errorActionFailed")}
 					onClose={() => setActionError(null)}
 					className="mb-6"
 				>
@@ -418,16 +450,7 @@ export const MyEvents = () => {
 			)}
 			{/* Tabs */}
 			<Tabs
-				items={[
-					{ id: "all", label: "All" },
-					{ id: "draft", label: "Draft" },
-					{ id: "pending", label: "Pending" },
-					{ id: "approved", label: "Approved" },
-					{ id: "published", label: "Published" },
-					{ id: "rejected", label: "Rejected" },
-					{ id: "suspended", label: "Suspended" },
-					{ id: "completed", label: "Completed" },
-				]}
+				items={statusTabs}
 				selectedKey={activeTab}
 				onSelectionChange={(key) => {
 					setActiveTab(String(key));
@@ -444,30 +467,37 @@ export const MyEvents = () => {
 					loading={resultsStatus === "loading"}
 					error={
 						resultsStatus === "error"
-							? { message: "Failed to load events list." }
+							? { message: t("MyEvents.errorLoadFailed") }
 							: null
 					}
 					isEmpty={
 						resultsStatus === "empty" ||
 						(resultsStatus === "results" && filteredEvents.length === 0)
 					}
-					emptyMessage="No events match your current filter criteria."
+					emptyMessage={t("MyEvents.emptyMessage")}
 					layout="list"
 					skeletonCount={4}
 					skeletonClassName="h-17 min-w-full bg-surface-raised"
 				>
 					<Table className="">
 						<Table.ScrollContainer>
-							<Table.Content aria-label="My Events table">
+							<Table.Content aria-label={t("MyEvents.tableAria")}>
 								<Table.Header className="bg-surface-raised">
-									<Table.Column isRowHeader>Event</Table.Column>
-									<Table.Column>Status</Table.Column>
-									<Table.Column>Date</Table.Column>
-									<Table.Column>Tickets</Table.Column>
-									<Table.Column>Actions</Table.Column>
+									<Table.Column isRowHeader>
+										{t("MyEvents.tableEvent")}
+									</Table.Column>
+									<Table.Column>{t("MyEvents.tableStatus")}</Table.Column>
+									<Table.Column>{t("MyEvents.tableDate")}</Table.Column>
+									<Table.Column>{t("MyEvents.tableTickets")}</Table.Column>
+									<Table.Column>{t("MyEvents.tableActions")}</Table.Column>
 								</Table.Header>
 								<Table.Body>
 									{paginatedEvents.map((eventInfo) => {
+										const startDate = formatDate(
+											eventInfo.start_date,
+											language,
+										);
+										const endDate = formatDate(eventInfo.end_date, language);
 										return (
 											<Table.Row key={eventInfo.id}>
 												<Table.Cell className="font-medium">
@@ -475,7 +505,7 @@ export const MyEvents = () => {
 														{eventInfo.cover_image && (
 															<img
 																src={eventInfo.cover_image}
-																alt="cover image"
+																alt={t("MyEvents.coverAlt")}
 																className="size-10 rounded-lg object-cover"
 															/>
 														)}
@@ -501,7 +531,7 @@ export const MyEvents = () => {
 																			eventInfo.rejection_reason
 																		}
 																	>
-																		Reason:{" "}
+																		{t("MyEvents.tableReason")}{" "}
 																		{eventInfo.rejection_reason}
 																	</span>
 																)}
@@ -514,17 +544,18 @@ export const MyEvents = () => {
 														color={statusMap[eventInfo.event_status]}
 														variant="secondary"
 													>
-														{eventInfo.event_status}
+														{getStatusLabel(eventInfo.event_status)}
 													</Chip>
 												</Table.Cell>
 
 												<Table.Cell className="text-secondary whitespace-nowrap">
 													<span className="font-medium text-default text-xs">
-														{formatDate(eventInfo.start_date)}
+														{startDate.day} {startDate.month}{" "}
+														{startDate.year}
 													</span>
-													{" - "}
+													{" — "}
 													<span className="font-medium text-default text-xs">
-														{formatDate(eventInfo.end_date)}
+														{endDate.day} {endDate.month} {endDate.year}
 													</span>
 												</Table.Cell>
 
@@ -575,7 +606,7 @@ export const MyEvents = () => {
 									className="font-display text-lg font-bold
 							text-default"
 								>
-									Delete Event
+									{t("MyEvents.modalDeleteTitle")}
 								</h3>
 							</Modal.Header>
 
@@ -584,14 +615,9 @@ export const MyEvents = () => {
 									className="text-sm text-secondary
 							leading-relaxed"
 								>
-									Are you sure you want to delete{" "}
-									<span
-										className="font-semibold
-								text-default"
-									>
-										"{eventToDelete?.title}"
-									</span>{" "}
-									event? This action is permanent and cannot be undone.
+									{t("MyEvents.modalDeleteMessage", {
+										title: eventToDelete?.title,
+									})}
 								</p>
 							</Modal.Body>
 
@@ -605,7 +631,7 @@ export const MyEvents = () => {
 									isDisabled={isDeleting}
 									onClick={() => setEventToDelete(null)}
 								>
-									Cancel
+									{t("MyEvents.modalCancel")}
 								</Button>
 								<Button
 									variant="danger"
@@ -614,7 +640,9 @@ export const MyEvents = () => {
 									isDisabled={isDeleting}
 									onClick={() => eventToDelete && handleDelete(eventToDelete.id)}
 								>
-									{isDeleting ? "Deleting..." : "Delete"}
+									{isDeleting
+										? t("MyEvents.modalDeleting")
+										: t("MyEvents.modalDelete")}
 								</Button>
 							</Modal.Footer>
 						</Modal.Dialog>
