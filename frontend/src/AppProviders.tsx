@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Toast } from "@heroui/react";
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 import { BrowserRouter } from "react-router-dom";
 import { useMediaQuery } from "usehooks-ts";
@@ -12,9 +13,10 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
 
 	return (
 		<BrowserRouter>
-			<LanguageProvider>
-				<AuthProvider>
+			<AuthProvider>
+				<LanguageProvider>
 					<ThemeProvider>
+						<Toast.Provider placement="bottom end" />
 						<OverlayScrollbarsComponent
 							className="h-dvh"
 							options={{
@@ -24,8 +26,8 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
 							{children}
 						</OverlayScrollbarsComponent>
 					</ThemeProvider>
-				</AuthProvider>
-			</LanguageProvider>
+				</LanguageProvider>
+			</AuthProvider>
 		</BrowserRouter>
 	);
 };

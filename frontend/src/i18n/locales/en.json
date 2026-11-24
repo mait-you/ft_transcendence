@@ -4,48 +4,6 @@
 		"description": "Manage users, events, and platform activity from one place.",
 		"title": "Manage your platform"
 	},
-	"SystemStatus": {
-		"operations": "Operations",
-		"title": "System Status",
-		"description": "Health and performance from the latest service check.",
-		"checking": "Checking...",
-		"statusUnavailable": "Status unavailable",
-		"healthy": "All systems operational",
-		"degraded": "System degraded",
-		"unhealthy": "System unhealthy",
-		"lastChecked": "Last checked",
-		"notAvailable": "Not available",
-		"refresh": "Refresh",
-		"refreshing": "Refreshing...",
-		"monitoredServices": "Monitored services",
-		"loadingServices": "Checking service health...",
-		"errors": {
-			"title": "Unable to check system health",
-			"adminRequired": "Administrator access is required.",
-			"signInAgain": "Please sign in again.",
-			"fetchFailed": "Unable to retrieve system status."
-		},
-		"services": {
-			"backend": "Backend API",
-			"frontend": "Frontend",
-			"postgresql": "PostgreSQL",
-			"redis": "Redis"
-		},
-		"card": {
-			"operational": "Operational",
-			"unavailable": "Unavailable",
-			"uptime": "30-day uptime",
-			"responseTime": "Response time",
-			"notMeasured": "Not measured",
-			"historyUnavailable": "Daily uptime history is not yet available."
-		},
-		"resources": {
-			"title": "Operations resources",
-			"grafana": "Open Grafana monitoring",
-			"prometheus": "View Prometheus metrics",
-			"notConfigured": "Link not configured"
-		}
-	},
 	"Alert": {
 		"dismissAlert": "Dismiss alert"
 	},
@@ -225,27 +183,34 @@
 	"Profile": {
 		"about": "About",
 		"accountInfo": "Account information",
-		"badge": "My Profile",
 		"bio": "Bio",
 		"bioMax": "Bio must be less than {{max}} characters",
+		"cancelImageEdit": "Cancel image edit",
+		"chooseAvatar": "Choose avatar",
+		"chooseBanner": "Choose banner",
 		"community": "Community",
-		"description": "View and update your personal information, account settings, and preferences.",
 		"displayName": "Display name",
 		"displayNameMax": "Display name must be {{max}} characters or fewer",
 		"displayNameRequired": "Display name cannot be empty",
+		"editAvatar": "Edit avatar",
+		"editBanner": "Edit banner",
 		"email": "Email",
 		"errorMessage": "We couldn't save your changes. Please try again.",
 		"errorTitle": "Profile not updated",
 		"events": "Events",
 		"friends": "Friends",
+		"imageRemoveSuccess": "Image removed.",
+		"imageUploadSuccess": "Image saved.",
 		"location": "Location",
 		"locationMax": "Location must be less than {{max}} characters",
 		"memberSince": "Member since",
 		"noBio": "No bio yet.",
 		"noDisplayName": "No display name set.",
 		"noLocation": "No location added.",
-		"tickets": "Tickets",
-		"title": "Manage your profile"
+		"removeAvatar": "Remove avatar",
+		"removeBanner": "Remove banner",
+		"saveImage": "Save image",
+		"tickets": "Tickets"
 	},
 	"ProfileMenu": {
 		"createEvent": "Create event",
@@ -291,6 +256,7 @@
 		"clearSearch": "Clear search"
 	},
 	"Sidebar": {
+		"adminMenu": "Admin menu",
 		"backToEventra": "Back to Eventra",
 		"collapse": "Collapse Sidebar",
 		"createEvent": "Create Event",
@@ -300,9 +266,47 @@
 		"myTickets": "My Tickets",
 		"organizerMenu": "Organizer menu",
 		"overview": "Overview",
-		"workspace": "Workspace",
 		"systemStatus": "System Status",
-		"adminMenu": "Admin menu"
+		"workspace": "Workspace"
+	},
+	"SystemStatus": {
+		"card": {
+			"historyUnavailable": "Daily uptime history is not yet available.",
+			"notMeasured": "Not measured",
+			"operational": "Operational",
+			"responseTime": "Response time",
+			"unavailable": "Unavailable",
+			"uptime": "30-day uptime"
+		},
+		"checking": "Checking...",
+		"degraded": "System degraded",
+		"description": "Health and performance from the latest service check.",
+		"errors": {
+			"title": "Unable to check system health"
+		},
+		"healthy": "All systems operational",
+		"lastChecked": "Last checked",
+		"loadingServices": "Checking service health...",
+		"monitoredServices": "Monitored services",
+		"notAvailable": "Not available",
+		"operations": "Operations",
+		"refresh": "Refresh",
+		"refreshing": "Refreshing...",
+		"resources": {
+			"grafana": "Open Grafana monitoring",
+			"notConfigured": "Link not configured",
+			"prometheus": "View Prometheus metrics",
+			"title": "Operations resources"
+		},
+		"services": {
+			"backend": "Backend API",
+			"frontend": "Frontend",
+			"postgresql": "PostgreSQL",
+			"redis": "Redis"
+		},
+		"statusUnavailable": "Status unavailable",
+		"title": "System Status",
+		"unhealthy": "System unhealthy"
 	},
 	"Tabs": {
 		"options": "Options"

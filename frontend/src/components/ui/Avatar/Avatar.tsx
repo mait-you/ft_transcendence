@@ -32,7 +32,7 @@ export const Avatar = ({
 }: AvatarProps) => {
 	const { t } = useTranslation();
 	const { ref } = useGaze({
-		travel: 10,
+		travel: 15,
 		lookAt: "pointer",
 	});
 	const styles = avatarStyles({ size, variant, radius, outline });

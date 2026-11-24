@@ -3,6 +3,7 @@ node_modules/
 __pycache__/
 venv/
 dist/
+uploads/
 nginx/ssl/*
 .DS_Store
 .vscode

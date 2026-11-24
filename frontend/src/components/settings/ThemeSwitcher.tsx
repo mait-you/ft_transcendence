@@ -2,9 +2,15 @@ import { useTranslation } from "react-i18next";
 import { LuMonitor, LuMoon, LuSun } from "react-icons/lu";
 
 import { Tabs } from "@/components/ui";
+import type { Theme } from "@/contexts/ThemeContext";
 import { useTheme } from "@/hooks";
 
-export const ThemeSwitcher = () => {
+interface ThemeSwitcherProps {
+	isDisabled?: boolean;
+	onChange?: (theme: Theme) => void;
+}
+
+export const ThemeSwitcher = ({ isDisabled, onChange }: ThemeSwitcherProps) => {
 	const { t } = useTranslation();
 	const { theme, setTheme } = useTheme();
 
@@ -34,9 +40,10 @@ export const ThemeSwitcher = () => {
 			items={themes}
 			label={t("ThemeSwitcher.theme")}
 			selectedKey={theme}
+			isDisabled={isDisabled}
 			onSelectionChange={(key) => {
-				if (key === "light" || key === "dark" || key === "system") {
-					setTheme(key);
+				if ((key === "light" || key === "dark" || key === "system") && key !== theme) {
+					(onChange ?? setTheme)(key);
 				}
 			}}
 			className="w-full"

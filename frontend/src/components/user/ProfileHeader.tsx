@@ -1,84 +1,294 @@
-import { Badge, Description } from "@heroui/react";
-import { LuCamera } from "react-icons/lu";
+import { useEffect, useState } from "react";
+import { Badge, Description, Form, Input, toast } from "@heroui/react";
+import { useTranslation } from "react-i18next";
+import { LuImageUp, LuCheck, LuSquarePen, LuTrash2, LuX } from "react-icons/lu";
 
 import { Avatar, Button, Chip } from "@/components/ui";
 import { useLanguage } from "@/hooks";
+import type { ProfileField } from "@/pages/user/Profile";
 import type { MeUser } from "@/types";
+
+type ImageField = Extract<ProfileField, "avatar" | "banner">;
 
 interface ProfileHeaderProps {
 	user: MeUser;
+	editingField: ProfileField | null;
+	setEditingField: (field: ProfileField | null) => void;
+	isSaving: boolean;
+	clearError: () => void;
+	saveAvatar: (file: File) => Promise<boolean>;
+	removeAvatar: () => Promise<boolean>;
+	saveBanner: (file: File) => Promise<boolean>;
+	removeBanner: () => Promise<boolean>;
 }
 
-export const ProfileHeader = ({ user }: ProfileHeaderProps) => {
+export const ProfileHeader = ({
+	user,
+	editingField,
+	setEditingField,
+	isSaving,
+	clearError,
+	saveAvatar,
+	removeAvatar,
+	saveBanner,
+	removeBanner,
+}: ProfileHeaderProps) => {
+	const { t } = useTranslation();
 	const { language } = useLanguage();
+	const [preview, setPreview] = useState<{ field: ImageField; url: string } | null>(null);
+
+	if (preview && preview.field !== editingField) {
+		setPreview(null);
+	}
+
+	const previewUrl = preview?.url;
+	const avatarSrc = preview?.field === "avatar" ? preview.url : user.avatar_url;
+	const bannerSrc = preview?.field === "banner" ? preview.url : user.banner_url;
+
+	useEffect(() => {
+		if (!previewUrl) {
+			return;
+		}
+
+		return () => URL.revokeObjectURL(previewUrl);
+	}, [previewUrl]);
+
+	const handleEdit = (field: ImageField) => {
+		clearError();
+		setEditingField(field);
+	};
+
+	const openPicker = (field: ImageField) => {
+		const input = document.getElementById(`${field}-file`);
+		if (!(input instanceof HTMLInputElement)) {
+			return;
+		}
+
+		input.value = "";
+		input.click();
+	};
+
+	const handleSelect = (field: ImageField, file: File | undefined) => {
+		if (!file) {
+			return;
+		}
+
+		clearError();
+		setPreview({ field, url: URL.createObjectURL(file) });
+		setEditingField(field);
+	};
+
+	const handleCancel = () => {
+		if (preview) {
+			const input = document.getElementById(`${preview.field}-file`);
+			if (input instanceof HTMLInputElement) {
+				input.value = "";
+			}
+		}
+
+		clearError();
+		setPreview(null);
+		setEditingField(null);
+	};
+
+	const handleSave = async (form: HTMLFormElement) => {
+		if (!preview || preview.field !== editingField || isSaving) {
+			return;
+		}
+
+		const file = new FormData(form).get(preview.field);
+		if (!(file instanceof File) || file.size === 0) {
+			return;
+		}
+
+		const save = preview.field === "avatar" ? saveAvatar : saveBanner;
+		const saved = await save(file);
+
+		if (saved) {
+			toast.success(t("Profile.imageUploadSuccess"));
+			handleCancel();
+		}
+	};
+
+	const handleRemove = async (remove: () => Promise<boolean>) => {
+		const removed = await remove();
+		if (removed) {
+			toast.success(t("Profile.imageRemoveSuccess"));
+			setEditingField(null);
+		}
+	};
+
+	const editButtons = (field: ImageField) => {
+		const isAvatar = field === "avatar";
+		const savedUrl = isAvatar ? user.avatar_url : user.banner_url;
+		const remove = isAvatar ? removeAvatar : removeBanner;
+		const size = isAvatar ? "sm" : "md";
+		const buttonClassName = isAvatar ? "size-8" : undefined;
+
+		if (preview?.field === field) {
+			return (
+				<div className="flex shrink-0 gap-1">
+					<Button
+						variant="primary"
+						size={size}
+						isIconOnly
+						radius="full"
+						type="submit"
+						isDisabled={isSaving}
+						aria-label={t("Profile.saveImage")}
+						className={buttonClassName}
+					>
+						<LuCheck />
+					</Button>
+
+					<Button
+						variant="tertiary"
+						size={size}
+						isIconOnly
+						radius="full"
+						type="button"
+						isDisabled={isSaving}
+						aria-label={t("Profile.cancelImageEdit")}
+						className={`${buttonClassName} text-icon-danger`}
+						onClick={handleCancel}
+					>
+						<LuX />
+					</Button>
+				</div>
+			);
+		}
+
+		if (savedUrl && editingField !== field) {
+			return (
+				<Button
+					variant="secondary"
+					size={size}
+					isIconOnly
+					radius="full"
+					type="button"
+					isDisabled={isSaving}
+					aria-label={isAvatar ? t("Profile.editAvatar") : t("Profile.editBanner")}
+					className={buttonClassName}
+					onClick={() => handleEdit(field)}
+				>
+					<LuSquarePen />
+				</Button>
+			);
+		}
+
+		return (
+			<div className="flex shrink-0 gap-1">
+				<Button
+					variant="secondary"
+					size={size}
+					isIconOnly
+					radius="full"
+					type="button"
+					isDisabled={isSaving}
+					aria-label={isAvatar ? t("Profile.chooseAvatar") : t("Profile.chooseBanner")}
+					className={buttonClassName}
+					onClick={() => openPicker(field)}
+				>
+					<LuImageUp />
+				</Button>
+
+				{savedUrl && (
+					<Button
+						variant="danger-soft"
+						size={size}
+						isIconOnly
+						radius="full"
+						type="button"
+						isDisabled={isSaving}
+						className={buttonClassName}
+						aria-label={
+							isAvatar ? t("Profile.removeAvatar") : t("Profile.removeBanner")
+						}
+						onClick={() => void handleRemove(remove)}
+					>
+						<LuTrash2 />
+					</Button>
+				)}
+			</div>
+		);
+	};
 
 	return (
 		<header className="flex flex-col overflow-hidden rounded-xl border-thin border-default bg-surface-raised shadow-raised">
-			<div className="relative h-32 bg-primary sm:h-40">
-				{user.banner_url && (
-					<img src={user.banner_url} alt="" className="size-full object-cover" />
-				)}
+			<Form
+				onSubmit={(event) => {
+					event.preventDefault();
+					void handleSave(event.currentTarget);
+				}}
+			>
+				<Input
+					id="avatar-file"
+					name="avatar"
+					type="file"
+					accept="image/jpeg,image/png,image/webp"
+					className="hidden"
+					onChange={(event) => handleSelect("avatar", event.currentTarget.files?.[0])}
+				/>
 
-				<div className="absolute inset-0 bg-linear-to-t from-surface-raised via-transparent to-transparent" />
+				<Input
+					id="banner-file"
+					name="banner"
+					type="file"
+					accept="image/jpeg,image/png,image/webp"
+					className="hidden"
+					onChange={(event) => handleSelect("banner", event.currentTarget.files?.[0])}
+				/>
 
-				<Button
-					variant="secondary"
-					size="sm"
-					isIconOnly
-					radius="full"
-					className="absolute inset-e-3 top-3"
-				>
-					<LuCamera />
-				</Button>
-			</div>
+				<div className="relative h-32 bg-primary sm:h-40">
+					{bannerSrc && <img src={bannerSrc} alt="" className="size-full object-cover" />}
 
-			<div className="relative -mt-10 flex items-center gap-4 px-4 sm:gap-6 sm:px-6">
-				<Badge.Anchor>
-					<Avatar
-						name={user.username || user.id}
-						alt={user.display_name}
-						src={user.avatar_url ?? undefined}
-						className="size-20"
-						animate="hover"
-						outline
-					/>
+					<div className="absolute inset-0 bg-linear-to-t from-surface-raised via-transparent via-90% to-transparent" />
 
-					<Badge
-						placement={language === "ar" ? "bottom-left" : "bottom-right"}
-						className="size-8 rounded-full p-0"
-					>
-						<Button
-							variant="secondary"
-							size="sm"
-							isIconOnly
-							radius="full"
-							className="size-8"
-						>
-							<LuCamera />
-						</Button>
-					</Badge>
-				</Badge.Anchor>
-
-				<div className="flex items-center justify-stretch gap-x-3 gap-y-1">
-					<div className="flex gap-1 flex-col">
-						<h1 className="truncate max-w-content text-2xl font-bold">
-							{user.display_name}
-						</h1>
-						<div className="flex gap-x-2 justify-start items-center">
-							{user.username && <Description>@{user.username}</Description>}
-							<Chip variant="soft" size="sm">
-								{user.user_role}
-							</Chip>
-						</div>
-					</div>
-
-					{user.location && (
-						<Description className="wrap-anywhere">{user.location}</Description>
-					)}
+					<div className="absolute inset-e-3 top-3">{editButtons("banner")}</div>
 				</div>
-			</div>
 
-			<Description className="p-5 ps-10">{user.bio}</Description>
+				<div className="relative -mt-10 flex items-center gap-4 px-4 flex-col sm:flex-row sm:gap-6 sm:px-6">
+					<Badge.Anchor>
+						<Avatar
+							variant="tertiary"
+							name={user.username || user.id}
+							alt={user.display_name}
+							src={avatarSrc ?? undefined}
+							className="size-20"
+							animate="hover"
+							outline={Boolean(avatarSrc)}
+						/>
+
+						<Badge
+							placement={language === "ar" ? "bottom-left" : "bottom-right"}
+							className="h-8 min-w-8 rounded-full bg-transparent p-0"
+						>
+							{editButtons("avatar")}
+						</Badge>
+					</Badge.Anchor>
+
+					<div className="flex items-center flex-col sm:flex-row justify-center gap-x-3 gap-y-1 ">
+						<div className="flex flex-col gap-1">
+							<h1 className="max-w-content truncate text-2xl font-bold">
+								{user.display_name}
+							</h1>
+
+							<div className="flex items-center justify-center sm:justify-start gap-x-2">
+								{user.username && <Description>@{user.username}</Description>}
+								<Chip variant="soft" size="sm">
+									{user.user_role}
+								</Chip>
+							</div>
+						</div>
+
+						{user.location && (
+							<Description className="wrap-anywhere ">{user.location}</Description>
+						)}
+					</div>
+				</div>
+			</Form>
+
+			<Description className="p-5 text-center sm:text-start sm:ps-10">{user.bio}</Description>
 		</header>
 	);
 };

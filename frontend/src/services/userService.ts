@@ -1,10 +1,13 @@
 import type {
 	ApiSuccessResponse,
 	MeUser,
-	UpdateAvatarInput,
-	UpdateBannerInput,
-	UpdateProfileInput,
+	PreferencesInput,
+	UpdatedAvatar,
+	UpdatedBanner,
+	UpdatedPreferences,
+	UpdatedProfile,
 } from "@/types";
+import type { ProfileInput } from "@/validations/userValidation";
 
 import api from "./api";
 
@@ -13,17 +16,45 @@ export const fetchMyProfile = async (): Promise<MeUser> => {
 	return response.data.data;
 };
 
-export const updateMyProfile = async (data: UpdateProfileInput): Promise<MeUser> => {
-	const response = await api.put<ApiSuccessResponse<MeUser>>("/api/users/me", data);
+export const updateMyProfile = async (data: ProfileInput): Promise<UpdatedProfile> => {
+	const response = await api.put<ApiSuccessResponse<UpdatedProfile>>("/api/users/me", data);
 	return response.data.data;
 };
 
-export const updateMyAvatar = async (data: UpdateAvatarInput): Promise<MeUser> => {
-	const response = await api.put<ApiSuccessResponse<MeUser>>("/api/users/avatar", data);
+export const updateMyPreferences = async (data: PreferencesInput): Promise<UpdatedPreferences> => {
+	const response = await api.put<ApiSuccessResponse<UpdatedPreferences>>(
+		"/api/users/preferences",
+		data,
+	);
 	return response.data.data;
 };
 
-export const updateMyBanner = async (data: UpdateBannerInput): Promise<MeUser> => {
-	const response = await api.put<ApiSuccessResponse<MeUser>>("/api/users/banner", data);
+export const updateMyAvatar = async (file: File): Promise<UpdatedAvatar> => {
+	const formData = new FormData();
+	formData.append("image", file);
+	const response = await api.put<ApiSuccessResponse<UpdatedAvatar>>(
+		"/api/users/avatar",
+		formData,
+	);
+	return response.data.data;
+};
+
+export const removeMyAvatar = async (): Promise<UpdatedAvatar> => {
+	const response = await api.delete<ApiSuccessResponse<UpdatedAvatar>>("/api/users/avatar");
+	return response.data.data;
+};
+
+export const updateMyBanner = async (file: File): Promise<UpdatedBanner> => {
+	const formData = new FormData();
+	formData.append("image", file);
+	const response = await api.put<ApiSuccessResponse<UpdatedBanner>>(
+		"/api/users/banner",
+		formData,
+	);
+	return response.data.data;
+};
+
+export const removeMyBanner = async (): Promise<UpdatedBanner> => {
+	const response = await api.delete<ApiSuccessResponse<UpdatedBanner>>("/api/users/banner");
 	return response.data.data;
 };
