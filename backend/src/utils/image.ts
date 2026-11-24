@@ -8,6 +8,7 @@ import { AppError } from "./errors.js";
 type ImageType = "avatar" | "banner";
 
 const ALLOWED_FORMATS = ["jpeg", "png", "webp"];
+const MAX_INPUT_PIXELS = 4096 * 4096;
 const UPLOADS_ROOT = path.resolve("uploads");
 
 const IMAGE_DIMENSIONS = {
@@ -21,7 +22,7 @@ const IMAGE_FOLDERS: Record<ImageType, string> = {
 };
 
 async function prepareImage(buffer: Buffer, type: ImageType): Promise<Buffer> {
-	const image = sharp(buffer);
+	const image = sharp(buffer, { limitInputPixels: MAX_INPUT_PIXELS });
 
 	const { format } = await image.metadata().catch(() => {
 		throw new AppError(400, "Invalid or corrupted image file");
