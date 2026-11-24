@@ -1,8 +1,50 @@
 {
 	"AdminDashboard": {
-		"badge": "Tableau de bord administrateur",
-		"description": "Gérez les utilisateurs, les événements et l'activité de la plateforme depuis un seul endroit.",
+		"badge": "Tableau de bord admin",
+		"description": "Gérez les utilisateurs, les événements et l'activité de la plateforme au même endroit.",
 		"title": "Gérez votre plateforme"
+	},
+	"SystemStatus": {
+		"operations": "Opérations",
+		"title": "État du système",
+		"description": "État et performances des services selon la dernière vérification.",
+		"checking": "Vérification...",
+		"statusUnavailable": "État indisponible",
+		"healthy": "Tous les systèmes sont opérationnels",
+		"degraded": "Système dégradé",
+		"unhealthy": "Dysfonctionnement du système",
+		"lastChecked": "Dernière vérification",
+		"notAvailable": "Non disponible",
+		"refresh": "Actualiser",
+		"refreshing": "Actualisation...",
+		"monitoredServices": "Services surveillés",
+		"loadingServices": "Vérification de l'état des services...",
+		"errors": {
+			"title": "Impossible de vérifier l'état du système",
+			"adminRequired": "Accès administrateur requis.",
+			"signInAgain": "Veuillez vous reconnecter.",
+			"fetchFailed": "Impossible de récupérer l'état du système."
+		},
+		"services": {
+			"backend": "API Backend",
+			"frontend": "Frontend",
+			"postgresql": "PostgreSQL",
+			"redis": "Redis"
+		},
+		"card": {
+			"operational": "Opérationnel",
+			"unavailable": "Indisponible",
+			"uptime": "Disponibilité (30 jours)",
+			"responseTime": "Temps de réponse",
+			"notMeasured": "Non mesuré",
+			"historyUnavailable": "L'historique quotidien de disponibilité n'est pas encore disponible."
+		},
+		"resources": {
+			"title": "Ressources d'exploitation",
+			"grafana": "Ouvrir la supervision Grafana",
+			"prometheus": "Voir les métriques Prometheus",
+			"notConfigured": "Lien non configuré"
+		}
 	},
 	"Alert": {
 		"dismissAlert": "Fermer l'alerte"
@@ -219,7 +261,8 @@
 		"notifications": "Notifications",
 		"preferences": "Préférences",
 		"search": "Rechercher",
-		"signup": "S'inscrire"
+		"signup": "S'inscrire",
+		"systemStatus": "État du système"
 	},
 	"NotFound": {
 		"badge": "Erreur 404",
@@ -238,8 +281,28 @@
 		"title": "Politique de confidentialité"
 	},
 	"Profile": {
+		"about": "À propos",
+		"accountInfo": "Informations du compte",
 		"badge": "Mon profil",
+		"bio": "Bio",
+		"bioMax": "La bio doit comporter moins de {{max}} caractères",
+		"community": "Communauté",
 		"description": "Consultez et mettez à jour vos informations personnelles, les paramètres de votre compte et vos préférences.",
+		"displayName": "Nom d'affichage",
+		"displayNameMax": "Le nom d'affichage doit comporter moins de {{max}} caractères",
+		"displayNameRequired": "Le nom d'affichage ne peut pas être vide",
+		"email": "E-mail",
+		"errorMessage": "Impossible d'enregistrer vos modifications. Veuillez réessayer.",
+		"errorTitle": "Profil non mis à jour",
+		"events": "Événements",
+		"friends": "Amis",
+		"location": "Localisation",
+		"locationMax": "La localisation doit comporter moins de {{max}} caractères",
+		"memberSince": "Membre depuis",
+		"noBio": "Aucune bio pour le moment.",
+		"noDisplayName": "Aucun nom d'affichage défini.",
+		"noLocation": "Aucune localisation ajoutée.",
+		"tickets": "Billets",
 		"title": "Gérer votre profil"
 	},
 	"ProfileMenu": {
@@ -295,7 +358,9 @@
 		"myTickets": "Mes billets",
 		"organizerMenu": "Menu organisateur",
 		"overview": "Aperçu",
-		"workspace": "Espace de travail"
+		"workspace": "Espace de travail",
+		"systemStatus": "État du système",
+		"adminMenu": "Menu administrateur"
 	},
 	"Tabs": {
 		"options": "Options"

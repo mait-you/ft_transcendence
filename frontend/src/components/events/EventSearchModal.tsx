@@ -27,7 +27,9 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 	// Reset search text when closing the modal
 	if (prevOpen !== isOpen) {
 		setPrevOpen(isOpen);
-		if (!isOpen) setSearchTxt("");
+		if (!isOpen) {
+			setSearchTxt("");
+		}
 	}
 
 	const query = searchTxt.trim().toLowerCase();

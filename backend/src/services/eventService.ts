@@ -7,6 +7,8 @@ import type {
 	CreateEventParams,
 	OrganizerEvent,
 } from "../types/event.types.js";
+import { createNotification } from "./notificationsService.js";
+import { emitNotification } from "../config/socket.js";
 
 async function fetchAllEvents(): Promise<EventWithDetails[]> {
 	const events = await prisma.events.findMany({
@@ -112,7 +114,9 @@ async function fetchEventById(id: string): Promise<EventWithDetails | null> {
 			},
 		},
 	});
-	if (!event) return null;
+	if (!event) {
+		return null;
+	}
 	return {
 		...event,
 		price: event.price.toString(),
@@ -218,6 +222,40 @@ async function submitEventRecord(id: string): Promise<Event | null> {
 				event_status: "pending",
 			},
 		});
+		const organizerNotif = await createNotification(
+			event.organizer_id,
+			prisma,
+			"announcement",
+			{
+				action: "event_submitted",
+			},
+			event.id,
+		);
+		if (organizerNotif) {
+			emitNotification(event.organizer_id, organizerNotif);
+		}
+		try {
+			const admins = await prisma.users.findMany({
+				where: { user_role: "ADMIN", is_active: true },
+				select: { id: true },
+			});
+			for (const admin of admins) {
+				const adminNotif = await createNotification(
+					admin.id,
+					prisma,
+					"announcement",
+					{
+						action: "event_awaiting",
+					},
+					event.id,
+				);
+				if (adminNotif) {
+					emitNotification(admin.id, adminNotif);
+				}
+			}
+		} catch (err) {
+			console.error("Failed to fetch admins:", err);
+		}
 		return { ...event, price: event.price.toString() };
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {

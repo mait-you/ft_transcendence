@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 
-import { getMe, refreshSession } from "@/services/authService";
+import { refreshSession } from "@/services/authService";
+import { fetchMyProfile } from "@/services/userService";
 import type { MeUser } from "@/types";
 import { setApiToken } from "@/services/api";
 
@@ -22,7 +23,7 @@ export const useSessionRestore = ({
 			try {
 				const { accessToken } = await refreshSession();
 				setApiToken(accessToken);
-				const user = await getMe();
+				const user = await fetchMyProfile();
 				login(user, accessToken);
 			} catch {
 				setUser(null);

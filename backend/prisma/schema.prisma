@@ -8,7 +8,7 @@ datasource db {
 }
 
 model categories {
-  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  id             String   @id @default(uuid()) @db.Uuid
   categorie_name String   @unique @db.VarChar(255)
   categorie_desc String?  @db.VarChar(255)
   events         events[]
@@ -16,7 +16,7 @@ model categories {
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 model events {
-  id                String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  id                String            @id @default(uuid()) @db.Uuid
   title             String            @db.VarChar(255)
   event_desc        String?
   cover_image       String?           @db.VarChar(255)
@@ -40,7 +40,7 @@ model events {
 }
 
 model notifications {
-  id         String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  id         String            @id @default(uuid()) @db.Uuid
   user_id    String            @db.Uuid
   event_id   String?           @db.Uuid
   type       notification_type
@@ -54,7 +54,7 @@ model notifications {
 }
 
 model tickets {
-  id            String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  id            String        @id @default(uuid()) @db.Uuid
   user_id       String        @db.Uuid
   event_id      String        @db.Uuid
   first_name    String        @db.VarChar(50)
@@ -74,13 +74,16 @@ model tickets {
 }
 
 model users {
-  id              String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  id              String          @id @default(uuid()) @db.Uuid
   google_id       String?         @unique @db.VarChar(100)
   email           String          @unique @db.VarChar(255)
   hashed_password String?         @db.VarChar(255)
+  username        String?         @unique @db.VarChar(50)
   display_name    String          @db.VarChar(255)
   avatar_url      String?         @db.VarChar(255)
+  banner_url      String?         @db.VarChar(255)
   bio             String?
+  location        String?         @db.VarChar(100)
   user_lang       user_lang_enum  @default(en)
   user_theme      user_theme_enum @default(system)
   user_role       roles_enum      @default(USER)

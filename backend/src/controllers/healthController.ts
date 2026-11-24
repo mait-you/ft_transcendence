@@ -14,7 +14,9 @@ function timeoutAfter(ms: number): Promise<never> {
 }
 
 async function checkRedis(): Promise<ServiceHealth> {
-	if (!redisClient.isReady) return { status: "down", responseTimeMs: null, uptime30d: null };
+	if (!redisClient.isReady) {
+		return { status: "down", responseTimeMs: null, uptime30d: null };
+	}
 
 	const start = performance.now();
 

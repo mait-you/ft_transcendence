@@ -20,7 +20,8 @@ import { Alert, Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useAuth } from "@/hooks";
 import { setApiToken } from "@/services/api";
-import { getMe, loginUser } from "@/services/authService";
+import { loginUser } from "@/services/authService";
+import { fetchMyProfile } from "@/services/userService";
 import { getLoginSchema } from "@/validations/authValidation";
 
 type FieldErrors = {
@@ -79,7 +80,7 @@ export const Login = () => {
 				rememberMe,
 			});
 			setApiToken(accessToken);
-			const user = await getMe();
+			const user = await fetchMyProfile();
 			login(user, accessToken);
 			const destination = location.state?.from?.pathname || ROUTES.HOME;
 			navigate(destination, { replace: true });

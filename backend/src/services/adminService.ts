@@ -9,6 +9,8 @@ import type {
 	DashboardData,
 	ranges,
 } from "../types/adminDashboard.types.js";
+import { createNotification } from "./notificationsService.js";
+import { emitNotification } from "../config/socket.js";
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
 
@@ -27,9 +29,12 @@ const adminUserSelect = {
 	id: true,
 	google_id: true,
 	email: true,
+	username: true,
 	display_name: true,
 	avatar_url: true,
+	banner_url: true,
 	bio: true,
+	location: true,
 	user_lang: true,
 	user_theme: true,
 	user_role: true,
@@ -77,7 +82,9 @@ async function adminFetchUserById(id: string): Promise<AdminUserDetail | null> {
 			},
 		},
 	});
-	if (!user) return null;
+	if (!user) {
+		return null;
+	}
 
 	const { _count, ...rest } = user;
 
@@ -222,7 +229,9 @@ async function adminFetchEventById(id: string): Promise<AdminEventDetail | null>
 		select: adminEventSelect,
 	});
 
-	if (!event) return null;
+	if (!event) {
+		return null;
+	}
 
 	return {
 		...event,
@@ -242,6 +251,18 @@ async function adminApproveEventById(id: string): Promise<Event | null> {
 				rejection_reason: null,
 			},
 		});
+		const notification = await createNotification(
+			event.organizer_id,
+			prisma,
+			"announcement",
+			{
+				action: "event_approved",
+			},
+			event.id,
+		);
+		if (notification) {
+			emitNotification(event.organizer_id, notification);
+		}
 		return { ...event, price: event.price.toString() };
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
@@ -263,6 +284,19 @@ async function adminRejectEventById(id: string, reason: string): Promise<Event |
 				rejection_reason: reason,
 			},
 		});
+		const notification = await createNotification(
+			event.organizer_id,
+			prisma,
+			"announcement",
+			{
+				action: "event_rejected",
+				rejectionReason: reason,
+			},
+			event.id,
+		);
+		if (notification) {
+			emitNotification(event.organizer_id, notification);
+		}
 		return { ...event, price: event.price.toString() };
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
