@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import {
 	fetchFriends,
 	fetchFriendRequests,
+	fetchOutgoingFriendRequests,
 	deleteFriendRequest,
 	sendFriendRequest,
 	acceptFriendRequest,
@@ -54,6 +55,22 @@ async function getFriendRequests(req: Request, res: Response) {
 	}
 }
 
+async function getOutgoingFriendRequests(req: Request, res: Response) {
+	try {
+		const parsed = friendsQuerySchema.safeParse(req.query);
+		if (!parsed.success) {
+			return res.status(400).json({
+				status: "error",
+				message: parsed.error.issues.map((issue) => issue.message),
+			});
+		}
+		const requests = await fetchOutgoingFriendRequests(req.user!.id, parsed.data);
+		res.status(200).json({ status: "success", data: requests });
+	} catch (err: unknown) {
+		return handleError(res, err);
+	}
+}
+
 async function CancelFriendRequest(req: Request, res: Response) {
 	try {
 		const parsed = uuidSchema.safeParse(req.params.id);
@@ -63,8 +80,8 @@ async function CancelFriendRequest(req: Request, res: Response) {
 				message: parsed.error.issues.map((issue) => issue.message),
 			});
 		}
-		await deleteFriendRequest(req.user!.id, parsed.data);
-		res.status(200).json({ status: "success", message: "Friend request canceled" });
+		const result = await deleteFriendRequest(req.user!.id, parsed.data);
+		res.status(200).json({ status: "success", data: result });
 	} catch (err: unknown) {
 		return handleError(res, err);
 	}
@@ -139,6 +156,7 @@ async function deleteFriendship(req: Request, res: Response) {
 export {
 	getFriends,
 	getFriendRequests,
+	getOutgoingFriendRequests,
 	CancelFriendRequest,
 	postFriendRequest,
 	patchAcceptFriendRequest,
