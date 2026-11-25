@@ -5,6 +5,7 @@ import type {
 	FriendsResponse,
 	IncomingFriendRequestsResponse,
 	OutgoingFriendRequestsResponse,
+	RejectFriendRequestResponse,
 	RemoveFriendResponse,
 	SentFriendRequestResponse,
 } from "@/types";
@@ -47,8 +48,8 @@ export const acceptFriendRequest = async (id: string): Promise<FriendshipStatusR
 	return response.data.data;
 };
 
-export const rejectFriendRequest = async (id: string): Promise<FriendshipStatusResponse> => {
-	const response = await api.patch<ApiSuccessResponse<FriendshipStatusResponse>>(
+export const rejectFriendRequest = async (id: string): Promise<RejectFriendRequestResponse> => {
+	const response = await api.patch<ApiSuccessResponse<RejectFriendRequestResponse>>(
 		`/api/friends/requests/${id}/reject`,
 	);
 	return response.data.data;

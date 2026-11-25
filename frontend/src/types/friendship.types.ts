@@ -52,6 +52,10 @@ export interface FriendshipStatusResponse {
 	status: FriendshipStatus;
 }
 
+export interface RejectFriendRequestResponse {
+	id: string;
+}
+
 export interface CancelFriendRequestResponse {
 	count: number;
 }

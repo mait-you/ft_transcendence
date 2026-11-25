@@ -104,6 +104,17 @@ export const useFriends = () => {
 			setData(nextData);
 			return true;
 		} catch (err) {
+			if (
+				isAxiosError(err) &&
+				(err.response?.status === 404 || err.response?.status === 409)
+			) {
+				try {
+					const nextData = await fetchFriendsData(user?.id);
+					setData(nextData);
+				} catch {
+					// keep original mutation error
+				}
+			}
 			setError(getErrorMessage(err, "Failed to update friends."));
 			return false;
 		} finally {

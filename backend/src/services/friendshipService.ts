@@ -15,10 +15,10 @@ async function fetchFriends(id: string, data: FriendsQueryInput) {
 		select: {
 			id: true,
 			user_low: {
-				select: { id: true, display_name: true, avatar_url: true },
+				select: { id: true, username: true, display_name: true, avatar_url: true },
 			},
 			user_high: {
-				select: { id: true, display_name: true, avatar_url: true },
+				select: { id: true, username: true, display_name: true, avatar_url: true },
 			},
 		},
 	});
@@ -59,10 +59,10 @@ async function fetchFriendRequests(id: string, data: FriendsQueryInput) {
 		select: {
 			id: true,
 			user_low: {
-				select: { id: true, display_name: true, avatar_url: true },
+				select: { id: true, username: true, display_name: true, avatar_url: true },
 			},
 			user_high: {
-				select: { id: true, display_name: true, avatar_url: true },
+				select: { id: true, username: true, display_name: true, avatar_url: true },
 			},
 		},
 	});
@@ -103,10 +103,10 @@ async function fetchOutgoingFriendRequests(id: string, data: FriendsQueryInput) 
 		select: {
 			id: true,
 			user_low: {
-				select: { id: true, display_name: true, avatar_url: true },
+				select: { id: true, username: true, display_name: true, avatar_url: true },
 			},
 			user_high: {
-				select: { id: true, display_name: true, avatar_url: true },
+				select: { id: true, username: true, display_name: true, avatar_url: true },
 			},
 		},
 	});
@@ -243,20 +243,17 @@ async function rejectFriendRequest(id: string, friendshipId: string) {
 		throw new AppError(409, "REQUEST_NOT_PENDING");
 	}
 
-	const result = await prisma.friendships.updateMany({
+	const result = await prisma.friendships.deleteMany({
 		where: {
 			id: friendship.id,
 			status: "PENDING",
-		},
-		data: {
-			status: "BLOCKED",
 		},
 	});
 	if (result.count === 0) {
 		throw new AppError(409, "REQUEST_NOT_PENDING");
 	}
 
-	return { id: friendship.id, status: "BLOCKED" };
+	return { id: friendship.id };
 }
 
 async function removeFriendship(id: string, friendshipId: string) {

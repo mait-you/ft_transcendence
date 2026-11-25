@@ -15,7 +15,7 @@ export const DiscoverUserRow = ({ user, actions }: DiscoverUserRowProps) => {
 				<Avatar
 					size="sm"
 					variant="tertiary"
-					name={user.username || user.id}
+					name={user.id}
 					alt={user.display_name}
 					src={user.avatar_url ?? undefined}
 					outline={user.avatar_url ? true : false}
