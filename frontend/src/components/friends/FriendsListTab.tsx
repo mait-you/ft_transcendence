@@ -1,7 +1,9 @@
 import { useTranslation } from "react-i18next";
 
-import { Avatar, Button, ResultsState } from "@/components/ui";
+import { Button, ResultsState } from "@/components/ui";
 import type { FriendItem } from "@/types";
+
+import { DiscoverUserRow } from "./DiscoverUserRow";
 
 export interface FriendsListTabProps {
 	friends: FriendItem[];
@@ -25,32 +27,20 @@ export const FriendsListTab = ({ friends, loading, isSaving, unfriend }: Friends
 		>
 			<div className="flex flex-col gap-3">
 				{friends.map(({ id, friend }) => (
-					<div
+					<DiscoverUserRow
 						key={id}
-						className="flex items-center justify-between gap-4 rounded-xl border-thin border-default bg-surface-raised p-4 shadow-raised"
-					>
-						<div className="flex min-w-0 items-center gap-3">
-							<Avatar
+						user={friend}
+						actions={
+							<Button
 								size="sm"
-								variant="tertiary"
-								name={friend.id}
-								alt={friend.display_name}
-								src={friend.avatar_url ?? undefined}
-							/>
-							<span className="truncate font-semibold text-default">
-								{friend.display_name}
-							</span>
-						</div>
-
-						<Button
-							size="sm"
-							variant="danger-soft"
-							isDisabled={isSaving}
-							onClick={() => void unfriend(id)}
-						>
-							{t("Friends.actions.unfriend", { defaultValue: "Unfriend" })}
-						</Button>
-					</div>
+								variant="danger-soft"
+								isDisabled={isSaving}
+								onClick={() => void unfriend(id)}
+							>
+								{t("Friends.actions.unfriend", { defaultValue: "Unfriend" })}
+							</Button>
+						}
+					/>
 				))}
 			</div>
 		</ResultsState>

@@ -1,16 +1,17 @@
 import { Kbd, Modal } from "@heroui/react";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
 
-import { Alert, Avatar, Button, ResultsState, SearchField } from "@/components/ui";
+import { Alert, Button, ResultsState, SearchField } from "@/components/ui";
 import type { FriendItem, IncomingFriendRequest, OutgoingFriendRequest, PublicUser } from "@/types";
+
+import { DiscoverUserRow } from "./DiscoverUserRow";
 
 export interface DiscoverModalProps {
 	users: PublicUser[];
 	friends: FriendItem[];
 	incomingRequests: IncomingFriendRequest[];
 	outgoingRequests: OutgoingFriendRequest[];
-	search: string;
-	onSearchChange: (value: string) => void;
 	loading: boolean;
 	isSaving: boolean;
 	error: string | null;
@@ -27,8 +28,6 @@ export const DiscoverModal = ({
 	friends,
 	incomingRequests,
 	outgoingRequests,
-	search,
-	onSearchChange,
 	loading,
 	isSaving,
 	error,
@@ -40,24 +39,21 @@ export const DiscoverModal = ({
 	unfriend,
 }: DiscoverModalProps) => {
 	const { t } = useTranslation();
+	const [search, setSearch] = useState("");
 
-	const friendByUserId = new Map(friends.map((item) => [item.friend.id, item.id]));
-	const incomingByUserId = new Map(incomingRequests.map((item) => [item.sender.id, item.id]));
-	const outgoingByUserId = new Map(outgoingRequests.map((item) => [item.receiver.id, item.id]));
-
-	const query = search.trim().toLowerCase();
+	const searchTrim = search.trim().toLowerCase();
 	const discoverUsers = users.filter((u) => {
-		if (!query) {
+		if (!searchTrim) {
 			return true;
 		}
 		return (
-			u.display_name.toLowerCase().includes(query) ||
-			(u.username?.toLowerCase().includes(query) ?? false)
+			u.display_name.toLowerCase().includes(searchTrim) ||
+			(u.username?.toLowerCase().includes(searchTrim) ?? false)
 		);
 	});
 
 	const renderActions = (userId: string) => {
-		const friendId = friendByUserId.get(userId);
+		const friendId = friends.find((item) => item.friend.id === userId)?.id;
 		if (friendId) {
 			return (
 				<Button
@@ -71,7 +67,7 @@ export const DiscoverModal = ({
 			);
 		}
 
-		const incomingId = incomingByUserId.get(userId);
+		const incomingId = incomingRequests.find((item) => item.sender.id === userId)?.id;
 		if (incomingId) {
 			return (
 				<div className="flex shrink-0 items-center gap-2">
@@ -95,7 +91,7 @@ export const DiscoverModal = ({
 			);
 		}
 
-		const outgoingId = outgoingByUserId.get(userId);
+		const outgoingId = outgoingRequests.find((item) => item.receiver.id === userId)?.id;
 		if (outgoingId) {
 			return (
 				<Button
@@ -123,7 +119,7 @@ export const DiscoverModal = ({
 
 	return (
 		<Modal.Backdrop variant="blur">
-			<Modal.Container placement="top" size="md" className="pt-14">
+			<Modal.Container placement="top" size="md" className="pt-16">
 				<Modal.Dialog className="rounded-lg p-3">
 					{({ close }) => (
 						<>
@@ -131,7 +127,7 @@ export const DiscoverModal = ({
 								<SearchField
 									variant="ghost"
 									value={search}
-									onChange={onSearchChange}
+									onChange={setSearch}
 									placeholder={t("Friends.searchPlaceholder", {
 										defaultValue: "Search users...",
 									})}
@@ -145,7 +141,7 @@ export const DiscoverModal = ({
 								</Button>
 							</Modal.Header>
 
-							<Modal.Body className="flex max-h-96 flex-col gap-3 overflow-y-auto pt-2">
+							<Modal.Body className="flex max-h-80 flex-col gap-3 scrollbar-hide pt-2">
 								{error && (
 									<Alert
 										variant="danger"
@@ -174,33 +170,12 @@ export const DiscoverModal = ({
 									skeletonClassName="h-16 w-full"
 								>
 									<div className="flex flex-col gap-3">
-										{discoverUsers.map((u) => (
-											<div
-												key={u.id}
-												className="flex items-center justify-between gap-4 rounded-xl border-thin border-default bg-surface-raised p-4 shadow-raised"
-											>
-												<div className="flex min-w-0 items-center gap-3">
-													<Avatar
-														size="sm"
-														variant="tertiary"
-														name={u.username || u.id}
-														alt={u.display_name}
-														src={u.avatar_url ?? undefined}
-													/>
-													<div className="flex min-w-0 flex-col">
-														<span className="truncate font-semibold text-default">
-															{u.display_name}
-														</span>
-														{u.username && (
-															<span className="truncate text-xs text-secondary">
-																@{u.username}
-															</span>
-														)}
-													</div>
-												</div>
-
-												{renderActions(u.id)}
-											</div>
+										{discoverUsers.map((user) => (
+											<DiscoverUserRow
+												key={user.id}
+												user={user}
+												actions={renderActions(user.id)}
+											/>
 										))}
 									</div>
 								</ResultsState>

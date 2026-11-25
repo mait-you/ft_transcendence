@@ -16,7 +16,6 @@ type FriendsTab = "friends" | "incoming" | "outgoing";
 export const Friends = () => {
 	const { t } = useTranslation();
 	const [activeTab, setActiveTab] = useState<FriendsTab>("friends");
-	const [search, setSearch] = useState("");
 
 	const {
 		friends,
@@ -80,8 +79,6 @@ export const Friends = () => {
 							friends={friends}
 							incomingRequests={incomingRequests}
 							outgoingRequests={outgoingRequests}
-							search={search}
-							onSearchChange={setSearch}
 							loading={loading}
 							isSaving={isSaving}
 							error={error}

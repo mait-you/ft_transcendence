@@ -1,8 +1,8 @@
-import type { User } from "./user.types";
+import type { PublicUser } from "./user.types";
 
 export type FriendshipStatus = "PENDING" | "ACCEPTED" | "BLOCKED";
 
-export type FriendUser = Pick<User, "id" | "display_name" | "avatar_url">;
+export type FriendUser = Pick<PublicUser, "id" | "username" | "display_name" | "avatar_url">;
 
 export interface Pagination {
 	page: number;
