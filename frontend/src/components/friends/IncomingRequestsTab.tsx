@@ -26,13 +26,11 @@ export const IncomingRequestsTab = ({
 		<ResultsState
 			loading={loading}
 			isEmpty={incomingRequests.length === 0}
-			emptyMessage={t("Friends.empty.incoming", {
-				defaultValue: "No incoming friend requests.",
-			})}
+			emptyMessage={t("IncomingRequestsTab.emptyIncoming")}
 			layout="list"
 			skeletonClassName="h-16 w-full"
 		>
-			<div className="flex flex-col gap-3">
+			<div className="flex flex-col gap-3 w-full">
 				{incomingRequests.map(({ id, sender }) => (
 					<DiscoverUserRow
 						key={id}
@@ -45,7 +43,7 @@ export const IncomingRequestsTab = ({
 									isDisabled={isSaving}
 									onClick={() => void acceptRequest(id)}
 								>
-									{t("Friends.actions.accept", { defaultValue: "Accept" })}
+									{t("IncomingRequestsTab.accept")}
 								</Button>
 								<Button
 									size="sm"
@@ -53,7 +51,7 @@ export const IncomingRequestsTab = ({
 									isDisabled={isSaving}
 									onClick={() => void rejectRequest(id)}
 								>
-									{t("Friends.actions.reject", { defaultValue: "Reject" })}
+									{t("IncomingRequestsTab.reject")}
 								</Button>
 							</div>
 						}

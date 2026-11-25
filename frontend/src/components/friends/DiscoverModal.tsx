@@ -62,7 +62,7 @@ export const DiscoverModal = ({
 					isDisabled={isSaving}
 					onClick={() => void unfriend(friendId)}
 				>
-					{t("Friends.actions.unfriend", { defaultValue: "Unfriend" })}
+					{t("DiscoverModal.unfriend")}
 				</Button>
 			);
 		}
@@ -77,7 +77,7 @@ export const DiscoverModal = ({
 						isDisabled={isSaving}
 						onClick={() => void acceptRequest(incomingId)}
 					>
-						{t("Friends.actions.accept", { defaultValue: "Accept" })}
+						{t("DiscoverModal.accept")}
 					</Button>
 					<Button
 						size="sm"
@@ -85,7 +85,7 @@ export const DiscoverModal = ({
 						isDisabled={isSaving}
 						onClick={() => void rejectRequest(incomingId)}
 					>
-						{t("Friends.actions.reject", { defaultValue: "Reject" })}
+						{t("DiscoverModal.reject")}
 					</Button>
 				</div>
 			);
@@ -100,7 +100,7 @@ export const DiscoverModal = ({
 					isDisabled={isSaving}
 					onClick={() => void cancelRequest(outgoingId)}
 				>
-					{t("Friends.actions.cancel", { defaultValue: "Cancel" })}
+					{t("DiscoverModal.cancel")}
 				</Button>
 			);
 		}
@@ -112,7 +112,7 @@ export const DiscoverModal = ({
 				isDisabled={isSaving}
 				onClick={() => void sendRequest(userId)}
 			>
-				{t("Friends.actions.addFriend", { defaultValue: "Add Friend" })}
+				{t("DiscoverModal.addFriend")}
 			</Button>
 		);
 	};
@@ -126,9 +126,7 @@ export const DiscoverModal = ({
 							variant="ghost"
 							value={search}
 							onChange={setSearch}
-							placeholder={t("Friends.searchPlaceholder", {
-								defaultValue: "Search users...",
-							})}
+							placeholder={t("DiscoverModal.searchPlaceholder")}
 							className="flex-1"
 							autoFocus
 						/>
@@ -143,9 +141,7 @@ export const DiscoverModal = ({
 						{error && (
 							<Alert
 								variant="danger"
-								title={t("Friends.errorTitle", {
-									defaultValue: "Something went wrong",
-								})}
+								title={t("DiscoverModal.errorTitle")}
 								onClose={clearError}
 							>
 								{error}
@@ -157,12 +153,8 @@ export const DiscoverModal = ({
 							isEmpty={discoverUsers.length === 0}
 							emptyMessage={
 								users.length === 0
-									? t("Friends.empty.discover", {
-											defaultValue: "No users available.",
-										})
-									: t("Friends.empty.noSearchResults", {
-											defaultValue: "No users match your search.",
-										})
+									? t("DiscoverModal.emptyDiscover")
+									: t("DiscoverModal.emptyNoSearchResults")
 							}
 							layout="list"
 							skeletonClassName="h-16 w-full"

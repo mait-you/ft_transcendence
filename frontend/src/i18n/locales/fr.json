@@ -46,6 +46,17 @@
 		"successTitle": "Candidature envoyée !",
 		"title": "Devenir organisateur"
 	},
+	"DiscoverModal": {
+		"accept": "Accepter",
+		"addFriend": "Ajouter un ami",
+		"cancel": "Annuler",
+		"emptyDiscover": "Aucun utilisateur disponible.",
+		"emptyNoSearchResults": "Aucun utilisateur ne correspond à votre recherche.",
+		"errorTitle": "Une erreur est survenue",
+		"reject": "Refuser",
+		"searchPlaceholder": "Rechercher des utilisateurs...",
+		"unfriend": "Retirer l'ami"
+	},
 	"EventCard": {
 		"free": "Gratuit",
 		"locationNotProvided": "Lieu non renseigné",
@@ -100,6 +111,18 @@
 		"currencyAmount": "{{amount}} MAD",
 		"free": "Gratuit"
 	},
+	"Friends": {
+		"description": "Gérez vos amis, vos demandes et connectez-vous avec d'autres utilisateurs.",
+		"errorTitle": "Une erreur est survenue",
+		"tabsFriends": "Amis",
+		"tabsIncoming": "Demandes",
+		"tabsOutgoing": "Envoyées",
+		"title": "Amis"
+	},
+	"FriendsListTab": {
+		"emptyFriends": "Vous n'avez pas encore d'amis.",
+		"unfriend": "Retirer l'ami"
+	},
 	"GuestRoute": {
 		"loading": "Chargement..."
 	},
@@ -111,6 +134,11 @@
 		"eventsEmpty": "Aucun événement disponible.",
 		"eventsError": "Échec du chargement des événements.",
 		"welcomeBack": "Bon retour"
+	},
+	"IncomingRequestsTab": {
+		"accept": "Accepter",
+		"emptyIncoming": "Aucune demande d'ami reçue.",
+		"reject": "Refuser"
 	},
 	"LanguageSwitcher": {
 		"language": "Langue"
@@ -172,6 +200,10 @@
 	"OAuthCallback": {
 		"completingGoogle": "Connexion avec Google en cours..."
 	},
+	"OutgoingRequestsTab": {
+		"cancel": "Annuler",
+		"emptyOutgoing": "Aucune demande d'ami envoyée."
+	},
 	"Pagination": {
 		"next": "Suivant",
 		"previous": "Précédent"
@@ -181,39 +213,46 @@
 		"title": "Politique de confidentialité"
 	},
 	"Profile": {
-		"about": "À propos",
-		"accountInfo": "Informations du compte",
-		"bio": "Bio",
 		"bioMax": "La bio doit comporter moins de {{max}} caractères",
+		"displayNameMax": "Le nom d'affichage doit comporter moins de {{max}} caractères",
+		"displayNameRequired": "Le nom d'affichage ne peut pas être vide",
+		"errorMessage": "Impossible d'enregistrer vos modifications. Veuillez réessayer.",
+		"errorTitle": "Profil non mis à jour",
+		"locationMax": "La localisation doit comporter moins de {{max}} caractères"
+	},
+	"ProfileAbout": {
+		"about": "À propos",
+		"bio": "Bio",
+		"displayName": "Nom d'affichage",
+		"location": "Localisation",
+		"noBio": "Aucune bio pour le moment.",
+		"noDisplayName": "Aucun nom d'affichage défini.",
+		"noLocation": "Aucune localisation ajoutée."
+	},
+	"ProfileCommunity": {
+		"accountInfo": "Informations du compte",
+		"community": "Communauté",
+		"email": "E-mail",
+		"events": "Événements",
+		"friends": "Amis",
+		"memberSince": "Membre depuis",
+		"tickets": "Billets"
+	},
+	"ProfileHeader": {
 		"cancelImageEdit": "Annuler la modification de l'image",
 		"chooseAvatar": "Choisir un avatar",
 		"chooseBanner": "Choisir une bannière",
-		"community": "Communauté",
-		"displayName": "Nom d'affichage",
-		"displayNameMax": "Le nom d'affichage doit comporter moins de {{max}} caractères",
-		"displayNameRequired": "Le nom d'affichage ne peut pas être vide",
 		"editAvatar": "Modifier l'avatar",
 		"editBanner": "Modifier la bannière",
-		"email": "E-mail",
-		"errorMessage": "Impossible d'enregistrer vos modifications. Veuillez réessayer.",
-		"errorTitle": "Profil non mis à jour",
-		"events": "Événements",
-		"friends": "Amis",
 		"imageRemoveSuccess": "Image supprimée.",
 		"imageUploadSuccess": "Image enregistrée.",
-		"location": "Localisation",
-		"locationMax": "La localisation doit comporter moins de {{max}} caractères",
-		"memberSince": "Membre depuis",
-		"noBio": "Aucune bio pour le moment.",
-		"noDisplayName": "Aucun nom d'affichage défini.",
-		"noLocation": "Aucune localisation ajoutée.",
 		"removeAvatar": "Supprimer l'avatar",
 		"removeBanner": "Supprimer la bannière",
-		"saveImage": "Enregistrer l'image",
-		"tickets": "Billets"
+		"saveImage": "Enregistrer l'image"
 	},
 	"ProfileMenu": {
 		"createEvent": "Créer un événement",
+		"friends": "Amis",
 		"logout": "Se déconnecter",
 		"profile": "Profil"
 	},

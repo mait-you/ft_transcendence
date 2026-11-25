@@ -25,6 +25,7 @@ const DashboardLayout = () => {
 	const isAdmin = user?.user_role === "ADMIN";
 
 	const links = isAdmin ? getAdminLinks(t) : getOrganizerLinks(t);
+	// TODO: Use DashboardLayout.key instead of Sidebar.key
 	const menuLabel = isAdmin ? t("Sidebar.adminMenu") : t("Sidebar.organizerMenu");
 
 	return (

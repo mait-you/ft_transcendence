@@ -7,8 +7,7 @@ import { DiscoverModal } from "@/components/friends/DiscoverModal";
 import { FriendsListTab } from "@/components/friends/FriendsListTab";
 import { IncomingRequestsTab } from "@/components/friends/IncomingRequestsTab";
 import { OutgoingRequestsTab } from "@/components/friends/OutgoingRequestsTab";
-import { Alert, Breadcrumbs, Button, Tabs } from "@/components/ui";
-import { ROUTES } from "@/constants";
+import { Alert, Button, Tabs } from "@/components/ui";
 import { useFriends } from "@/hooks";
 
 type FriendsTab = "friends" | "incoming" | "outgoing";
@@ -36,41 +35,27 @@ export const Friends = () => {
 	const tabs = [
 		{
 			id: "friends",
-			label: `${t("Friends.tabs.friends", { defaultValue: "Friends" })} (${friends.length})`,
+			label: t("Friends.tabsFriends"),
 		},
 		{
 			id: "incoming",
-			label: `${t("Friends.tabs.incoming", { defaultValue: "Requests" })} (${incomingRequests.length})`,
+			label: t("Friends.tabsIncoming"),
 		},
 		{
 			id: "outgoing",
-			label: `${t("Friends.tabs.outgoing", { defaultValue: "Sent" })} (${outgoingRequests.length})`,
+			label: t("Friends.tabsOutgoing"),
 		},
 	];
 
 	return (
-		<div className="mx-auto flex w-full max-w-page flex-col gap-6 px-4 py-6">
-			<Breadcrumbs
-				items={[
-					{
-						id: "home",
-						label: t("Home.badge", { defaultValue: "Home" }),
-						href: ROUTES.HOME,
-					},
-					{
-						id: "friends",
-						label: t("Friends.title", { defaultValue: "Friends" }),
-					},
-				]}
-			/>
-
-			<header className="mx-auto flex flex-col items-start gap-3">
+		<div className="mx-auto max-w-page flex flex-col justify-center items-center w-full gap-6 px-4 py-6 sm:p-16 sm:gap-12">
+			<header className="flex flex-col items-start gap-3 w-full px-3 sm:px-16">
 				<div className="flex w-full items-center justify-between">
-					<h1 className="font-display text-3xl font-bold tracking-tight text-default sm:text-4xl">
-						{t("Friends.title", { defaultValue: "Friends" })}
+					<h1 className="font-display text-3xl font-bold tracking-tight text-default ">
+						{t("Friends.title")}
 					</h1>
 					<Modal>
-						<Button variant="ghost-soft" size="sm" isIconOnly radius="full">
+						<Button variant="ghost-soft" isIconOnly radius="full">
 							<LuSearch />
 						</Button>
 
@@ -92,30 +77,22 @@ export const Friends = () => {
 					</Modal>
 				</div>
 
-				<p className="text-sm text-secondary sm:text-base">
-					{t("Friends.description", {
-						defaultValue:
-							"Manage your friends, requests, and connect with other users.",
-					})}
-				</p>
+				<p className="text-sm text-secondary sm:text-base">{t("Friends.description")}</p>
 			</header>
 
 			{error && (
-				<Alert
-					variant="danger"
-					title={t("Friends.errorTitle", { defaultValue: "Something went wrong" })}
-					onClose={clearError}
-				>
+				<Alert variant="danger" title={t("Friends.errorTitle")} onClose={clearError}>
 					{error}
 				</Alert>
 			)}
 
-			<div className="flex flex-col justify-center items-center gap-3 px-5">
+			<div className="flex flex-col justify-center items-center gap-3 w-full p-4 max-w-content">
 				<Tabs
-					fitContent
+					variant="default"
 					items={tabs}
 					selectedKey={activeTab}
 					onSelectionChange={(key) => setActiveTab(key as FriendsTab)}
+					className="w-full"
 				/>
 
 				{activeTab === "friends" && (

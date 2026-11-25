@@ -19,13 +19,11 @@ export const FriendsListTab = ({ friends, loading, isSaving, unfriend }: Friends
 		<ResultsState
 			loading={loading}
 			isEmpty={friends.length === 0}
-			emptyMessage={t("Friends.empty.friends", {
-				defaultValue: "You don't have any friends yet.",
-			})}
+			emptyMessage={t("FriendsListTab.emptyFriends")}
 			layout="list"
 			skeletonClassName="h-16 w-full"
 		>
-			<div className="flex flex-col gap-3">
+			<div className="flex flex-col gap-3 w-full">
 				{friends.map(({ id, friend }) => (
 					<DiscoverUserRow
 						key={id}
@@ -37,7 +35,7 @@ export const FriendsListTab = ({ friends, loading, isSaving, unfriend }: Friends
 								isDisabled={isSaving}
 								onClick={() => void unfriend(id)}
 							>
-								{t("Friends.actions.unfriend", { defaultValue: "Unfriend" })}
+								{t("FriendsListTab.unfriend")}
 							</Button>
 						}
 					/>

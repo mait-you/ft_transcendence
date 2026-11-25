@@ -16,6 +16,7 @@ export const ServiceStatusCard = ({
 }: ServiceStatusCardProps) => {
 	const { t } = useTranslation();
 	const isUp = status === "up";
+	// TODO: Use ServiceStatusCard.key instead of SystemStatus.card.key
 	return (
 		<article className="rounded-lg border-thin border-default bg-surface-raised p-5 shadow-raised">
 			<div className="flex flex-wrap items-center justify-between gap-3">

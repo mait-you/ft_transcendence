@@ -105,7 +105,7 @@ export const ProfileHeader = ({
 		const saved = await save(file);
 
 		if (saved) {
-			toast.success(t("Profile.imageUploadSuccess"));
+			toast.success(t("ProfileHeader.imageUploadSuccess"));
 			handleCancel();
 		}
 	};
@@ -113,7 +113,7 @@ export const ProfileHeader = ({
 	const handleRemove = async (remove: () => Promise<boolean>) => {
 		const removed = await remove();
 		if (removed) {
-			toast.success(t("Profile.imageRemoveSuccess"));
+			toast.success(t("ProfileHeader.imageRemoveSuccess"));
 			setEditingField(null);
 		}
 	};
@@ -135,7 +135,7 @@ export const ProfileHeader = ({
 						radius="full"
 						type="submit"
 						isDisabled={isSaving}
-						aria-label={t("Profile.saveImage")}
+						aria-label={t("ProfileHeader.saveImage")}
 						className={buttonClassName}
 					>
 						<LuCheck />
@@ -148,7 +148,7 @@ export const ProfileHeader = ({
 						radius="full"
 						type="button"
 						isDisabled={isSaving}
-						aria-label={t("Profile.cancelImageEdit")}
+						aria-label={t("ProfileHeader.cancelImageEdit")}
 						className={`${buttonClassName} text-icon-danger`}
 						onClick={handleCancel}
 					>
@@ -167,7 +167,9 @@ export const ProfileHeader = ({
 					radius="full"
 					type="button"
 					isDisabled={isSaving}
-					aria-label={isAvatar ? t("Profile.editAvatar") : t("Profile.editBanner")}
+					aria-label={
+						isAvatar ? t("ProfileHeader.editAvatar") : t("ProfileHeader.editBanner")
+					}
 					className={buttonClassName}
 					onClick={() => handleEdit(field)}
 				>
@@ -185,7 +187,9 @@ export const ProfileHeader = ({
 					radius="full"
 					type="button"
 					isDisabled={isSaving}
-					aria-label={isAvatar ? t("Profile.chooseAvatar") : t("Profile.chooseBanner")}
+					aria-label={
+						isAvatar ? t("ProfileHeader.chooseAvatar") : t("ProfileHeader.chooseBanner")
+					}
 					className={buttonClassName}
 					onClick={() => openPicker(field)}
 				>
@@ -202,7 +206,9 @@ export const ProfileHeader = ({
 						isDisabled={isSaving}
 						className={buttonClassName}
 						aria-label={
-							isAvatar ? t("Profile.removeAvatar") : t("Profile.removeBanner")
+							isAvatar
+								? t("ProfileHeader.removeAvatar")
+								: t("ProfileHeader.removeBanner")
 						}
 						onClick={() => void handleRemove(remove)}
 					>

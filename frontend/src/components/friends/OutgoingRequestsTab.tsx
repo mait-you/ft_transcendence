@@ -24,13 +24,11 @@ export const OutgoingRequestsTab = ({
 		<ResultsState
 			loading={loading}
 			isEmpty={outgoingRequests.length === 0}
-			emptyMessage={t("Friends.empty.outgoing", {
-				defaultValue: "No sent friend requests.",
-			})}
+			emptyMessage={t("OutgoingRequestsTab.emptyOutgoing")}
 			layout="list"
 			skeletonClassName="h-16 w-full"
 		>
-			<div className="flex flex-col gap-3">
+			<div className="flex flex-col gap-3 w-full">
 				{outgoingRequests.map(({ id, receiver }) => (
 					<DiscoverUserRow
 						key={id}
@@ -42,7 +40,7 @@ export const OutgoingRequestsTab = ({
 								isDisabled={isSaving}
 								onClick={() => void cancelRequest(id)}
 							>
-								{t("Friends.actions.cancel", { defaultValue: "Cancel" })}
+								{t("OutgoingRequestsTab.cancel")}
 							</Button>
 						}
 					/>
