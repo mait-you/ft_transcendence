@@ -1,0 +1,177 @@
+import { Button } from "@/components/ui";
+import { LuTrash2 } from "react-icons/lu";
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import type { OrganizerEvent } from "@/types";
+
+interface EventActionButtonsProps {
+	event: OrganizerEvent;
+	loading: string | null;
+	isDeleting: boolean;
+	onSubmit: (id: string) => void;
+	onPublish: (id: string) => void;
+	onUnpublish: (id: string) => void;
+	onDelete: (event: OrganizerEvent) => void;
+}
+
+export const EventActionButtons = ({
+	event,
+	loading,
+	isDeleting,
+	onSubmit,
+	onPublish,
+	onUnpublish,
+	onDelete,
+}: EventActionButtonsProps) => {
+	const { t } = useTranslation();
+	const navigate = useNavigate();
+
+	switch (event.event_status) {
+		case "draft":
+			return (
+				<div className="flex items-center gap-2">
+					<Button
+						variant="secondary"
+						size="sm"
+						onClick={() => navigate(`/dashboard/events/${event.id}/edit`)}
+					>
+						{t("MyEvents.actionEdit")}
+					</Button>
+					<Button
+						variant="primary"
+						size="sm"
+						isPending={loading === event.id}
+						isDisabled={loading !== null}
+						onClick={() => onSubmit(event.id)}
+					>
+						{loading === event.id
+							? t("MyEvents.actionSubmitting")
+							: t("MyEvents.actionSubmit")}
+					</Button>
+					<Button
+						variant="danger-soft"
+						size="sm"
+						isIconOnly
+						aria-label={`${t("MyEvents.actionDeleteEvent")}: ${event.title}`}
+						isDisabled={isDeleting}
+						onClick={() => onDelete(event)}
+					>
+						<LuTrash2 className="size-4" aria-hidden="true" />
+					</Button>
+				</div>
+			);
+		case "pending":
+			return (
+				<div className="flex items-center gap-2">
+					<Button
+						variant="ghost-soft"
+						size="sm"
+						onClick={() => navigate(`/events/${event.id}`)}
+					>
+						{t("MyEvents.actionView")}
+					</Button>
+				</div>
+			);
+		case "approved":
+			return (
+				<div className="flex items-center gap-2">
+					<Button
+						variant="secondary"
+						size="sm"
+						onClick={() => navigate(`/dashboard/events/${event.id}/edit`)}
+					>
+						{t("MyEvents.actionEdit")}
+					</Button>
+					<Button
+						variant="primary"
+						size="sm"
+						isPending={loading === event.id}
+						isDisabled={loading !== null}
+						onClick={() => onPublish(event.id)}
+					>
+						{loading === event.id
+							? t("MyEvents.actionPublishing")
+							: t("MyEvents.actionPublish")}
+					</Button>
+					<Button
+						variant="danger-soft"
+						size="sm"
+						isIconOnly
+						aria-label={`${t("MyEvents.actionDeleteEvent")}: ${event.title}`}
+						isDisabled={isDeleting}
+						onClick={() => onDelete(event)}
+					>
+						<LuTrash2 className="size-4" aria-hidden="true" />
+					</Button>
+				</div>
+			);
+		case "published":
+			return (
+				<div className="flex items-center gap-2">
+					<Button
+						variant="ghost-soft"
+						size="sm"
+						onClick={() => navigate(`/events/${event.id}`)}
+					>
+						{t("MyEvents.actionView")}
+					</Button>
+					<Button
+						variant="primary"
+						size="sm"
+						isPending={loading === event.id}
+						isDisabled={loading !== null}
+						onClick={() => onUnpublish(event.id)}
+					>
+						{loading === event.id
+							? t("MyEvents.actionUnpublishing")
+							: t("MyEvents.actionUnpublish")}
+					</Button>
+				</div>
+			);
+		case "rejected":
+			return (
+				<div className="flex items-center gap-2">
+					<Button
+						variant="secondary"
+						size="sm"
+						onClick={() => navigate(`/dashboard/events/${event.id}/edit`)}
+					>
+						{t("MyEvents.actionEdit")}
+					</Button>
+					<Button
+						variant="primary"
+						size="sm"
+						isPending={loading === event.id}
+						isDisabled={loading !== null}
+						onClick={() => onSubmit(event.id)}
+					>
+						{loading === event.id
+							? t("MyEvents.actionSubmitting")
+							: t("MyEvents.actionSubmit")}
+					</Button>
+					<Button
+						variant="danger-soft"
+						size="sm"
+						isIconOnly
+						aria-label={`${t("MyEvents.actionDeleteEvent")}: ${event.title}`}
+						isDisabled={isDeleting}
+						onClick={() => onDelete(event)}
+					>
+						<LuTrash2 className="size-4" aria-hidden="true" />
+					</Button>
+				</div>
+			);
+		default:
+			return (
+				<div className="flex items-center gap-2">
+					<Button
+						variant="ghost-soft"
+						size="sm"
+						onClick={() => navigate(`/events/${event.id}`)}
+					>
+						{t("MyEvents.actionView")}
+					</Button>
+				</div>
+			);
+	}
+};
