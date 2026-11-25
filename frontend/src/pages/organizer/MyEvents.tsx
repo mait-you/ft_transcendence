@@ -347,7 +347,9 @@ export const MyEvents = () => {
 	];
 
 	const formatTickets = (remaining: number | null, capacity: number | null) => {
-		if (capacity === null || capacity === undefined) return t("MyEvents.tableUnlimited");
+		if (capacity === null || capacity === undefined) {
+			return t("MyEvents.tableUnlimited");
+		}
 		return `${remaining ?? 0} / ${capacity}`;
 	};
 
@@ -592,7 +594,9 @@ export const MyEvents = () => {
 			<Modal
 				isOpen={eventToDelete !== null}
 				onOpenChange={(isOpen) => {
-					if (!isOpen) setEventToDelete(null);
+					if (!isOpen) {
+						setEventToDelete(null);
+					}
 				}}
 			>
 				<Modal.Backdrop variant="opaque">
