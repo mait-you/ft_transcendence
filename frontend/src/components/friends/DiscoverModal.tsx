@@ -121,67 +121,63 @@ export const DiscoverModal = ({
 		<Modal.Backdrop variant="blur">
 			<Modal.Container placement="top" size="md" className="pt-16">
 				<Modal.Dialog className="rounded-lg p-3">
-					{({ close }) => (
-						<>
-							<Modal.Header className="flex flex-row items-center gap-2">
-								<SearchField
-									variant="ghost"
-									value={search}
-									onChange={setSearch}
-									placeholder={t("Friends.searchPlaceholder", {
-										defaultValue: "Search users...",
-									})}
-									className="flex-1"
-									autoFocus
-								/>
-								<Button type="button" size="sm" variant="ghost" onClick={close}>
-									<Kbd>
-										<Kbd.Content>Esc</Kbd.Content>
-									</Kbd>
-								</Button>
-							</Modal.Header>
+					<Modal.Header className="flex flex-row items-center gap-2">
+						<SearchField
+							variant="ghost"
+							value={search}
+							onChange={setSearch}
+							placeholder={t("Friends.searchPlaceholder", {
+								defaultValue: "Search users...",
+							})}
+							className="flex-1"
+							autoFocus
+						/>
+						<Button type="button" size="sm" variant="ghost" onClick={close}>
+							<Kbd>
+								<Kbd.Content>Esc</Kbd.Content>
+							</Kbd>
+						</Button>
+					</Modal.Header>
 
-							<Modal.Body className="flex max-h-80 flex-col gap-3 scrollbar-hide pt-2">
-								{error && (
-									<Alert
-										variant="danger"
-										title={t("Friends.errorTitle", {
-											defaultValue: "Something went wrong",
-										})}
-										onClose={clearError}
-									>
-										{error}
-									</Alert>
-								)}
+					<Modal.Body className="flex max-h-80 flex-col gap-3 scrollbar-hide pt-2">
+						{error && (
+							<Alert
+								variant="danger"
+								title={t("Friends.errorTitle", {
+									defaultValue: "Something went wrong",
+								})}
+								onClose={clearError}
+							>
+								{error}
+							</Alert>
+						)}
 
-								<ResultsState
-									loading={loading}
-									isEmpty={discoverUsers.length === 0}
-									emptyMessage={
-										users.length === 0
-											? t("Friends.empty.discover", {
-													defaultValue: "No users available.",
-												})
-											: t("Friends.empty.noSearchResults", {
-													defaultValue: "No users match your search.",
-												})
-									}
-									layout="list"
-									skeletonClassName="h-16 w-full"
-								>
-									<div className="flex flex-col gap-3">
-										{discoverUsers.map((user) => (
-											<DiscoverUserRow
-												key={user.id}
-												user={user}
-												actions={renderActions(user.id)}
-											/>
-										))}
-									</div>
-								</ResultsState>
-							</Modal.Body>
-						</>
-					)}
+						<ResultsState
+							loading={loading}
+							isEmpty={discoverUsers.length === 0}
+							emptyMessage={
+								users.length === 0
+									? t("Friends.empty.discover", {
+											defaultValue: "No users available.",
+										})
+									: t("Friends.empty.noSearchResults", {
+											defaultValue: "No users match your search.",
+										})
+							}
+							layout="list"
+							skeletonClassName="h-16 w-full"
+						>
+							<div className="flex flex-col gap-3">
+								{discoverUsers.map((user) => (
+									<DiscoverUserRow
+										key={user.id}
+										user={user}
+										actions={renderActions(user.id)}
+									/>
+								))}
+							</div>
+						</ResultsState>
+					</Modal.Body>
 				</Modal.Dialog>
 			</Modal.Container>
 		</Modal.Backdrop>
