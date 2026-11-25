@@ -34,7 +34,7 @@ const statusMap: Record<EventStatus, colorType> = {
 
 export const MyEvents = () => {
 	const { t } = useTranslation();
-	const limit = 4;
+	const limit = 6;
 	const [searchQuery, setSearchQuery] = useState("");
 	const [events, setEvents] = useState<OrganizerEvent[]>([]);
 	const [activeTab, setActiveTab] = useState("all");
@@ -459,7 +459,6 @@ export const MyEvents = () => {
 					setCurrentPage(1);
 				}}
 				variant="default"
-				fitContent
 				className="mb-8"
 			/>
 
@@ -478,8 +477,8 @@ export const MyEvents = () => {
 					}
 					emptyMessage={t("MyEvents.emptyMessage")}
 					layout="list"
-					skeletonCount={4}
-					skeletonClassName="h-17 min-w-full bg-surface-raised"
+					skeletonCount={limit}
+					skeletonClassName="h-16 min-w-full bg-surface-raised"
 				>
 					<Table className="">
 						<Table.ScrollContainer>
@@ -527,12 +526,7 @@ export const MyEvents = () => {
 															{eventInfo.event_status ===
 																"rejected" &&
 																eventInfo.rejection_reason && (
-																	<span
-																		className="text-xs text-danger truncate"
-																		title={
-																			eventInfo.rejection_reason
-																		}
-																	>
+																	<span className="text-xs text-danger">
 																		{t("MyEvents.tableReason")}{" "}
 																		{eventInfo.rejection_reason}
 																	</span>
