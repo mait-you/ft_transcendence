@@ -25,7 +25,7 @@ export const AuthLayout = ({ children }: AuthLayoutProps) => {
 					>
 						<span className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-white">
 							<img src={logo} alt="" className="size-8" />
-							{t("Navbar.brandName")}
+							{t("AuthLayout.brandName")}
 						</span>
 					</Button>
 				</div>
@@ -37,24 +37,28 @@ export const AuthLayout = ({ children }: AuthLayoutProps) => {
 						size="sm"
 						className="uppercase tracking-wider font-semibold text-[11px] mb-5 bg-white/10 text-white/90 border border-white/10"
 					>
-						Made for memorable moments
+						{t("AuthLayout.badge")}
 					</Chip>
 					<h1 className="font-display text-3xl font-bold tracking-tight text-white md:text-4xl lg:text-5xl xl:text-6xl leading-[1.15]">
-						Everything starts <br /> with showing up.
+						{t("AuthLayout.titlePart1")} <br /> {t("AuthLayout.titlePart2")}
 					</h1>
 					<p className="text-base text-white/50 mt-4 max-w-md leading-relaxed">
-						Discover, create, and manage events that bring people together.
+						{t("AuthLayout.description")}
 					</p>
 				</div>
 
 				<div className="backdrop-blur-md bg-white/5 border border-white/10 rounded-xl p-4 flex items-center gap-3.5 mt-auto shadow-sm max-w-max relative z-10">
-					<Avatar name="Amal L." size="md" className="border border-white/20" />
+					<Avatar
+						name={t("AuthLayout.testimonialAuthor")}
+						size="md"
+						className="border border-white/20"
+					/>
 					<div className="flex flex-col min-w-0">
-						<p className="text-sm text-white/90 italic">
-							“Eventra made organizing our community summit feel effortless.”
+						<p className="text-md text-white/90 italic">
+							{t("AuthLayout.testimonialQuote")}
 						</p>
-						<span className="text-xs text-neutral-300/90 font-medium mt-1">
-							Monir F. · Community organizer
+						<span className="text-sm text-neutral-300/90 font-medium mt-1">
+							{t("AuthLayout.testimonialAuthor")} · {t("AuthLayout.testimonialRole")}
 						</span>
 					</div>
 				</div>
@@ -67,7 +71,7 @@ export const AuthLayout = ({ children }: AuthLayoutProps) => {
 						className="inline-flex items-center gap-2 text-secondary hover:text-default -ml-2"
 					>
 						<LuArrowLeft />
-						{t("Login.backToEventra", "Back to Eventra")}
+						{t("AuthLayout.backToEventra")}
 					</Button>
 				</div>
 				<div className="max-w-xl w-full mx-auto my-auto py-8">{children}</div>

@@ -410,5 +410,16 @@
 		"unlimited": "Illimité",
 		"coverAlt": "Image de couverture",
 		"reason": "Motif :"
+	},
+	"AuthLayout": {
+		"brandName": "Eventra",
+		"badge": "Conçu pour des moments mémorables",
+		"titlePart1": "Tout commence",
+		"titlePart2": "par être là.",
+		"description": "Découvrez, créez et gérez des événements qui rassemblent les gens.",
+		"testimonialQuote": "« Eventra a rendu l'organisation de notre sommet communautaire tellement fluide. »",
+		"testimonialAuthor": "Monir F.",
+		"testimonialRole": "Organisateur communautaire",
+		"backToEventra": "Retour à Eventra"
 	}
 }

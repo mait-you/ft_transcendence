@@ -410,5 +410,16 @@
 		"unlimited": "Unlimited",
 		"coverAlt": "Cover image",
 		"reason": "Reason:"
+	},
+	"AuthLayout": {
+		"brandName": "Eventra",
+		"badge": "Made for memorable moments",
+		"titlePart1": "Everything starts",
+		"titlePart2": "with showing up.",
+		"description": "Discover, create, and manage events that bring people together.",
+		"testimonialQuote": "“Eventra made organizing our community summit feel effortless.”",
+		"testimonialAuthor": "Monir F.",
+		"testimonialRole": "Community organizer",
+		"backToEventra": "Back to Eventra"
 	}
 }
