@@ -19,7 +19,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
 		location.pathname.startsWith(ROUTES.LOGIN) || location.pathname.startsWith(ROUTES.SIGNUP);
 	return (
 		<div
-			className={`flex min-h-screen flex-col bg-linear-to-br from-surface-sunken via-primary/20 to-surface-raised pb-14 md:pb-0`}
+			className={`flex min-h-screen flex-col bg-linear-to-br from-surface-sunken via-primary/20 to-surface-raised ${isAuthPage ? "" : "pb-14 md:pb-0"}`}
 		>
 			{!isAuthPage && <Navbar />}
 			<main className="flex flex-1 flex-col">{children}</main>
