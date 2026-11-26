@@ -342,13 +342,13 @@
 	"UseEvents": {
 		"error": "Failed to load events."
 	},
-	"MyEventsHeader": {
+	"PageHeader": {
 		"workspaceBadge": "Organizer workspace",
 		"title": "My Events",
 		"subtitle": "Create, review, and manage every stage of your events.",
 		"createButton": "Create Event"
 	},
-	"MyEventsToolbar": {
+	"DataToolbar": {
 		"searchAria": "Search events",
 		"searchPlaceholder": "Search events by title",
 		"sortBy": "Sort by:",
@@ -357,7 +357,7 @@
 		"sortDate": "Upcoming Events",
 		"sortMenuAria": "Sort options"
 	},
-	"DeleteEventModal": {
+	"DeleteModal": {
 		"modalDeleteTitle": "Delete Event",
 		"modalDeleteMessage": "Are you sure you want to delete \"{{title}}\" event? This action is permanent and cannot be undone.",
 		"modalCancel": "Cancel",
@@ -375,7 +375,7 @@
 		"actionUnpublishing": "Unpublishing...",
 		"actionUnpublish": "Unpublish"
 	},
-	"MyEventsTable": {
+	"DataTable": {
 		"statusDraft": "Draft",
 		"statusPending": "Pending",
 		"statusApproved": "Approved",
@@ -394,5 +394,17 @@
 		"tableActions": "Actions",
 		"coverAlt": "Cover image",
 		"tableReason": "Reason:"
+	},
+	"DataCard": {
+		"statusDraft": "Draft",
+		"statusPending": "Pending",
+		"statusApproved": "Approved",
+		"statusPublished": "Published",
+		"statusRejected": "Rejected",
+		"statusSuspended": "Suspended",
+		"statusCompleted": "Completed",
+		"unlimited": "Unlimited",
+		"coverAlt": "Cover image",
+		"reason": "Reason:"
 	}
 }

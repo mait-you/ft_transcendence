@@ -342,13 +342,13 @@
 	"UseEvents": {
 		"error": "فشل تحميل الفعاليات."
 	},
-	"MyEventsHeader": {
+	"PageHeader": {
 		"workspaceBadge": "مساحة المنظم",
 		"title": "فعالياتي",
 		"subtitle": "أنشئ وراجع وأدر كل مرحلة من مراحل فعالياتك.",
 		"createButton": "إنشاء فعالية"
 	},
-	"MyEventsToolbar": {
+	"DataToolbar": {
 		"searchAria": "البحث في الفعاليات",
 		"searchPlaceholder": "البحث في الفعاليات بالاسم",
 		"sortBy": "ترتيب حسب:",
@@ -357,7 +357,7 @@
 		"sortDate": "الفعاليات القادمة",
 		"sortMenuAria": "خيارات الترتيب"
 	},
-	"DeleteEventModal": {
+	"DeleteModal": {
 		"modalDeleteTitle": "حذف الفعالية",
 		"modalDeleteMessage": "هل أنت متأكد من رغبتك في حذف فعالية \"{{title}}\"؟ هذا الإجراء نهائي ولا يمكن التراجع عنه.",
 		"modalCancel": "إلغاء",
@@ -375,7 +375,7 @@
 		"actionUnpublishing": "جارٍ الإلغاء...",
 		"actionUnpublish": "إلغاء النشر"
 	},
-	"MyEventsTable": {
+	"DataTable": {
 		"statusDraft": "مسودة",
 		"statusPending": "قيد المراجعة",
 		"statusApproved": "مقبولة",
@@ -394,5 +394,17 @@
 		"tableActions": "الإجراءات",
 		"coverAlt": "صورة الغلاف",
 		"tableReason": "السبب:"
+	},
+	"DataCard": {
+		"statusDraft": "مسودة",
+		"statusPending": "قيد المراجعة",
+		"statusApproved": "مقبولة",
+		"statusPublished": "منشورة",
+		"statusRejected": "مرفوضة",
+		"statusSuspended": "معلقة",
+		"statusCompleted": "مكتملة",
+		"unlimited": "غير محدود",
+		"coverAlt": "صورة الغلاف",
+		"reason": "السبب:"
 	}
 }

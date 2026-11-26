@@ -3,19 +3,14 @@ import { useTranslation } from "react-i18next";
 import { AlertDialog } from "@heroui/react";
 import type { OrganizerEvent } from "@/types";
 
-interface DeleteEventModalProps {
+interface DeleteModalProps {
 	event: OrganizerEvent | null;
 	isDeleting: boolean;
 	onClose: () => void;
 	onConfirm: (id: string) => void;
 }
 
-export const DeleteEventModal = ({
-	event,
-	isDeleting,
-	onClose,
-	onConfirm,
-}: DeleteEventModalProps) => {
+export const DeleteModal = ({ event, isDeleting, onClose, onConfirm }: DeleteModalProps) => {
 	const { t } = useTranslation();
 
 	return (
@@ -42,7 +37,7 @@ export const DeleteEventModal = ({
 								id="delete-dialog-title"
 								className="font-display text-lg font-bold text-default"
 							>
-								{t("DeleteEventModal.modalDeleteTitle")}
+								{t("DeleteModal.modalDeleteTitle")}
 							</h3>
 						</AlertDialog.Header>
 
@@ -51,7 +46,7 @@ export const DeleteEventModal = ({
 								id="delete-dialog-description"
 								className="text-sm text-secondary leading-relaxed"
 							>
-								{t("DeleteEventModal.modalDeleteMessage", {
+								{t("DeleteModal.modalDeleteMessage", {
 									title: event?.title,
 								})}
 							</p>
@@ -64,7 +59,7 @@ export const DeleteEventModal = ({
 								isDisabled={isDeleting}
 								onClick={onClose}
 							>
-								{t("DeleteEventModal.modalCancel")}
+								{t("DeleteModal.modalCancel")}
 							</Button>
 							<Button
 								variant="danger"
@@ -74,8 +69,8 @@ export const DeleteEventModal = ({
 								onClick={() => event && onConfirm(event.id)}
 							>
 								{isDeleting
-									? t("DeleteEventModal.modalDeleting")
-									: t("DeleteEventModal.modalDelete")}
+									? t("DeleteModal.modalDeleting")
+									: t("DeleteModal.modalDelete")}
 							</Button>
 						</AlertDialog.Footer>
 					</AlertDialog.Dialog>

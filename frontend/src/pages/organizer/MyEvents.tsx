@@ -10,10 +10,10 @@ import {
 } from "@/services/eventService";
 import type { OrganizerEvent, EventStatus } from "@/types";
 import axios from "axios";
-import { MyEventsHeader } from "@/components/my-events/MyEventsHeader";
-import { MyEventsToolbar, type SortOption } from "@/components/my-events/MyEventsToolbar";
-import { DeleteEventModal } from "@/components/my-events/DeleteEventModal";
-import { MyEventsTable, type ResultTypes } from "@/components/my-events/MyEventsTable";
+import { PageHeader } from "@/components/layout/dashboard/PageHeader";
+import { DataToolbar, type SortOption } from "@/components/layout/dashboard/DataToolbar";
+import { DeleteModal } from "@/components/layout/dashboard/DeleteModal";
+import { DataTable, type ResultTypes } from "@/components/layout/dashboard/DataTable";
 
 export const MyEvents = () => {
 	const { t } = useTranslation();
@@ -163,9 +163,9 @@ export const MyEvents = () => {
 
 	return (
 		<>
-			<MyEventsHeader />
+			<PageHeader />
 
-			<MyEventsToolbar
+			<DataToolbar
 				searchQuery={searchQuery}
 				onSearchChange={(value) => {
 					setSearchQuery(value);
@@ -200,7 +200,7 @@ export const MyEvents = () => {
 				className="mb-8 md:max-w-160"
 			/>
 
-			<MyEventsTable
+			<DataTable
 				events={paginatedEvents}
 				resultsStatus={resultsStatus}
 				totalFilteredCount={filteredEvents.length}
@@ -223,7 +223,7 @@ export const MyEvents = () => {
 				className="mt-10 mx-auto"
 			/>
 
-			<DeleteEventModal
+			<DeleteModal
 				event={eventToDelete}
 				isDeleting={isDeleting}
 				onClose={() => setEventToDelete(null)}

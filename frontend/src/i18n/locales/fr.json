@@ -342,13 +342,13 @@
 	"UseEvents": {
 		"error": "Échec du chargement des événements."
 	},
-	"MyEventsHeader": {
+	"PageHeader": {
 		"workspaceBadge": "Espace organisateur",
 		"title": "Mes Événements",
 		"subtitle": "Créez, examinez et gérez chaque étape de vos événements.",
 		"createButton": "Créer un événement"
 	},
-	"MyEventsToolbar": {
+	"DataToolbar": {
 		"searchAria": "Rechercher des événements",
 		"searchPlaceholder": "Rechercher des événements par titre",
 		"sortBy": "Trier par :",
@@ -357,7 +357,7 @@
 		"sortDate": "Événements à venir",
 		"sortMenuAria": "Options de tri"
 	},
-	"DeleteEventModal": {
+	"DeleteModal": {
 		"modalDeleteTitle": "Supprimer l'événement",
 		"modalDeleteMessage": "Êtes-vous sûr de vouloir supprimer l'événement \"{{title}}\" ? Cette action est irréversible.",
 		"modalCancel": "Annuler",
@@ -375,7 +375,7 @@
 		"actionUnpublishing": "Dépublication...",
 		"actionUnpublish": "Dépublier"
 	},
-	"MyEventsTable": {
+	"DataTable": {
 		"statusDraft": "Brouillon",
 		"statusPending": "En attente",
 		"statusApproved": "Approuvé",
@@ -394,5 +394,17 @@
 		"tableActions": "Actions",
 		"coverAlt": "Image de couverture",
 		"tableReason": "Motif :"
+	},
+	"DataCard": {
+		"statusDraft": "Brouillon",
+		"statusPending": "En attente",
+		"statusApproved": "Approuvé",
+		"statusPublished": "Publié",
+		"statusRejected": "Refusé",
+		"statusSuspended": "Suspendu",
+		"statusCompleted": "Terminé",
+		"unlimited": "Illimité",
+		"coverAlt": "Image de couverture",
+		"reason": "Motif :"
 	}
 }
