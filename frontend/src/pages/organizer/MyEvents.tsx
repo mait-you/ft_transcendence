@@ -59,7 +59,7 @@ export const MyEvents = () => {
 			);
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data.message);
+				setActionError(err.response?.data?.message || t("MyEvents.errorSubmit"));
 			} else {
 				setActionError(t("MyEvents.errorSubmit"));
 			}
@@ -82,7 +82,7 @@ export const MyEvents = () => {
 			);
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data.message || t("MyEvents.errorPublish"));
+				setActionError(err.response?.data?.message || t("MyEvents.errorPublish"));
 			} else {
 				setActionError(t("MyEvents.errorPublish"));
 			}
@@ -105,7 +105,7 @@ export const MyEvents = () => {
 			);
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data?.message);
+				setActionError(err.response?.data?.message || t("MyEvents.errorUnpublish"));
 			} else {
 				setActionError(t("MyEvents.errorUnpublish"));
 			}
@@ -123,7 +123,7 @@ export const MyEvents = () => {
 			setEventToDelete(null);
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data?.message);
+				setActionError(err.response?.data?.message || t("MyEvents.errorDelete"));
 			} else {
 				setActionError(t("MyEvents.errorDelete"));
 			}

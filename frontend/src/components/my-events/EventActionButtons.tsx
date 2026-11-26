@@ -76,13 +76,6 @@ export const EventActionButtons = ({
 			return (
 				<div className="flex items-center gap-2">
 					<Button
-						variant="secondary"
-						size="sm"
-						onClick={() => navigate(`/dashboard/events/${event.id}/edit`)}
-					>
-						{t("MyEvents.actionEdit")}
-					</Button>
-					<Button
 						variant="primary"
 						size="sm"
 						isPending={loading === event.id}
