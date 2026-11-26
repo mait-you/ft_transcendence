@@ -17,7 +17,7 @@ import { MyEventsTable, type ResultTypes } from "@/components/my-events/MyEvents
 
 export const MyEvents = () => {
 	const { t } = useTranslation();
-	const limit = 6;
+	const limit = 10;
 	const [searchQuery, setSearchQuery] = useState("");
 	const [events, setEvents] = useState<OrganizerEvent[]>([]);
 	const [activeTab, setActiveTab] = useState("all");
