@@ -102,13 +102,13 @@ export const Login = () => {
 	return (
 		<AuthLayout>
 			<div className="mb-6">
-				<span className="text-xs uppercase tracking-wider font-semibold ">
+				<span className="text-sm uppercase tracking-wider font-semibold ">
 					{t("Login.welcomeBack")}
 				</span>
-				<h1 className="font-display text-2xl font-bold text-default mt-1">
+				<h1 className="font-display text-3xl font-bold text-default mt-1">
 					{t("Login.title")}
 				</h1>
-				<p className="text-sm text-secondary mt-1">{t("Login.description")}</p>
+				<p className="text-md text-secondary mt-1">{t("Login.description")}</p>
 			</div>
 
 			<Form validationBehavior="aria" className="space-y-4" onSubmit={handleSubmit}>
@@ -128,7 +128,7 @@ export const Login = () => {
 					</Alert>
 				)}
 				<TextField isInvalid={!!fieldErrors.email} isRequired>
-					<Label className="text-sm font-medium text-default">
+					<Label className="text-md font-medium text-default">
 						{t("Login.emailLabel")}
 					</Label>
 					<Input
@@ -144,7 +144,7 @@ export const Login = () => {
 				</TextField>
 
 				<TextField isInvalid={!!fieldErrors.password} isRequired>
-					<Label className="text-sm font-medium text-default">
+					<Label className="text-md font-medium text-default">
 						{t("Login.passwordLabel")}
 					</Label>
 
@@ -174,13 +174,13 @@ export const Login = () => {
 					<FieldError>{fieldErrors.password}</FieldError>
 				</TextField>
 
-				<div className="flex justify-between items-center text-sm pt-1">
+				<div className="flex justify-between items-center text-md pt-1">
 					<Checkbox name="remember" isSelected={rememberMe} onChange={setRememberMe}>
-						<Checkbox.Content className="text-secondary">
+						<Checkbox.Content className="text-secondary text-md">
 							<Checkbox.Control>
 								<Checkbox.Indicator />
 							</Checkbox.Control>
-							{t("Login.rememberMe")}
+							<span className="text-md">{t("Login.rememberMe")}</span>
 						</Checkbox.Content>
 					</Checkbox>
 					<Link
@@ -199,7 +199,7 @@ export const Login = () => {
 			<div className="mt-6 flex flex-col gap-4">
 				<div className="flex items-center gap-3">
 					<Separator className="flex-1" />
-					<span className="text-xs text-secondary uppercase">
+					<span className="text-sm text-secondary uppercase">
 						{t("Login.orContinueWith")}
 					</span>
 					<Separator className="flex-1" />
@@ -216,7 +216,7 @@ export const Login = () => {
 				</Button>
 			</div>
 
-			<p className="mt-6 text-center text-sm text-secondary">
+			<p className="mt-6 text-center text-md text-secondary">
 				{t("Login.noAccount")}{" "}
 				<Link to={ROUTES.SIGNUP} className="font-medium text-primary hover:underline">
 					{t("Login.createAccount")}

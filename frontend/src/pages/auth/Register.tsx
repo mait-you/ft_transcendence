@@ -98,13 +98,13 @@ export const Register = () => {
 	return (
 		<AuthLayout>
 			<div className="mb-6">
-				<span className="text-xs uppercase tracking-wider font-semibold text-primary">
+				<span className="text-sm uppercase tracking-wider font-semibold text-primary">
 					{t("Register.badge")}
 				</span>
 				<h1 className="font-display text-2xl font-bold text-default mt-1">
 					{t("Register.title")}
 				</h1>
-				<p className="text-sm text-secondary mt-1">{t("Register.description")}</p>
+				<p className="text-md text-secondary mt-1">{t("Register.description")}</p>
 			</div>
 
 			<Form validationBehavior="aria" className="space-y-4" onSubmit={handleSubmit}>
@@ -115,7 +115,7 @@ export const Register = () => {
 				)}
 
 				<TextField isInvalid={!!fieldErrors.name} isRequired>
-					<Label className="text-sm font-medium text-default">
+					<Label className="text-md font-medium text-default">
 						{t("Register.nameLabel")}
 					</Label>
 					<Input
@@ -133,7 +133,7 @@ export const Register = () => {
 				</TextField>
 
 				<TextField isInvalid={!!fieldErrors.email} isRequired>
-					<Label className="text-sm font-medium text-default">
+					<Label className="text-md font-medium text-default">
 						{t("Register.emailLabel")}
 					</Label>
 					<Input
@@ -151,7 +151,7 @@ export const Register = () => {
 				</TextField>
 
 				<TextField isInvalid={!!fieldErrors.password} isRequired>
-					<Label className="text-sm font-medium text-default">
+					<Label className="text-md font-medium text-default">
 						{t("Register.passwordLabel")}
 					</Label>
 					<InputGroup className="border border-default">
@@ -186,7 +186,7 @@ export const Register = () => {
 				</TextField>
 
 				<TextField isInvalid={!!fieldErrors.confirmPassword} isRequired>
-					<Label className="text-sm font-medium text-default">
+					<Label className="text-md font-medium text-default">
 						{t("Register.confirmPasswordLabel")}
 					</Label>
 					<Input
@@ -211,7 +211,7 @@ export const Register = () => {
 			<div className="mt-6 flex flex-col gap-4">
 				<div className="relative flex items-center justify-center">
 					<span className="absolute w-full border-t border-default"></span>
-					<span className="relative bg-surface-raised px-3 text-xs uppercase tracking-wider text-secondary">
+					<span className="relative bg-surface-raised px-3 text-md uppercase tracking-wider text-secondary">
 						{t("Register.orContinueWith")}
 					</span>
 				</div>
@@ -225,7 +225,7 @@ export const Register = () => {
 					<FcGoogle size={20} />
 					{t("Register.continueWithGoogle")}
 				</Button>
-				<p className="text-xs text-center text-secondary">
+				<p className="text-sm text-center text-secondary">
 					{t("Register.termsAgreement")}{" "}
 					<Link to={ROUTES.TERMS} className="underline hover:text-primary">
 						{t("Register.termsLink")}
@@ -238,7 +238,7 @@ export const Register = () => {
 				</p>
 			</div>
 
-			<p className="mt-6 text-center text-sm text-secondary">
+			<p className="mt-6 text-center text-md text-secondary">
 				{t("Register.alreadyHaveAccount")}{" "}
 				<Link to={ROUTES.LOGIN} className="font-medium text-primary hover:underline">
 					{t("Register.loginLink")}
