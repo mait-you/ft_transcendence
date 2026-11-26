@@ -45,6 +45,7 @@
 	--background-color-neutral-secondary-hovered: var(--ds-background-neutral-secondary-hovered);
 	--background-color-neutral-secondary-pressed: var(--ds-background-neutral-secondary-pressed);
 	--background-color-neutral-bold: var(--ds-background-neutral-bold);
+	--background-color-auth-banner: var(--ds-background-auth-banner);
 
 	/* Backgrounds — primary */
 	--background-color-primary: var(--ds-background-primary);

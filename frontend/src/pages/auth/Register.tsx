@@ -14,6 +14,7 @@ import { setApiToken } from "@/services/api";
 import { loginUser, registerUser } from "@/services/authService";
 import { fetchMyProfile } from "@/services/userService";
 import { getRegisterSchema } from "@/validations/authValidation";
+import { AuthLayout } from "@/components/layout/AuthLayout";
 
 type FieldErrors = {
 	name?: string;
@@ -95,7 +96,7 @@ export const Register = () => {
 	};
 
 	return (
-		<div className="max-w-md w-full mx-auto my-12 p-8 bg-surface-raised border border-default rounded-2xl shadow-raised">
+		<AuthLayout>
 			<div className="mb-6">
 				<span className="text-xs uppercase tracking-wider font-semibold text-primary">
 					{t("Register.badge")}
@@ -243,7 +244,7 @@ export const Register = () => {
 					{t("Register.loginLink")}
 				</Link>
 			</p>
-		</div>
+		</AuthLayout>
 	);
 };
 

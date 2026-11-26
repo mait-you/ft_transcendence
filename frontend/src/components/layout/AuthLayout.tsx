@@ -1,0 +1,77 @@
+import { type ReactNode } from "react";
+import { Avatar, Button, Chip } from "@/components/ui";
+import { ROUTES } from "@/constants";
+import { useNavigate } from "react-router-dom";
+import logo from "@/assets/logo.svg";
+import { useTranslation } from "react-i18next";
+import { LuArrowLeft } from "react-icons/lu";
+
+interface AuthLayoutProps {
+	children: ReactNode;
+}
+
+export const AuthLayout = ({ children }: AuthLayoutProps) => {
+	const { t } = useTranslation();
+	const navigate = useNavigate();
+
+	return (
+		<div className="flex flex-1">
+			<div className="bg-auth-banner hidden md:flex md:w-[45%] py-12 px-10 flex-col justify-between relative overflow-hidden border-r border-white/5 before:absolute before:-top-32 before:-right-50 before:w-130 before:h-130 before:bg-primary before:rounded-full before:opacity-35 before:pointer-events-none after:absolute after:-bottom-60 after:-left-50 after:w-130 after:h-130 after:bg-highlight after:rounded-full after:opacity-25 after:pointer-events-none">
+				<div className="relative z-10">
+					<Button
+						variant="ghost"
+						onPress={() => navigate(ROUTES.HOME)}
+						className="p-0 h-auto hover:bg-transparent -ml-1 inline-flex"
+					>
+						<span className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-white">
+							<img src={logo} alt="" className="size-8" />
+							{t("Navbar.brandName")}
+						</span>
+					</Button>
+				</div>
+
+				<div className="my-auto py-8 relative z-10">
+					<Chip
+						color="default"
+						variant="secondary"
+						size="sm"
+						className="uppercase tracking-wider font-semibold text-[11px] mb-5 bg-white/10 text-white/90 border border-white/10"
+					>
+						Made for memorable moments
+					</Chip>
+					<h1 className="font-display text-3xl font-bold tracking-tight text-white md:text-4xl lg:text-5xl xl:text-6xl leading-[1.15]">
+						Everything starts <br /> with showing up.
+					</h1>
+					<p className="text-base text-white/50 mt-4 max-w-md leading-relaxed">
+						Discover, create, and manage events that bring people together.
+					</p>
+				</div>
+
+				<div className="backdrop-blur-md bg-white/5 border border-white/10 rounded-xl p-4 flex items-center gap-3.5 mt-auto shadow-sm max-w-max relative z-10">
+					<Avatar name="Amal L." size="md" className="border border-white/20" />
+					<div className="flex flex-col min-w-0">
+						<p className="text-sm text-white/90 italic">
+							“Eventra made organizing our community summit feel effortless.”
+						</p>
+						<span className="text-xs text-neutral-300/90 font-medium mt-1">
+							Monir F. · Community organizer
+						</span>
+					</div>
+				</div>
+			</div>
+			<div className="w-full md:w-[55%] bg-surface-raised px-6 py-8 md:px-12 md:py-10 flex flex-col min-h-full z-10">
+				<div>
+					<Button
+						variant="ghost"
+						onPress={() => navigate(ROUTES.HOME)}
+						className="inline-flex items-center gap-2 text-secondary hover:text-default -ml-2"
+					>
+						<LuArrowLeft />
+						{t("Login.backToEventra", "Back to Eventra")}
+					</Button>
+				</div>
+				<div className="max-w-xl w-full mx-auto my-auto py-8">{children}</div>
+			</div>
+		</div>
+	);
+};

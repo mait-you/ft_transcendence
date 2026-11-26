@@ -15,7 +15,6 @@ import { useTranslation } from "react-i18next";
 import { LuEye, LuEyeOff } from "react-icons/lu";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { z } from "zod";
-
 import { Alert, Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useAuth } from "@/hooks";
@@ -23,6 +22,7 @@ import { setApiToken } from "@/services/api";
 import { loginUser } from "@/services/authService";
 import { fetchMyProfile } from "@/services/userService";
 import { getLoginSchema } from "@/validations/authValidation";
+import { AuthLayout } from "@/components/layout/AuthLayout";
 
 type FieldErrors = {
 	email?: string;
@@ -100,9 +100,9 @@ export const Login = () => {
 	};
 
 	return (
-		<div className="max-w-md w-full mx-auto my-12 p-8 bg-surface-raised border border-default rounded-2xl shadow-raised">
+		<AuthLayout>
 			<div className="mb-6">
-				<span className="text-xs uppercase tracking-wider font-semibold text-primary">
+				<span className="text-xs uppercase tracking-wider font-semibold ">
 					{t("Login.welcomeBack")}
 				</span>
 				<h1 className="font-display text-2xl font-bold text-default mt-1">
@@ -222,7 +222,7 @@ export const Login = () => {
 					{t("Login.createAccount")}
 				</Link>
 			</p>
-		</div>
+		</AuthLayout>
 	);
 };
 
