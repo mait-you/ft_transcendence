@@ -20,7 +20,9 @@ import { AppError } from "../utils/errors.js";
 async function getEvents(req: Request, res: Response) {
 	try {
 		const query = Object.fromEntries(
-			Object.entries(req.query).filter(([, value]) => value !== ""),
+			Object.entries(req.query).filter(
+				([, value]) => typeof value !== "string" || value.trim() !== "",
+			),
 		);
 		const parsed = eventQuerySchema.safeParse(query);
 		if (!parsed.success) {
