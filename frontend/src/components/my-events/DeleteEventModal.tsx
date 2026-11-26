@@ -42,7 +42,7 @@ export const DeleteEventModal = ({
 								id="delete-dialog-title"
 								className="font-display text-lg font-bold text-default"
 							>
-								{t("MyEvents.modalDeleteTitle")}
+								{t("DeleteEventModal.modalDeleteTitle")}
 							</h3>
 						</AlertDialog.Header>
 
@@ -51,7 +51,7 @@ export const DeleteEventModal = ({
 								id="delete-dialog-description"
 								className="text-sm text-secondary leading-relaxed"
 							>
-								{t("MyEvents.modalDeleteMessage", {
+								{t("DeleteEventModal.modalDeleteMessage", {
 									title: event?.title,
 								})}
 							</p>
@@ -64,7 +64,7 @@ export const DeleteEventModal = ({
 								isDisabled={isDeleting}
 								onClick={onClose}
 							>
-								{t("MyEvents.modalCancel")}
+								{t("DeleteEventModal.modalCancel")}
 							</Button>
 							<Button
 								variant="danger"
@@ -74,8 +74,8 @@ export const DeleteEventModal = ({
 								onClick={() => event && onConfirm(event.id)}
 							>
 								{isDeleting
-									? t("MyEvents.modalDeleting")
-									: t("MyEvents.modalDelete")}
+									? t("DeleteEventModal.modalDeleting")
+									: t("DeleteEventModal.modalDelete")}
 							</Button>
 						</AlertDialog.Footer>
 					</AlertDialog.Dialog>

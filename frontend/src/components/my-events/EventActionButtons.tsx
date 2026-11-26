@@ -35,7 +35,7 @@ export const EventActionButtons = ({
 						size="sm"
 						onClick={() => navigate(`/dashboard/events/${event.id}/edit`)}
 					>
-						{t("MyEvents.actionEdit")}
+						{t("EventActionButtons.actionEdit")}
 					</Button>
 					<Button
 						variant="primary"
@@ -45,14 +45,14 @@ export const EventActionButtons = ({
 						onClick={() => onSubmit(event.id)}
 					>
 						{loading === event.id
-							? t("MyEvents.actionSubmitting")
-							: t("MyEvents.actionSubmit")}
+							? t("EventActionButtons.actionSubmitting")
+							: t("EventActionButtons.actionSubmit")}
 					</Button>
 					<Button
 						variant="danger-soft"
 						size="sm"
 						isIconOnly
-						aria-label={`${t("MyEvents.actionDeleteEvent")}: ${event.title}`}
+						aria-label={`${t("EventActionButtons.actionDeleteEvent")}: ${event.title}`}
 						isDisabled={isDeleting}
 						onClick={() => onDelete(event)}
 					>
@@ -68,7 +68,7 @@ export const EventActionButtons = ({
 						size="sm"
 						onClick={() => navigate(`/events/${event.id}`)}
 					>
-						{t("MyEvents.actionView")}
+						{t("EventActionButtons.actionView")}
 					</Button>
 				</div>
 			);
@@ -83,14 +83,14 @@ export const EventActionButtons = ({
 						onClick={() => onPublish(event.id)}
 					>
 						{loading === event.id
-							? t("MyEvents.actionPublishing")
-							: t("MyEvents.actionPublish")}
+							? t("EventActionButtons.actionPublishing")
+							: t("EventActionButtons.actionPublish")}
 					</Button>
 					<Button
 						variant="danger-soft"
 						size="sm"
 						isIconOnly
-						aria-label={`${t("MyEvents.actionDeleteEvent")}: ${event.title}`}
+						aria-label={`${t("EventActionButtons.actionDeleteEvent")}: ${event.title}`}
 						isDisabled={isDeleting}
 						onClick={() => onDelete(event)}
 					>
@@ -106,7 +106,7 @@ export const EventActionButtons = ({
 						size="sm"
 						onClick={() => navigate(`/events/${event.id}`)}
 					>
-						{t("MyEvents.actionView")}
+						{t("EventActionButtons.actionView")}
 					</Button>
 					<Button
 						variant="primary"
@@ -116,8 +116,8 @@ export const EventActionButtons = ({
 						onClick={() => onUnpublish(event.id)}
 					>
 						{loading === event.id
-							? t("MyEvents.actionUnpublishing")
-							: t("MyEvents.actionUnpublish")}
+							? t("EventActionButtons.actionUnpublishing")
+							: t("EventActionButtons.actionUnpublish")}
 					</Button>
 				</div>
 			);
@@ -129,7 +129,7 @@ export const EventActionButtons = ({
 						size="sm"
 						onClick={() => navigate(`/dashboard/events/${event.id}/edit`)}
 					>
-						{t("MyEvents.actionEdit")}
+						{t("EventActionButtons.actionEdit")}
 					</Button>
 					<Button
 						variant="primary"
@@ -139,14 +139,14 @@ export const EventActionButtons = ({
 						onClick={() => onSubmit(event.id)}
 					>
 						{loading === event.id
-							? t("MyEvents.actionSubmitting")
-							: t("MyEvents.actionSubmit")}
+							? t("EventActionButtons.actionSubmitting")
+							: t("EventActionButtons.actionSubmit")}
 					</Button>
 					<Button
 						variant="danger-soft"
 						size="sm"
 						isIconOnly
-						aria-label={`${t("MyEvents.actionDeleteEvent")}: ${event.title}`}
+						aria-label={`${t("EventActionButtons.actionDeleteEvent")}: ${event.title}`}
 						isDisabled={isDeleting}
 						onClick={() => onDelete(event)}
 					>
@@ -162,7 +162,7 @@ export const EventActionButtons = ({
 						size="sm"
 						onClick={() => navigate(`/events/${event.id}`)}
 					>
-						{t("MyEvents.actionView")}
+						{t("EventActionButtons.actionView")}
 					</Button>
 				</div>
 			);

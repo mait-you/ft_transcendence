@@ -12,12 +12,12 @@ export const MyEventsHeader = () => {
 		<div className="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-7 mb-10">
 			<div>
 				<span className="text-xs font-medium text-primary uppercase tracking-wider">
-					{t("MyEvents.workspaceBadge")}
+					{t("MyEventsHeader.workspaceBadge")}
 				</span>
 				<h1 className="font-display my-2 text-xl font-bold tracking-tight text-default md:text-3xl lg:text-4xl">
-					{t("MyEvents.title")}
+					{t("MyEventsHeader.title")}
 				</h1>
-				<p className="text-tertiary">{t("MyEvents.subtitle")}</p>
+				<p className="text-tertiary">{t("MyEventsHeader.subtitle")}</p>
 			</div>
 			<Button
 				variant="primary"
@@ -25,7 +25,7 @@ export const MyEventsHeader = () => {
 				onClick={() => navigate(ROUTES.DASHBOARD_CREATE_EVENT)}
 			>
 				<LuPlus className="size-4" aria-hidden="true" />
-				{t("MyEvents.createButton")}
+				{t("MyEventsHeader.createButton")}
 			</Button>
 		</div>
 	);

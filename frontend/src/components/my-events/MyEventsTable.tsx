@@ -50,25 +50,25 @@ export const MyEventsTable = ({
 	const getStatusLabel = (status: EventStatus) => {
 		switch (status) {
 			case "draft":
-				return t("MyEvents.statusDraft");
+				return t("MyEventsTable.statusDraft");
 			case "pending":
-				return t("MyEvents.statusPending");
+				return t("MyEventsTable.statusPending");
 			case "approved":
-				return t("MyEvents.statusApproved");
+				return t("MyEventsTable.statusApproved");
 			case "published":
-				return t("MyEvents.statusPublished");
+				return t("MyEventsTable.statusPublished");
 			case "rejected":
-				return t("MyEvents.statusRejected");
+				return t("MyEventsTable.statusRejected");
 			case "suspended":
-				return t("MyEvents.statusSuspended");
+				return t("MyEventsTable.statusSuspended");
 			case "completed":
-				return t("MyEvents.statusCompleted");
+				return t("MyEventsTable.statusCompleted");
 		}
 	};
 
 	const formatTickets = (remaining: number | null, capacity: number | null) => {
 		if (capacity === null || capacity === undefined) {
-			return t("MyEvents.tableUnlimited");
+			return t("MyEventsTable.tableUnlimited");
 		}
 		return `${remaining ?? 0} / ${capacity}`;
 	};
@@ -76,25 +76,27 @@ export const MyEventsTable = ({
 	return (
 		<ResultsState
 			loading={resultsStatus === "loading"}
-			error={resultsStatus === "error" ? { message: t("MyEvents.errorLoadFailed") } : null}
+			error={
+				resultsStatus === "error" ? { message: t("MyEventsTable.errorLoadFailed") } : null
+			}
 			isEmpty={
 				resultsStatus === "empty" ||
 				(resultsStatus === "results" && totalFilteredCount === 0)
 			}
-			emptyMessage={t("MyEvents.emptyMessage")}
+			emptyMessage={t("MyEventsTable.emptyMessage")}
 			layout="list"
 			skeletonCount={skeletonCount}
 			skeletonClassName="h-16 min-w-full bg-surface-raised"
 		>
 			<Table className="">
 				<Table.ScrollContainer>
-					<Table.Content aria-label={t("MyEvents.tableAria")}>
+					<Table.Content aria-label={t("MyEventsTable.tableAria")}>
 						<Table.Header className="bg-surface-raised">
-							<Table.Column isRowHeader>{t("MyEvents.tableEvent")}</Table.Column>
-							<Table.Column>{t("MyEvents.tableStatus")}</Table.Column>
-							<Table.Column>{t("MyEvents.tableDate")}</Table.Column>
-							<Table.Column>{t("MyEvents.tableTickets")}</Table.Column>
-							<Table.Column>{t("MyEvents.tableActions")}</Table.Column>
+							<Table.Column isRowHeader>{t("MyEventsTable.tableEvent")}</Table.Column>
+							<Table.Column>{t("MyEventsTable.tableStatus")}</Table.Column>
+							<Table.Column>{t("MyEventsTable.tableDate")}</Table.Column>
+							<Table.Column>{t("MyEventsTable.tableTickets")}</Table.Column>
+							<Table.Column>{t("MyEventsTable.tableActions")}</Table.Column>
 						</Table.Header>
 						<Table.Body>
 							{events.map((eventInfo) => {
@@ -107,7 +109,7 @@ export const MyEventsTable = ({
 												{eventInfo.cover_image && (
 													<img
 														src={eventInfo.cover_image}
-														alt={t("MyEvents.coverAlt")}
+														alt={t("MyEventsTable.coverAlt")}
 														className="size-10 rounded-lg object-cover"
 													/>
 												)}
@@ -123,7 +125,7 @@ export const MyEventsTable = ({
 													{eventInfo.event_status === "rejected" &&
 														eventInfo.rejection_reason && (
 															<span className="text-xs text-danger">
-																{t("MyEvents.tableReason")}{" "}
+																{t("MyEventsTable.tableReason")}{" "}
 																{eventInfo.rejection_reason}
 															</span>
 														)}
