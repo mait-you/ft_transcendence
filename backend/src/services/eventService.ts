@@ -1,5 +1,5 @@
 import { Prisma, ticket_status } from "@prisma/client";
-import { paginatedPrisma, prisma } from "../config/prisma.js";
+import { prisma } from "../config/prisma.js";
 import { calculateRemainingTickets } from "../utils/ticketInventory.js";
 import type { Event, EventWithDetails, CreateEventParams } from "../types/event.types.js";
 import type { EventSort } from "../validations/eventValidation.js";
@@ -113,7 +113,7 @@ function buildEventWhere(query: EventQueryInput): Prisma.eventsWhereInput {
 async function fetchAllEvents(
 	query: EventQueryInput,
 ): Promise<{ events: EventWithDetails[]; pageCount: number; totalCount: number }> {
-	const [events, meta] = await paginatedPrisma.events
+	const [events, meta] = await prisma.events
 		.paginate({
 			where: buildEventWhere(query),
 			orderBy: eventSortOptions[query.sort],
