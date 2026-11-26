@@ -1,5 +1,6 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@prisma/client";
+import { pagination } from "prisma-extension-pagination";
 
 const connectionString = `${process.env.DATABASE_URL}`;
 
@@ -9,5 +10,6 @@ const adapter = new PrismaPg({
 	query_timeout: 5000,
 });
 const prisma = new PrismaClient({ adapter });
+const paginatedPrisma = prisma.$extends(pagination());
 
-export { prisma };
+export { prisma, paginatedPrisma };
