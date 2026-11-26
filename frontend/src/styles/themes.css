@@ -35,7 +35,6 @@
 	--ds-background-neutral-secondary-hovered: var(--color-neutral-200);
 	--ds-background-neutral-secondary-pressed: var(--color-neutral-150);
 	--ds-background-neutral-bold: var(--color-neutral-850);
-	--ds-background-auth-banner: #17162e;
 
 	/* Backgrounds — primary */
 	--ds-background-primary: var(--color-indigo-500);
@@ -134,7 +133,6 @@
 	--ds-background-neutral-secondary-hovered: var(--color-neutral-700);
 	--ds-background-neutral-secondary-pressed: var(--color-neutral-800);
 	--ds-background-neutral-bold: var(--color-neutral-200);
-	--ds-background-auth-banner: #272357;
 
 	/* Backgrounds — primary */
 	--ds-background-primary: var(--color-indigo-500);

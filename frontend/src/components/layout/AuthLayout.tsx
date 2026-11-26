@@ -16,7 +16,7 @@ export const AuthLayout = ({ children }: AuthLayoutProps) => {
 
 	return (
 		<div className="flex flex-1">
-			<div className="bg-auth-banner hidden md:flex md:w-[45%] py-12 px-10 flex-col justify-between relative overflow-hidden border-r border-white/5 before:absolute before:-top-32 before:-right-50 before:w-130 before:h-130 before:bg-primary before:rounded-full before:opacity-35 before:pointer-events-none after:absolute after:-bottom-60 after:-left-50 after:w-130 after:h-130 after:bg-highlight after:rounded-full after:opacity-25 after:pointer-events-none">
+			<div className="bg-linear-to-br from-indigo-900 to-neutral-1000 hidden md:flex md:w-[45%] py-12 px-10 flex-col justify-between relative overflow-hidden border-r border-white/5 before:absolute before:-top-32 before:-right-50 before:w-130 before:h-130 before:bg-primary before:rounded-full before:opacity-35 before:pointer-events-none after:absolute after:-bottom-60 after:-left-50 after:w-130 after:h-130 after:bg-highlight after:rounded-full after:opacity-25 after:pointer-events-none">
 				<div className="relative z-10">
 					<Button
 						variant="ghost"
@@ -35,7 +35,7 @@ export const AuthLayout = ({ children }: AuthLayoutProps) => {
 						color="default"
 						variant="secondary"
 						size="sm"
-						className="uppercase tracking-wider font-semibold text-[11px] mb-5 bg-white/10 text-white/90 border border-white/10"
+						className="uppercase tracking-wider font-semibold text-xs mb-5 bg-white/10 text-white/90 border border-white/10"
 					>
 						{t("AuthLayout.badge")}
 					</Chip>
