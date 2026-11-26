@@ -227,7 +227,10 @@ export const MyEvents = () => {
 				event={eventToDelete}
 				isDeleting={isDeleting}
 				onClose={() => setEventToDelete(null)}
-				onConfirm={(id) => handleDelete(id)}
+				onConfirm={(id) => {
+					handleDelete(id);
+					setCurrentPage(1);
+				}}
 			/>
 		</>
 	);
