@@ -63,7 +63,7 @@ export const AuthLayout = ({ children }: AuthLayoutProps) => {
 					</div>
 				</div>
 			</div>
-			<div className="w-full md:w-[55%] bg-surface-raised px-6 py-8 md:px-12 md:py-10 flex flex-col min-h-full z-10">
+			<div className="w-full h-screen md:w-[55%] bg-surface-raised px-6 py-8 md:px-12 md:py-10 flex flex-col min-h-full z-10">
 				<div>
 					<Button
 						variant="ghost"
