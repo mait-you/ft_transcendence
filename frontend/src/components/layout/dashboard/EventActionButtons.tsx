@@ -65,6 +65,7 @@ export const EventActionButtons = ({
 				<div className="flex items-center gap-2">
 					<Button
 						variant="ghost-soft"
+						className="text-primary"
 						size="sm"
 						onClick={() => navigate(`/events/${event.id}`)}
 					>
@@ -103,6 +104,7 @@ export const EventActionButtons = ({
 				<div className="flex items-center gap-2">
 					<Button
 						variant="ghost-soft"
+						className="text-primary"
 						size="sm"
 						onClick={() => navigate(`/events/${event.id}`)}
 					>
@@ -159,6 +161,7 @@ export const EventActionButtons = ({
 				<div className="flex items-center gap-2">
 					<Button
 						variant="ghost-soft"
+						className="text-primary"
 						size="sm"
 						onClick={() => navigate(`/events/${event.id}`)}
 					>
