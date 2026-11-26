@@ -101,7 +101,7 @@ export const Register = () => {
 				<span className="text-sm uppercase tracking-wider font-semibold text-primary">
 					{t("Register.badge")}
 				</span>
-				<h1 className="font-display text-2xl font-bold text-default mt-1">
+				<h1 className="font-display text-3xl font-bold text-default mt-1">
 					{t("Register.title")}
 				</h1>
 				<p className="text-md text-secondary mt-1">{t("Register.description")}</p>
