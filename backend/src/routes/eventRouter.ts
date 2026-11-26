@@ -3,6 +3,7 @@ import { authenticateUser, optionalAuthenticateUser } from "../middleware/authMi
 import { authorizeRoles } from "../middleware/authorizeRoles.js";
 import {
 	getEvents,
+	getOrganizerEvents,
 	getEvent,
 	createEvent,
 	updateEvent,
@@ -15,6 +16,12 @@ import {
 const router = express.Router();
 
 router.get("/", getEvents);
+router.get(
+	"/organizer",
+	authenticateUser,
+	authorizeRoles("ORGANIZER", "ADMIN"),
+	getOrganizerEvents,
+);
 router.get("/:id", optionalAuthenticateUser, getEvent);
 router.post("/", authenticateUser, authorizeRoles("ORGANIZER", "ADMIN"), createEvent);
 router.put("/:id", authenticateUser, authorizeRoles("ORGANIZER", "ADMIN"), updateEvent);

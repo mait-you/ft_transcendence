@@ -144,6 +144,21 @@
 		"title": "Log in",
 		"welcomeBack": "Welcome back"
 	},
+	"MyEvents": {
+		"errorActionFailed": "Action Failed",
+		"errorDelete": "Failed to delete event",
+		"errorPublish": "Failed to publish event",
+		"errorSubmit": "Failed to submit event",
+		"errorUnpublish": "Failed to unpublish event",
+		"tabAll": "All",
+		"tabApproved": "Approved",
+		"tabCompleted": "Completed",
+		"tabDraft": "Draft",
+		"tabPending": "Pending",
+		"tabPublished": "Published",
+		"tabRejected": "Rejected",
+		"tabSuspended": "Suspended"
+	},
 	"MyTickets": {
 		"badge": "My Tickets",
 		"description": "View your upcoming events and manage all the tickets you have purchased.",
@@ -330,5 +345,70 @@
 	},
 	"UseEvents": {
 		"error": "Failed to load events."
+	},
+	"PageHeader": {
+		"workspaceBadge": "Organizer workspace",
+		"title": "My Events",
+		"subtitle": "Create, review, and manage every stage of your events.",
+		"createButton": "Create Event"
+	},
+	"DataToolbar": {
+		"searchAria": "Search events",
+		"searchPlaceholder": "Search events by title",
+		"sortBy": "Sort by:",
+		"sortAria": "Sort",
+		"sortNewest": "Recently Created",
+		"sortDate": "Upcoming Events",
+		"sortMenuAria": "Sort options"
+	},
+	"DeleteModal": {
+		"modalDeleteTitle": "Delete Event",
+		"modalDeleteMessage": "Are you sure you want to delete \"{{title}}\" event? This action is permanent and cannot be undone.",
+		"modalCancel": "Cancel",
+		"modalDeleting": "Deleting...",
+		"modalDelete": "Delete"
+	},
+	"EventActionButtons": {
+		"actionEdit": "Edit",
+		"actionSubmitting": "Submitting...",
+		"actionSubmit": "Submit",
+		"actionDeleteEvent": "Delete event",
+		"actionView": "View",
+		"actionPublishing": "Publishing...",
+		"actionPublish": "Publish",
+		"actionUnpublishing": "Unpublishing...",
+		"actionUnpublish": "Unpublish"
+	},
+	"DataTable": {
+		"statusDraft": "Draft",
+		"statusPending": "Pending",
+		"statusApproved": "Approved",
+		"statusPublished": "Published",
+		"statusRejected": "Rejected",
+		"statusSuspended": "Suspended",
+		"statusCompleted": "Completed",
+		"tableUnlimited": "Unlimited",
+		"errorLoadFailed": "Failed to load events list.",
+		"emptyMessage": "No events match your current filter criteria.",
+		"tableAria": "My Events table",
+		"tableEvent": "Event",
+		"tableStatus": "Status",
+		"tableDate": "Date",
+		"tableTickets": "Tickets",
+		"tableActions": "Actions",
+		"coverAlt": "Cover image",
+		"tableReason": "Reason:"
+	},
+	"DataCard": {
+		"statusDraft": "Draft",
+		"statusPending": "Pending",
+		"statusApproved": "Approved",
+		"statusPublished": "Published",
+		"statusRejected": "Rejected",
+		"statusSuspended": "Suspended",
+		"statusCompleted": "Completed",
+		"unlimited": "Unlimited",
+		"coverAlt": "Cover image",
+		"reason": "Reason:"
 	}
 }

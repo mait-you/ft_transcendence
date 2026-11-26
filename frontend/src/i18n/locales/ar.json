@@ -144,6 +144,21 @@
 		"title": "تسجيل الدخول",
 		"welcomeBack": "مرحباً بعودتك"
 	},
+	"MyEvents": {
+		"errorActionFailed": "فشلت العملية",
+		"errorDelete": "فشل حذف الفعالية",
+		"errorPublish": "فشل نشر الفعالية",
+		"errorSubmit": "فشل إرسال الفعالية للمراجعة",
+		"errorUnpublish": "فشل إلغاء نشر الفعالية",
+		"tabAll": "الكل",
+		"tabApproved": "مقبولة",
+		"tabCompleted": "مكتملة",
+		"tabDraft": "مسودة",
+		"tabPending": "قيد المراجعة",
+		"tabPublished": "منشورة",
+		"tabRejected": "مرفوضة",
+		"tabSuspended": "معلقة"
+	},
 	"MyTickets": {
 		"badge": "تذاكري",
 		"description": "اعرض فعالياتك القادمة وأدر جميع التذاكر التي اشتريتها.",
@@ -330,5 +345,70 @@
 	},
 	"UseEvents": {
 		"error": "فشل تحميل الفعاليات."
+	},
+	"PageHeader": {
+		"workspaceBadge": "مساحة المنظم",
+		"title": "فعالياتي",
+		"subtitle": "أنشئ وراجع وأدر كل مرحلة من مراحل فعالياتك.",
+		"createButton": "إنشاء فعالية"
+	},
+	"DataToolbar": {
+		"searchAria": "البحث في الفعاليات",
+		"searchPlaceholder": "البحث في الفعاليات بالاسم",
+		"sortBy": "ترتيب حسب:",
+		"sortAria": "ترتيب",
+		"sortNewest": "الأحدث إنشاءً",
+		"sortDate": "الفعاليات القادمة",
+		"sortMenuAria": "خيارات الترتيب"
+	},
+	"DeleteModal": {
+		"modalDeleteTitle": "حذف الفعالية",
+		"modalDeleteMessage": "هل أنت متأكد من رغبتك في حذف فعالية \"{{title}}\"؟ هذا الإجراء نهائي ولا يمكن التراجع عنه.",
+		"modalCancel": "إلغاء",
+		"modalDeleting": "جارٍ الحذف...",
+		"modalDelete": "حذف"
+	},
+	"EventActionButtons": {
+		"actionEdit": "تعديل",
+		"actionSubmitting": "جارٍ الإرسال...",
+		"actionSubmit": "إرسال للمراجعة",
+		"actionDeleteEvent": "حذف الفعالية",
+		"actionView": "عرض",
+		"actionPublishing": "جارٍ النشر...",
+		"actionPublish": "نشر",
+		"actionUnpublishing": "جارٍ الإلغاء...",
+		"actionUnpublish": "إلغاء النشر"
+	},
+	"DataTable": {
+		"statusDraft": "مسودة",
+		"statusPending": "قيد المراجعة",
+		"statusApproved": "مقبولة",
+		"statusPublished": "منشورة",
+		"statusRejected": "مرفوضة",
+		"statusSuspended": "معلقة",
+		"statusCompleted": "مكتملة",
+		"tableUnlimited": "غير محدود",
+		"errorLoadFailed": "فشل تحميل قائمة الفعاليات.",
+		"emptyMessage": "لا توجد فعاليات تطابق معايير التصفية الحالية.",
+		"tableAria": "جدول فعالياتي",
+		"tableEvent": "الفعالية",
+		"tableStatus": "الحالة",
+		"tableDate": "التاريخ",
+		"tableTickets": "التذاكر",
+		"tableActions": "الإجراءات",
+		"coverAlt": "صورة الغلاف",
+		"tableReason": "السبب:"
+	},
+	"DataCard": {
+		"statusDraft": "مسودة",
+		"statusPending": "قيد المراجعة",
+		"statusApproved": "مقبولة",
+		"statusPublished": "منشورة",
+		"statusRejected": "مرفوضة",
+		"statusSuspended": "معلقة",
+		"statusCompleted": "مكتملة",
+		"unlimited": "غير محدود",
+		"coverAlt": "صورة الغلاف",
+		"reason": "السبب:"
 	}
 }
