@@ -140,11 +140,11 @@ export const MyEventsTable = ({
 											</Chip>
 										</Table.Cell>
 
-										<Table.Cell className="text-secondary whitespace-nowrap">
+										<Table.Cell className="text-secondary whitespace-nowrap flex md:table-cell md:gap-2 flex-col md:flex-row items-center">
 											<span className="font-medium text-default text-xs">
 												{startDate.day} {startDate.month} {startDate.year}
 											</span>
-											{" — "}
+											<span className="md:mx-1.5">—</span>
 											<span className="font-medium text-default text-xs">
 												{endDate.day} {endDate.month} {endDate.year}
 											</span>

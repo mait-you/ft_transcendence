@@ -197,7 +197,7 @@ export const MyEvents = () => {
 					setCurrentPage(1);
 				}}
 				variant="default"
-				className="mb-8"
+				className="mb-8 md:max-w-160"
 			/>
 
 			<MyEventsTable
