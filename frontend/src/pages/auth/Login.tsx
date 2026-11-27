@@ -179,8 +179,8 @@ export const Login = () => {
 
 				<div className="flex justify-between items-center text-md pt-1">
 					<Checkbox name="remember" isSelected={rememberMe} onChange={setRememberMe}>
-						<Checkbox.Content className="text-secondary text-md">
-							<Checkbox.Control>
+						<Checkbox.Content className="text-secondary text-md gap-2.5">
+							<Checkbox.Control className="border border-default rounded-sm before:rounded-sm">
 								<Checkbox.Indicator />
 							</Checkbox.Control>
 							<span className="text-md">{t("Login.rememberMe")}</span>
