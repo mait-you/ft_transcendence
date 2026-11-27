@@ -412,19 +412,50 @@
 		"reason": "السبب:"
 	},
 	"Dashboard": {
+		"errorActionFailed": "فشل الإجراء",
+		"errorPublish": "فشل نشر الفعالية",
+		"errorSubmit": "فشل إرسال الفعالية",
 		"subtitle": "تتبع فعالياتك، وأنجز الإجراءات المعلقة، وتحقق من جدولك القادم.",
 		"title": "نظرة عامة على لوحة التحكم",
 		"viewMyEvents": "فعالياتي"
 	},
 	"DashboardStats": {
-		"statNeedsAttention": "تتطلب انتباهاً",
-		"statNeedsAttentionDesc": "مسودة أو مقبولة أو مرفوضة",
 		"statPending": "قيد المراجعة",
 		"statPendingDesc": "بانتظار موافقة الإدارة",
 		"statPublished": "منشورة",
 		"statPublishedDesc": "مباشرة ومتاحة للحجز",
+		"statRejected": "مرفوضة",
+		"statRejectedDesc": "تتطلب تعديلات لإعادة الإرسال",
 		"statTotal": "إجمالي الفعاليات",
 		"statTotalDesc": "جميع الفعاليات المنشأة",
 		"statsAria": "ملخص إحصائيات الفعاليات"
+	},
+	"NeedsAttentionSection": {
+		"actionEdit": "تعديل",
+		"actionPublish": "نشر",
+		"actionPublishing": "جارٍ النشر...",
+		"actionSubmit": "إرسال للمراجعة",
+		"actionSubmitting": "جارٍ الإرسال...",
+		"coverAlt": "صورة الغلاف",
+		"emptyDescription": "لا توجد فعاليات مسودة أو مقبولة أو مرفوضة بانتظار إجرائك.",
+		"emptyTitle": "كل شيء محدّث!",
+		"errorLoadFailed": "فشل تحميل قائمة الفعاليات.",
+		"reason": "السبب:",
+		"statusApproved": "مقبولة",
+		"statusDraft": "مسودة",
+		"statusRejected": "مرفوضة",
+		"subtitle": "فعاليات جاهزة للنشر، أو مسودات للإرسال، أو فعاليات مرفوضة للتعديل.",
+		"title": "تتطلب انتباهاً",
+		"viewAll": "عرض الكل"
+	},
+	"PublishedEventsSection": {
+		"actionView": "عرض",
+		"coverAlt": "صورة الغلاف",
+		"emptyDescription": "لا توجد فعاليات منشورة حتى الآن.",
+		"errorLoadFailed": "فشل تحميل الفعاليات المنشورة.",
+		"subtitle": "فعالياتك المباشرة وتوفر التذاكر المتبقية.",
+		"title": "الفعاليات المنشورة",
+		"unlimited": "غير محدود",
+		"viewAll": "عرض الكل"
 	}
 }

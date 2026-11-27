@@ -2,10 +2,7 @@ import { Tabs, Pagination, Alert } from "@/components/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
-import { deleteEvent, PublishEvent, submitEvent, UnpublishEvent } from "@/services/eventService";
 import { useOrganizerEvents } from "@/hooks/events/useOrganizerEvents";
-import type { OrganizerEvent, EventStatus } from "@/types";
-import axios from "axios";
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { DataToolbar, type SortOption } from "@/components/layout/dashboard/events/DataToolbar";
 import { DeleteModal } from "@/components/layout/dashboard/events/DeleteModal";
@@ -30,7 +27,20 @@ export const MyEvents = () => {
 	const [searchParams] = useSearchParams();
 	const limit = 10;
 	const [searchQuery, setSearchQuery] = useState("");
-	const { events, setEvents, resultsStatus } = useOrganizerEvents();
+	const {
+		events,
+		resultsStatus,
+		loading,
+		actionError,
+		setActionError,
+		eventToDelete,
+		setEventToDelete,
+		isDeleting,
+		handleSubmit,
+		handlePublish,
+		handleUnpublish,
+		handleDelete,
+	} = useOrganizerEvents();
 	const [activeTab, setActiveTab] = useState(() => {
 		const statusParam = searchParams.get("status");
 		return statusParam && VALID_STATUS_TABS.has(statusParam) ? statusParam : "all";
@@ -40,97 +50,6 @@ export const MyEvents = () => {
 		const sortParam = searchParams.get("sort");
 		return isSortOption(sortParam) ? sortParam : "newest";
 	});
-	const [loading, setLoading] = useState<string | null>(null);
-	const [actionError, setActionError] = useState<string | null>(null);
-	const [eventToDelete, setEventToDelete] = useState<OrganizerEvent | null>(null);
-	const [isDeleting, setIsDeleting] = useState(false);
-
-	const handleSubmit = async (eventId: string) => {
-		try {
-			setActionError(null);
-			setLoading(eventId);
-			await submitEvent(eventId);
-			setEvents((prevEvents) =>
-				prevEvents.map((event) =>
-					event.id === eventId
-						? { ...event, event_status: "pending" as EventStatus }
-						: event,
-				),
-			);
-		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data?.message || t("MyEvents.errorSubmit"));
-			} else {
-				setActionError(t("MyEvents.errorSubmit"));
-			}
-		} finally {
-			setLoading(null);
-		}
-	};
-
-	const handlePublish = async (eventId: string) => {
-		try {
-			setActionError(null);
-			setLoading(eventId);
-			await PublishEvent(eventId);
-			setEvents((prevEvents) =>
-				prevEvents.map((event) =>
-					event.id === eventId
-						? { ...event, event_status: "published" as EventStatus, is_published: true }
-						: event,
-				),
-			);
-		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data?.message || t("MyEvents.errorPublish"));
-			} else {
-				setActionError(t("MyEvents.errorPublish"));
-			}
-		} finally {
-			setLoading(null);
-		}
-	};
-
-	const handleUnpublish = async (eventId: string) => {
-		try {
-			setActionError(null);
-			setLoading(eventId);
-			await UnpublishEvent(eventId);
-			setEvents((prevEvents) =>
-				prevEvents.map((event) =>
-					event.id === eventId
-						? { ...event, event_status: "draft" as EventStatus, is_published: false }
-						: event,
-				),
-			);
-		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data?.message || t("MyEvents.errorUnpublish"));
-			} else {
-				setActionError(t("MyEvents.errorUnpublish"));
-			}
-		} finally {
-			setLoading(null);
-		}
-	};
-
-	const handleDelete = async (eventId: string) => {
-		try {
-			setActionError(null);
-			setIsDeleting(true);
-			await deleteEvent(eventId);
-			setEvents((prevEvents) => prevEvents.filter((event) => event.id !== eventId));
-			setEventToDelete(null);
-		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data?.message || t("MyEvents.errorDelete"));
-			} else {
-				setActionError(t("MyEvents.errorDelete"));
-			}
-		} finally {
-			setIsDeleting(false);
-		}
-	};
 
 	const filteredEvents = events.filter((event) => {
 		const matchTab = activeTab === "all" || event.event_status === activeTab;

@@ -1,8 +1,9 @@
 import { Card, Skeleton } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuCalendarDays, LuCircleAlert, LuCircleCheck, LuClock } from "react-icons/lu";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
+import { Button } from "@/components/ui";
 import type { ResultTypes } from "@/components/layout/dashboard/events/DataTable";
 import { ROUTES } from "@/constants";
 import type { OrganizerEvent } from "@/types";
@@ -14,16 +15,12 @@ export interface DashboardStatsProps {
 
 export const DashboardStats = ({ events, resultsStatus }: DashboardStatsProps) => {
 	const { t } = useTranslation();
+	const navigate = useNavigate();
 
 	const totalEvents = events.length;
 	const publishedCount = events.filter((event) => event.event_status === "published").length;
-	const needsAttentionCount = events.filter(
-		(event) =>
-			event.event_status === "draft" ||
-			event.event_status === "approved" ||
-			event.event_status === "rejected",
-	).length;
 	const pendingCount = events.filter((event) => event.event_status === "pending").length;
+	const rejectedCount = events.filter((event) => event.event_status === "rejected").length;
 
 	const kpiCards = [
 		{
@@ -45,14 +42,6 @@ export const DashboardStats = ({ events, resultsStatus }: DashboardStatsProps) =
 			to: `${ROUTES.DASHBOARD_MY_EVENTS}?status=published`,
 		},
 		{
-			id: "needs-attention",
-			label: t("DashboardStats.statNeedsAttention"),
-			value: needsAttentionCount,
-			description: t("DashboardStats.statNeedsAttentionDesc"),
-			icon: <LuCircleAlert className="size-5 text-icon-danger" aria-hidden="true" />,
-			iconBgClass: "bg-danger-secondary",
-		},
-		{
 			id: "pending",
 			label: t("DashboardStats.statPending"),
 			value: pendingCount,
@@ -61,6 +50,15 @@ export const DashboardStats = ({ events, resultsStatus }: DashboardStatsProps) =
 			iconBgClass: "bg-warning-secondary",
 			to: `${ROUTES.DASHBOARD_MY_EVENTS}?status=pending`,
 		},
+		{
+			id: "rejected",
+			label: t("DashboardStats.statRejected"),
+			value: rejectedCount,
+			description: t("DashboardStats.statRejectedDesc"),
+			icon: <LuCircleAlert className="size-5 text-icon-danger" aria-hidden="true" />,
+			iconBgClass: "bg-danger-secondary",
+			to: `${ROUTES.DASHBOARD_MY_EVENTS}?status=rejected`,
+		},
 	];
 
 	return (
@@ -68,13 +66,14 @@ export const DashboardStats = ({ events, resultsStatus }: DashboardStatsProps) =
 			aria-label={t("DashboardStats.statsAria")}
 			className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
 		>
-			{kpiCards.map((card) => {
-				const cardContent = (
-					<Card
-						className={`h-full rounded-xl border-thin border-default bg-surface-raised p-5 shadow-sm ${
-							card.to ? "transition-colors hover:bg-surface-raised-hovered" : ""
-						}`}
-					>
+			{kpiCards.map((card) => (
+				<Button
+					key={card.id}
+					variant="ghost"
+					onClick={() => navigate(card.to)}
+					className="h-auto w-full rounded-xl p-0 text-start"
+				>
+					<Card className="h-full w-full rounded-xl border-thin border-default bg-surface-raised p-5 shadow-sm transition-colors hover:bg-surface-raised-hovered">
 						<Card.Header className="flex items-center justify-between gap-3 p-0">
 							<Card.Title className="text-sm font-medium text-secondary">
 								{card.label}
@@ -96,22 +95,8 @@ export const DashboardStats = ({ events, resultsStatus }: DashboardStatsProps) =
 							<p className="mt-1 text-xs text-tertiary">{card.description}</p>
 						</Card.Content>
 					</Card>
-				);
-
-				if (card.to) {
-					return (
-						<Link
-							key={card.id}
-							to={card.to}
-							className="block rounded-xl focus:outline-none focus:ring-2 focus:ring-(--border-color-primary)"
-						>
-							{cardContent}
-						</Link>
-					);
-				}
-
-				return <div key={card.id}>{cardContent}</div>;
-			})}
+				</Button>
+			))}
 		</section>
 	);
 };

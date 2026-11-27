@@ -412,19 +412,50 @@
 		"reason": "Reason:"
 	},
 	"Dashboard": {
+		"errorActionFailed": "Action Failed",
+		"errorPublish": "Failed to publish event",
+		"errorSubmit": "Failed to submit event",
 		"subtitle": "Track your events, resolve pending actions, and check your upcoming schedule.",
 		"title": "Dashboard Overview",
 		"viewMyEvents": "My Events"
 	},
 	"DashboardStats": {
-		"statNeedsAttention": "Needs Attention",
-		"statNeedsAttentionDesc": "Draft, approved, or rejected",
 		"statPending": "Pending Review",
 		"statPendingDesc": "Awaiting admin approval",
 		"statPublished": "Published",
 		"statPublishedDesc": "Live and bookable",
+		"statRejected": "Rejected",
+		"statRejectedDesc": "Requires updates to resubmit",
 		"statTotal": "Total Events",
 		"statTotalDesc": "All events created",
 		"statsAria": "Event summary metrics"
+	},
+	"NeedsAttentionSection": {
+		"actionEdit": "Edit",
+		"actionPublish": "Publish",
+		"actionPublishing": "Publishing...",
+		"actionSubmit": "Submit",
+		"actionSubmitting": "Submitting...",
+		"coverAlt": "Cover image",
+		"emptyDescription": "You have no draft, approved, or rejected events waiting for your action.",
+		"emptyTitle": "All caught up!",
+		"errorLoadFailed": "Failed to load events list.",
+		"reason": "Reason:",
+		"statusApproved": "Approved",
+		"statusDraft": "Draft",
+		"statusRejected": "Rejected",
+		"subtitle": "Events ready to publish, drafts to submit, or rejected events to update.",
+		"title": "Needs Attention",
+		"viewAll": "View all"
+	},
+	"PublishedEventsSection": {
+		"actionView": "View",
+		"coverAlt": "Cover image",
+		"emptyDescription": "No published events yet.",
+		"errorLoadFailed": "Failed to load published events.",
+		"subtitle": "Your live events and remaining ticket availability.",
+		"title": "Published Events",
+		"unlimited": "Unlimited",
+		"viewAll": "View all"
 	}
 }

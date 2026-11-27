@@ -1,16 +1,26 @@
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
-import { Button } from "@/components/ui";
+import { Alert, Button } from "@/components/ui";
 import { DashboardStats } from "@/components/layout/dashboard/DashboardStats";
+import { NeedsAttentionSection } from "@/components/layout/dashboard/NeedsAttentionSection";
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
+import { PublishedEventsSection } from "@/components/layout/dashboard/PublishedEventsSection";
 import { ROUTES } from "@/constants";
 import { useOrganizerEvents } from "@/hooks/events/useOrganizerEvents";
 
 export const Dashboard = () => {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
-	const { events, resultsStatus } = useOrganizerEvents();
+	const {
+		events,
+		resultsStatus,
+		loading,
+		actionError,
+		setActionError,
+		handleSubmit,
+		handlePublish,
+	} = useOrganizerEvents();
 
 	return (
 		<>
@@ -28,7 +38,34 @@ export const Dashboard = () => {
 				}
 			/>
 
+			{actionError && (
+				<Alert
+					variant="danger"
+					title={t("Dashboard.errorActionFailed")}
+					onClose={() => setActionError(null)}
+					className="mb-6"
+				>
+					{actionError}
+				</Alert>
+			)}
+
 			<DashboardStats events={events} resultsStatus={resultsStatus} />
+
+			<div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+				<div className="lg:col-span-7">
+					<NeedsAttentionSection
+						events={events}
+						resultsStatus={resultsStatus}
+						loadingId={loading}
+						onSubmit={handleSubmit}
+						onPublish={handlePublish}
+					/>
+				</div>
+
+				<div className="lg:col-span-5">
+					<PublishedEventsSection events={events} resultsStatus={resultsStatus} />
+				</div>
+			</div>
 		</>
 	);
 };
