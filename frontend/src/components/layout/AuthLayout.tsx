@@ -16,7 +16,7 @@ export const AuthLayout = ({ children }: AuthLayoutProps) => {
 
 	return (
 		<div className="flex flex-1">
-			<div className="bg-linear-to-br from-indigo-900 to-neutral-1000 hidden md:flex md:w-[45%] py-12 px-10 flex-col justify-between relative overflow-hidden border-r border-white/5 before:absolute before:-top-32 before:-right-50 before:w-130 before:h-130 before:bg-primary before:rounded-full before:opacity-35 before:pointer-events-none after:absolute after:-bottom-60 after:-left-50 after:w-130 after:h-130 after:bg-highlight after:rounded-full after:opacity-25 after:pointer-events-none">
+			<div className="bg-linear-to-br from-indigo-900 to-neutral-1000 hidden lg:flex md:w-[45%] py-12 px-10 flex-col justify-between relative overflow-hidden border-r border-white/5 before:absolute before:-top-32 before:-right-50 before:w-130 before:h-130 before:bg-primary before:rounded-full before:opacity-35 before:pointer-events-none after:absolute after:-bottom-60 after:-left-50 after:w-130 after:h-130 after:bg-highlight after:rounded-full after:opacity-25 after:pointer-events-none">
 				<div className="relative z-10">
 					<Button
 						variant="ghost"
@@ -63,7 +63,7 @@ export const AuthLayout = ({ children }: AuthLayoutProps) => {
 					</div>
 				</div>
 			</div>
-			<div className="w-full h-screen md:w-[55%] bg-surface-raised px-6 py-8 md:px-12 md:py-10 flex flex-col min-h-full z-10">
+			<div className="w-full h-screen lg:w-[55%] bg-surface-raised px-6 py-8 md:px-12 md:py-10 flex flex-col min-h-full z-10">
 				<div>
 					<Button
 						variant="ghost"
