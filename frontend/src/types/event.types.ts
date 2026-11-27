@@ -1,6 +1,9 @@
 export type EventStatus =
 	"draft" | "pending" | "approved" | "published" | "rejected" | "suspended" | "completed";
 
+export type EventSort =
+	"start_date:asc" | "start_date:desc" | "price:asc" | "price:desc" | "created_at:desc";
+
 interface Event {
 	id: string;
 	title: string;
@@ -9,11 +12,15 @@ interface Event {
 	start_date: string;
 	end_date: string;
 	event_location: string | null;
+	remaining_tickets?: number | null;
 	price: string;
 	is_published: boolean;
 	event_status?: EventStatus;
 	organizer_id?: string;
+	category_id?: string | null;
+	created_at?: string;
 	categories?: {
+		id?: string;
 		categorie_name: string;
 	} | null;
 	users: {
@@ -23,4 +30,34 @@ interface Event {
 	};
 }
 
-export type { Event };
+interface EventFilters {
+	q?: string;
+	categoryId?: string;
+	location?: string;
+	isFree?: boolean;
+	minPrice?: number;
+	maxPrice?: number;
+	from?: string;
+	to?: string;
+	upcoming?: boolean;
+	sort?: EventSort;
+}
+
+interface EventQuery extends EventFilters {
+	page?: number;
+	limit?: number;
+}
+
+interface EventPageMeta {
+	page: number;
+	limit: number;
+	totalPages: number;
+	totalItems: number;
+}
+
+interface EventPage {
+	events: Event[];
+	meta: EventPageMeta;
+}
+
+export type { Event, EventFilters, EventPage, EventPageMeta, EventQuery };
