@@ -7,7 +7,13 @@ Extends [HeroUI SearchField](https://heroui.com/en/docs/react/components/search-
 ```tsx
 import { SearchField } from "@/components/ui";
 
-<SearchField variant="primary" radius="lg" label="Search" placeholder="Search events..." />;
+<SearchField
+	variant="primary"
+	size="md"
+	radius="lg"
+	label="Search"
+	placeholder="Search events..."
+/>;
 ```
 
 ## Props
@@ -15,6 +21,7 @@ import { SearchField } from "@/components/ui";
 | Prop             | Options or purpose                          | Default            |
 | ---------------- | ------------------------------------------- | ------------------ |
 | `variant`        | `primary`, `secondary`, `tertiary`, `ghost` | `primary`          |
+| `size`           | `sm`, `md`, `lg`                            | `md`               |
 | `radius`         | `sm`, `md`, `lg`, `full`                    | `lg`               |
 | `label`          | Label displayed above the search field      | —                  |
 | `placeholder`    | Input placeholder text                      | —                  |
