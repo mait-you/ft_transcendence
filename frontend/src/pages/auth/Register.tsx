@@ -127,7 +127,7 @@ export const Register = () => {
 						onChange={(e) => {
 							setDisplayName(e.target.value);
 						}}
-						className="border border-default"
+						className="h-11 text-md border border-default"
 					/>
 					<FieldError>{fieldErrors.name}</FieldError>
 				</TextField>
@@ -145,7 +145,7 @@ export const Register = () => {
 						onChange={(e) => {
 							setEmail(e.target.value);
 						}}
-						className="border border-default"
+						className="h-11 text-md border border-default"
 					/>
 					<FieldError>{fieldErrors.email}</FieldError>
 				</TextField>
@@ -154,7 +154,7 @@ export const Register = () => {
 					<Label className="text-md font-medium text-default">
 						{t("Register.passwordLabel")}
 					</Label>
-					<InputGroup className="border border-default">
+					<InputGroup className="h-11 border border-default">
 						<InputGroup.Input
 							name="password"
 							type={showPassword ? "text" : "password"}
@@ -164,6 +164,7 @@ export const Register = () => {
 							onChange={(e) => {
 								setPassword(e.target.value);
 							}}
+							className="text-md"
 						/>
 						<InputGroup.Suffix>
 							<Button
@@ -198,12 +199,12 @@ export const Register = () => {
 						onChange={(e) => {
 							setConfirmPassword(e.target.value);
 						}}
-						className="border border-default"
+						className="h-11 text-md border border-default"
 					/>
 					<FieldError>{fieldErrors.confirmPassword}</FieldError>
 				</TextField>
 
-				<Button type="submit" isPending={loading} className="w-full">
+				<Button type="submit" size="lg" isPending={loading} className="w-full h-11 text-md">
 					{loading ? t("Register.submitting") : t("Register.submit")}
 				</Button>
 			</Form>
@@ -218,11 +219,12 @@ export const Register = () => {
 
 				<Button
 					type="button"
+					size="lg"
 					variant="outline"
-					className="w-full"
+					className="w-full gap-3"
 					onClick={handleGoogleLogin}
 				>
-					<FcGoogle size={20} />
+					<FcGoogle />
 					{t("Register.continueWithGoogle")}
 				</Button>
 				<p className="text-sm text-center text-secondary">

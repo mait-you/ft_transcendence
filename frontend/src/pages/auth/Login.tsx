@@ -138,7 +138,7 @@ export const Login = () => {
 						placeholder={t("Login.emailPlaceholder")}
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
-						className="border border-default"
+						className="h-11 text-md border border-default"
 					/>
 					<FieldError>{fieldErrors.email}</FieldError>
 				</TextField>
@@ -148,7 +148,7 @@ export const Login = () => {
 						{t("Login.passwordLabel")}
 					</Label>
 
-					<InputGroup className="border border-default">
+					<InputGroup className="h-11 border border-default">
 						<InputGroup.Input
 							name="password"
 							type={showPassword ? "text" : "password"}
@@ -156,6 +156,7 @@ export const Login = () => {
 							placeholder={t("Login.passwordPlaceholder")}
 							value={password}
 							onChange={(e) => setPassword(e.target.value)}
+							className="text-md"
 						/>
 						<InputGroup.Suffix>
 							<Button
@@ -193,7 +194,7 @@ export const Login = () => {
 					</Link>
 				</div>
 
-				<Button type="submit" isPending={loading} className="w-full">
+				<Button type="submit" size="lg" isPending={loading} className="w-full">
 					{loading ? t("Login.submitting") : t("Login.title")}
 				</Button>
 			</Form>
@@ -209,11 +210,12 @@ export const Login = () => {
 
 				<Button
 					type="button"
+					size="lg"
 					variant="outline"
-					className="w-full"
+					className="w-full gap-3"
 					onClick={handleGoogleLogin}
 				>
-					<FcGoogle size={20} />
+					<FcGoogle />
 					{t("Login.continueWithGoogle")}
 				</Button>
 			</div>
