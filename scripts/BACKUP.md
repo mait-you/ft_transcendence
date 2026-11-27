@@ -1,0 +1,67 @@
+# PostgreSQL Backups
+
+The `backup_db` service automates PostgreSQL backups using
+`pg_dump`, `pg_restore` and cron.
+
+## Configuration
+
+- Schedule: Every day at midnight (00:00 UTC).
+- Retention: 7 days.
+- Format: Compressed PostgreSQL custom archive (`.dump`).
+- Storage: `../ft_transcendence_backups/`.
+- Credentials: Loaded from the project's `.env` file.
+
+## Setup
+
+Create a private backup directory before starting the services:
+
+```sh
+mkdir -p ../ft_transcendence_backups
+chmod 700 ../ft_transcendence_backups
+docker compose up -d
+```
+
+## Manual Backup
+
+Run from the project root:
+
+```sh
+docker compose run --rm backup_db sh /scripts/backup.sh
+```
+
+## Verification
+
+Inspect a backup archive by replacing `<filename>` with its name:
+
+```sh
+docker compose exec backup_db pg_restore --list /backups/<filename>.dump
+```
+
+Each backup is verified before being marked as complete.
+Failed backups are removed, and retention runs only after
+successful backup creation and verification.
+
+## Logs
+
+```sh
+docker compose logs backup_db
+```
+
+## Storage and Disaster Recovery
+
+Backups are stored outside the PostgreSQL data volume and
+the Git repository. They survive container and database
+volume removal.
+
+For protection against host failure, completed archives
+should also be copied to secure, encrypted off-host storage.
+
+Backups must not be committed to Git or publicly accessible.
+
+## Limitations
+
+- Backups require the backup service to be running.
+- Changes since the last successful backup may be lost.
+- Redis data and external files are not included.
+- Archive verification does not guarantee full recovery.
+  Restoration is covered by the disaster recovery procedure.
