@@ -424,6 +424,7 @@
 		"badge": "EVENT CREATION",
 		"workspaceBadge": "EVENT CREATION",
 		"title": "Create New Event",
-		"subtitle": "Fill in the details below to organize and publish your event."
+		"subtitle": "Fill in the details below to organize and publish your event.",
+		"backToEvents": "Back to Events"
 	}
 }

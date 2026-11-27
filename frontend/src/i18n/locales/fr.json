@@ -424,6 +424,7 @@
 		"badge": "CRÉATION D'ÉVÉNEMENT",
 		"workspaceBadge": "CRÉATION D'ÉVÉNEMENT",
 		"title": "Créer un nouvel événement",
-		"subtitle": "Remplissez les détails ci-dessous pour organiser et publier votre événement."
+		"subtitle": "Remplissez les détails ci-dessous pour organiser et publier votre événement.",
+		"backToEvents": "Retour aux événements"
 	}
 }
