@@ -176,7 +176,7 @@ export const Register = () => {
 										? t("Register.hidePassword")
 										: t("Register.showPassword")
 								}
-								className="ml-30"
+								className="max-w-max"
 							>
 								{showPassword ? <LuEyeOff /> : <LuEye />}
 							</Button>

@@ -70,7 +70,7 @@ export const AuthLayout = ({ children }: AuthLayoutProps) => {
 						onPress={() => navigate(ROUTES.HOME)}
 						className="inline-flex items-center gap-2 text-secondary hover:text-default -ml-2"
 					>
-						<LuArrowLeft />
+						<LuArrowLeft className="rtl:rotate-180" />
 						{t("AuthLayout.backToEventra")}
 					</Button>
 				</div>

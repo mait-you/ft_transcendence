@@ -158,16 +158,18 @@ export const Login = () => {
 							onChange={(e) => setPassword(e.target.value)}
 						/>
 						<InputGroup.Suffix>
-							<button
-								type="button"
+							<Button
+								variant="ghost"
+								size="sm"
+								isIconOnly
 								onClick={() => setShowPassword(!showPassword)}
-								className="text-md text-icon-secondary hover:text-icon-primary cursor-pointer"
 								aria-label={
 									showPassword ? t("Login.hidePassword") : t("Login.showPassword")
 								}
+								className="max-w-max"
 							>
 								{showPassword ? <LuEyeOff /> : <LuEye />}
-							</button>
+							</Button>
 						</InputGroup.Suffix>
 					</InputGroup>
 
