@@ -14,6 +14,7 @@ import { setApiToken } from "@/services/api";
 import { loginUser, registerUser } from "@/services/authService";
 import { fetchMyProfile } from "@/services/userService";
 import { getRegisterSchema } from "@/validations/authValidation";
+import { AuthLayout } from "@/components/layout/AuthLayout";
 
 type FieldErrors = {
 	name?: string;
@@ -95,15 +96,15 @@ export const Register = () => {
 	};
 
 	return (
-		<div className="max-w-md w-full mx-auto my-12 p-8 bg-surface-raised border border-default rounded-2xl shadow-raised">
+		<AuthLayout>
 			<div className="mb-6">
-				<span className="text-xs uppercase tracking-wider font-semibold text-primary">
+				<span className="text-sm uppercase tracking-wider font-semibold text-primary">
 					{t("Register.badge")}
 				</span>
-				<h1 className="font-display text-2xl font-bold text-default mt-1">
+				<h1 className="font-display text-3xl font-bold text-default mt-1">
 					{t("Register.title")}
 				</h1>
-				<p className="text-sm text-secondary mt-1">{t("Register.description")}</p>
+				<p className="text-md text-secondary mt-1">{t("Register.description")}</p>
 			</div>
 
 			<Form validationBehavior="aria" className="space-y-4" onSubmit={handleSubmit}>
@@ -114,7 +115,7 @@ export const Register = () => {
 				)}
 
 				<TextField isInvalid={!!fieldErrors.name} isRequired>
-					<Label className="text-sm font-medium text-default">
+					<Label className="text-md font-medium text-default">
 						{t("Register.nameLabel")}
 					</Label>
 					<Input
@@ -126,13 +127,13 @@ export const Register = () => {
 						onChange={(e) => {
 							setDisplayName(e.target.value);
 						}}
-						className="border border-default"
+						className="h-11 text-md border border-default"
 					/>
 					<FieldError>{fieldErrors.name}</FieldError>
 				</TextField>
 
 				<TextField isInvalid={!!fieldErrors.email} isRequired>
-					<Label className="text-sm font-medium text-default">
+					<Label className="text-md font-medium text-default">
 						{t("Register.emailLabel")}
 					</Label>
 					<Input
@@ -144,16 +145,16 @@ export const Register = () => {
 						onChange={(e) => {
 							setEmail(e.target.value);
 						}}
-						className="border border-default"
+						className="h-11 text-md border border-default"
 					/>
 					<FieldError>{fieldErrors.email}</FieldError>
 				</TextField>
 
 				<TextField isInvalid={!!fieldErrors.password} isRequired>
-					<Label className="text-sm font-medium text-default">
+					<Label className="text-md font-medium text-default">
 						{t("Register.passwordLabel")}
 					</Label>
-					<InputGroup className="border border-default">
+					<InputGroup className="h-11 border border-default">
 						<InputGroup.Input
 							name="password"
 							type={showPassword ? "text" : "password"}
@@ -163,6 +164,7 @@ export const Register = () => {
 							onChange={(e) => {
 								setPassword(e.target.value);
 							}}
+							className="text-md"
 						/>
 						<InputGroup.Suffix>
 							<Button
@@ -175,7 +177,7 @@ export const Register = () => {
 										? t("Register.hidePassword")
 										: t("Register.showPassword")
 								}
-								className="ml-30"
+								className="max-w-max"
 							>
 								{showPassword ? <LuEyeOff /> : <LuEye />}
 							</Button>
@@ -185,7 +187,7 @@ export const Register = () => {
 				</TextField>
 
 				<TextField isInvalid={!!fieldErrors.confirmPassword} isRequired>
-					<Label className="text-sm font-medium text-default">
+					<Label className="text-md font-medium text-default">
 						{t("Register.confirmPasswordLabel")}
 					</Label>
 					<Input
@@ -197,12 +199,12 @@ export const Register = () => {
 						onChange={(e) => {
 							setConfirmPassword(e.target.value);
 						}}
-						className="border border-default"
+						className="h-11 text-md border border-default"
 					/>
 					<FieldError>{fieldErrors.confirmPassword}</FieldError>
 				</TextField>
 
-				<Button type="submit" isPending={loading} className="w-full">
+				<Button type="submit" size="lg" isPending={loading} className="w-full h-11 text-md">
 					{loading ? t("Register.submitting") : t("Register.submit")}
 				</Button>
 			</Form>
@@ -210,21 +212,22 @@ export const Register = () => {
 			<div className="mt-6 flex flex-col gap-4">
 				<div className="relative flex items-center justify-center">
 					<span className="absolute w-full border-t border-default"></span>
-					<span className="relative bg-surface-raised px-3 text-xs uppercase tracking-wider text-secondary">
+					<span className="relative bg-surface-raised px-3 text-md uppercase tracking-wider text-secondary">
 						{t("Register.orContinueWith")}
 					</span>
 				</div>
 
 				<Button
 					type="button"
+					size="lg"
 					variant="outline"
-					className="w-full"
+					className="w-full gap-3"
 					onClick={handleGoogleLogin}
 				>
-					<FcGoogle size={20} />
+					<FcGoogle />
 					{t("Register.continueWithGoogle")}
 				</Button>
-				<p className="text-xs text-center text-secondary">
+				<p className="text-sm text-center text-secondary">
 					{t("Register.termsAgreement")}{" "}
 					<Link to={ROUTES.TERMS} className="underline hover:text-primary">
 						{t("Register.termsLink")}
@@ -237,13 +240,13 @@ export const Register = () => {
 				</p>
 			</div>
 
-			<p className="mt-6 text-center text-sm text-secondary">
+			<p className="mt-6 text-center text-md text-secondary">
 				{t("Register.alreadyHaveAccount")}{" "}
 				<Link to={ROUTES.LOGIN} className="font-medium text-primary hover:underline">
 					{t("Register.loginLink")}
 				</Link>
 			</p>
-		</div>
+		</AuthLayout>
 	);
 };
 
