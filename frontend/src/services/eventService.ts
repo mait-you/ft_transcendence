@@ -1,8 +1,13 @@
-import type { ApiSuccessResponse, Event, OrganizerEvent } from "@/types";
+import type { ApiSuccessResponse, Event, OrganizerEvent, CreateEventInput } from "@/types";
 
 import api from "./api";
 
 type EventResponse = ApiSuccessResponse<Event>;
+
+const createEvent = async (data: CreateEventInput): Promise<Event> => {
+	const response = await api.post<EventResponse>("/api/events", data);
+	return response.data.data;
+};
 
 const fetchEventById = async (id: string): Promise<Event> => {
 	const response = await api.get<EventResponse>(`/api/events/${id}`);
@@ -43,6 +48,7 @@ const deleteEvent = async (id: string): Promise<void> => {
 };
 
 export {
+	createEvent,
 	fetchEventById,
 	fetchEvents,
 	fetchOrganizerEvents,

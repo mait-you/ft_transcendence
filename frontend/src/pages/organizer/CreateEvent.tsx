@@ -13,7 +13,7 @@ export const CreateEvent = () => {
 	const navigate = useNavigate();
 
 	return (
-		<div>
+		<div className="pb-16 max-w-7xl mx-auto">
 			<PageHeader
 				badge={t("CreateEvent.workspaceBadge")}
 				title={t("CreateEvent.title")}
@@ -29,9 +29,13 @@ export const CreateEvent = () => {
 					</Button>
 				}
 			/>
-			<div className="flex gap-10">
-				<CreateEventForm className="w-[70%]" />
-				<div className="flex flex-1 flex-col">
+
+			<div className="flex flex-col lg:flex-row gap-8 items-start">
+				<div className="w-full lg:flex-1 min-w-0">
+					<CreateEventForm />
+				</div>
+
+				<div className="w-full lg:w-80 xl:w-96 flex flex-col gap-6 lg:sticky lg:top-20 shrink-0">
 					<EventPreview />
 					<OrganizerTips />
 				</div>

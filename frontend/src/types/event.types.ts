@@ -45,3 +45,15 @@ export interface OrganizerEvent {
 		categorie_name: string;
 	} | null;
 }
+
+export interface CreateEventInput {
+	title: string;
+	eventDesc?: string | null;
+	coverImage?: string | null;
+	startDate: string;
+	endDate: string;
+	eventLocation: string;
+	eventCapacity?: number | null;
+	price?: number;
+	categoryId?: string | null;
+}
