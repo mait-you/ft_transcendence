@@ -410,5 +410,21 @@
 		"unlimited": "Illimité",
 		"coverAlt": "Image de couverture",
 		"reason": "Motif :"
+	},
+	"Dashboard": {
+		"subtitle": "Suivez vos événements, traitez les actions en attente et consultez votre programme à venir.",
+		"title": "Aperçu du tableau de bord",
+		"viewMyEvents": "Mes Événements"
+	},
+	"DashboardStats": {
+		"statNeedsAttention": "Action requise",
+		"statNeedsAttentionDesc": "Brouillon, approuvé ou refusé",
+		"statPending": "En attente de validation",
+		"statPendingDesc": "En attente de l'administrateur",
+		"statPublished": "Publiés",
+		"statPublishedDesc": "En ligne et réservables",
+		"statTotal": "Total des événements",
+		"statTotalDesc": "Tous les événements créés",
+		"statsAria": "Indicateurs clés des événements"
 	}
 }

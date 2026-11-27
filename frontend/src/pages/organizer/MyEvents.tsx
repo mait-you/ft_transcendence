@@ -1,49 +1,49 @@
 import { Tabs, Pagination, Alert } from "@/components/ui";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-	deleteEvent,
-	fetchOrganizerEvents,
-	PublishEvent,
-	submitEvent,
-	UnpublishEvent,
-} from "@/services/eventService";
+import { useSearchParams } from "react-router-dom";
+import { deleteEvent, PublishEvent, submitEvent, UnpublishEvent } from "@/services/eventService";
+import { useOrganizerEvents } from "@/hooks/events/useOrganizerEvents";
 import type { OrganizerEvent, EventStatus } from "@/types";
 import axios from "axios";
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
-import { DataToolbar, type SortOption } from "@/components/layout/dashboard/DataToolbar";
-import { DeleteModal } from "@/components/layout/dashboard/DeleteModal";
-import { DataTable, type ResultTypes } from "@/components/layout/dashboard/DataTable";
+import { DataToolbar, type SortOption } from "@/components/layout/dashboard/events/DataToolbar";
+import { DeleteModal } from "@/components/layout/dashboard/events/DeleteModal";
+import { DataTable } from "@/components/layout/dashboard/events/DataTable";
+
+const VALID_STATUS_TABS = new Set([
+	"all",
+	"draft",
+	"pending",
+	"approved",
+	"published",
+	"rejected",
+	"suspended",
+	"completed",
+]);
+
+const isSortOption = (value: string | null): value is SortOption =>
+	value === "newest" || value === "date";
 
 export const MyEvents = () => {
 	const { t } = useTranslation();
+	const [searchParams] = useSearchParams();
 	const limit = 10;
 	const [searchQuery, setSearchQuery] = useState("");
-	const [events, setEvents] = useState<OrganizerEvent[]>([]);
-	const [activeTab, setActiveTab] = useState("all");
+	const { events, setEvents, resultsStatus } = useOrganizerEvents();
+	const [activeTab, setActiveTab] = useState(() => {
+		const statusParam = searchParams.get("status");
+		return statusParam && VALID_STATUS_TABS.has(statusParam) ? statusParam : "all";
+	});
 	const [currentPage, setCurrentPage] = useState(1);
-	const [resultsStatus, setResultsStatus] = useState<ResultTypes>("loading");
-	const [sortBy, setSortBy] = useState<SortOption>("newest");
+	const [sortBy, setSortBy] = useState<SortOption>(() => {
+		const sortParam = searchParams.get("sort");
+		return isSortOption(sortParam) ? sortParam : "newest";
+	});
 	const [loading, setLoading] = useState<string | null>(null);
 	const [actionError, setActionError] = useState<string | null>(null);
 	const [eventToDelete, setEventToDelete] = useState<OrganizerEvent | null>(null);
 	const [isDeleting, setIsDeleting] = useState(false);
-
-	useEffect(() => {
-		const loadEvents = async () => {
-			try {
-				setActionError(null);
-				setResultsStatus("loading");
-				const data = await fetchOrganizerEvents();
-				setEvents(data);
-				setResultsStatus(data.length === 0 ? "empty" : "results");
-			} catch {
-				setResultsStatus("error");
-				setActionError(null);
-			}
-		};
-		loadEvents();
-	}, []);
 
 	const handleSubmit = async (eventId: string) => {
 		try {

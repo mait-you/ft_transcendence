@@ -410,5 +410,21 @@
 		"unlimited": "غير محدود",
 		"coverAlt": "صورة الغلاف",
 		"reason": "السبب:"
+	},
+	"Dashboard": {
+		"subtitle": "تتبع فعالياتك، وأنجز الإجراءات المعلقة، وتحقق من جدولك القادم.",
+		"title": "نظرة عامة على لوحة التحكم",
+		"viewMyEvents": "فعالياتي"
+	},
+	"DashboardStats": {
+		"statNeedsAttention": "تتطلب انتباهاً",
+		"statNeedsAttentionDesc": "مسودة أو مقبولة أو مرفوضة",
+		"statPending": "قيد المراجعة",
+		"statPendingDesc": "بانتظار موافقة الإدارة",
+		"statPublished": "منشورة",
+		"statPublishedDesc": "مباشرة ومتاحة للحجز",
+		"statTotal": "إجمالي الفعاليات",
+		"statTotalDesc": "جميع الفعاليات المنشأة",
+		"statsAria": "ملخص إحصائيات الفعاليات"
 	}
 }

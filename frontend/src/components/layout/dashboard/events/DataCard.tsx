@@ -5,7 +5,7 @@ import { formatDate } from "@/utils/formatDate";
 import { useLanguage } from "@/hooks/language/useLanguage";
 import { LuCalendar, LuTicket } from "react-icons/lu";
 import type { OrganizerEvent, EventStatus } from "@/types";
-import { statusMap } from "./constants";
+import { statusMap } from "@/components/layout/dashboard/constants";
 import { EventActionButtons } from "./EventActionButtons";
 
 interface DataCardProps {

@@ -410,5 +410,21 @@
 		"unlimited": "Unlimited",
 		"coverAlt": "Cover image",
 		"reason": "Reason:"
+	},
+	"Dashboard": {
+		"subtitle": "Track your events, resolve pending actions, and check your upcoming schedule.",
+		"title": "Dashboard Overview",
+		"viewMyEvents": "My Events"
+	},
+	"DashboardStats": {
+		"statNeedsAttention": "Needs Attention",
+		"statNeedsAttentionDesc": "Draft, approved, or rejected",
+		"statPending": "Pending Review",
+		"statPendingDesc": "Awaiting admin approval",
+		"statPublished": "Published",
+		"statPublishedDesc": "Live and bookable",
+		"statTotal": "Total Events",
+		"statTotalDesc": "All events created",
+		"statsAria": "Event summary metrics"
 	}
 }
