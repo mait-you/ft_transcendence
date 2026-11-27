@@ -145,6 +145,10 @@
 		"welcomeBack": "Welcome back"
 	},
 	"MyEvents": {
+		"workspaceBadge": "Organizer workspace",
+		"title": "My Events",
+		"subtitle": "Create, review, and manage every stage of your events.",
+		"createButton": "Create Event",
 		"errorActionFailed": "Action Failed",
 		"errorDelete": "Failed to delete event",
 		"errorPublish": "Failed to publish event",
@@ -346,12 +350,6 @@
 	"UseEvents": {
 		"error": "Failed to load events."
 	},
-	"PageHeader": {
-		"workspaceBadge": "Organizer workspace",
-		"title": "My Events",
-		"subtitle": "Create, review, and manage every stage of your events.",
-		"createButton": "Create Event"
-	},
 	"DataToolbar": {
 		"searchAria": "Search events",
 		"searchPlaceholder": "Search events by title",
@@ -421,5 +419,11 @@
 		"testimonialAuthor": "Monir F.",
 		"testimonialRole": "Community organizer",
 		"backToEventra": "Back to Eventra"
+	},
+	"CreateEvent": {
+		"badge": "EVENT CREATION",
+		"workspaceBadge": "EVENT CREATION",
+		"title": "Create New Event",
+		"subtitle": "Fill in the details below to organize and publish your event."
 	}
 }

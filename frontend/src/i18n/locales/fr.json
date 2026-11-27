@@ -145,6 +145,10 @@
 		"welcomeBack": "Bon retour"
 	},
 	"MyEvents": {
+		"workspaceBadge": "Espace organisateur",
+		"title": "Mes Événements",
+		"subtitle": "Créez, examinez et gérez chaque étape de vos événements.",
+		"createButton": "Créer un événement",
 		"errorActionFailed": "Échec de l'action",
 		"errorDelete": "Échec de la suppression de l'événement",
 		"errorPublish": "Échec de la publication de l'événement",
@@ -346,12 +350,6 @@
 	"UseEvents": {
 		"error": "Échec du chargement des événements."
 	},
-	"PageHeader": {
-		"workspaceBadge": "Espace organisateur",
-		"title": "Mes Événements",
-		"subtitle": "Créez, examinez et gérez chaque étape de vos événements.",
-		"createButton": "Créer un événement"
-	},
 	"DataToolbar": {
 		"searchAria": "Rechercher des événements",
 		"searchPlaceholder": "Rechercher des événements par titre",
@@ -421,5 +419,11 @@
 		"testimonialAuthor": "Monir F.",
 		"testimonialRole": "Organisateur communautaire",
 		"backToEventra": "Retour à Eventra"
+	},
+	"CreateEvent": {
+		"badge": "CRÉATION D'ÉVÉNEMENT",
+		"workspaceBadge": "CRÉATION D'ÉVÉNEMENT",
+		"title": "Créer un nouvel événement",
+		"subtitle": "Remplissez les détails ci-dessous pour organiser et publier votre événement."
 	}
 }
