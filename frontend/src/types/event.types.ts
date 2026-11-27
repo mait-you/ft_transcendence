@@ -1,7 +1,7 @@
 export type EventStatus =
 	"draft" | "pending" | "approved" | "published" | "rejected" | "suspended" | "completed";
 
-interface Event {
+export interface Event {
 	id: string;
 	title: string;
 	event_desc: string | null;
@@ -23,4 +23,25 @@ interface Event {
 	};
 }
 
-export type { Event };
+export interface OrganizerEvent {
+	id: string;
+	title: string;
+	event_desc: string | null;
+	cover_image: string | null;
+	start_date: string;
+	end_date: string;
+	event_location: string | null;
+	event_capacity: number | null;
+	remaining_tickets: number | null;
+	price: string;
+	is_published: boolean;
+	event_status: EventStatus;
+	rejection_reason: string | null;
+	organizer_id: string;
+	category_id: string | null;
+	created_at: string;
+	updated_at: string;
+	categories?: {
+		categorie_name: string;
+	} | null;
+}

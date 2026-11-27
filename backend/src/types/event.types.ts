@@ -56,3 +56,9 @@ export interface CreateEventParams {
 	categoryId?: string | null;
 	organizerId: string;
 }
+
+export interface OrganizerEvent extends Event {
+	categories?: {
+		categorie_name: string;
+	} | null;
+}

@@ -1,5 +1,6 @@
 import {
 	fetchAllEvents,
+	fetchEventsByOrganizer,
 	fetchEventById,
 	createEventRecord,
 	updateEventRecord,
@@ -15,6 +16,18 @@ import type { Request, Response } from "express";
 async function getEvents(req: Request, res: Response) {
 	try {
 		const events = await fetchAllEvents();
+		res.status(200).json({ status: "success", data: events });
+	} catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		res.status(500).json({ status: "error", message: "Internal server error" });
+	}
+}
+
+async function getOrganizerEvents(req: Request, res: Response) {
+	try {
+		const events = await fetchEventsByOrganizer(req.user!.id);
 		res.status(200).json({ status: "success", data: events });
 	} catch (err: unknown) {
 		if (err instanceof Error) {
@@ -281,6 +294,7 @@ async function unpublishEvent(req: Request, res: Response) {
 
 export {
 	getEvents,
+	getOrganizerEvents,
 	getEvent,
 	createEvent,
 	updateEvent,

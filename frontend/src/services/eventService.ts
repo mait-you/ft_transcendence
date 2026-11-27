@@ -1,4 +1,4 @@
-import type { ApiSuccessResponse, Event } from "@/types";
+import type { ApiSuccessResponse, Event, OrganizerEvent } from "@/types";
 
 import api from "./api";
 
@@ -6,7 +6,6 @@ type EventResponse = ApiSuccessResponse<Event>;
 
 const fetchEventById = async (id: string): Promise<Event> => {
 	const response = await api.get<EventResponse>(`/api/events/${id}`);
-
 	return response.data.data;
 };
 
@@ -14,8 +13,41 @@ type EventsResponse = ApiSuccessResponse<Event[]>;
 
 const fetchEvents = async (): Promise<Event[]> => {
 	const response = await api.get<EventsResponse>("/api/events");
-
 	return response.data.data;
 };
 
-export { fetchEventById, fetchEvents };
+type organizerEventsResponse = ApiSuccessResponse<OrganizerEvent[]>;
+
+const fetchOrganizerEvents = async (): Promise<OrganizerEvent[]> => {
+	const response = await api.get<organizerEventsResponse>("/api/events/organizer");
+	return response.data.data;
+};
+
+const submitEvent = async (id: string): Promise<Event> => {
+	const response = await api.patch<EventResponse>(`/api/events/${id}/submit`);
+	return response.data.data;
+};
+
+const PublishEvent = async (id: string): Promise<Event> => {
+	const response = await api.patch<EventResponse>(`/api/events/${id}/publish`);
+	return response.data.data;
+};
+
+const UnpublishEvent = async (id: string): Promise<Event> => {
+	const response = await api.patch<EventResponse>(`/api/events/${id}/unpublish`);
+	return response.data.data;
+};
+
+const deleteEvent = async (id: string): Promise<void> => {
+	await api.delete(`/api/events/${id}`);
+};
+
+export {
+	fetchEventById,
+	fetchEvents,
+	fetchOrganizerEvents,
+	submitEvent,
+	PublishEvent,
+	UnpublishEvent,
+	deleteEvent,
+};
