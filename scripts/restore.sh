@@ -7,14 +7,10 @@ if [ "$#" -ne 1 ]; then
     exit 1
 fi
 
-case "$1" in
-    backup_*.dump) ;;
-    *) echo "Error: Invalid filename" >&2; exit 1 ;;
-esac
-
-case "$1" in
-    */*|*..*) echo "Error: Invalid path" >&2; exit 1 ;;
-esac
+if [ "$1" != "$(basename "$1")" ]; then
+    echo "Error: Invalid filename" >&2
+    exit 1
+fi
 
 BACKUP_FILE="/backups/$1"
 
