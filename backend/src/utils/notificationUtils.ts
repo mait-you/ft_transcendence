@@ -1,10 +1,14 @@
-import type { Prisma } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 
 import type { NotificationDTO } from "../types/notification.types.js";
 import { NotificationPayloadSchema } from "../validations/notificationValidation.js";
 
+export const notificationInclude = Prisma.validator<Prisma.notificationsInclude>()({
+	events: { select: { id: true, title: true } },
+});
+
 export type NotificationWithEvent = Prisma.notificationsGetPayload<{
-	include: { events: { select: { id: true; title: true } } };
+	include: typeof notificationInclude;
 }>;
 
 export const toNotificationDTO = (row: NotificationWithEvent): NotificationDTO => {

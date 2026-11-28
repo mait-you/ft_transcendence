@@ -6,6 +6,7 @@ import type { notification_type, Prisma } from "@prisma/client";
 
 import type { NotificationPayload } from "../types/notification.types.js";
 import { NotificationPayloadSchema } from "../validations/notificationValidation.js";
+import { notificationInclude } from "../utils/notificationUtils.js";
 
 const createNotification = async (
 	userId: string,
@@ -24,14 +25,7 @@ const createNotification = async (
 				payload: validatedPayload,
 				created_at: new Date(),
 			},
-			include: {
-				events: {
-					select: {
-						id: true,
-						title: true,
-					},
-				},
-			},
+			include: notificationInclude,
 		});
 	} catch (err) {
 		console.error("Failed to create notification:", err);
@@ -54,14 +48,7 @@ const fetchUserNotifications = async (userId: string, query: NotificationQuery) 
 			skip: (query.page - 1) * query.limit,
 			take: query.limit,
 			orderBy: [{ created_at: "desc" }, { id: "desc" }],
-			include: {
-				events: {
-					select: {
-						id: true,
-						title: true,
-					},
-				},
-			},
+			include: notificationInclude,
 		}),
 		prisma.notifications.count({
 			where,
@@ -92,10 +79,11 @@ const readUserNotifications = async (userId: string) => {
 
 const readUserNotificationById = async (userId: string, notificationId: string) => {
 	try {
-		const result = await prisma.notifications.updateMany({
+		await prisma.notifications.updateMany({
 			where: {
 				id: notificationId,
 				user_id: userId,
+				is_read: false,
 			},
 			data: {
 				is_read: true,
@@ -103,23 +91,16 @@ const readUserNotificationById = async (userId: string, notificationId: string) 
 				read_at: new Date(),
 			},
 		});
-		if (result.count === 0) {
-			throw new AppError(404, "Notification not found");
-		}
-		const notification = await prisma.notifications.findFirstOrThrow({
+		const notification = await prisma.notifications.findFirst({
 			where: {
 				id: notificationId,
 				user_id: userId,
 			},
-			include: {
-				events: {
-					select: {
-						id: true,
-						title: true,
-					},
-				},
-			},
+			include: notificationInclude,
 		});
+		if (!notification) {
+			throw new AppError(404, "Notification not found");
+		}
 		return notification;
 	} catch (err) {
 		if (err instanceof PrismaClientKnownRequestError) {

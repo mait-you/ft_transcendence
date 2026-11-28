@@ -7,7 +7,7 @@ import { calculateRemainingTickets } from "../utils/ticketInventory.js";
 import { ticket_status } from "@prisma/client";
 import { createNotification } from "./notificationsService.js";
 import { emitNotification } from "../config/socket.js";
-import { toNotificationDTO } from "../utils/notificationMapper.js";
+import { toNotificationDTO } from "../utils/notificationUtils.js";
 
 async function fetchUserTickets(userId: string) {
 	return prisma.tickets.findMany({

@@ -11,7 +11,7 @@ import type {
 } from "../types/adminDashboard.types.js";
 import { createNotification } from "./notificationsService.js";
 import { emitNotification } from "../config/socket.js";
-import { toNotificationDTO } from "../utils/notificationMapper.js";
+import { toNotificationDTO } from "../utils/notificationUtils.js";
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
 

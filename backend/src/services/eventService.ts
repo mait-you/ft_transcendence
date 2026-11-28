@@ -4,7 +4,7 @@ import { calculateRemainingTickets } from "../utils/ticketInventory.js";
 import type { Event, EventWithDetails, CreateEventParams } from "../types/event.types.js";
 import { createNotification } from "./notificationsService.js";
 import { emitNotification } from "../config/socket.js";
-import { toNotificationDTO } from "../utils/notificationMapper.js";
+import { toNotificationDTO } from "../utils/notificationUtils.js";
 
 async function fetchAllEvents(): Promise<EventWithDetails[]> {
 	const events = await prisma.events.findMany({

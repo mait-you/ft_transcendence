@@ -10,7 +10,7 @@ import { uuidSchema } from "../validations/globalValidation.js";
 import { AppError } from "../utils/errors.js";
 import { NotificationQuerySchema } from "../validations/notificationValidation.js";
 import type { NotificationQuery } from "../types/notification.types.js";
-import { toNotificationDTO } from "../utils/notificationMapper.js";
+import { toNotificationDTO } from "../utils/notificationUtils.js";
 
 const getNotifications: RequestHandler = async (req: Request, res: Response) => {
 	try {
@@ -60,7 +60,10 @@ const readNotificationById: RequestHandler = async (req: Request, res: Response)
 		const notificationId = uuidSchema.safeParse(req.params.id).data;
 		if (!notificationId) throw new AppError(400, "Invalid notification ID");
 		const notification = await readUserNotificationById(userId, notificationId);
-		emitToUser(userId, "notification:read", toNotificationDTO(notification));
+		emitToUser(userId, "notification:read", {
+			id: notification.id,
+			read_at: notification.read_at?.toISOString() ?? null,
+		});
 		res.json({
 			status: "success",
 			data: {
