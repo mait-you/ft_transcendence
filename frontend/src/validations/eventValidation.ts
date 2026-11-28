@@ -54,26 +54,11 @@ export const createEventSchema = z
 			.max(255, "Location must be less than 255 characters"),
 
 		eventCapacity: z
-			.union([
-				z
-					.number()
-					.int("Capacity must be an integer")
-					.positive("Capacity must be greater than 0"),
-				z
-					.string()
-					.trim()
-					.refine((val) => {
-						if (!val) {
-							return true;
-						}
-						const num = Number(val);
-						return Number.isInteger(num) && num > 0;
-					}, "Capacity must be a positive integer"),
-				z.null(),
-				z.undefined(),
-				z.literal(""),
-			])
-			.optional(),
+			.number()
+			.int("Capacity must be an integer")
+			.positive("Capacity must be greater than 0")
+			.optional()
+			.nullable(),
 
 		price: z.number("Price must be a number").min(0, "Price cannot be negative").default(0),
 	})
@@ -94,5 +79,3 @@ export const createEventSchema = z
 			path: ["endDate"],
 		},
 	);
-
-export type CreateEventSchemaType = z.infer<typeof createEventSchema>;

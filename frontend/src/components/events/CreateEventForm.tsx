@@ -39,7 +39,6 @@ type FieldErrors = {
 export const CreateEventForm = () => {
 	const navigate = useNavigate();
 
-	// Form fields
 	const [title, setTitle] = useState("");
 	const [categoryId, setCategoryId] = useState("");
 	const [eventDesc, setEventDesc] = useState("");
@@ -52,17 +51,14 @@ export const CreateEventForm = () => {
 	const [coverImage, setCoverImage] = useState("");
 	const [imageError, setImageError] = useState(false);
 
-	// Status & data
 	const [categories, setCategories] = useState<Category[]>([]);
 	const [loadingCategories, setLoadingCategories] = useState(true);
 	const [submittingAction, setSubmittingAction] = useState<"draft" | "review" | null>(null);
 	const [error, setError] = useState<string | null>(null);
 	const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
-	// Minimum allowed date/time (current moment)
 	const minDateTime = new Date().toISOString().slice(0, 16);
 
-	// Fetch categories on mount
 	useEffect(() => {
 		const loadCategories = async () => {
 			try {
@@ -82,14 +78,12 @@ export const CreateEventForm = () => {
 		loadCategories();
 	}, []);
 
-	// Clear individual error as user types
 	const clearError = (field: keyof FieldErrors) => {
 		if (fieldErrors[field]) {
 			setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
 		}
 	};
 
-	// Save as Draft or Submit for Review
 	const handleSave = async (submitForReview: boolean) => {
 		setError(null);
 
@@ -132,14 +126,11 @@ export const CreateEventForm = () => {
 				title: validationRes.data.title,
 				eventDesc: validationRes.data.eventDesc || null,
 				coverImage: validationRes.data.coverImage || null,
-				startDate: new Date(validationRes.data.startDate).toISOString(),
-				endDate: new Date(validationRes.data.endDate).toISOString(),
+				startDate: validationRes.data.startDate,
+				endDate: validationRes.data.endDate,
 				eventLocation: validationRes.data.eventLocation,
-				eventCapacity:
-					typeof validationRes.data.eventCapacity === "number"
-						? validationRes.data.eventCapacity
-						: null,
-				price: isFree ? 0 : Number(validationRes.data.price),
+				eventCapacity: validationRes.data.eventCapacity ?? null,
+				price: validationRes.data.price,
 				categoryId: validationRes.data.categoryId || null,
 			};
 
@@ -155,12 +146,9 @@ export const CreateEventForm = () => {
 			navigate(ROUTES.DASHBOARD_MY_EVENTS);
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
-				const serverMessage = err.response?.data?.message;
-				const serverErrors = err.response?.data?.errors;
-				if (serverErrors && typeof serverErrors === "object") {
-					setFieldErrors(serverErrors);
-				}
-				setError(serverMessage || "Failed to create event. Please try again.");
+				setError(
+					err.response?.data?.message || "Failed to create event. Please try again.",
+				);
 			} else {
 				setError("An unexpected error occurred. Please try again.");
 			}
@@ -178,7 +166,6 @@ export const CreateEventForm = () => {
 			}}
 			className="space-y-6"
 		>
-			{/* Error Alert */}
 			{error && <Alert variant="danger">{error}</Alert>}
 
 			{/* ================= CARD 1: GENERAL DETAILS ================= */}
@@ -426,7 +413,7 @@ export const CreateEventForm = () => {
 					<Input
 						type="url"
 						name="coverImage"
-						placeholder="https://images.unsplash.com/photo-..."
+						placeholder="https://www.example.com/photo-..."
 						value={coverImage}
 						onChange={(e) => {
 							setCoverImage(e.target.value);
@@ -474,7 +461,7 @@ export const CreateEventForm = () => {
 			</div>
 
 			{/* ================= ACTION BUTTONS ================= */}
-			<div className="flex items-center justify-end gap-3 pt-4 border-t border-default">
+			<div className="flex items-center justify-end gap-3 pt-4">
 				<Button
 					type="button"
 					variant="ghost"
