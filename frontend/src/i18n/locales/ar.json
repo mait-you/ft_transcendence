@@ -411,6 +411,17 @@
 		"coverAlt": "صورة الغلاف",
 		"reason": "السبب:"
 	},
+	"AuthLayout": {
+		"brandName": "إيفنترا",
+		"badge": "صُنِع للحظات لا تُنسى",
+		"titlePart1": "كل شيء يبدأ",
+		"titlePart2": "بالحضور.",
+		"description": "اكتشف وأنشئ وأدر فعاليات تجمع الناس معاً.",
+		"testimonialQuote": "« جعل إيفنترا تنظيم قمتنا المجتمعية يبدو سهلاً وبلا جهد. »",
+		"testimonialAuthor": "منير ف.",
+		"testimonialRole": "منظم مجتمعي",
+		"backToEventra": "العودة إلى إيفنترا"
+	},
 	"Dashboard": {
 		"errorActionFailed": "فشل الإجراء",
 		"errorPublish": "فشل نشر الفعالية",
