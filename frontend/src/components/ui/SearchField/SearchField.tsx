@@ -34,11 +34,12 @@ export const SearchField = ({
 	startIcon = true,
 	clearIcon = true,
 	clearAriaLabel,
+	size,
 	className,
 	...props
 }: SearchFieldProps) => {
 	const { t } = useTranslation();
-	const styles = searchFieldStyles({ variant, radius });
+	const styles = searchFieldStyles({ variant, radius, size });
 	const resolvedClearAriaLabel = clearAriaLabel ?? t("SearchField.clearSearch");
 
 	return (

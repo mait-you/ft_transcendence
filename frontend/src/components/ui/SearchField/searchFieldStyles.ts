@@ -6,6 +6,7 @@ export const searchFieldStyles = tv({
 	defaultVariants: {
 		radius: "lg",
 		variant: "primary",
+		size: "md",
 	},
 
 	slots: {
@@ -17,6 +18,26 @@ export const searchFieldStyles = tv({
 	},
 
 	variants: {
+		size: {
+			sm: {
+				group: "h-8",
+				input: "px-2.5 py-1 text-xs",
+				searchIcon: "size-3.5 ms-2.5",
+				clearButton: "size-6",
+			},
+			md: {
+				group: "h-9",
+				input: "px-3 py-1.5 text-sm",
+				searchIcon: "size-4 ms-3",
+				clearButton: "size-7",
+			},
+			lg: {
+				group: "h-10",
+				input: "px-4 py-2.5 text-base",
+				searchIcon: "size-5 ms-3.5",
+				clearButton: "size-8",
+			},
+		},
 		radius: {
 			sm: { group: "rounded-sm" },
 			md: { group: "rounded-md" },

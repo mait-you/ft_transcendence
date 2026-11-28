@@ -15,7 +15,6 @@ import { useTranslation } from "react-i18next";
 import { LuEye, LuEyeOff } from "react-icons/lu";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { z } from "zod";
-
 import { Alert, Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useAuth } from "@/hooks";
@@ -23,6 +22,7 @@ import { setApiToken } from "@/services/api";
 import { loginUser } from "@/services/authService";
 import { fetchMyProfile } from "@/services/userService";
 import { getLoginSchema } from "@/validations/authValidation";
+import { AuthLayout } from "@/components/layout/AuthLayout";
 
 type FieldErrors = {
 	email?: string;
@@ -100,15 +100,15 @@ export const Login = () => {
 	};
 
 	return (
-		<div className="max-w-md w-full mx-auto my-12 p-8 bg-surface-raised border border-default rounded-2xl shadow-raised">
+		<AuthLayout>
 			<div className="mb-6">
-				<span className="text-xs uppercase tracking-wider font-semibold text-primary">
+				<span className="text-sm uppercase tracking-wider font-semibold ">
 					{t("Login.welcomeBack")}
 				</span>
-				<h1 className="font-display text-2xl font-bold text-default mt-1">
+				<h1 className="font-display text-3xl font-bold text-default mt-1">
 					{t("Login.title")}
 				</h1>
-				<p className="text-sm text-secondary mt-1">{t("Login.description")}</p>
+				<p className="text-md text-secondary mt-1">{t("Login.description")}</p>
 			</div>
 
 			<Form validationBehavior="aria" className="space-y-4" onSubmit={handleSubmit}>
@@ -128,7 +128,7 @@ export const Login = () => {
 					</Alert>
 				)}
 				<TextField isInvalid={!!fieldErrors.email} isRequired>
-					<Label className="text-sm font-medium text-default">
+					<Label className="text-md font-medium text-default">
 						{t("Login.emailLabel")}
 					</Label>
 					<Input
@@ -138,17 +138,17 @@ export const Login = () => {
 						placeholder={t("Login.emailPlaceholder")}
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
-						className="border border-default"
+						className="h-11 text-md border border-default"
 					/>
 					<FieldError>{fieldErrors.email}</FieldError>
 				</TextField>
 
 				<TextField isInvalid={!!fieldErrors.password} isRequired>
-					<Label className="text-sm font-medium text-default">
+					<Label className="text-md font-medium text-default">
 						{t("Login.passwordLabel")}
 					</Label>
 
-					<InputGroup className="border border-default">
+					<InputGroup className="h-11 border border-default">
 						<InputGroup.Input
 							name="password"
 							type={showPassword ? "text" : "password"}
@@ -156,31 +156,34 @@ export const Login = () => {
 							placeholder={t("Login.passwordPlaceholder")}
 							value={password}
 							onChange={(e) => setPassword(e.target.value)}
+							className="text-md"
 						/>
 						<InputGroup.Suffix>
-							<button
-								type="button"
+							<Button
+								variant="ghost"
+								size="sm"
+								isIconOnly
 								onClick={() => setShowPassword(!showPassword)}
-								className="text-md text-icon-secondary hover:text-icon-primary cursor-pointer"
 								aria-label={
 									showPassword ? t("Login.hidePassword") : t("Login.showPassword")
 								}
+								className="max-w-max"
 							>
 								{showPassword ? <LuEyeOff /> : <LuEye />}
-							</button>
+							</Button>
 						</InputGroup.Suffix>
 					</InputGroup>
 
 					<FieldError>{fieldErrors.password}</FieldError>
 				</TextField>
 
-				<div className="flex justify-between items-center text-sm pt-1">
+				<div className="flex justify-between items-center text-md pt-1">
 					<Checkbox name="remember" isSelected={rememberMe} onChange={setRememberMe}>
-						<Checkbox.Content className="text-secondary">
-							<Checkbox.Control>
+						<Checkbox.Content className="text-secondary text-md gap-2.5">
+							<Checkbox.Control className="border border-default rounded-sm before:rounded-sm">
 								<Checkbox.Indicator />
 							</Checkbox.Control>
-							{t("Login.rememberMe")}
+							<span className="text-md">{t("Login.rememberMe")}</span>
 						</Checkbox.Content>
 					</Checkbox>
 					<Link
@@ -191,7 +194,7 @@ export const Login = () => {
 					</Link>
 				</div>
 
-				<Button type="submit" isPending={loading} className="w-full">
+				<Button type="submit" size="lg" isPending={loading} className="w-full">
 					{loading ? t("Login.submitting") : t("Login.title")}
 				</Button>
 			</Form>
@@ -199,7 +202,7 @@ export const Login = () => {
 			<div className="mt-6 flex flex-col gap-4">
 				<div className="flex items-center gap-3">
 					<Separator className="flex-1" />
-					<span className="text-xs text-secondary uppercase">
+					<span className="text-sm text-secondary uppercase">
 						{t("Login.orContinueWith")}
 					</span>
 					<Separator className="flex-1" />
@@ -207,22 +210,23 @@ export const Login = () => {
 
 				<Button
 					type="button"
+					size="lg"
 					variant="outline"
-					className="w-full"
+					className="w-full gap-3"
 					onClick={handleGoogleLogin}
 				>
-					<FcGoogle size={20} />
+					<FcGoogle />
 					{t("Login.continueWithGoogle")}
 				</Button>
 			</div>
 
-			<p className="mt-6 text-center text-sm text-secondary">
+			<p className="mt-6 text-center text-md text-secondary">
 				{t("Login.noAccount")}{" "}
 				<Link to={ROUTES.SIGNUP} className="font-medium text-primary hover:underline">
 					{t("Login.createAccount")}
 				</Link>
 			</p>
-		</div>
+		</AuthLayout>
 	);
 };
 

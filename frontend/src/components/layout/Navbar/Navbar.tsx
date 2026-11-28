@@ -21,11 +21,16 @@ const Navbar = () => {
 
 	const userRole = user?.user_role ?? "GUEST";
 	const links = navigationLinks(t)[userRole];
+	const isDashboard =
+		location.pathname.startsWith(ROUTES.ADMIN_DASHBOARD) ||
+		location.pathname.startsWith(ROUTES.DASHBOARD);
 
 	return (
 		<>
 			<nav className="sticky top-0 z-sticky shadow-raised bg-surface-sunken backdrop-blur">
-				<div className="mx-auto flex max-w-page items-center justify-between p-3">
+				<div
+					className={`mx-auto flex items-center justify-between ${isDashboard ? "p-3 md:px-12 md:py-3" : "max-w-page p-3"}`}
+				>
 					<Button variant="ghost" onClick={() => navigate(ROUTES.HOME)}>
 						<span className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-primary">
 							<img src={logo} alt="" className="size-8" />

@@ -77,6 +77,31 @@
 		"price": "السعر",
 		"uncategorized": "غير مصنف"
 	},
+	"EventFilters": {
+		"allCategories": "جميع الفئات",
+		"anyDate": "أي تاريخ",
+		"anyPrice": "أي سعر",
+		"category": "الفئة",
+		"clearAll": "مسح الكل",
+		"customRange": "نطاق مخصص",
+		"date": "التاريخ",
+		"free": "مجاني",
+		"from": "من",
+		"location": "الموقع",
+		"maxPrice": "أقصى سعر",
+		"minPrice": "أدنى سعر",
+		"paid": "مدفوع",
+		"price": "السعر",
+		"priceRange": "نطاق السعر",
+		"sort": "ترتيب حسب",
+		"sortCreatedAtDesc": "الأحدث",
+		"sortDateAsc": "التاريخ: الأقرب",
+		"sortDateDesc": "التاريخ: الأبعد",
+		"sortPriceAsc": "السعر: من الأقل",
+		"sortPriceDesc": "السعر: من الأعلى",
+		"to": "إلى",
+		"upcoming": "القادمة"
+	},
 	"EventSearchModal": {
 		"closeSearch": "إغلاق البحث",
 		"eventsEmpty": "لا توجد فعاليات متاحة.",
@@ -128,11 +153,17 @@
 	},
 	"Home": {
 		"badge": "الرئيسية",
-		"categoriesEmpty": "لا توجد فئات متاحة.",
-		"categoriesError": "فشل تحميل الفئات.",
 		"description": "ابحث عما تحتاجه، أو ابدأ في استكشاف المنصة.",
 		"eventsEmpty": "لا توجد فعاليات متاحة.",
 		"eventsError": "فشل تحميل الفعاليات.",
+		"search": "ابحث",
+		"searchPlaceholder": "ابحث عن الفعاليات...",
+		"showingEvents_few": "عرض {{count}} فعاليات",
+		"showingEvents_many": "عرض {{count}} فعالية",
+		"showingEvents_one": "عرض فعالية واحدة",
+		"showingEvents_other": "عرض {{count}} فعالية",
+		"showingEvents_two": "عرض فعاليتين",
+		"showingEvents_zero": "لا توجد فعاليات",
 		"welcomeBack": "مرحباً بعودتك"
 	},
 	"IncomingRequestsTab": {
@@ -171,6 +202,21 @@
 		"submitting": "جاري تسجيل الدخول...",
 		"title": "تسجيل الدخول",
 		"welcomeBack": "مرحباً بعودتك"
+	},
+	"MyEvents": {
+		"errorActionFailed": "فشلت العملية",
+		"errorDelete": "فشل حذف الفعالية",
+		"errorPublish": "فشل نشر الفعالية",
+		"errorSubmit": "فشل إرسال الفعالية للمراجعة",
+		"errorUnpublish": "فشل إلغاء نشر الفعالية",
+		"tabAll": "الكل",
+		"tabApproved": "مقبولة",
+		"tabCompleted": "مكتملة",
+		"tabDraft": "مسودة",
+		"tabPending": "قيد المراجعة",
+		"tabPublished": "منشورة",
+		"tabRejected": "مرفوضة",
+		"tabSuspended": "معلقة"
 	},
 	"MyTickets": {
 		"badge": "تذاكري",
@@ -369,5 +415,81 @@
 	},
 	"UseEvents": {
 		"error": "فشل تحميل الفعاليات."
+	},
+	"PageHeader": {
+		"workspaceBadge": "مساحة المنظم",
+		"title": "فعالياتي",
+		"subtitle": "أنشئ وراجع وأدر كل مرحلة من مراحل فعالياتك.",
+		"createButton": "إنشاء فعالية"
+	},
+	"DataToolbar": {
+		"searchAria": "البحث في الفعاليات",
+		"searchPlaceholder": "البحث في الفعاليات بالاسم",
+		"sortBy": "ترتيب حسب:",
+		"sortAria": "ترتيب",
+		"sortNewest": "الأحدث إنشاءً",
+		"sortDate": "الفعاليات القادمة",
+		"sortMenuAria": "خيارات الترتيب"
+	},
+	"DeleteModal": {
+		"modalDeleteTitle": "حذف الفعالية",
+		"modalDeleteMessage": "هل أنت متأكد من رغبتك في حذف فعالية \"{{title}}\"؟ هذا الإجراء نهائي ولا يمكن التراجع عنه.",
+		"modalCancel": "إلغاء",
+		"modalDeleting": "جارٍ الحذف...",
+		"modalDelete": "حذف"
+	},
+	"EventActionButtons": {
+		"actionEdit": "تعديل",
+		"actionSubmitting": "جارٍ الإرسال...",
+		"actionSubmit": "إرسال للمراجعة",
+		"actionDeleteEvent": "حذف الفعالية",
+		"actionView": "عرض",
+		"actionPublishing": "جارٍ النشر...",
+		"actionPublish": "نشر",
+		"actionUnpublishing": "جارٍ الإلغاء...",
+		"actionUnpublish": "إلغاء النشر"
+	},
+	"DataTable": {
+		"statusDraft": "مسودة",
+		"statusPending": "قيد المراجعة",
+		"statusApproved": "مقبولة",
+		"statusPublished": "منشورة",
+		"statusRejected": "مرفوضة",
+		"statusSuspended": "معلقة",
+		"statusCompleted": "مكتملة",
+		"tableUnlimited": "غير محدود",
+		"errorLoadFailed": "فشل تحميل قائمة الفعاليات.",
+		"emptyMessage": "لا توجد فعاليات تطابق معايير التصفية الحالية.",
+		"tableAria": "جدول فعالياتي",
+		"tableEvent": "الفعالية",
+		"tableStatus": "الحالة",
+		"tableDate": "التاريخ",
+		"tableTickets": "التذاكر",
+		"tableActions": "الإجراءات",
+		"coverAlt": "صورة الغلاف",
+		"tableReason": "السبب:"
+	},
+	"DataCard": {
+		"statusDraft": "مسودة",
+		"statusPending": "قيد المراجعة",
+		"statusApproved": "مقبولة",
+		"statusPublished": "منشورة",
+		"statusRejected": "مرفوضة",
+		"statusSuspended": "معلقة",
+		"statusCompleted": "مكتملة",
+		"unlimited": "غير محدود",
+		"coverAlt": "صورة الغلاف",
+		"reason": "السبب:"
+	},
+	"AuthLayout": {
+		"brandName": "إيفنترا",
+		"badge": "صُنِع للحظات لا تُنسى",
+		"titlePart1": "كل شيء يبدأ",
+		"titlePart2": "بالحضور.",
+		"description": "اكتشف وأنشئ وأدر فعاليات تجمع الناس معاً.",
+		"testimonialQuote": "« جعل إيفنترا تنظيم قمتنا المجتمعية يبدو سهلاً وبلا جهد. »",
+		"testimonialAuthor": "منير ف.",
+		"testimonialRole": "منظم مجتمعي",
+		"backToEventra": "العودة إلى إيفنترا"
 	}
 }

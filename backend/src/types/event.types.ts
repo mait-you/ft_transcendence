@@ -66,4 +66,10 @@ export interface CreateEventParams {
 	organizerId: string;
 }
 
+export interface OrganizerEvent extends Event {
+	categories?: {
+		categorie_name: string;
+	} | null;
+}
+
 export type EventQueryInput = z.infer<typeof eventQuerySchema>;

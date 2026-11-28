@@ -1,5 +1,6 @@
 import {
 	fetchAllEvents,
+	fetchEventsByOrganizer,
 	fetchEventById,
 	createEventRecord,
 	updateEventRecord,
@@ -20,7 +21,9 @@ import { AppError } from "../utils/errors.js";
 async function getEvents(req: Request, res: Response) {
 	try {
 		const query = Object.fromEntries(
-			Object.entries(req.query).filter(([, value]) => value !== ""),
+			Object.entries(req.query).filter(
+				([, value]) => typeof value !== "string" || value.trim() !== "",
+			),
 		);
 		const parsed = eventQuerySchema.safeParse(query);
 		if (!parsed.success) {
@@ -43,6 +46,18 @@ async function getEvents(req: Request, res: Response) {
 		if (err instanceof AppError) {
 			return res.status(err.statusCode).json({ status: "error", message: err.message });
 		}
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		res.status(500).json({ status: "error", message: "Internal server error" });
+	}
+}
+
+async function getOrganizerEvents(req: Request, res: Response) {
+	try {
+		const events = await fetchEventsByOrganizer(req.user!.id);
+		res.status(200).json({ status: "success", data: events });
+	} catch (err: unknown) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
@@ -307,6 +322,7 @@ async function unpublishEvent(req: Request, res: Response) {
 
 export {
 	getEvents,
+	getOrganizerEvents,
 	getEvent,
 	createEvent,
 	updateEvent,
