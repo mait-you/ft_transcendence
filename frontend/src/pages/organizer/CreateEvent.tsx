@@ -5,7 +5,6 @@ import { Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { CreateEventForm } from "@/components/events/CreateEventForm";
-import { EventPreview } from "@/components/events/EventPreview";
 import { OrganizerTips } from "@/components/layout/dashboard/OrganizerTips";
 
 export const CreateEvent = () => {
@@ -36,7 +35,6 @@ export const CreateEvent = () => {
 				</div>
 
 				<div className="w-full lg:w-80 xl:w-96 flex flex-col gap-6 lg:sticky lg:top-20 shrink-0">
-					<EventPreview />
 					<OrganizerTips />
 				</div>
 			</div>
