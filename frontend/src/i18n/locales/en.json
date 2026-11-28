@@ -66,6 +66,31 @@
 		"price": "Price",
 		"uncategorized": "Uncategorized"
 	},
+	"EventFilters": {
+		"allCategories": "All categories",
+		"anyDate": "Any date",
+		"anyPrice": "Any price",
+		"category": "Category",
+		"clearAll": "Clear all",
+		"customRange": "Custom range",
+		"date": "Date",
+		"free": "Free",
+		"from": "From",
+		"location": "Location",
+		"maxPrice": "Max price",
+		"minPrice": "Min price",
+		"paid": "Paid",
+		"price": "Price",
+		"priceRange": "Price range",
+		"sort": "Sort by",
+		"sortCreatedAtDesc": "Newest",
+		"sortDateAsc": "Date: soonest",
+		"sortDateDesc": "Date: latest",
+		"sortPriceAsc": "Price: low to high",
+		"sortPriceDesc": "Price: high to low",
+		"to": "To",
+		"upcoming": "Upcoming"
+	},
 	"EventSearchModal": {
 		"closeSearch": "Close search",
 		"eventsEmpty": "No events available.",
@@ -105,11 +130,13 @@
 	},
 	"Home": {
 		"badge": "Home",
-		"categoriesEmpty": "No categories available.",
-		"categoriesError": "Failed to load categories.",
 		"description": "Search for what you need, or start exploring the platform.",
 		"eventsEmpty": "No events available.",
 		"eventsError": "Failed to load events.",
+		"search": "Search",
+		"searchPlaceholder": "Search events...",
+		"showingEvents_one": "Showing {{count}} event",
+		"showingEvents_other": "Showing {{count}} events",
 		"welcomeBack": "Welcome back"
 	},
 	"LanguageSwitcher": {
@@ -144,6 +171,21 @@
 		"title": "Log in",
 		"welcomeBack": "Welcome back"
 	},
+	"MyEvents": {
+		"errorActionFailed": "Action Failed",
+		"errorDelete": "Failed to delete event",
+		"errorPublish": "Failed to publish event",
+		"errorSubmit": "Failed to submit event",
+		"errorUnpublish": "Failed to unpublish event",
+		"tabAll": "All",
+		"tabApproved": "Approved",
+		"tabCompleted": "Completed",
+		"tabDraft": "Draft",
+		"tabPending": "Pending",
+		"tabPublished": "Published",
+		"tabRejected": "Rejected",
+		"tabSuspended": "Suspended"
+	},
 	"MyTickets": {
 		"badge": "My Tickets",
 		"description": "View your upcoming events and manage all the tickets you have purchased.",
@@ -161,7 +203,8 @@
 		"notifications": "Notifications",
 		"preferences": "Preferences",
 		"search": "Search",
-		"signup": "Sign up"
+		"signup": "Sign up",
+		"systemStatus": "System Status"
 	},
 	"NotFound": {
 		"badge": "Error 404",
@@ -182,27 +225,34 @@
 	"Profile": {
 		"about": "About",
 		"accountInfo": "Account information",
-		"badge": "My Profile",
 		"bio": "Bio",
 		"bioMax": "Bio must be less than {{max}} characters",
+		"cancelImageEdit": "Cancel image edit",
+		"chooseAvatar": "Choose avatar",
+		"chooseBanner": "Choose banner",
 		"community": "Community",
-		"description": "View and update your personal information, account settings, and preferences.",
 		"displayName": "Display name",
 		"displayNameMax": "Display name must be {{max}} characters or fewer",
 		"displayNameRequired": "Display name cannot be empty",
+		"editAvatar": "Edit avatar",
+		"editBanner": "Edit banner",
 		"email": "Email",
 		"errorMessage": "We couldn't save your changes. Please try again.",
 		"errorTitle": "Profile not updated",
 		"events": "Events",
 		"friends": "Friends",
+		"imageRemoveSuccess": "Image removed.",
+		"imageUploadSuccess": "Image saved.",
 		"location": "Location",
 		"locationMax": "Location must be less than {{max}} characters",
 		"memberSince": "Member since",
 		"noBio": "No bio yet.",
 		"noDisplayName": "No display name set.",
 		"noLocation": "No location added.",
-		"tickets": "Tickets",
-		"title": "Manage your profile"
+		"removeAvatar": "Remove avatar",
+		"removeBanner": "Remove banner",
+		"saveImage": "Save image",
+		"tickets": "Tickets"
 	},
 	"ProfileMenu": {
 		"createEvent": "Create event",
@@ -248,6 +298,7 @@
 		"clearSearch": "Clear search"
 	},
 	"Sidebar": {
+		"adminMenu": "Admin menu",
 		"backToEventra": "Back to Eventra",
 		"collapse": "Collapse Sidebar",
 		"createEvent": "Create Event",
@@ -257,7 +308,47 @@
 		"myTickets": "My Tickets",
 		"organizerMenu": "Organizer menu",
 		"overview": "Overview",
+		"systemStatus": "System Status",
 		"workspace": "Workspace"
+	},
+	"SystemStatus": {
+		"card": {
+			"historyUnavailable": "Daily uptime history is not yet available.",
+			"notMeasured": "Not measured",
+			"operational": "Operational",
+			"responseTime": "Response time",
+			"unavailable": "Unavailable",
+			"uptime": "30-day uptime"
+		},
+		"checking": "Checking...",
+		"degraded": "System degraded",
+		"description": "Health and performance from the latest service check.",
+		"errors": {
+			"title": "Unable to check system health"
+		},
+		"healthy": "All systems operational",
+		"lastChecked": "Last checked",
+		"loadingServices": "Checking service health...",
+		"monitoredServices": "Monitored services",
+		"notAvailable": "Not available",
+		"operations": "Operations",
+		"refresh": "Refresh",
+		"refreshing": "Refreshing...",
+		"resources": {
+			"grafana": "Open Grafana monitoring",
+			"notConfigured": "Link not configured",
+			"prometheus": "View Prometheus metrics",
+			"title": "Operations resources"
+		},
+		"services": {
+			"backend": "Backend API",
+			"frontend": "Frontend",
+			"postgresql": "PostgreSQL",
+			"redis": "Redis"
+		},
+		"statusUnavailable": "Status unavailable",
+		"title": "System Status",
+		"unhealthy": "System unhealthy"
 	},
 	"Tabs": {
 		"options": "Options"
@@ -281,5 +372,81 @@
 	},
 	"UseEvents": {
 		"error": "Failed to load events."
+	},
+	"PageHeader": {
+		"workspaceBadge": "Organizer workspace",
+		"title": "My Events",
+		"subtitle": "Create, review, and manage every stage of your events.",
+		"createButton": "Create Event"
+	},
+	"DataToolbar": {
+		"searchAria": "Search events",
+		"searchPlaceholder": "Search events by title",
+		"sortBy": "Sort by:",
+		"sortAria": "Sort",
+		"sortNewest": "Recently Created",
+		"sortDate": "Upcoming Events",
+		"sortMenuAria": "Sort options"
+	},
+	"DeleteModal": {
+		"modalDeleteTitle": "Delete Event",
+		"modalDeleteMessage": "Are you sure you want to delete \"{{title}}\" event? This action is permanent and cannot be undone.",
+		"modalCancel": "Cancel",
+		"modalDeleting": "Deleting...",
+		"modalDelete": "Delete"
+	},
+	"EventActionButtons": {
+		"actionEdit": "Edit",
+		"actionSubmitting": "Submitting...",
+		"actionSubmit": "Submit",
+		"actionDeleteEvent": "Delete event",
+		"actionView": "View",
+		"actionPublishing": "Publishing...",
+		"actionPublish": "Publish",
+		"actionUnpublishing": "Unpublishing...",
+		"actionUnpublish": "Unpublish"
+	},
+	"DataTable": {
+		"statusDraft": "Draft",
+		"statusPending": "Pending",
+		"statusApproved": "Approved",
+		"statusPublished": "Published",
+		"statusRejected": "Rejected",
+		"statusSuspended": "Suspended",
+		"statusCompleted": "Completed",
+		"tableUnlimited": "Unlimited",
+		"errorLoadFailed": "Failed to load events list.",
+		"emptyMessage": "No events match your current filter criteria.",
+		"tableAria": "My Events table",
+		"tableEvent": "Event",
+		"tableStatus": "Status",
+		"tableDate": "Date",
+		"tableTickets": "Tickets",
+		"tableActions": "Actions",
+		"coverAlt": "Cover image",
+		"tableReason": "Reason:"
+	},
+	"DataCard": {
+		"statusDraft": "Draft",
+		"statusPending": "Pending",
+		"statusApproved": "Approved",
+		"statusPublished": "Published",
+		"statusRejected": "Rejected",
+		"statusSuspended": "Suspended",
+		"statusCompleted": "Completed",
+		"unlimited": "Unlimited",
+		"coverAlt": "Cover image",
+		"reason": "Reason:"
+	},
+	"AuthLayout": {
+		"brandName": "Eventra",
+		"badge": "Made for memorable moments",
+		"titlePart1": "Everything starts",
+		"titlePart2": "with showing up.",
+		"description": "Discover, create, and manage events that bring people together.",
+		"testimonialQuote": "“Eventra made organizing our community summit feel effortless.”",
+		"testimonialAuthor": "Monir F.",
+		"testimonialRole": "Community organizer",
+		"backToEventra": "Back to Eventra"
 	}
 }

@@ -14,7 +14,7 @@ export const avatarStyles = tv({
 		base: avatarVariants.slots.base,
 		fallback: avatarVariants.slots.fallback,
 		image: avatarVariants.slots.image,
-		blobatar: "size-full object-cover",
+		blobatar: "size-full scale-125",
 	},
 
 	variants: {
@@ -36,7 +36,7 @@ export const avatarStyles = tv({
 			tertiary: { base: "bg-transparent", fallback: "bg-transparent" },
 		},
 		outline: {
-			true: { base: "border-thick border-default" },
+			true: { base: "outline-2 outline-solid outline-inverse outline-offset-2" },
 		},
 	},
 });

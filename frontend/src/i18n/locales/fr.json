@@ -1,7 +1,7 @@
 {
 	"AdminDashboard": {
-		"badge": "Tableau de bord administrateur",
-		"description": "Gérez les utilisateurs, les événements et l'activité de la plateforme depuis un seul endroit.",
+		"badge": "Tableau de bord admin",
+		"description": "Gérez les utilisateurs, les événements et l'activité de la plateforme au même endroit.",
 		"title": "Gérez votre plateforme"
 	},
 	"Alert": {
@@ -66,6 +66,31 @@
 		"price": "Prix",
 		"uncategorized": "Non catégorisé"
 	},
+	"EventFilters": {
+		"allCategories": "Toutes les catégories",
+		"anyDate": "Toutes les dates",
+		"anyPrice": "Tous les prix",
+		"category": "Catégorie",
+		"clearAll": "Tout effacer",
+		"customRange": "Période personnalisée",
+		"date": "Date",
+		"free": "Gratuit",
+		"from": "Du",
+		"location": "Lieu",
+		"maxPrice": "Prix max",
+		"minPrice": "Prix min",
+		"paid": "Payant",
+		"price": "Prix",
+		"priceRange": "Fourchette de prix",
+		"sort": "Trier par",
+		"sortCreatedAtDesc": "Plus récents",
+		"sortDateAsc": "Date : bientôt",
+		"sortDateDesc": "Date : plus tard",
+		"sortPriceAsc": "Prix : croissant",
+		"sortPriceDesc": "Prix : décroissant",
+		"to": "Au",
+		"upcoming": "À venir"
+	},
 	"EventSearchModal": {
 		"closeSearch": "Fermer la recherche",
 		"eventsEmpty": "Aucun événement disponible.",
@@ -105,11 +130,13 @@
 	},
 	"Home": {
 		"badge": "Accueil",
-		"categoriesEmpty": "Aucune catégorie disponible.",
-		"categoriesError": "Échec du chargement des catégories.",
 		"description": "Recherchez ce dont vous avez besoin ou commencez à explorer la plateforme.",
 		"eventsEmpty": "Aucun événement disponible.",
 		"eventsError": "Échec du chargement des événements.",
+		"search": "Rechercher",
+		"searchPlaceholder": "Rechercher des événements...",
+		"showingEvents_one": "{{count}} événement affiché",
+		"showingEvents_other": "{{count}} événements affichés",
 		"welcomeBack": "Bon retour"
 	},
 	"LanguageSwitcher": {
@@ -144,6 +171,21 @@
 		"title": "Se connecter",
 		"welcomeBack": "Bon retour"
 	},
+	"MyEvents": {
+		"errorActionFailed": "Échec de l'action",
+		"errorDelete": "Échec de la suppression de l'événement",
+		"errorPublish": "Échec de la publication de l'événement",
+		"errorSubmit": "Échec de la soumission de l'événement",
+		"errorUnpublish": "Échec de la dépublication de l'événement",
+		"tabAll": "Tous",
+		"tabApproved": "Approuvé",
+		"tabCompleted": "Terminé",
+		"tabDraft": "Brouillon",
+		"tabPending": "En attente",
+		"tabPublished": "Publié",
+		"tabRejected": "Refusé",
+		"tabSuspended": "Suspendu"
+	},
 	"MyTickets": {
 		"badge": "Mes billets",
 		"description": "Consultez vos événements à venir et gérez tous les billets que vous avez achetés.",
@@ -161,7 +203,8 @@
 		"notifications": "Notifications",
 		"preferences": "Préférences",
 		"search": "Rechercher",
-		"signup": "S'inscrire"
+		"signup": "S'inscrire",
+		"systemStatus": "État du système"
 	},
 	"NotFound": {
 		"badge": "Erreur 404",
@@ -182,27 +225,34 @@
 	"Profile": {
 		"about": "À propos",
 		"accountInfo": "Informations du compte",
-		"badge": "Mon profil",
 		"bio": "Bio",
 		"bioMax": "La bio doit comporter moins de {{max}} caractères",
+		"cancelImageEdit": "Annuler la modification de l'image",
+		"chooseAvatar": "Choisir un avatar",
+		"chooseBanner": "Choisir une bannière",
 		"community": "Communauté",
-		"description": "Consultez et mettez à jour vos informations personnelles, les paramètres de votre compte et vos préférences.",
 		"displayName": "Nom d'affichage",
 		"displayNameMax": "Le nom d'affichage doit comporter moins de {{max}} caractères",
 		"displayNameRequired": "Le nom d'affichage ne peut pas être vide",
+		"editAvatar": "Modifier l'avatar",
+		"editBanner": "Modifier la bannière",
 		"email": "E-mail",
 		"errorMessage": "Impossible d'enregistrer vos modifications. Veuillez réessayer.",
 		"errorTitle": "Profil non mis à jour",
 		"events": "Événements",
 		"friends": "Amis",
+		"imageRemoveSuccess": "Image supprimée.",
+		"imageUploadSuccess": "Image enregistrée.",
 		"location": "Localisation",
 		"locationMax": "La localisation doit comporter moins de {{max}} caractères",
 		"memberSince": "Membre depuis",
 		"noBio": "Aucune bio pour le moment.",
 		"noDisplayName": "Aucun nom d'affichage défini.",
 		"noLocation": "Aucune localisation ajoutée.",
-		"tickets": "Billets",
-		"title": "Gérer votre profil"
+		"removeAvatar": "Supprimer l'avatar",
+		"removeBanner": "Supprimer la bannière",
+		"saveImage": "Enregistrer l'image",
+		"tickets": "Billets"
 	},
 	"ProfileMenu": {
 		"createEvent": "Créer un événement",
@@ -248,6 +298,7 @@
 		"clearSearch": "Effacer la recherche"
 	},
 	"Sidebar": {
+		"adminMenu": "Menu administrateur",
 		"backToEventra": "Retour à Eventra",
 		"collapse": "Réduire la barre",
 		"createEvent": "Créer un événement",
@@ -257,7 +308,47 @@
 		"myTickets": "Mes billets",
 		"organizerMenu": "Menu organisateur",
 		"overview": "Aperçu",
+		"systemStatus": "État du système",
 		"workspace": "Espace de travail"
+	},
+	"SystemStatus": {
+		"card": {
+			"historyUnavailable": "L'historique quotidien de disponibilité n'est pas encore disponible.",
+			"notMeasured": "Non mesuré",
+			"operational": "Opérationnel",
+			"responseTime": "Temps de réponse",
+			"unavailable": "Indisponible",
+			"uptime": "Disponibilité (30 jours)"
+		},
+		"checking": "Vérification...",
+		"degraded": "Système dégradé",
+		"description": "État et performances des services selon la dernière vérification.",
+		"errors": {
+			"title": "Impossible de vérifier l'état du système"
+		},
+		"healthy": "Tous les systèmes sont opérationnels",
+		"lastChecked": "Dernière vérification",
+		"loadingServices": "Vérification de l'état des services...",
+		"monitoredServices": "Services surveillés",
+		"notAvailable": "Non disponible",
+		"operations": "Opérations",
+		"refresh": "Actualiser",
+		"refreshing": "Actualisation...",
+		"resources": {
+			"grafana": "Ouvrir la supervision Grafana",
+			"notConfigured": "Lien non configuré",
+			"prometheus": "Voir les métriques Prometheus",
+			"title": "Ressources d'exploitation"
+		},
+		"services": {
+			"backend": "API Backend",
+			"frontend": "Frontend",
+			"postgresql": "PostgreSQL",
+			"redis": "Redis"
+		},
+		"statusUnavailable": "État indisponible",
+		"title": "État du système",
+		"unhealthy": "Dysfonctionnement du système"
 	},
 	"Tabs": {
 		"options": "Options"
@@ -281,5 +372,81 @@
 	},
 	"UseEvents": {
 		"error": "Échec du chargement des événements."
+	},
+	"PageHeader": {
+		"workspaceBadge": "Espace organisateur",
+		"title": "Mes Événements",
+		"subtitle": "Créez, examinez et gérez chaque étape de vos événements.",
+		"createButton": "Créer un événement"
+	},
+	"DataToolbar": {
+		"searchAria": "Rechercher des événements",
+		"searchPlaceholder": "Rechercher des événements par titre",
+		"sortBy": "Trier par :",
+		"sortAria": "Trier",
+		"sortNewest": "Récemment créés",
+		"sortDate": "Événements à venir",
+		"sortMenuAria": "Options de tri"
+	},
+	"DeleteModal": {
+		"modalDeleteTitle": "Supprimer l'événement",
+		"modalDeleteMessage": "Êtes-vous sûr de vouloir supprimer l'événement \"{{title}}\" ? Cette action est irréversible.",
+		"modalCancel": "Annuler",
+		"modalDeleting": "Suppression...",
+		"modalDelete": "Supprimer"
+	},
+	"EventActionButtons": {
+		"actionEdit": "Modifier",
+		"actionSubmitting": "Soumission...",
+		"actionSubmit": "Soumettre",
+		"actionDeleteEvent": "Supprimer l'événement",
+		"actionView": "Voir",
+		"actionPublishing": "Publication...",
+		"actionPublish": "Publier",
+		"actionUnpublishing": "Dépublication...",
+		"actionUnpublish": "Dépublier"
+	},
+	"DataTable": {
+		"statusDraft": "Brouillon",
+		"statusPending": "En attente",
+		"statusApproved": "Approuvé",
+		"statusPublished": "Publié",
+		"statusRejected": "Refusé",
+		"statusSuspended": "Suspendu",
+		"statusCompleted": "Terminé",
+		"tableUnlimited": "Illimité",
+		"errorLoadFailed": "Échec du chargement de la liste des événements.",
+		"emptyMessage": "Aucun événement ne correspond à vos critères de recherche.",
+		"tableAria": "Tableau de mes événements",
+		"tableEvent": "Événement",
+		"tableStatus": "Statut",
+		"tableDate": "Date",
+		"tableTickets": "Billets",
+		"tableActions": "Actions",
+		"coverAlt": "Image de couverture",
+		"tableReason": "Motif :"
+	},
+	"DataCard": {
+		"statusDraft": "Brouillon",
+		"statusPending": "En attente",
+		"statusApproved": "Approuvé",
+		"statusPublished": "Publié",
+		"statusRejected": "Refusé",
+		"statusSuspended": "Suspendu",
+		"statusCompleted": "Terminé",
+		"unlimited": "Illimité",
+		"coverAlt": "Image de couverture",
+		"reason": "Motif :"
+	},
+	"AuthLayout": {
+		"brandName": "Eventra",
+		"badge": "Conçu pour des moments mémorables",
+		"titlePart1": "Tout commence",
+		"titlePart2": "par être là.",
+		"description": "Découvrez, créez et gérez des événements qui rassemblent les gens.",
+		"testimonialQuote": "« Eventra a rendu l'organisation de notre sommet communautaire tellement fluide. »",
+		"testimonialAuthor": "Monir F.",
+		"testimonialRole": "Organisateur communautaire",
+		"backToEventra": "Retour à Eventra"
 	}
 }

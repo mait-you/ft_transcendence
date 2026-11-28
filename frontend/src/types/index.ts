@@ -3,4 +3,5 @@ export type * from "./category.types";
 export type * from "./event.types";
 export type * from "./navigation.types";
 export type * from "./user.types";
+export type * from "./health.types";
 export type * from "./notification.types";

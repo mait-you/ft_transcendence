@@ -52,18 +52,15 @@ export type MeUser = Pick<
 	| "updated_at"
 >;
 
-export interface UpdateProfileInput {
-	displayName?: string;
-	bio?: string;
-	location?: string;
-}
+export type UpdatedProfile = Partial<Pick<MeUser, "display_name" | "bio" | "location">>;
+export type UpdatedPreferences = Partial<Pick<MeUser, "user_lang" | "user_theme">>;
+export type UpdatedAvatar = Pick<MeUser, "avatar_url">;
+export type UpdatedBanner = Pick<MeUser, "banner_url">;
+export type UpdatedUserFields = UpdatedProfile | UpdatedPreferences | UpdatedAvatar | UpdatedBanner;
 
-export interface UpdateAvatarInput {
-	avatarUrl: string;
-}
-
-export interface UpdateBannerInput {
-	bannerUrl: string;
+export interface PreferencesInput {
+	userLang?: UserLang;
+	userTheme?: UserTheme;
 }
 
 export type NewUser = Pick<

@@ -2,6 +2,7 @@ import { type ReactNode, useEffect } from "react";
 import { I18nProvider } from "@heroui/react";
 import { useLocalStorage } from "usehooks-ts";
 
+import { useAuth } from "@/hooks/auth/useAuth";
 import i18n from "@/i18n";
 import { type Language, LanguageContext } from "./LanguageContext";
 
@@ -16,6 +17,7 @@ const updateDocumentLanguage = (lang: Language) => {
 };
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
+	const { user } = useAuth();
 	const [language, setStoredLanguage] = useLocalStorage<Language>(
 		STORAGE_KEY,
 		() => {
@@ -33,6 +35,13 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
 	useEffect(() => {
 		void i18n.changeLanguage(language);
 	}, [language]);
+
+	useEffect(() => {
+		if (user?.user_lang) {
+			updateDocumentLanguage(user.user_lang);
+			setStoredLanguage(user.user_lang);
+		}
+	}, [user?.user_lang, setStoredLanguage]);
 
 	const setLanguage = (lang: Language) => {
 		updateDocumentLanguage(lang);

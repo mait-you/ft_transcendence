@@ -52,6 +52,11 @@ export type MeUser = Pick<
 	| "updated_at"
 >;
 
+export type UpdatedProfile = Partial<Pick<MeUser, "display_name" | "bio" | "location">>;
+export type UpdatedPreferences = Partial<Pick<MeUser, "user_lang" | "user_theme">>;
+export type UpdatedAvatar = Pick<MeUser, "avatar_url">;
+export type UpdatedBanner = Pick<MeUser, "banner_url">;
+
 export interface AuthUserResponse {
 	id: string;
 	email: string;

@@ -83,7 +83,9 @@ async function adminFetchUserById(id: string): Promise<AdminUserDetail | null> {
 			},
 		},
 	});
-	if (!user) return null;
+	if (!user) {
+		return null;
+	}
 
 	const { _count, ...rest } = user;
 
@@ -228,7 +230,9 @@ async function adminFetchEventById(id: string): Promise<AdminEventDetail | null>
 		select: adminEventSelect,
 	});
 
-	if (!event) return null;
+	if (!event) {
+		return null;
+	}
 
 	return {
 		...event,

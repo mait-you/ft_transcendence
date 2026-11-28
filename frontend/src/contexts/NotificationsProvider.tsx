@@ -40,12 +40,16 @@ export const NotificationsProvider = ({ children }: { children: ReactNode }) => 
 
 			try {
 				const page = await fetchNotifications();
-				if (!active) return;
+				if (!active) {
+					return;
+				}
 
 				setNotifications(page.notifications);
 				setUnreadCount(page.unreadCount);
 			} catch (err) {
-				if (!active) return;
+				if (!active) {
+					return;
+				}
 
 				setError(
 					isAxiosError<ApiErrorResponse>(err)

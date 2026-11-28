@@ -25,10 +25,14 @@
 		"cors": "^2.8.6",
 		"dotenv": "^17.4.2",
 		"express": "^5.2.1",
+		"fs-extra": "^11.4.1",
 		"jsonwebtoken": "^9.0.3",
+		"multer": "^2.5.0",
 		"node-cron": "^4.6.0",
 		"pg": "^8.22.0",
+		"prisma-extension-pagination": "^0.7.6",
 		"redis": "^6.3.0",
+		"sharp": "^0.35.5",
 		"socket.io": "^4.8.4",
 		"zod": "^4.5.2"
 	},
@@ -37,12 +41,20 @@
 		"@types/cookie-parser": "^1.4.10",
 		"@types/cors": "^2.8.19",
 		"@types/express": "^5.0.6",
+		"@types/fs-extra": "^11.0.4",
 		"@types/jsonwebtoken": "^9.0.10",
+		"@types/multer": "^2.3.0",
 		"@types/node": "^26.6.4",
 		"@types/node-cron": "^3.0.11",
 		"@types/pg": "^8.23.1",
 		"prisma": "^7.10.0",
 		"tsx": "^4.23.15",
 		"typescript": "^6.0.3"
+	},
+	"allowScripts": {
+		"@prisma/engines@7.10.1": true,
+		"bcrypt@6.0.0": true,
+		"esbuild@0.28.2": true,
+		"prisma@7.10.1": true
 	}
 }

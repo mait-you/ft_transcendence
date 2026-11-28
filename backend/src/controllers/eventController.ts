@@ -1,5 +1,6 @@
 import {
 	fetchAllEvents,
+	fetchEventsByOrganizer,
 	fetchEventById,
 	createEventRecord,
 	updateEventRecord,
@@ -8,13 +9,53 @@ import {
 	publishEventRecord,
 	unpublishEventRecord,
 } from "../services/eventService.js";
-import { createEventSchema, updateEventSchema } from "../validations/eventValidation.js";
+import {
+	createEventSchema,
+	updateEventSchema,
+	eventQuerySchema,
+} from "../validations/eventValidation.js";
 import { uuidSchema } from "../validations/globalValidation.js";
 import type { Request, Response } from "express";
+import { AppError } from "../utils/errors.js";
 
 async function getEvents(req: Request, res: Response) {
 	try {
-		const events = await fetchAllEvents();
+		const query = Object.fromEntries(
+			Object.entries(req.query).filter(
+				([, value]) => typeof value !== "string" || value.trim() !== "",
+			),
+		);
+		const parsed = eventQuerySchema.safeParse(query);
+		if (!parsed.success) {
+			throw new AppError(400, parsed.error.issues[0].message);
+		}
+
+		const { events, pageCount, totalCount } = await fetchAllEvents(parsed.data);
+
+		res.status(200).json({
+			status: "success",
+			data: events,
+			meta: {
+				page: parsed.data.page,
+				limit: parsed.data.limit,
+				totalPages: pageCount,
+				totalItems: totalCount,
+			},
+		});
+	} catch (err: unknown) {
+		if (err instanceof AppError) {
+			return res.status(err.statusCode).json({ status: "error", message: err.message });
+		}
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		res.status(500).json({ status: "error", message: "Internal server error" });
+	}
+}
+
+async function getOrganizerEvents(req: Request, res: Response) {
+	try {
+		const events = await fetchEventsByOrganizer(req.user!.id);
 		res.status(200).json({ status: "success", data: events });
 	} catch (err: unknown) {
 		if (err instanceof Error) {
@@ -281,6 +322,7 @@ async function unpublishEvent(req: Request, res: Response) {
 
 export {
 	getEvents,
+	getOrganizerEvents,
 	getEvent,
 	createEvent,
 	updateEvent,

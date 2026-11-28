@@ -3,8 +3,16 @@ import { useState } from "react";
 
 import { useAuth } from "@/hooks/auth/useAuth";
 import i18n from "@/i18n";
-import { updateMyProfile } from "@/services/userService";
-import type { ApiErrorResponse, UpdateProfileInput } from "@/types";
+import {
+	removeMyAvatar,
+	removeMyBanner,
+	updateMyAvatar,
+	updateMyBanner,
+	updateMyPreferences,
+	updateMyProfile,
+} from "@/services/userService";
+import type { ApiErrorResponse, PreferencesInput, UpdatedUserFields } from "@/types";
+import type { ProfileInput } from "@/validations/userValidation";
 
 export const useProfile = () => {
 	const { user, updateUser } = useAuth();
@@ -13,12 +21,12 @@ export const useProfile = () => {
 
 	const clearError = () => setError(null);
 
-	const saveProfile = async (data: UpdateProfileInput) => {
+	const runUpdate = async (request: () => Promise<UpdatedUserFields>) => {
 		setIsSaving(true);
 		clearError();
 
 		try {
-			const updatedUser = await updateMyProfile(data);
+			const updatedUser = await request();
 			updateUser(updatedUser);
 			return true;
 		} catch (err) {
@@ -34,7 +42,18 @@ export const useProfile = () => {
 		}
 	};
 
-	return { user, isSaving, error, saveProfile, clearError };
+	return {
+		user,
+		isSaving,
+		error,
+		clearError,
+		saveProfile: (data: ProfileInput) => runUpdate(() => updateMyProfile(data)),
+		savePreferences: (data: PreferencesInput) => runUpdate(() => updateMyPreferences(data)),
+		saveAvatar: (file: File) => runUpdate(() => updateMyAvatar(file)),
+		removeAvatar: () => runUpdate(() => removeMyAvatar()),
+		saveBanner: (file: File) => runUpdate(() => updateMyBanner(file)),
+		removeBanner: () => runUpdate(() => removeMyBanner()),
+	};
 };
 
 export default useProfile;

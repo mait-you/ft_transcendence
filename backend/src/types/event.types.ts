@@ -1,3 +1,6 @@
+import type { eventQuerySchema } from "../validations/eventValidation.js";
+import { z } from "zod";
+
 export type EventStatus =
 	"draft" | "pending" | "approved" | "published" | "rejected" | "suspended" | "completed";
 
@@ -21,6 +24,11 @@ export interface Event {
 	updated_at: Date;
 }
 
+export interface EventCategorySummary {
+	id: string;
+	categorie_name: string;
+}
+
 export interface EventWithDetails {
 	id: string;
 	title: string;
@@ -29,13 +37,14 @@ export interface EventWithDetails {
 	start_date: Date;
 	end_date: Date;
 	event_location: string | null;
+	remaining_tickets: number | null;
 	price: string;
 	is_published: boolean;
 	event_status?: EventStatus;
 	organizer_id?: string;
-	categories?: {
-		categorie_name: string;
-	} | null;
+	category_id?: string | null;
+	created_at: Date;
+	categories?: EventCategorySummary | null;
 	users: {
 		display_name: string;
 		avatar_url: string | null;
@@ -56,3 +65,11 @@ export interface CreateEventParams {
 	categoryId?: string | null;
 	organizerId: string;
 }
+
+export interface OrganizerEvent extends Event {
+	categories?: {
+		categorie_name: string;
+	} | null;
+}
+
+export type EventQueryInput = z.infer<typeof eventQuerySchema>;

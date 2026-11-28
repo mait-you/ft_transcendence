@@ -2,7 +2,7 @@ import { type ReactNode, useRef, useState } from "react";
 
 import { useSessionRestore } from "@/hooks/auth/useSessionRestore";
 import { logoutUser } from "@/services/authService";
-import type { MeUser } from "@/types";
+import type { MeUser, UpdatedUserFields } from "@/types";
 
 import { AuthContext } from "./AuthContext";
 import { setApiToken } from "@/services/api";
@@ -39,11 +39,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 		}
 	};
 
-	const updateUser = (updatedUser: MeUser) => {
+	const updateUser = (updatedFields: UpdatedUserFields) => {
 		if (sessionId === null || activeSessionIdRef.current !== sessionId) {
 			return;
 		}
-		setUser(updatedUser);
+		setUser((prev) => (prev ? { ...prev, ...updatedFields } : null));
 	};
 
 	useSessionRestore({ login, setUser, setAccessToken, setIsLoading });

@@ -1,6 +1,6 @@
 import { createContext } from "react";
 
-import type { MeUser } from "@/types";
+import type { MeUser, UpdatedUserFields } from "@/types";
 
 interface AuthContextType {
 	user: MeUser | null;
@@ -9,7 +9,7 @@ interface AuthContextType {
 	isLoading?: boolean;
 	login: (user: MeUser, token: string) => void;
 	logout: () => Promise<void>;
-	updateUser: (user: MeUser) => void;
+	updateUser: (updatedFields: UpdatedUserFields) => void;
 }
 
 export const AuthContext = createContext<AuthContextType | null>(null);
