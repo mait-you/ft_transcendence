@@ -5,46 +5,139 @@ import type {
 	Event,
 	EventWithDetails,
 	CreateEventParams,
+	EventQueryInput,
 	OrganizerEvent,
 } from "../types/event.types.js";
+import type { EventSort } from "../validations/eventValidation.js";
 import { createNotification } from "./notificationsService.js";
 import { emitNotification } from "../config/socket.js";
 
-async function fetchAllEvents(): Promise<EventWithDetails[]> {
-	const events = await prisma.events.findMany({
-		where: {
-			is_published: true,
-			event_status: "published",
-		},
+const eventWithDetailsSelect = {
+	id: true,
+	title: true,
+	event_desc: true,
+	cover_image: true,
+	start_date: true,
+	end_date: true,
+	event_location: true,
+	remaining_tickets: true,
+	price: true,
+	is_published: true,
+	event_status: true,
+	organizer_id: true,
+	category_id: true,
+	created_at: true,
+	categories: {
 		select: {
 			id: true,
-			title: true,
-			event_desc: true,
-			cover_image: true,
-			start_date: true,
-			end_date: true,
-			event_location: true,
-			price: true,
-			is_published: true,
-			categories: {
-				select: {
-					categorie_name: true,
-				},
-			},
-			users: {
-				select: {
-					display_name: true,
-					avatar_url: true,
-					email: true,
-				},
-			},
+			categorie_name: true,
 		},
-	});
+	},
+	users: {
+		select: {
+			display_name: true,
+			avatar_url: true,
+			email: true,
+		},
+	},
+} as const satisfies Prisma.eventsSelect;
 
-	return events.map((e) => ({
-		...e,
-		price: e.price.toString(),
-	}));
+const eventSortOptions: Record<EventSort, Prisma.eventsOrderByWithRelationInput[]> = {
+	"start_date:asc": [{ start_date: "asc" }, { id: "asc" }],
+	"start_date:desc": [{ start_date: "desc" }, { id: "asc" }],
+	"price:asc": [{ price: "asc" }, { id: "asc" }],
+	"price:desc": [{ price: "desc" }, { id: "asc" }],
+	"created_at:desc": [{ created_at: "desc" }, { id: "asc" }],
+};
+
+function buildEventWhere(query: EventQueryInput): Prisma.eventsWhereInput {
+	const filters: Prisma.eventsWhereInput[] = [];
+
+	if (query.q) {
+		filters.push({
+			OR: [
+				{ title: { contains: query.q, mode: "insensitive" } },
+				{ event_desc: { contains: query.q, mode: "insensitive" } },
+			],
+		});
+	}
+
+	if (query.categoryId) {
+		filters.push({ category_id: query.categoryId });
+	}
+
+	if (query.location) {
+		filters.push({
+			event_location: { contains: query.location, mode: "insensitive" },
+		});
+	}
+
+	// isFree=true ignores price bounds; isFree=false restricts to paid events.
+	if (query.isFree === true) {
+		filters.push({ price: 0 });
+	} else {
+		if (query.isFree === false) {
+			filters.push({ price: { gt: 0 } });
+		}
+		if (query.minPrice !== undefined || query.maxPrice !== undefined) {
+			const price: Prisma.DecimalFilter = {};
+
+			if (query.minPrice !== undefined) {
+				price.gte = query.minPrice;
+			}
+			if (query.maxPrice !== undefined) {
+				price.lte = query.maxPrice;
+			}
+			filters.push({ price });
+		}
+	}
+
+	if (query.from || query.to) {
+		const startDate: Prisma.DateTimeFilter = {};
+
+		if (query.from) {
+			startDate.gte = new Date(query.from);
+		}
+		if (query.to) {
+			startDate.lte = new Date(query.to);
+		}
+		filters.push({ start_date: startDate });
+	}
+
+	if (query.upcoming) {
+		filters.push({ start_date: { gte: new Date() } });
+	}
+
+	return {
+		is_published: true,
+		event_status: "published",
+		...(filters.length > 0 ? { AND: filters } : {}),
+	};
+}
+
+async function fetchAllEvents(
+	query: EventQueryInput,
+): Promise<{ events: EventWithDetails[]; pageCount: number; totalCount: number }> {
+	const [events, meta] = await prisma.events
+		.paginate({
+			where: buildEventWhere(query),
+			orderBy: eventSortOptions[query.sort],
+			select: eventWithDetailsSelect,
+		})
+		.withPages({
+			page: query.page,
+			limit: query.limit,
+			includePageCount: true,
+		});
+
+	return {
+		events: events.map((event) => ({
+			...event,
+			price: event.price.toString(),
+		})),
+		pageCount: meta.pageCount,
+		totalCount: meta.totalCount,
+	};
 }
 
 async function fetchEventsByOrganizer(organizerId: string): Promise<OrganizerEvent[]> {
@@ -88,31 +181,7 @@ async function fetchEventsByOrganizer(organizerId: string): Promise<OrganizerEve
 async function fetchEventById(id: string): Promise<EventWithDetails | null> {
 	const event = await prisma.events.findUnique({
 		where: { id },
-		select: {
-			id: true,
-			title: true,
-			event_desc: true,
-			cover_image: true,
-			start_date: true,
-			end_date: true,
-			event_location: true,
-			price: true,
-			is_published: true,
-			event_status: true,
-			organizer_id: true,
-			categories: {
-				select: {
-					categorie_name: true,
-				},
-			},
-			users: {
-				select: {
-					display_name: true,
-					avatar_url: true,
-					email: true,
-				},
-			},
-		},
+		select: eventWithDetailsSelect,
 	});
 	if (!event) {
 		return null;
