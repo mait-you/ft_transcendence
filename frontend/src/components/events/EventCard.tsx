@@ -26,7 +26,7 @@ export const EventCard = ({ event }: EventCardProps) => {
 		Number(event.price) === 0 ? t("EventCard.free") : formatPrice(event.price, language);
 
 	return (
-		<Card className="group relative flex sm:h-125 flex-col justify-end overflow-hidden rounded-2xl border shadow-raised transition-all duration-700 hover:scale-101 hover:shadow-overlay">
+		<Card className="group relative flex h-100 sm:h-125 flex-col justify-end overflow-hidden rounded-2xl border shadow-raised transition-all duration-700 hover:scale-101 hover:shadow-overlay">
 			{event.cover_image && (
 				<img
 					src={event.cover_image}
@@ -54,7 +54,7 @@ export const EventCard = ({ event }: EventCardProps) => {
 				</Card.Header>
 
 				<Card.Content className="flex-col gap-3 p-0">
-					<Card.Title className="font-display text-xl font-semibold">
+					<Card.Title className="line-clamp-2 font-display text-xl font-semibold">
 						{event.title}
 					</Card.Title>
 
