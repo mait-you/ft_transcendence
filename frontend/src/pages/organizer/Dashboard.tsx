@@ -23,7 +23,7 @@ export const Dashboard = () => {
 	} = useOrganizerEvents();
 
 	return (
-		<>
+		<div className="flex flex-col gap-4">
 			<PageHeader
 				title={t("Dashboard.title")}
 				subtitle={t("Dashboard.subtitle")}
@@ -66,7 +66,7 @@ export const Dashboard = () => {
 					<PublishedEventsSection events={events} resultsStatus={resultsStatus} />
 				</div>
 			</div>
-		</>
+		</div>
 	);
 };
 

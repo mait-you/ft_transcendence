@@ -28,8 +28,8 @@ export const DashboardStats = ({ events, resultsStatus }: DashboardStatsProps) =
 			label: t("DashboardStats.statTotal"),
 			value: totalEvents,
 			description: t("DashboardStats.statTotalDesc"),
-			icon: <LuCalendarDays className="size-5 text-icon-primary" aria-hidden="true" />,
-			iconBgClass: "bg-primary-secondary",
+			icon: LuCalendarDays,
+			iconClass: "bg-primary-secondary text-icon-primary",
 			to: ROUTES.DASHBOARD_MY_EVENTS,
 		},
 		{
@@ -37,8 +37,8 @@ export const DashboardStats = ({ events, resultsStatus }: DashboardStatsProps) =
 			label: t("DashboardStats.statPublished"),
 			value: publishedCount,
 			description: t("DashboardStats.statPublishedDesc"),
-			icon: <LuCircleCheck className="size-5 text-icon-success" aria-hidden="true" />,
-			iconBgClass: "bg-success-secondary",
+			icon: LuCircleCheck,
+			iconClass: "bg-success-secondary text-icon-success",
 			to: `${ROUTES.DASHBOARD_MY_EVENTS}?status=published`,
 		},
 		{
@@ -46,8 +46,8 @@ export const DashboardStats = ({ events, resultsStatus }: DashboardStatsProps) =
 			label: t("DashboardStats.statPending"),
 			value: pendingCount,
 			description: t("DashboardStats.statPendingDesc"),
-			icon: <LuClock className="size-5 text-icon-warning" aria-hidden="true" />,
-			iconBgClass: "bg-warning-secondary",
+			icon: LuClock,
+			iconClass: "bg-warning-secondary text-icon-warning",
 			to: `${ROUTES.DASHBOARD_MY_EVENTS}?status=pending`,
 		},
 		{
@@ -55,8 +55,8 @@ export const DashboardStats = ({ events, resultsStatus }: DashboardStatsProps) =
 			label: t("DashboardStats.statRejected"),
 			value: rejectedCount,
 			description: t("DashboardStats.statRejectedDesc"),
-			icon: <LuCircleAlert className="size-5 text-icon-danger" aria-hidden="true" />,
-			iconBgClass: "bg-danger-secondary",
+			icon: LuCircleAlert,
+			iconClass: "bg-danger-secondary text-icon-danger",
 			to: `${ROUTES.DASHBOARD_MY_EVENTS}?status=rejected`,
 		},
 	];
@@ -64,35 +64,38 @@ export const DashboardStats = ({ events, resultsStatus }: DashboardStatsProps) =
 	return (
 		<section
 			aria-label={t("DashboardStats.statsAria")}
-			className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+			className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
 		>
-			{kpiCards.map((card) => (
+			{kpiCards.map(({ id, label, value, description, icon: Icon, iconClass, to }) => (
 				<Button
-					key={card.id}
+					key={id}
 					variant="ghost"
-					onClick={() => navigate(card.to)}
-					className="h-auto w-full rounded-xl p-0 text-start"
+					radius="lg"
+					fullWidth
+					onClick={() => navigate(to)}
+					className="h-auto w-auto p-0 text-start"
 				>
-					<Card className="h-full w-full rounded-xl border-thin border-default bg-surface-raised p-5 shadow-sm transition-colors hover:bg-surface-raised-hovered">
-						<Card.Header className="flex items-center justify-between gap-3 p-0">
-							<Card.Title className="text-sm font-medium text-secondary">
-								{card.label}
+					<Card className="size-full rounded-lg border-thin border-default bg-surface-raised p-5 shadow-raised transition-colors hover:bg-surface-raised-hovered">
+						<Card.Header className="flex-row items-center justify-between gap-3 px-4 py-2">
+							<Card.Title className="text-lg font-medium text-secondary">
+								{label}
 							</Card.Title>
 							<span
-								className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${card.iconBgClass}`}
+								className={`flex size-13 shrink-0 items-center justify-center rounded-md ${iconClass}`}
 							>
-								{card.icon}
+								<Icon className="size-8" aria-hidden="true" />
 							</span>
 						</Card.Header>
-						<Card.Content className="p-0 mt-3">
+
+						<Card.Content className="px-4 py-2">
 							{resultsStatus === "loading" ? (
 								<Skeleton className="h-9 w-16 rounded-md bg-surface-sunken" />
 							) : (
 								<p className="font-display text-3xl font-bold tracking-tight text-default">
-									{card.value}
+									{value}
 								</p>
 							)}
-							<p className="mt-1 text-xs text-tertiary">{card.description}</p>
+							<p className="text-xs text-tertiary">{description}</p>
 						</Card.Content>
 					</Card>
 				</Button>
