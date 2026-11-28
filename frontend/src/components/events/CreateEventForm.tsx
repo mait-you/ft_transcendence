@@ -1,26 +1,30 @@
 import { useEffect, useState } from "react";
-import {
-	Card,
-	FieldError,
-	Form,
-	Input,
-	Label,
-	ListBox,
-	Select,
-	TextArea,
-	TextField,
-} from "@heroui/react";
+import { Form, toast } from "@heroui/react";
 import axios from "axios";
+import { z } from "zod";
 import { useNavigate } from "react-router-dom";
-import { Alert, Button } from "../ui";
+import { Alert } from "../ui";
 import { ROUTES } from "@/constants";
 import { fetchCategories } from "@/services/categoryService";
+import { createEvent, submitEvent } from "@/services/eventService";
+import { createEventSchema } from "@/validations/eventValidation";
 import type { Category } from "@/types";
+import { GeneralDetailsCard } from "./form/GeneralDetailsCard";
+import { DateLocationCard } from "./form/DateLocationCard";
+import { TicketsCapacityCard } from "./form/TicketsCapacityCard";
+import { EventMediaCard } from "./form/EventMediaCard";
+import { FormActions } from "./form/FormActions";
 
 type FieldErrors = {
 	title?: string;
 	categoryId?: string;
 	eventDesc?: string;
+	startDate?: string;
+	endDate?: string;
+	eventLocation?: string;
+	price?: string;
+	eventCapacity?: string;
+	coverImage?: string;
 };
 
 interface CreateEventFormProps {
@@ -33,18 +37,25 @@ export const CreateEventForm = ({ className = "" }: CreateEventFormProps) => {
 	const [title, setTitle] = useState("");
 	const [categoryId, setCategoryId] = useState("");
 	const [eventDesc, setEventDesc] = useState("");
+	const [startDate, setStartDate] = useState("");
+	const [endDate, setEndDate] = useState("");
+	const [eventLocation, setEventLocation] = useState("");
+	const [isFree, setIsFree] = useState(true);
+	const [price, setPrice] = useState<number>(0);
+	const [eventCapacity, setEventCapacity] = useState("");
+	const [coverImage, setCoverImage] = useState("");
 
 	const [categories, setCategories] = useState<Category[]>([]);
 	const [loadingCategories, setLoadingCategories] = useState(true);
-	const [loading, setLoading] = useState(false);
+	const [submittingAction, setSubmittingAction] = useState<"draft" | "review" | null>(null);
 	const [error, setError] = useState<string | null>(null);
 	const [fieldErrors, setfieldErrors] = useState<FieldErrors>({});
+
+	const minDateTime = new Date().toISOString().slice(0, 16);
 
 	useEffect(() => {
 		const loadCategories = async () => {
 			try {
-				// setLoading(true);  this just to pass eslint erro i will delet it later
-				setLoading(true);
 				const data = await fetchCategories();
 				setCategories(data);
 			} catch (err) {
@@ -57,123 +68,160 @@ export const CreateEventForm = ({ className = "" }: CreateEventFormProps) => {
 				setLoadingCategories(false);
 			}
 		};
-
 		loadCategories();
 	}, []);
 
+	const clearFieldError = (field: keyof FieldErrors) => {
+		if (fieldErrors[field]) {
+			setfieldErrors((prev) => ({ ...prev, [field]: undefined }));
+		}
+	};
+
+	const handleSave = async (submitForReview: boolean) => {
+		setError(null);
+
+		const validationRes = createEventSchema.safeParse({
+			title,
+			categoryId,
+			eventDesc: eventDesc || undefined,
+			coverImage: coverImage || undefined,
+			startDate: startDate ? new Date(startDate).toISOString() : "",
+			endDate: endDate ? new Date(endDate).toISOString() : "",
+			eventLocation,
+			eventCapacity: eventCapacity ? Number(eventCapacity) : undefined,
+			price: isFree ? 0 : price,
+		});
+
+		if (!validationRes.success) {
+			const { formErrors, fieldErrors: fErrors } = z.flattenError(validationRes.error);
+			setfieldErrors({
+				title: fErrors.title?.[0],
+				categoryId: fErrors.categoryId?.[0],
+				eventDesc: fErrors.eventDesc?.[0],
+				startDate: fErrors.startDate?.[0],
+				endDate: fErrors.endDate?.[0],
+				eventLocation: fErrors.eventLocation?.[0],
+				price: fErrors.price?.[0],
+				eventCapacity: fErrors.eventCapacity?.[0],
+				coverImage: fErrors.coverImage?.[0],
+			});
+			if (formErrors && formErrors.length > 0) {
+				setError(formErrors[0]);
+			}
+			return;
+		}
+
+		setSubmittingAction(submitForReview ? "review" : "draft");
+
+		try {
+			const payload = {
+				title: validationRes.data.title,
+				eventDesc: validationRes.data.eventDesc || null,
+				coverImage: validationRes.data.coverImage || null,
+				startDate: new Date(validationRes.data.startDate).toISOString(),
+				endDate: new Date(validationRes.data.endDate).toISOString(),
+				eventLocation: validationRes.data.eventLocation,
+				eventCapacity:
+					typeof validationRes.data.eventCapacity === "number"
+						? validationRes.data.eventCapacity
+						: null,
+				price: isFree ? 0 : Number(validationRes.data.price),
+				categoryId: validationRes.data.categoryId || null,
+			};
+
+			const newEvent = await createEvent(payload);
+
+			if (submitForReview) {
+				await submitEvent(newEvent.id);
+				toast.success("Event submitted for review successfully!");
+			} else {
+				toast.success("Event saved as draft successfully!");
+			}
+
+			navigate(ROUTES.DASHBOARD_MY_EVENTS);
+		} catch (err) {
+			if (axios.isAxiosError(err)) {
+				const serverMessage = err.response?.data?.message;
+				const serverErrors = err.response?.data?.errors;
+				if (serverErrors && typeof serverErrors === "object") {
+					setfieldErrors(serverErrors);
+				}
+				setError(serverMessage || "Failed to create event. Please try again.");
+			} else {
+				setError("An unexpected error occurred. Please try again.");
+			}
+		} finally {
+			setSubmittingAction(null);
+		}
+	};
+
 	const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
 		e.preventDefault();
-		setfieldErrors({});
-		console.log({ title, categoryId, eventDesc });
+		handleSave(true);
 	};
 
 	return (
-		<Form onSubmit={handleSubmit} className={className}>
-			{error && (
-				<Alert variant="danger" className="mb-4">
-					{error}
-				</Alert>
-			)}
+		<Form
+			validationBehavior="aria"
+			onSubmit={handleSubmit}
+			className={`space-y-6 ${className}`}
+		>
+			{error && <Alert variant="danger">{error}</Alert>}
 
-			{/* Card 1: General Details */}
-			<Card className="border border-default bg-surface p-6 rounded-xl shadow-sm space-y-5">
-				<Card.Header>
-					<Card.Title className="text-lg font-bold text-default">
-						General Details
-					</Card.Title>
-					<Card.Description className="text-sm text-secondary">
-						Title, category, and event description.
-					</Card.Description>
-				</Card.Header>
+			<GeneralDetailsCard
+				title={title}
+				setTitle={setTitle}
+				categoryId={categoryId}
+				setCategoryId={setCategoryId}
+				categories={categories}
+				loadingCategories={loadingCategories}
+				eventDesc={eventDesc}
+				setEventDesc={setEventDesc}
+				errorTitle={fieldErrors.title}
+				errorCategoryId={fieldErrors.categoryId}
+				errorEventDesc={fieldErrors.eventDesc}
+				onClearError={clearFieldError}
+			/>
 
-				<div className="space-y-4">
-					<TextField isRequired isInvalid={!!fieldErrors.title}>
-						<Label className="text-sm font-medium text-default">Event Title</Label>
-						<Input
-							name="title"
-							placeholder="e.g. Summer Music Festival 2026"
-							value={title}
-							onChange={(e) => setTitle(e.target.value)}
-							className="h-11 text-sm border border-default"
-						/>
-						<FieldError>{fieldErrors.title}</FieldError>
-					</TextField>
+			<DateLocationCard
+				startDate={startDate}
+				setStartDate={setStartDate}
+				endDate={endDate}
+				setEndDate={setEndDate}
+				eventLocation={eventLocation}
+				setEventLocation={setEventLocation}
+				minDateTime={minDateTime}
+				errorStartDate={fieldErrors.startDate}
+				errorEndDate={fieldErrors.endDate}
+				errorEventLocation={fieldErrors.eventLocation}
+				onClearError={clearFieldError}
+			/>
 
-					<Select
-						name="categoryId"
-						isRequired
-						isInvalid={!!fieldErrors.categoryId}
-						isDisabled={loadingCategories}
-						value={categoryId || null}
-						onChange={(val) => setCategoryId(val ? String(val) : "")}
-						placeholder={
-							loadingCategories ? "Loading categories..." : "Select a category"
-						}
-						className="w-full"
-					>
-						<Label className="text-sm font-medium text-default">Category</Label>
-						<Select.Trigger className="h-11 border border-default text-sm">
-							<Select.Value />
-							<Select.Indicator />
-						</Select.Trigger>
-						<FieldError>{fieldErrors.categoryId}</FieldError>
-						<Select.Popover className="border border-default bg-surface shadow-raised rounded-xl p-1">
-							<ListBox>
-								{categories.map((cat) => (
-									<ListBox.Item
-										key={cat.id}
-										id={cat.id}
-										textValue={cat.categorie_name}
-									>
-										{cat.categorie_name}
-										<ListBox.ItemIndicator />
-									</ListBox.Item>
-								))}
-							</ListBox>
-						</Select.Popover>
-					</Select>
+			<TicketsCapacityCard
+				isFree={isFree}
+				setIsFree={setIsFree}
+				price={price}
+				setPrice={setPrice}
+				eventCapacity={eventCapacity}
+				setEventCapacity={setEventCapacity}
+				errorPrice={fieldErrors.price}
+				errorEventCapacity={fieldErrors.eventCapacity}
+				onClearError={clearFieldError}
+			/>
 
-					<TextField isInvalid={!!fieldErrors.eventDesc}>
-						<div className="flex items-center justify-between">
-							<Label className="text-sm font-medium text-default">Description</Label>
-							<span className="text-xs text-secondary">{eventDesc.length}/1000</span>
-						</div>
-						<TextArea
-							name="eventDesc"
-							placeholder="Tell attendees what your event is about..."
-							rows={4}
-							value={eventDesc}
-							onChange={(e) => {
-								if (e.target.value.length <= 1000) {
-									setEventDesc(e.target.value);
-								}
-							}}
-							className="text-sm border border-default"
-						/>
-						<FieldError>{fieldErrors.eventDesc}</FieldError>
-					</TextField>
-				</div>
-			</Card>
+			<EventMediaCard
+				coverImage={coverImage}
+				setCoverImage={setCoverImage}
+				error={fieldErrors.coverImage}
+				onClearError={() => clearFieldError("coverImage")}
+			/>
 
-			<div className="flex justify-between items-center mt-8 w-full">
-				<Button
-					variant="outline"
-					type="button"
-					size="lg"
-					isPending={loading}
-					onClick={() => navigate(ROUTES.DASHBOARD_MY_EVENTS)}
-				>
-					Cancel
-				</Button>
-				<div className="flex gap-3">
-					<Button variant="secondary" type="button" size="lg" isPending={loading}>
-						Save as Draft
-					</Button>
-					<Button variant="primary" type="submit" size="lg" isPending={loading}>
-						Submit Review
-					</Button>
-				</div>
-			</div>
+			<FormActions
+				submittingAction={submittingAction}
+				isDisabled={submittingAction !== null}
+				onCancel={() => navigate(ROUTES.DASHBOARD_MY_EVENTS)}
+				onSaveDraft={() => handleSave(false)}
+			/>
 		</Form>
 	);
 };
