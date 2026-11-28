@@ -111,9 +111,9 @@ services:
             interval: 2s
             timeout: 3s
             retries: 15
-    backup_db:
+    db_maintenance:
         image: postgres:16-alpine
-        container_name: backup_db
+        container_name: db_maintenance
         environment:
             - PGHOST=postgres
             - PGUSER=${POSTGRES_USER}
