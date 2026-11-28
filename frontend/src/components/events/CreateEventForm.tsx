@@ -27,11 +27,7 @@ type FieldErrors = {
 	coverImage?: string;
 };
 
-interface CreateEventFormProps {
-	className?: string;
-}
-
-export const CreateEventForm = ({ className = "" }: CreateEventFormProps) => {
+export const CreateEventForm = () => {
 	const navigate = useNavigate();
 
 	const [title, setTitle] = useState("");
@@ -161,11 +157,7 @@ export const CreateEventForm = ({ className = "" }: CreateEventFormProps) => {
 	};
 
 	return (
-		<Form
-			validationBehavior="aria"
-			onSubmit={handleSubmit}
-			className={`space-y-6 ${className}`}
-		>
+		<Form validationBehavior="aria" onSubmit={handleSubmit} className="space-y-6">
 			{error && <Alert variant="danger">{error}</Alert>}
 
 			<GeneralDetailsCard

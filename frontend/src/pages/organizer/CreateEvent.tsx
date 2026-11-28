@@ -29,12 +29,12 @@ export const CreateEvent = () => {
 				}
 			/>
 
-			<div className="flex flex-col lg:flex-row gap-8 items-start">
-				<div className="w-full lg:flex-1 min-w-0">
+			<div className="flex flex-col lg:flex-row gap-8">
+				<div className="w-full lg:flex-1">
 					<CreateEventForm />
 				</div>
 
-				<div className="w-full lg:w-80 xl:w-96 flex flex-col gap-6 lg:sticky lg:top-20 shrink-0">
+				<div className="w-full lg:w-80 xl:w-96 lg:sticky lg:top-20">
 					<OrganizerTips />
 				</div>
 			</div>

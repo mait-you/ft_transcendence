@@ -49,7 +49,7 @@ export const OrganizerTips = () => {
 			</Card.Header>
 
 			<div className="px-6 pb-5">
-				<Accordion className="divide-y divide-default" allowsMultipleExpanded>
+				<Accordion allowsMultipleExpanded>
 					{tips.map(({ id, icon: Icon, title, body }) => (
 						<Accordion.Item key={id} id={id}>
 							<Accordion.Heading>
