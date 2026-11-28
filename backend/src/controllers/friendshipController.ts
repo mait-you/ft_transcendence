@@ -32,8 +32,17 @@ async function getFriends(req: Request, res: Response) {
 				message: parsed.error.issues.map((issue) => issue.message),
 			});
 		}
-		const friends = await fetchFriends(req.user!.id, parsed.data);
-		res.status(200).json({ status: "success", data: friends });
+		const { friends, pageCount, totalCount } = await fetchFriends(req.user!.id, parsed.data);
+		res.status(200).json({
+			status: "success",
+			data: friends,
+			meta: {
+				page: parsed.data.page,
+				limit: parsed.data.limit,
+				totalPages: pageCount,
+				totalItems: totalCount,
+			},
+		});
 	} catch (err: unknown) {
 		return handleError(res, err);
 	}
@@ -48,8 +57,20 @@ async function getFriendRequests(req: Request, res: Response) {
 				message: parsed.error.issues.map((issue) => issue.message),
 			});
 		}
-		const friends = await fetchFriendRequests(req.user!.id, parsed.data);
-		res.status(200).json({ status: "success", data: friends });
+		const { requests, pageCount, totalCount } = await fetchFriendRequests(
+			req.user!.id,
+			parsed.data,
+		);
+		res.status(200).json({
+			status: "success",
+			data: requests,
+			meta: {
+				page: parsed.data.page,
+				limit: parsed.data.limit,
+				totalPages: pageCount,
+				totalItems: totalCount,
+			},
+		});
 	} catch (err: unknown) {
 		return handleError(res, err);
 	}
@@ -64,8 +85,20 @@ async function getOutgoingFriendRequests(req: Request, res: Response) {
 				message: parsed.error.issues.map((issue) => issue.message),
 			});
 		}
-		const requests = await fetchOutgoingFriendRequests(req.user!.id, parsed.data);
-		res.status(200).json({ status: "success", data: requests });
+		const { requests, pageCount, totalCount } = await fetchOutgoingFriendRequests(
+			req.user!.id,
+			parsed.data,
+		);
+		res.status(200).json({
+			status: "success",
+			data: requests,
+			meta: {
+				page: parsed.data.page,
+				limit: parsed.data.limit,
+				totalPages: pageCount,
+				totalItems: totalCount,
+			},
+		});
 	} catch (err: unknown) {
 		return handleError(res, err);
 	}

@@ -7,8 +7,13 @@ export type FriendUser = Pick<PublicUser, "id" | "username" | "display_name" | "
 export interface Pagination {
 	page: number;
 	limit: number;
-	total: number;
 	totalPages: number;
+	totalItems: number;
+}
+
+export interface FriendsQuery {
+	page?: number;
+	limit?: number;
 }
 
 export interface FriendItem {
@@ -28,17 +33,17 @@ export interface OutgoingFriendRequest {
 
 export interface FriendsResponse {
 	friends: FriendItem[];
-	pagination: Pagination;
+	meta: Pagination;
 }
 
 export interface IncomingFriendRequestsResponse {
 	requests: IncomingFriendRequest[];
-	pagination: Pagination;
+	meta: Pagination;
 }
 
 export interface OutgoingFriendRequestsResponse {
 	requests: OutgoingFriendRequest[];
-	pagination: Pagination;
+	meta: Pagination;
 }
 
 export interface SentFriendRequestResponse {

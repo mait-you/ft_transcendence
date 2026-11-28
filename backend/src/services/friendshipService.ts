@@ -3,32 +3,44 @@ import type { FriendsQueryInput, FriendRequestInput } from "../validations/frien
 import { Prisma } from "@prisma/client";
 import { AppError } from "../utils/errors.js";
 
-async function fetchFriends(id: string, data: FriendsQueryInput) {
-	const friendships = await prisma.friendships.findMany({
-		where: {
-			status: "ACCEPTED",
-			OR: [{ user_low_id: id }, { user_high_id: id }],
-		},
-		skip: (data.page - 1) * data.limit,
-		take: data.limit,
-		orderBy: { created_at: "desc" },
-		select: {
-			id: true,
-			user_low: {
-				select: { id: true, username: true, display_name: true, avatar_url: true },
-			},
-			user_high: {
-				select: { id: true, username: true, display_name: true, avatar_url: true },
-			},
-		},
-	});
+const friendshipUserSelect = {
+	id: true,
+	user_low: {
+		select: { id: true, username: true, display_name: true, avatar_url: true },
+	},
+	user_high: {
+		select: { id: true, username: true, display_name: true, avatar_url: true },
+	},
+} as const satisfies Prisma.friendshipsSelect;
 
-	const total = await prisma.friendships.count({
-		where: {
+async function paginateFriendships(where: Prisma.friendshipsWhereInput, data: FriendsQueryInput) {
+	const [friendships, meta] = await prisma.friendships
+		.paginate({
+			where,
+			orderBy: { created_at: "desc" },
+			select: friendshipUserSelect,
+		})
+		.withPages({
+			page: data.page,
+			limit: data.limit,
+			includePageCount: true,
+		});
+
+	return {
+		friendships,
+		pageCount: meta.pageCount,
+		totalCount: meta.totalCount,
+	};
+}
+
+async function fetchFriends(id: string, data: FriendsQueryInput) {
+	const { friendships, pageCount, totalCount } = await paginateFriendships(
+		{
 			status: "ACCEPTED",
 			OR: [{ user_low_id: id }, { user_high_id: id }],
 		},
-	});
+		data,
+	);
 
 	const friends = friendships.map((friendship) => ({
 		id: friendship.id,
@@ -37,43 +49,20 @@ async function fetchFriends(id: string, data: FriendsQueryInput) {
 
 	return {
 		friends,
-		pagination: {
-			page: data.page,
-			limit: data.limit,
-			total,
-			totalPages: Math.ceil(total / data.limit),
-		},
+		pageCount,
+		totalCount,
 	};
 }
 
 async function fetchFriendRequests(id: string, data: FriendsQueryInput) {
-	const friendships = await prisma.friendships.findMany({
-		where: {
+	const { friendships, pageCount, totalCount } = await paginateFriendships(
+		{
 			status: "PENDING",
 			OR: [{ user_low_id: id }, { user_high_id: id }],
 			requester_id: { not: id },
 		},
-		skip: (data.page - 1) * data.limit,
-		take: data.limit,
-		orderBy: { created_at: "desc" },
-		select: {
-			id: true,
-			user_low: {
-				select: { id: true, username: true, display_name: true, avatar_url: true },
-			},
-			user_high: {
-				select: { id: true, username: true, display_name: true, avatar_url: true },
-			},
-		},
-	});
-
-	const total = await prisma.friendships.count({
-		where: {
-			status: "PENDING",
-			OR: [{ user_low_id: id }, { user_high_id: id }],
-			requester_id: { not: id },
-		},
-	});
+		data,
+	);
 
 	const requests = friendships.map((friendship) => ({
 		id: friendship.id,
@@ -82,41 +71,19 @@ async function fetchFriendRequests(id: string, data: FriendsQueryInput) {
 
 	return {
 		requests,
-		pagination: {
-			page: data.page,
-			limit: data.limit,
-			total,
-			totalPages: Math.ceil(total / data.limit),
-		},
+		pageCount,
+		totalCount,
 	};
 }
 
 async function fetchOutgoingFriendRequests(id: string, data: FriendsQueryInput) {
-	const friendships = await prisma.friendships.findMany({
-		where: {
+	const { friendships, pageCount, totalCount } = await paginateFriendships(
+		{
 			status: "PENDING",
 			requester_id: id,
 		},
-		skip: (data.page - 1) * data.limit,
-		take: data.limit,
-		orderBy: { created_at: "desc" },
-		select: {
-			id: true,
-			user_low: {
-				select: { id: true, username: true, display_name: true, avatar_url: true },
-			},
-			user_high: {
-				select: { id: true, username: true, display_name: true, avatar_url: true },
-			},
-		},
-	});
-
-	const total = await prisma.friendships.count({
-		where: {
-			status: "PENDING",
-			requester_id: id,
-		},
-	});
+		data,
+	);
 
 	const requests = friendships.map((friendship) => ({
 		id: friendship.id,
@@ -125,12 +92,8 @@ async function fetchOutgoingFriendRequests(id: string, data: FriendsQueryInput) 
 
 	return {
 		requests,
-		pagination: {
-			page: data.page,
-			limit: data.limit,
-			total,
-			totalPages: Math.ceil(total / data.limit),
-		},
+		pageCount,
+		totalCount,
 	};
 }
 

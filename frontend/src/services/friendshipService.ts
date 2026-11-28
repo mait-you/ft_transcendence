@@ -1,10 +1,15 @@
 import type {
 	ApiSuccessResponse,
 	CancelFriendRequestResponse,
+	FriendItem,
 	FriendshipStatusResponse,
+	FriendsQuery,
 	FriendsResponse,
+	IncomingFriendRequest,
 	IncomingFriendRequestsResponse,
+	OutgoingFriendRequest,
 	OutgoingFriendRequestsResponse,
+	Pagination,
 	RejectFriendRequestResponse,
 	RemoveFriendResponse,
 	SentFriendRequestResponse,
@@ -12,23 +17,49 @@ import type {
 
 import api from "./api";
 
-export const fetchFriends = async (): Promise<FriendsResponse> => {
-	const response = await api.get<ApiSuccessResponse<FriendsResponse>>("/api/friends");
-	return response.data.data;
+type PaginatedFriendsResponse<T> = ApiSuccessResponse<T[]> & { meta?: Pagination };
+
+const defaultMeta: Pagination = {
+	page: 1,
+	limit: 10,
+	totalPages: 0,
+	totalItems: 0,
 };
 
-export const fetchIncomingRequests = async (): Promise<IncomingFriendRequestsResponse> => {
-	const response = await api.get<ApiSuccessResponse<IncomingFriendRequestsResponse>>(
+export const fetchFriends = async (query: FriendsQuery = {}): Promise<FriendsResponse> => {
+	const response = await api.get<PaginatedFriendsResponse<FriendItem>>("/api/friends", {
+		params: query,
+	});
+	return {
+		friends: response.data.data,
+		meta: response.data.meta ?? defaultMeta,
+	};
+};
+
+export const fetchIncomingRequests = async (
+	query: FriendsQuery = {},
+): Promise<IncomingFriendRequestsResponse> => {
+	const response = await api.get<PaginatedFriendsResponse<IncomingFriendRequest>>(
 		"/api/friends/requests/incoming",
+		{ params: query },
 	);
-	return response.data.data;
+	return {
+		requests: response.data.data,
+		meta: response.data.meta ?? defaultMeta,
+	};
 };
 
-export const fetchOutgoingRequests = async (): Promise<OutgoingFriendRequestsResponse> => {
-	const response = await api.get<ApiSuccessResponse<OutgoingFriendRequestsResponse>>(
+export const fetchOutgoingRequests = async (
+	query: FriendsQuery = {},
+): Promise<OutgoingFriendRequestsResponse> => {
+	const response = await api.get<PaginatedFriendsResponse<OutgoingFriendRequest>>(
 		"/api/friends/requests/outgoing",
+		{ params: query },
 	);
-	return response.data.data;
+	return {
+		requests: response.data.data,
+		meta: response.data.meta ?? defaultMeta,
+	};
 };
 
 export const sendFriendRequest = async (

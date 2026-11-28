@@ -18,13 +18,24 @@ import type {
 	FriendItem,
 	IncomingFriendRequest,
 	OutgoingFriendRequest,
+	Pagination,
 	PublicUser,
 } from "@/types";
 
+const defaultMeta: Pagination = {
+	page: 1,
+	limit: 10,
+	totalPages: 0,
+	totalItems: 0,
+};
+
 interface FriendsData {
 	friends: FriendItem[];
+	friendsMeta: Pagination;
 	incomingRequests: IncomingFriendRequest[];
+	incomingMeta: Pagination;
 	outgoingRequests: OutgoingFriendRequest[];
+	outgoingMeta: Pagination;
 	users: PublicUser[];
 }
 
@@ -47,8 +58,11 @@ const fetchFriendsData = async (userId?: string): Promise<FriendsData> => {
 
 	return {
 		friends: friendsData.friends,
+		friendsMeta: friendsData.meta,
 		incomingRequests: incomingData.requests,
+		incomingMeta: incomingData.meta,
 		outgoingRequests: outgoingData.requests,
+		outgoingMeta: outgoingData.meta,
 		users: usersData.filter((u) => u.id !== userId),
 	};
 };
@@ -57,8 +71,11 @@ export const useFriends = () => {
 	const { user } = useAuth();
 	const [data, setData] = useState<FriendsData>({
 		friends: [],
+		friendsMeta: defaultMeta,
 		incomingRequests: [],
+		incomingMeta: defaultMeta,
 		outgoingRequests: [],
+		outgoingMeta: defaultMeta,
 		users: [],
 	});
 	const [loading, setLoading] = useState(true);
