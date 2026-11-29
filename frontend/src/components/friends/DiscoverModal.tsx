@@ -176,8 +176,10 @@ export const DiscoverModal = ({
 										<DiscoverUserRow
 											key={user.id}
 											user={user}
-											actions={renderActions(user.id)}
-										/>
+											onSelect={() => setIsOpen(false)}
+										>
+											{renderActions(user.id)}
+										</DiscoverUserRow>
 									))}
 
 									{(hasNextPage || loadingMore) && (

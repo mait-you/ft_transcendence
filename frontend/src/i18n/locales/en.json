@@ -260,7 +260,10 @@
 		"displayNameRequired": "Display name cannot be empty",
 		"errorMessage": "We couldn't save your changes. Please try again.",
 		"errorTitle": "Profile not updated",
-		"locationMax": "Location must be less than {{max}} characters"
+		"loadError": "Failed to load profile.",
+		"loadErrorTitle": "Unable to display profile",
+		"locationMax": "Location must be less than {{max}} characters",
+		"notFound": "User not found."
 	},
 	"ProfileAbout": {
 		"about": "About",

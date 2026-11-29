@@ -30,20 +30,16 @@ export const OutgoingRequestsTab = ({
 		>
 			<div className="flex flex-col gap-3 w-full">
 				{outgoingRequests.map(({ id, receiver }) => (
-					<DiscoverUserRow
-						key={id}
-						user={receiver}
-						actions={
-							<Button
-								size="sm"
-								variant="secondary"
-								isDisabled={isSaving}
-								onClick={() => void cancelRequest(id)}
-							>
-								{t("OutgoingRequestsTab.cancel")}
-							</Button>
-						}
-					/>
+					<DiscoverUserRow key={id} user={receiver}>
+						<Button
+							size="sm"
+							variant="secondary"
+							isDisabled={isSaving}
+							onClick={() => void cancelRequest(id)}
+						>
+							{t("OutgoingRequestsTab.cancel")}
+						</Button>
+					</DiscoverUserRow>
 				))}
 			</div>
 		</ResultsState>

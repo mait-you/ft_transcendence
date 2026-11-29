@@ -30,18 +30,9 @@ export const Friends = () => {
 	} = useFriends();
 
 	const tabs = [
-		{
-			id: "friends",
-			label: t("Friends.tabsFriends"),
-		},
-		{
-			id: "incoming",
-			label: t("Friends.tabsIncoming"),
-		},
-		{
-			id: "outgoing",
-			label: t("Friends.tabsOutgoing"),
-		},
+		{ id: "friends", label: t("Friends.tabsFriends") },
+		{ id: "incoming", label: t("Friends.tabsIncoming") },
+		{ id: "outgoing", label: t("Friends.tabsOutgoing") },
 	];
 
 	return (

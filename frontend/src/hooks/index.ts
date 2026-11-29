@@ -7,5 +7,6 @@ export * from "./auth/useAuth";
 export * from "./theme/useTheme";
 export * from "./language/useLanguage";
 export * from "./user/useProfile";
+export * from "./user/usePublicProfile";
 export * from "./user/useFriends";
 export * from "./user/useDiscoverUsers";

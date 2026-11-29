@@ -260,7 +260,10 @@
 		"displayNameRequired": "Le nom d'affichage ne peut pas être vide",
 		"errorMessage": "Impossible d'enregistrer vos modifications. Veuillez réessayer.",
 		"errorTitle": "Profil non mis à jour",
-		"locationMax": "La localisation doit comporter moins de {{max}} caractères"
+		"loadError": "Échec du chargement du profil.",
+		"loadErrorTitle": "Impossible d'afficher le profil",
+		"locationMax": "La localisation doit comporter moins de {{max}} caractères",
+		"notFound": "Utilisateur introuvable."
 	},
 	"ProfileAbout": {
 		"about": "À propos",

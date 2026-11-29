@@ -25,20 +25,16 @@ export const FriendsListTab = ({ friends, loading, isSaving, unfriend }: Friends
 		>
 			<div className="flex flex-col gap-3 w-full">
 				{friends.map(({ id, friend }) => (
-					<DiscoverUserRow
-						key={id}
-						user={friend}
-						actions={
-							<Button
-								size="sm"
-								variant="danger-soft"
-								isDisabled={isSaving}
-								onClick={() => void unfriend(id)}
-							>
-								{t("FriendsListTab.unfriend")}
-							</Button>
-						}
-					/>
+					<DiscoverUserRow key={id} user={friend}>
+						<Button
+							size="sm"
+							variant="danger-soft"
+							isDisabled={isSaving}
+							onClick={() => void unfriend(id)}
+						>
+							{t("FriendsListTab.unfriend")}
+						</Button>
+					</DiscoverUserRow>
 				))}
 			</div>
 		</ResultsState>

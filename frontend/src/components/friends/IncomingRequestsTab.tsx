@@ -32,30 +32,26 @@ export const IncomingRequestsTab = ({
 		>
 			<div className="flex flex-col gap-3 w-full">
 				{incomingRequests.map(({ id, sender }) => (
-					<DiscoverUserRow
-						key={id}
-						user={sender}
-						actions={
-							<div className="flex shrink-0 items-center gap-2">
-								<Button
-									size="sm"
-									variant="primary"
-									isDisabled={isSaving}
-									onClick={() => void acceptRequest(id)}
-								>
-									{t("IncomingRequestsTab.accept")}
-								</Button>
-								<Button
-									size="sm"
-									variant="danger-soft"
-									isDisabled={isSaving}
-									onClick={() => void rejectRequest(id)}
-								>
-									{t("IncomingRequestsTab.reject")}
-								</Button>
-							</div>
-						}
-					/>
+					<DiscoverUserRow key={id} user={sender}>
+						<div className="flex shrink-0 items-center gap-2">
+							<Button
+								size="sm"
+								variant="primary"
+								isDisabled={isSaving}
+								onClick={() => void acceptRequest(id)}
+							>
+								{t("IncomingRequestsTab.accept")}
+							</Button>
+							<Button
+								size="sm"
+								variant="danger-soft"
+								isDisabled={isSaving}
+								onClick={() => void rejectRequest(id)}
+							>
+								{t("IncomingRequestsTab.reject")}
+							</Button>
+						</div>
+					</DiscoverUserRow>
 				))}
 			</div>
 		</ResultsState>
