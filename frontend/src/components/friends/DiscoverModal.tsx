@@ -1,6 +1,7 @@
-import { Kbd, Modal, OverlayTriggerStateContext, Spinner } from "@heroui/react";
-import { useContext, useState } from "react";
+import { Kbd, Modal, Spinner } from "@heroui/react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { LuSearch } from "react-icons/lu";
 
 import { Alert, Button, ResultsState, SearchField } from "@/components/ui";
 import { useDiscoverUsers } from "@/hooks/user/useDiscoverUsers";
@@ -36,8 +37,7 @@ export const DiscoverModal = ({
 	unfriend,
 }: DiscoverModalProps) => {
 	const { t } = useTranslation();
-	const overlayState = useContext(OverlayTriggerStateContext);
-	const isOpen = overlayState ? overlayState.isOpen : true;
+	const [isOpen, setIsOpen] = useState(false);
 
 	const [search, setSearch] = useState("");
 	const {
@@ -121,80 +121,86 @@ export const DiscoverModal = ({
 		: t("DiscoverModal.emptyDiscover");
 
 	return (
-		<Modal.Backdrop variant="blur">
-			<Modal.Container placement="top" size="md" className="pt-16">
-				<Modal.Dialog className="rounded-lg p-3">
-					<Modal.Header className="flex flex-row items-center gap-2">
-						<SearchField
-							variant="ghost"
-							value={search}
-							onChange={setSearch}
-							placeholder={t("DiscoverModal.searchPlaceholder")}
-							className="flex-1"
-							autoFocus
-						/>
-						<Button
-							type="button"
-							size="sm"
-							variant="ghost"
-							onClick={() => overlayState?.close()}
-						>
-							<Kbd>
-								<Kbd.Content>Esc</Kbd.Content>
-							</Kbd>
-						</Button>
-					</Modal.Header>
+		<Modal isOpen={isOpen} onOpenChange={setIsOpen}>
+			<Button variant="ghost-soft" isIconOnly radius="full">
+				<LuSearch />
+			</Button>
 
-					<Modal.Body className="flex flex-col gap-3 pt-2">
-						{error && (
-							<Alert
-								variant="danger"
-								title={t("DiscoverModal.errorTitle")}
-								onClose={clearError}
+			<Modal.Backdrop variant="blur">
+				<Modal.Container placement="top" size="md" className="pt-16">
+					<Modal.Dialog className="rounded-lg p-3">
+						<Modal.Header className="flex flex-row items-center gap-2">
+							<SearchField
+								variant="ghost"
+								value={search}
+								onChange={setSearch}
+								placeholder={t("DiscoverModal.searchPlaceholder")}
+								className="flex-1"
+								autoFocus
+							/>
+							<Button
+								type="button"
+								size="sm"
+								variant="ghost"
+								onClick={() => setIsOpen(false)}
 							>
-								{error}
-							</Alert>
-						)}
+								<Kbd>
+									<Kbd.Content>Esc</Kbd.Content>
+								</Kbd>
+							</Button>
+						</Modal.Header>
 
-						<ResultsState
-							loading={loading}
-							isEmpty={users.length === 0}
-							emptyMessage={emptyMessage}
-							layout="list"
-							skeletonClassName="h-16 w-full"
-						>
-							<div
-								ref={rootRef}
-								className="flex max-h-112 flex-col gap-3 overflow-y-auto scrollbar-hide"
+						<Modal.Body className="flex flex-col gap-3 pt-2">
+							{error && (
+								<Alert
+									variant="danger"
+									title={t("DiscoverModal.errorTitle")}
+									onClose={clearError}
+								>
+									{error}
+								</Alert>
+							)}
+
+							<ResultsState
+								loading={loading}
+								isEmpty={users.length === 0}
+								emptyMessage={emptyMessage}
+								layout="list"
+								skeletonClassName="h-16 w-full"
 							>
-								{users.map((user) => (
-									<DiscoverUserRow
-										key={user.id}
-										user={user}
-										actions={renderActions(user.id)}
-									/>
-								))}
+								<div
+									ref={rootRef}
+									className="flex max-h-112 flex-col gap-3 overflow-y-auto scrollbar-hide"
+								>
+									{users.map((user) => (
+										<DiscoverUserRow
+											key={user.id}
+											user={user}
+											actions={renderActions(user.id)}
+										/>
+									))}
 
-								{(hasNextPage || loadingMore) && (
-									<div ref={sentryRef} className="flex justify-center py-2">
-										{loadingMore && <Spinner size="sm" />}
-										{loadMoreFailed && !loadingMore && (
-											<Button
-												size="sm"
-												variant="secondary"
-												onClick={loadMore}
-											>
-												{t("ResultsState.tryAgain")}
-											</Button>
-										)}
-									</div>
-								)}
-							</div>
-						</ResultsState>
-					</Modal.Body>
-				</Modal.Dialog>
-			</Modal.Container>
-		</Modal.Backdrop>
+									{(hasNextPage || loadingMore) && (
+										<div ref={sentryRef} className="flex justify-center py-2">
+											{loadingMore && <Spinner size="sm" />}
+											{loadMoreFailed && !loadingMore && (
+												<Button
+													size="sm"
+													variant="secondary"
+													onClick={loadMore}
+												>
+													{t("ResultsState.tryAgain")}
+												</Button>
+											)}
+										</div>
+									)}
+								</div>
+							</ResultsState>
+						</Modal.Body>
+					</Modal.Dialog>
+				</Modal.Container>
+			</Modal.Backdrop>
+		</Modal>
 	);
 };
 

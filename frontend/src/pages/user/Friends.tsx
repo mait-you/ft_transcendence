@@ -1,13 +1,11 @@
 import { useState } from "react";
-import { Modal } from "@heroui/react";
 import { useTranslation } from "react-i18next";
-import { LuSearch } from "react-icons/lu";
 
 import { DiscoverModal } from "@/components/friends/DiscoverModal";
 import { FriendsListTab } from "@/components/friends/FriendsListTab";
 import { IncomingRequestsTab } from "@/components/friends/IncomingRequestsTab";
 import { OutgoingRequestsTab } from "@/components/friends/OutgoingRequestsTab";
-import { Alert, Button, Tabs } from "@/components/ui";
+import { Alert, Tabs } from "@/components/ui";
 import { useFriends } from "@/hooks";
 
 type FriendsTab = "friends" | "incoming" | "outgoing";
@@ -53,25 +51,19 @@ export const Friends = () => {
 					<h1 className="font-display text-3xl font-bold tracking-tight text-default ">
 						{t("Friends.title")}
 					</h1>
-					<Modal>
-						<Button variant="ghost-soft" isIconOnly radius="full">
-							<LuSearch />
-						</Button>
-
-						<DiscoverModal
-							friends={friends}
-							incomingRequests={incomingRequests}
-							outgoingRequests={outgoingRequests}
-							isSaving={isSaving}
-							error={error}
-							clearError={clearError}
-							sendRequest={sendRequest}
-							acceptRequest={acceptRequest}
-							rejectRequest={rejectRequest}
-							cancelRequest={cancelRequest}
-							unfriend={unfriend}
-						/>
-					</Modal>
+					<DiscoverModal
+						friends={friends}
+						incomingRequests={incomingRequests}
+						outgoingRequests={outgoingRequests}
+						isSaving={isSaving}
+						error={error}
+						clearError={clearError}
+						sendRequest={sendRequest}
+						acceptRequest={acceptRequest}
+						rejectRequest={rejectRequest}
+						cancelRequest={cancelRequest}
+						unfriend={unfriend}
+					/>
 				</div>
 
 				<p className="text-sm text-secondary sm:text-base">{t("Friends.description")}</p>
