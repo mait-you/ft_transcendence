@@ -1,5 +1,5 @@
 import { prisma } from "../config/prisma.js";
-import type { ticketPurchaseForm } from "../types/ticket.types.js";
+import type { TicketQuery, ticketPurchaseForm } from "../types/ticket.types.js";
 import { randomUUID } from "node:crypto";
 import { STATUS_CODES } from "node:http";
 import { AppError } from "../utils/errors.js";
@@ -9,12 +9,14 @@ import { createNotification } from "./notificationsService.js";
 import { emitNotification } from "../config/socket.js";
 import { toNotificationDTO } from "../utils/notificationUtils.js";
 
-async function fetchUserTickets(userId: string) {
-	return prisma.tickets.findMany({
-		where: {
-			user_id: userId,
-		},
-	});
+async function fetchUserTickets(userId: string, query: TicketQuery) {
+	const [tickets, meta] = await prisma.tickets
+		.paginate({
+			where: { user_id: userId },
+			orderBy: { created_at: "desc" },
+		})
+		.withPages({ page: query.page, limit: query.limit, includePageCount: true });
+	return { tickets, pageCount: meta.pageCount, totalCount: meta.totalCount };
 }
 
 async function fetchUserTicketById(ticketId: string, userId: string) {
@@ -208,14 +210,14 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 	return ticket;
 }
 
-async function fetchOrganizerTickets(organizerId: string) {
-	return prisma.tickets.findMany({
-		where: {
-			events: {
-				organizer_id: organizerId,
-			},
-		},
-	});
+async function fetchOrganizerTickets(organizerId: string, query: TicketQuery) {
+	const [tickets, meta] = await prisma.tickets
+		.paginate({
+			where: { events: { organizer_id: organizerId } },
+			orderBy: { created_at: "desc" },
+		})
+		.withPages({ page: query.page, limit: query.limit, includePageCount: true });
+	return { tickets, pageCount: meta.pageCount, totalCount: meta.totalCount };
 }
 
 async function fetchOrganizerTicketById(ticketId: string, organizerId: string) {
@@ -243,8 +245,11 @@ async function fetchOrganizerTicketByCode(ticketCode: string, organizerId: strin
 	});
 }
 
-async function fetchAllTickets() {
-	return prisma.tickets.findMany();
+async function fetchAllTickets(query: TicketQuery) {
+	const [tickets, meta] = await prisma.tickets
+		.paginate({ orderBy: { created_at: "desc" } })
+		.withPages({ page: query.page, limit: query.limit, includePageCount: true });
+	return { tickets, pageCount: meta.pageCount, totalCount: meta.totalCount };
 }
 
 async function fetchTicketById(ticketId: string) {

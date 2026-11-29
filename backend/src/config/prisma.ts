@@ -14,6 +14,7 @@ const adapter = new PrismaPg({
 // with Prisma.TransactionClient, so only the added paginate method is surfaced here.
 type PaginatedPrismaClient = PrismaClient & {
 	events: PrismaClient["events"] & { paginate: typeof paginate };
+	tickets: PrismaClient["tickets"] & { paginate: typeof paginate };
 };
 
 const prisma = new PrismaClient({ adapter }).$extends(
