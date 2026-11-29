@@ -1,5 +1,4 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
-import useInfiniteScroll from "react-infinite-scroll-hook";
 
 import { fetchUsers } from "@/services/userService";
 
@@ -21,24 +20,12 @@ export const useDiscoverUsers = (isOpen: boolean, search: string) => {
 		enabled: isOpen,
 	});
 
-	const loadMore = () => void fetchNextPage();
-
-	const [sentryRef, { rootRef }] = useInfiniteScroll({
-		loading: loadingMore,
-		hasNextPage,
-		onLoadMore: loadMore,
-		disabled: loadMoreFailed,
-		rootMargin: "0px 0px 48px 0px",
-	});
-
 	return {
 		users: data?.pages.flatMap((page) => page.users) ?? [],
 		loading,
 		loadingMore,
 		loadMoreFailed,
 		hasNextPage,
-		loadMore,
-		sentryRef,
-		rootRef,
+		loadMore: () => void fetchNextPage(),
 	};
 };

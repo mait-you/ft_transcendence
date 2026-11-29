@@ -9,4 +9,7 @@ export * from "./language/useLanguage";
 export * from "./user/useProfile";
 export * from "./user/usePublicProfile";
 export * from "./user/useFriends";
+export * from "./user/useIncomingRequests";
+export * from "./user/useOutgoingRequests";
+export * from "./user/useFriendActions";
 export * from "./user/useDiscoverUsers";

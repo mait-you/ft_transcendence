@@ -1,26 +1,34 @@
+import { Spinner } from "@heroui/react";
 import { useTranslation } from "react-i18next";
+import useInfiniteScroll from "react-infinite-scroll-hook";
 
 import { Button, ResultsState } from "@/components/ui";
-import type { IncomingFriendRequest } from "@/types";
+import { useIncomingRequests } from "@/hooks";
 
 import { DiscoverUserRow } from "./DiscoverUserRow";
 
 export interface IncomingRequestsTabProps {
-	incomingRequests: IncomingFriendRequest[];
-	loading: boolean;
 	isSaving: boolean;
 	acceptRequest: (id: string) => Promise<boolean>;
 	rejectRequest: (id: string) => Promise<boolean>;
 }
 
 export const IncomingRequestsTab = ({
-	incomingRequests,
-	loading,
 	isSaving,
 	acceptRequest,
 	rejectRequest,
 }: IncomingRequestsTabProps) => {
 	const { t } = useTranslation();
+	const { incomingRequests, loading, loadingMore, loadMoreFailed, hasNextPage, loadMore } =
+		useIncomingRequests();
+
+	const [sentryRef] = useInfiniteScroll({
+		loading: loadingMore,
+		hasNextPage,
+		onLoadMore: loadMore,
+		disabled: loadMoreFailed,
+		rootMargin: "0px 0px 48px 0px",
+	});
 
 	return (
 		<ResultsState
@@ -53,6 +61,12 @@ export const IncomingRequestsTab = ({
 						</div>
 					</DiscoverUserRow>
 				))}
+
+				{(hasNextPage || loadingMore) && (
+					<div ref={sentryRef} className="flex justify-center py-2">
+						{loadingMore && <Spinner size="sm" />}
+					</div>
+				)}
 			</div>
 		</ResultsState>
 	);

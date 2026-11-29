@@ -2,6 +2,7 @@ import { Kbd, Modal, Spinner } from "@heroui/react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LuSearch } from "react-icons/lu";
+import useInfiniteScroll from "react-infinite-scroll-hook";
 
 import { Alert, Button, ResultsState, SearchField } from "@/components/ui";
 import { useDiscoverUsers } from "@/hooks/user/useDiscoverUsers";
@@ -40,16 +41,18 @@ export const DiscoverModal = ({
 	const [isOpen, setIsOpen] = useState(false);
 
 	const [search, setSearch] = useState("");
-	const {
-		users,
-		loading,
-		loadingMore,
-		loadMoreFailed,
+	const { users, loading, loadingMore, loadMoreFailed, hasNextPage, loadMore } = useDiscoverUsers(
+		isOpen,
+		search,
+	);
+
+	const [sentryRef, { rootRef }] = useInfiniteScroll({
+		loading: loadingMore,
 		hasNextPage,
-		loadMore,
-		sentryRef,
-		rootRef,
-	} = useDiscoverUsers(isOpen, search);
+		onLoadMore: loadMore,
+		disabled: loadMoreFailed,
+		rootMargin: "0px 0px 48px 0px",
+	});
 
 	const renderActions = (userId: string) => {
 		const friendId = friends.find((item) => item.friend.id === userId)?.id;
@@ -185,15 +188,6 @@ export const DiscoverModal = ({
 									{(hasNextPage || loadingMore) && (
 										<div ref={sentryRef} className="flex justify-center py-2">
 											{loadingMore && <Spinner size="sm" />}
-											{loadMoreFailed && !loadingMore && (
-												<Button
-													size="sm"
-													variant="secondary"
-													onClick={loadMore}
-												>
-													{t("ResultsState.tryAgain")}
-												</Button>
-											)}
 										</div>
 									)}
 								</div>

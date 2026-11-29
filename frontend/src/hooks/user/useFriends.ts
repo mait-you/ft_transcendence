@@ -1,23 +1,8 @@
-import { isAxiosError } from "axios";
-import { useEffect, useState } from "react";
+import { useInfiniteQuery } from "@tanstack/react-query";
 
-import {
-	acceptFriendRequest,
-	cancelFriendRequest,
-	fetchFriends,
-	fetchIncomingRequests,
-	fetchOutgoingRequests,
-	rejectFriendRequest,
-	removeFriend,
-	sendFriendRequest,
-} from "@/services/friendshipService";
-import type {
-	ApiErrorResponse,
-	FriendItem,
-	IncomingFriendRequest,
-	OutgoingFriendRequest,
-	Pagination,
-} from "@/types";
+import { useAuth } from "@/hooks/auth/useAuth";
+import { fetchFriends } from "@/services/friendshipService";
+import type { Pagination } from "@/types";
 
 const defaultMeta: Pagination = {
 	page: 1,
@@ -26,122 +11,36 @@ const defaultMeta: Pagination = {
 	totalItems: 0,
 };
 
-interface FriendsData {
-	friends: FriendItem[];
-	friendsMeta: Pagination;
-	incomingRequests: IncomingFriendRequest[];
-	incomingMeta: Pagination;
-	outgoingRequests: OutgoingFriendRequest[];
-	outgoingMeta: Pagination;
-}
-
-const getErrorMessage = (err: unknown, fallback: string): string => {
-	const apiMessage = isAxiosError<ApiErrorResponse>(err)
-		? err.response?.data?.message
-		: undefined;
-
-	const message = Array.isArray(apiMessage) ? apiMessage[0] : apiMessage;
-	return message ?? fallback;
-};
-
-const fetchFriendsData = async (): Promise<FriendsData> => {
-	const [friendsData, incomingData, outgoingData] = await Promise.all([
-		fetchFriends(),
-		fetchIncomingRequests(),
-		fetchOutgoingRequests(),
-	]);
-
-	return {
-		friends: friendsData.friends,
-		friendsMeta: friendsData.meta,
-		incomingRequests: incomingData.requests,
-		incomingMeta: incomingData.meta,
-		outgoingRequests: outgoingData.requests,
-		outgoingMeta: outgoingData.meta,
-	};
-};
-
 export const useFriends = () => {
-	const [data, setData] = useState<FriendsData>({
-		friends: [],
-		friendsMeta: defaultMeta,
-		incomingRequests: [],
-		incomingMeta: defaultMeta,
-		outgoingRequests: [],
-		outgoingMeta: defaultMeta,
+	const { user } = useAuth();
+
+	const {
+		data,
+		error,
+		isPending: loading,
+		isFetchingNextPage: loadingMore,
+		isFetchNextPageError: loadMoreFailed,
+		hasNextPage,
+		fetchNextPage,
+		refetch,
+	} = useInfiniteQuery({
+		queryKey: ["friends", user?.id],
+		queryFn: ({ pageParam }) => fetchFriends({ page: pageParam }),
+		initialPageParam: 1,
+		getNextPageParam: ({ meta }) => (meta.page < meta.totalPages ? meta.page + 1 : undefined),
+		enabled: Boolean(user?.id),
 	});
-	const [loading, setLoading] = useState(true);
-	const [isSaving, setIsSaving] = useState(false);
-	const [error, setError] = useState<string | null>(null);
-
-	const clearError = () => setError(null);
-
-	useEffect(() => {
-		let active = true;
-
-		const loadInitial = async () => {
-			try {
-				const nextData = await fetchFriendsData();
-				if (active) {
-					setData(nextData);
-				}
-			} catch (err) {
-				if (!active) {
-					return;
-				}
-				setError(getErrorMessage(err, "Failed to load friends."));
-			}
-			if (active) {
-				setLoading(false);
-			}
-		};
-
-		loadInitial();
-
-		return () => {
-			active = false;
-		};
-	}, []);
-
-	const runUpdate = async (request: () => Promise<unknown>) => {
-		setIsSaving(true);
-		clearError();
-
-		try {
-			await request();
-			const nextData = await fetchFriendsData();
-			setData(nextData);
-			return true;
-		} catch (err) {
-			if (
-				isAxiosError(err) &&
-				(err.response?.status === 404 || err.response?.status === 409)
-			) {
-				try {
-					const nextData = await fetchFriendsData();
-					setData(nextData);
-				} catch {
-					// keep original mutation error
-				}
-			}
-			setError(getErrorMessage(err, "Failed to update friends."));
-			return false;
-		} finally {
-			setIsSaving(false);
-		}
-	};
 
 	return {
-		...data,
+		friends: data?.pages.flatMap((page) => page.friends) ?? [],
+		meta: data?.pages.at(-1)?.meta ?? defaultMeta,
 		loading,
-		isSaving,
-		error,
-		clearError,
-		sendRequest: (targetUserId: string) => runUpdate(() => sendFriendRequest(targetUserId)),
-		acceptRequest: (id: string) => runUpdate(() => acceptFriendRequest(id)),
-		rejectRequest: (id: string) => runUpdate(() => rejectFriendRequest(id)),
-		cancelRequest: (id: string) => runUpdate(() => cancelFriendRequest(id)),
-		unfriend: (id: string) => runUpdate(() => removeFriend(id)),
+		loadingMore,
+		loadMoreFailed,
+		hasNextPage,
+		loadMore: () => void fetchNextPage(),
+		refetch,
+		error: data === undefined ? error : null,
 	};
 };
 

@@ -1,19 +1,28 @@
+import { Spinner } from "@heroui/react";
 import { useTranslation } from "react-i18next";
+import useInfiniteScroll from "react-infinite-scroll-hook";
 
 import { Button, ResultsState } from "@/components/ui";
-import type { FriendItem } from "@/types";
+import { useFriends } from "@/hooks";
 
 import { DiscoverUserRow } from "./DiscoverUserRow";
 
 export interface FriendsListTabProps {
-	friends: FriendItem[];
-	loading: boolean;
 	isSaving: boolean;
 	unfriend: (id: string) => Promise<boolean>;
 }
 
-export const FriendsListTab = ({ friends, loading, isSaving, unfriend }: FriendsListTabProps) => {
+export const FriendsListTab = ({ isSaving, unfriend }: FriendsListTabProps) => {
 	const { t } = useTranslation();
+	const { friends, loading, loadingMore, loadMoreFailed, hasNextPage, loadMore } = useFriends();
+
+	const [sentryRef] = useInfiniteScroll({
+		loading: loadingMore,
+		hasNextPage,
+		onLoadMore: loadMore,
+		disabled: loadMoreFailed,
+		rootMargin: "0px 0px 48px 0px",
+	});
 
 	return (
 		<ResultsState
@@ -36,6 +45,12 @@ export const FriendsListTab = ({ friends, loading, isSaving, unfriend }: Friends
 						</Button>
 					</DiscoverUserRow>
 				))}
+
+				{(hasNextPage || loadingMore) && (
+					<div ref={sentryRef} className="flex justify-center py-2">
+						{loadingMore && <Spinner size="sm" />}
+					</div>
+				)}
 			</div>
 		</ResultsState>
 	);

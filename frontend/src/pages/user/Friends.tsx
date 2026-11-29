@@ -6,7 +6,7 @@ import { FriendsListTab } from "@/components/friends/FriendsListTab";
 import { IncomingRequestsTab } from "@/components/friends/IncomingRequestsTab";
 import { OutgoingRequestsTab } from "@/components/friends/OutgoingRequestsTab";
 import { Alert, Tabs } from "@/components/ui";
-import { useFriends } from "@/hooks";
+import { useFriendActions } from "@/hooks";
 
 type FriendsTab = "friends" | "incoming" | "outgoing";
 
@@ -18,7 +18,6 @@ export const Friends = () => {
 		friends,
 		incomingRequests,
 		outgoingRequests,
-		loading,
 		isSaving,
 		error,
 		clearError,
@@ -27,7 +26,7 @@ export const Friends = () => {
 		rejectRequest,
 		cancelRequest,
 		unfriend,
-	} = useFriends();
+	} = useFriendActions();
 
 	const tabs = [
 		{ id: "friends", label: t("Friends.tabsFriends") },
@@ -76,18 +75,11 @@ export const Friends = () => {
 				/>
 
 				{activeTab === "friends" && (
-					<FriendsListTab
-						friends={friends}
-						loading={loading}
-						isSaving={isSaving}
-						unfriend={unfriend}
-					/>
+					<FriendsListTab isSaving={isSaving} unfriend={unfriend} />
 				)}
 
 				{activeTab === "incoming" && (
 					<IncomingRequestsTab
-						incomingRequests={incomingRequests}
-						loading={loading}
 						isSaving={isSaving}
 						acceptRequest={acceptRequest}
 						rejectRequest={rejectRequest}
@@ -95,12 +87,7 @@ export const Friends = () => {
 				)}
 
 				{activeTab === "outgoing" && (
-					<OutgoingRequestsTab
-						outgoingRequests={outgoingRequests}
-						loading={loading}
-						isSaving={isSaving}
-						cancelRequest={cancelRequest}
-					/>
+					<OutgoingRequestsTab isSaving={isSaving} cancelRequest={cancelRequest} />
 				)}
 			</div>
 		</div>
