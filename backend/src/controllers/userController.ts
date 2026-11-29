@@ -40,9 +40,10 @@ async function getUsers(req: Request, res: Response): Promise<void | Response> {
 			});
 		}
 		const { page, limit, q } = parsed.data;
+		const excludeUserId = req.user?.id;
 		const { users, pageCount, totalCount } = q
-			? await searchUsers({ page, limit, q })
-			: await fetchAllUsers({ page, limit });
+			? await searchUsers({ page, limit, q, excludeUserId })
+			: await fetchAllUsers({ page, limit, excludeUserId });
 		res.status(200).json({
 			status: "success",
 			data: users,

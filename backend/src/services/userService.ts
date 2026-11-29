@@ -44,10 +44,18 @@ const ME_USER_SELECT = {
 async function fetchAllUsers({
 	page,
 	limit,
-}: PaginationQueryInput): Promise<{ users: PublicUser[]; pageCount: number; totalCount: number }> {
+	excludeUserId,
+}: PaginationQueryInput & { excludeUserId?: string }): Promise<{
+	users: PublicUser[];
+	pageCount: number;
+	totalCount: number;
+}> {
 	const [users, meta] = await prisma.users
 		.paginate({
-			where: { is_active: true },
+			where: {
+				is_active: true,
+				...(excludeUserId ? { id: { not: excludeUserId } } : {}),
+			},
 			orderBy: { created_at: "desc" },
 			select: PUBLIC_USER_SELECT,
 		})
@@ -64,7 +72,12 @@ async function fetchAllUsers({
 	};
 }
 
-async function searchUsers({ page, limit, q }: PaginationQueryInput & { q: string }): Promise<{
+async function searchUsers({
+	page,
+	limit,
+	q,
+	excludeUserId,
+}: PaginationQueryInput & { q: string; excludeUserId?: string }): Promise<{
 	users: PublicUser[];
 	pageCount: number;
 	totalCount: number;
@@ -73,6 +86,7 @@ async function searchUsers({ page, limit, q }: PaginationQueryInput & { q: strin
 		.paginate({
 			where: {
 				is_active: true,
+				...(excludeUserId ? { id: { not: excludeUserId } } : {}),
 				OR: [
 					{ display_name: { contains: q, mode: "insensitive" } },
 					{ username: { contains: q, mode: "insensitive" } },

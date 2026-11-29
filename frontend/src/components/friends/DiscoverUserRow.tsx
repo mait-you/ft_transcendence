@@ -30,7 +30,7 @@ export const DiscoverUserRow = ({ user, children, onSelect }: DiscoverUserRowPro
 				<Avatar
 					size="sm"
 					variant="tertiary"
-					name={user.id}
+					name={user.username || user.id}
 					alt={user.display_name}
 					src={user.avatar_url ?? undefined}
 					outline={Boolean(user.avatar_url)}
