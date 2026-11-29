@@ -200,7 +200,6 @@
 		"discover": "Découvrir",
 		"login": "Se connecter",
 		"myTickets": "Mes billets",
-		"notifications": "Notifications",
 		"preferences": "Préférences",
 		"search": "Rechercher",
 		"signup": "S'inscrire",
@@ -448,5 +447,35 @@
 		"testimonialAuthor": "Monir F.",
 		"testimonialRole": "Organisateur communautaire",
 		"backToEventra": "Retour à Eventra"
+	},
+	"Notifications": {
+		"title": "Notifications",
+		"markAllRead": "Tout marquer comme lu",
+		"empty": "Aucune notification pour le moment",
+		"reconnecting": "Reconnexion…",
+		"generic": "Vous avez une nouvelle notification",
+		"unread": "Non lue",
+		"actions": {
+			"ticketBooked": "Votre billet pour {{event}} est confirmé",
+			"ticketCancelled": "Votre billet pour {{event}} a été annulé",
+			"ticketUsed": "Votre billet pour {{event}} a été contrôlé",
+			"eventApproved": "Votre événement {{event}} a été approuvé",
+			"eventRejected": "Votre événement {{event}} a été refusé",
+			"eventRejectedReason": "Votre événement {{event}} a été refusé : {{reason}}",
+			"eventSubmitted": "Votre événement {{event}} a été soumis pour examen",
+			"eventAwaiting": "Un nouvel événement attend une validation : {{event}}",
+			"eventReminder": "Rappel pour {{event}}",
+			"ticketBookedNoEvent": "Votre billet est confirmé",
+			"ticketCancelledNoEvent": "Votre billet a été annulé",
+			"ticketUsedNoEvent": "Votre billet a été contrôlé",
+			"eventApprovedNoEvent": "Votre événement a été approuvé",
+			"eventRejectedNoEvent": "Votre événement a été refusé",
+			"eventRejectedReasonNoEvent": "Votre événement a été refusé : {{reason}}",
+			"eventSubmittedNoEvent": "Votre événement a été soumis pour examen",
+			"eventAwaitingNoEvent": "Un nouvel événement attend une validation",
+			"eventReminderNoEvent": "Rappel pour votre événement"
+		},
+		"bellLabel_one": "Notifications, {{count}} non lue",
+		"bellLabel_other": "Notifications, {{count}} non lues"
 	}
 }

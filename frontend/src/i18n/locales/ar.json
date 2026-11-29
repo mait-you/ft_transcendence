@@ -204,7 +204,6 @@
 		"discover": "استكشاف",
 		"login": "تسجيل الدخول",
 		"myTickets": "تذاكري",
-		"notifications": "الإشعارات",
 		"preferences": "التفضيلات",
 		"search": "بحث",
 		"signup": "إنشاء حساب",
@@ -452,5 +451,39 @@
 		"testimonialAuthor": "منير ف.",
 		"testimonialRole": "منظم مجتمعي",
 		"backToEventra": "العودة إلى إيفنترا"
+	},
+	"Notifications": {
+		"title": "الإشعارات",
+		"markAllRead": "تحديد الكل كمقروء",
+		"empty": "لا توجد إشعارات حتى الآن",
+		"reconnecting": "جارٍ إعادة الاتصال…",
+		"generic": "لديك إشعار جديد",
+		"unread": "غير مقروء",
+		"actions": {
+			"ticketBooked": "تم تأكيد تذكرتك لفعالية {{event}}",
+			"ticketCancelled": "تم إلغاء تذكرتك لفعالية {{event}}",
+			"ticketUsed": "تم التحقق من تذكرتك لفعالية {{event}}",
+			"eventApproved": "تمت الموافقة على فعاليتك {{event}}",
+			"eventRejected": "تم رفض فعاليتك {{event}}",
+			"eventRejectedReason": "تم رفض فعاليتك {{event}}: {{reason}}",
+			"eventSubmitted": "تم إرسال فعاليتك {{event}} للمراجعة",
+			"eventAwaiting": "فعالية جديدة بانتظار المراجعة: {{event}}",
+			"eventReminder": "تذكير بفعالية {{event}}",
+			"ticketBookedNoEvent": "تم تأكيد تذكرتك",
+			"ticketCancelledNoEvent": "تم إلغاء تذكرتك",
+			"ticketUsedNoEvent": "تم التحقق من تذكرتك",
+			"eventApprovedNoEvent": "تمت الموافقة على فعاليتك",
+			"eventRejectedNoEvent": "تم رفض فعاليتك",
+			"eventRejectedReasonNoEvent": "تم رفض فعاليتك: {{reason}}",
+			"eventSubmittedNoEvent": "تم إرسال فعاليتك للمراجعة",
+			"eventAwaitingNoEvent": "فعالية جديدة بانتظار المراجعة",
+			"eventReminderNoEvent": "تذكير بفعاليتك"
+		},
+		"bellLabel_zero": "الإشعارات، لا إشعارات غير مقروءة",
+		"bellLabel_one": "الإشعارات، إشعار واحد غير مقروء",
+		"bellLabel_two": "الإشعارات، إشعاران غير مقروءان",
+		"bellLabel_few": "الإشعارات، {{count}} إشعارات غير مقروءة",
+		"bellLabel_many": "الإشعارات، {{count}} إشعارًا غير مقروءًا",
+		"bellLabel_other": "الإشعارات، {{count}} إشعار غير مقروء"
 	}
 }

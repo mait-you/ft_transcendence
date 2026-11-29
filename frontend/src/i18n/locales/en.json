@@ -200,7 +200,6 @@
 		"discover": "Discover",
 		"login": "Log in",
 		"myTickets": "My Tickets",
-		"notifications": "Notifications",
 		"preferences": "Preferences",
 		"search": "Search",
 		"signup": "Sign up",
@@ -448,5 +447,35 @@
 		"testimonialAuthor": "Monir F.",
 		"testimonialRole": "Community organizer",
 		"backToEventra": "Back to Eventra"
+	},
+	"Notifications": {
+		"title": "Notifications",
+		"markAllRead": "Mark all as read",
+		"empty": "No notifications yet",
+		"reconnecting": "Reconnecting…",
+		"generic": "You have a new notification",
+		"unread": "Unread",
+		"actions": {
+			"ticketBooked": "Your ticket for {{event}} is confirmed",
+			"ticketCancelled": "Your ticket for {{event}} was cancelled",
+			"ticketUsed": "Your ticket for {{event}} was checked in",
+			"eventApproved": "Your event {{event}} was approved",
+			"eventRejected": "Your event {{event}} was rejected",
+			"eventRejectedReason": "Your event {{event}} was rejected: {{reason}}",
+			"eventSubmitted": "Your event {{event}} was submitted for review",
+			"eventAwaiting": "A new event is awaiting review: {{event}}",
+			"eventReminder": "Reminder for {{event}}",
+			"ticketBookedNoEvent": "Your ticket is confirmed",
+			"ticketCancelledNoEvent": "Your ticket was cancelled",
+			"ticketUsedNoEvent": "Your ticket was checked in",
+			"eventApprovedNoEvent": "Your event was approved",
+			"eventRejectedNoEvent": "Your event was rejected",
+			"eventRejectedReasonNoEvent": "Your event was rejected: {{reason}}",
+			"eventSubmittedNoEvent": "Your event was submitted for review",
+			"eventAwaitingNoEvent": "A new event is awaiting review",
+			"eventReminderNoEvent": "Reminder for your event"
+		},
+		"bellLabel_one": "Notifications, {{count}} unread",
+		"bellLabel_other": "Notifications, {{count}} unread"
 	}
 }
