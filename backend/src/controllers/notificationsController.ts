@@ -10,7 +10,6 @@ import { uuidSchema } from "../validations/globalValidation.js";
 import { AppError } from "../utils/errors.js";
 import { NotificationQuerySchema } from "../validations/notificationValidation.js";
 import type { NotificationQuery } from "../types/notification.types.js";
-import { toNotificationDTO } from "../utils/notificationUtils.js";
 
 const getNotifications: RequestHandler = async (req: Request, res: Response) => {
 	try {
@@ -20,18 +19,17 @@ const getNotifications: RequestHandler = async (req: Request, res: Response) => 
 			throw new AppError(400, "Invalid query parameters");
 		}
 		const query: NotificationQuery = parsedQuery.data;
-		const { notifications, totalCount, unreadCount } = await fetchUserNotifications(
+		const { notifications, unreadCount, hasMore, nextCursor } = await fetchUserNotifications(
 			userId,
 			query,
 		);
 		const resData = {
-			notifications: notifications.map(toNotificationDTO),
+			notifications,
 			unreadCount,
 			pagination: {
-				page: query.page,
 				limit: query.limit,
-				total: totalCount,
-				totalPages: Math.ceil(totalCount / query.limit),
+				hasMore,
+				nextCursor,
 			},
 		};
 		res.json({ status: "success", data: resData });

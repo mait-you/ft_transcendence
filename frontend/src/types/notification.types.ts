@@ -26,10 +26,9 @@ export interface NotificationsPage {
 	notifications: NotificationDTO[];
 	unreadCount: number;
 	pagination: {
-		page: number;
 		limit: number;
-		total: number;
-		totalPages: number;
+		hasMore: boolean;
+		nextCursor: string | null;
 	};
 }
 

@@ -3,7 +3,7 @@ import type { ApiSuccessResponse, NotificationReadResult, NotificationsPage } fr
 import api from "./api";
 
 export interface FetchNotificationsParams {
-	page?: number;
+	cursor?: string;
 	limit?: number;
 	since?: string;
 	unreadOnly?: boolean;

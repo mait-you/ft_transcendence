@@ -2,7 +2,7 @@ import z from "zod";
 import { uuidSchema } from "./globalValidation.js";
 
 export const NotificationQuerySchema = z.object({
-	page: z.coerce.number().int().min(1).default(1),
+	cursor: uuidSchema.optional(),
 	limit: z.coerce.number().int().min(1).max(100).default(20),
 	unreadOnly: z
 		.enum(["true", "false"])

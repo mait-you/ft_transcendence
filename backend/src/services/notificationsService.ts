@@ -6,7 +6,7 @@ import type { notification_type, Prisma } from "@prisma/client";
 
 import type { NotificationPayload } from "../types/notification.types.js";
 import { NotificationPayloadSchema } from "../validations/notificationValidation.js";
-import { notificationInclude } from "../utils/notificationUtils.js";
+import { notificationInclude, toNotificationDTO } from "../utils/notificationUtils.js";
 
 const createNotification = async (
 	userId: string,
@@ -42,17 +42,19 @@ const fetchUserNotifications = async (userId: string, query: NotificationQuery) 
 	if (query.since) {
 		where.created_at = { gt: new Date(query.since) };
 	}
-	const [notifications, totalCount, unreadCount] = await Promise.all([
-		prisma.notifications.findMany({
-			where,
-			skip: (query.page - 1) * query.limit,
-			take: query.limit,
-			orderBy: [{ created_at: "desc" }, { id: "desc" }],
-			include: notificationInclude,
-		}),
-		prisma.notifications.count({
-			where,
-		}),
+	const [[rows, meta], unreadCount] = await Promise.all([
+		prisma.notifications
+			.paginate({
+				where,
+				orderBy: [{ created_at: "desc" }, { id: "desc" }],
+				include: notificationInclude,
+			})
+			.withCursor({
+				limit: query.limit,
+				after: query.cursor,
+				getCursor: ({ id }) => id,
+				parseCursor: (cursor) => ({ id: cursor }),
+			}),
 		prisma.notifications.count({
 			where: {
 				user_id: userId,
@@ -60,7 +62,12 @@ const fetchUserNotifications = async (userId: string, query: NotificationQuery) 
 			},
 		}),
 	]);
-	return { notifications, totalCount, unreadCount };
+	return {
+		notifications: rows.map(toNotificationDTO),
+		unreadCount,
+		hasMore: meta.hasNextPage,
+		nextCursor: meta.hasNextPage ? meta.endCursor : null,
+	};
 };
 
 const readUserNotifications = async (userId: string) => {

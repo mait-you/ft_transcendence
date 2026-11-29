@@ -35,7 +35,7 @@ export const NotificationBell = () => {
 			</span>
 			<Popover.Content
 				placement="bottom end"
-				className="w-[22rem] max-w-[calc(100vw-1rem)] rounded-lg bg-surface-raised p-0"
+				className="w-88 max-w-[calc(100vw-1rem)] rounded-lg bg-surface-raised p-0"
 			>
 				<Popover.Dialog aria-label={t("Notifications.title")} className="p-0">
 					<NotificationPanel />
