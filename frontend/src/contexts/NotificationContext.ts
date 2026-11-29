@@ -7,6 +7,9 @@ export interface NotificationContextValue {
 	loading: boolean;
 	error: string | null;
 	refresh: () => void;
+	isConnected: boolean;
+	markRead: (id: string) => Promise<void>;
+	markAllRead: () => Promise<void>;
 }
 
 export const NotificationContext = createContext<NotificationContextValue | null>(null);

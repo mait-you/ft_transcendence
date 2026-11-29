@@ -7,7 +7,7 @@ import { useMediaQuery } from "usehooks-ts";
 
 import { AuthProvider } from "@/contexts/AuthProvider";
 import { LanguageProvider } from "@/contexts/LanguageProvider";
-import { NotificationsProvider } from "@/contexts/NotificationsProvider";
+import { NotificationProvider } from "@/contexts/NotificationProvider";
 import { ThemeProvider } from "@/contexts/ThemeProvider";
 
 const queryClient = new QueryClient({
@@ -23,7 +23,7 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
 		<QueryClientProvider client={queryClient}>
 			<BrowserRouter>
 				<AuthProvider>
-					<NotificationsProvider>
+					<NotificationProvider>
 						<LanguageProvider>
 							<ThemeProvider>
 								<Toast.Provider placement="bottom end" />
@@ -37,7 +37,7 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
 								</OverlayScrollbarsComponent>
 							</ThemeProvider>
 						</LanguageProvider>
-					</NotificationsProvider>
+					</NotificationProvider>
 				</AuthProvider>
 			</BrowserRouter>
 		</QueryClientProvider>
