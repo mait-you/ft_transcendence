@@ -12,6 +12,7 @@ import {
 import { createEventSchema, updateEventSchema } from "../validations/eventValidation.js";
 import { uuidSchema } from "../validations/globalValidation.js";
 import type { Request, Response } from "express";
+import { prepareImage, saveImage } from "../utils/image.js";
 
 async function getEvents(req: Request, res: Response) {
 	try {
@@ -292,6 +293,27 @@ async function unpublishEvent(req: Request, res: Response) {
 	}
 }
 
+async function uploadCover(req: Request, res: Response) {
+	try {
+		if (!req.file) {
+			return res.status(400).json({ status: "error", message: "No image file provided" });
+		}
+
+		const processedBuffer = await prepareImage(req.file.buffer, "cover");
+		const imageUrl = await saveImage(processedBuffer, "cover");
+
+		res.status(200).json({
+			status: "success",
+			data: { url: imageUrl },
+		});
+	} catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		res.status(500).json({ status: "error", message: "Failed to upload image" });
+	}
+}
+
 export {
 	getEvents,
 	getOrganizerEvents,
@@ -302,4 +324,5 @@ export {
 	submitEvent,
 	publishEvent,
 	unpublishEvent,
+	uploadCover,
 };

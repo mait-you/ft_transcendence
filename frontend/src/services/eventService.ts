@@ -47,6 +47,17 @@ const deleteEvent = async (id: string): Promise<void> => {
 	await api.delete(`/api/events/${id}`);
 };
 
+const uploadEventCover = async (file: File): Promise<string> => {
+	const formData = new FormData();
+	formData.append("image", file);
+
+	const response = await api.post<ApiSuccessResponse<{ url: string }>>(
+		"/api/events/upload-cover",
+		formData,
+	);
+	return response.data.data.url;
+};
+
 export {
 	createEvent,
 	fetchEventById,
@@ -56,4 +67,5 @@ export {
 	PublishEvent,
 	UnpublishEvent,
 	deleteEvent,
+	uploadEventCover,
 };

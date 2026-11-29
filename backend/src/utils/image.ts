@@ -5,7 +5,7 @@ import sharp from "sharp";
 import { uploadedImageUrlSchema } from "../validations/imageValidation.js";
 import { AppError } from "./errors.js";
 
-type ImageType = "avatar" | "banner";
+type ImageType = "avatar" | "banner" | "cover";
 
 const ALLOWED_FORMATS = ["jpeg", "png", "webp"];
 const MAX_INPUT_PIXELS = 4096 * 4096;
@@ -14,11 +14,13 @@ const UPLOADS_ROOT = path.resolve("uploads");
 const IMAGE_DIMENSIONS = {
 	avatar: { width: 512, height: 512 },
 	banner: { width: 1200, height: 360 },
+	cover: { width: 1200, height: 675 },
 };
 
 const IMAGE_FOLDERS: Record<ImageType, string> = {
 	avatar: "avatars",
 	banner: "banners",
+	cover: "covers",
 };
 
 async function prepareImage(buffer: Buffer, type: ImageType): Promise<Buffer> {

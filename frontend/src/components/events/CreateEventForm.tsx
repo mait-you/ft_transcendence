@@ -413,7 +413,7 @@ export const CreateEventForm = () => {
 					<Input
 						type="url"
 						name="coverImage"
-						placeholder="https://www.example.com/photo-..."
+						placeholder="https://images.unsplash.com/photo-..."
 						value={coverImage}
 						onChange={(e) => {
 							setCoverImage(e.target.value);
