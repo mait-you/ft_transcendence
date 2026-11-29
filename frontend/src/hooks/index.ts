@@ -8,3 +8,4 @@ export * from "./auth/useAuth";
 export * from "./theme/useTheme";
 export * from "./language/useLanguage";
 export * from "./user/useProfile";
+export * from "./tickets/useOrganizerTickets";

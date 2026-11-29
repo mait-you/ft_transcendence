@@ -462,8 +462,9 @@
 		"statPendingDesc": "Awaiting admin approval",
 		"statPublished": "Published",
 		"statPublishedDesc": "Live and bookable",
-		"statRejected": "Rejected",
-		"statRejectedDesc": "Requires updates to resubmit",
+		"statTicketsSold": "Tickets Sold",
+		"statTicketsSoldDesc": "Active and used tickets",
+		"statTicketsSoldError": "Unable to load tickets",
 		"statTotal": "Total Events",
 		"statTotalDesc": "All events created",
 		"statsAria": "Event summary metrics"

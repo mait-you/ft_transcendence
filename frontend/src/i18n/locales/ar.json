@@ -466,8 +466,9 @@
 		"statPendingDesc": "بانتظار موافقة الإدارة",
 		"statPublished": "منشورة",
 		"statPublishedDesc": "مباشرة ومتاحة للحجز",
-		"statRejected": "مرفوضة",
-		"statRejectedDesc": "تتطلب تعديلات لإعادة الإرسال",
+		"statTicketsSold": "التذاكر المباعة",
+		"statTicketsSoldDesc": "التذاكر النشطة والمستخدمة",
+		"statTicketsSoldError": "تعذر تحميل التذاكر",
 		"statTotal": "إجمالي الفعاليات",
 		"statTotalDesc": "جميع الفعاليات المنشأة",
 		"statsAria": "ملخص إحصائيات الفعاليات"

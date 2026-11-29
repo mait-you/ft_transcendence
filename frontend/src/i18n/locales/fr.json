@@ -462,8 +462,9 @@
 		"statPendingDesc": "En attente de l'administrateur",
 		"statPublished": "Publiés",
 		"statPublishedDesc": "En ligne et réservables",
-		"statRejected": "Refusés",
-		"statRejectedDesc": "Nécessite des modifications",
+		"statTicketsSold": "Billets vendus",
+		"statTicketsSoldDesc": "Billets actifs et utilisés",
+		"statTicketsSoldError": "Impossible de charger les billets",
 		"statTotal": "Total des événements",
 		"statTotalDesc": "Tous les événements créés",
 		"statsAria": "Indicateurs clés des événements"
