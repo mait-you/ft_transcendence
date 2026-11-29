@@ -15,12 +15,12 @@ import {
 import axios from "axios";
 import { z } from "zod";
 import { useNavigate } from "react-router-dom";
-import { LuImage } from "react-icons/lu";
+import { LuTrash2, LuUpload } from "react-icons/lu";
 
 import { Alert, Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { fetchCategories } from "@/services/categoryService";
-import { createEvent, submitEvent } from "@/services/eventService";
+import { createEvent, submitEvent, uploadEventCover } from "@/services/eventService";
 import { createEventSchema } from "@/validations/eventValidation";
 import type { Category } from "@/types";
 
@@ -50,6 +50,7 @@ export const CreateEventForm = () => {
 	const [eventCapacity, setEventCapacity] = useState("");
 	const [coverImage, setCoverImage] = useState("");
 	const [imageError, setImageError] = useState(false);
+	const [uploadingImage, setUploadingImage] = useState(false);
 
 	const [categories, setCategories] = useState<Category[]>([]);
 	const [loadingCategories, setLoadingCategories] = useState(true);
@@ -81,6 +82,39 @@ export const CreateEventForm = () => {
 	const clearError = (field: keyof FieldErrors) => {
 		if (fieldErrors[field]) {
 			setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
+		}
+	};
+
+	const handleImageFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+		const file = e.target.files?.[0];
+		if (!file) {
+			return;
+		}
+
+		if (file.size > 3 * 1024 * 1024) {
+			setError("Image must be smaller than 3MB");
+			return;
+		}
+
+		const inputElement = e.target;
+		setUploadingImage(true);
+		setError(null);
+		try {
+			const uploadedUrl = await uploadEventCover(file);
+			setCoverImage(uploadedUrl);
+			setImageError(false);
+			clearError("coverImage");
+		} catch (err) {
+			if (axios.isAxiosError(err)) {
+				setError(
+					err.response?.data?.message || "Failed to upload image. Please try again.",
+				);
+			} else {
+				setError("Failed to upload image. Please try again.");
+			}
+		} finally {
+			setUploadingImage(false);
+			inputElement.value = "";
 		}
 	};
 
@@ -404,59 +438,103 @@ export const CreateEventForm = () => {
 				<div>
 					<h2 className="text-lg font-bold text-default">Event Media</h2>
 					<p className="text-sm text-secondary">
-						Add a cover image URL to make your event stand out.
+						Upload a cover image to make your event stand out (JPEG, PNG, or WebP, max 3
+						MB).
 					</p>
 				</div>
 
-				<TextField isInvalid={!!fieldErrors.coverImage}>
-					<Label className="text-sm font-medium text-default">Cover Image URL</Label>
-					<Input
-						type="url"
-						name="coverImage"
-						placeholder="https://images.unsplash.com/photo-..."
-						value={coverImage}
-						onChange={(e) => {
-							setCoverImage(e.target.value);
-							setImageError(false);
-							clearError("coverImage");
-						}}
-						className="h-11 text-sm border border-default"
-					/>
-					<Description className="text-xs text-secondary">
-						Provide a direct public image link (PNG, JPG, or WebP).
-					</Description>
-					<FieldError>{fieldErrors.coverImage}</FieldError>
-				</TextField>
+				<input
+					id="cover-image-upload"
+					type="file"
+					accept="image/jpeg,image/png,image/webp"
+					onChange={handleImageFileChange}
+					disabled={uploadingImage}
+					className="hidden"
+				/>
 
-				{/* Image Preview / Placeholder */}
 				{coverImage && !imageError ? (
-					<div className="relative aspect-video w-full max-w-md overflow-hidden rounded-xl border border-default bg-surface-sunken">
-						<img
-							src={coverImage}
-							alt="Event cover preview"
-							className="h-full w-full object-cover"
-							onError={() => setImageError(true)}
-						/>
-						<button
-							type="button"
-							onClick={() => {
-								setCoverImage("");
-								setImageError(false);
-							}}
-							className="absolute top-2 right-2 px-2.5 py-1 text-xs font-medium rounded-lg bg-surface/90 hover:bg-surface text-default border border-default backdrop-blur-sm shadow-sm transition-all"
-						>
-							Clear
-						</button>
+					<div className="space-y-3">
+						<div className="relative aspect-video w-full max-w-lg overflow-hidden rounded-xl border border-default bg-surface-sunken shadow-xs">
+							<img
+								src={coverImage}
+								alt="Event cover preview"
+								className="h-full w-full object-cover"
+								onError={() => setImageError(true)}
+							/>
+						</div>
+						<div className="flex items-center gap-2">
+							<label
+								htmlFor="cover-image-upload"
+								className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-default bg-surface hover:bg-surface-raised text-default shadow-xs transition-colors ${
+									uploadingImage
+										? "opacity-50 pointer-events-none"
+										: "cursor-pointer"
+								}`}
+							>
+								<LuUpload className="size-3.5" />
+								{uploadingImage ? "Uploading..." : "Change Image"}
+							</label>
+							<Button
+								type="button"
+								variant="ghost"
+								size="sm"
+								isDisabled={uploadingImage}
+								onClick={() => {
+									setCoverImage("");
+									setImageError(false);
+								}}
+								className="text-danger hover:bg-danger-soft text-xs"
+							>
+								<LuTrash2 className="size-3.5 mr-1" />
+								Remove
+							</Button>
+						</div>
 					</div>
 				) : (
-					<div className="flex aspect-video w-full max-w-md flex-col items-center justify-center rounded-xl border border-dashed border-default bg-surface-sunken text-secondary gap-2">
-						<LuImage className="size-8 text-tertiary" />
-						<span className="text-xs text-tertiary">
-							{imageError
-								? "Could not load image from this URL"
-								: "Cover preview will appear here"}
-						</span>
-					</div>
+					<label
+						htmlFor="cover-image-upload"
+						className={`flex aspect-video w-full max-w-lg flex-col items-center justify-center rounded-xl border-2 border-dashed transition-all p-6 ${
+							uploadingImage
+								? "opacity-70 pointer-events-none cursor-wait"
+								: "cursor-pointer"
+						} ${
+							fieldErrors.coverImage
+								? "border-danger bg-danger-soft/20 text-danger"
+								: "border-default bg-surface-sunken hover:border-primary/60 hover:bg-surface-raised text-secondary"
+						}`}
+					>
+						{uploadingImage ? (
+							<div className="flex flex-col items-center gap-2">
+								<div className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+								<span className="text-sm font-medium text-default">
+									Uploading cover image...
+								</span>
+							</div>
+						) : (
+							<div className="flex flex-col items-center gap-2 text-center">
+								<div className="p-3 rounded-full bg-surface border border-default shadow-xs text-primary">
+									<LuUpload className="size-6" />
+								</div>
+								<div>
+									<p className="text-sm font-semibold text-default">
+										Click to upload cover image
+									</p>
+									<p className="text-xs text-secondary mt-0.5">
+										PNG, JPG, or WebP (max 3 MB)
+									</p>
+								</div>
+								{imageError && (
+									<p className="text-xs text-danger mt-1">
+										Failed to load preview
+									</p>
+								)}
+							</div>
+						)}
+					</label>
+				)}
+
+				{fieldErrors.coverImage && (
+					<p className="text-xs text-danger">{fieldErrors.coverImage}</p>
 				)}
 			</div>
 
@@ -465,7 +543,7 @@ export const CreateEventForm = () => {
 				<Button
 					type="button"
 					variant="ghost"
-					isDisabled={submittingAction !== null}
+					isDisabled={submittingAction !== null || uploadingImage}
 					onClick={() => navigate(ROUTES.DASHBOARD_MY_EVENTS)}
 				>
 					Cancel
@@ -476,7 +554,7 @@ export const CreateEventForm = () => {
 					variant="outline"
 					size="md"
 					isPending={submittingAction === "draft"}
-					isDisabled={submittingAction !== null}
+					isDisabled={submittingAction !== null || uploadingImage}
 					onClick={() => handleSave(false)}
 				>
 					Save as Draft
@@ -487,7 +565,7 @@ export const CreateEventForm = () => {
 					variant="primary"
 					size="md"
 					isPending={submittingAction === "review"}
-					isDisabled={submittingAction !== null}
+					isDisabled={submittingAction !== null || uploadingImage}
 					onClick={() => handleSave(true)}
 				>
 					Submit for Review
