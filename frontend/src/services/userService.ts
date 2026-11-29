@@ -1,20 +1,37 @@
 import type {
 	ApiSuccessResponse,
 	MeUser,
+	Pagination,
 	PreferencesInput,
 	PublicUser,
 	UpdatedAvatar,
 	UpdatedBanner,
 	UpdatedPreferences,
 	UpdatedProfile,
+	UsersQuery,
+	UsersResponse,
 } from "@/types";
 import type { ProfileInput } from "@/validations/userValidation";
 
 import api from "./api";
 
-export const fetchUsers = async (): Promise<PublicUser[]> => {
-	const response = await api.get<ApiSuccessResponse<PublicUser[]>>("/api/users");
-	return response.data.data;
+type PaginatedUsersResponse = ApiSuccessResponse<PublicUser[]> & { meta?: Pagination };
+
+const defaultMeta: Pagination = {
+	page: 1,
+	limit: 10,
+	totalPages: 0,
+	totalItems: 0,
+};
+
+export const fetchUsers = async (query: UsersQuery = {}): Promise<UsersResponse> => {
+	const response = await api.get<PaginatedUsersResponse>("/api/users", {
+		params: query,
+	});
+	return {
+		users: response.data.data,
+		meta: response.data.meta ?? defaultMeta,
+	};
 };
 
 export const fetchMyProfile = async (): Promise<MeUser> => {

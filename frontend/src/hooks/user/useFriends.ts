@@ -1,7 +1,6 @@
 import { isAxiosError } from "axios";
 import { useEffect, useState } from "react";
 
-import { useAuth } from "@/hooks/auth/useAuth";
 import {
 	acceptFriendRequest,
 	cancelFriendRequest,
@@ -12,15 +11,12 @@ import {
 	removeFriend,
 	sendFriendRequest,
 } from "@/services/friendshipService";
-import { fetchUsers } from "@/services/userService";
 import type {
 	ApiErrorResponse,
 	FriendItem,
 	IncomingFriendRequest,
 	OutgoingFriendRequest,
 	Pagination,
-	PublicUser,
-	UsersResponse,
 } from "@/types";
 
 const defaultMeta: Pagination = {
@@ -37,8 +33,6 @@ interface FriendsData {
 	incomingMeta: Pagination;
 	outgoingRequests: OutgoingFriendRequest[];
 	outgoingMeta: Pagination;
-	users: PublicUser[];
-	usersMeta: Pagination;
 }
 
 const getErrorMessage = (err: unknown, fallback: string): string => {
@@ -50,25 +44,11 @@ const getErrorMessage = (err: unknown, fallback: string): string => {
 	return message ?? fallback;
 };
 
-const fetchAllUsers = async (): Promise<UsersResponse> => {
-	const firstPage = await fetchUsers();
-	const { totalPages, limit } = firstPage.meta;
-	const users = [...firstPage.users];
-
-	for (let page = 2; page <= totalPages; page++) {
-		const result = await fetchUsers({ page, limit });
-		users.push(...result.users);
-	}
-
-	return { users, meta: firstPage.meta };
-};
-
-const fetchFriendsData = async (userId?: string): Promise<FriendsData> => {
-	const [friendsData, incomingData, outgoingData, usersData] = await Promise.all([
+const fetchFriendsData = async (): Promise<FriendsData> => {
+	const [friendsData, incomingData, outgoingData] = await Promise.all([
 		fetchFriends(),
 		fetchIncomingRequests(),
 		fetchOutgoingRequests(),
-		fetchAllUsers(),
 	]);
 
 	return {
@@ -78,13 +58,10 @@ const fetchFriendsData = async (userId?: string): Promise<FriendsData> => {
 		incomingMeta: incomingData.meta,
 		outgoingRequests: outgoingData.requests,
 		outgoingMeta: outgoingData.meta,
-		users: usersData.users.filter((u) => u.id !== userId),
-		usersMeta: usersData.meta,
 	};
 };
 
 export const useFriends = () => {
-	const { user } = useAuth();
 	const [data, setData] = useState<FriendsData>({
 		friends: [],
 		friendsMeta: defaultMeta,
@@ -92,8 +69,6 @@ export const useFriends = () => {
 		incomingMeta: defaultMeta,
 		outgoingRequests: [],
 		outgoingMeta: defaultMeta,
-		users: [],
-		usersMeta: defaultMeta,
 	});
 	const [loading, setLoading] = useState(true);
 	const [isSaving, setIsSaving] = useState(false);
@@ -106,7 +81,7 @@ export const useFriends = () => {
 
 		const loadInitial = async () => {
 			try {
-				const nextData = await fetchFriendsData(user?.id);
+				const nextData = await fetchFriendsData();
 				if (active) {
 					setData(nextData);
 				}
@@ -126,7 +101,7 @@ export const useFriends = () => {
 		return () => {
 			active = false;
 		};
-	}, [user?.id]);
+	}, []);
 
 	const runUpdate = async (request: () => Promise<unknown>) => {
 		setIsSaving(true);
@@ -134,7 +109,7 @@ export const useFriends = () => {
 
 		try {
 			await request();
-			const nextData = await fetchFriendsData(user?.id);
+			const nextData = await fetchFriendsData();
 			setData(nextData);
 			return true;
 		} catch (err) {
@@ -143,7 +118,7 @@ export const useFriends = () => {
 				(err.response?.status === 404 || err.response?.status === 409)
 			) {
 				try {
-					const nextData = await fetchFriendsData(user?.id);
+					const nextData = await fetchFriendsData();
 					setData(nextData);
 				} catch {
 					// keep original mutation error

@@ -1,18 +1,17 @@
-import { Kbd, Modal } from "@heroui/react";
+import { Kbd, Modal, OverlayTriggerStateContext, Spinner } from "@heroui/react";
+import { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useState } from "react";
 
 import { Alert, Button, ResultsState, SearchField } from "@/components/ui";
-import type { FriendItem, IncomingFriendRequest, OutgoingFriendRequest, PublicUser } from "@/types";
+import { useDiscoverUsers } from "@/hooks/user/useDiscoverUsers";
+import type { FriendItem, IncomingFriendRequest, OutgoingFriendRequest } from "@/types";
 
 import { DiscoverUserRow } from "./DiscoverUserRow";
 
 export interface DiscoverModalProps {
-	users: PublicUser[];
 	friends: FriendItem[];
 	incomingRequests: IncomingFriendRequest[];
 	outgoingRequests: OutgoingFriendRequest[];
-	loading: boolean;
 	isSaving: boolean;
 	error: string | null;
 	clearError: () => void;
@@ -24,11 +23,9 @@ export interface DiscoverModalProps {
 }
 
 export const DiscoverModal = ({
-	users,
 	friends,
 	incomingRequests,
 	outgoingRequests,
-	loading,
 	isSaving,
 	error,
 	clearError,
@@ -39,18 +36,20 @@ export const DiscoverModal = ({
 	unfriend,
 }: DiscoverModalProps) => {
 	const { t } = useTranslation();
-	const [search, setSearch] = useState("");
+	const overlayState = useContext(OverlayTriggerStateContext);
+	const isOpen = overlayState ? overlayState.isOpen : true;
 
-	const searchTrim = search.trim().toLowerCase();
-	const discoverUsers = users.filter((u) => {
-		if (!searchTrim) {
-			return true;
-		}
-		return (
-			u.display_name.toLowerCase().includes(searchTrim) ||
-			(u.username?.toLowerCase().includes(searchTrim) ?? false)
-		);
-	});
+	const [search, setSearch] = useState("");
+	const {
+		users,
+		loading,
+		loadingMore,
+		loadMoreFailed,
+		hasNextPage,
+		loadMore,
+		sentryRef,
+		rootRef,
+	} = useDiscoverUsers(isOpen, search);
 
 	const renderActions = (userId: string) => {
 		const friendId = friends.find((item) => item.friend.id === userId)?.id;
@@ -117,6 +116,10 @@ export const DiscoverModal = ({
 		);
 	};
 
+	const emptyMessage = search.trim()
+		? t("DiscoverModal.emptyNoSearchResults")
+		: t("DiscoverModal.emptyDiscover");
+
 	return (
 		<Modal.Backdrop variant="blur">
 			<Modal.Container placement="top" size="md" className="pt-16">
@@ -130,14 +133,19 @@ export const DiscoverModal = ({
 							className="flex-1"
 							autoFocus
 						/>
-						<Button type="button" size="sm" variant="ghost" onClick={close}>
+						<Button
+							type="button"
+							size="sm"
+							variant="ghost"
+							onClick={() => overlayState?.close()}
+						>
 							<Kbd>
 								<Kbd.Content>Esc</Kbd.Content>
 							</Kbd>
 						</Button>
 					</Modal.Header>
 
-					<Modal.Body className="flex max-h-80 flex-col gap-3 scrollbar-hide pt-2">
+					<Modal.Body className="flex flex-col gap-3 pt-2">
 						{error && (
 							<Alert
 								variant="danger"
@@ -150,23 +158,37 @@ export const DiscoverModal = ({
 
 						<ResultsState
 							loading={loading}
-							isEmpty={discoverUsers.length === 0}
-							emptyMessage={
-								users.length === 0
-									? t("DiscoverModal.emptyDiscover")
-									: t("DiscoverModal.emptyNoSearchResults")
-							}
+							isEmpty={users.length === 0}
+							emptyMessage={emptyMessage}
 							layout="list"
 							skeletonClassName="h-16 w-full"
 						>
-							<div className="flex flex-col gap-3">
-								{discoverUsers.map((user) => (
+							<div
+								ref={rootRef}
+								className="flex max-h-112 flex-col gap-3 overflow-y-auto scrollbar-hide"
+							>
+								{users.map((user) => (
 									<DiscoverUserRow
 										key={user.id}
 										user={user}
 										actions={renderActions(user.id)}
 									/>
 								))}
+
+								{(hasNextPage || loadingMore) && (
+									<div ref={sentryRef} className="flex justify-center py-2">
+										{loadingMore && <Spinner size="sm" />}
+										{loadMoreFailed && !loadingMore && (
+											<Button
+												size="sm"
+												variant="secondary"
+												onClick={loadMore}
+											>
+												{t("ResultsState.tryAgain")}
+											</Button>
+										)}
+									</div>
+								)}
 							</div>
 						</ResultsState>
 					</Modal.Body>

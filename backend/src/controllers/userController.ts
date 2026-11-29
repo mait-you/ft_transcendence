@@ -1,5 +1,6 @@
 import {
 	fetchAllUsers,
+	searchUsers,
 	fetchUserById,
 	fetchMeById,
 	updateMe,
@@ -9,8 +10,12 @@ import {
 	updateUserBanner,
 	removeUserBanner,
 } from "../services/userService.js";
-import { paginationQuerySchema, uuidSchema } from "../validations/globalValidation.js";
-import { updateMeSchema, updatePreferencesSchema } from "../validations/userValidation.js";
+import { uuidSchema } from "../validations/globalValidation.js";
+import {
+	usersQuerySchema,
+	updateMeSchema,
+	updatePreferencesSchema,
+} from "../validations/userValidation.js";
 import { AppError } from "../utils/errors.js";
 import type { Request, Response } from "express";
 
@@ -27,20 +32,23 @@ function handleError(res: Response, err: unknown): Response {
 
 async function getUsers(req: Request, res: Response): Promise<void | Response> {
 	try {
-		const parsed = paginationQuerySchema.safeParse(req.query);
+		const parsed = usersQuerySchema.safeParse(req.query);
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
 				message: parsed.error.issues.map((issue) => issue.message),
 			});
 		}
-		const { users, pageCount, totalCount } = await fetchAllUsers(parsed.data);
+		const { page, limit, q } = parsed.data;
+		const { users, pageCount, totalCount } = q
+			? await searchUsers({ page, limit, q })
+			: await fetchAllUsers({ page, limit });
 		res.status(200).json({
 			status: "success",
 			data: users,
 			meta: {
-				page: parsed.data.page,
-				limit: parsed.data.limit,
+				page,
+				limit,
 				totalPages: pageCount,
 				totalItems: totalCount,
 			},

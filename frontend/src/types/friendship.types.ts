@@ -1,20 +1,9 @@
 import type { PublicUser } from "./user.types";
+import type { Pagination } from "./api.types";
 
 export type FriendshipStatus = "PENDING" | "ACCEPTED" | "BLOCKED";
 
 export type FriendUser = Pick<PublicUser, "id" | "username" | "display_name" | "avatar_url">;
-
-export interface Pagination {
-	page: number;
-	limit: number;
-	totalPages: number;
-	totalItems: number;
-}
-
-export interface FriendsQuery {
-	page?: number;
-	limit?: number;
-}
 
 export interface FriendItem {
 	id: string;

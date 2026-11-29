@@ -20,7 +20,6 @@ export const Friends = () => {
 		friends,
 		incomingRequests,
 		outgoingRequests,
-		users,
 		loading,
 		isSaving,
 		error,
@@ -60,11 +59,9 @@ export const Friends = () => {
 						</Button>
 
 						<DiscoverModal
-							users={users}
 							friends={friends}
 							incomingRequests={incomingRequests}
 							outgoingRequests={outgoingRequests}
-							loading={loading}
 							isSaving={isSaving}
 							error={error}
 							clearError={clearError}

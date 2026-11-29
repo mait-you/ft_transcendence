@@ -64,6 +64,36 @@ async function fetchAllUsers({
 	};
 }
 
+async function searchUsers({ page, limit, q }: PaginationQueryInput & { q: string }): Promise<{
+	users: PublicUser[];
+	pageCount: number;
+	totalCount: number;
+}> {
+	const [users, meta] = await prisma.users
+		.paginate({
+			where: {
+				is_active: true,
+				OR: [
+					{ display_name: { contains: q, mode: "insensitive" } },
+					{ username: { contains: q, mode: "insensitive" } },
+				],
+			},
+			orderBy: { created_at: "desc" },
+			select: PUBLIC_USER_SELECT,
+		})
+		.withPages({
+			page,
+			limit,
+			includePageCount: true,
+		});
+
+	return {
+		users,
+		pageCount: meta.pageCount,
+		totalCount: meta.totalCount,
+	};
+}
+
 async function fetchUserById(id: string): Promise<PublicUser> {
 	const user = await prisma.users.findFirst({
 		where: {
@@ -268,6 +298,7 @@ async function removeUserBanner(id: string): Promise<UpdatedBanner> {
 
 export {
 	fetchAllUsers,
+	searchUsers,
 	fetchUserById,
 	fetchMeById,
 	checkUserById,

@@ -3,7 +3,7 @@ import type {
 	CancelFriendRequestResponse,
 	FriendItem,
 	FriendshipStatusResponse,
-	FriendsQuery,
+	PaginationQuery,
 	FriendsResponse,
 	IncomingFriendRequest,
 	IncomingFriendRequestsResponse,
@@ -26,7 +26,7 @@ const defaultMeta: Pagination = {
 	totalItems: 0,
 };
 
-export const fetchFriends = async (query: FriendsQuery = {}): Promise<FriendsResponse> => {
+export const fetchFriends = async (query: PaginationQuery = {}): Promise<FriendsResponse> => {
 	const response = await api.get<PaginatedFriendsResponse<FriendItem>>("/api/friends", {
 		params: query,
 	});
@@ -37,7 +37,7 @@ export const fetchFriends = async (query: FriendsQuery = {}): Promise<FriendsRes
 };
 
 export const fetchIncomingRequests = async (
-	query: FriendsQuery = {},
+	query: PaginationQuery = {},
 ): Promise<IncomingFriendRequestsResponse> => {
 	const response = await api.get<PaginatedFriendsResponse<IncomingFriendRequest>>(
 		"/api/friends/requests/incoming",
@@ -50,7 +50,7 @@ export const fetchIncomingRequests = async (
 };
 
 export const fetchOutgoingRequests = async (
-	query: FriendsQuery = {},
+	query: PaginationQuery = {},
 ): Promise<OutgoingFriendRequestsResponse> => {
 	const response = await api.get<PaginatedFriendsResponse<OutgoingFriendRequest>>(
 		"/api/friends/requests/outgoing",
