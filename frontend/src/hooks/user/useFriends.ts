@@ -20,6 +20,7 @@ import type {
 	OutgoingFriendRequest,
 	Pagination,
 	PublicUser,
+	UsersResponse,
 } from "@/types";
 
 const defaultMeta: Pagination = {
@@ -37,6 +38,7 @@ interface FriendsData {
 	outgoingRequests: OutgoingFriendRequest[];
 	outgoingMeta: Pagination;
 	users: PublicUser[];
+	usersMeta: Pagination;
 }
 
 const getErrorMessage = (err: unknown, fallback: string): string => {
@@ -48,12 +50,25 @@ const getErrorMessage = (err: unknown, fallback: string): string => {
 	return message ?? fallback;
 };
 
+const fetchAllUsers = async (): Promise<UsersResponse> => {
+	const firstPage = await fetchUsers();
+	const { totalPages, limit } = firstPage.meta;
+	const users = [...firstPage.users];
+
+	for (let page = 2; page <= totalPages; page++) {
+		const result = await fetchUsers({ page, limit });
+		users.push(...result.users);
+	}
+
+	return { users, meta: firstPage.meta };
+};
+
 const fetchFriendsData = async (userId?: string): Promise<FriendsData> => {
 	const [friendsData, incomingData, outgoingData, usersData] = await Promise.all([
 		fetchFriends(),
 		fetchIncomingRequests(),
 		fetchOutgoingRequests(),
-		fetchUsers(),
+		fetchAllUsers(),
 	]);
 
 	return {
@@ -63,7 +78,8 @@ const fetchFriendsData = async (userId?: string): Promise<FriendsData> => {
 		incomingMeta: incomingData.meta,
 		outgoingRequests: outgoingData.requests,
 		outgoingMeta: outgoingData.meta,
-		users: usersData.filter((u) => u.id !== userId),
+		users: usersData.users.filter((u) => u.id !== userId),
+		usersMeta: usersData.meta,
 	};
 };
 
@@ -77,6 +93,7 @@ export const useFriends = () => {
 		outgoingRequests: [],
 		outgoingMeta: defaultMeta,
 		users: [],
+		usersMeta: defaultMeta,
 	});
 	const [loading, setLoading] = useState(true);
 	const [isSaving, setIsSaving] = useState(false);

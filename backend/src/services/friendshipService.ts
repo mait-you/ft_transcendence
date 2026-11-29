@@ -1,5 +1,6 @@
 import { prisma } from "../config/prisma.js";
-import type { FriendsQueryInput, FriendRequestInput } from "../validations/friendshipValidation.js";
+import type { FriendRequestInput } from "../validations/friendshipValidation.js";
+import type { PaginationQueryInput } from "../validations/globalValidation.js";
 import { Prisma } from "@prisma/client";
 import { AppError } from "../utils/errors.js";
 
@@ -13,7 +14,10 @@ const friendshipUserSelect = {
 	},
 } as const satisfies Prisma.friendshipsSelect;
 
-async function paginateFriendships(where: Prisma.friendshipsWhereInput, data: FriendsQueryInput) {
+async function paginateFriendships(
+	where: Prisma.friendshipsWhereInput,
+	data: PaginationQueryInput,
+) {
 	const [friendships, meta] = await prisma.friendships
 		.paginate({
 			where,
@@ -33,7 +37,7 @@ async function paginateFriendships(where: Prisma.friendshipsWhereInput, data: Fr
 	};
 }
 
-async function fetchFriends(id: string, data: FriendsQueryInput) {
+async function fetchFriends(id: string, data: PaginationQueryInput) {
 	const { friendships, pageCount, totalCount } = await paginateFriendships(
 		{
 			status: "ACCEPTED",
@@ -54,7 +58,7 @@ async function fetchFriends(id: string, data: FriendsQueryInput) {
 	};
 }
 
-async function fetchFriendRequests(id: string, data: FriendsQueryInput) {
+async function fetchFriendRequests(id: string, data: PaginationQueryInput) {
 	const { friendships, pageCount, totalCount } = await paginateFriendships(
 		{
 			status: "PENDING",
@@ -76,7 +80,7 @@ async function fetchFriendRequests(id: string, data: FriendsQueryInput) {
 	};
 }
 
-async function fetchOutgoingFriendRequests(id: string, data: FriendsQueryInput) {
+async function fetchOutgoingFriendRequests(id: string, data: PaginationQueryInput) {
 	const { friendships, pageCount, totalCount } = await paginateFriendships(
 		{
 			status: "PENDING",

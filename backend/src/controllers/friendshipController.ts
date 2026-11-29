@@ -9,8 +9,8 @@ import {
 	rejectFriendRequest,
 	removeFriendship,
 } from "../services/friendshipService.js";
-import { friendsQuerySchema, friendRequestSchema } from "../validations/friendshipValidation.js";
-import { uuidSchema } from "../validations/globalValidation.js";
+import { friendRequestSchema } from "../validations/friendshipValidation.js";
+import { paginationQuerySchema, uuidSchema } from "../validations/globalValidation.js";
 import { AppError } from "../utils/errors.js";
 
 function handleError(res: Response, err: unknown) {
@@ -25,7 +25,7 @@ function handleError(res: Response, err: unknown) {
 
 async function getFriends(req: Request, res: Response) {
 	try {
-		const parsed = friendsQuerySchema.safeParse(req.query);
+		const parsed = paginationQuerySchema.safeParse(req.query);
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
@@ -50,7 +50,7 @@ async function getFriends(req: Request, res: Response) {
 
 async function getFriendRequests(req: Request, res: Response) {
 	try {
-		const parsed = friendsQuerySchema.safeParse(req.query);
+		const parsed = paginationQuerySchema.safeParse(req.query);
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
@@ -78,7 +78,7 @@ async function getFriendRequests(req: Request, res: Response) {
 
 async function getOutgoingFriendRequests(req: Request, res: Response) {
 	try {
-		const parsed = friendsQuerySchema.safeParse(req.query);
+		const parsed = paginationQuerySchema.safeParse(req.query);
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",

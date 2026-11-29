@@ -9,7 +9,7 @@ import {
 	updateUserBanner,
 	removeUserBanner,
 } from "../services/userService.js";
-import { uuidSchema } from "../validations/globalValidation.js";
+import { paginationQuerySchema, uuidSchema } from "../validations/globalValidation.js";
 import { updateMeSchema, updatePreferencesSchema } from "../validations/userValidation.js";
 import { AppError } from "../utils/errors.js";
 import type { Request, Response } from "express";
@@ -27,8 +27,24 @@ function handleError(res: Response, err: unknown): Response {
 
 async function getUsers(req: Request, res: Response): Promise<void | Response> {
 	try {
-		const users = await fetchAllUsers();
-		res.status(200).json({ status: "success", data: users });
+		const parsed = paginationQuerySchema.safeParse(req.query);
+		if (!parsed.success) {
+			return res.status(400).json({
+				status: "error",
+				message: parsed.error.issues.map((issue) => issue.message),
+			});
+		}
+		const { users, pageCount, totalCount } = await fetchAllUsers(parsed.data);
+		res.status(200).json({
+			status: "success",
+			data: users,
+			meta: {
+				page: parsed.data.page,
+				limit: parsed.data.limit,
+				totalPages: pageCount,
+				totalItems: totalCount,
+			},
+		});
 	} catch (err: unknown) {
 		return handleError(res, err);
 	}
