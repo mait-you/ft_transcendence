@@ -1,6 +1,6 @@
 # PostgreSQL Backups
 
-The `backup_db` service automates PostgreSQL backups using
+The `db_maintenance` service automates PostgreSQL backups using
 `pg_dump`, `pg_restore` and cron.
 
 ## Configuration
@@ -26,7 +26,7 @@ docker compose up -d
 Run from the project root:
 
 ```sh
-docker compose run --rm backup_db sh /scripts/backup.sh
+docker compose run --rm db_maintenance sh /scripts/backup.sh
 ```
 
 ## Verification
@@ -34,7 +34,7 @@ docker compose run --rm backup_db sh /scripts/backup.sh
 Inspect a backup archive by replacing `<filename>` with its name:
 
 ```sh
-docker compose exec backup_db pg_restore --list /backups/<filename>.dump
+docker compose exec db_maintenance pg_restore --list /backups/<filename>.dump
 ```
 
 Each backup is verified before being marked as complete.
@@ -44,7 +44,7 @@ successful backup creation and verification.
 ## Logs
 
 ```sh
-docker compose logs backup_db
+docker compose logs db_maintenance
 ```
 
 ## Storage and Disaster Recovery
