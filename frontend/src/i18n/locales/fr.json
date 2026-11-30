@@ -490,5 +490,53 @@
 		"testimonialAuthor": "Monir F.",
 		"testimonialRole": "Organisateur communautaire",
 		"backToEventra": "Retour à Eventra"
+	},
+	"Dashboard": {
+		"errorActionFailed": "Échec de l'action",
+		"errorPublish": "Échec de la publication de l'événement",
+		"errorSubmit": "Échec de la soumission de l'événement",
+		"subtitle": "Suivez vos événements, traitez les actions en attente et consultez votre programme à venir.",
+		"title": "Aperçu du tableau de bord",
+		"viewMyEvents": "Mes Événements"
+	},
+	"DashboardStats": {
+		"statPending": "En attente de validation",
+		"statPendingDesc": "En attente de l'administrateur",
+		"statPublished": "Publiés",
+		"statPublishedDesc": "En ligne et réservables",
+		"statTicketsSold": "Billets vendus",
+		"statTicketsSoldDesc": "Billets actifs et utilisés",
+		"statTicketsSoldError": "Impossible de charger les billets",
+		"statTotal": "Total des événements",
+		"statTotalDesc": "Tous les événements créés",
+		"statsAria": "Indicateurs clés des événements"
+	},
+	"NeedsAttentionSection": {
+		"actionEdit": "Modifier",
+		"actionPublish": "Publier",
+		"actionPublishing": "Publication...",
+		"actionSubmit": "Soumettre",
+		"actionSubmitting": "Soumission...",
+		"coverAlt": "Image de couverture",
+		"emptyDescription": "Aucun événement en brouillon, approuvé ou refusé n'attend votre action.",
+		"emptyTitle": "Tout est à jour !",
+		"errorLoadFailed": "Échec du chargement de la liste des événements.",
+		"reason": "Motif :",
+		"statusApproved": "Approuvé",
+		"statusDraft": "Brouillon",
+		"statusRejected": "Refusé",
+		"subtitle": "Événements prêts à être publiés, brouillons à soumettre ou refus à corriger.",
+		"title": "Action requise",
+		"viewAll": "Voir tout"
+	},
+	"PublishedEventsSection": {
+		"actionView": "Voir",
+		"coverAlt": "Image de couverture",
+		"emptyDescription": "Aucun événement publié pour le moment.",
+		"errorLoadFailed": "Échec du chargement des événements publiés.",
+		"subtitle": "Vos événements en ligne et la disponibilité des billets.",
+		"title": "Événements publiés",
+		"unlimited": "Illimité",
+		"viewAll": "Voir tout"
 	}
 }
