@@ -459,6 +459,7 @@
 		"reconnecting": "جارٍ إعادة الاتصال…",
 		"generic": "لديك إشعار جديد",
 		"unread": "غير مقروء",
+		"viewAll": "عرض الكل",
 		"actions": {
 			"ticketBooked": "تم تأكيد تذكرتك لفعالية {{event}}",
 			"ticketCancelled": "تم إلغاء تذكرتك لفعالية {{event}}",
@@ -485,5 +486,17 @@
 		"bellLabel_few": "الإشعارات، {{count}} إشعارات غير مقروءة",
 		"bellLabel_many": "الإشعارات، {{count}} إشعارًا غير مقروءًا",
 		"bellLabel_other": "الإشعارات، {{count}} إشعار غير مقروء"
+	},
+	"NotificationsPage": {
+		"title": "الإشعارات",
+		"subtitle": "تحديثات حول تذاكرك وفعالياتك.",
+		"tabAll": "الكل",
+		"tabUnread": "غير المقروءة",
+		"emptyAll": "لا توجد إشعارات حتى الآن",
+		"emptyUnread": "لا شيء غير مقروء، أنت على اطلاع",
+		"emptyUnreadFiltered": "لا توجد إشعارات غير مقروءة في هذه الصفحة",
+		"loadMore": "تحميل المزيد",
+		"errorLoad": "تعذّر تحميل الإشعارات",
+		"actionFailed": "تعذّر تحديث الإشعارات"
 	}
 }

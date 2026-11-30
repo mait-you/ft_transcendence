@@ -11,6 +11,7 @@ import DashboardLayout from "./components/layout/dashboard/DashboardLayout";
 const Home = lazy(() => import("@/pages/Home"));
 const Profile = lazy(() => import("@/pages/user/Profile"));
 const MyTickets = lazy(() => import("@/pages/user/MyTickets"));
+const Notifications = lazy(() => import("@/pages/notifications/NotificationsPage"));
 const BecomeOrganizer = lazy(() => import("@/pages/user/BecomeOrganizer"));
 const Dashboard = lazy(() => import("@/pages/organizer/Dashboard"));
 const AdminDashboard = lazy(() => import("@/pages/admin/AdminDashboard"));
@@ -51,6 +52,14 @@ const App = () => {
 							element={
 								<ProtectedRoute>
 									<MyTickets />
+								</ProtectedRoute>
+							}
+						/>
+						<Route
+							path={ROUTES.NOTIFICATIONS}
+							element={
+								<ProtectedRoute>
+									<Notifications />
 								</ProtectedRoute>
 							}
 						/>

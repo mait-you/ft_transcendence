@@ -1,4 +1,5 @@
 import { Popover } from "@heroui/react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LuBell } from "react-icons/lu";
 
@@ -11,6 +12,7 @@ import { NotificationPanel } from "./NotificationPanel";
 export const NotificationBell = () => {
 	const { t } = useTranslation();
 	const { notifications, unreadCount } = useNotifications();
+	const [isOpen, setIsOpen] = useState(false);
 	const latestUnread = notifications.find((notification) => !notification.is_read);
 	const label =
 		unreadCount > 0
@@ -18,7 +20,7 @@ export const NotificationBell = () => {
 			: t("Notifications.title");
 
 	return (
-		<Popover>
+		<Popover isOpen={isOpen} onOpenChange={setIsOpen}>
 			<Button variant="ghost-soft" isIconOnly aria-label={label} className="relative">
 				<LuBell size={18} aria-hidden />
 				{unreadCount > 0 && (
@@ -35,10 +37,10 @@ export const NotificationBell = () => {
 			</span>
 			<Popover.Content
 				placement="bottom end"
-				className="w-88 max-w-[calc(100vw-1rem)] rounded-lg bg-surface-raised p-0"
+				className="w-72 max-w-[calc(100vw-2rem)] rounded-lg bg-surface-raised p-0 sm:w-88"
 			>
 				<Popover.Dialog aria-label={t("Notifications.title")} className="p-0">
-					<NotificationPanel />
+					<NotificationPanel onNavigate={() => setIsOpen(false)} />
 				</Popover.Dialog>
 			</Popover.Content>
 		</Popover>

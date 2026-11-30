@@ -6,6 +6,8 @@ export interface NotificationContextValue {
 	unreadCount: number;
 	loading: boolean;
 	error: string | null;
+	actionError: string | null;
+	clearActionError: () => void;
 	refresh: () => void;
 	isConnected: boolean;
 	markRead: (id: string) => Promise<void>;

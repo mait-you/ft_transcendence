@@ -455,6 +455,7 @@
 		"reconnecting": "Reconnexion…",
 		"generic": "Vous avez une nouvelle notification",
 		"unread": "Non lue",
+		"viewAll": "Tout voir",
 		"actions": {
 			"ticketBooked": "Votre billet pour {{event}} est confirmé",
 			"ticketCancelled": "Votre billet pour {{event}} a été annulé",
@@ -477,5 +478,17 @@
 		},
 		"bellLabel_one": "Notifications, {{count}} non lue",
 		"bellLabel_other": "Notifications, {{count}} non lues"
+	},
+	"NotificationsPage": {
+		"title": "Notifications",
+		"subtitle": "Mises à jour concernant vos billets et vos événements.",
+		"tabAll": "Toutes",
+		"tabUnread": "Non lues",
+		"emptyAll": "Aucune notification pour le moment",
+		"emptyUnread": "Vous êtes à jour",
+		"emptyUnreadFiltered": "Aucune notification non lue sur cette page",
+		"loadMore": "Charger plus",
+		"errorLoad": "Impossible de charger les notifications",
+		"actionFailed": "Impossible de mettre à jour les notifications"
 	}
 }

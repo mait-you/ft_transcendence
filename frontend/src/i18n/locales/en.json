@@ -455,6 +455,7 @@
 		"reconnecting": "Reconnecting…",
 		"generic": "You have a new notification",
 		"unread": "Unread",
+		"viewAll": "View all",
 		"actions": {
 			"ticketBooked": "Your ticket for {{event}} is confirmed",
 			"ticketCancelled": "Your ticket for {{event}} was cancelled",
@@ -477,5 +478,17 @@
 		},
 		"bellLabel_one": "Notifications, {{count}} unread",
 		"bellLabel_other": "Notifications, {{count}} unread"
+	},
+	"NotificationsPage": {
+		"title": "Notifications",
+		"subtitle": "Updates about your tickets and events.",
+		"tabAll": "All",
+		"tabUnread": "Unread",
+		"emptyAll": "No notifications yet",
+		"emptyUnread": "You're all caught up",
+		"emptyUnreadFiltered": "No unread notifications on this page",
+		"loadMore": "Load more",
+		"errorLoad": "Failed to load notifications",
+		"actionFailed": "Could not update notifications"
 	}
 }

@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import {
 	useCallback,
 	useEffect,
@@ -10,11 +10,8 @@ import {
 } from "react";
 
 import { useAuth } from "@/hooks/auth/useAuth";
-import {
-	fetchNotifications,
-	markAllNotificationsRead,
-	markNotificationRead,
-} from "@/services/notificationsService";
+import { useNotificationList } from "@/hooks/notifications/useNotificationList";
+import { markAllNotificationsRead, markNotificationRead } from "@/services/notificationsService";
 import {
 	connectSocket,
 	disconnectSocket,
@@ -22,13 +19,15 @@ import {
 	subscribeToNotificationEvents,
 	subscribeToSocketState,
 } from "@/services/socket";
-import type { NotificationsPage } from "@/types";
 import { getApiErrorMessage } from "@/utils/apiError";
 import {
 	addNotification,
-	notificationsQueryKey,
+	findNotification,
+	notificationsKeys,
 	setAllNotificationsRead,
 	setNotificationRead,
+	setUnreadCount,
+	type NotificationsData,
 } from "@/utils/notificationCache";
 import { NotificationPayloadSchema } from "@/validations/notificationValidation";
 
@@ -42,27 +41,51 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 	const [actionError, setActionError] = useState<string | null>(null);
 	const hasConnectedRef = useRef(false);
 	const socketState = useSyncExternalStore(subscribeToSocketStore, getSocketState);
+	const list = useNotificationList();
 
-	const {
-		data,
-		error: queryError,
-		isPending,
-		refetch,
-	} = useQuery({
-		queryKey: notificationsQueryKey,
-		queryFn: () => fetchNotifications(),
-		enabled: Boolean(accessToken),
-	});
-
-	const updatePage = useCallback(
-		(updater: (page: NotificationsPage) => NotificationsPage) =>
-			queryClient.setQueryData<NotificationsPage>(notificationsQueryKey, (page) =>
-				page ? updater(page) : page,
-			),
+	const updateCaches = useCallback(
+		(updater: (data: NotificationsData) => NotificationsData) => {
+			queryClient.setQueriesData<NotificationsData>(
+				{ queryKey: notificationsKeys.all },
+				(data) => (data ? updater(data) : data),
+			);
+		},
 		[queryClient],
 	);
 
-	const refresh = useCallback(() => void refetch(), [refetch]);
+	const snapshotCaches = useCallback(
+		() => queryClient.getQueriesData<NotificationsData>({ queryKey: notificationsKeys.all }),
+		[queryClient],
+	);
+
+	const restoreCaches = useCallback(
+		(snapshot: ReturnType<typeof snapshotCaches>) => {
+			snapshot.forEach(([key, data]) => queryClient.setQueryData(key, data));
+		},
+		[queryClient],
+	);
+
+	const findCachedNotification = useCallback(
+		(id: string) => {
+			const caches = queryClient.getQueriesData<NotificationsData>({
+				queryKey: notificationsKeys.all,
+			});
+			for (const [, data] of caches) {
+				const notification = findNotification(data, id);
+				if (notification) {
+					return notification;
+				}
+			}
+			return undefined;
+		},
+		[queryClient],
+	);
+
+	const refresh = useCallback(() => {
+		void queryClient.invalidateQueries({ queryKey: notificationsKeys.all });
+	}, [queryClient]);
+
+	const clearActionError = useCallback(() => setActionError(null), []);
 
 	useEffect(() => {
 		if (!accessToken) {
@@ -73,35 +96,35 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 			"notification:new": (notification) => {
 				const parsedPayload = NotificationPayloadSchema.safeParse(notification.payload);
 				if (!parsedPayload.success) {
-					void queryClient.invalidateQueries({ queryKey: notificationsQueryKey });
+					refresh();
 					return;
 				}
-				if (!queryClient.getQueryData<NotificationsPage>(notificationsQueryKey)) {
-					void queryClient.invalidateQueries({ queryKey: notificationsQueryKey });
+				if (snapshotCaches().length === 0) {
+					refresh();
 					return;
 				}
-				updatePage((page) =>
-					addNotification(page, { ...notification, payload: parsedPayload.data }),
+				updateCaches((data) =>
+					addNotification(data, { ...notification, payload: parsedPayload.data }),
 				);
 			},
 			"notification:sync": ({ unreadCount }) =>
-				updatePage((page) => ({ ...page, unreadCount })),
+				updateCaches((data) => setUnreadCount(data, unreadCount)),
 			"notification:read": ({ id, read_at }) =>
-				updatePage((page) => setNotificationRead(page, id, read_at)),
+				updateCaches((data) => setNotificationRead(data, id, read_at)),
 			"notification:read-all": () =>
-				updatePage((page) => setAllNotificationsRead(page, new Date().toISOString())),
+				updateCaches((data) => setAllNotificationsRead(data, new Date().toISOString())),
 		});
 		return () => {
 			unsubscribe();
 			disconnectSocket();
 		};
-	}, [accessToken, queryClient, updateAccessToken, updatePage]);
+	}, [accessToken, updateAccessToken, updateCaches, snapshotCaches, refresh]);
 
 	useEffect(() => {
 		if (accessToken) {
 			return;
 		}
-		queryClient.removeQueries({ queryKey: notificationsQueryKey });
+		queryClient.removeQueries({ queryKey: notificationsKeys.all });
 		// eslint-disable-next-line react-hooks/set-state-in-effect
 		setActionError(null);
 		hasConnectedRef.current = false;
@@ -115,56 +138,58 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 			hasConnectedRef.current = true;
 			return;
 		}
-		void refetch();
-	}, [socketState, refetch]);
+		refresh();
+	}, [socketState, refresh]);
 
 	const markRead = useCallback(
 		async (id: string) => {
-			const previous = queryClient.getQueryData<NotificationsPage>(notificationsQueryKey);
-			const notification = previous?.notifications.find((item) => item.id === id);
-			if (!previous || !notification || notification.is_read) {
+			const notification = findCachedNotification(id);
+			if (!notification || notification.is_read) {
 				return;
 			}
 			setActionError(null);
-			updatePage((page) => setNotificationRead(page, id, new Date().toISOString()));
+			const snapshot = snapshotCaches();
+			updateCaches((data) => setNotificationRead(data, id, new Date().toISOString()));
 			try {
 				const result = await markNotificationRead(id);
-				updatePage((page) => setNotificationRead(page, id, result.read_at));
+				updateCaches((data) => setNotificationRead(data, id, result.read_at));
 			} catch (error) {
-				queryClient.setQueryData(notificationsQueryKey, previous);
+				restoreCaches(snapshot);
 				setActionError(getApiErrorMessage(error, "Failed to mark notification as read"));
 			}
 		},
-		[queryClient, updatePage],
+		[findCachedNotification, snapshotCaches, updateCaches, restoreCaches],
 	);
 
 	const markAllRead = useCallback(async () => {
-		const previous = queryClient.getQueryData<NotificationsPage>(notificationsQueryKey);
-		if (!previous) {
+		const snapshot = snapshotCaches();
+		if (snapshot.length === 0) {
 			return;
 		}
 		setActionError(null);
-		updatePage((page) => setAllNotificationsRead(page, new Date().toISOString()));
+		updateCaches((data) => setAllNotificationsRead(data, new Date().toISOString()));
 		try {
 			await markAllNotificationsRead();
 		} catch (error) {
-			queryClient.setQueryData(notificationsQueryKey, previous);
+			restoreCaches(snapshot);
 			setActionError(getApiErrorMessage(error, "Failed to mark notifications as read"));
 		}
-	}, [queryClient, updatePage]);
+	}, [snapshotCaches, updateCaches, restoreCaches]);
 
-	const notifications = accessToken ? data?.notifications : undefined;
-	const unreadCount = accessToken ? (data?.unreadCount ?? 0) : 0;
-	const error = queryError
-		? getApiErrorMessage(queryError, "Failed to load notifications")
+	const notifications = accessToken ? list.notifications : undefined;
+	const unreadCount = accessToken ? list.unreadCount : 0;
+	const error = list.error
+		? getApiErrorMessage(list.error, "Failed to load notifications")
 		: actionError;
 
 	const value = useMemo(
 		() => ({
 			notifications: notifications ?? [],
 			unreadCount,
-			loading: Boolean(accessToken) && isPending,
+			loading: list.loading,
 			error,
+			actionError,
+			clearActionError,
 			refresh,
 			isConnected: Boolean(accessToken) && socketState === "connected",
 			markRead,
@@ -173,14 +198,17 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 		[
 			notifications,
 			unreadCount,
-			accessToken,
-			isPending,
+			list.loading,
 			error,
+			actionError,
+			clearActionError,
 			refresh,
+			accessToken,
 			socketState,
 			markRead,
 			markAllRead,
 		],
 	);
+
 	return <NotificationContext.Provider value={value}>{children}</NotificationContext.Provider>;
 };

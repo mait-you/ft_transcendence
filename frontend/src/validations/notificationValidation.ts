@@ -1,16 +1,6 @@
 import z from "zod";
 import { uuidSchema } from "./globalValidation.js";
 
-export const NotificationQuerySchema = z.object({
-	page: z.coerce.number().int().min(1).default(1),
-	limit: z.coerce.number().int().min(1).max(100).default(20),
-	unreadOnly: z
-		.enum(["true", "false"])
-		.transform((value) => value === "true")
-		.optional(),
-	since: z.iso.datetime().optional(),
-});
-
 export const NotificationPayloadSchema = z.discriminatedUnion("action", [
 	z.object({
 		action: z.literal("ticket_booked"),

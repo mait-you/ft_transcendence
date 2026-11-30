@@ -1,11 +1,7 @@
 import { z } from "zod";
 
-import {
-	NotificationPayloadSchema,
-	NotificationQuerySchema,
-} from "@/validations/notificationValidation";
+import { NotificationPayloadSchema } from "@/validations/notificationValidation";
 
-export type NotificationQuery = z.infer<typeof NotificationQuerySchema>;
 export type NotificationPayload = z.infer<typeof NotificationPayloadSchema>;
 export type NotificationAction = NotificationPayload["action"];
 

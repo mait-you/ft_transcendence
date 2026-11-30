@@ -1,11 +1,20 @@
 import { useTranslation } from "react-i18next";
+import { LuArrowRight } from "react-icons/lu";
+import { Link } from "react-router-dom";
 
 import { Alert, Button, Chip, ResultsState } from "@/components/ui";
+import { ROUTES } from "@/constants";
 import { useNotifications } from "@/hooks";
 
 import { NotificationItem } from "./NotificationItem";
 
-export const NotificationPanel = () => {
+const PANEL_LIMIT = 8;
+
+interface NotificationPanelProps {
+	onNavigate?: () => void;
+}
+
+export const NotificationPanel = ({ onNavigate }: NotificationPanelProps) => {
 	const { t } = useTranslation();
 	const {
 		notifications,
@@ -17,7 +26,8 @@ export const NotificationPanel = () => {
 		markRead,
 		markAllRead,
 	} = useNotifications();
-	const isEmpty = notifications.length === 0;
+	const visibleNotifications = notifications.slice(0, PANEL_LIMIT);
+	const isEmpty = visibleNotifications.length === 0;
 
 	return (
 		<div className="w-full">
@@ -34,7 +44,7 @@ export const NotificationPanel = () => {
 				</Button>
 			</div>
 
-			<div className="max-h-96 overflow-y-auto p-2">
+			<div className="max-h-72 overflow-y-auto p-2 sm:max-h-96">
 				{error && !isEmpty && <Alert variant="danger" title={error} className="mb-2" />}
 				<ResultsState
 					loading={loading}
@@ -47,7 +57,7 @@ export const NotificationPanel = () => {
 					onRetry={refresh}
 				>
 					<ul className="grid gap-1">
-						{notifications.map((notification) => (
+						{visibleNotifications.map((notification) => (
 							<NotificationItem
 								key={notification.id}
 								notification={notification}
@@ -66,6 +76,15 @@ export const NotificationPanel = () => {
 					{t("Notifications.reconnecting")}
 				</p>
 			)}
+
+			<Link
+				to={ROUTES.NOTIFICATIONS}
+				onClick={onNavigate}
+				className="flex items-center justify-center gap-1.5 border-t border-default px-4 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-surface-hovered"
+			>
+				{t("Notifications.viewAll")}
+				<LuArrowRight size={14} aria-hidden className="rtl:rotate-180" />
+			</Link>
 		</div>
 	);
 };
