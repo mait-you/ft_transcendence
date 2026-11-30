@@ -1,8 +1,8 @@
-import { isAxiosError } from "axios";
 import { useState } from "react";
 
 import { useAuth } from "@/hooks/auth/useAuth";
 import i18n from "@/i18n";
+import { getApiErrorMessage } from "@/utils/apiError";
 import {
 	removeMyAvatar,
 	removeMyBanner,
@@ -11,7 +11,7 @@ import {
 	updateMyPreferences,
 	updateMyProfile,
 } from "@/services/userService";
-import type { ApiErrorResponse, PreferencesInput, UpdatedUserFields } from "@/types";
+import type { PreferencesInput, UpdatedUserFields } from "@/types";
 import type { ProfileInput } from "@/validations/userValidation";
 
 export const useProfile = () => {
@@ -30,12 +30,7 @@ export const useProfile = () => {
 			updateUser(updatedUser);
 			return true;
 		} catch (err) {
-			const apiMessage = isAxiosError<ApiErrorResponse>(err)
-				? err.response?.data?.message
-				: undefined;
-
-			const message = Array.isArray(apiMessage) ? apiMessage[0] : apiMessage;
-			setError(message ?? i18n.t("Profile.errorMessage"));
+			setError(getApiErrorMessage(err, i18n.t("Profile.errorMessage")));
 			return false;
 		} finally {
 			setIsSaving(false);
