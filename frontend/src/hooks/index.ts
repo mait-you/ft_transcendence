@@ -1,5 +1,6 @@
 export * from "./events/useEvents";
 export * from "./events/useEventDetails";
+export * from "./events/useOrganizerEvents";
 export * from "./events/useEventFilters";
 export * from "./events/useEventPage";
 export * from "./categories/useCategories";
@@ -15,3 +16,4 @@ export * from "./friends/useIncomingRequests";
 export * from "./friends/useOutgoingRequests";
 export * from "./friends/useFriendActions";
 export * from "./friends/useDiscoverUsers";
+export * from "./tickets/useOrganizerTickets";

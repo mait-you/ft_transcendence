@@ -11,7 +11,7 @@ async function main() {
 	}
 	const hashedPassword = await bcrypt.hash(password, 10);
 
-	const users = [
+	const users: Prisma.usersCreateInput[] = [
 		{
 			email: "admin@email.com",
 			hashed_password: hashedPassword,
@@ -144,7 +144,7 @@ async function main() {
 	}
 	console.log(`Seeded ${users.length} users`);
 
-	const categories = [
+	const categories: Prisma.categoriesCreateInput[] = [
 		{
 			categorie_name: "Tech & Coding",
 			categorie_desc: "Workshops, hackathons, and software engineering meetups.",
@@ -200,7 +200,7 @@ async function main() {
 		return category.id;
 	};
 
-	const events = [
+	const events: Prisma.eventsUncheckedCreateInput[] = [
 		{
 			title: "1337 Hackathon",
 			event_desc:
@@ -507,7 +507,10 @@ async function main() {
 		},
 	];
 	for (const event of events) {
-		const existing = await prisma.events.findFirst({ where: { title: event.title } });
+		const existing = await prisma.events.findFirst({
+			where: { title: event.title, organizer_id: event.organizer_id },
+			select: { id: true },
+		});
 		if (!existing) {
 			await prisma.events.create({ data: event });
 		} else {

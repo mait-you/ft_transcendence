@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { formatDate } from "@/utils/formatDate";
 import { useLanguage } from "@/hooks/language/useLanguage";
 import type { OrganizerEvent, EventStatus } from "@/types";
-import { statusMap } from "./constants";
+import { statusMap } from "@/components/layout/dashboard/constants";
 import { EventActionButtons } from "./EventActionButtons";
 import { DataCard } from "./DataCard";
 
