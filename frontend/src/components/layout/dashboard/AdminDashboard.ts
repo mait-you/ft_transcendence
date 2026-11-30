@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import { LuLayoutDashboard, LuActivity } from "react-icons/lu";
+import { LuLayoutDashboard, LuUsers, LuActivity } from "react-icons/lu";
 
 import { ROUTES } from "@/constants";
 import type { NavItem } from "./DashboardLayout";
@@ -9,6 +9,11 @@ export const getAdminLinks = (t: (key: string) => string): NavItem[] => [
 		to: ROUTES.ADMIN_DASHBOARD,
 		label: t("Sidebar.overview"),
 		icon: createElement(LuLayoutDashboard, { className: "size-4" }),
+	},
+	{
+		to: ROUTES.ADMIN_USERS,
+		label: t("Sidebar.users"),
+		icon: createElement(LuUsers, { className: "size-4" }),
 	},
 	{
 		to: ROUTES.SYSTEM_STATUS,

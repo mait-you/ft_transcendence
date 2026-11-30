@@ -313,7 +313,13 @@
 		"organizerMenu": "Organizer menu",
 		"overview": "Overview",
 		"systemStatus": "System Status",
+		"users": "Users",
 		"workspace": "Workspace"
+	},
+	"AdminUsers": {
+		"headerBadge": "Platform management",
+		"headerTitle": "Users",
+		"headerSubtitle": "Manage roles, access, and account health across Eventra."
 	},
 	"SystemStatus": {
 		"card": {
