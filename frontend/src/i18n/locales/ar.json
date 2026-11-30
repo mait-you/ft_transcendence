@@ -323,7 +323,22 @@
 	"AdminUsers": {
 		"headerBadge": "إدارة المنصة",
 		"headerTitle": "المستخدمون",
-		"headerSubtitle": "إدارة الأدوار والصلاحيات وصحة الحسابات عبر Eventra."
+		"headerSubtitle": "إدارة الأدوار والصلاحيات وصحة الحسابات عبر Eventra.",
+		"filters": {
+			"searchPlaceholder": "البحث عن المستخدمين بالاسم أو البريد الإلكتروني",
+			"searchAria": "البحث عن المستخدمين",
+			"roleLabel": "الدور",
+			"roleAria": "تصفية حسب الدور",
+			"allRoles": "جميع الأدوار",
+			"roleUser": "مستخدم",
+			"roleOrganizer": "منظم",
+			"roleAdmin": "مشرف",
+			"statusLabel": "الحالة",
+			"statusAria": "تصفية حسب الحالة",
+			"allStatuses": "جميع الحالات",
+			"statusActive": "نشط",
+			"statusInactive": "غير نشط"
+		}
 	},
 	"SystemStatus": {
 		"card": {

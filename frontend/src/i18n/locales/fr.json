@@ -319,7 +319,22 @@
 	"AdminUsers": {
 		"headerBadge": "Gestion de la plateforme",
 		"headerTitle": "Utilisateurs",
-		"headerSubtitle": "Gérer les rôles, les accès et la santé des comptes sur Eventra."
+		"headerSubtitle": "Gérer les rôles, les accès et la santé des comptes sur Eventra.",
+		"filters": {
+			"searchPlaceholder": "Rechercher par nom ou email",
+			"searchAria": "Rechercher des utilisateurs",
+			"roleLabel": "Rôle",
+			"roleAria": "Filtrer par rôle",
+			"allRoles": "Tous les rôles",
+			"roleUser": "Utilisateur",
+			"roleOrganizer": "Organisateur",
+			"roleAdmin": "Administrateur",
+			"statusLabel": "Statut",
+			"statusAria": "Filtrer par statut",
+			"allStatuses": "Tous les statuts",
+			"statusActive": "Actif",
+			"statusInactive": "Inactif"
+		}
 	},
 	"SystemStatus": {
 		"card": {

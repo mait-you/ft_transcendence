@@ -319,7 +319,22 @@
 	"AdminUsers": {
 		"headerBadge": "Platform management",
 		"headerTitle": "Users",
-		"headerSubtitle": "Manage roles, access, and account health across Eventra."
+		"headerSubtitle": "Manage roles, access, and account health across Eventra.",
+		"filters": {
+			"searchPlaceholder": "Search users by name or email",
+			"searchAria": "Search users",
+			"roleLabel": "Role",
+			"roleAria": "Filter by role",
+			"allRoles": "All roles",
+			"roleUser": "User",
+			"roleOrganizer": "Organizer",
+			"roleAdmin": "Admin",
+			"statusLabel": "Status",
+			"statusAria": "Filter by status",
+			"allStatuses": "All statuses",
+			"statusActive": "Active",
+			"statusInactive": "Inactive"
+		}
 	},
 	"SystemStatus": {
 		"card": {
