@@ -66,6 +66,31 @@
 		"price": "Prix",
 		"uncategorized": "Non catégorisé"
 	},
+	"EventFilters": {
+		"allCategories": "Toutes les catégories",
+		"anyDate": "Toutes les dates",
+		"anyPrice": "Tous les prix",
+		"category": "Catégorie",
+		"clearAll": "Tout effacer",
+		"customRange": "Période personnalisée",
+		"date": "Date",
+		"free": "Gratuit",
+		"from": "Du",
+		"location": "Lieu",
+		"maxPrice": "Prix max",
+		"minPrice": "Prix min",
+		"paid": "Payant",
+		"price": "Prix",
+		"priceRange": "Fourchette de prix",
+		"sort": "Trier par",
+		"sortCreatedAtDesc": "Plus récents",
+		"sortDateAsc": "Date : bientôt",
+		"sortDateDesc": "Date : plus tard",
+		"sortPriceAsc": "Prix : croissant",
+		"sortPriceDesc": "Prix : décroissant",
+		"to": "Au",
+		"upcoming": "À venir"
+	},
 	"EventSearchModal": {
 		"closeSearch": "Fermer la recherche",
 		"eventsEmpty": "Aucun événement disponible.",
@@ -105,11 +130,13 @@
 	},
 	"Home": {
 		"badge": "Accueil",
-		"categoriesEmpty": "Aucune catégorie disponible.",
-		"categoriesError": "Échec du chargement des catégories.",
 		"description": "Recherchez ce dont vous avez besoin ou commencez à explorer la plateforme.",
 		"eventsEmpty": "Aucun événement disponible.",
 		"eventsError": "Échec du chargement des événements.",
+		"search": "Rechercher",
+		"searchPlaceholder": "Rechercher des événements...",
+		"showingEvents_one": "{{count}} événement affiché",
+		"showingEvents_other": "{{count}} événements affichés",
 		"welcomeBack": "Bon retour"
 	},
 	"LanguageSwitcher": {

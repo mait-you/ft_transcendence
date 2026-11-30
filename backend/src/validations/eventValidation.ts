@@ -1,4 +1,51 @@
 import { z } from "zod";
+import { uuidSchema } from "./globalValidation.js";
+
+const EVENT_SORTS = [
+	"start_date:asc",
+	"start_date:desc",
+	"price:asc",
+	"price:desc",
+	"created_at:desc",
+] as const;
+export type EventSort = (typeof EVENT_SORTS)[number];
+
+export const eventQuerySchema = z
+	.object({
+		q: z.string().trim().max(255).optional(),
+		categoryId: uuidSchema.optional(),
+		location: z.string().trim().max(255).optional(),
+		isFree: z
+			.enum(["true", "false"])
+			.transform((value) => value === "true")
+			.optional(),
+		minPrice: z.coerce.number().min(0).optional(),
+		maxPrice: z.coerce.number().min(0).optional(),
+		from: z.iso.datetime("Invalid date format").optional(),
+		to: z.iso.datetime("Invalid date format").optional(),
+		upcoming: z
+			.enum(["true", "false"])
+			.transform((value) => value === "true")
+			.optional(),
+		sort: z.enum(EVENT_SORTS).default("start_date:asc"),
+		page: z.coerce.number().int().min(1).max(1000).default(1),
+		limit: z.coerce.number().int().min(1).max(50).default(12),
+	})
+	.refine(
+		(data) =>
+			data.isFree ||
+			data.minPrice === undefined ||
+			data.maxPrice === undefined ||
+			data.minPrice <= data.maxPrice,
+		{ message: "minPrice cannot be greater than maxPrice" },
+	)
+	.refine(
+		(data) =>
+			data.from === undefined ||
+			data.to === undefined ||
+			new Date(data.from) <= new Date(data.to),
+		{ message: "[from] cannot be after [to]" },
+	);
 
 const baseEventSchema = z.object({
 	title: z
