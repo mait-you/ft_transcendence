@@ -12,6 +12,8 @@ import {
 	publishEvent,
 	unpublishEvent,
 } from "../controllers/eventController.js";
+import { uploadImage } from "../middleware/uploadMiddleware.js";
+import { uploadCover } from "../controllers/eventController.js";
 
 const router = express.Router();
 
@@ -34,6 +36,14 @@ router.patch(
 	authenticateUser,
 	authorizeRoles("ORGANIZER", "ADMIN"),
 	unpublishEvent,
+);
+
+router.post(
+	"/upload-cover",
+	authenticateUser,
+	authorizeRoles("ORGANIZER", "ADMIN"),
+	uploadImage,
+	uploadCover,
 );
 
 export default router;

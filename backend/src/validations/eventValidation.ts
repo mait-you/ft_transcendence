@@ -61,7 +61,15 @@ const baseEventSchema = z.object({
 		.optional()
 		.nullable(),
 
-	coverImage: z.url("Invalid image url").optional().nullable(),
+	coverImage: z
+		.string()
+		.trim()
+		.refine((val) => !val || val.startsWith("/api/uploads/") || /^https?:\/\//.test(val), {
+			message: "Invalid image URL or upload path",
+		})
+		.optional()
+		.nullable()
+		.or(z.literal("")),
 
 	startDate: z.iso.datetime("Invalid date format").refine((date) => new Date(date) > new Date(), {
 		message: "Event start date must be in the future",

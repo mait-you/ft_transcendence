@@ -1,4 +1,4 @@
-import { Tabs, Pagination, Alert } from "@/components/ui";
+import { Tabs, Pagination, Alert, Button } from "@/components/ui";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -14,8 +14,12 @@ import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { DataToolbar, type SortOption } from "@/components/layout/dashboard/DataToolbar";
 import { DeleteModal } from "@/components/layout/dashboard/DeleteModal";
 import { DataTable, type ResultTypes } from "@/components/layout/dashboard/DataTable";
+import { ROUTES } from "@/constants";
+import { LuPlus } from "react-icons/lu";
+import { useNavigate } from "react-router-dom";
 
 export const MyEvents = () => {
+	const navigate = useNavigate();
 	const { t } = useTranslation();
 	const limit = 10;
 	const [searchQuery, setSearchQuery] = useState("");
@@ -163,7 +167,21 @@ export const MyEvents = () => {
 
 	return (
 		<>
-			<PageHeader />
+			<PageHeader
+				badge={t("MyEvents.workspaceBadge")}
+				title={t("MyEvents.title")}
+				subtitle={t("MyEvents.subtitle")}
+				action={
+					<Button
+						variant="primary"
+						size="md"
+						onClick={() => navigate(ROUTES.DASHBOARD_CREATE_EVENT)}
+					>
+						<LuPlus className="size-4" aria-hidden="true" />
+						{t("MyEvents.createButton")}
+					</Button>
+				}
+			/>
 
 			<DataToolbar
 				searchQuery={searchQuery}

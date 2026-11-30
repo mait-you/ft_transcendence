@@ -176,6 +176,10 @@
 		"welcomeBack": "مرحباً بعودتك"
 	},
 	"MyEvents": {
+		"workspaceBadge": "مساحة المنظم",
+		"title": "فعالياتي",
+		"subtitle": "أنشئ وراجع وأدر كل مرحلة من مراحل فعالياتك.",
+		"createButton": "إنشاء فعالية",
 		"errorActionFailed": "فشلت العملية",
 		"errorDelete": "فشل حذف الفعالية",
 		"errorPublish": "فشل نشر الفعالية",
@@ -377,12 +381,6 @@
 	"UseEvents": {
 		"error": "فشل تحميل الفعاليات."
 	},
-	"PageHeader": {
-		"workspaceBadge": "مساحة المنظم",
-		"title": "فعالياتي",
-		"subtitle": "أنشئ وراجع وأدر كل مرحلة من مراحل فعالياتك.",
-		"createButton": "إنشاء فعالية"
-	},
 	"DataToolbar": {
 		"searchAria": "البحث في الفعاليات",
 		"searchPlaceholder": "البحث في الفعاليات بالاسم",
@@ -452,5 +450,12 @@
 		"testimonialAuthor": "منير ف.",
 		"testimonialRole": "منظم مجتمعي",
 		"backToEventra": "العودة إلى إيفنترا"
+	},
+	"CreateEvent": {
+		"badge": "إنشاء فعالية",
+		"workspaceBadge": "إنشاء فعالية",
+		"title": "إنشاء فعالية جديدة",
+		"subtitle": "املأ التفاصيل أدناه لتنظيم ونشر فعاليتك.",
+		"backToEvents": "العودة إلى الفعاليات"
 	}
 }
