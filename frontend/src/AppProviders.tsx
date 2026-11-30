@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
-import { Toast } from "@heroui/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 import { BrowserRouter } from "react-router-dom";
 import { useMediaQuery } from "usehooks-ts";
 
 import { AuthProvider } from "@/contexts/AuthProvider";
+import { NotificationToastRegion } from "@/components/notifications";
 import { LanguageProvider } from "@/contexts/LanguageProvider";
 import { NotificationProvider } from "@/contexts/NotificationProvider";
 import { ThemeProvider } from "@/contexts/ThemeProvider";
@@ -26,7 +26,7 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
 					<NotificationProvider>
 						<LanguageProvider>
 							<ThemeProvider>
-								<Toast.Provider placement="bottom end" />
+								<NotificationToastRegion />
 								<OverlayScrollbarsComponent
 									className="h-dvh"
 									options={{
