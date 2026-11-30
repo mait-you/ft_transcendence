@@ -1,7 +1,9 @@
-import { Tabs, Pagination, Alert } from "@/components/ui";
+import { Tabs, Pagination, Alert, Button } from "@/components/ui";
+import { ROUTES } from "@/constants";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router-dom";
+import { LuPlus } from "react-icons/lu";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useOrganizerEvents } from "@/hooks/events/useOrganizerEvents";
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { DataToolbar, type SortOption } from "@/components/layout/dashboard/events/DataToolbar";
@@ -19,11 +21,9 @@ const VALID_STATUS_TABS = new Set([
 	"completed",
 ]);
 
-const isSortOption = (value: string | null): value is SortOption =>
-	value === "newest" || value === "date";
-
 export const MyEvents = () => {
 	const { t } = useTranslation();
+	const navigate = useNavigate();
 	const [searchParams] = useSearchParams();
 	const limit = 10;
 	const [searchQuery, setSearchQuery] = useState("");
@@ -46,10 +46,7 @@ export const MyEvents = () => {
 		return statusParam && VALID_STATUS_TABS.has(statusParam) ? statusParam : "all";
 	});
 	const [currentPage, setCurrentPage] = useState(1);
-	const [sortBy, setSortBy] = useState<SortOption>(() => {
-		const sortParam = searchParams.get("sort");
-		return isSortOption(sortParam) ? sortParam : "newest";
-	});
+	const [sortBy, setSortBy] = useState<SortOption>("newest");
 
 	const filteredEvents = events.filter((event) => {
 		const matchTab = activeTab === "all" || event.event_status === activeTab;
@@ -82,7 +79,16 @@ export const MyEvents = () => {
 
 	return (
 		<>
-			<PageHeader />
+			<PageHeader title={t("PageHeader.title")} subtitle={t("PageHeader.subtitle")}>
+				<Button
+					variant="primary"
+					size="md"
+					onClick={() => navigate(ROUTES.DASHBOARD_CREATE_EVENT)}
+				>
+					<LuPlus className="size-4" aria-hidden="true" />
+					{t("PageHeader.createButton")}
+				</Button>
+			</PageHeader>
 
 			<DataToolbar
 				searchQuery={searchQuery}

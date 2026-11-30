@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { LuPlus } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
 
 import { Alert, Button } from "@/components/ui";
@@ -24,19 +25,23 @@ export const Dashboard = () => {
 
 	return (
 		<div className="flex flex-col gap-4">
-			<PageHeader
-				title={t("Dashboard.title")}
-				subtitle={t("Dashboard.subtitle")}
-				secondaryAction={
-					<Button
-						variant="secondary"
-						size="md"
-						onClick={() => navigate(ROUTES.DASHBOARD_MY_EVENTS)}
-					>
-						{t("Dashboard.viewMyEvents")}
-					</Button>
-				}
-			/>
+			<PageHeader title={t("Dashboard.title")} subtitle={t("Dashboard.subtitle")}>
+				<Button
+					variant="secondary"
+					size="md"
+					onClick={() => navigate(ROUTES.DASHBOARD_MY_EVENTS)}
+				>
+					{t("Dashboard.viewMyEvents")}
+				</Button>
+				<Button
+					variant="primary"
+					size="md"
+					onClick={() => navigate(ROUTES.DASHBOARD_CREATE_EVENT)}
+				>
+					<LuPlus className="size-4" aria-hidden="true" />
+					{t("PageHeader.createButton")}
+				</Button>
+			</PageHeader>
 
 			{actionError && (
 				<Alert
