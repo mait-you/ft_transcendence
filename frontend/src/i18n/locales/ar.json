@@ -46,6 +46,17 @@
 		"successTitle": "تم إرسال الطلب!",
 		"title": "كن منظم فعاليات"
 	},
+	"DiscoverModal": {
+		"accept": "قبول",
+		"addFriend": "إضافة صديق",
+		"cancel": "إلغاء",
+		"emptyDiscover": "لا يوجد مستخدمون متاحون.",
+		"emptyNoSearchResults": "لا يوجد مستخدمون يطابقون بحثك.",
+		"errorTitle": "حدث خطأ ما",
+		"reject": "رفض",
+		"searchPlaceholder": "ابحث عن المستخدمين...",
+		"unfriend": "إلغاء الصداقة"
+	},
 	"EventCard": {
 		"free": "مجاني",
 		"locationNotProvided": "الموقع غير محدد",
@@ -125,6 +136,18 @@
 		"currencyAmount": "{{amount}} د.م.",
 		"free": "مجاني"
 	},
+	"Friends": {
+		"description": "أدر أصدقاءك وطلباتك وتواصل مع مستخدمين آخرين.",
+		"errorTitle": "حدث خطأ ما",
+		"tabsFriends": "الأصدقاء",
+		"tabsIncoming": "الطلبات",
+		"tabsOutgoing": "المرسلة",
+		"title": "الأصدقاء"
+	},
+	"FriendsListTab": {
+		"emptyFriends": "ليس لديك أي أصدقاء بعد.",
+		"unfriend": "إلغاء الصداقة"
+	},
 	"GuestRoute": {
 		"loading": "جاري التحميل..."
 	},
@@ -142,6 +165,11 @@
 		"showingEvents_two": "عرض فعاليتين",
 		"showingEvents_zero": "لا توجد فعاليات",
 		"welcomeBack": "مرحباً بعودتك"
+	},
+	"IncomingRequestsTab": {
+		"accept": "قبول",
+		"emptyIncoming": "لا توجد طلبات صداقة واردة.",
+		"reject": "رفض"
 	},
 	"LanguageSwitcher": {
 		"language": "اللغة"
@@ -222,6 +250,10 @@
 	"OAuthCallback": {
 		"completingGoogle": "جاري إكمال تسجيل الدخول بواسطة Google..."
 	},
+	"OutgoingRequestsTab": {
+		"cancel": "إلغاء",
+		"emptyOutgoing": "لا توجد طلبات صداقة مرسلة."
+	},
 	"Pagination": {
 		"next": "التالي",
 		"previous": "السابق"
@@ -231,39 +263,49 @@
 		"title": "سياسة الخصوصية"
 	},
 	"Profile": {
-		"about": "حول",
-		"accountInfo": "معلومات الحساب",
-		"bio": "نبذة",
 		"bioMax": "يجب ألا تتجاوز النبذة {{max}} حرفًا",
+		"displayNameMax": "يجب ألا يتجاوز الاسم المعروض {{max}} حرفًا",
+		"displayNameRequired": "لا يمكن أن يكون الاسم المعروض فارغاً",
+		"errorMessage": "تعذّر حفظ التغييرات. يرجى المحاولة مرة أخرى.",
+		"errorTitle": "لم يتم تحديث الملف الشخصي",
+		"loadError": "فشل تحميل الملف الشخصي.",
+		"loadErrorTitle": "تعذّر عرض الملف الشخصي",
+		"locationMax": "يجب ألا يتجاوز الموقع {{max}} حرفًا",
+		"notFound": "المستخدم غير موجود."
+	},
+	"ProfileAbout": {
+		"about": "حول",
+		"bio": "نبذة",
+		"displayName": "الاسم المعروض",
+		"location": "الموقع",
+		"noBio": "لا توجد نبذة بعد.",
+		"noDisplayName": "لم يتم تعيين اسم معروض.",
+		"noLocation": "لم تتم إضافة موقع."
+	},
+	"ProfileCommunity": {
+		"accountInfo": "معلومات الحساب",
+		"community": "المجتمع",
+		"email": "البريد الإلكتروني",
+		"events": "الفعاليات",
+		"friends": "الأصدقاء",
+		"memberSince": "عضو منذ",
+		"tickets": "التذاكر"
+	},
+	"ProfileHeader": {
 		"cancelImageEdit": "إلغاء تعديل الصورة",
 		"chooseAvatar": "اختيار الصورة الرمزية",
 		"chooseBanner": "اختيار صورة الغلاف",
-		"community": "المجتمع",
-		"displayName": "الاسم المعروض",
-		"displayNameMax": "يجب ألا يتجاوز الاسم المعروض {{max}} حرفًا",
-		"displayNameRequired": "لا يمكن أن يكون الاسم المعروض فارغاً",
 		"editAvatar": "تعديل الصورة الرمزية",
 		"editBanner": "تعديل صورة الغلاف",
-		"email": "البريد الإلكتروني",
-		"errorMessage": "تعذّر حفظ التغييرات. يرجى المحاولة مرة أخرى.",
-		"errorTitle": "لم يتم تحديث الملف الشخصي",
-		"events": "الفعاليات",
-		"friends": "الأصدقاء",
 		"imageRemoveSuccess": "تمت إزالة الصورة.",
 		"imageUploadSuccess": "تم حفظ الصورة.",
-		"location": "الموقع",
-		"locationMax": "يجب ألا يتجاوز الموقع {{max}} حرفًا",
-		"memberSince": "عضو منذ",
-		"noBio": "لا توجد نبذة بعد.",
-		"noDisplayName": "لم يتم تعيين اسم معروض.",
-		"noLocation": "لم تتم إضافة موقع.",
 		"removeAvatar": "إزالة الصورة الرمزية",
 		"removeBanner": "إزالة صورة الغلاف",
-		"saveImage": "حفظ الصورة",
-		"tickets": "التذاكر"
+		"saveImage": "حفظ الصورة"
 	},
 	"ProfileMenu": {
 		"createEvent": "إنشاء فعالية",
+		"friends": "الأصدقاء",
 		"logout": "تسجيل الخروج",
 		"profile": "الملف الشخصي"
 	},
@@ -450,6 +492,12 @@
 	"UseEvents": {
 		"error": "فشل تحميل الفعاليات."
 	},
+	"PageHeader": {
+		"workspaceBadge": "مساحة المنظم",
+		"title": "فعالياتي",
+		"subtitle": "أنشئ وراجع وأدر كل مرحلة من مراحل فعالياتك.",
+		"createButton": "إنشاء فعالية"
+	},
 	"DataToolbar": {
 		"searchAria": "البحث في الفعاليات",
 		"searchPlaceholder": "البحث في الفعاليات بالاسم",
@@ -526,5 +574,53 @@
 		"title": "إنشاء فعالية جديدة",
 		"subtitle": "املأ التفاصيل أدناه لتنظيم ونشر فعاليتك.",
 		"backToEvents": "العودة إلى الفعاليات"
+	},
+	"Dashboard": {
+		"errorActionFailed": "فشل الإجراء",
+		"errorPublish": "فشل نشر الفعالية",
+		"errorSubmit": "فشل إرسال الفعالية",
+		"subtitle": "تتبع فعالياتك، وأنجز الإجراءات المعلقة، وتحقق من جدولك القادم.",
+		"title": "نظرة عامة على لوحة التحكم",
+		"viewMyEvents": "فعالياتي"
+	},
+	"DashboardStats": {
+		"statPending": "قيد المراجعة",
+		"statPendingDesc": "بانتظار موافقة الإدارة",
+		"statPublished": "منشورة",
+		"statPublishedDesc": "مباشرة ومتاحة للحجز",
+		"statTicketsSold": "التذاكر المباعة",
+		"statTicketsSoldDesc": "التذاكر النشطة والمستخدمة",
+		"statTicketsSoldError": "تعذر تحميل التذاكر",
+		"statTotal": "إجمالي الفعاليات",
+		"statTotalDesc": "جميع الفعاليات المنشأة",
+		"statsAria": "ملخص إحصائيات الفعاليات"
+	},
+	"NeedsAttentionSection": {
+		"actionEdit": "تعديل",
+		"actionPublish": "نشر",
+		"actionPublishing": "جارٍ النشر...",
+		"actionSubmit": "إرسال للمراجعة",
+		"actionSubmitting": "جارٍ الإرسال...",
+		"coverAlt": "صورة الغلاف",
+		"emptyDescription": "لا توجد فعاليات مسودة أو مقبولة أو مرفوضة بانتظار إجرائك.",
+		"emptyTitle": "كل شيء محدّث!",
+		"errorLoadFailed": "فشل تحميل قائمة الفعاليات.",
+		"reason": "السبب:",
+		"statusApproved": "مقبولة",
+		"statusDraft": "مسودة",
+		"statusRejected": "مرفوضة",
+		"subtitle": "فعاليات جاهزة للنشر، أو مسودات للإرسال، أو فعاليات مرفوضة للتعديل.",
+		"title": "تتطلب انتباهاً",
+		"viewAll": "عرض الكل"
+	},
+	"PublishedEventsSection": {
+		"actionView": "عرض",
+		"coverAlt": "صورة الغلاف",
+		"emptyDescription": "لا توجد فعاليات منشورة حتى الآن.",
+		"errorLoadFailed": "فشل تحميل الفعاليات المنشورة.",
+		"subtitle": "فعالياتك المباشرة وتوفر التذاكر المتبقية.",
+		"title": "الفعاليات المنشورة",
+		"unlimited": "غير محدود",
+		"viewAll": "عرض الكل"
 	}
 }

@@ -1,5 +1,7 @@
 export * from "./Home";
 export * from "./user/Profile";
+export * from "./user/PublicProfile";
+export * from "./user/Friends";
 export * from "./user/MyTickets";
 export * from "./user/BecomeOrganizer";
 export * from "./organizer/Dashboard";

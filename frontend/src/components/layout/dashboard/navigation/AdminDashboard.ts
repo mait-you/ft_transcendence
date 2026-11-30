@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { LuLayoutDashboard, LuUsers, LuActivity } from "react-icons/lu";
 
 import { ROUTES } from "@/constants";
-import type { NavItem } from "./DashboardLayout";
+import type { NavItem } from "@/components/layout/dashboard/DashboardLayout";
 
 export const getAdminLinks = (t: (key: string) => string): NavItem[] => [
 	{
