@@ -46,6 +46,17 @@
 		"successTitle": "Application submitted!",
 		"title": "Become an Organizer"
 	},
+	"DiscoverModal": {
+		"accept": "Accept",
+		"addFriend": "Add Friend",
+		"cancel": "Cancel",
+		"emptyDiscover": "No users available.",
+		"emptyNoSearchResults": "No users match your search.",
+		"errorTitle": "Something went wrong",
+		"reject": "Reject",
+		"searchPlaceholder": "Search users...",
+		"unfriend": "Unfriend"
+	},
 	"EventCard": {
 		"free": "Free",
 		"locationNotProvided": "Location not provided",
@@ -125,6 +136,18 @@
 		"currencyAmount": "{{amount}} MAD",
 		"free": "Free"
 	},
+	"Friends": {
+		"description": "Manage your friends, requests, and connect with other users.",
+		"errorTitle": "Something went wrong",
+		"tabsFriends": "Friends",
+		"tabsIncoming": "Requests",
+		"tabsOutgoing": "Sent",
+		"title": "Friends"
+	},
+	"FriendsListTab": {
+		"emptyFriends": "You don't have any friends yet.",
+		"unfriend": "Unfriend"
+	},
 	"GuestRoute": {
 		"loading": "Loading..."
 	},
@@ -138,6 +161,11 @@
 		"showingEvents_one": "Showing {{count}} event",
 		"showingEvents_other": "Showing {{count}} events",
 		"welcomeBack": "Welcome back"
+	},
+	"IncomingRequestsTab": {
+		"accept": "Accept",
+		"emptyIncoming": "No incoming friend requests.",
+		"reject": "Reject"
 	},
 	"LanguageSwitcher": {
 		"language": "Language"
@@ -213,6 +241,10 @@
 	"OAuthCallback": {
 		"completingGoogle": "Completing Google login..."
 	},
+	"OutgoingRequestsTab": {
+		"cancel": "Cancel",
+		"emptyOutgoing": "No sent friend requests."
+	},
 	"Pagination": {
 		"next": "Next",
 		"previous": "Previous"
@@ -222,39 +254,49 @@
 		"title": "Privacy Policy"
 	},
 	"Profile": {
-		"about": "About",
-		"accountInfo": "Account information",
-		"bio": "Bio",
 		"bioMax": "Bio must be less than {{max}} characters",
+		"displayNameMax": "Display name must be {{max}} characters or fewer",
+		"displayNameRequired": "Display name cannot be empty",
+		"errorMessage": "We couldn't save your changes. Please try again.",
+		"errorTitle": "Profile not updated",
+		"loadError": "Failed to load profile.",
+		"loadErrorTitle": "Unable to display profile",
+		"locationMax": "Location must be less than {{max}} characters",
+		"notFound": "User not found."
+	},
+	"ProfileAbout": {
+		"about": "About",
+		"bio": "Bio",
+		"displayName": "Display name",
+		"location": "Location",
+		"noBio": "No bio yet.",
+		"noDisplayName": "No display name set.",
+		"noLocation": "No location added."
+	},
+	"ProfileCommunity": {
+		"accountInfo": "Account information",
+		"community": "Community",
+		"email": "Email",
+		"events": "Events",
+		"friends": "Friends",
+		"memberSince": "Member since",
+		"tickets": "Tickets"
+	},
+	"ProfileHeader": {
 		"cancelImageEdit": "Cancel image edit",
 		"chooseAvatar": "Choose avatar",
 		"chooseBanner": "Choose banner",
-		"community": "Community",
-		"displayName": "Display name",
-		"displayNameMax": "Display name must be {{max}} characters or fewer",
-		"displayNameRequired": "Display name cannot be empty",
 		"editAvatar": "Edit avatar",
 		"editBanner": "Edit banner",
-		"email": "Email",
-		"errorMessage": "We couldn't save your changes. Please try again.",
-		"errorTitle": "Profile not updated",
-		"events": "Events",
-		"friends": "Friends",
 		"imageRemoveSuccess": "Image removed.",
 		"imageUploadSuccess": "Image saved.",
-		"location": "Location",
-		"locationMax": "Location must be less than {{max}} characters",
-		"memberSince": "Member since",
-		"noBio": "No bio yet.",
-		"noDisplayName": "No display name set.",
-		"noLocation": "No location added.",
 		"removeAvatar": "Remove avatar",
 		"removeBanner": "Remove banner",
-		"saveImage": "Save image",
-		"tickets": "Tickets"
+		"saveImage": "Save image"
 	},
 	"ProfileMenu": {
 		"createEvent": "Create event",
+		"friends": "Friends",
 		"logout": "Log out",
 		"profile": "Profile"
 	},

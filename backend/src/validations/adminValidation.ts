@@ -13,6 +13,7 @@ const EVENT_STATUS = [
 ] as const;
 
 export const UserQuerySchema = z.object({
+	// TODO: Reuse paginationQuerySchema and keep this endpoint's existing pagination rules.
 	page: z.coerce.number().int().min(1).default(1),
 	limit: z.coerce.number().int().min(1).max(100).default(10),
 	role: z.string().trim().toUpperCase().pipe(z.enum(ROLES)).optional(),
@@ -28,6 +29,7 @@ export const statusSchema = z.object({
 });
 
 export const EventQuerySchema = z.object({
+	// TODO: Reuse paginationQuerySchema and keep this endpoint's existing pagination rules.
 	page: z.coerce.number().int().min(1).default(1),
 	limit: z.coerce.number().int().min(1).max(100).default(10),
 	status: z.string().trim().toLowerCase().pipe(z.enum(EVENT_STATUS)).optional(),

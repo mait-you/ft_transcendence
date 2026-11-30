@@ -111,6 +111,25 @@ services:
             interval: 2s
             timeout: 3s
             retries: 15
+    db_maintenance:
+        image: postgres:16-alpine
+        container_name: db_maintenance
+        environment:
+            - PGHOST=postgres
+            - PGUSER=${POSTGRES_USER}
+            - PGDATABASE=${POSTGRES_DB}
+            - PGPASSWORD=${POSTGRES_PASS}
+            - TZ=UTC
+        volumes:
+            - ./scripts:/scripts:ro
+            - ../ft_transcendence_backups:/backups:rw
+        command: sh -c "cp /scripts/backup.cron /etc/crontabs/root && exec crond -f -c /etc/crontabs"
+        depends_on:
+            postgres:
+                condition: service_healthy
+        restart: unless-stopped
+        networks:
+            - app-network
 
     redis:
         image: redis:8-alpine
