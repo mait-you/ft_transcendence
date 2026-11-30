@@ -19,8 +19,16 @@ export const IncomingRequestsTab = ({
 	rejectRequest,
 }: IncomingRequestsTabProps) => {
 	const { t } = useTranslation();
-	const { incomingRequests, loading, loadingMore, loadMoreFailed, hasNextPage, loadMore } =
-		useIncomingRequests();
+	const {
+		incomingRequests,
+		loading,
+		loadingMore,
+		loadMoreFailed,
+		hasNextPage,
+		loadMore,
+		error,
+		refetch,
+	} = useIncomingRequests();
 
 	const [sentryRef] = useInfiniteScroll({
 		loading: loadingMore,
@@ -33,6 +41,8 @@ export const IncomingRequestsTab = ({
 	return (
 		<ResultsState
 			loading={loading}
+			error={error ? { message: error } : null}
+			onRetry={() => void refetch()}
 			isEmpty={incomingRequests.length === 0}
 			emptyMessage={t("IncomingRequestsTab.emptyIncoming")}
 			layout="list"

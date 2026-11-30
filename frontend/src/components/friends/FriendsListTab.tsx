@@ -14,7 +14,8 @@ export interface FriendsListTabProps {
 
 export const FriendsListTab = ({ isSaving, unfriend }: FriendsListTabProps) => {
 	const { t } = useTranslation();
-	const { friends, loading, loadingMore, loadMoreFailed, hasNextPage, loadMore } = useFriends();
+	const { friends, loading, loadingMore, loadMoreFailed, hasNextPage, loadMore, error, refetch } =
+		useFriends();
 
 	const [sentryRef] = useInfiniteScroll({
 		loading: loadingMore,
@@ -27,6 +28,8 @@ export const FriendsListTab = ({ isSaving, unfriend }: FriendsListTabProps) => {
 	return (
 		<ResultsState
 			loading={loading}
+			error={error ? { message: error } : null}
+			onRetry={() => void refetch()}
 			isEmpty={friends.length === 0}
 			emptyMessage={t("FriendsListTab.emptyFriends")}
 			layout="list"

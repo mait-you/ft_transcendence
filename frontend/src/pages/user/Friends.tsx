@@ -15,9 +15,6 @@ export const Friends = () => {
 	const [activeTab, setActiveTab] = useState<FriendsTab>("friends");
 
 	const {
-		friends,
-		incomingRequests,
-		outgoingRequests,
 		isSaving,
 		error,
 		clearError,
@@ -42,9 +39,6 @@ export const Friends = () => {
 						{t("Friends.title")}
 					</h1>
 					<DiscoverModal
-						friends={friends}
-						incomingRequests={incomingRequests}
-						outgoingRequests={outgoingRequests}
 						isSaving={isSaving}
 						error={error}
 						clearError={clearError}

@@ -5,15 +5,11 @@ import { LuSearch } from "react-icons/lu";
 import useInfiniteScroll from "react-infinite-scroll-hook";
 
 import { Alert, Button, ResultsState, SearchField } from "@/components/ui";
-import { useDiscoverUsers } from "@/hooks/user/useDiscoverUsers";
-import type { FriendItem, IncomingFriendRequest, OutgoingFriendRequest } from "@/types";
+import { useDiscoverUsers, useFriends, useIncomingRequests, useOutgoingRequests } from "@/hooks";
 
 import { DiscoverUserRow } from "./DiscoverUserRow";
 
 export interface DiscoverModalProps {
-	friends: FriendItem[];
-	incomingRequests: IncomingFriendRequest[];
-	outgoingRequests: OutgoingFriendRequest[];
 	isSaving: boolean;
 	error: string | null;
 	clearError: () => void;
@@ -25,9 +21,6 @@ export interface DiscoverModalProps {
 }
 
 export const DiscoverModal = ({
-	friends,
-	incomingRequests,
-	outgoingRequests,
 	isSaving,
 	error,
 	clearError,
@@ -45,6 +38,10 @@ export const DiscoverModal = ({
 		isOpen,
 		search,
 	);
+
+	const { friends } = useFriends();
+	const { incomingRequests } = useIncomingRequests();
+	const { outgoingRequests } = useOutgoingRequests();
 
 	const [sentryRef, { rootRef }] = useInfiniteScroll({
 		loading: loadingMore,

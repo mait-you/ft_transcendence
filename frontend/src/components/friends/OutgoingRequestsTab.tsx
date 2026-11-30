@@ -14,8 +14,16 @@ export interface OutgoingRequestsTabProps {
 
 export const OutgoingRequestsTab = ({ isSaving, cancelRequest }: OutgoingRequestsTabProps) => {
 	const { t } = useTranslation();
-	const { outgoingRequests, loading, loadingMore, loadMoreFailed, hasNextPage, loadMore } =
-		useOutgoingRequests();
+	const {
+		outgoingRequests,
+		loading,
+		loadingMore,
+		loadMoreFailed,
+		hasNextPage,
+		loadMore,
+		error,
+		refetch,
+	} = useOutgoingRequests();
 
 	const [sentryRef] = useInfiniteScroll({
 		loading: loadingMore,
@@ -28,6 +36,8 @@ export const OutgoingRequestsTab = ({ isSaving, cancelRequest }: OutgoingRequest
 	return (
 		<ResultsState
 			loading={loading}
+			error={error ? { message: error } : null}
+			onRetry={() => void refetch()}
 			isEmpty={outgoingRequests.length === 0}
 			emptyMessage={t("OutgoingRequestsTab.emptyOutgoing")}
 			layout="list"

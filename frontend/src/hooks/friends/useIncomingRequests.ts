@@ -1,8 +1,9 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
+import { isAxiosError } from "axios";
 
 import { useAuth } from "@/hooks/auth/useAuth";
 import { fetchIncomingRequests } from "@/services/friendshipService";
-import type { Pagination } from "@/types";
+import type { ApiErrorResponse, Pagination } from "@/types";
 
 const defaultMeta: Pagination = {
 	page: 1,
@@ -24,12 +25,19 @@ export const useIncomingRequests = () => {
 		fetchNextPage,
 		refetch,
 	} = useInfiniteQuery({
-		queryKey: ["friends", "incoming", user?.id],
+		queryKey: ["incoming", user?.id],
 		queryFn: ({ pageParam }) => fetchIncomingRequests({ page: pageParam }),
 		initialPageParam: 1,
 		getNextPageParam: ({ meta }) => (meta.page < meta.totalPages ? meta.page + 1 : undefined),
 		enabled: Boolean(user?.id),
 	});
+
+	let message: string | undefined;
+
+	if (isAxiosError<ApiErrorResponse>(error)) {
+		const apiMessage = error.response?.data?.message;
+		message = Array.isArray(apiMessage) ? apiMessage[0] : apiMessage;
+	}
 
 	return {
 		incomingRequests: data?.pages.flatMap((page) => page.requests) ?? [],
@@ -40,7 +48,10 @@ export const useIncomingRequests = () => {
 		hasNextPage,
 		loadMore: () => void fetchNextPage(),
 		refetch,
-		error: data === undefined ? error : null,
+		error:
+			data === undefined && error
+				? (message ?? "Failed to load incoming friend requests.")
+				: null,
 	};
 };
 
