@@ -502,6 +502,7 @@
 		"generic": "لديك إشعار جديد",
 		"unread": "غير مقروء",
 		"viewAll": "عرض الكل",
+		"toastAction": "عرض",
 		"actions": {
 			"ticketBooked": "تم تأكيد تذكرتك لفعالية {{event}}",
 			"ticketCancelled": "تم إلغاء تذكرتك لفعالية {{event}}",

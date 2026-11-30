@@ -1,4 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
 	useCallback,
 	useEffect,
@@ -10,6 +12,7 @@ import {
 } from "react";
 
 import { useAuth } from "@/hooks/auth/useAuth";
+import { ROUTES } from "@/constants";
 import { useNotificationList } from "@/hooks/notifications/useNotificationList";
 import { markAllNotificationsRead, markNotificationRead } from "@/services/notificationsService";
 import {
@@ -20,6 +23,8 @@ import {
 	subscribeToSocketState,
 } from "@/services/socket";
 import { getApiErrorMessage } from "@/utils/apiError";
+import { getNotificationText } from "@/utils/notificationText";
+import { showNotificationToast } from "@/utils/notificationToast";
 import {
 	addNotification,
 	findNotification,
@@ -36,10 +41,16 @@ import { NotificationContext } from "./NotificationContext";
 const subscribeToSocketStore = (onChange: () => void) => subscribeToSocketState(() => onChange());
 
 export const NotificationProvider = ({ children }: { children: ReactNode }) => {
+	const navigate = useNavigate();
+	const location = useLocation();
+	const { t } = useTranslation();
 	const { accessToken, updateAccessToken } = useAuth();
 	const queryClient = useQueryClient();
 	const [actionError, setActionError] = useState<string | null>(null);
 	const hasConnectedRef = useRef(false);
+	const toastRef = useRef<(notification: Parameters<typeof getNotificationText>[0]) => void>(
+		() => {},
+	);
 	const socketState = useSyncExternalStore(subscribeToSocketStore, getSocketState);
 	const list = useNotificationList();
 
@@ -88,6 +99,19 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 	const clearActionError = useCallback(() => setActionError(null), []);
 
 	useEffect(() => {
+		toastRef.current = (notification) => {
+			if (location.pathname === ROUTES.NOTIFICATIONS) {
+				return;
+			}
+			showNotificationToast({
+				message: getNotificationText(notification, t),
+				actionLabel: t("Notifications.toastAction"),
+				onAction: () => navigate(ROUTES.NOTIFICATIONS),
+			});
+		};
+	}, [location.pathname, navigate, t]);
+
+	useEffect(() => {
 		if (!accessToken) {
 			return;
 		}
@@ -99,6 +123,7 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 					refresh();
 					return;
 				}
+				toastRef.current(notification);
 				if (snapshotCaches().length === 0) {
 					refresh();
 					return;

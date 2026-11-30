@@ -498,6 +498,7 @@
 		"generic": "Vous avez une nouvelle notification",
 		"unread": "Non lue",
 		"viewAll": "Tout voir",
+		"toastAction": "Voir",
 		"actions": {
 			"ticketBooked": "Votre billet pour {{event}} est confirmé",
 			"ticketCancelled": "Votre billet pour {{event}} a été annulé",
