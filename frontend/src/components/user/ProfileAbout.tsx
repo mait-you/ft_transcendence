@@ -45,23 +45,23 @@ export const ProfileAbout = ({
 	const profileFields = [
 		{
 			field: "displayName" as AboutField,
-			label: t("Profile.displayName"),
+			label: t("ProfileAbout.displayName"),
 			value: user.display_name,
-			fallback: t("Profile.noDisplayName"),
+			fallback: t("ProfileAbout.noDisplayName"),
 			maxLength: 80,
 		},
 		{
 			field: "bio" as AboutField,
-			label: t("Profile.bio"),
+			label: t("ProfileAbout.bio"),
 			value: user.bio,
-			fallback: t("Profile.noBio"),
+			fallback: t("ProfileAbout.noBio"),
 			maxLength: 400,
 		},
 		{
 			field: "location" as AboutField,
-			label: t("Profile.location"),
+			label: t("ProfileAbout.location"),
 			value: user.location,
-			fallback: t("Profile.noLocation"),
+			fallback: t("ProfileAbout.noLocation"),
 			maxLength: 100,
 		},
 	];
@@ -101,7 +101,7 @@ export const ProfileAbout = ({
 
 	return (
 		<section className="rounded-xl border-thin border-default bg-surface-raised p-4 shadow-raised sm:p-6 lg:flex-4">
-			<h2 className="text-xl font-semibold">{t("Profile.about")}</h2>
+			<h2 className="text-xl font-semibold">{t("ProfileAbout.about")}</h2>
 
 			<Form
 				className="mt-4 flex flex-col gap-3"

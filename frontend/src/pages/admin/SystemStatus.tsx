@@ -11,6 +11,7 @@ import type { Language } from "@/contexts/LanguageContext";
 export const SystemStatus = () => {
 	const { t, i18n } = useTranslation();
 
+	// TODO: Use flat SystemStatus.key instead of nested keys
 	const resourceNames = [
 		t("SystemStatus.resources.grafana"),
 		t("SystemStatus.resources.prometheus"),

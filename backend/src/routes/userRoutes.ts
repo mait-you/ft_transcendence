@@ -10,12 +10,12 @@ import {
 	putBanner,
 	deleteBanner,
 } from "../controllers/userController.js";
-import { authenticateUser } from "../middleware/authMiddleware.js";
+import { authenticateUser, optionalAuthenticateUser } from "../middleware/authMiddleware.js";
 import { uploadImage } from "../middleware/uploadMiddleware.js";
 
 const router = express.Router();
 
-router.get("/", getUsers);
+router.get("/", optionalAuthenticateUser, getUsers);
 router.get("/me", authenticateUser, getMe);
 router.put("/me", authenticateUser, putMe);
 router.put("/avatar", authenticateUser, uploadImage, putAvatar);

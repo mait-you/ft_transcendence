@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Popover, Separator } from "@heroui/react";
 import { useTranslation } from "react-i18next";
-import { LuLogOut, LuPlus } from "react-icons/lu";
+import { LuLogOut, LuPlus, LuUsers } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
 
 import { PreferenceControls } from "@/components/settings";
@@ -40,6 +40,11 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 		navigate(ROUTES.PROFILE);
 	};
 
+	const handleFriendsClick = () => {
+		setIsOpen(false);
+		navigate(ROUTES.FRIENDS);
+	};
+
 	const handleLogout = async () => {
 		await logout();
 		setIsOpen(false);
@@ -63,6 +68,15 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 					</Button>
 
 					<Separator variant="secondary" />
+
+					<Button
+						variant="ghost-soft"
+						className="w-full justify-between"
+						onClick={handleFriendsClick}
+					>
+						{t("ProfileMenu.friends")}
+						<LuUsers className="size-3.5" />
+					</Button>
 
 					{canCreateEvent && (
 						<Button variant="ghost-soft" className="w-full justify-between" isDisabled>

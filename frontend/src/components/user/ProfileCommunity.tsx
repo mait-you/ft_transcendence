@@ -17,15 +17,15 @@ export const ProfileCommunity = ({ user }: ProfileCommunityProps) => {
 	const memberSince = `${joined.day} ${joined.month} ${joined.year}`;
 
 	const communityStats = [
-		{ label: t("Profile.friends"), value: 254 },
-		{ label: t("Profile.events"), value: 86 },
-		{ label: t("Profile.tickets"), value: 76 },
+		{ label: t("ProfileCommunity.friends"), value: 254 },
+		{ label: t("ProfileCommunity.events"), value: 86 },
+		{ label: t("ProfileCommunity.tickets"), value: 76 },
 	];
 
 	return (
 		<div className="flex flex-col justify-around gap-5 rounded-xl border-thin border-default bg-surface-raised p-4 shadow-raised sm:p-6 lg:flex-2">
 			<section>
-				<h2 className="mb-3 font-semibold">{t("Profile.community")}</h2>
+				<h2 className="mb-3 font-semibold">{t("ProfileCommunity.community")}</h2>
 
 				<dl className="flex gap-2 rounded-lg bg-surface p-3 text-center">
 					{communityStats.map(({ label, value }) => (
@@ -40,16 +40,16 @@ export const ProfileCommunity = ({ user }: ProfileCommunityProps) => {
 			<Separator variant="secondary" />
 
 			<section>
-				<h2 className="mb-3 font-semibold">{t("Profile.accountInfo")}</h2>
+				<h2 className="mb-3 font-semibold">{t("ProfileCommunity.accountInfo")}</h2>
 
 				<dl className="flex flex-col gap-3 text-sm">
 					<div className="flex justify-between gap-3">
-						<dt>{t("Profile.email")}</dt>
+						<dt>{t("ProfileCommunity.email")}</dt>
 						<dd className="text-end text-secondary">{user.email}</dd>
 					</div>
 
 					<div className="flex justify-between gap-3">
-						<dt>{t("Profile.memberSince")}</dt>
+						<dt>{t("ProfileCommunity.memberSince")}</dt>
 						<dd className="text-end text-secondary">{memberSince}</dd>
 					</div>
 				</dl>

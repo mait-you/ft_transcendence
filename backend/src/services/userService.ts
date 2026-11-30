@@ -11,6 +11,7 @@ import type {
 } from "../types/user.types.js";
 import { AppError } from "../utils/errors.js";
 import { prepareImage, removeImage, saveImage } from "../utils/image.js";
+import type { PaginationQueryInput } from "../validations/globalValidation.js";
 import type { UpdateMeInput, UpdatePreferencesInput } from "../validations/userValidation.js";
 
 const PUBLIC_USER_SELECT = {
@@ -40,12 +41,71 @@ const ME_USER_SELECT = {
 	updated_at: true,
 } as const;
 
-async function fetchAllUsers(): Promise<PublicUser[]> {
-	const users = await prisma.users.findMany({
-		where: { is_active: true },
-		select: PUBLIC_USER_SELECT,
-	});
-	return users;
+async function fetchAllUsers({
+	page,
+	limit,
+	excludeUserId,
+}: PaginationQueryInput & { excludeUserId?: string }): Promise<{
+	users: PublicUser[];
+	pageCount: number;
+	totalCount: number;
+}> {
+	const [users, meta] = await prisma.users
+		.paginate({
+			where: {
+				is_active: true,
+				...(excludeUserId ? { id: { not: excludeUserId } } : {}),
+			},
+			orderBy: { created_at: "desc" },
+			select: PUBLIC_USER_SELECT,
+		})
+		.withPages({
+			page,
+			limit,
+			includePageCount: true,
+		});
+
+	return {
+		users,
+		pageCount: meta.pageCount,
+		totalCount: meta.totalCount,
+	};
+}
+
+async function searchUsers({
+	page,
+	limit,
+	q,
+	excludeUserId,
+}: PaginationQueryInput & { q: string; excludeUserId?: string }): Promise<{
+	users: PublicUser[];
+	pageCount: number;
+	totalCount: number;
+}> {
+	const [users, meta] = await prisma.users
+		.paginate({
+			where: {
+				is_active: true,
+				...(excludeUserId ? { id: { not: excludeUserId } } : {}),
+				OR: [
+					{ display_name: { contains: q, mode: "insensitive" } },
+					{ username: { contains: q, mode: "insensitive" } },
+				],
+			},
+			orderBy: { created_at: "desc" },
+			select: PUBLIC_USER_SELECT,
+		})
+		.withPages({
+			page,
+			limit,
+			includePageCount: true,
+		});
+
+	return {
+		users,
+		pageCount: meta.pageCount,
+		totalCount: meta.totalCount,
+	};
 }
 
 async function fetchUserById(id: string): Promise<PublicUser> {
@@ -252,6 +312,7 @@ async function removeUserBanner(id: string): Promise<UpdatedBanner> {
 
 export {
 	fetchAllUsers,
+	searchUsers,
 	fetchUserById,
 	fetchMeById,
 	checkUserById,

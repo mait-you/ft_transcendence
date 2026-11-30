@@ -2,6 +2,7 @@ import z from "zod";
 import { uuidSchema } from "./globalValidation.js";
 
 export const NotificationQuerySchema = z.object({
+	// TODO: Reuse paginationQuerySchema and keep this endpoint's existing pagination rules.
 	page: z.coerce.number().int().min(1).default(1),
 	limit: z.coerce.number().int().min(1).max(100).default(20),
 	unreadOnly: z
