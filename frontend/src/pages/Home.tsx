@@ -1,16 +1,18 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LuChevronLeft, LuChevronRight, LuSearch } from "react-icons/lu";
 
 import EventCard from "@/components/events/EventCard";
 import EventFilterBar from "@/components/events/EventFilterBar";
-import { Button, Chip, Pagination, ResultsState, SearchField } from "@/components/ui";
+import HomeCategories from "@/components/home/HomeCategories";
+import HomeHero from "@/components/home/HomeHero";
+import { Pagination, ResultsState } from "@/components/ui";
 import { useCategories, useEventFilters, useEventPage } from "@/hooks";
 
 export const Home = () => {
 	const { t } = useTranslation();
 	const categoriesState = useCategories();
 	const filters = useEventFilters();
+	const resultsRef = useRef<HTMLElement>(null);
 	const [pagination, setPagination] = useState({ key: "", page: 1 });
 
 	const filtersKey = JSON.stringify(filters.filters);
@@ -18,81 +20,63 @@ export const Home = () => {
 	const setPage = (next: number) => setPagination({ key: filtersKey, page: next });
 
 	const eventsState = useEventPage(filters.filters, page);
+	const featuredState = useEventPage({ upcoming: true, sort: "start_date:asc" }, 1, 1);
+
+	const scrollToResults = () =>
+		resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+	const selectCategory = (id?: string) => {
+		// Changing a filter changes filtersKey, so the page resets to 1.
+		filters.setFilter("categoryId", id);
+		scrollToResults();
+	};
+
+	const changePage = (next: number) => {
+		setPage(next);
+		scrollToResults();
+	};
 
 	return (
-		<div className="mx-auto flex w-full max-w-page flex-col items-center justify-center gap-6 px-4 py-6 md:py-32">
-			<Chip>{t("Home.badge")}</Chip>
+		<div className="mx-auto flex w-full max-w-page flex-col gap-12 px-4 py-6 md:gap-16 md:py-10">
+			<HomeHero
+				query={filters.state.q}
+				location={filters.state.location}
+				onQueryChange={(value) => filters.setFilter("q", value)}
+				onLocationChange={(value) => filters.setFilter("location", value)}
+				onSearch={() => {
+					setPage(1);
+					scrollToResults();
+				}}
+				event={featuredState.events[0]}
+				eventLoading={featuredState.loading}
+			/>
 
-			<h1 className="font-display text-3xl font-bold tracking-tight text-text-default md:text-5xl lg:text-6xl">
-				{t("Home.welcomeBack")}
-			</h1>
+			<HomeCategories
+				categories={categoriesState.categories}
+				loading={categoriesState.loading}
+				selectedId={filters.state.categoryId}
+				onSelect={selectCategory}
+			/>
 
-			<p className="max-w-md text-sm text-text-secondary md:text-base lg:text-lg">
-				{t("Home.description")}
-			</p>
-
-			<section className="w-full text-start">
-				<div className="mt-4 flex flex-col gap-3">
-					<div className="flex flex-wrap items-center gap-2">
-						<SearchField
-							value={filters.state.q}
-							onChange={(value) => filters.setFilter("q", value.slice(0, 255))}
-							placeholder={t("Home.searchPlaceholder")}
-							aria-label={t("Home.searchPlaceholder")}
-							className="min-w-60 flex-1"
-						/>
-						<Button
-							type="button"
-							size="sm"
-							onClick={() => {
-								setPage(1);
-								eventsState.refetch();
-							}}
-							className="inline-flex items-center gap-1"
-						>
-							<LuSearch className="size-4" />
-							{t("Home.search")}
-						</Button>
-					</div>
-
-					<div className="flex flex-wrap items-center gap-2">
-						<EventFilterBar
-							state={filters.state}
-							categories={categoriesState.categories}
-							onChange={filters.setFilter}
-							onClear={filters.reset}
-						/>
-						<div className="ms-auto flex items-center gap-2">
-							<Button
-								type="button"
-								size="sm"
-								variant="secondary"
-								isIconOnly
-								isDisabled={page <= 1}
-								onClick={() => setPage(page - 1)}
-								aria-label={t("Pagination.previous")}
-							>
-								<LuChevronLeft className="size-4" />
-							</Button>
-							<Button
-								type="button"
-								size="sm"
-								variant="secondary"
-								isIconOnly
-								isDisabled={page >= eventsState.meta.totalPages}
-								onClick={() => setPage(page + 1)}
-								aria-label={t("Pagination.next")}
-							>
-								<LuChevronRight className="size-4" />
-							</Button>
-						</div>
-					</div>
-
+			<section ref={resultsRef} className="flex scroll-mt-24 flex-col gap-4 text-start">
+				<div className="flex flex-wrap items-end justify-between gap-2">
+					<h2 className="font-display text-2xl font-bold text-default md:text-3xl">
+						{t("Navbar.discover")}
+					</h2>
 					{!eventsState.loading && !eventsState.error && (
-						<p className="px-2 text-sm text-text-secondary">
+						<p className="text-sm text-secondary">
 							{t("Home.showingEvents", { count: eventsState.meta.totalItems })}
 						</p>
 					)}
+				</div>
+
+				<div className="rounded-2xl border border-secondary bg-surface-raised p-3">
+					<EventFilterBar
+						state={filters.state}
+						categories={categoriesState.categories}
+						onChange={filters.setFilter}
+						onClear={filters.reset}
+					/>
 				</div>
 
 				<ResultsState
@@ -101,22 +85,22 @@ export const Home = () => {
 					isEmpty={eventsState.events.length === 0}
 					emptyMessage={t("Home.eventsEmpty")}
 					layout="grid"
-					skeletonClassName="h-100 w-75"
+					skeletonClassName="h-100 rounded-2xl sm:h-125"
 					skeletonCount={6}
 					onRetry={eventsState.refetch}
 				>
-					<section className="grid grid-cols-1 gap-6 py-4 sm:grid-cols-2 lg:grid-cols-3">
+					<div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 						{eventsState.events.map((event) => (
 							<EventCard key={event.id} event={event} />
 						))}
-					</section>
+					</div>
 				</ResultsState>
 
-				<div className="mt-6 flex justify-center">
+				<div className="mt-4 flex justify-center">
 					<Pagination
 						page={page}
 						totalPages={eventsState.meta.totalPages}
-						onPageChange={setPage}
+						onPageChange={changePage}
 					/>
 				</div>
 			</section>
