@@ -199,7 +199,7 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 		prisma,
 		"booking",
 		{
-			action: "ticket_booked",
+			action: "ticket_sold",
 			ticketId: ticket.id,
 		},
 		eventId,

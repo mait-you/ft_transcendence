@@ -510,6 +510,8 @@
 			"eventAwaiting": "Un nouvel événement attend une validation : {{event}}",
 			"eventReminder": "Rappel pour {{event}}",
 			"ticketBookedNoEvent": "Votre billet est confirmé",
+			"ticketSold": "Un billet pour {{event}} a été vendu",
+			"ticketSoldNoEvent": "Un billet a été vendu",
 			"ticketCancelledNoEvent": "Votre billet a été annulé",
 			"ticketUsedNoEvent": "Votre billet a été contrôlé",
 			"eventApprovedNoEvent": "Votre événement a été approuvé",

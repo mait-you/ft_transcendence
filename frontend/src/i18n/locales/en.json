@@ -510,6 +510,8 @@
 			"eventAwaiting": "A new event is awaiting review: {{event}}",
 			"eventReminder": "Reminder for {{event}}",
 			"ticketBookedNoEvent": "Your ticket is confirmed",
+			"ticketSold": "A ticket for {{event}} was sold",
+			"ticketSoldNoEvent": "A ticket was sold",
 			"ticketCancelledNoEvent": "Your ticket was cancelled",
 			"ticketUsedNoEvent": "Your ticket was checked in",
 			"eventApprovedNoEvent": "Your event was approved",

@@ -514,6 +514,8 @@
 			"eventAwaiting": "فعالية جديدة بانتظار المراجعة: {{event}}",
 			"eventReminder": "تذكير بفعالية {{event}}",
 			"ticketBookedNoEvent": "تم تأكيد تذكرتك",
+			"ticketSold": "تم بيع تذكرة لفعالية {{event}}",
+			"ticketSoldNoEvent": "تم بيع تذكرة",
 			"ticketCancelledNoEvent": "تم إلغاء تذكرتك",
 			"ticketUsedNoEvent": "تم التحقق من تذكرتك",
 			"eventApprovedNoEvent": "تمت الموافقة على فعاليتك",

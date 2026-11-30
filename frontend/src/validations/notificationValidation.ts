@@ -7,6 +7,10 @@ export const NotificationPayloadSchema = z.discriminatedUnion("action", [
 		ticketId: uuidSchema,
 	}),
 	z.object({
+		action: z.literal("ticket_sold"),
+		ticketId: uuidSchema,
+	}),
+	z.object({
 		action: z.literal("ticket_cancelled"),
 		ticketId: uuidSchema,
 	}),

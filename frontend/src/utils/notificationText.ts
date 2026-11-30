@@ -11,6 +11,10 @@ export const getNotificationText = (notification: NotificationDTO, t: TFunction)
 			return t(`Notifications.actions.${title ? "ticketBooked" : "ticketBookedNoEvent"}`, {
 				event: title,
 			});
+		case "ticket_sold":
+			return t(`Notifications.actions.${title ? "ticketSold" : "ticketSoldNoEvent"}`, {
+				event: title,
+			});
 		case "ticket_cancelled":
 			return t(
 				`Notifications.actions.${title ? "ticketCancelled" : "ticketCancelledNoEvent"}`,
