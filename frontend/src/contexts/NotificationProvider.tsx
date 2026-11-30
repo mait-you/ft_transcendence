@@ -132,8 +132,15 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 					addNotification(data, { ...notification, payload: parsedPayload.data }),
 				);
 			},
-			"notification:sync": ({ unreadCount }) =>
-				updateCaches((data) => setUnreadCount(data, unreadCount)),
+			"notification:sync": ({ unreadCount }) => {
+				const caches = snapshotCaches();
+				const current = caches[0]?.[1]?.pages[0]?.unreadCount;
+				if (caches.length === 0 || current === undefined || current !== unreadCount) {
+					refresh();
+					return;
+				}
+				updateCaches((data) => setUnreadCount(data, unreadCount));
+			},
 			"notification:read": ({ id, read_at }) =>
 				updateCaches((data) => setNotificationRead(data, id, read_at)),
 			"notification:read-all": () =>
