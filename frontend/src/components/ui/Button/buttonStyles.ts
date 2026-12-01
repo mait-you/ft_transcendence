@@ -13,7 +13,7 @@ export const buttonStyles = tv({
 
 	variants: {
 		size: {
-			sm: `${size.sm} text-sm`,
+			sm: `${size.sm} h-7 px-2 text-xs`,
 			md: `${size.md} text-md`,
 			lg: `${size.lg} h-11 md:h-11 text-md font-semibold`,
 		},

@@ -16,8 +16,8 @@ import {
 } from "../validations/eventValidation.js";
 import { uuidSchema } from "../validations/globalValidation.js";
 import type { Request, Response } from "express";
-import { prepareImage, saveImage } from "../utils/image.js";
 import { AppError } from "../utils/errors.js";
+import { prepareImage, saveImage } from "../utils/image.js";
 
 async function getEvents(req: Request, res: Response) {
 	try {

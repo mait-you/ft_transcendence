@@ -46,6 +46,17 @@
 		"successTitle": "Candidature envoyée !",
 		"title": "Devenir organisateur"
 	},
+	"DiscoverModal": {
+		"accept": "Accepter",
+		"addFriend": "Ajouter un ami",
+		"cancel": "Annuler",
+		"emptyDiscover": "Aucun utilisateur disponible.",
+		"emptyNoSearchResults": "Aucun utilisateur ne correspond à votre recherche.",
+		"errorTitle": "Une erreur est survenue",
+		"reject": "Refuser",
+		"searchPlaceholder": "Rechercher des utilisateurs...",
+		"unfriend": "Retirer l'ami"
+	},
 	"EventCard": {
 		"free": "Gratuit",
 		"locationNotProvided": "Lieu non renseigné",
@@ -125,6 +136,18 @@
 		"currencyAmount": "{{amount}} MAD",
 		"free": "Gratuit"
 	},
+	"Friends": {
+		"description": "Gérez vos amis, vos demandes et connectez-vous avec d'autres utilisateurs.",
+		"errorTitle": "Une erreur est survenue",
+		"tabsFriends": "Amis",
+		"tabsIncoming": "Demandes",
+		"tabsOutgoing": "Envoyées",
+		"title": "Amis"
+	},
+	"FriendsListTab": {
+		"emptyFriends": "Vous n'avez pas encore d'amis.",
+		"unfriend": "Retirer l'ami"
+	},
 	"GuestRoute": {
 		"loading": "Chargement..."
 	},
@@ -138,6 +161,11 @@
 		"showingEvents_one": "{{count}} événement affiché",
 		"showingEvents_other": "{{count}} événements affichés",
 		"welcomeBack": "Bon retour"
+	},
+	"IncomingRequestsTab": {
+		"accept": "Accepter",
+		"emptyIncoming": "Aucune demande d'ami reçue.",
+		"reject": "Refuser"
 	},
 	"LanguageSwitcher": {
 		"language": "Langue"
@@ -218,6 +246,10 @@
 	"OAuthCallback": {
 		"completingGoogle": "Connexion avec Google en cours..."
 	},
+	"OutgoingRequestsTab": {
+		"cancel": "Annuler",
+		"emptyOutgoing": "Aucune demande d'ami envoyée."
+	},
 	"Pagination": {
 		"next": "Suivant",
 		"previous": "Précédent"
@@ -227,39 +259,49 @@
 		"title": "Politique de confidentialité"
 	},
 	"Profile": {
-		"about": "À propos",
-		"accountInfo": "Informations du compte",
-		"bio": "Bio",
 		"bioMax": "La bio doit comporter moins de {{max}} caractères",
+		"displayNameMax": "Le nom d'affichage doit comporter moins de {{max}} caractères",
+		"displayNameRequired": "Le nom d'affichage ne peut pas être vide",
+		"errorMessage": "Impossible d'enregistrer vos modifications. Veuillez réessayer.",
+		"errorTitle": "Profil non mis à jour",
+		"loadError": "Échec du chargement du profil.",
+		"loadErrorTitle": "Impossible d'afficher le profil",
+		"locationMax": "La localisation doit comporter moins de {{max}} caractères",
+		"notFound": "Utilisateur introuvable."
+	},
+	"ProfileAbout": {
+		"about": "À propos",
+		"bio": "Bio",
+		"displayName": "Nom d'affichage",
+		"location": "Localisation",
+		"noBio": "Aucune bio pour le moment.",
+		"noDisplayName": "Aucun nom d'affichage défini.",
+		"noLocation": "Aucune localisation ajoutée."
+	},
+	"ProfileCommunity": {
+		"accountInfo": "Informations du compte",
+		"community": "Communauté",
+		"email": "E-mail",
+		"events": "Événements",
+		"friends": "Amis",
+		"memberSince": "Membre depuis",
+		"tickets": "Billets"
+	},
+	"ProfileHeader": {
 		"cancelImageEdit": "Annuler la modification de l'image",
 		"chooseAvatar": "Choisir un avatar",
 		"chooseBanner": "Choisir une bannière",
-		"community": "Communauté",
-		"displayName": "Nom d'affichage",
-		"displayNameMax": "Le nom d'affichage doit comporter moins de {{max}} caractères",
-		"displayNameRequired": "Le nom d'affichage ne peut pas être vide",
 		"editAvatar": "Modifier l'avatar",
 		"editBanner": "Modifier la bannière",
-		"email": "E-mail",
-		"errorMessage": "Impossible d'enregistrer vos modifications. Veuillez réessayer.",
-		"errorTitle": "Profil non mis à jour",
-		"events": "Événements",
-		"friends": "Amis",
 		"imageRemoveSuccess": "Image supprimée.",
 		"imageUploadSuccess": "Image enregistrée.",
-		"location": "Localisation",
-		"locationMax": "La localisation doit comporter moins de {{max}} caractères",
-		"memberSince": "Membre depuis",
-		"noBio": "Aucune bio pour le moment.",
-		"noDisplayName": "Aucun nom d'affichage défini.",
-		"noLocation": "Aucune localisation ajoutée.",
 		"removeAvatar": "Supprimer l'avatar",
 		"removeBanner": "Supprimer la bannière",
-		"saveImage": "Enregistrer l'image",
-		"tickets": "Billets"
+		"saveImage": "Enregistrer l'image"
 	},
 	"ProfileMenu": {
 		"createEvent": "Créer un événement",
+		"friends": "Amis",
 		"logout": "Se déconnecter",
 		"profile": "Profil"
 	},
@@ -313,7 +355,76 @@
 		"organizerMenu": "Menu organisateur",
 		"overview": "Aperçu",
 		"systemStatus": "État du système",
+		"users": "Utilisateurs",
 		"workspace": "Espace de travail"
+	},
+	"AdminUsers": {
+		"headerBadge": "Gestion de la plateforme",
+		"headerTitle": "Utilisateurs",
+		"headerSubtitle": "Gérer les rôles, les accès et la santé des comptes sur Eventra.",
+		"filters": {
+			"searchPlaceholder": "Rechercher par nom ou email",
+			"searchAria": "Rechercher des utilisateurs",
+			"roleLabel": "Rôle",
+			"roleAria": "Filtrer par rôle",
+			"allRoles": "Tous les rôles",
+			"roleUser": "Utilisateur",
+			"roleOrganizer": "Organisateur",
+			"roleAdmin": "Administrateur",
+			"statusLabel": "Statut",
+			"statusAria": "Filtrer par statut",
+			"allStatuses": "Tous les statuts",
+			"statusActive": "Actif",
+			"statusInactive": "Inactif"
+		},
+		"table": {
+			"ariaLabel": "Tableau de gestion des utilisateurs",
+			"colUser": "Utilisateur",
+			"colRole": "Rôle",
+			"colStatus": "Statut",
+			"colEmail": "Email",
+			"colActions": "Actions",
+			"joined": "Inscrit en {{month}} {{year}}",
+			"currentAccount": "Compte actuel · Auto-désactivation protégée",
+			"emptyMessage": "Aucun utilisateur trouvé correspondant à vos critères.",
+			"errorLoadFailed": "Échec du chargement des utilisateurs."
+		},
+		"actions": {
+			"view": "Voir",
+			"deactivate": "Désactiver / Bannir",
+			"activate": "Activer",
+			"protected": "Protégé",
+			"changeRole": "Changer de rôle",
+			"cannotChangeSelfRole": "Impossible de modifier votre propre rôle"
+		},
+		"modals": {
+			"viewTitle": "Détails de l'utilisateur",
+			"viewSubtitle": "Aperçu du compte et activité sur la plateforme",
+			"personalInfo": "Informations du compte",
+			"activityStats": "Activité sur la plateforme",
+			"totalEvents": "Événements créés",
+			"bio": "Biographie",
+			"location": "Emplacement",
+			"noBio": "Aucune biographie fournie.",
+			"notSpecified": "Non précisé",
+			"language": "Langue préférée",
+			"theme": "Thème",
+			"joinedDate": "Date d'inscription",
+			"lastUpdated": "Dernière mise à jour",
+			"deactivateTitle": "Désactiver le compte utilisateur",
+			"deactivateMessage": "Êtes-vous sûr de vouloir désactiver le compte de \"{{name}}\" ? L'utilisateur sera immédiatement empêché de se connecter.",
+			"activateTitle": "Activer le compte utilisateur",
+			"activateMessage": "Êtes-vous sûr de vouloir réactiver le compte de \"{{name}}\" ? L'utilisateur retrouvera l'accès à la plateforme.",
+			"changeRoleTitle": "Modifier le rôle de l'utilisateur",
+			"changeRoleMessage": "Sélectionnez le nouveau niveau de permission pour \"{{name}}\" :",
+			"roleUserDesc": "Participant standard. Peut consulter les événements, acheter des billets et gérer son profil.",
+			"roleOrganizerDesc": "Hôte d'événements. Peut créer et publier des événements, gérer la billetterie.",
+			"roleAdminDesc": "Administrateur de la plateforme. Accès administratif complet à la modération.",
+			"saveRole": "Enregistrer le rôle",
+			"savingRole": "Enregistrement...",
+			"cancel": "Annuler",
+			"close": "Fermer"
+		}
 	},
 	"SystemStatus": {
 		"card": {
@@ -376,6 +487,12 @@
 	},
 	"UseEvents": {
 		"error": "Échec du chargement des événements."
+	},
+	"PageHeader": {
+		"workspaceBadge": "Espace organisateur",
+		"title": "Mes Événements",
+		"subtitle": "Créez, examinez et gérez chaque étape de vos événements.",
+		"createButton": "Créer un événement"
 	},
 	"DataToolbar": {
 		"searchAria": "Rechercher des événements",
@@ -453,5 +570,53 @@
 		"title": "Créer un nouvel événement",
 		"subtitle": "Remplissez les détails ci-dessous pour organiser et publier votre événement.",
 		"backToEvents": "Retour aux événements"
+	},
+	"Dashboard": {
+		"errorActionFailed": "Échec de l'action",
+		"errorPublish": "Échec de la publication de l'événement",
+		"errorSubmit": "Échec de la soumission de l'événement",
+		"subtitle": "Suivez vos événements, traitez les actions en attente et consultez votre programme à venir.",
+		"title": "Aperçu du tableau de bord",
+		"viewMyEvents": "Mes Événements"
+	},
+	"DashboardStats": {
+		"statPending": "En attente de validation",
+		"statPendingDesc": "En attente de l'administrateur",
+		"statPublished": "Publiés",
+		"statPublishedDesc": "En ligne et réservables",
+		"statTicketsSold": "Billets vendus",
+		"statTicketsSoldDesc": "Billets actifs et utilisés",
+		"statTicketsSoldError": "Impossible de charger les billets",
+		"statTotal": "Total des événements",
+		"statTotalDesc": "Tous les événements créés",
+		"statsAria": "Indicateurs clés des événements"
+	},
+	"NeedsAttentionSection": {
+		"actionEdit": "Modifier",
+		"actionPublish": "Publier",
+		"actionPublishing": "Publication...",
+		"actionSubmit": "Soumettre",
+		"actionSubmitting": "Soumission...",
+		"coverAlt": "Image de couverture",
+		"emptyDescription": "Aucun événement en brouillon, approuvé ou refusé n'attend votre action.",
+		"emptyTitle": "Tout est à jour !",
+		"errorLoadFailed": "Échec du chargement de la liste des événements.",
+		"reason": "Motif :",
+		"statusApproved": "Approuvé",
+		"statusDraft": "Brouillon",
+		"statusRejected": "Refusé",
+		"subtitle": "Événements prêts à être publiés, brouillons à soumettre ou refus à corriger.",
+		"title": "Action requise",
+		"viewAll": "Voir tout"
+	},
+	"PublishedEventsSection": {
+		"actionView": "Voir",
+		"coverAlt": "Image de couverture",
+		"emptyDescription": "Aucun événement publié pour le moment.",
+		"errorLoadFailed": "Échec du chargement des événements publiés.",
+		"subtitle": "Vos événements en ligne et la disponibilité des billets.",
+		"title": "Événements publiés",
+		"unlimited": "Illimité",
+		"viewAll": "Voir tout"
 	}
 }

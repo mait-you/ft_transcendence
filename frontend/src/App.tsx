@@ -11,10 +11,13 @@ import { CreateEvent } from "./pages/organizer/CreateEvent";
 
 const Home = lazy(() => import("@/pages/Home"));
 const Profile = lazy(() => import("@/pages/user/Profile"));
+const PublicProfile = lazy(() => import("@/pages/user/PublicProfile"));
+const Friends = lazy(() => import("@/pages/user/Friends"));
 const MyTickets = lazy(() => import("@/pages/user/MyTickets"));
 const BecomeOrganizer = lazy(() => import("@/pages/user/BecomeOrganizer"));
 const Dashboard = lazy(() => import("@/pages/organizer/Dashboard"));
 const AdminDashboard = lazy(() => import("@/pages/admin/AdminDashboard"));
+const Users = lazy(() => import("@/pages/admin/Users"));
 const SystemStatus = lazy(() => import("@/pages/admin/SystemStatus"));
 const EventDetails = lazy(() => import("@/pages/events/EventDetails"));
 const DesignSystemPreview = lazy(() => import("@/pages/internal-tools/DesignSystemPreview"));
@@ -44,6 +47,15 @@ const App = () => {
 							element={
 								<ProtectedRoute>
 									<Profile />
+								</ProtectedRoute>
+							}
+						/>
+						<Route path={ROUTES.PUBLIC_PROFILE} element={<PublicProfile />} />
+						<Route
+							path={ROUTES.FRIENDS}
+							element={
+								<ProtectedRoute>
+									<Friends />
 								</ProtectedRoute>
 							}
 						/>
@@ -88,6 +100,7 @@ const App = () => {
 							}
 						>
 							<Route path={ROUTES.ADMIN_DASHBOARD} element={<AdminDashboard />} />
+							<Route path={ROUTES.ADMIN_USERS} element={<Users />} />
 							<Route path={ROUTES.SYSTEM_STATUS} element={<SystemStatus />} />
 						</Route>
 						<Route path={ROUTES.EVENT_DETAILS} element={<EventDetails />} />
