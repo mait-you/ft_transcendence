@@ -543,13 +543,6 @@ async function main() {
 	const organizerUser = seedUsers.find((entry) => entry.email === "organizer@email.com");
 	const adminUser = seedUsers.find((entry) => entry.email === "admin@email.com");
 	if (!user || !organizerUser || !adminUser || seedUsers.length !== 3) {
-		console.log(user);
-		console.log("#################");
-		console.log(organizerUser);
-		console.log("#################");
-		console.log(adminUser);
-		console.log("################# Length should be 3 here:");
-		console.log(seedUsers.length);
 		throw new Error("seed users not found for demo notifications");
 	}
 	const seededEvents = await prisma.events.findMany({
