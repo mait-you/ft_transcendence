@@ -13,6 +13,15 @@ async function main() {
 
 	const users: Prisma.usersCreateInput[] = [
 		{
+			email: "user@email.com",
+			hashed_password: hashedPassword,
+			username: "user",
+			display_name: "Demo User",
+			bio: "lorm epsum.",
+			user_lang: "en" as const,
+			user_role: "USER" as const,
+		},
+		{
 			email: "admin@email.com",
 			hashed_password: hashedPassword,
 			username: "admin",
@@ -534,6 +543,13 @@ async function main() {
 	const organizerUser = seedUsers.find((entry) => entry.email === "organizer@email.com");
 	const adminUser = seedUsers.find((entry) => entry.email === "admin@email.com");
 	if (!user || !organizerUser || !adminUser || seedUsers.length !== 3) {
+		console.log(user);
+		console.log("#################");
+		console.log(organizerUser);
+		console.log("#################");
+		console.log(adminUser);
+		console.log("################# Length should be 3 here:");
+		console.log(seedUsers.length);
 		throw new Error("seed users not found for demo notifications");
 	}
 	const seededEvents = await prisma.events.findMany({
