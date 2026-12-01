@@ -96,13 +96,14 @@ services:
     postgres:
         image: postgres:16-alpine
         container_name: postgres
-        working_dir: /app
         environment:
             POSTGRES_USER: ${POSTGRES_USER}
             POSTGRES_PASSWORD: ${POSTGRES_PASS}
             POSTGRES_DB: ${POSTGRES_DB}
+            POSTGRES_EXPORTER_PASSWORD: ${POSTGRES_EXPORTER_PASSWORD}
         volumes:
             - postgres_data:/var/lib/postgresql/data
+            - ./scripts/postgres_init/01-create-exporter.sql:/docker-entrypoint-initdb.d/01-create-exporter.sql:ro
         restart: unless-stopped
         networks:
             - app-network
@@ -122,7 +123,7 @@ services:
             - TZ=UTC
         volumes:
             - ./scripts:/scripts:ro
-            - ../ft_transcendence_backups:/backups:rw
+            - ../ft_transcendence_backups:/backups
         command: sh -c "cp /scripts/backup.cron /etc/crontabs/root && exec crond -f -c /etc/crontabs"
         depends_on:
             postgres:
@@ -130,6 +131,31 @@ services:
         restart: unless-stopped
         networks:
             - app-network
+
+    prometheus:
+        image: prom/prometheus:v3.16.0
+        container_name: prometheus
+        volumes:
+            - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+            - prometheus_data:/prometheus
+        command: "--config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus"
+        networks:
+            - app-network
+        restart: unless-stopped
+
+    postgres-exporter:
+        image: quay.io/prometheuscommunity/postgres-exporter:v0.21.1
+        container_name: postgres-exporter
+        environment:
+            DATA_SOURCE_URI: "postgres:5432/${POSTGRES_DB}?sslmode=disable"
+            DATA_SOURCE_USER: ${POSTGRES_EXPORTER_USER}
+            DATA_SOURCE_PASS: ${POSTGRES_EXPORTER_PASSWORD}
+        depends_on:
+            postgres:
+                condition: service_healthy
+        networks:
+            - app-network
+        restart: unless-stopped
 
     redis:
         image: redis:8-alpine
@@ -156,6 +182,8 @@ volumes:
         name: profile_uploads
     postgres_data:
         name: postgres_data
+    prometheus_data:
+        name: prometheus_data
     redis_data:
         name: redis_data
 
