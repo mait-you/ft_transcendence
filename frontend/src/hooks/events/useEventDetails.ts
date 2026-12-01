@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import { isAxiosError } from "axios";
-
 import i18n from "@/i18n";
 import { fetchEventById } from "@/services/eventService";
-import type { ApiErrorResponse, Event } from "@/types";
+import { getApiErrorMessage } from "@/utils/apiError";
+import type { Event } from "@/types";
 
 export const useEventDetails = (id: string | undefined) => {
 	const [event, setEvent] = useState<Event | null>(null);
@@ -29,13 +28,8 @@ export const useEventDetails = (id: string | undefined) => {
 				if (!active) {
 					return;
 				}
-				let message = i18n.t("UseEventDetails.loadError");
-				if (isAxiosError<ApiErrorResponse>(error)) {
-					message = error.response?.data?.message ?? message;
-				}
-
 				setEvent(null);
-				setError(message);
+				setError(getApiErrorMessage(error, i18n.t("UseEventDetails.loadError")));
 			}
 
 			if (active) {

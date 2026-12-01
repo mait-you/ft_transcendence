@@ -4,6 +4,7 @@ import {
 	readUserNotifications,
 	readUserNotificationById,
 } from "../services/notificationsService.js";
+import { emitToUser } from "../config/socket.js";
 import { STATUS_CODES } from "node:http";
 import { uuidSchema } from "../validations/globalValidation.js";
 import { AppError } from "../utils/errors.js";
@@ -18,7 +19,7 @@ const getNotifications: RequestHandler = async (req: Request, res: Response) => 
 			throw new AppError(400, "Invalid query parameters");
 		}
 		const query: NotificationQuery = parsedQuery.data;
-		const { notifications, totalCount, unreadCount } = await fetchUserNotifications(
+		const { notifications, unreadCount, hasMore, nextCursor } = await fetchUserNotifications(
 			userId,
 			query,
 		);
@@ -26,10 +27,9 @@ const getNotifications: RequestHandler = async (req: Request, res: Response) => 
 			notifications,
 			unreadCount,
 			pagination: {
-				page: query.page,
 				limit: query.limit,
-				total: totalCount,
-				totalPages: Math.ceil(totalCount / query.limit),
+				hasMore,
+				nextCursor,
 			},
 		};
 		res.json({ status: "success", data: resData });
@@ -45,6 +45,7 @@ const readNotifications: RequestHandler = async (req: Request, res: Response) =>
 	try {
 		const userId = req.user!.id;
 		const notifications = await readUserNotifications(userId);
+		emitToUser(userId, "notification:read-all");
 		res.json({ status: "success", data: notifications });
 	} catch (err) {
 		console.error(`Error reading notifications: ${err}`);
@@ -58,8 +59,19 @@ const readNotificationById: RequestHandler = async (req: Request, res: Response)
 		if (!notificationId) {
 			throw new AppError(400, "Invalid notification ID");
 		}
-		const notifications = await readUserNotificationById(userId, notificationId);
-		res.json({ status: "success", data: notifications });
+		const notification = await readUserNotificationById(userId, notificationId);
+		emitToUser(userId, "notification:read", {
+			id: notification.id,
+			read_at: notification.read_at?.toISOString() ?? null,
+		});
+		res.json({
+			status: "success",
+			data: {
+				id: notification.id,
+				read_at: notification.read_at?.toISOString() ?? null,
+				is_read: notification.is_read,
+			},
+		});
 	} catch (err) {
 		if (err instanceof AppError) {
 			return res.status(err.statusCode).json({ status: "error", message: err.message });

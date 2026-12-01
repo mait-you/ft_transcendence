@@ -11,6 +11,7 @@ import type {
 } from "../types/adminDashboard.types.js";
 import { createNotification } from "./notificationsService.js";
 import { emitNotification } from "../config/socket.js";
+import { toNotificationDTO } from "../utils/notificationUtils.js";
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
 
@@ -261,7 +262,7 @@ async function adminApproveEventById(id: string): Promise<Event | null> {
 			event.id,
 		);
 		if (notification) {
-			emitNotification(event.organizer_id, notification);
+			emitNotification(event.organizer_id, toNotificationDTO(notification));
 		}
 		return { ...event, price: event.price.toString() };
 	} catch (err: unknown) {
@@ -295,7 +296,7 @@ async function adminRejectEventById(id: string, reason: string): Promise<Event |
 			event.id,
 		);
 		if (notification) {
-			emitNotification(event.organizer_id, notification);
+			emitNotification(event.organizer_id, toNotificationDTO(notification));
 		}
 		return { ...event, price: event.price.toString() };
 	} catch (err: unknown) {

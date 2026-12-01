@@ -11,6 +11,7 @@ import type {
 import type { EventSort } from "../validations/eventValidation.js";
 import { createNotification } from "./notificationsService.js";
 import { emitNotification } from "../config/socket.js";
+import { toNotificationDTO } from "../utils/notificationUtils.js";
 
 const eventWithDetailsSelect = {
 	id: true,
@@ -301,7 +302,7 @@ async function submitEventRecord(id: string): Promise<Event | null> {
 			event.id,
 		);
 		if (organizerNotif) {
-			emitNotification(event.organizer_id, organizerNotif);
+			emitNotification(event.organizer_id, toNotificationDTO(organizerNotif));
 		}
 		try {
 			const admins = await prisma.users.findMany({
@@ -319,7 +320,7 @@ async function submitEventRecord(id: string): Promise<Event | null> {
 					event.id,
 				);
 				if (adminNotif) {
-					emitNotification(admin.id, adminNotif);
+					emitNotification(admin.id, toNotificationDTO(adminNotif));
 				}
 			}
 		} catch (err) {
