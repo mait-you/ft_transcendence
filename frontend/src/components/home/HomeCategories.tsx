@@ -1,20 +1,13 @@
 import { useTranslation } from "react-i18next";
 import { LuLayoutGrid, LuTag } from "react-icons/lu";
 
-import { ResultsState } from "@/components/ui";
+import { Button, ResultsState } from "@/components/ui";
 import { useCategories } from "@/hooks";
 
 export interface HomeCategoriesProps {
 	selectedId?: string;
 	onSelect: (categoryId?: string) => void;
 }
-
-const iconTints = [
-	"bg-primary-secondary text-primary",
-	"bg-highlight-secondary text-highlight",
-	"bg-success-secondary text-success",
-	"bg-warning-secondary text-warning",
-];
 
 export const HomeCategories = ({ selectedId, onSelect }: HomeCategoriesProps) => {
 	const { t } = useTranslation();
@@ -49,31 +42,29 @@ export const HomeCategories = ({ selectedId, onSelect }: HomeCategoriesProps) =>
 				skeletonCount={3}
 				onRetry={refetch}
 			>
-				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-					{items.map((item, index) => {
+				<div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+					{items.map((item) => {
 						const selected = item.id === selectedId;
 						const Icon = item.id ? LuTag : LuLayoutGrid;
 
 						return (
-							<button
+							<Button
 								key={item.id ?? "all"}
-								type="button"
+								variant="ghost-soft"
 								aria-pressed={selected}
 								onClick={() => onSelect(item.id)}
-								className={`flex items-center gap-3 rounded-2xl border p-4 text-start transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focused ${
+								className={`flex h-auto w-full items-center justify-start gap-2 whitespace-normal rounded-2xl border p-2 text-start transition-all md:h-auto ${
 									selected
 										? "border-primary bg-primary-secondary shadow-raised"
 										: "border-secondary bg-surface-raised hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-raised"
 								}`}
 							>
-								<span
-									className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${iconTints[index % iconTints.length]}`}
-								>
-									<Icon className="size-5" />
+								<span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-primary-secondary text-primary">
+									<Icon className="m-0 size-4" />
 								</span>
 
 								<span className="flex min-w-0 flex-1 flex-col gap-0.5">
-									<span className="truncate font-display text-base font-semibold text-default">
+									<span className="truncate font-display text-sm font-semibold text-default">
 										{item.name}
 									</span>
 									{item.desc && (
@@ -82,7 +73,7 @@ export const HomeCategories = ({ selectedId, onSelect }: HomeCategoriesProps) =>
 										</span>
 									)}
 								</span>
-							</button>
+							</Button>
 						);
 					})}
 				</div>

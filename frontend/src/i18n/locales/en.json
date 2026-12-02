@@ -162,6 +162,16 @@
 		"showingEvents_other": "Showing {{count}} events",
 		"welcomeBack": "Welcome back"
 	},
+	"HomeBenefits": {
+		"bookingDescription": "Reserve in a few clicks and keep every ticket in one place.",
+		"bookingTitle": "Simple, secure booking",
+		"communityDescription": "Follow organizers and find experiences with people like you.",
+		"communityTitle": "Made for community",
+		"curatedDescription": "Discover thoughtfully curated experiences from trusted organizers.",
+		"curatedTitle": "Events worth your time",
+		"label": "Why Eventra?",
+		"title": "Everything you need to show up"
+	},
 	"HomeCategories": {
 		"allCategories": "All Categories",
 		"allDescription": "Explore upcoming events across every category.",
@@ -174,6 +184,12 @@
 		"thisWeek": "This Week",
 		"thisWeekend": "This Weekend",
 		"today": "Today"
+	},
+	"HomeOrganizerBanner": {
+		"description": "Create event pages, sell tickets, and grow your community with tools that keep every step simple.",
+		"eyebrow": "For event organizers",
+		"startCreating": "Start creating",
+		"title": "Bring people together. We’ll handle the details."
 	},
 	"IncomingRequestsTab": {
 		"accept": "Accept",

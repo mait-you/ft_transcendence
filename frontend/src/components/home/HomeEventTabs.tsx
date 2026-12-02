@@ -65,18 +65,18 @@ export const HomeEventTabs = ({ categoryId }: HomeEventTabsProps) => {
 
 	return (
 		<section className="flex flex-col gap-6 text-start">
-			<Tabs
-				label={t("HomeEventTabs.label")}
-				variant="default"
-				fitContent
-				items={tabs}
-				selectedKey={activeTab}
-				onSelectionChange={(key) => {
-					setActiveTab(String(key) as EventTab);
-				}}
-				className="max-w-full"
-			/>
-
+			<div className="flex justify-center">
+				<Tabs
+					label={t("HomeEventTabs.label")}
+					variant="default"
+					size="lg"
+					fitContent
+					items={tabs}
+					selectedKey={activeTab}
+					onSelectionChange={(key) => setActiveTab(String(key) as EventTab)}
+					className="max-w-full"
+				/>
+			</div>
 			<ResultsState
 				loading={loading}
 				error={error ? { message: t("Home.eventsError") } : null}

@@ -166,6 +166,16 @@
 		"showingEvents_zero": "لا توجد فعاليات",
 		"welcomeBack": "مرحباً بعودتك"
 	},
+	"HomeBenefits": {
+		"bookingDescription": "احجز ببضع نقرات واحتفظ بكل تذاكرك في مكان واحد.",
+		"bookingTitle": "حجز بسيط وآمن",
+		"communityDescription": "تابع المنظمين واكتشف تجارب مع أشخاص يشبهونك.",
+		"communityTitle": "صُمّم للمجتمع",
+		"curatedDescription": "اكتشف تجارب مختارة بعناية من منظمين موثوقين.",
+		"curatedTitle": "فعاليات تستحق وقتك",
+		"label": "لماذا Eventra؟",
+		"title": "كل ما تحتاجه لتكون حاضرًا"
+	},
 	"HomeCategories": {
 		"allCategories": "جميع الفئات",
 		"allDescription": "استكشف الفعاليات القادمة في جميع الفئات.",
@@ -178,6 +188,12 @@
 		"thisWeek": "هذا الأسبوع",
 		"thisWeekend": "عطلة نهاية الأسبوع",
 		"today": "اليوم"
+	},
+	"HomeOrganizerBanner": {
+		"description": "أنشئ صفحات فعالياتك، وبِع التذاكر، ونمِّ مجتمعك بأدوات تجعل كل خطوة بسيطة.",
+		"eyebrow": "لمنظمي الفعاليات",
+		"startCreating": "ابدأ الإنشاء",
+		"title": "اجمع الناس معًا. ونحن نتكفّل بالتفاصيل."
 	},
 	"IncomingRequestsTab": {
 		"accept": "قبول",
