@@ -11,3 +11,8 @@ scrape_configs:
     - job_name: postgres
       static_configs:
           - targets: ["postgres-exporter:9187"]
+storage:
+    tsdb:
+        retention:
+            time: 30d
+            size: 1GB
