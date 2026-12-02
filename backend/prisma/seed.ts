@@ -58,6 +58,15 @@ async function main() {
 			user_role: "ORGANIZER" as const,
 		},
 		{
+			email: "user@email.com",
+			hashed_password: hashedPassword,
+			username: "user",
+			display_name: "user_name",
+			bio: "lorm epsum.",
+			user_lang: "en" as const,
+			user_role: "USER" as const,
+		},
+		{
 			email: "mait-you@email.com",
 			hashed_password: hashedPassword,
 			username: "mait-you",

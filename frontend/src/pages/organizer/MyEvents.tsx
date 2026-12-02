@@ -1,9 +1,9 @@
-import { Tabs, Pagination, Alert, Button } from "@/components/ui";
-import { ROUTES } from "@/constants";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LuPlus } from "react-icons/lu";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { Tabs, Pagination, Alert, Button } from "@/components/ui";
+import { ROUTES } from "@/constants";
 import { useOrganizerEvents } from "@/hooks/events/useOrganizerEvents";
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { DataToolbar, type SortOption } from "@/components/layout/dashboard/events/DataToolbar";
@@ -22,8 +22,8 @@ const VALID_STATUS_TABS = new Set([
 ]);
 
 export const MyEvents = () => {
-	const { t } = useTranslation();
 	const navigate = useNavigate();
+	const { t } = useTranslation();
 	const [searchParams] = useSearchParams();
 	const limit = 10;
 	const [searchQuery, setSearchQuery] = useState("");

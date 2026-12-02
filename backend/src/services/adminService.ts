@@ -11,6 +11,7 @@ import type {
 } from "../types/adminDashboard.types.js";
 import { createNotification } from "./notificationsService.js";
 import { emitNotification } from "../config/socket.js";
+import { removeImage } from "../utils/image.js";
 import { toNotificationDTO } from "../utils/notificationUtils.js";
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
@@ -23,6 +24,7 @@ export interface AdminUserQueryParams {
 	page: number;
 	limit: number;
 	role?: UserRole;
+	status?: "active" | "inactive";
 	search?: string;
 }
 
@@ -48,11 +50,15 @@ async function adminFetchAllUsers({
 	page,
 	limit,
 	role,
+	status,
 	search,
 }: AdminUserQueryParams): Promise<{ users: AdminUserView[]; totalUsers: number }> {
 	const where: Prisma.usersWhereInput = {};
 	if (role) {
 		where.user_role = role;
+	}
+	if (status) {
+		where.is_active = status === "active";
 	}
 	if (search) {
 		where.display_name = {
@@ -353,9 +359,10 @@ async function adminDeleteById(id: string): Promise<{ id: string } | null> {
 	try {
 		const event = await prisma.events.delete({
 			where: { id },
-			select: { id: true },
+			select: { id: true, cover_image: true },
 		});
-		return event;
+		await removeImage(event.cover_image, "cover");
+		return { id: event.id };
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
 			return null;
