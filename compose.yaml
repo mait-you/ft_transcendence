@@ -25,8 +25,9 @@ services:
         expose:
             - "5173"
         environment:
-            - VITE_API_URL
-            - __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=frontend
+            VITE_API_URL: ${VITE_API_URL}
+            VITE_STRIPE_PUBLISHABLE_KEY: ${STRIPE_PUBLISHABLE_KEY}
+            __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS: frontend
         volumes:
             - ./frontend:/app
             - frontend_node_modules:/app/node_modules
@@ -69,6 +70,7 @@ services:
             GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
             GOOGLE_CLIENT_REDIRECT_URI: ${GOOGLE_CLIENT_REDIRECT_URI}
             REDIS_URL: ${REDIS_URL}
+            STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
         volumes:
             - ./backend:/app
             - backend_node_modules:/app/node_modules
