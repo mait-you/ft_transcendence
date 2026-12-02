@@ -200,6 +200,10 @@
 		"welcomeBack": "Welcome back"
 	},
 	"MyEvents": {
+		"workspaceBadge": "Organizer workspace",
+		"title": "My Events",
+		"subtitle": "Create, review, and manage every stage of your events.",
+		"createButton": "Create Event",
 		"errorActionFailed": "Action Failed",
 		"errorDelete": "Failed to delete event",
 		"errorPublish": "Failed to publish event",
@@ -350,7 +354,76 @@
 		"organizerMenu": "Organizer menu",
 		"overview": "Overview",
 		"systemStatus": "System Status",
+		"users": "Users",
 		"workspace": "Workspace"
+	},
+	"AdminUsers": {
+		"headerBadge": "Platform management",
+		"headerTitle": "Users",
+		"headerSubtitle": "Manage roles, access, and account health across Eventra.",
+		"filters": {
+			"searchPlaceholder": "Search users by name",
+			"searchAria": "Search users",
+			"roleLabel": "Role",
+			"roleAria": "Filter by role",
+			"allRoles": "All roles",
+			"roleUser": "User",
+			"roleOrganizer": "Organizer",
+			"roleAdmin": "Admin",
+			"statusLabel": "Status",
+			"statusAria": "Filter by status",
+			"allStatuses": "All statuses",
+			"statusActive": "Active",
+			"statusInactive": "Inactive"
+		},
+		"table": {
+			"ariaLabel": "Users management table",
+			"colUser": "User",
+			"colRole": "Role",
+			"colStatus": "Status",
+			"colEmail": "Email",
+			"colActions": "Actions",
+			"joined": "Joined {{month}} {{year}}",
+			"currentAccount": "Current account · Self-deactivation protected",
+			"emptyMessage": "No users found matching your criteria.",
+			"errorLoadFailed": "Failed to load users."
+		},
+		"actions": {
+			"view": "View",
+			"deactivate": "Deactivate / Ban",
+			"activate": "Activate",
+			"protected": "Protected",
+			"changeRole": "Change Role",
+			"cannotChangeSelfRole": "Cannot change your own role"
+		},
+		"modals": {
+			"viewTitle": "User Details",
+			"viewSubtitle": "Account overview and platform activity",
+			"personalInfo": "Account Information",
+			"activityStats": "Platform Activity",
+			"totalEvents": "Events Created",
+			"bio": "Bio",
+			"location": "Location",
+			"noBio": "No bio provided.",
+			"notSpecified": "Not specified",
+			"language": "Preferred Language",
+			"theme": "Theme",
+			"joinedDate": "Joined Date",
+			"lastUpdated": "Last Profile Update",
+			"deactivateTitle": "Deactivate User Account",
+			"deactivateMessage": "Are you sure you want to deactivate \"{{name}}\"'s account? The user will immediately be barred from signing in and accessing Eventra.",
+			"activateTitle": "Activate User Account",
+			"activateMessage": "Are you sure you want to reactivate \"{{name}}\"'s account? The user will regain access to sign in and interact with Eventra.",
+			"changeRoleTitle": "Change User Role",
+			"changeRoleMessage": "Select the new permission level for \"{{name}}\":",
+			"roleUserDesc": "Standard attendee. Can browse events, purchase tickets, and manage profile.",
+			"roleOrganizerDesc": "Event host. Can create and publish events, manage tickets, and view organizer analytics.",
+			"roleAdminDesc": "Platform administrator. Full administrative access to moderation and settings.",
+			"saveRole": "Save Role",
+			"savingRole": "Saving...",
+			"cancel": "Cancel",
+			"close": "Close"
+		}
 	},
 	"SystemStatus": {
 		"card": {
@@ -489,6 +562,13 @@
 		"testimonialAuthor": "Monir F.",
 		"testimonialRole": "Community organizer",
 		"backToEventra": "Back to Eventra"
+	},
+	"CreateEvent": {
+		"badge": "EVENT CREATION",
+		"workspaceBadge": "EVENT CREATION",
+		"title": "Create New Event",
+		"subtitle": "Fill in the details below to organize and publish your event.",
+		"backToEvents": "Back to Events"
 	},
 	"Notifications": {
 		"title": "Notifications",

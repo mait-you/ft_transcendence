@@ -28,7 +28,6 @@ export const eventQuerySchema = z
 			.transform((value) => value === "true")
 			.optional(),
 		sort: z.enum(EVENT_SORTS).default("start_date:asc"),
-		// TODO: Reuse paginationQuerySchema and keep this endpoint's existing pagination rules.
 		page: z.coerce.number().int().min(1).max(1000).default(1),
 		limit: z.coerce.number().int().min(1).max(50).default(12),
 	})
@@ -62,7 +61,15 @@ const baseEventSchema = z.object({
 		.optional()
 		.nullable(),
 
-	coverImage: z.url("Invalid image url").optional().nullable(),
+	coverImage: z
+		.string()
+		.trim()
+		.refine((val) => !val || val.startsWith("/api/uploads/") || /^https?:\/\//.test(val), {
+			message: "Invalid image URL or upload path",
+		})
+		.optional()
+		.nullable()
+		.or(z.literal("")),
 
 	startDate: z.iso.datetime("Invalid date format").refine((date) => new Date(date) > new Date(), {
 		message: "Event start date must be in the future",

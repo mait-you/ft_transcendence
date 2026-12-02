@@ -70,6 +70,12 @@ export type NewUser = Pick<
 	"id" | "email" | "display_name" | "avatar_url" | "user_role" | "is_active"
 >;
 
+export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
+
+export type AdminUserDetail = AdminUserView & {
+	total_events_created: number | string;
+};
+
 export interface UsersQuery extends PaginationQuery {
 	q?: string;
 }
