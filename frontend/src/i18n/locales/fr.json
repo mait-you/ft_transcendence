@@ -64,7 +64,9 @@
 		"viewEvent": "Voir l'événement"
 	},
 	"EventDetails": {
+		"about": "À propos de l'événement",
 		"arrivalNotice": "Veuillez arriver 15 minutes avant le début de l'événement pour l'enregistrement et le placement.",
+		"availability": "Disponibilité",
 		"contactOrganizer": "Contacter l'organisateur",
 		"errorTitle": "Impossible d'afficher l'événement",
 		"free": "Gratuit",
@@ -75,7 +77,11 @@
 		"notFound": "Événement introuvable.",
 		"organizer": "Organisateur",
 		"price": "Prix",
-		"uncategorized": "Non catégorisé"
+		"soldOut": "Complet",
+		"ticketsLeft_one": "{{count}} billet restant",
+		"ticketsLeft_other": "{{count}} billets restants",
+		"uncategorized": "Non catégorisé",
+		"unlimited": "Places illimitées"
 	},
 	"EventFilters": {
 		"allCategories": "Toutes les catégories",

@@ -2,10 +2,8 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 import { Card, Separator } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuArrowRight, LuCalendar, LuClock, LuMapPin } from "react-icons/lu";
-import { useNavigate } from "react-router-dom";
 
 import { Button, Chip } from "@/components/ui";
-import { ROUTES } from "@/constants";
 import { useLanguage } from "@/hooks";
 import type { Event } from "@/types";
 import { formatDate } from "@/utils/formatDate";
@@ -46,7 +44,6 @@ const EventCardContainer = ({
 }: EventCardContainerProps) => {
 	const { t } = useTranslation();
 	const { language } = useLanguage();
-	const navigate = useNavigate();
 	const [failedImage, setFailedImage] = useState<string | null>(null);
 
 	const cover = event.cover_image;
@@ -55,7 +52,7 @@ const EventCardContainer = ({
 		Number(event.price) === 0 ? t("EventCard.free") : formatPrice(event.price, language);
 	const location = event.event_location ?? t("EventCard.locationNotProvided");
 	const category = event.categories?.categorie_name ?? t("EventCard.uncategorized");
-	const openEvent = () => navigate(ROUTES.EVENT_DETAILS.replace(":id", event.id));
+	const openEvent = () => {};
 
 	return (
 		<EventCardContext.Provider

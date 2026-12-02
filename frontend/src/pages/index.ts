@@ -7,7 +7,6 @@ export * from "./user/BecomeOrganizer";
 export * from "./organizer/Dashboard";
 export * from "./admin/AdminDashboard";
 export * from "./admin/SystemStatus";
-export * from "./events/EventDetails";
 export * from "./internal-tools/DesignSystemPreview";
 export * from "./errors/NotFound";
 export * from "./auth/Login";

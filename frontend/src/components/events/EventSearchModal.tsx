@@ -2,10 +2,8 @@ import { useContext, useMemo, useState } from "react";
 import { Description, Kbd, Label, ListBox, Modal, OverlayTriggerStateContext } from "@heroui/react";
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 
 import { Button, ResultsState, SearchField } from "@/components/ui";
-import { ROUTES } from "@/constants";
 import { useEvents, useLanguage } from "@/hooks";
 import { formatDate } from "@/utils/formatDate";
 
@@ -19,7 +17,6 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 	const [searchTxt, setSearchTxt] = useState("");
 	const [prevOpen, setPrevOpen] = useState(false);
 	const { language } = useLanguage();
-	const navigate = useNavigate();
 
 	const overlayState = useContext(OverlayTriggerStateContext);
 	const isOpen = overlayState?.isOpen ?? false;
@@ -44,7 +41,6 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 		close?.();
 		overlayState?.close();
 		onClose?.();
-		navigate(ROUTES.EVENT_DETAILS.replace(":id", id));
 	};
 
 	return (

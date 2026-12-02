@@ -19,7 +19,6 @@ const BecomeOrganizer = lazy(() => import("@/pages/user/BecomeOrganizer"));
 const Dashboard = lazy(() => import("@/pages/organizer/Dashboard"));
 const AdminDashboard = lazy(() => import("@/pages/admin/AdminDashboard"));
 const SystemStatus = lazy(() => import("@/pages/admin/SystemStatus"));
-const EventDetails = lazy(() => import("@/pages/events/EventDetails"));
 const DesignSystemPreview = lazy(() => import("@/pages/internal-tools/DesignSystemPreview"));
 const Login = lazy(() => import("@/pages/auth/Login"));
 const Register = lazy(() => import("@/pages/auth/Register"));
@@ -113,7 +112,6 @@ const App = () => {
 							<Route path={ROUTES.ADMIN_DASHBOARD} element={<AdminDashboard />} />
 							<Route path={ROUTES.SYSTEM_STATUS} element={<SystemStatus />} />
 						</Route>
-						<Route path={ROUTES.EVENT_DETAILS} element={<EventDetails />} />
 						<Route path={ROUTES.DESIGN_SYSTEM} element={<DesignSystemPreview />} />
 						<Route
 							path={ROUTES.LOGIN}

@@ -64,7 +64,9 @@
 		"viewEvent": "View Event"
 	},
 	"EventDetails": {
+		"about": "About this event",
 		"arrivalNotice": "Please arrive 15 minutes before the event starts for check-in and seating.",
+		"availability": "Availability",
 		"contactOrganizer": "Contact organizer",
 		"errorTitle": "Unable to display event",
 		"free": "Free",
@@ -75,7 +77,11 @@
 		"notFound": "Event not found.",
 		"organizer": "Organizer",
 		"price": "Price",
-		"uncategorized": "Uncategorized"
+		"soldOut": "Sold out",
+		"ticketsLeft_one": "{{count}} ticket left",
+		"ticketsLeft_other": "{{count}} tickets left",
+		"uncategorized": "Uncategorized",
+		"unlimited": "Unlimited spots"
 	},
 	"EventFilters": {
 		"allCategories": "All categories",

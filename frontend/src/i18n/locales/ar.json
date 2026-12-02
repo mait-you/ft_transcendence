@@ -64,7 +64,9 @@
 		"viewEvent": "عرض الفعالية"
 	},
 	"EventDetails": {
+		"about": "عن الفعالية",
 		"arrivalNotice": "يُرجى الحضور قبل 15 دقيقة من بدء الفعالية لتسجيل الدخول والجلوس.",
+		"availability": "التوفر",
 		"contactOrganizer": "التواصل مع المنظم",
 		"errorTitle": "تعذّر عرض الفعالية",
 		"free": "مجاني",
@@ -75,7 +77,14 @@
 		"notFound": "الفعالية غير موجودة.",
 		"organizer": "المنظم",
 		"price": "السعر",
-		"uncategorized": "غير مصنف"
+		"soldOut": "نفدت التذاكر",
+		"ticketsLeft_few": "{{count}} تذاكر متبقية",
+		"ticketsLeft_many": "{{count}} تذكرة متبقية",
+		"ticketsLeft_one": "تذكرة واحدة متبقية",
+		"ticketsLeft_other": "{{count}} تذكرة متبقية",
+		"ticketsLeft_two": "تذكرتان متبقيتان",
+		"uncategorized": "غير مصنف",
+		"unlimited": "أماكن غير محدودة"
 	},
 	"EventFilters": {
 		"allCategories": "جميع الفئات",

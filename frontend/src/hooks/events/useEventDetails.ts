@@ -10,6 +10,7 @@ export const useEventDetails = (id: string | undefined) => {
 		data: event = null,
 		isPending: loading,
 		error,
+		refetch,
 	} = useQuery({
 		queryKey: ["event", id],
 		queryFn: () => fetchEventById(id!),
@@ -17,7 +18,7 @@ export const useEventDetails = (id: string | undefined) => {
 	});
 
 	if (!id) {
-		return { event: null, loading: false, error: i18n.t("UseEventDetails.missingId") };
+		return { event: null, loading: false, error: i18n.t("UseEventDetails.missingId"), refetch };
 	}
 
 	let errorMessage: string | null = null;
@@ -28,7 +29,7 @@ export const useEventDetails = (id: string | undefined) => {
 		}
 	}
 
-	return { event, loading, error: errorMessage };
+	return { event, loading, error: errorMessage, refetch };
 };
 
 export default useEventDetails;
