@@ -15,7 +15,6 @@ const roleColorMap: Record<string, "danger" | "primary" | "default"> = {
 export interface UserCardProps {
 	user: AdminUserView;
 	isCurrent?: boolean;
-	actionLoadingId?: string | null;
 	onViewUser?: (user: AdminUserView) => void;
 	onChangeRole?: (user: AdminUserView) => void;
 	onToggleStatus?: (user: AdminUserView) => void;
@@ -24,7 +23,6 @@ export interface UserCardProps {
 export const UserCard = ({
 	user,
 	isCurrent,
-	actionLoadingId,
 	onViewUser,
 	onChangeRole,
 	onToggleStatus,
@@ -53,7 +51,7 @@ export const UserCard = ({
 					</div>
 				</div>
 
-				<div className="flex items-center gap-1.5 flex-shrink-0">
+				<div className="flex items-center gap-1.5">
 					<button
 						type="button"
 						className={`inline-flex items-center gap-1 transition-transform ${
@@ -104,8 +102,8 @@ export const UserCard = ({
 				<UserActionButtons
 					user={user}
 					isCurrent={isCurrent}
-					actionLoadingId={actionLoadingId}
 					onViewUser={onViewUser}
+					onChangeRole={onChangeRole}
 					onToggleStatus={onToggleStatus}
 				/>
 			</Card.Footer>

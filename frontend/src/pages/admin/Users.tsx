@@ -34,7 +34,6 @@ export const Users = () => {
 
 	const [users, setUsers] = useState<AdminUserView[]>([]);
 	const [resultsStatus, setResultsStatus] = useState<ResultTypes>("loading");
-	const [actionLoadingId] = useState<string | null>(null);
 	const [actionError, setActionError] = useState<string | null>(null);
 
 	const [userForView, setUserForView] = useState<AdminUserView | null>(null);
@@ -52,6 +51,7 @@ export const Users = () => {
 					page: currentPage,
 					limit,
 					role: roleFilter === "all" ? undefined : roleFilter,
+					status: statusFilter === "all" ? undefined : statusFilter,
 					search: searchQuery.trim() || undefined,
 				});
 
@@ -65,7 +65,7 @@ export const Users = () => {
 		};
 
 		loadUsers();
-	}, [currentPage, searchQuery, roleFilter]);
+	}, [currentPage, searchQuery, roleFilter, statusFilter]);
 
 	const handleConfirmStatus = async (targetUser: AdminUserView) => {
 		try {
@@ -102,11 +102,6 @@ export const Users = () => {
 		}
 	};
 
-	const displayedUsers =
-		statusFilter === "all"
-			? users
-			: users.filter((u) => (statusFilter === "active" ? u.is_active : !u.is_active));
-
 	return (
 		<>
 			<PageHeader
@@ -127,7 +122,10 @@ export const Users = () => {
 					setCurrentPage(1);
 				}}
 				statusFilter={statusFilter}
-				onStatusChange={setStatusFilter}
+				onStatusChange={(value) => {
+					setStatusFilter(value);
+					setCurrentPage(1);
+				}}
 			/>
 
 			{actionError && (
@@ -142,11 +140,10 @@ export const Users = () => {
 			)}
 
 			<UsersTable
-				users={displayedUsers}
+				users={users}
 				resultsStatus={resultsStatus}
 				totalFilteredCount={totalUsers}
 				currentUserId={currentUser?.id}
-				actionLoadingId={actionLoadingId}
 				onViewUser={(user) => setUserForView(user)}
 				onChangeRole={(user) => setUserForRole(user)}
 				onToggleStatus={(user) => setUserForStatus(user)}

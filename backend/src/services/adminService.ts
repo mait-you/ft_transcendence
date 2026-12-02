@@ -22,6 +22,7 @@ export interface AdminUserQueryParams {
 	page: number;
 	limit: number;
 	role?: UserRole;
+	status?: "active" | "inactive";
 	search?: string;
 }
 
@@ -47,11 +48,15 @@ async function adminFetchAllUsers({
 	page,
 	limit,
 	role,
+	status,
 	search,
 }: AdminUserQueryParams): Promise<{ users: AdminUserView[]; totalUsers: number }> {
 	const where: Prisma.usersWhereInput = {};
 	if (role) {
 		where.user_role = role;
+	}
+	if (status) {
+		where.is_active = status === "active";
 	}
 	if (search) {
 		where.display_name = {

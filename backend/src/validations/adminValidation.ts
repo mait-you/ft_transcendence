@@ -15,6 +15,12 @@ const EVENT_STATUS = [
 
 export const UserQuerySchema = paginationQuerySchema.extend({
 	role: z.string().trim().toUpperCase().pipe(z.enum(ROLES)).optional(),
+	status: z
+		.string()
+		.trim()
+		.toLowerCase()
+		.pipe(z.enum(["active", "inactive"]))
+		.optional(),
 	search: z.string().trim().optional(),
 });
 
