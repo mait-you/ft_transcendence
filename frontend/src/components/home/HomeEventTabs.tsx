@@ -12,7 +12,7 @@ import type { EventFilters } from "@/types";
 
 type EventTab = "weekend" | "week" | "today" | "month";
 
-const getTabFilters = (tab: EventTab): EventFilters => {
+const getTabFilters = (tab: EventTab, categoryId?: string): EventFilters => {
 	const now = dayjs();
 
 	const ranges = {
@@ -28,16 +28,32 @@ const getTabFilters = (tab: EventTab): EventFilters => {
 		upcoming: true,
 		from: from.toISOString(), // UTC, ending with Z
 		to: to.toISOString(), // UTC, ending with Z
+		categoryId,
 		sort: "start_date:asc",
 	};
 };
 
-export const HomeEventTabs = () => {
+export interface HomeEventTabsProps {
+	categoryId?: string;
+}
+
+export const HomeEventTabs = ({ categoryId }: HomeEventTabsProps) => {
 	const { t } = useTranslation();
 	const [activeTab, setActiveTab] = useState<EventTab>("weekend");
-	const [page, setPage] = useState(1);
+	const filterKey = `${activeTab}:${categoryId ?? ""}`;
 
-	const filters = useMemo(() => getTabFilters(activeTab), [activeTab]);
+	const [paginationState, setPaginationState] = useState({
+		key: filterKey,
+		page: 1,
+	});
+
+	// reset to page 1 if the filters differ.
+	const page = paginationState.key === filterKey ? paginationState.page : 1;
+	const setPage = (page: number) => {
+		setPaginationState({ key: filterKey, page });
+	};
+
+	const filters = useMemo(() => getTabFilters(activeTab, categoryId), [activeTab, categoryId]);
 	const { events, meta: pagination, loading, error, refetch } = useEventPage(filters, page, 3);
 
 	const tabs: TabItem[] = [
@@ -57,7 +73,6 @@ export const HomeEventTabs = () => {
 				selectedKey={activeTab}
 				onSelectionChange={(key) => {
 					setActiveTab(String(key) as EventTab);
-					setPage(1);
 				}}
 				className="max-w-full"
 			/>

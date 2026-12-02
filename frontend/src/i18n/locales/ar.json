@@ -166,6 +166,12 @@
 		"showingEvents_zero": "لا توجد فعاليات",
 		"welcomeBack": "مرحباً بعودتك"
 	},
+	"HomeCategories": {
+		"allCategories": "جميع الفئات",
+		"allDescription": "استكشف الفعاليات القادمة في جميع الفئات.",
+		"empty": "لا توجد فئات متاحة.",
+		"title": "الفئات"
+	},
 	"HomeEventTabs": {
 		"label": "تصفية الفعاليات حسب التاريخ",
 		"thisMonth": "هذا الشهر",

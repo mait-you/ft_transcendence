@@ -162,6 +162,12 @@
 		"showingEvents_other": "{{count}} événements affichés",
 		"welcomeBack": "Bon retour"
 	},
+	"HomeCategories": {
+		"allCategories": "Toutes les catégories",
+		"allDescription": "Explorez les événements à venir dans toutes les catégories.",
+		"empty": "Aucune catégorie disponible.",
+		"title": "Catégories"
+	},
 	"HomeEventTabs": {
 		"label": "Filtrer les événements par date",
 		"thisMonth": "Ce mois-ci",
