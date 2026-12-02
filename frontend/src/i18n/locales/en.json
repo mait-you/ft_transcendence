@@ -363,7 +363,7 @@
 		"headerTitle": "Users",
 		"headerSubtitle": "Manage roles, access, and account health across Eventra.",
 		"filters": {
-			"searchPlaceholder": "Search users by name or email",
+			"searchPlaceholder": "Search users by name",
 			"searchAria": "Search users",
 			"roleLabel": "Role",
 			"roleAria": "Filter by role",

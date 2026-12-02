@@ -367,7 +367,7 @@
 		"headerTitle": "المستخدمون",
 		"headerSubtitle": "إدارة الأدوار والصلاحيات وصحة الحسابات عبر Eventra.",
 		"filters": {
-			"searchPlaceholder": "البحث عن المستخدمين بالاسم أو البريد الإلكتروني",
+			"searchPlaceholder": "البحث عن المستخدمين بالاسم",
 			"searchAria": "البحث عن المستخدمين",
 			"roleLabel": "الدور",
 			"roleAria": "تصفية حسب الدور",

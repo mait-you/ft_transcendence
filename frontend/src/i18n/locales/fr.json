@@ -363,7 +363,7 @@
 		"headerTitle": "Utilisateurs",
 		"headerSubtitle": "Gérer les rôles, les accès et la santé des comptes sur Eventra.",
 		"filters": {
-			"searchPlaceholder": "Rechercher par nom ou email",
+			"searchPlaceholder": "Rechercher par nom",
 			"searchAria": "Rechercher des utilisateurs",
 			"roleLabel": "Rôle",
 			"roleAria": "Filtrer par rôle",
