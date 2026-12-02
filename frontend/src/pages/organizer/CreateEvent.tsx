@@ -12,7 +12,7 @@ export const CreateEvent = () => {
 	const navigate = useNavigate();
 
 	return (
-		<div className="pb-16 max-w-7xl mx-auto">
+		<div className="pb-16">
 			<PageHeader
 				badge={t("CreateEvent.workspaceBadge")}
 				title={t("CreateEvent.title")}

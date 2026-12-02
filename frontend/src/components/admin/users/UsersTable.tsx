@@ -21,7 +21,6 @@ export interface UsersTableProps {
 	totalFilteredCount: number;
 	skeletonCount?: number;
 	currentUserId?: string;
-	actionLoadingId?: string | null;
 	onViewUser?: (user: AdminUserView) => void;
 	onChangeRole?: (user: AdminUserView) => void;
 	onToggleStatus?: (user: AdminUserView) => void;
@@ -33,7 +32,6 @@ export const UsersTable = ({
 	totalFilteredCount,
 	skeletonCount = 4,
 	currentUserId,
-	actionLoadingId,
 	onViewUser,
 	onChangeRole,
 	onToggleStatus,
@@ -147,7 +145,6 @@ export const UsersTable = ({
 												<UserActionButtons
 													user={user}
 													isCurrent={isCurrent}
-													actionLoadingId={actionLoadingId}
 													onViewUser={onViewUser}
 													onChangeRole={onChangeRole}
 													onToggleStatus={onToggleStatus}
@@ -169,7 +166,6 @@ export const UsersTable = ({
 						key={user.id}
 						user={user}
 						isCurrent={currentUserId === user.id}
-						actionLoadingId={actionLoadingId}
 						onViewUser={onViewUser}
 						onChangeRole={onChangeRole}
 						onToggleStatus={onToggleStatus}

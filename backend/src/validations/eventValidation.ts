@@ -28,7 +28,6 @@ export const eventQuerySchema = z
 			.transform((value) => value === "true")
 			.optional(),
 		sort: z.enum(EVENT_SORTS).default("start_date:asc"),
-		// TODO: Reuse paginationQuerySchema and keep this endpoint's existing pagination rules.
 		page: z.coerce.number().int().min(1).max(1000).default(1),
 		limit: z.coerce.number().int().min(1).max(50).default(12),
 	})

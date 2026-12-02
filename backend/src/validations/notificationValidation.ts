@@ -2,18 +2,22 @@ import z from "zod";
 import { uuidSchema } from "./globalValidation.js";
 
 export const NotificationQuerySchema = z.object({
-	// TODO: Reuse paginationQuerySchema and keep this endpoint's existing pagination rules.
-	page: z.coerce.number().int().min(1).default(1),
+	cursor: uuidSchema.optional(),
 	limit: z.coerce.number().int().min(1).max(100).default(20),
 	unreadOnly: z
 		.enum(["true", "false"])
 		.transform((value) => value === "true")
 		.optional(),
+	since: z.iso.datetime().optional(),
 });
 
 export const NotificationPayloadSchema = z.discriminatedUnion("action", [
 	z.object({
 		action: z.literal("ticket_booked"),
+		ticketId: uuidSchema,
+	}),
+	z.object({
+		action: z.literal("ticket_sold"),
 		ticketId: uuidSchema,
 	}),
 	z.object({

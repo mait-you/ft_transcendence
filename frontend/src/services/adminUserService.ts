@@ -5,6 +5,7 @@ export interface AdminUsersQuery {
 	page?: number;
 	limit?: number;
 	role?: UserRole;
+	status?: "active" | "inactive";
 	search?: string;
 }
 

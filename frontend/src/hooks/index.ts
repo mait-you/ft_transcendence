@@ -8,6 +8,8 @@ export * from "./auth/useAuth";
 export * from "./theme/useTheme";
 export * from "./language/useLanguage";
 export * from "./user/useProfile";
+export * from "./notifications/useNotifications";
+export * from "./notifications/useNotificationList";
 export * from "./user/usePublicProfile";
 export * from "./friends/useFriends";
 export * from "./friends/useIncomingRequests";

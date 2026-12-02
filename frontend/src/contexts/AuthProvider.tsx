@@ -1,4 +1,4 @@
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, useCallback, useRef, useState } from "react";
 
 import { useSessionRestore } from "@/hooks/auth/useSessionRestore";
 import { logoutUser } from "@/services/authService";
@@ -14,6 +14,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 	const [sessionId, setSessionId] = useState<number | null>(null);
 	const sessionCounterRef = useRef(0);
 	const activeSessionIdRef = useRef<number | null>(null);
+
+	const updateAccessToken = useCallback((token: string) => {
+		if (activeSessionIdRef.current === null) {
+			return false;
+		}
+		setAccessToken(token);
+		setApiToken(token);
+		return true;
+	}, []);
 
 	const login = (u: MeUser, token: string) => {
 		const nextSessionId = ++sessionCounterRef.current;
@@ -58,6 +67,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 				login,
 				logout,
 				updateUser,
+				updateAccessToken,
 			}}
 		>
 			{children}

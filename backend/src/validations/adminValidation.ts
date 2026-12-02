@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { paginationQuerySchema } from "./globalValidation.js";
 
 const ROLES = ["ADMIN", "ORGANIZER", "USER"] as const;
 
@@ -12,11 +13,14 @@ const EVENT_STATUS = [
 	"completed",
 ] as const;
 
-export const UserQuerySchema = z.object({
-	// TODO: Reuse paginationQuerySchema and keep this endpoint's existing pagination rules.
-	page: z.coerce.number().int().min(1).default(1),
-	limit: z.coerce.number().int().min(1).max(100).default(10),
+export const UserQuerySchema = paginationQuerySchema.extend({
 	role: z.string().trim().toUpperCase().pipe(z.enum(ROLES)).optional(),
+	status: z
+		.string()
+		.trim()
+		.toLowerCase()
+		.pipe(z.enum(["active", "inactive"]))
+		.optional(),
 	search: z.string().trim().optional(),
 });
 
@@ -28,10 +32,7 @@ export const statusSchema = z.object({
 	isActive: z.boolean(),
 });
 
-export const EventQuerySchema = z.object({
-	// TODO: Reuse paginationQuerySchema and keep this endpoint's existing pagination rules.
-	page: z.coerce.number().int().min(1).default(1),
-	limit: z.coerce.number().int().min(1).max(100).default(10),
+export const EventQuerySchema = paginationQuerySchema.extend({
 	status: z.string().trim().toLowerCase().pipe(z.enum(EVENT_STATUS)).optional(),
 	search: z.string().trim().optional(),
 });

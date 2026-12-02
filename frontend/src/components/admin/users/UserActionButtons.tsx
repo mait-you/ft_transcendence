@@ -5,7 +5,6 @@ import type { AdminUserView } from "@/types";
 export interface UserActionButtonsProps {
 	user: AdminUserView;
 	isCurrent?: boolean;
-	actionLoadingId?: string | null;
 	onViewUser?: (user: AdminUserView) => void;
 	onChangeRole?: (user: AdminUserView) => void;
 	onToggleStatus?: (user: AdminUserView) => void;
@@ -14,13 +13,11 @@ export interface UserActionButtonsProps {
 export const UserActionButtons = ({
 	user,
 	isCurrent,
-	actionLoadingId,
 	onViewUser,
 	onChangeRole,
 	onToggleStatus,
 }: UserActionButtonsProps) => {
 	const { t } = useTranslation();
-	const isLoading = actionLoadingId === user.id;
 
 	return (
 		<div className="flex items-center gap-2">
@@ -45,8 +42,6 @@ export const UserActionButtons = ({
 					<Button
 						variant={user.is_active ? "danger-soft" : "primary"}
 						size="sm"
-						isPending={isLoading}
-						isDisabled={actionLoadingId !== null && !isLoading}
 						onClick={() => onToggleStatus?.(user)}
 					>
 						{user.is_active

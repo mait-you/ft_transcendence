@@ -12,7 +12,6 @@ import { Alert, Pagination } from "@/components/ui";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/hooks/auth/useAuth";
-import { useDebounceValue } from "usehooks-ts";
 import {
 	fetchAdminUsers,
 	updateAdminUserRole,
@@ -30,13 +29,11 @@ export const Users = () => {
 	const [totalUsers, setTotalUsers] = useState(0);
 
 	const [searchQuery, setSearchQuery] = useState("");
-	const [debouncedSearch] = useDebounceValue(searchQuery, 350);
 	const [roleFilter, setRoleFilter] = useState<RoleFilter>("all");
 	const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
 
 	const [users, setUsers] = useState<AdminUserView[]>([]);
 	const [resultsStatus, setResultsStatus] = useState<ResultTypes>("loading");
-	const [actionLoadingId] = useState<string | null>(null);
 	const [actionError, setActionError] = useState<string | null>(null);
 
 	const [userForView, setUserForView] = useState<AdminUserView | null>(null);
@@ -45,18 +42,7 @@ export const Users = () => {
 	const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
 	const [isUpdatingRole, setIsUpdatingRole] = useState(false);
 
-	const [prevSearch, setPrevSearch] = useState(debouncedSearch);
-	const [prevRole, setPrevRole] = useState(roleFilter);
-
-	if (debouncedSearch !== prevSearch || roleFilter !== prevRole) {
-		setPrevSearch(debouncedSearch);
-		setPrevRole(roleFilter);
-		setCurrentPage(1);
-	}
-
 	useEffect(() => {
-		let isMounted = true;
-
 		const loadUsers = async () => {
 			setResultsStatus("loading");
 			setActionError(null);
@@ -65,28 +51,21 @@ export const Users = () => {
 					page: currentPage,
 					limit,
 					role: roleFilter === "all" ? undefined : roleFilter,
-					search: debouncedSearch.trim() || undefined,
+					status: statusFilter === "all" ? undefined : statusFilter,
+					search: searchQuery.trim() || undefined,
 				});
 
-				if (isMounted) {
-					setUsers(data.users);
-					setTotalPages(data.totalPages);
-					setTotalUsers(data.totalUsers);
-					setResultsStatus(data.users.length === 0 ? "empty" : "results");
-				}
+				setUsers(data.users);
+				setTotalPages(data.totalPages);
+				setTotalUsers(data.totalUsers);
+				setResultsStatus(data.users.length === 0 ? "empty" : "results");
 			} catch {
-				if (isMounted) {
-					setResultsStatus("error");
-				}
+				setResultsStatus("error");
 			}
 		};
 
 		loadUsers();
-
-		return () => {
-			isMounted = false;
-		};
-	}, [currentPage, debouncedSearch, roleFilter]);
+	}, [currentPage, searchQuery, roleFilter, statusFilter]);
 
 	const handleConfirmStatus = async (targetUser: AdminUserView) => {
 		try {
@@ -123,11 +102,6 @@ export const Users = () => {
 		}
 	};
 
-	const displayedUsers =
-		statusFilter === "all"
-			? users
-			: users.filter((u) => (statusFilter === "active" ? u.is_active : !u.is_active));
-
 	return (
 		<>
 			<PageHeader
@@ -138,11 +112,20 @@ export const Users = () => {
 
 			<UsersToolbar
 				searchQuery={searchQuery}
-				onSearchChange={setSearchQuery}
+				onSearchChange={(value) => {
+					setSearchQuery(value);
+					setCurrentPage(1);
+				}}
 				roleFilter={roleFilter}
-				onRoleChange={setRoleFilter}
+				onRoleChange={(value) => {
+					setRoleFilter(value);
+					setCurrentPage(1);
+				}}
 				statusFilter={statusFilter}
-				onStatusChange={setStatusFilter}
+				onStatusChange={(value) => {
+					setStatusFilter(value);
+					setCurrentPage(1);
+				}}
 			/>
 
 			{actionError && (
@@ -157,11 +140,10 @@ export const Users = () => {
 			)}
 
 			<UsersTable
-				users={displayedUsers}
+				users={users}
 				resultsStatus={resultsStatus}
 				totalFilteredCount={totalUsers}
 				currentUserId={currentUser?.id}
-				actionLoadingId={actionLoadingId}
 				onViewUser={(user) => setUserForView(user)}
 				onChangeRole={(user) => setUserForRole(user)}
 				onToggleStatus={(user) => setUserForStatus(user)}
@@ -180,6 +162,7 @@ export const Users = () => {
 			)}
 
 			<UserDetailsModal
+				key={userForView?.id}
 				user={userForView}
 				onClose={() => setUserForView(null)}
 				isCurrent={currentUser?.id === userForView?.id}

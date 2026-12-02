@@ -33,7 +33,6 @@ type FieldErrors = {
 	eventLocation?: string;
 	price?: string;
 	eventCapacity?: string;
-	coverImage?: string;
 };
 
 export const CreateEventForm = () => {
@@ -48,17 +47,16 @@ export const CreateEventForm = () => {
 	const [isFree, setIsFree] = useState(true);
 	const [price, setPrice] = useState<number>(0);
 	const [eventCapacity, setEventCapacity] = useState("");
+	const [coverFile, setCoverFile] = useState<File | null>(null);
+	const [coverPreview, setCoverPreview] = useState("");
 	const [coverImage, setCoverImage] = useState("");
 	const [imageError, setImageError] = useState(false);
-	const [uploadingImage, setUploadingImage] = useState(false);
 
 	const [categories, setCategories] = useState<Category[]>([]);
 	const [loadingCategories, setLoadingCategories] = useState(true);
 	const [submittingAction, setSubmittingAction] = useState<"draft" | "review" | null>(null);
 	const [error, setError] = useState<string | null>(null);
 	const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-
-	const minDateTime = new Date().toISOString().slice(0, 16);
 
 	useEffect(() => {
 		const loadCategories = async () => {
@@ -79,15 +77,29 @@ export const CreateEventForm = () => {
 		loadCategories();
 	}, []);
 
+	useEffect(() => {
+		return () => {
+			if (coverPreview) {
+				URL.revokeObjectURL(coverPreview);
+			}
+		};
+	}, [coverPreview]);
+
 	const clearError = (field: keyof FieldErrors) => {
 		if (fieldErrors[field]) {
 			setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
 		}
 	};
 
-	const handleImageFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+	const handleImageFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const file = e.target.files?.[0];
+		e.target.value = "";
 		if (!file) {
+			return;
+		}
+
+		if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+			setError("Only JPEG, PNG, and WebP images are allowed");
 			return;
 		}
 
@@ -96,26 +108,11 @@ export const CreateEventForm = () => {
 			return;
 		}
 
-		const inputElement = e.target;
-		setUploadingImage(true);
+		setCoverFile(file);
+		setCoverPreview(URL.createObjectURL(file));
+		setCoverImage("");
+		setImageError(false);
 		setError(null);
-		try {
-			const uploadedUrl = await uploadEventCover(file);
-			setCoverImage(uploadedUrl);
-			setImageError(false);
-			clearError("coverImage");
-		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setError(
-					err.response?.data?.message || "Failed to upload image. Please try again.",
-				);
-			} else {
-				setError("Failed to upload image. Please try again.");
-			}
-		} finally {
-			setUploadingImage(false);
-			inputElement.value = "";
-		}
 	};
 
 	const handleSave = async (submitForReview: boolean) => {
@@ -125,7 +122,6 @@ export const CreateEventForm = () => {
 			title,
 			categoryId,
 			eventDesc: eventDesc || undefined,
-			coverImage: coverImage || undefined,
 			startDate: startDate ? new Date(startDate).toISOString() : "",
 			endDate: endDate ? new Date(endDate).toISOString() : "",
 			eventLocation,
@@ -134,7 +130,7 @@ export const CreateEventForm = () => {
 		});
 
 		if (!validationRes.success) {
-			const { formErrors, fieldErrors: fErrors } = z.flattenError(validationRes.error);
+			const { fieldErrors: fErrors } = z.flattenError(validationRes.error);
 			setFieldErrors({
 				title: fErrors.title?.[0],
 				categoryId: fErrors.categoryId?.[0],
@@ -144,22 +140,24 @@ export const CreateEventForm = () => {
 				eventLocation: fErrors.eventLocation?.[0],
 				price: fErrors.price?.[0],
 				eventCapacity: fErrors.eventCapacity?.[0],
-				coverImage: fErrors.coverImage?.[0],
 			});
-
-			if (formErrors && formErrors.length > 0) {
-				setError(formErrors[0]);
-			}
 			return;
 		}
 
 		setSubmittingAction(submitForReview ? "review" : "draft");
 
 		try {
+			let uploadedCoverUrl = coverImage;
+			if (coverFile) {
+				uploadedCoverUrl = await uploadEventCover(coverFile);
+				setCoverImage(uploadedCoverUrl);
+				setCoverFile(null);
+			}
+
 			const payload = {
 				title: validationRes.data.title,
 				eventDesc: validationRes.data.eventDesc || null,
-				coverImage: validationRes.data.coverImage || null,
+				coverImage: uploadedCoverUrl || null,
 				startDate: validationRes.data.startDate,
 				endDate: validationRes.data.endDate,
 				eventLocation: validationRes.data.eventLocation,
@@ -303,7 +301,6 @@ export const CreateEventForm = () => {
 						<Input
 							type="datetime-local"
 							name="startDate"
-							min={minDateTime}
 							value={startDate}
 							onChange={(e) => {
 								setStartDate(e.target.value);
@@ -320,7 +317,6 @@ export const CreateEventForm = () => {
 						<Input
 							type="datetime-local"
 							name="endDate"
-							min={startDate || minDateTime}
 							value={endDate}
 							onChange={(e) => {
 								setEndDate(e.target.value);
@@ -396,7 +392,6 @@ export const CreateEventForm = () => {
 							step="0.5"
 							placeholder="0.00"
 							value={isFree ? 0 : price}
-							disabled={isFree}
 							onChange={(e) => {
 								setPrice(Number(e.target.value));
 								clearError("price");
@@ -448,15 +443,15 @@ export const CreateEventForm = () => {
 					type="file"
 					accept="image/jpeg,image/png,image/webp"
 					onChange={handleImageFileChange}
-					disabled={uploadingImage}
+					disabled={submittingAction !== null}
 					className="hidden"
 				/>
 
-				{coverImage && !imageError ? (
+				{coverPreview && !imageError ? (
 					<div className="space-y-3">
 						<div className="relative aspect-video w-full max-w-lg overflow-hidden rounded-xl border border-default bg-surface-sunken shadow-xs">
 							<img
-								src={coverImage}
+								src={coverPreview}
 								alt="Event cover preview"
 								className="h-full w-full object-cover"
 								onError={() => setImageError(true)}
@@ -466,20 +461,22 @@ export const CreateEventForm = () => {
 							<label
 								htmlFor="cover-image-upload"
 								className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-default bg-surface hover:bg-surface-raised text-default shadow-xs transition-colors ${
-									uploadingImage
+									submittingAction !== null
 										? "opacity-50 pointer-events-none"
 										: "cursor-pointer"
 								}`}
 							>
 								<LuUpload className="size-3.5" />
-								{uploadingImage ? "Uploading..." : "Change Image"}
+								Change Image
 							</label>
 							<Button
 								type="button"
 								variant="ghost"
 								size="sm"
-								isDisabled={uploadingImage}
+								isDisabled={submittingAction !== null}
 								onClick={() => {
+									setCoverFile(null);
+									setCoverPreview("");
 									setCoverImage("");
 									setImageError(false);
 								}}
@@ -493,48 +490,29 @@ export const CreateEventForm = () => {
 				) : (
 					<label
 						htmlFor="cover-image-upload"
-						className={`flex aspect-video w-full max-w-lg flex-col items-center justify-center rounded-xl border-2 border-dashed transition-all p-6 ${
-							uploadingImage
+						className={`flex aspect-video w-full max-w-lg flex-col items-center justify-center rounded-xl border-2 border-dashed border-default bg-surface-sunken hover:border-primary/60 hover:bg-surface-raised text-secondary transition-all p-6 ${
+							submittingAction !== null
 								? "opacity-70 pointer-events-none cursor-wait"
 								: "cursor-pointer"
-						} ${
-							fieldErrors.coverImage
-								? "border-danger bg-danger-soft/20 text-danger"
-								: "border-default bg-surface-sunken hover:border-primary/60 hover:bg-surface-raised text-secondary"
 						}`}
 					>
-						{uploadingImage ? (
-							<div className="flex flex-col items-center gap-2">
-								<div className="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-								<span className="text-sm font-medium text-default">
-									Uploading cover image...
-								</span>
+						<div className="flex flex-col items-center gap-2 text-center">
+							<div className="p-3 rounded-full bg-surface border border-default shadow-xs text-primary">
+								<LuUpload className="size-6" />
 							</div>
-						) : (
-							<div className="flex flex-col items-center gap-2 text-center">
-								<div className="p-3 rounded-full bg-surface border border-default shadow-xs text-primary">
-									<LuUpload className="size-6" />
-								</div>
-								<div>
-									<p className="text-sm font-semibold text-default">
-										Click to upload cover image
-									</p>
-									<p className="text-xs text-secondary mt-0.5">
-										PNG, JPG, or WebP (max 3 MB)
-									</p>
-								</div>
-								{imageError && (
-									<p className="text-xs text-danger mt-1">
-										Failed to load preview
-									</p>
-								)}
+							<div>
+								<p className="text-sm font-semibold text-default">
+									Click to upload cover image
+								</p>
+								<p className="text-xs text-secondary mt-0.5">
+									PNG, JPG, or WebP (max 3 MB)
+								</p>
 							</div>
-						)}
+							{imageError && (
+								<p className="text-xs text-danger mt-1">Failed to load preview</p>
+							)}
+						</div>
 					</label>
-				)}
-
-				{fieldErrors.coverImage && (
-					<p className="text-xs text-danger">{fieldErrors.coverImage}</p>
 				)}
 			</div>
 
@@ -543,7 +521,7 @@ export const CreateEventForm = () => {
 				<Button
 					type="button"
 					variant="ghost"
-					isDisabled={submittingAction !== null || uploadingImage}
+					isDisabled={submittingAction !== null}
 					onClick={() => navigate(ROUTES.DASHBOARD_MY_EVENTS)}
 				>
 					Cancel
@@ -554,7 +532,7 @@ export const CreateEventForm = () => {
 					variant="outline"
 					size="md"
 					isPending={submittingAction === "draft"}
-					isDisabled={submittingAction !== null || uploadingImage}
+					isDisabled={submittingAction !== null}
 					onClick={() => handleSave(false)}
 				>
 					Save as Draft
@@ -565,7 +543,7 @@ export const CreateEventForm = () => {
 					variant="primary"
 					size="md"
 					isPending={submittingAction === "review"}
-					isDisabled={submittingAction !== null || uploadingImage}
+					isDisabled={submittingAction !== null}
 					onClick={() => handleSave(true)}
 				>
 					Submit for Review
