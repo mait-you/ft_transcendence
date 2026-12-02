@@ -1,5 +1,10 @@
 import z from "zod";
 
+const ticketQuerySchema = z.object({
+	page: z.coerce.number().int().min(1).max(1000).default(1),
+	limit: z.coerce.number().int().min(1).max(100).default(20),
+});
+
 const ticketPurchaseForm = z.object({
 	eventId: z.uuid().trim(),
 	firstName: z.string().min(1).max(50).toLowerCase().trim(),
@@ -22,4 +27,4 @@ const ticketCheckInFormSchema = z.object({
 		),
 });
 
-export { ticketPurchaseForm, ticketCheckInFormSchema };
+export { ticketPurchaseForm, ticketCheckInFormSchema, ticketQuerySchema };

@@ -5,4 +5,5 @@ export type * from "./friendship.types";
 export type * from "./navigation.types";
 export type * from "./user.types";
 export type * from "./health.types";
+export type * from "./notification.types";
 export type * from "./ticket.types";

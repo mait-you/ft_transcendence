@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import { isAxiosError } from "axios";
-
 import i18n from "@/i18n";
 import { fetchCategories } from "@/services/categoryService";
-import type { ApiErrorResponse, Category } from "@/types";
+import { getApiErrorMessage } from "@/utils/apiError";
+import type { Category } from "@/types";
 
 export const useCategories = () => {
 	const [categories, setCategories] = useState<Category[]>([]);
@@ -24,12 +23,7 @@ export const useCategories = () => {
 				if (!active) {
 					return;
 				}
-				let message = i18n.t("UseCategories.error");
-				if (isAxiosError<ApiErrorResponse>(error)) {
-					message = error.response?.data?.message ?? message;
-				}
-
-				setError(message);
+				setError(getApiErrorMessage(error, i18n.t("UseCategories.error")));
 			}
 			if (active) {
 				setLoading(false);
