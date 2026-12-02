@@ -25,43 +25,27 @@ export const UserDetailsModal = ({ user, onClose, isCurrent }: UserDetailsModalP
 	const { language } = useLanguage();
 	const [userDetail, setUserDetail] = useState<AdminUserDetail | null>(null);
 	const [isLoading, setIsLoading] = useState(true);
-	const [prevUserId, setPrevUserId] = useState<string | null>(user?.id ?? null);
-
-	if (user && user.id !== prevUserId) {
-		setPrevUserId(user.id);
-		setIsLoading(true);
-		setUserDetail(null);
-	}
 
 	useEffect(() => {
 		if (!user) {
 			return;
 		}
 
-		let isMounted = true;
-		fetchAdminUserById(user.id)
-			.then((data) => {
-				if (isMounted) {
-					setUserDetail(data);
-				}
-			})
-			.catch(() => {
-				if (isMounted) {
-					setUserDetail({
-						...user,
-						total_events_created: 0,
-					});
-				}
-			})
-			.finally(() => {
-				if (isMounted) {
-					setIsLoading(false);
-				}
-			});
-
-		return () => {
-			isMounted = false;
+		const loadUserDetail = async () => {
+			try {
+				const data = await fetchAdminUserById(user.id);
+				setUserDetail(data);
+			} catch {
+				setUserDetail({
+					...user,
+					total_events_created: 0,
+				});
+			} finally {
+				setIsLoading(false);
+			}
 		};
+
+		loadUserDetail();
 	}, [user]);
 
 	if (!user) {

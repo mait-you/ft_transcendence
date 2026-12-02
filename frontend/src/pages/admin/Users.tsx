@@ -162,6 +162,7 @@ export const Users = () => {
 			)}
 
 			<UserDetailsModal
+				key={userForView?.id}
 				user={userForView}
 				onClose={() => setUserForView(null)}
 				isCurrent={currentUser?.id === userForView?.id}
