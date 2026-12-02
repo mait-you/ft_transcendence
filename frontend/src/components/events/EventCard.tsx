@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { LuArrowRight, LuCalendar, LuClock, LuMapPin } from "react-icons/lu";
 
 import { Button, Chip } from "@/components/ui";
+import { buttonStyles } from "@/components/ui/Button/buttonStyles";
 import { EventDetailsModal } from "@/components/events/EventDetailsModal";
 import { useLanguage } from "@/hooks";
 import type { Event } from "@/types";
@@ -12,6 +13,7 @@ import formatPrice from "@/utils/formatPrice";
 
 interface EventCardContextValue {
 	event: Event;
+	clickable: boolean;
 	startDate: ReturnType<typeof formatDate> | null;
 	price: string;
 	location: string;
@@ -50,7 +52,7 @@ const EventCardContainer = ({
 	const startDate = event.start_date ? formatDate(event.start_date, language) : null;
 	const price =
 		Number(event.price) === 0 ? t("EventCard.free") : formatPrice(event.price, language);
-	const location = event.event_location ?? t("EventCard.locationNotProvided");
+	const location = event.event_location?.trim() || t("EventCard.locationNotProvided");
 	const category = event.categories?.categorie_name ?? t("EventCard.uncategorized");
 
 	const card = (
@@ -79,7 +81,9 @@ const EventCardContainer = ({
 	);
 
 	return (
-		<EventCardContext.Provider value={{ event, startDate, price, location, category }}>
+		<EventCardContext.Provider
+			value={{ event, clickable, startDate, price, location, category }}
+		>
 			{clickable ? (
 				<Modal>
 					<Modal.Trigger
@@ -164,17 +168,19 @@ const EventCardContent = ({ compact = false, className = "", children }: EventCa
 				) : (
 					<div className="flex items-center gap-4">
 						{startDate && (
-							<div className="flex flex-col items-center px-3 py-2">
-								<span className="text-xl font-bold text-default">
-									{startDate.day}
-								</span>
-								<span className="text-xs font-semibold text-highlight">
-									{startDate.month}
-								</span>
-							</div>
-						)}
+							<>
+								<div className="flex flex-col items-center px-3 py-2">
+									<span className="text-xl font-bold text-default">
+										{startDate.day}
+									</span>
+									<span className="text-xs font-semibold text-highlight">
+										{startDate.month}
+									</span>
+								</div>
 
-						<Separator orientation="vertical" variant="secondary" />
+								<Separator orientation="vertical" variant="secondary" />
+							</>
+						)}
 
 						<div className="flex min-w-0 flex-col gap-2">
 							{startDate && (
@@ -207,7 +213,7 @@ const EventCardFooter = ({
 	children,
 }: EventCardFooterProps) => {
 	const { t } = useTranslation();
-	const { location, event } = useEventCard();
+	const { location, event, clickable } = useEventCard();
 
 	if (children) {
 		return <Card.Footer className={`p-0 ${className}`}>{children}</Card.Footer>;
@@ -222,18 +228,26 @@ const EventCardFooter = ({
 		);
 	}
 
+	const actionLabel = (
+		<>
+			{t("EventCard.viewEvent")}
+			<LuArrowRight
+				size={20}
+				className="transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
+			/>
+		</>
+	);
+
 	return (
 		<Card.Footer className={`p-0 ${className}`}>
-			<Modal>
-				<Button className="w-full text-sm">
-					{t("EventCard.viewEvent")}
-					<LuArrowRight
-						size={20}
-						className="transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
-					/>
-				</Button>
-				<EventDetailsModal event={event} />
-			</Modal>
+			{clickable ? (
+				<span className={buttonStyles({ className: "w-full text-sm" })}>{actionLabel}</span>
+			) : (
+				<Modal>
+					<Button className="w-full text-sm">{actionLabel}</Button>
+					<EventDetailsModal event={event} />
+				</Modal>
+			)}
 		</Card.Footer>
 	);
 };

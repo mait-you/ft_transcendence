@@ -34,7 +34,7 @@ const RandomEventCard = ({ event, loading }: HomeHeroProps) => {
 		<EventCard.Container
 			event={event}
 			clickable
-			className="h-full gap-2 rounded-lg border-thin border-secondary text-start"
+			className="h-full min-h-72 gap-2 rounded-lg border-thin border-secondary text-start lg:min-h-104"
 		>
 			<EventCard.Header showCategory={false} />
 			<EventCard.Content compact className="mt-auto" />
@@ -57,7 +57,7 @@ export const HomeHero = ({ event, loading }: HomeHeroProps) => {
 	const titleAlt = t("HomeHero.title");
 
 	return (
-		<section className="relative isolate bg-surface-raised/20 rounded-2xl border-thin border-secondary shadow-raised backdrop-blur-xs">
+		<section className="relative isolate overflow-hidden bg-surface-raised/20 rounded-2xl border-thin border-secondary shadow-raised backdrop-blur-xs">
 			<div className="absolute -inset-s-24 -top-24 -z-10 size-80 rounded-full bg-primary/18 blur-3xl" />
 			<div className="absolute inset-e-1/3 -bottom-32 -z-10 size-72 rounded-full bg-highlight/10 blur-3xl" />
 
