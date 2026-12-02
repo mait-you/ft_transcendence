@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Modal } from "@heroui/react";
+import { useContext, useState } from "react";
+import { Modal, OverlayTriggerStateContext } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuCalendar, LuClock, LuMapPin, LuTicket, LuUsers } from "react-icons/lu";
 import { Link } from "react-router-dom";
@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 import { Avatar, Chip } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useLanguage } from "@/hooks";
-import type { Event } from "@/types";
+import type { Event, OrganizerEvent } from "@/types";
 import { formatDate } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
 
@@ -20,13 +20,14 @@ const formatFullDateTime = (
 };
 
 export interface EventDetailsModalProps {
-	event: Event;
+	event: Event | OrganizerEvent;
 }
 
 export const EventDetailsModal = ({ event }: EventDetailsModalProps) => {
 	const { t } = useTranslation();
 	const { language } = useLanguage();
 	const [failedCover, setFailedCover] = useState<string | null>(null);
+	const overlayState = useContext(OverlayTriggerStateContext);
 
 	const cover = event.cover_image;
 	const category = event.categories?.categorie_name ?? t("EventDetails.uncategorized");
@@ -51,7 +52,7 @@ export const EventDetailsModal = ({ event }: EventDetailsModalProps) => {
 					: t("EventDetails.ticketsLeft", { count: event.remaining_tickets })
 				: null;
 
-	const organizer = event.users;
+	const organizer = "users" in event ? event.users : undefined;
 	const organizerName = organizer?.display_name?.trim();
 	const organizerProfilePath = event.organizer_id
 		? ROUTES.PUBLIC_PROFILE.replace(":id", encodeURIComponent(event.organizer_id))
@@ -173,26 +174,36 @@ export const EventDetailsModal = ({ event }: EventDetailsModalProps) => {
 							</section>
 
 							{organizerName && (
-								<div className="flex items-center gap-3 border-t-thin border-secondary pt-4">
+								<div className="flex items-center border-t-thin border-secondary pt-4">
 									{organizerProfilePath ? (
 										<Link
 											to={organizerProfilePath}
-											aria-label={organizerName}
-											className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focused"
+											onClick={() => overlayState?.close()}
+											className="group flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focused"
 										>
 											{organizerAvatar}
+											<div className="flex min-w-0 items-baseline gap-2">
+												<span className="text-xs text-secondary">
+													{t("EventDetails.organizer")}:
+												</span>
+												<span className="truncate text-sm font-semibold text-default transition-colors group-hover:text-primary group-hover:underline">
+													{organizerName}
+												</span>
+											</div>
 										</Link>
 									) : (
-										organizerAvatar
+										<div className="flex min-w-0 items-center gap-3">
+											{organizerAvatar}
+											<div className="flex min-w-0 items-baseline gap-2">
+												<span className="text-xs text-secondary">
+													{t("EventDetails.organizer")}:
+												</span>
+												<span className="truncate text-sm font-semibold text-default">
+													{organizerName}
+												</span>
+											</div>
+										</div>
 									)}
-									<div className="flex min-w-0 items-baseline gap-2">
-										<span className="text-xs text-secondary">
-											{t("EventDetails.organizer")}:
-										</span>
-										<span className="truncate text-sm font-semibold text-default">
-											{organizerName}
-										</span>
-									</div>
 								</div>
 							)}
 						</div>

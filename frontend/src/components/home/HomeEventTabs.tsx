@@ -10,12 +10,20 @@ import { Pagination, ResultsState, Tabs, type TabItem } from "@/components/ui";
 import { useEventPage } from "@/hooks";
 import type { EventFilters } from "@/types";
 
-type EventTab = "weekend" | "week" | "today" | "month";
+type EventTab = "all" | "weekend" | "week" | "today" | "month";
 
 const getTabFilters = (tab: EventTab, categoryId?: string): EventFilters => {
+	if (tab === "all") {
+		return {
+			upcoming: true,
+			categoryId,
+			sort: "start_date:asc",
+		};
+	}
+
 	const now = dayjs();
 
-	const ranges = {
+	const ranges: Record<Exclude<EventTab, "all">, [dayjs.Dayjs, dayjs.Dayjs]> = {
 		weekend: [now.isoWeekday(6).startOf("day"), now.isoWeekday(7).endOf("day")],
 		week: [now.startOf("isoWeek"), now.endOf("isoWeek")],
 		today: [now.startOf("day"), now.endOf("day")],
@@ -39,7 +47,7 @@ export interface HomeEventTabsProps {
 
 export const HomeEventTabs = ({ categoryId }: HomeEventTabsProps) => {
 	const { t } = useTranslation();
-	const [activeTab, setActiveTab] = useState<EventTab>("weekend");
+	const [activeTab, setActiveTab] = useState<EventTab>("all");
 	const filterKey = `${activeTab}:${categoryId ?? ""}`;
 
 	const [paginationState, setPaginationState] = useState({
@@ -57,6 +65,7 @@ export const HomeEventTabs = ({ categoryId }: HomeEventTabsProps) => {
 	const { events, meta: pagination, loading, error, refetch } = useEventPage(filters, page, 3);
 
 	const tabs: TabItem[] = [
+		{ id: "all", label: t("HomeEventTabs.allUpcoming") },
 		{ id: "weekend", label: t("HomeEventTabs.thisWeekend") },
 		{ id: "today", label: t("HomeEventTabs.today") },
 		{ id: "week", label: t("HomeEventTabs.thisWeek") },

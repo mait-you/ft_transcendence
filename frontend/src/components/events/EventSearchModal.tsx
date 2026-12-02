@@ -4,7 +4,9 @@ import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 import { useTranslation } from "react-i18next";
 
 import { Button, ResultsState, SearchField } from "@/components/ui";
+import { EventDetailsModal } from "@/components/events/EventDetailsModal";
 import { useEvents, useLanguage } from "@/hooks";
+import type { Event } from "@/types";
 import { formatDate } from "@/utils/formatDate";
 
 export interface EventSearchModalProps {
@@ -16,6 +18,7 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 	const { events, loading, error } = useEvents();
 	const [searchTxt, setSearchTxt] = useState("");
 	const [prevOpen, setPrevOpen] = useState(false);
+	const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
 	const { language } = useLanguage();
 
 	const overlayState = useContext(OverlayTriggerStateContext);
@@ -38,104 +41,125 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 	);
 
 	const openEvent = (id: string, close?: () => void) => {
+		const event = events.find((item) => item.id === id) ?? null;
 		close?.();
 		overlayState?.close();
 		onClose?.();
+		setSelectedEvent(event);
 	};
 
 	return (
-		<Modal.Backdrop variant="blur">
-			<Modal.Container placement="top" size="md" className="pt-14">
-				<Modal.Dialog className="p-2 rounded-lg">
-					{({ close }) => (
-						<>
-							<Modal.Header className="flex flex-row items-center  gap-1">
-								<SearchField
-									variant="ghost"
-									value={searchTxt}
-									onChange={setSearchTxt}
-									aria-label={t("EventSearchModal.searchPlaceholder")}
-									placeholder={t("EventSearchModal.searchPlaceholder")}
-									className="flex-1"
-									autoFocus
-								/>
-								<Button
-									type="button"
-									size="sm"
-									variant="ghost"
-									onClick={() => {
-										close();
-										overlayState?.close();
-										onClose?.();
-									}}
-									aria-label={t("EventSearchModal.closeSearch")}
-								>
-									<Kbd>
-										<Kbd.Content>Esc</Kbd.Content>
-									</Kbd>
-								</Button>
-							</Modal.Header>
-
-							{hasQuery && (
-								<Modal.Body>
-									<ResultsState
-										loading={loading}
-										error={
-											error
-												? { message: t("EventSearchModal.eventsError") }
-												: null
-										}
-										isEmpty={filteredEvents.length === 0}
-										emptyMessage={
-											events.length === 0
-												? t("EventSearchModal.eventsEmpty")
-												: t("EventSearchModal.noResults")
-										}
-										layout="list"
-										skeletonClassName="h-12 w-full"
+		<>
+			<Modal.Backdrop variant="blur">
+				<Modal.Container placement="top" size="md" className="pt-14">
+					<Modal.Dialog className="p-2 rounded-lg">
+						{({ close }) => (
+							<>
+								<Modal.Header className="flex flex-row items-center  gap-1">
+									<SearchField
+										variant="ghost"
+										value={searchTxt}
+										onChange={setSearchTxt}
+										aria-label={t("EventSearchModal.searchPlaceholder")}
+										placeholder={t("EventSearchModal.searchPlaceholder")}
+										className="flex-1"
+										autoFocus
+									/>
+									<Button
+										type="button"
+										size="sm"
+										variant="ghost"
+										onClick={() => {
+											close();
+											overlayState?.close();
+											onClose?.();
+										}}
+										aria-label={t("EventSearchModal.closeSearch")}
 									>
-										<OverlayScrollbarsComponent className="max-h-84 w-full">
-											<ListBox
-												aria-label={t("EventSearchModal.searchPlaceholder")}
-												selectionMode="none"
-												onAction={(key) => openEvent(String(key), close)}
-												className="w-full px-4"
-											>
-												{filteredEvents.map((event) => (
-													<ListBox.Item
-														key={event.id}
-														id={event.id}
-														textValue={event.title}
-														className="rounded-lg"
-													>
-														<div className="flex flex-col">
-															<Label className="font-medium text-default">
-																{event.title}
-															</Label>
-															<Description className="text-sm text-secondary">
-																{[event.start_date, event.end_date]
-																	.map((date) => {
-																		const d = formatDate(
-																			date,
-																			language,
-																		);
-																		return `${d.day} ${d.month}, ${d.hour}:${d.minute}`;
-																	})
-																	.join(" to ")}
-															</Description>
-														</div>
-													</ListBox.Item>
-												))}
-											</ListBox>
-										</OverlayScrollbarsComponent>
-									</ResultsState>
-								</Modal.Body>
-							)}
-						</>
-					)}
-				</Modal.Dialog>
-			</Modal.Container>
-		</Modal.Backdrop>
+										<Kbd>
+											<Kbd.Content>Esc</Kbd.Content>
+										</Kbd>
+									</Button>
+								</Modal.Header>
+
+								{hasQuery && (
+									<Modal.Body>
+										<ResultsState
+											loading={loading}
+											error={
+												error
+													? { message: t("EventSearchModal.eventsError") }
+													: null
+											}
+											isEmpty={filteredEvents.length === 0}
+											emptyMessage={
+												events.length === 0
+													? t("EventSearchModal.eventsEmpty")
+													: t("EventSearchModal.noResults")
+											}
+											layout="list"
+											skeletonClassName="h-12 w-full"
+										>
+											<OverlayScrollbarsComponent className="max-h-84 w-full">
+												<ListBox
+													aria-label={t(
+														"EventSearchModal.searchPlaceholder",
+													)}
+													selectionMode="none"
+													onAction={(key) =>
+														openEvent(String(key), close)
+													}
+													className="w-full px-4"
+												>
+													{filteredEvents.map((event) => (
+														<ListBox.Item
+															key={event.id}
+															id={event.id}
+															textValue={event.title}
+															className="rounded-lg"
+														>
+															<div className="flex flex-col">
+																<Label className="font-medium text-default">
+																	{event.title}
+																</Label>
+																<Description className="text-sm text-secondary">
+																	{[
+																		event.start_date,
+																		event.end_date,
+																	]
+																		.map((date) => {
+																			const d = formatDate(
+																				date,
+																				language,
+																			);
+																			return `${d.day} ${d.month}, ${d.hour}:${d.minute}`;
+																		})
+																		.join(" to ")}
+																</Description>
+															</div>
+														</ListBox.Item>
+													))}
+												</ListBox>
+											</OverlayScrollbarsComponent>
+										</ResultsState>
+									</Modal.Body>
+								)}
+							</>
+						)}
+					</Modal.Dialog>
+				</Modal.Container>
+			</Modal.Backdrop>
+			<Modal
+				isOpen={selectedEvent !== null}
+				onOpenChange={(open) => {
+					if (!open) {
+						setSelectedEvent(null);
+					}
+				}}
+			>
+				{selectedEvent && <EventDetailsModal event={selectedEvent} />}
+			</Modal>
+		</>
 	);
 };
 

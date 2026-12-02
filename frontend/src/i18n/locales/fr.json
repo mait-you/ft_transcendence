@@ -191,11 +191,15 @@
 		"title": "Catégories"
 	},
 	"HomeEventTabs": {
+		"allUpcoming": "À venir",
 		"label": "Filtrer les événements par date",
 		"thisMonth": "Ce mois-ci",
 		"thisWeek": "Cette semaine",
 		"thisWeekend": "Ce week-end",
 		"today": "Aujourd'hui"
+	},
+	"HomeHero": {
+		"title": "Trouvez votre prochaine inoubliable expérience."
 	},
 	"HomeOrganizerBanner": {
 		"description": "Créez des pages d’événement, vendez des billets et développez votre communauté avec des outils qui simplifient chaque étape.",

@@ -191,11 +191,15 @@
 		"title": "Categories"
 	},
 	"HomeEventTabs": {
+		"allUpcoming": "All Upcoming",
 		"label": "Filter events by date",
 		"thisMonth": "This Month",
 		"thisWeek": "This Week",
 		"thisWeekend": "This Weekend",
 		"today": "Today"
+	},
+	"HomeHero": {
+		"title": "Find your next unforgettable experience."
 	},
 	"HomeOrganizerBanner": {
 		"description": "Create event pages, sell tickets, and grow your community with tools that keep every step simple.",

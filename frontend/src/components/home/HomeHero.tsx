@@ -54,7 +54,7 @@ export const HomeHero = ({ event, loading }: HomeHeroProps) => {
 	const { resolvedTheme } = useTheme();
 
 	const titleSrc = HERO_TITLE_SVGS[language][resolvedTheme];
-	const titleAlt = `${t("HomeHero.titleLine1")} ${t("HomeHero.titleHighlight")} ${t("HomeHero.titleLine3")}`;
+	const titleAlt = t("HomeHero.title");
 
 	return (
 		<section className="relative isolate bg-surface-raised/20 rounded-2xl border-thin border-secondary shadow-raised backdrop-blur-xs">
