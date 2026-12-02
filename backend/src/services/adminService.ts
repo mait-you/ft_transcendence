@@ -11,6 +11,7 @@ import type {
 } from "../types/adminDashboard.types.js";
 import { createNotification } from "./notificationsService.js";
 import { emitNotification } from "../config/socket.js";
+import { removeImage } from "../utils/image.js";
 import { toNotificationDTO } from "../utils/notificationUtils.js";
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
@@ -358,9 +359,10 @@ async function adminDeleteById(id: string): Promise<{ id: string } | null> {
 	try {
 		const event = await prisma.events.delete({
 			where: { id },
-			select: { id: true },
+			select: { id: true, cover_image: true },
 		});
-		return event;
+		await removeImage(event.cover_image, "cover");
+		return { id: event.id };
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
 			return null;
