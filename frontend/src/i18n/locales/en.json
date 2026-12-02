@@ -356,6 +356,7 @@
 		"overview": "Overview",
 		"systemStatus": "System Status",
 		"users": "Users",
+		"events": "Events",
 		"workspace": "Workspace"
 	},
 	"AdminUsers": {
@@ -425,6 +426,45 @@
 			"cancel": "Cancel",
 			"close": "Close"
 		}
+	},
+	"AdminEvents": {
+		"badge": "Platform management",
+		"title": "Events Moderation",
+		"subtitle": "Review, approve, reject, and moderate all platform events across organizers.",
+		"tableAria": "Events moderation table",
+		"tableEvent": "Event",
+		"tableOrganizer": "Organizer",
+		"tableStatus": "Status",
+		"tableDate": "Date & Location",
+		"tablePriceTickets": "Price & Tickets",
+		"tableActions": "Actions",
+		"actionView": "View",
+		"actionApprove": "Approve",
+		"actionReject": "Reject",
+		"actionSuspend": "Suspend",
+		"actionRestore": "Restore",
+		"emptyMessage": "No events found.",
+		"errorLoadFailed": "Failed to load events.",
+		"errorActionFailed": "Failed to update event status.",
+		"reason": "Reason",
+		"noLocation": "Location not specified",
+		"free": "Free",
+		"unlimited": "Unlimited",
+		"organizer": "Organizer",
+		"dateTime": "Date & Time",
+		"location": "Location",
+		"price": "Price",
+		"capacity": "Capacity",
+		"description": "Description",
+		"rejectionReason": "Rejection Reason",
+		"close": "Close",
+		"rejectModalTitle": "Reject Event",
+		"rejectModalMessage": "Please provide a reason for rejecting \"{{title}}\". The organizer will see this feedback.",
+		"reasonLabel": "Rejection reason",
+		"reasonPlaceholder": "Explain why this event cannot be approved...",
+		"reasonRequired": "Rejection reason is required.",
+		"cancel": "Cancel",
+		"confirmReject": "Reject Event"
 	},
 	"SystemStatus": {
 		"card": {

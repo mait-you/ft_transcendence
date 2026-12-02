@@ -356,6 +356,7 @@
 		"overview": "Aperçu",
 		"systemStatus": "État du système",
 		"users": "Utilisateurs",
+		"events": "Événements",
 		"workspace": "Espace de travail"
 	},
 	"AdminUsers": {
@@ -425,6 +426,45 @@
 			"cancel": "Annuler",
 			"close": "Fermer"
 		}
+	},
+	"AdminEvents": {
+		"badge": "Gestion de la plateforme",
+		"title": "Modération des événements",
+		"subtitle": "Examinez, approuvez, refusez et modérez tous les événements des organisateurs.",
+		"tableAria": "Tableau de modération des événements",
+		"tableEvent": "Événement",
+		"tableOrganizer": "Organisateur",
+		"tableStatus": "Statut",
+		"tableDate": "Date & Lieu",
+		"tablePriceTickets": "Prix & Billets",
+		"tableActions": "Actions",
+		"actionView": "Voir",
+		"actionApprove": "Approuver",
+		"actionReject": "Refuser",
+		"actionSuspend": "Suspendre",
+		"actionRestore": "Rétablir",
+		"emptyMessage": "Aucun événement trouvé.",
+		"errorLoadFailed": "Échec du chargement des événements.",
+		"errorActionFailed": "Échec de la mise à jour du statut de l'événement.",
+		"reason": "Motif",
+		"noLocation": "Lieu non précisé",
+		"free": "Gratuit",
+		"unlimited": "Illimité",
+		"organizer": "Organisateur",
+		"dateTime": "Date & Heure",
+		"location": "Lieu",
+		"price": "Prix",
+		"capacity": "Capacité",
+		"description": "Description",
+		"rejectionReason": "Motif du refus",
+		"close": "Fermer",
+		"rejectModalTitle": "Refuser l'événement",
+		"rejectModalMessage": "Veuillez indiquer un motif de refus pour « {{title}} ». L'organisateur verra ce retour.",
+		"reasonLabel": "Motif du refus",
+		"reasonPlaceholder": "Expliquez pourquoi cet événement ne peut pas être approuvé...",
+		"reasonRequired": "Le motif du refus est obligatoire.",
+		"cancel": "Annuler",
+		"confirmReject": "Refuser l'événement"
 	},
 	"SystemStatus": {
 		"card": {

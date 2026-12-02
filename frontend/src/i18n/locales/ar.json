@@ -360,6 +360,7 @@
 		"overview": "نظرة عامة",
 		"systemStatus": "حالة النظام",
 		"users": "المستخدمون",
+		"events": "الفعاليات",
 		"workspace": "مساحة العمل"
 	},
 	"AdminUsers": {
@@ -429,6 +430,45 @@
 			"cancel": "إلغاء",
 			"close": "إغلاق"
 		}
+	},
+	"AdminEvents": {
+		"badge": "إدارة المنصة",
+		"title": "إدارة الفعاليات",
+		"subtitle": "مراجعة واعتماد ورفض وتعليق جميع فعاليات المنصة عبر المنظمين.",
+		"tableAria": "جدول إدارة الفعاليات",
+		"tableEvent": "الفعالية",
+		"tableOrganizer": "المنظم",
+		"tableStatus": "الحالة",
+		"tableDate": "التاريخ والموقع",
+		"tablePriceTickets": "السعر والتذاكر",
+		"tableActions": "الإجراءات",
+		"actionView": "عرض",
+		"actionApprove": "قبول",
+		"actionReject": "رفض",
+		"actionSuspend": "تعليق",
+		"actionRestore": "استعادة",
+		"emptyMessage": "لم يتم العثور على أي فعاليات.",
+		"errorLoadFailed": "فشل تحميل الفعاليات.",
+		"errorActionFailed": "فشل تحديث حالة الفعالية.",
+		"reason": "السبب",
+		"noLocation": "الموقع غير محدد",
+		"free": "مجاني",
+		"unlimited": "غير محدود",
+		"organizer": "المنظم",
+		"dateTime": "التاريخ والوقت",
+		"location": "الموقع",
+		"price": "السعر",
+		"capacity": "السعة",
+		"description": "الوصف",
+		"rejectionReason": "سبب الرفض",
+		"close": "إغلاق",
+		"rejectModalTitle": "رفض الفعالية",
+		"rejectModalMessage": "يرجى تقديم سبب لرفض فعالية \"{{title}}\". سيتمكن المنظم من رؤية هذا التعليق.",
+		"reasonLabel": "سبب الرفض",
+		"reasonPlaceholder": "اشرح سبب عدم إمكانية اعتماد هذه الفعالية...",
+		"reasonRequired": "سبب الرفض مطلوب.",
+		"cancel": "إلغاء",
+		"confirmReject": "تأكيد الرفض"
 	},
 	"SystemStatus": {
 		"card": {

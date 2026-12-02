@@ -10,6 +10,7 @@ export const ROUTES = {
 	DASHBOARD_MY_TICKETS: "/dashboard/my-tickets",
 	ADMIN_DASHBOARD: "/admin-dashboard",
 	ADMIN_USERS: "/admin-dashboard/users",
+	ADMIN_EVENTS: "/admin-dashboard/events",
 	SYSTEM_STATUS: "/admin/status",
 	LOGIN: "/login",
 	SIGNUP: "/signup",
