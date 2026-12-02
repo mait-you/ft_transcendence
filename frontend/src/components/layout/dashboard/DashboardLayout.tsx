@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Sidebar from "@/components/layout/dashboard/Sidebar";
+import Sidebar from "@/components/layout/dashboard/navigation/Sidebar";
 import { Outlet } from "react-router-dom";
 import { Drawer, Separator, useOverlayState } from "@heroui/react";
 import { Button, Avatar } from "@/components/ui";
@@ -7,8 +7,8 @@ import { LuMenu, LuArrowLeft, LuArrowRight } from "react-icons/lu";
 import { NavLink, Link } from "react-router-dom";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useTranslation } from "react-i18next";
-import { getOrganizerLinks } from "@/components/layout/dashboard/organizerNavConfig";
-import { getAdminLinks } from "./AdminDashboard";
+import { getOrganizerLinks } from "@/components/layout/dashboard/navigation/organizerNavConfig";
+import { getAdminLinks } from "@/components/layout/dashboard/navigation/AdminDashboard";
 
 export interface NavItem {
 	to: string;
@@ -32,7 +32,7 @@ const DashboardLayout = () => {
 		<div id="dashboard-content" className="flex flex-1">
 			<Sidebar links={links} menuLabel={menuLabel} />
 			<div className="flex-1 w-full bg-surface-sunken px-6 py-6 md:px-12 md:py-8">
-				<div className="max-w-480 mx-auto">
+				<div className="max-w-page mx-auto">
 					<Drawer state={state}>
 						<Button
 							aria-haspopup="dialog"

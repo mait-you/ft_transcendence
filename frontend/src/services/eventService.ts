@@ -5,6 +5,7 @@ import type {
 	EventPageMeta,
 	EventQuery,
 	OrganizerEvent,
+	CreateEventInput,
 } from "@/types";
 
 import api from "./api";
@@ -17,6 +18,11 @@ const defaultMeta: EventPageMeta = {
 	limit: 12,
 	totalPages: 0,
 	totalItems: 0,
+};
+
+const createEvent = async (data: CreateEventInput): Promise<Event> => {
+	const response = await api.post<EventResponse>("/api/events", data);
+	return response.data.data;
 };
 
 const fetchEventById = async (id: string): Promise<Event> => {
@@ -65,7 +71,19 @@ const deleteEvent = async (id: string): Promise<void> => {
 	await api.delete(`/api/events/${id}`);
 };
 
+const uploadEventCover = async (file: File): Promise<string> => {
+	const formData = new FormData();
+	formData.append("image", file);
+
+	const response = await api.post<ApiSuccessResponse<{ url: string }>>(
+		"/api/events/upload-cover",
+		formData,
+	);
+	return response.data.data.url;
+};
+
 export {
+	createEvent,
 	fetchEventById,
 	fetchEventPage,
 	fetchEvents,
@@ -74,4 +92,5 @@ export {
 	PublishEvent,
 	UnpublishEvent,
 	deleteEvent,
+	uploadEventCover,
 };

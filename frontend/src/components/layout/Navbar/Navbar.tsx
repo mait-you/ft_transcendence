@@ -1,10 +1,11 @@
 import { Modal, Popover } from "@heroui/react";
 import { useTranslation } from "react-i18next";
-import { LuBell, LuSlidersHorizontal, LuLogIn, LuSearch, LuUserPlus } from "react-icons/lu";
+import { LuSlidersHorizontal, LuLogIn, LuSearch, LuUserPlus } from "react-icons/lu";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import logo from "@/assets/logo.svg";
 import { EventSearchModal } from "@/components/events/EventSearchModal";
+import { NotificationBell } from "@/components/notifications";
 import { PreferenceControls } from "@/components/settings";
 import { Button, Tabs } from "@/components/ui";
 import { ROUTES } from "@/constants";
@@ -105,13 +106,7 @@ const Navbar = () => {
 								</>
 							)
 						) : (
-							<Button
-								variant="ghost-soft"
-								isIconOnly
-								aria-label={t("Navbar.notifications")}
-							>
-								<LuBell size={18} />
-							</Button>
+							<NotificationBell />
 						)}
 
 						{user && <ProfileMenu user={user} />}

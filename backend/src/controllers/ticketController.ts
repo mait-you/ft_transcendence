@@ -12,15 +12,40 @@ import {
 	fetchTicketById,
 	updateTicketById,
 } from "../services/ticketService.js";
-import { ticketPurchaseForm, ticketCheckInFormSchema } from "../validations/ticketValidation.js";
+import {
+	ticketPurchaseForm,
+	ticketCheckInFormSchema,
+	ticketQuerySchema,
+} from "../validations/ticketValidation.js";
 import { AppError } from "../utils/errors.js";
 import { ticket_status } from "@prisma/client";
 
 const getUserTickets = async (req: Request, res: Response) => {
 	try {
+		const query = Object.fromEntries(
+			Object.entries(req.query).filter(
+				([, value]) => typeof value !== "string" || value.trim() !== "",
+			),
+		);
+		const parsed = ticketQuerySchema.safeParse(query);
+		if (!parsed.success) {
+			return res
+				.status(400)
+				.json({ status: "error", message: parsed.error.issues[0].message });
+		}
 		const userId = req.user!.id;
-		const tickets = await fetchUserTickets(userId);
-		res.status(200).json({ status: "success", message: STATUS_CODES[200], data: tickets });
+		const { tickets, pageCount, totalCount } = await fetchUserTickets(userId, parsed.data);
+		res.status(200).json({
+			status: "success",
+			message: STATUS_CODES[200],
+			data: tickets,
+			meta: {
+				page: parsed.data.page,
+				limit: parsed.data.limit,
+				totalPages: pageCount,
+				totalItems: totalCount,
+			},
+		});
 	} catch (err) {
 		console.error(`Error getting user tickets: ${err}`);
 		res.status(500).json({ status: "error", message: STATUS_CODES[500] });
@@ -107,9 +132,30 @@ const cancelUserTicket = async (req: Request, res: Response) => {
 
 const getOrgAllTickets = async (req: Request, res: Response) => {
 	try {
+		const query = Object.fromEntries(
+			Object.entries(req.query).filter(
+				([, value]) => typeof value !== "string" || value.trim() !== "",
+			),
+		);
+		const parsed = ticketQuerySchema.safeParse(query);
+		if (!parsed.success) {
+			return res
+				.status(400)
+				.json({ status: "error", message: parsed.error.issues[0].message });
+		}
 		const userId = req.user!.id;
-		const tickets = await fetchOrganizerTickets(userId);
-		res.status(200).json({ status: "success", message: STATUS_CODES[200], data: tickets });
+		const { tickets, pageCount, totalCount } = await fetchOrganizerTickets(userId, parsed.data);
+		res.status(200).json({
+			status: "success",
+			message: STATUS_CODES[200],
+			data: tickets,
+			meta: {
+				page: parsed.data.page,
+				limit: parsed.data.limit,
+				totalPages: pageCount,
+				totalItems: totalCount,
+			},
+		});
 	} catch (err) {
 		console.error(`Error getting organization tickets: ${err}`);
 		res.status(500).json({ status: "error", message: STATUS_CODES[500] });
@@ -183,8 +229,29 @@ const checkinTicket = async (req: Request, res: Response) => {
 
 const getAllTickets = async (req: Request, res: Response) => {
 	try {
-		const tickets = await fetchAllTickets();
-		res.status(200).json({ status: "success", message: STATUS_CODES[200], data: tickets });
+		const query = Object.fromEntries(
+			Object.entries(req.query).filter(
+				([, value]) => typeof value !== "string" || value.trim() !== "",
+			),
+		);
+		const parsed = ticketQuerySchema.safeParse(query);
+		if (!parsed.success) {
+			return res
+				.status(400)
+				.json({ status: "error", message: parsed.error.issues[0].message });
+		}
+		const { tickets, pageCount, totalCount } = await fetchAllTickets(parsed.data);
+		res.status(200).json({
+			status: "success",
+			message: STATUS_CODES[200],
+			data: tickets,
+			meta: {
+				page: parsed.data.page,
+				limit: parsed.data.limit,
+				totalPages: pageCount,
+				totalItems: totalCount,
+			},
+		});
 	} catch (err) {
 		console.error(`Error getting tickets: ${err}`);
 		res.status(500).json({ status: "error", message: STATUS_CODES[500] });

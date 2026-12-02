@@ -9,15 +9,18 @@ import MainLayout from "@/components/layout/MainLayout";
 import { ROUTES } from "@/constants";
 import { AppProviders } from "./AppProviders";
 import DashboardLayout from "./components/layout/dashboard/DashboardLayout";
+import { CreateEvent } from "./pages/organizer/CreateEvent";
 
 const Home = lazy(() => import("@/pages/Home"));
 const Profile = lazy(() => import("@/pages/user/Profile"));
 const PublicProfile = lazy(() => import("@/pages/user/PublicProfile"));
 const Friends = lazy(() => import("@/pages/user/Friends"));
 const MyTickets = lazy(() => import("@/pages/user/MyTickets"));
+const Notifications = lazy(() => import("@/pages/notifications/NotificationsPage"));
 const BecomeOrganizer = lazy(() => import("@/pages/user/BecomeOrganizer"));
 const Dashboard = lazy(() => import("@/pages/organizer/Dashboard"));
 const AdminDashboard = lazy(() => import("@/pages/admin/AdminDashboard"));
+const Users = lazy(() => import("@/pages/admin/Users"));
 const SystemStatus = lazy(() => import("@/pages/admin/SystemStatus"));
 const DesignSystemPreview = lazy(() => import("@/pages/internal-tools/DesignSystemPreview"));
 const Login = lazy(() => import("@/pages/auth/Login"));
@@ -75,6 +78,14 @@ const App = () => {
 							}
 						/>
 						<Route
+							path={ROUTES.NOTIFICATIONS}
+							element={
+								<ProtectedRoute>
+									<Notifications />
+								</ProtectedRoute>
+							}
+						/>
+						<Route
 							path={ROUTES.BECOME_ORGANIZER}
 							element={
 								<ProtectedRoute>
@@ -91,10 +102,7 @@ const App = () => {
 						>
 							<Route path={ROUTES.DASHBOARD} element={<Dashboard />} />
 							<Route path={ROUTES.DASHBOARD_MY_EVENTS} element={<MyEvents />} />
-							<Route
-								path={ROUTES.DASHBOARD_CREATE_EVENT}
-								element={<h1 className="text-2xl font-bold">Create Event Page</h1>}
-							/>
+							<Route path={ROUTES.DASHBOARD_CREATE_EVENT} element={<CreateEvent />} />
 							<Route
 								path={ROUTES.DASHBOARD_MY_TICKETS}
 								element={
@@ -110,6 +118,7 @@ const App = () => {
 							}
 						>
 							<Route path={ROUTES.ADMIN_DASHBOARD} element={<AdminDashboard />} />
+							<Route path={ROUTES.ADMIN_USERS} element={<Users />} />
 							<Route path={ROUTES.SYSTEM_STATUS} element={<SystemStatus />} />
 						</Route>
 						<Route path={ROUTES.DESIGN_SYSTEM} element={<DesignSystemPreview />} />
