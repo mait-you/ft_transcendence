@@ -64,6 +64,7 @@ model tickets {
   email         String        @db.VarChar(255)
   phone_number  String?       @db.VarChar(50)
   ticket_code   String        @unique @db.VarChar(255)
+  stripe_session_id String?  @unique @db.VarChar(255)
   qr_code_url   String?       @db.VarChar(255)
   status        ticket_status @default(active)
   checked_in_at DateTime?     @db.Timestamptz(6)
