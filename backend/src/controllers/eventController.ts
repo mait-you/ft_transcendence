@@ -323,11 +323,7 @@ async function unpublishEvent(req: Request, res: Response) {
 
 async function uploadCover(req: Request, res: Response) {
 	try {
-		if (!req.file) {
-			return res.status(400).json({ status: "error", message: "No image file provided" });
-		}
-
-		const processedBuffer = await prepareImage(req.file.buffer, "cover");
+		const processedBuffer = await prepareImage(req.file!.buffer, "cover");
 		const imageUrl = await saveImage(processedBuffer, "cover");
 
 		res.status(200).json({

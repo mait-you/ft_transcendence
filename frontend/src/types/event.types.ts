@@ -53,6 +53,17 @@ export interface OrganizerEvent {
 	} | null;
 }
 
+export interface CreateEventInput {
+	title: string;
+	eventDesc?: string | null;
+	coverImage?: string | null;
+	startDate: string;
+	endDate: string;
+	eventLocation: string;
+	eventCapacity?: number | null;
+	price?: number;
+	categoryId?: string | null;
+}
 interface EventFilters {
 	q?: string;
 	categoryId?: string;
@@ -84,14 +95,3 @@ interface EventPage {
 }
 
 export type { EventFilters, EventPage, EventPageMeta, EventQuery };
-export interface CreateEventInput {
-	title: string;
-	eventDesc?: string | null;
-	coverImage?: string | null;
-	startDate: string;
-	endDate: string;
-	eventLocation: string;
-	eventCapacity?: number | null;
-	price?: number;
-	categoryId?: string | null;
-}
