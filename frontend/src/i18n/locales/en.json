@@ -162,6 +162,13 @@
 		"showingEvents_other": "Showing {{count}} events",
 		"welcomeBack": "Welcome back"
 	},
+	"HomeEventTabs": {
+		"label": "Filter events by date",
+		"thisMonth": "This Month",
+		"thisWeek": "This Week",
+		"thisWeekend": "This Weekend",
+		"today": "Today"
+	},
 	"IncomingRequestsTab": {
 		"accept": "Accept",
 		"emptyIncoming": "No incoming friend requests.",

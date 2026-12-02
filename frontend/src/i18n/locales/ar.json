@@ -166,6 +166,13 @@
 		"showingEvents_zero": "لا توجد فعاليات",
 		"welcomeBack": "مرحباً بعودتك"
 	},
+	"HomeEventTabs": {
+		"label": "تصفية الفعاليات حسب التاريخ",
+		"thisMonth": "هذا الشهر",
+		"thisWeek": "هذا الأسبوع",
+		"thisWeekend": "عطلة نهاية الأسبوع",
+		"today": "اليوم"
+	},
 	"IncomingRequestsTab": {
 		"accept": "قبول",
 		"emptyIncoming": "لا توجد طلبات صداقة واردة.",

@@ -162,6 +162,13 @@
 		"showingEvents_other": "{{count}} événements affichés",
 		"welcomeBack": "Bon retour"
 	},
+	"HomeEventTabs": {
+		"label": "Filtrer les événements par date",
+		"thisMonth": "Ce mois-ci",
+		"thisWeek": "Cette semaine",
+		"thisWeekend": "Ce week-end",
+		"today": "Aujourd'hui"
+	},
 	"IncomingRequestsTab": {
 		"accept": "Accepter",
 		"emptyIncoming": "Aucune demande d'ami reçue.",
