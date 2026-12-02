@@ -1,9 +1,10 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { Card, Separator } from "@heroui/react";
+import { Card, Separator, Modal } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuArrowRight, LuCalendar, LuClock, LuMapPin } from "react-icons/lu";
 
 import { Button, Chip } from "@/components/ui";
+import { EventDetailsModal } from "@/components/events/EventDetailsModal";
 import { useLanguage } from "@/hooks";
 import type { Event } from "@/types";
 import { formatDate } from "@/utils/formatDate";
@@ -15,7 +16,6 @@ interface EventCardContextValue {
 	price: string;
 	location: string;
 	category: string;
-	openEvent: () => void;
 }
 
 const EventCardContext = createContext<EventCardContextValue | null>(null);
@@ -52,46 +52,47 @@ const EventCardContainer = ({
 		Number(event.price) === 0 ? t("EventCard.free") : formatPrice(event.price, language);
 	const location = event.event_location ?? t("EventCard.locationNotProvided");
 	const category = event.categories?.categorie_name ?? t("EventCard.uncategorized");
-	const openEvent = () => {};
+
+	const card = (
+		<Card
+			className={`group relative isolate overflow-hidden bg-surface-raised p-4 shadow-raised ${
+				clickable
+					? "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focused"
+					: ""
+			} ${className}`}
+		>
+			{cover && cover !== failedImage && (
+				<img
+					src={cover}
+					alt={clickable ? "" : event.title}
+					loading="lazy"
+					decoding="async"
+					onError={() => setFailedImage(cover)}
+					className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover:scale-101"
+				/>
+			)}
+
+			<div className="absolute inset-0 -z-10 bg-linear-to-t from-surface-raised via-surface-raised/95 via-40% to-surface-raised/10" />
+
+			{children}
+		</Card>
+	);
 
 	return (
-		<EventCardContext.Provider
-			value={{ event, startDate, price, location, category, openEvent }}
-		>
-			<Card
-				role={clickable ? "link" : undefined}
-				tabIndex={clickable ? 0 : undefined}
-				onClick={clickable ? openEvent : undefined}
-				onKeyDown={
-					clickable
-						? (e) => {
-								if (e.key === "Enter") {
-									openEvent();
-								}
-							}
-						: undefined
-				}
-				className={`group relative isolate overflow-hidden bg-surface-raised p-4 shadow-raised ${
-					clickable
-						? "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focused"
-						: ""
-				} ${className}`}
-			>
-				{cover && cover !== failedImage && (
-					<img
-						src={cover}
-						alt={clickable ? "" : event.title}
-						loading="lazy"
-						decoding="async"
-						onError={() => setFailedImage(cover)}
-						className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover:scale-101"
-					/>
-				)}
-
-				<div className="absolute inset-0 -z-10 bg-linear-to-t from-surface-raised via-surface-raised/95 via-40% to-surface-raised/10" />
-
-				{children}
-			</Card>
+		<EventCardContext.Provider value={{ event, startDate, price, location, category }}>
+			{clickable ? (
+				<Modal>
+					<Modal.Trigger
+						aria-label={event.title}
+						className="block h-full w-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focused"
+					>
+						{card}
+					</Modal.Trigger>
+					<EventDetailsModal event={event} />
+				</Modal>
+			) : (
+				card
+			)}
 		</EventCardContext.Provider>
 	);
 };
@@ -206,7 +207,7 @@ const EventCardFooter = ({
 	children,
 }: EventCardFooterProps) => {
 	const { t } = useTranslation();
-	const { location, openEvent } = useEventCard();
+	const { location, event } = useEventCard();
 
 	if (children) {
 		return <Card.Footer className={`p-0 ${className}`}>{children}</Card.Footer>;
@@ -223,13 +224,16 @@ const EventCardFooter = ({
 
 	return (
 		<Card.Footer className={`p-0 ${className}`}>
-			<Button onClick={openEvent} className="w-full text-sm">
-				{t("EventCard.viewEvent")}
-				<LuArrowRight
-					size={20}
-					className="transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
-				/>
-			</Button>
+			<Modal>
+				<Button className="w-full text-sm">
+					{t("EventCard.viewEvent")}
+					<LuArrowRight
+						size={20}
+						className="transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
+					/>
+				</Button>
+				<EventDetailsModal event={event} />
+			</Modal>
 		</Card.Footer>
 	);
 };

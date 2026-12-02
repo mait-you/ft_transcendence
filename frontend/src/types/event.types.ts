@@ -12,6 +12,7 @@ export interface Event {
 	start_date: string;
 	end_date: string;
 	event_location: string | null;
+	event_capacity?: number | null;
 	remaining_tickets?: number | null;
 	price: string;
 	is_published: boolean;
