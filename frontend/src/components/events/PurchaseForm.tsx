@@ -100,9 +100,8 @@ export const PurchaseForm = ({
 					queryClient.invalidateQueries({ queryKey: ["events"] }),
 				]);
 			} else {
-				const requestId = purchased
-					? newRequestId()
-					: (sessionStorage.getItem(storageKey) ?? newRequestId());
+				const storedId = sessionStorage.getItem(storageKey);
+				const requestId = purchased ? newRequestId() : (storedId ?? newRequestId());
 				let session;
 				try {
 					session = await createCheckoutSession({
@@ -115,9 +114,10 @@ export const PurchaseForm = ({
 					// swept. The server answers 409 for those; mint one fresh id once
 					// instead of leaving the tab stuck on an error.
 					const status = axios.isAxiosError(error) ? error.response?.status : undefined;
-					const isStoredId =
-						!purchased && sessionStorage.getItem(storageKey) === requestId;
-					if (status !== 409 || !isStoredId) {
+					// Only a retry of a stored id can be stale. A fresh id was minted a
+					// moment ago, so its 409 is real and must reach the user.
+					const retriedStoredId = !purchased && Boolean(storedId);
+					if (status !== 409 || !retriedStoredId) {
 						throw error;
 					}
 					session = await createCheckoutSession({
@@ -289,6 +289,11 @@ export const PurchaseForm = ({
 												price: formatPrice(event.price, language),
 											})}
 						</Button>
+						{Number(event.price) !== 0 && (
+							<p className="text-xs text-secondary sm:col-span-2">
+								{t("EventDetails.purchase.nonRefundable")}
+							</p>
+						)}
 					</Form>
 				</>
 			)}

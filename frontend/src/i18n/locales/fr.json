@@ -88,6 +88,7 @@
 		"unlimited": "Places illimitées",
 		"purchase": {
 			"buyAnother": "Acheter un autre billet",
+			"nonRefundable": "Les paiements ne sont pas remboursables. Annuler un billet avant l’événement libère la place, mais le montant n’est pas restitué.",
 			"checkoutInProgress": "Un paiement est déjà en cours. Patientez quelques minutes ou terminez-le avant de réessayer.",
 			"paymentUnavailable": "Les paiements sont momentanément indisponibles. Réessayez.",
 			"checkoutNotFound": "Nous n'avons pas trouvé ce paiement.",

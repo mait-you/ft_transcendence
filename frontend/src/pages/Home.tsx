@@ -14,6 +14,7 @@ const UPCOMING_EVENTS_FILTERS: EventFilters = { upcoming: true };
 export const Home = () => {
 	const { events, loading, error } = useEventPage(UPCOMING_EVENTS_FILTERS, 1, 10);
 	const [randomValue] = useState(() => Math.random());
+	const [categoryId, setCategoryId] = useState<string>();
 	const filters = useEventFilters();
 
 	const RandomEvent =
@@ -28,22 +29,13 @@ export const Home = () => {
 					<HomeSearch
 						state={filters.state}
 						onChange={filters.setFilter}
-						onClear={() => {
-							const categoryId = filters.state.categoryId;
-							filters.reset();
-							if (categoryId) {
-								filters.setFilter("categoryId", categoryId);
-							}
-						}}
+						onClear={filters.reset}
 					/>
 				}
 			/>
-			<HomeCategories
-				selectedId={filters.state.categoryId}
-				onSelect={(id) => filters.setFilter("categoryId", id)}
-			/>
+			<HomeCategories selectedId={categoryId} onSelect={setCategoryId} />
 			<HomeEventTabs
-				categoryId={filters.state.categoryId}
+				categoryId={categoryId}
 				advancedFilters={filters.filters}
 				onClearDateRange={() => filters.setFilter("date", { kind: "any" })}
 			/>

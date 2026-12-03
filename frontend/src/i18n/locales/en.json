@@ -88,6 +88,7 @@
 		"unlimited": "Unlimited spots",
 		"purchase": {
 			"buyAnother": "Buy another ticket",
+			"nonRefundable": "Payments are not refundable. Cancelling a ticket before the event frees the seat, but the money is not returned.",
 			"checkoutInProgress": "You already have a checkout in progress. Wait a few minutes, or finish or cancel it first.",
 			"paymentUnavailable": "Payments are temporarily unavailable. Please try again.",
 			"checkoutNotFound": "We could not find that checkout.",
