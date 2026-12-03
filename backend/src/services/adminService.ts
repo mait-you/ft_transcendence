@@ -171,7 +171,6 @@ const adminEventSelect = {
 	event_capacity: true,
 	remaining_tickets: true,
 	price: true,
-	is_published: true,
 	event_status: true,
 	rejection_reason: true,
 	organizer_id: true,
@@ -322,7 +321,6 @@ async function adminSuspendEventById(id: string): Promise<Event | null> {
 			},
 			data: {
 				event_status: "suspended",
-				is_published: false,
 			},
 		});
 		return { ...event, price: event.price.toString() };
@@ -381,7 +379,6 @@ async function getTicketStats(): Promise<TicketStats> {
 	] = await Promise.all([
 		prisma.events.aggregate({
 			where: {
-				is_published: true,
 				event_status: "published",
 				end_date: {
 					gt: new Date(),
@@ -394,7 +391,6 @@ async function getTicketStats(): Promise<TicketStats> {
 		}),
 		prisma.events.count({
 			where: {
-				is_published: true,
 				event_status: "published",
 				end_date: {
 					gt: new Date(),

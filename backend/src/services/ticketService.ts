@@ -144,7 +144,7 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 		if (!event) {
 			throw new AppError(404, `${STATUS_CODES[404]}`);
 		}
-		if (!event.is_published || event.event_status !== "published") {
+		if (event.event_status !== "published") {
 			throw new AppError(400, "Event is not available for booking");
 		}
 		if (event.remaining_tickets !== null && event.remaining_tickets <= 0) {
