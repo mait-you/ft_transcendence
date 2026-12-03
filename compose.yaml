@@ -96,7 +96,6 @@ services:
     postgres:
         image: postgres:16-alpine
         container_name: postgres
-        working_dir: /app
         environment:
             POSTGRES_USER: ${POSTGRES_USER}
             POSTGRES_PASSWORD: ${POSTGRES_PASS}
@@ -119,17 +118,67 @@ services:
             - PGUSER=${POSTGRES_USER}
             - PGDATABASE=${POSTGRES_DB}
             - PGPASSWORD=${POSTGRES_PASS}
+            - POSTGRES_EXPORTER_PASSWORD=${POSTGRES_EXPORTER_PASSWORD:?Exporter password is required}
             - TZ=UTC
         volumes:
             - ./scripts:/scripts:ro
-            - ../ft_transcendence_backups:/backups:rw
-        command: sh -c "cp /scripts/backup.cron /etc/crontabs/root && exec crond -f -c /etc/crontabs"
+            - ../ft_transcendence_backups:/backups
+        command:
+            - sh
+            - -ec
+            - |
+                rm -f /tmp/exporter-ready
+                psql -w -v ON_ERROR_STOP=1 -f /scripts/postgres_init/01-create-exporter.sql \
+                    && touch /tmp/exporter-ready \
+                    || echo "postgres exporter init failed; continuing without it" >&2
+                cp /scripts/backup.cron /etc/crontabs/root
+                exec crond -f -c /etc/crontabs
         depends_on:
             postgres:
                 condition: service_healthy
         restart: unless-stopped
         networks:
             - app-network
+        healthcheck:
+            test: ["CMD-SHELL", "test -f /tmp/exporter-ready"]
+            interval: 2s
+            timeout: 2s
+            retries: 10
+
+    prometheus:
+        image: prom/prometheus:v3.16.0
+        container_name: prometheus
+        volumes:
+            - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+            - prometheus_data:/prometheus
+        command: "--config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus"
+        networks:
+            - app-network
+        restart: unless-stopped
+        healthcheck:
+            test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:9090/-/ready"]
+            interval: 30s
+            timeout: 5s
+            retries: 3
+
+    postgres-exporter:
+        image: quay.io/prometheuscommunity/postgres-exporter:v0.21.1
+        container_name: postgres-exporter
+        environment:
+            DATA_SOURCE_URI: "postgres:5432/${POSTGRES_DB}?sslmode=disable"
+            DATA_SOURCE_USER: postgres_exporter
+            DATA_SOURCE_PASS: ${POSTGRES_EXPORTER_PASSWORD:?Exporter password is required}
+        depends_on:
+            db_maintenance:
+                condition: service_healthy
+        networks:
+            - app-network
+        restart: unless-stopped
+        healthcheck:
+            test: ["CMD-SHELL", "wget -q -O - http://localhost:9187/metrics | grep -q '^pg_up 1$'"]
+            interval: 30s
+            timeout: 5s
+            retries: 3
 
     redis:
         image: redis:8-alpine
@@ -156,6 +205,8 @@ volumes:
         name: profile_uploads
     postgres_data:
         name: postgres_data
+    prometheus_data:
+        name: prometheus_data
     redis_data:
         name: redis_data
 
