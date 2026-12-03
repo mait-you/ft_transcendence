@@ -206,6 +206,17 @@ export const EventDetailsModal = ({ event }: EventDetailsModalProps) => {
 									)}
 								</div>
 							)}
+
+							<Link
+								to={ROUTES.EVENT_DETAILS.replace(
+									":id",
+									encodeURIComponent(event.id),
+								)}
+								onClick={() => overlayState?.close()}
+								className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-on-bold transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focused"
+							>
+								{t("EventDetails.getTickets")}
+							</Link>
 						</div>
 					</Modal.Body>
 				</Modal.Dialog>
