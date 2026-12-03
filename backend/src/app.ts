@@ -13,8 +13,15 @@ import friendshipRouter from "./routes/friendshipRoutes.js";
 import notificationsRouter from "./routes/notificationsRoutes.js";
 import checkoutRouter from "./routes/checkoutRoutes.js";
 import { UPLOADS_ROOT } from "./utils/image.js";
+import { stripeWebhook } from "./controllers/stripeWebhookController.js";
 
 const app: Application = express();
+
+app.post(
+	"/api/webhooks/stripe",
+	express.raw({ type: "application/json", limit: "1mb" }),
+	stripeWebhook,
+);
 
 app.use(
 	cors({
