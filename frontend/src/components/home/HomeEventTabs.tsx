@@ -113,15 +113,15 @@ export const HomeEventTabs = ({
 
 	return (
 		<section className="flex flex-col gap-6 text-start">
-			<div className="flex items-center">
-				<div className="flex-1">
+			<div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-4">
+				<div className="lg:flex-1">
 					{!loading && !error && (
 						<p className="text-sm text-secondary">
 							{t("Home.showingEvents", { count: pagination.totalItems })}
 						</p>
 					)}
 				</div>
-				<div className="flex flex-1 justify-center">
+				<div className="flex w-full min-w-0 justify-center lg:w-auto lg:max-w-full">
 					<Tabs
 						label={t("HomeEventTabs.label")}
 						variant="default"
@@ -136,7 +136,7 @@ export const HomeEventTabs = ({
 						className="max-w-full"
 					/>
 				</div>
-				<div className="flex-1" />
+				<div className="hidden lg:block lg:flex-1" />
 			</div>
 			<ResultsState
 				loading={loading}
