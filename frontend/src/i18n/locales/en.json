@@ -75,7 +75,30 @@
 		"notFound": "Event not found.",
 		"organizer": "Organizer",
 		"price": "Price",
-		"uncategorized": "Uncategorized"
+		"uncategorized": "Uncategorized",
+		"purchase": {
+			"title": "Get your ticket",
+			"firstName": "First name",
+			"lastName": "Last name",
+			"email": "Email address",
+			"phone": "Phone number (optional)",
+			"phoneHint": "Use a Moroccan mobile number, for example 0612345678.",
+			"pay": "Pay {{price}}",
+			"book": "Book free ticket",
+			"submitting": "Processing…",
+			"loginRequired": "Log in to book this event.",
+			"soldOut": "This event is sold out.",
+			"notAvailable": "Ticket booking is not available for this event.",
+			"alreadyStarted": "This event has already started.",
+			"successTitle": "Ticket confirmed",
+			"successBody": "Your ticket code is {{code}}.",
+			"pendingTitle": "Payment pending",
+			"pendingBody": "Your payment is still being confirmed. Check your tickets again shortly.",
+			"cancelledTitle": "Checkout cancelled",
+			"cancelledBody": "Your payment was cancelled. You can try again whenever you are ready.",
+			"errorTitle": "Unable to complete booking",
+			"viewTickets": "View my tickets"
+		}
 	},
 	"EventFilters": {
 		"allCategories": "All categories",

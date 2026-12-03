@@ -75,7 +75,30 @@
 		"notFound": "الفعالية غير موجودة.",
 		"organizer": "المنظم",
 		"price": "السعر",
-		"uncategorized": "غير مصنف"
+		"uncategorized": "غير مصنف",
+		"purchase": {
+			"title": "احصل على تذكرتك",
+			"firstName": "الاسم الأول",
+			"lastName": "اسم العائلة",
+			"email": "البريد الإلكتروني",
+			"phone": "رقم الهاتف (اختياري)",
+			"phoneHint": "أدخل رقم هاتف محمول مغربيًا، مثل 0612345678.",
+			"pay": "ادفع {{price}}",
+			"book": "احجز تذكرة مجانية",
+			"submitting": "جارٍ المعالجة…",
+			"loginRequired": "سجّل الدخول لحجز هذا الحدث.",
+			"soldOut": "نفدت تذاكر هذا الحدث.",
+			"notAvailable": "حجز التذاكر غير متاح لهذا الحدث.",
+			"alreadyStarted": "لقد بدأ هذا الحدث بالفعل.",
+			"successTitle": "تم تأكيد التذكرة",
+			"successBody": "رمز تذكرتك هو {{code}}.",
+			"pendingTitle": "الدفع قيد الانتظار",
+			"pendingBody": "لا يزال تأكيد الدفع جاريًا. تحقق من تذاكرك مرة أخرى بعد قليل.",
+			"cancelledTitle": "تم إلغاء الدفع",
+			"cancelledBody": "ألغيت عملية الدفع. يمكنك المحاولة مجددًا متى شئت.",
+			"errorTitle": "تعذر إكمال الحجز",
+			"viewTickets": "عرض تذاكري"
+		}
 	},
 	"EventFilters": {
 		"allCategories": "جميع الفئات",

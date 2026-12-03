@@ -75,7 +75,30 @@
 		"notFound": "Événement introuvable.",
 		"organizer": "Organisateur",
 		"price": "Prix",
-		"uncategorized": "Non catégorisé"
+		"uncategorized": "Non catégorisé",
+		"purchase": {
+			"title": "Obtenir votre billet",
+			"firstName": "Prénom",
+			"lastName": "Nom",
+			"email": "Adresse e-mail",
+			"phone": "Téléphone (facultatif)",
+			"phoneHint": "Saisissez un numéro de mobile marocain, par exemple 0612345678.",
+			"pay": "Payer {{price}}",
+			"book": "Réserver gratuitement",
+			"submitting": "Traitement en cours…",
+			"loginRequired": "Connectez-vous pour réserver cet événement.",
+			"soldOut": "Cet événement affiche complet.",
+			"notAvailable": "La réservation n’est pas disponible pour cet événement.",
+			"alreadyStarted": "Cet événement a déjà commencé.",
+			"successTitle": "Billet confirmé",
+			"successBody": "Le code de votre billet est {{code}}.",
+			"pendingTitle": "Paiement en attente",
+			"pendingBody": "La confirmation de votre paiement est en cours. Consultez à nouveau vos billets dans quelques instants.",
+			"cancelledTitle": "Paiement annulé",
+			"cancelledBody": "Votre paiement a été annulé. Vous pourrez réessayer quand vous le souhaitez.",
+			"errorTitle": "Impossible de finaliser la réservation",
+			"viewTickets": "Voir mes billets"
+		}
 	},
 	"EventFilters": {
 		"allCategories": "Toutes les catégories",
