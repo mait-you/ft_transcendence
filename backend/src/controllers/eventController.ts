@@ -146,6 +146,20 @@ async function updateEvent(req: Request, res: Response) {
 		if (Object.keys(parsedData.data).length === 0) {
 			return res.status(400).json({ status: "error", message: "No data provided to update" });
 		}
+		const toMinutes = (value: string | Date) => Math.floor(new Date(value).getTime() / 60000);
+		const isPastDateChange = (next: string | undefined, current: Date) =>
+			next !== undefined &&
+			new Date(next) <= new Date() &&
+			toMinutes(next) !== toMinutes(current);
+		if (
+			isPastDateChange(parsedData.data.startDate, event.start_date) ||
+			isPastDateChange(parsedData.data.endDate, event.end_date)
+		) {
+			return res.status(400).json({
+				status: "error",
+				message: "Event dates can only be moved to the future",
+			});
+		}
 		const start = new Date(parsedData.data.startDate || event.start_date);
 		const end = new Date(parsedData.data.endDate || event.end_date);
 		if (end <= start) {

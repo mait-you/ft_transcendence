@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const createEventSchema = z
+const eventFormSchema = z
 	.object({
 		title: z
 			.string()
@@ -34,9 +34,6 @@ export const createEventSchema = z
 			.min(1, "Start date is required")
 			.refine((val) => !val || !isNaN(new Date(val).getTime()), {
 				message: "Invalid date format",
-			})
-			.refine((val) => !val || new Date(val) > new Date(), {
-				message: "Event start date must be in the future",
 			}),
 
 		endDate: z
@@ -44,9 +41,6 @@ export const createEventSchema = z
 			.min(1, "End date is required")
 			.refine((val) => !val || !isNaN(new Date(val).getTime()), {
 				message: "Invalid date format",
-			})
-			.refine((val) => !val || new Date(val) > new Date(), {
-				message: "Event end date must be in the future",
 			}),
 
 		eventLocation: z
@@ -81,3 +75,34 @@ export const createEventSchema = z
 			path: ["endDate"],
 		},
 	);
+
+export const createEventSchema = eventFormSchema
+	.refine((data) => !data.startDate || new Date(data.startDate) > new Date(), {
+		message: "Event start date must be in the future",
+		path: ["startDate"],
+	})
+	.refine((data) => !data.endDate || new Date(data.endDate) > new Date(), {
+		message: "Event end date must be in the future",
+		path: ["endDate"],
+	});
+
+const toMinutes = (value: string) => Math.floor(new Date(value).getTime() / 60000);
+
+export const getUpdateEventSchema = (original: { startDate: string; endDate: string }) =>
+	eventFormSchema
+		.refine(
+			(data) =>
+				!data.startDate ||
+				new Date(data.startDate) > new Date() ||
+				!original.startDate ||
+				toMinutes(data.startDate) === toMinutes(original.startDate),
+			{ message: "Event start date must be in the future", path: ["startDate"] },
+		)
+		.refine(
+			(data) =>
+				!data.endDate ||
+				new Date(data.endDate) > new Date() ||
+				!original.endDate ||
+				toMinutes(data.endDate) === toMinutes(original.endDate),
+			{ message: "Event end date must be in the future", path: ["endDate"] },
+		);
