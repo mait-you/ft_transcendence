@@ -14,6 +14,7 @@ async function fetchUserTickets(userId: string, query: TicketQuery) {
 		.paginate({
 			where: { user_id: userId, status: { not: "pending" } },
 			orderBy: { created_at: "desc" },
+			omit: { stripe_session_id: true, client_request_id: true },
 		})
 		.withPages({ page: query.page, limit: query.limit, includePageCount: true });
 	return { tickets, pageCount: meta.pageCount, totalCount: meta.totalCount };
@@ -26,6 +27,7 @@ async function fetchUserTicketById(ticketId: string, userId: string) {
 			user_id: userId,
 			status: { not: "pending" },
 		},
+		omit: { stripe_session_id: true, client_request_id: true },
 		include: {
 			events: true,
 		},
@@ -148,6 +150,9 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 		if (!event.is_published || event.event_status !== "published") {
 			throw new AppError(400, "Event is not available for booking");
 		}
+		if (event.start_date <= new Date()) {
+			throw new AppError(400, "Event has already started");
+		}
 		if (event.price.gt(0)) {
 			throw new AppError(400, "Paid events must be purchased through checkout");
 		}
@@ -219,6 +224,7 @@ async function fetchOrganizerTickets(organizerId: string, query: TicketQuery) {
 		.paginate({
 			where: { events: { organizer_id: organizerId }, status: { not: "pending" } },
 			orderBy: { created_at: "desc" },
+			omit: { stripe_session_id: true, client_request_id: true },
 		})
 		.withPages({ page: query.page, limit: query.limit, includePageCount: true });
 	return { tickets, pageCount: meta.pageCount, totalCount: meta.totalCount };
@@ -233,6 +239,7 @@ async function fetchOrganizerTicketById(ticketId: string, organizerId: string) {
 				organizer_id: organizerId,
 			},
 		},
+		omit: { stripe_session_id: true, client_request_id: true },
 	});
 }
 
