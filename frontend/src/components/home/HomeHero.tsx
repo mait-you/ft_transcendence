@@ -1,6 +1,6 @@
-import { Modal, Skeleton } from "@heroui/react";
+import { Skeleton } from "@heroui/react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { LuSearch } from "react-icons/lu";
 
 import homeHeroTitleArDark from "@/assets/home-hero-title-ar-dark.svg";
 import homeHeroTitleAr from "@/assets/home-hero-title-ar.svg";
@@ -10,8 +10,7 @@ import homeHeroTitleFrDark from "@/assets/home-hero-title-fr-dark.svg";
 import homeHeroTitleFr from "@/assets/home-hero-title-fr.svg";
 
 import { EventCard } from "@/components/events/EventCard";
-import { EventSearchModal } from "@/components/events/EventSearchModal";
-import { Button, Chip } from "@/components/ui";
+import { Chip } from "@/components/ui";
 import { useLanguage, useTheme } from "@/hooks";
 import type { Event } from "@/types";
 
@@ -46,9 +45,10 @@ const RandomEventCard = ({ event, loading }: HomeHeroProps) => {
 interface HomeHeroProps {
 	event: Event | null;
 	loading: boolean;
+	search?: ReactNode;
 }
 
-export const HomeHero = ({ event, loading }: HomeHeroProps) => {
+export const HomeHero = ({ event, loading, search }: HomeHeroProps) => {
 	const { t } = useTranslation();
 	const { language } = useLanguage();
 	const { resolvedTheme } = useTheme();
@@ -75,20 +75,7 @@ export const HomeHero = ({ event, loading }: HomeHeroProps) => {
 						{t("Footer.tagline")}
 					</p>
 
-					<Modal>
-						<Button
-							variant="ghost"
-							aria-label={t("EventSearchModal.searchPlaceholder")}
-							className="flex h-11 w-full items-center justify-start gap-3 rounded-xl border border-secondary bg-surface-raised px-4 text-sm font-normal text-secondary shadow-raised transition-colors hover:border-primary/40 data-[hovered]:bg-surface-raised md:h-11"
-						>
-							<LuSearch size={18} className="m-0 shrink-0 text-secondary" />
-							<span className="truncate">
-								{t("EventSearchModal.searchPlaceholder")}
-							</span>
-						</Button>
-
-						<EventSearchModal />
-					</Modal>
+					{search}
 				</div>
 				<RandomEventCard event={event} loading={loading} />
 			</div>

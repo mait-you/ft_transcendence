@@ -126,10 +126,8 @@
 		}
 	},
 	"EventFilters": {
-		"allCategories": "جميع الفئات",
 		"anyDate": "أي تاريخ",
 		"anyPrice": "أي سعر",
-		"category": "الفئة",
 		"clearAll": "مسح الكل",
 		"customRange": "نطاق مخصص",
 		"date": "التاريخ",

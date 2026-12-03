@@ -123,10 +123,8 @@
 		}
 	},
 	"EventFilters": {
-		"allCategories": "All categories",
 		"anyDate": "Any date",
 		"anyPrice": "Any price",
-		"category": "Category",
 		"clearAll": "Clear all",
 		"customRange": "Custom range",
 		"date": "Date",
