@@ -5,8 +5,9 @@ import { LuCalendar, LuClock, LuMapPin, LuTicket, LuUsers } from "react-icons/lu
 import { Link } from "react-router-dom";
 
 import { Avatar, Chip } from "@/components/ui";
+import { PurchaseForm } from "@/components/events/PurchaseForm";
 import { ROUTES } from "@/constants";
-import { useLanguage } from "@/hooks";
+import { useAuth, useLanguage } from "@/hooks";
 import type { Event, OrganizerEvent } from "@/types";
 import { formatDate } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
@@ -26,6 +27,7 @@ export interface EventDetailsModalProps {
 export const EventDetailsModal = ({ event }: EventDetailsModalProps) => {
 	const { t } = useTranslation();
 	const { language } = useLanguage();
+	const { user } = useAuth();
 	const [failedCover, setFailedCover] = useState<string | null>(null);
 	const overlayState = useContext(OverlayTriggerStateContext);
 
@@ -207,16 +209,11 @@ export const EventDetailsModal = ({ event }: EventDetailsModalProps) => {
 								</div>
 							)}
 
-							<Link
-								to={ROUTES.EVENT_DETAILS.replace(
-									":id",
-									encodeURIComponent(event.id),
-								)}
-								onClick={() => overlayState?.close()}
-								className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-on-bold transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focused"
-							>
-								{t("EventDetails.getTickets")}
-							</Link>
+							{user?.user_role === "USER" && (
+								<div className="border-t-thin border-secondary pt-4">
+									<PurchaseForm event={event} />
+								</div>
+							)}
 						</div>
 					</Modal.Body>
 				</Modal.Dialog>
