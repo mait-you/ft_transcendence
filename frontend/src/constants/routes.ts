@@ -19,6 +19,7 @@ export const ROUTES = {
 	HELP: "/help",
 	CONTACT: "/contact",
 	BECOME_ORGANIZER: "/become-organizer",
+	EVENT_DETAILS: "/events/:id",
 	DESIGN_SYSTEM: "/design-system",
 	FORGET_PASSWORD: "/forget-password",
 	TERMS: "/terms",
