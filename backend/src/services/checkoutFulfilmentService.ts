@@ -1,6 +1,6 @@
 import Stripe from "stripe";
 import { prisma } from "../config/prisma.js";
-import { stripe, toMinorUnits } from "../config/stripe.js";
+import { getStripe, toMinorUnits } from "../config/stripe.js";
 import { createNotification } from "./notificationsService.js";
 import { emitNotification } from "../config/socket.js";
 import { toNotificationDTO } from "../utils/notificationUtils.js";
@@ -25,7 +25,7 @@ async function activateTicketForSession(sessionId: string, userId?: string) {
 
 	let session;
 	try {
-		session = await stripe.checkout.sessions.retrieve(sessionId);
+		session = await getStripe().checkout.sessions.retrieve(sessionId);
 	} catch (err) {
 		if (err instanceof Stripe.errors.StripeError) {
 			console.error(err.type, err.message);

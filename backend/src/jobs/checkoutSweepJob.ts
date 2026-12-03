@@ -1,6 +1,6 @@
 import cron from "node-cron";
 import { prisma } from "../config/prisma.js";
-import { stripe } from "../config/stripe.js";
+import { getStripe, isStripeConfigured } from "../config/stripe.js";
 import {
 	activateTicketForSession,
 	releasePendingTicket,
@@ -8,6 +8,9 @@ import {
 
 export function initCheckoutSweepJob(): void {
 	cron.schedule("*/5 * * * *", async () => {
+		if (!isStripeConfigured()) {
+			return;
+		}
 		const cutoff = new Date(Date.now() - 15 * 60 * 1000);
 		const tickets = await prisma.tickets.findMany({
 			where: { status: "pending", created_at: { lt: cutoff } },
@@ -22,19 +25,21 @@ export function initCheckoutSweepJob(): void {
 					await releasePendingTicket(ticket.id);
 					continue;
 				}
-				const session = await stripe.checkout.sessions.retrieve(ticket.stripe_session_id);
+				const session = await getStripe().checkout.sessions.retrieve(
+					ticket.stripe_session_id,
+				);
 				if (session.payment_status === "paid") {
 					await activateTicketForSession(ticket.stripe_session_id);
 					continue;
 				}
 				if (session.status === "open") {
 					try {
-						await stripe.checkout.sessions.expire(ticket.stripe_session_id);
+						await getStripe().checkout.sessions.expire(ticket.stripe_session_id);
 					} catch {
 						// The session may have completed between the read and the expiry.
 						// Re-check before releasing anything: releasing a paid ticket
 						// would take the money and the seat.
-						const fresh = await stripe.checkout.sessions.retrieve(
+						const fresh = await getStripe().checkout.sessions.retrieve(
 							ticket.stripe_session_id,
 						);
 						if (fresh.payment_status === "paid") {

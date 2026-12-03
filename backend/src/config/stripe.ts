@@ -1,13 +1,23 @@
 import { Prisma } from "@prisma/client";
 import Stripe from "stripe";
 
-const secretKey = process.env.STRIPE_SECRET_KEY;
+import { AppError } from "../utils/errors.js";
 
-if (!secretKey) {
-	throw new Error("STRIPE_SECRET_KEY is not defined");
+let client: Stripe | undefined;
+
+// Constructed on first use so the rest of the API can boot without a Stripe key.
+export function getStripe(): Stripe {
+	const secretKey = process.env.STRIPE_SECRET_KEY;
+	if (!secretKey) {
+		throw new AppError(503, "Payments are not configured");
+	}
+	client ??= new Stripe(secretKey);
+	return client;
 }
 
-export const stripe = new Stripe(secretKey);
+export function isStripeConfigured(): boolean {
+	return Boolean(process.env.STRIPE_SECRET_KEY);
+}
 
 export function toMinorUnits(amount: Prisma.Decimal | string | number): number {
 	// MAD is a two-decimal currency.

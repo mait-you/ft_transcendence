@@ -869,6 +869,22 @@ async function main() {
 	}
 	console.log(`Seeded ${events.length} events`);
 
+	// The remaining_tickets literals above are display values with no tickets
+	// behind them, so the first capacity edit hands back phantom seats. Recompute
+	// from the rows that actually exist.
+	await prisma.$executeRaw`
+		UPDATE events e
+		SET remaining_tickets = GREATEST(
+			e.event_capacity - (
+				SELECT count(*) FROM tickets t
+				WHERE t.event_id = e.id AND t.status <> 'cancelled'
+			),
+			0
+		)
+		WHERE e.event_capacity IS NOT NULL
+	`;
+	console.log("Recomputed remaining tickets from sold tickets");
+
 	const demoIds = [
 		"user@email.com:event_reminder",
 		"organizer@email.com:event_submitted",

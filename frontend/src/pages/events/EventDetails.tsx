@@ -42,6 +42,11 @@ export const EventDetails = () => {
 		handledSession.current = sessionId;
 		void fetchCheckoutTicket(sessionId)
 			.then((ticket) => {
+				// The checkout is settled, so the stored request id must not be
+				// reused: its session is finished and has no url left.
+				if (id) {
+					sessionStorage.removeItem(`checkout:${id}`);
+				}
 				setCheckoutResult({ ticket });
 				setSearchParams({}, { replace: true });
 			})
@@ -68,7 +73,7 @@ export const EventDetails = () => {
 					});
 				}
 			});
-	}, [checkout, sessionId, isAuthenticated, setSearchParams, t]);
+	}, [checkout, sessionId, isAuthenticated, setSearchParams, t, id]);
 
 	if (loading) {
 		return (
@@ -241,13 +246,15 @@ export const EventDetails = () => {
 						</a>
 					</div>
 				</div>
-				<div className="mt-12 max-w-2xl">
-					<PurchaseForm
-						key={user?.id ?? "guest"}
-						event={event}
-						purchased={Boolean(checkoutResult?.ticket)}
-					/>
-				</div>
+				{user?.user_role === "USER" && (
+					<div className="mt-12 max-w-2xl">
+						<PurchaseForm
+							key={user.id}
+							event={event}
+							purchased={Boolean(checkoutResult?.ticket)}
+						/>
+					</div>
+				)}
 			</div>
 		</section>
 	);

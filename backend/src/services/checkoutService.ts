@@ -2,27 +2,41 @@ import { randomUUID } from "node:crypto";
 import { Prisma } from "@prisma/client";
 import Stripe from "stripe";
 import { prisma } from "../config/prisma.js";
-import { stripe, toMinorUnits } from "../config/stripe.js";
+import { getStripe, toMinorUnits } from "../config/stripe.js";
 import type { ticketPurchaseForm } from "../types/ticket.types.js";
 import { AppError } from "../utils/errors.js";
 
+// Resumes the checkout a request id already owns, but only while that ticket is
+// still pending. A paid or swept ticket has a finished session whose url is
+// null, so returning it would strand the user on a 502 for the rest of the tab.
+async function resumePendingCheckout(userId: string, clientRequestId: string) {
+	const existingTicket = await prisma.tickets.findFirst({
+		where: { client_request_id: clientRequestId, user_id: userId },
+	});
+	if (!existingTicket?.stripe_session_id) {
+		return null;
+	}
+	if (existingTicket.status !== "pending") {
+		throw new AppError(409, "That checkout has already finished");
+	}
+	const existingSession = await getStripe().checkout.sessions.retrieve(
+		existingTicket.stripe_session_id,
+	);
+	if (!existingSession.url) {
+		throw new AppError(409, "That checkout is no longer available");
+	}
+	return {
+		url: existingSession.url,
+		sessionId: existingSession.id,
+		ticketId: existingTicket.id,
+	};
+}
+
 async function createCheckoutSession(userId: string, data: ticketPurchaseForm) {
 	if (data.clientRequestId) {
-		const existingTicket = await prisma.tickets.findFirst({
-			where: { client_request_id: data.clientRequestId, user_id: userId },
-		});
-		if (existingTicket?.stripe_session_id) {
-			const existingSession = await stripe.checkout.sessions.retrieve(
-				existingTicket.stripe_session_id,
-			);
-			if (!existingSession.url) {
-				throw new AppError(502, "Unable to retrieve checkout session");
-			}
-			return {
-				url: existingSession.url,
-				sessionId: existingSession.id,
-				ticketId: existingTicket.id,
-			};
+		const resumed = await resumePendingCheckout(userId, data.clientRequestId);
+		if (resumed) {
+			return resumed;
 		}
 	}
 
@@ -77,10 +91,10 @@ async function createCheckoutSession(userId: string, data: ticketPurchaseForm) {
 	let session;
 	try {
 		session = data.clientRequestId
-			? await stripe.checkout.sessions.create(sessionParams, {
+			? await getStripe().checkout.sessions.create(sessionParams, {
 					idempotencyKey: data.clientRequestId,
 				})
-			: await stripe.checkout.sessions.create(sessionParams);
+			: await getStripe().checkout.sessions.create(sessionParams);
 	} catch (err) {
 		const stripeError = err as { type?: string; code?: string; message?: string };
 		const isIdempotencyConflict =
@@ -106,6 +120,21 @@ async function createCheckoutSession(userId: string, data: ticketPurchaseForm) {
 
 	try {
 		const ticket = await prisma.$transaction(async (tx) => {
+			// Serialize checkouts per user: the cap check above and this insert are
+			// separate statements, so two concurrent requests can both pass it.
+			await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${userId}))::text AS lock`;
+			const pending = await tx.tickets.findMany({
+				where: { user_id: userId, status: "pending" },
+				select: { event_id: true },
+			});
+			const pendingForEvent = pending.filter((ticket) => ticket.event_id === event.id).length;
+			if (pendingForEvent >= 1) {
+				throw new AppError(409, "You already have a checkout in progress for this event");
+			}
+			if (pending.length >= 3) {
+				throw new AppError(409, "Too many checkouts in progress");
+			}
+
 			if (event.remaining_tickets !== null && event.event_capacity !== null) {
 				const reservation = await tx.events.updateMany({
 					where: {
@@ -147,21 +176,9 @@ async function createCheckoutSession(userId: string, data: ticketPurchaseForm) {
 				? err.meta.target.includes("client_request_id")
 				: err.meta?.target === "client_request_id")
 		) {
-			const existingTicket = await prisma.tickets.findFirst({
-				where: { client_request_id: data.clientRequestId, user_id: userId },
-			});
-			if (existingTicket?.stripe_session_id) {
-				const existingSession = await stripe.checkout.sessions.retrieve(
-					existingTicket.stripe_session_id,
-				);
-				if (!existingSession.url) {
-					throw new AppError(502, "Unable to retrieve checkout session");
-				}
-				return {
-					url: existingSession.url,
-					sessionId: existingSession.id,
-					ticketId: existingTicket.id,
-				};
+			const resumed = await resumePendingCheckout(userId, data.clientRequestId);
+			if (resumed) {
+				return resumed;
 			}
 			throw new AppError(409, "That request id is already in use");
 		}
@@ -171,7 +188,7 @@ async function createCheckoutSession(userId: string, data: ticketPurchaseForm) {
 		});
 		if (!claimed) {
 			try {
-				await stripe.checkout.sessions.expire(session.id);
+				await getStripe().checkout.sessions.expire(session.id);
 			} catch {
 				// Ignore expiration failures and preserve the transaction error.
 			}

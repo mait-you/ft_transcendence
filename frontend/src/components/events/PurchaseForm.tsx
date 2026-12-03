@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { FieldError, Form, Input, Label, TextField } from "@heroui/react";
+import { useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -30,6 +31,7 @@ export const PurchaseForm = ({
 	const { t } = useTranslation();
 	const { user, isAuthenticated } = useAuth();
 	const { language } = useLanguage();
+	const queryClient = useQueryClient();
 	const [firstName, setFirstName] = useState(
 		() => user?.display_name.trim().split(/\s+/)[0] ?? "",
 	);
@@ -93,15 +95,37 @@ export const PurchaseForm = ({
 				const ticket = await bookFreeTicket({ ...payload, eventId: event.id });
 				setTicketCode(ticket.ticket_code);
 				newRequestId();
+				await Promise.all([
+					queryClient.invalidateQueries({ queryKey: ["event", event.id] }),
+					queryClient.invalidateQueries({ queryKey: ["events"] }),
+				]);
 			} else {
 				const requestId = purchased
 					? newRequestId()
 					: (sessionStorage.getItem(storageKey) ?? newRequestId());
-				const session = await createCheckoutSession({
-					...payload,
-					eventId: event.id,
-					clientRequestId: requestId,
-				});
+				let session;
+				try {
+					session = await createCheckoutSession({
+						...payload,
+						eventId: event.id,
+						clientRequestId: requestId,
+					});
+				} catch (error) {
+					// A stored id can point at a checkout that already finished or was
+					// swept. The server answers 409 for those; mint one fresh id once
+					// instead of leaving the tab stuck on an error.
+					const status = axios.isAxiosError(error) ? error.response?.status : undefined;
+					const isStoredId =
+						!purchased && sessionStorage.getItem(storageKey) === requestId;
+					if (status !== 409 || !isStoredId) {
+						throw error;
+					}
+					session = await createCheckoutSession({
+						...payload,
+						eventId: event.id,
+						clientRequestId: newRequestId(),
+					});
+				}
 				window.location.assign(session.url);
 			}
 		} catch (error) {
