@@ -37,10 +37,12 @@ export interface EventWithDetails {
 	start_date: Date;
 	end_date: Date;
 	event_location: string | null;
+	event_capacity: number | null;
 	remaining_tickets: number | null;
 	price: string;
 	is_published: boolean;
 	event_status?: EventStatus;
+	rejection_reason: string | null;
 	organizer_id?: string;
 	category_id?: string | null;
 	created_at: Date;
