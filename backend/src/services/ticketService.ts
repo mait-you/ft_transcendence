@@ -24,6 +24,7 @@ async function fetchUserTicketById(ticketId: string, userId: string) {
 		where: {
 			id: ticketId,
 			user_id: userId,
+			status: { not: "pending" },
 		},
 		include: {
 			events: true,
@@ -147,6 +148,9 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 		if (!event.is_published || event.event_status !== "published") {
 			throw new AppError(400, "Event is not available for booking");
 		}
+		if (event.price.gt(0)) {
+			throw new AppError(400, "Paid events must be purchased through checkout");
+		}
 		if (event.remaining_tickets !== null && event.remaining_tickets <= 0) {
 			throw new AppError(409, "No tickets remaining for this event");
 		}
@@ -213,7 +217,7 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 async function fetchOrganizerTickets(organizerId: string, query: TicketQuery) {
 	const [tickets, meta] = await prisma.tickets
 		.paginate({
-			where: { events: { organizer_id: organizerId } },
+			where: { events: { organizer_id: organizerId }, status: { not: "pending" } },
 			orderBy: { created_at: "desc" },
 		})
 		.withPages({ page: query.page, limit: query.limit, includePageCount: true });
@@ -224,6 +228,7 @@ async function fetchOrganizerTicketById(ticketId: string, organizerId: string) {
 	return prisma.tickets.findFirst({
 		where: {
 			id: ticketId,
+			status: { not: "pending" },
 			events: {
 				organizer_id: organizerId,
 			},

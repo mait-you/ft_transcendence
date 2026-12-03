@@ -12,6 +12,9 @@ async function createCheckoutSession(userId: string, data: ticketPurchaseForm) {
 	if (!event.is_published || event.event_status !== "published") {
 		throw new AppError(400, "Event is not available for booking");
 	}
+	if (event.start_date <= new Date()) {
+		throw new AppError(400, "Event has already started");
+	}
 	if (event.price.lte(0)) {
 		throw new AppError(400, "Free events do not need checkout");
 	}
