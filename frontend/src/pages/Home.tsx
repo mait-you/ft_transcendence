@@ -28,7 +28,13 @@ export const Home = () => {
 					<HomeSearch
 						state={filters.state}
 						onChange={filters.setFilter}
-						onClear={filters.reset}
+						onClear={() => {
+							const categoryId = filters.state.categoryId;
+							filters.reset();
+							if (categoryId) {
+								filters.setFilter("categoryId", categoryId);
+							}
+						}}
 					/>
 				}
 			/>

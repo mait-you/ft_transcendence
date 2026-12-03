@@ -20,7 +20,12 @@ const HERO_TITLE_SVGS = {
 	ar: { light: homeHeroTitleAr, dark: homeHeroTitleArDark },
 };
 
-const RandomEventCard = ({ event, loading }: HomeHeroProps) => {
+interface RandomEventCardProps {
+	event: Event | null;
+	loading: boolean;
+}
+
+const RandomEventCard = ({ event, loading }: RandomEventCardProps) => {
 	if (loading) {
 		return <Skeleton className="min-h-72 w-full rounded-lg lg:min-h-104" />;
 	}
@@ -43,10 +48,10 @@ const RandomEventCard = ({ event, loading }: HomeHeroProps) => {
 	);
 };
 
-interface HomeHeroProps {
+export interface HomeHeroProps {
 	event: Event | null;
 	loading: boolean;
-	search?: ReactNode;
+	search: ReactNode;
 }
 
 export const HomeHero = ({ event, loading, search }: HomeHeroProps) => {
