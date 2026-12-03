@@ -570,6 +570,16 @@
 		"subtitle": "Fill in the details below to organize and publish your event.",
 		"backToEvents": "Back to Events"
 	},
+	"EditEvent": {
+		"badge": "EVENT EDITING",
+		"title": "Edit Event",
+		"backToEvents": "Back to Events",
+		"loading": "Loading event…",
+		"loadError": "Could not load this event.",
+		"rejectionTitle": "Rejected by an admin",
+		"ineligibleTitle": "This event cannot be edited",
+		"ineligibleBody": "Only draft and rejected events can be edited. Published and completed events are read-only."
+	},
 	"Notifications": {
 		"title": "Notifications",
 		"markAllRead": "Mark all as read",

@@ -29,6 +29,7 @@ const Terms = lazy(() => import("@/pages/legal/Terms"));
 const Privacy = lazy(() => import("@/pages/legal/Privacy"));
 const NotFound = lazy(() => import("@/pages/errors/NotFound"));
 const MyEvents = lazy(() => import("@/pages/organizer/MyEvents"));
+const EditEvent = lazy(() => import("@/pages/organizer/EditEvent"));
 
 const PageLoadingFallback = () => (
 	<div className="flex min-h-screen items-center justify-center">
@@ -94,6 +95,7 @@ const App = () => {
 							<Route path={ROUTES.DASHBOARD} element={<Dashboard />} />
 							<Route path={ROUTES.DASHBOARD_MY_EVENTS} element={<MyEvents />} />
 							<Route path={ROUTES.DASHBOARD_CREATE_EVENT} element={<CreateEvent />} />
+							<Route path={ROUTES.DASHBOARD_EDIT_EVENT} element={<EditEvent />} />
 							<Route
 								path={ROUTES.DASHBOARD_MY_TICKETS}
 								element={

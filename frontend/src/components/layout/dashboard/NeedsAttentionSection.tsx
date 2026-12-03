@@ -121,7 +121,11 @@ export const NeedsAttentionSection = ({
 								<Button
 									variant="secondary"
 									size="sm"
-									onClick={() => navigate(`/dashboard/events/${event.id}/edit`)}
+									onClick={() =>
+										navigate(
+											ROUTES.DASHBOARD_EDIT_EVENT.replace(":id", event.id),
+										)
+									}
 								>
 									{t("NeedsAttentionSection.actionEdit")}
 								</Button>

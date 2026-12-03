@@ -570,6 +570,16 @@
 		"subtitle": "Remplissez les détails ci-dessous pour organiser et publier votre événement.",
 		"backToEvents": "Retour aux événements"
 	},
+	"EditEvent": {
+		"badge": "ÉDITION D'ÉVÉNEMENT",
+		"title": "Modifier l'événement",
+		"backToEvents": "Retour aux événements",
+		"loading": "Chargement de l'événement…",
+		"loadError": "Impossible de charger cet événement.",
+		"rejectionTitle": "Refusé par un administrateur",
+		"ineligibleTitle": "Cet événement ne peut pas être modifié",
+		"ineligibleBody": "Seuls les événements en brouillon ou refusés peuvent être modifiés. Les événements publiés ou terminés sont en lecture seule."
+	},
 	"Notifications": {
 		"title": "Notifications",
 		"markAllRead": "Tout marquer comme lu",

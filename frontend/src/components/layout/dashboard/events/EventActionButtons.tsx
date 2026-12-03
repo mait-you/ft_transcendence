@@ -2,6 +2,7 @@ import { Button } from "@/components/ui";
 import { LuTrash2 } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { ROUTES } from "@/constants";
 import type { OrganizerEvent } from "@/types";
 
 interface EventActionButtonsProps {
@@ -33,7 +34,9 @@ export const EventActionButtons = ({
 					<Button
 						variant="secondary"
 						size="sm"
-						onClick={() => navigate(`/dashboard/events/${event.id}/edit`)}
+						onClick={() =>
+							navigate(ROUTES.DASHBOARD_EDIT_EVENT.replace(":id", event.id))
+						}
 					>
 						{t("EventActionButtons.actionEdit")}
 					</Button>
@@ -129,7 +132,9 @@ export const EventActionButtons = ({
 					<Button
 						variant="secondary"
 						size="sm"
-						onClick={() => navigate(`/dashboard/events/${event.id}/edit`)}
+						onClick={() =>
+							navigate(ROUTES.DASHBOARD_EDIT_EVENT.replace(":id", event.id))
+						}
 					>
 						{t("EventActionButtons.actionEdit")}
 					</Button>
