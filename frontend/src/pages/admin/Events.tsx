@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import { useTranslation } from "react-i18next";
 import { Table } from "@heroui/react";
-import { Avatar, Chip, Alert, Button, Pagination, ResultsState } from "@/components/ui";
+import { Avatar, Chip, Alert, Button, Pagination, ResultsState, Tabs } from "@/components/ui";
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { statusMap } from "@/components/layout/dashboard/constants";
 import { formatDate } from "@/utils/formatDate";
@@ -28,6 +28,8 @@ export const Events = () => {
 	const [currentPage, setCurrentPage] = useState(1);
 	const [totalPages, setTotalPages] = useState(1);
 	const [totalEvents, setTotalEvents] = useState(0);
+	const [activeTab, setActiveTab] = useState<string>("all");
+	const [refreshKey, setRefreshKey] = useState(0);
 
 	const [events, setEvents] = useState<AdminEventDetail[]>([]);
 	const [resultsStatus, setResultsStatus] = useState<ResultTypes>("loading");
@@ -43,7 +45,11 @@ export const Events = () => {
 			setResultsStatus("loading");
 			setActionError(null);
 			try {
-				const data = await fetchAdminEvents({ page: currentPage, limit });
+				const data = await fetchAdminEvents({
+					page: currentPage,
+					limit,
+					status: activeTab === "all" ? undefined : (activeTab as EventStatus),
+				});
 				setEvents(data.events);
 				setTotalPages(data.totalPages);
 				setTotalEvents(data.totalEvents);
@@ -54,18 +60,14 @@ export const Events = () => {
 		};
 
 		loadEvents();
-	}, [currentPage]);
+	}, [currentPage, activeTab, refreshKey]);
 
 	const handleApprove = async (id: string) => {
 		try {
 			setActionLoadingId(id);
 			setActionError(null);
 			await approveAdminEvent(id);
-			setEvents((prev) =>
-				prev.map((e) =>
-					e.id === id ? { ...e, event_status: "approved" as EventStatus } : e,
-				),
-			);
+			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
 				setActionError(err.response?.data?.message || t("AdminEvents.errorActionFailed"));
@@ -82,17 +84,7 @@ export const Events = () => {
 			setIsSubmittingReject(true);
 			setActionError(null);
 			await rejectAdminEvent(id, reason);
-			setEvents((prev) =>
-				prev.map((e) =>
-					e.id === id
-						? {
-								...e,
-								event_status: "rejected" as EventStatus,
-								rejection_reason: reason,
-							}
-						: e,
-				),
-			);
+			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
 				setActionError(err.response?.data?.message || t("AdminEvents.errorActionFailed"));
@@ -110,13 +102,7 @@ export const Events = () => {
 			setActionLoadingId(id);
 			setActionError(null);
 			await suspendAdminEvent(id);
-			setEvents((prev) =>
-				prev.map((e) =>
-					e.id === id
-						? { ...e, event_status: "suspended" as EventStatus, is_published: false }
-						: e,
-				),
-			);
+			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
 				setActionError(err.response?.data?.message || t("AdminEvents.errorActionFailed"));
@@ -133,11 +119,7 @@ export const Events = () => {
 			setActionLoadingId(id);
 			setActionError(null);
 			await restoreAdminEvent(id);
-			setEvents((prev) =>
-				prev.map((e) =>
-					e.id === id ? { ...e, event_status: "approved" as EventStatus } : e,
-				),
-			);
+			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
 				setActionError(err.response?.data?.message || t("AdminEvents.errorActionFailed"));
@@ -148,6 +130,17 @@ export const Events = () => {
 			setActionLoadingId(null);
 		}
 	};
+
+	const statusTabs = [
+		{ id: "all", label: t("MyEvents.tabAll") },
+		{ id: "pending", label: t("MyEvents.tabPending") },
+		{ id: "approved", label: t("MyEvents.tabApproved") },
+		{ id: "published", label: t("MyEvents.tabPublished") },
+		{ id: "rejected", label: t("MyEvents.tabRejected") },
+		{ id: "suspended", label: t("MyEvents.tabSuspended") },
+		{ id: "draft", label: t("MyEvents.tabDraft") },
+		{ id: "completed", label: t("MyEvents.tabCompleted") },
+	];
 
 	return (
 		<>
@@ -167,6 +160,17 @@ export const Events = () => {
 					{actionError}
 				</Alert>
 			)}
+
+			<Tabs
+				items={statusTabs}
+				selectedKey={activeTab}
+				onSelectionChange={(key) => {
+					setActiveTab(String(key));
+					setCurrentPage(1);
+				}}
+				variant="default"
+				className="mb-8 md:max-w-160"
+			/>
 
 			<ResultsState
 				loading={resultsStatus === "loading"}
