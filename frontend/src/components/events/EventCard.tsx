@@ -14,6 +14,7 @@ import formatPrice from "@/utils/formatPrice";
 interface EventCardContextValue {
 	event: Event;
 	clickable: boolean;
+	size: "default" | "lg";
 	startDate: ReturnType<typeof formatDate> | null;
 	price: string;
 	location: string;
@@ -34,6 +35,7 @@ const useEventCard = () => {
 export interface EventCardContainerProps {
 	event: Event;
 	clickable?: boolean;
+	size?: "default" | "lg";
 	className?: string;
 	children: ReactNode;
 }
@@ -41,6 +43,7 @@ export interface EventCardContainerProps {
 const EventCardContainer = ({
 	event,
 	clickable = false,
+	size = "default",
 	className = "",
 	children,
 }: EventCardContainerProps) => {
@@ -74,7 +77,7 @@ const EventCardContainer = ({
 				/>
 			)}
 
-			<div className="absolute inset-0 -z-10 bg-linear-to-t from-surface-raised via-surface-raised/95 via-40% to-surface-raised/10" />
+			<div className="absolute inset-0 -z-10 bg-linear-to-t from-surface-raised via-surface-raised/92 via-35% to-surface-raised/10 to-50%" />
 
 			{children}
 		</Card>
@@ -82,7 +85,7 @@ const EventCardContainer = ({
 
 	return (
 		<EventCardContext.Provider
-			value={{ event, clickable, startDate, price, location, category }}
+			value={{ event, clickable, size, startDate, price, location, category }}
 		>
 			{clickable ? (
 				<Modal>
@@ -147,21 +150,26 @@ export interface EventCardContentProps {
 }
 
 const EventCardContent = ({ compact = false, className = "", children }: EventCardContentProps) => {
-	const { event, startDate, location } = useEventCard();
+	const { event, size, startDate, location } = useEventCard();
+	const isLarge = size === "lg";
 
 	return (
 		<Card.Content
-			className={`flex-none flex-col p-0 ${compact ? "gap-0" : "gap-3"} ${className}`}
+			className={`flex-none flex-col p-0 ${compact ? (isLarge ? "gap-1.5" : "gap-0") : "gap-3"} ${className}`}
 		>
-			<Card.Title className="line-clamp-2 font-display text-xl font-semibold">
+			<Card.Title
+				className={`line-clamp-2 font-display font-semibold ${isLarge ? "text-2xl leading-tight lg:text-3xl" : "text-xl"}`}
+			>
 				{event.title}
 			</Card.Title>
 
 			{children ??
 				(compact ? (
 					startDate && (
-						<Card.Description className="flex items-center gap-2 text-sm text-secondary">
-							<LuCalendar size={16} className="shrink-0" />
+						<Card.Description
+							className={`flex items-center gap-2 text-secondary ${isLarge ? "text-md leading-normal" : "text-sm"}`}
+						>
+							<LuCalendar size={isLarge ? 18 : 16} className="shrink-0" />
 							{startDate.day} {startDate.month} | {startDate.time}
 						</Card.Description>
 					)
@@ -213,7 +221,8 @@ const EventCardFooter = ({
 	children,
 }: EventCardFooterProps) => {
 	const { t } = useTranslation();
-	const { location, event, clickable } = useEventCard();
+	const { location, event, clickable, size } = useEventCard();
+	const isLarge = size === "lg";
 
 	if (children) {
 		return <Card.Footer className={`p-0 ${className}`}>{children}</Card.Footer>;
@@ -221,8 +230,10 @@ const EventCardFooter = ({
 
 	if (variant === "location") {
 		return (
-			<Card.Footer className={`min-w-0 gap-2 p-0 text-sm text-secondary ${className}`}>
-				<LuMapPin size={16} className="shrink-0" />
+			<Card.Footer
+				className={`min-w-0 gap-2 p-0 text-secondary ${isLarge ? "text-md" : "text-sm"} ${className}`}
+			>
+				<LuMapPin size={isLarge ? 18 : 16} className="shrink-0" />
 				<span className="truncate">{location}</span>
 			</Card.Footer>
 		);
@@ -254,11 +265,13 @@ const EventCardFooter = ({
 
 interface EventCardProps {
 	event: Event;
+	clickable?: boolean;
 }
 
-export const EventCard = ({ event }: EventCardProps) => (
+export const EventCard = ({ event, clickable = false }: EventCardProps) => (
 	<EventCardContainer
 		event={event}
+		clickable={clickable}
 		className="h-100 justify-end gap-4 rounded-2xl border transition-all duration-700 hover:scale-101 hover:shadow-overlay sm:h-125"
 	>
 		<EventCardHeader />

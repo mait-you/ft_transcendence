@@ -66,7 +66,6 @@
 	"EventDetails": {
 		"about": "About this event",
 		"arrivalNotice": "Please arrive 15 minutes before the event starts for check-in and seating.",
-		"availability": "Availability",
 		"capacity": "Capacity",
 		"close": "Close",
 		"contactOrganizer": "Contact organizer",
@@ -81,7 +80,6 @@
 		"organizer": "Organizer",
 		"price": "Price",
 		"remainingTickets": "Remaining tickets",
-		"retry": "Try again",
 		"soldOut": "Sold out",
 		"starts": "Starts",
 		"ticketsLeft_one": "{{count}} ticket left",
@@ -310,8 +308,7 @@
 		"myTickets": "My Tickets",
 		"preferences": "Preferences",
 		"search": "Search",
-		"signup": "Sign up",
-		"systemStatus": "System Status"
+		"signup": "Sign up"
 	},
 	"NotFound": {
 		"badge": "Error 404",

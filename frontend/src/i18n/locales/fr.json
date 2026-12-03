@@ -66,7 +66,6 @@
 	"EventDetails": {
 		"about": "À propos de l'événement",
 		"arrivalNotice": "Veuillez arriver 15 minutes avant le début de l'événement pour l'enregistrement et le placement.",
-		"availability": "Disponibilité",
 		"capacity": "Capacité",
 		"close": "Fermer",
 		"contactOrganizer": "Contacter l'organisateur",
@@ -81,7 +80,6 @@
 		"organizer": "Organisateur",
 		"price": "Prix",
 		"remainingTickets": "Billets restants",
-		"retry": "Réessayer",
 		"soldOut": "Complet",
 		"starts": "Début",
 		"ticketsLeft_one": "{{count}} billet restant",
@@ -230,7 +228,7 @@
 		"today": "Aujourd'hui"
 	},
 	"HomeHero": {
-		"title": "Trouvez votre prochaine inoubliable expérience."
+		"title": "Trouvez votre prochaine expérience inoubliable"
 	},
 	"HomeOrganizerBanner": {
 		"description": "Créez des pages d’événement, vendez des billets et développez votre communauté avec des outils qui simplifient chaque étape.",
@@ -310,8 +308,7 @@
 		"myTickets": "Mes billets",
 		"preferences": "Préférences",
 		"search": "Rechercher",
-		"signup": "S'inscrire",
-		"systemStatus": "État du système"
+		"signup": "S'inscrire"
 	},
 	"NotFound": {
 		"badge": "Erreur 404",

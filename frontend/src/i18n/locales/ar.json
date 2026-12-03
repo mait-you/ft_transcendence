@@ -66,7 +66,6 @@
 	"EventDetails": {
 		"about": "عن الفعالية",
 		"arrivalNotice": "يُرجى الحضور قبل 15 دقيقة من بدء الفعالية لتسجيل الدخول والجلوس.",
-		"availability": "التوفر",
 		"capacity": "السعة",
 		"close": "إغلاق",
 		"contactOrganizer": "التواصل مع المنظم",
@@ -81,7 +80,6 @@
 		"organizer": "المنظم",
 		"price": "السعر",
 		"remainingTickets": "التذاكر المتبقية",
-		"retry": "حاول مرة أخرى",
 		"soldOut": "نفدت التذاكر",
 		"starts": "يبدأ",
 		"ticketsLeft_few": "{{count}} تذاكر متبقية",
@@ -317,8 +315,7 @@
 		"myTickets": "تذاكري",
 		"preferences": "التفضيلات",
 		"search": "بحث",
-		"signup": "إنشاء حساب",
-		"systemStatus": "حالة النظام"
+		"signup": "إنشاء حساب"
 	},
 	"NotFound": {
 		"badge": "خطأ 404",

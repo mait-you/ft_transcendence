@@ -13,6 +13,17 @@
 	<text
 		x="0"
 		y="130"
+		fill="#1F2328"
+		font-family="Sora, Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
+		font-size="44"
+		font-weight="700"
+		letter-spacing="-1.1"
+	>
+		expérience
+	</text>
+	<text
+		x="0"
+		y="198"
 		fill="#5847D8"
 		font-family="Sora, Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
 		font-size="44"
@@ -22,20 +33,9 @@
 		inoubliable
 	</text>
 	<path
-		d="M2 148 Q112 136 224 148"
+		d="M2 216 Q112 204 224 216"
 		stroke="#FF745D"
 		stroke-width="3.5"
 		stroke-linecap="round"
 	/>
-	<text
-		x="0"
-		y="202"
-		fill="#1F2328"
-		font-family="Sora, Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
-		font-size="44"
-		font-weight="700"
-		letter-spacing="-1.1"
-	>
-		expérience.
-	</text>
 </svg>
