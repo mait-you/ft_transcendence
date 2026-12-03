@@ -79,6 +79,10 @@
 		"purchase": {
 			"buyAnother": "Acheter un autre billet",
 			"checkoutInProgress": "Un paiement est déjà en cours. Patientez quelques minutes ou terminez-le avant de réessayer.",
+			"paymentUnavailable": "Les paiements sont momentanément indisponibles. Réessayez.",
+			"checkoutNotFound": "Nous n'avons pas trouvé ce paiement.",
+			"notYourCheckout": "Ce paiement appartient à un autre compte.",
+			"paymentMismatch": "Les détails du paiement ne correspondent pas à cette réservation.",
 			"loginToSeeTicket": "Connectez-vous pour voir votre billet.",
 			"title": "Obtenir votre billet",
 			"firstName": "Prénom",

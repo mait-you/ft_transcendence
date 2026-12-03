@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { Prisma } from "@prisma/client";
+import Stripe from "stripe";
 import { prisma } from "../config/prisma.js";
 import { stripe, toMinorUnits } from "../config/stripe.js";
 import type { ticketPurchaseForm } from "../types/ticket.types.js";
@@ -91,6 +92,10 @@ async function createCheckoutSession(userId: string, data: ticketPurchaseForm) {
 			);
 		if (isIdempotencyConflict) {
 			throw new AppError(409, "That request id is already in use");
+		}
+		if (err instanceof Stripe.errors.StripeError) {
+			console.error(err.type, err.message);
+			throw new AppError(502, "Payment provider error");
 		}
 		throw err;
 	}

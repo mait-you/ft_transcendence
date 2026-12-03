@@ -106,7 +106,9 @@ export const PurchaseForm = ({
 					? t("EventDetails.purchase.checkoutInProgress")
 					: status === 400
 						? t("EventDetails.purchase.notAvailable")
-						: getApiErrorMessage(error, t("EventDetails.purchase.errorTitle")),
+						: status === 502
+							? t("EventDetails.purchase.paymentUnavailable")
+							: getApiErrorMessage(error, t("EventDetails.purchase.errorTitle")),
 			);
 		} finally {
 			setIsSubmitting(false);

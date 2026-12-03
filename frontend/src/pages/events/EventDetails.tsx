@@ -46,11 +46,25 @@ export const EventDetails = () => {
 				setSearchParams({}, { replace: true });
 			})
 			.catch((err: unknown) => {
-				if (axios.isAxiosError(err) && err.response?.status === 402) {
+				const status = axios.isAxiosError(err) ? err.response?.status : undefined;
+				if (status === 402) {
 					setCheckoutResult({ pending: true });
 				} else {
+					const message =
+						status === 403
+							? t("EventDetails.purchase.notYourCheckout")
+							: status === 404
+								? t("EventDetails.purchase.checkoutNotFound")
+								: status === 409
+									? t("EventDetails.purchase.paymentMismatch")
+									: status === 502
+										? t("EventDetails.purchase.paymentUnavailable")
+										: getApiErrorMessage(
+												err,
+												t("EventDetails.purchase.errorTitle"),
+											);
 					setCheckoutResult({
-						error: getApiErrorMessage(err, t("EventDetails.purchase.errorTitle")),
+						error: message,
 					});
 				}
 			});

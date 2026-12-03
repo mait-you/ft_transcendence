@@ -1,3 +1,4 @@
+import Stripe from "stripe";
 import { prisma } from "../config/prisma.js";
 import { stripe, toMinorUnits } from "../config/stripe.js";
 import { createNotification } from "./notificationsService.js";
@@ -22,7 +23,16 @@ async function activateTicketForSession(sessionId: string, userId?: string) {
 		throw new AppError(409, "Ticket is no longer pending");
 	}
 
-	const session = await stripe.checkout.sessions.retrieve(sessionId);
+	let session;
+	try {
+		session = await stripe.checkout.sessions.retrieve(sessionId);
+	} catch (err) {
+		if (err instanceof Stripe.errors.StripeError) {
+			console.error(err.type, err.message);
+			throw new AppError(502, "Payment provider error");
+		}
+		throw err;
+	}
 	if (session.payment_status !== "paid") {
 		throw new AppError(402, "Payment not completed");
 	}

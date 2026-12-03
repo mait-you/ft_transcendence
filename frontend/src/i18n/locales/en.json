@@ -79,6 +79,10 @@
 		"purchase": {
 			"buyAnother": "Buy another ticket",
 			"checkoutInProgress": "You already have a checkout in progress. Wait a few minutes, or finish or cancel it first.",
+			"paymentUnavailable": "Payments are temporarily unavailable. Please try again.",
+			"checkoutNotFound": "We could not find that checkout.",
+			"notYourCheckout": "That checkout belongs to another account.",
+			"paymentMismatch": "The payment details do not match this reservation.",
 			"loginToSeeTicket": "Log in to see your ticket.",
 			"title": "Get your ticket",
 			"firstName": "First name",
