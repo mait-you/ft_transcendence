@@ -139,6 +139,38 @@ async function updateUserStatus(id: string, status: boolean): Promise<AdminUserV
 	}
 }
 
+async function adminDeleteUserById(id: string): Promise<{ id: string } | null> {
+	const existingUser = await prisma.users.findUnique({
+		where: { id },
+		select: {
+			id: true,
+			avatar_url: true,
+			banner_url: true,
+			events: { select: { cover_image: true } },
+		},
+	});
+	if (!existingUser) {
+		return null;
+	}
+	try {
+		const user = await prisma.users.delete({
+			where: { id },
+			select: { id: true },
+		});
+		await removeImage(existingUser.avatar_url, "avatar");
+		await removeImage(existingUser.banner_url, "banner");
+		for (const event of existingUser.events) {
+			await removeImage(event.cover_image, "cover");
+		}
+		return user;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
+	}
+}
+
 // Admin Event Management and Moderation
 
 export interface AdminEventDetail extends Event {
@@ -529,6 +561,7 @@ export {
 	adminFetchUserById,
 	updateUserRole,
 	updateUserStatus,
+	adminDeleteUserById,
 	adminFetchAllEvents,
 	adminFetchEventById,
 	adminApproveEventById,

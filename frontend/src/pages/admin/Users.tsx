@@ -8,6 +8,7 @@ import { UsersTable, type ResultTypes } from "@/components/admin/users/UsersTabl
 import { UserDetailsModal } from "@/components/admin/users/UserDetailsModal";
 import { UserStatusModal } from "@/components/admin/users/UserStatusModal";
 import { ChangeRoleModal } from "@/components/admin/users/ChangeRoleModal";
+import { DeleteUserModal } from "@/components/admin/users/DeleteUserModal";
 import { Alert, Pagination } from "@/components/ui";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -16,6 +17,7 @@ import {
 	fetchAdminUsers,
 	updateAdminUserRole,
 	updateAdminUserStatus,
+	deleteAdminUser,
 } from "@/services/adminUserService";
 import type { AdminUserView, UserRole } from "@/types";
 
@@ -39,8 +41,11 @@ export const Users = () => {
 	const [userForView, setUserForView] = useState<AdminUserView | null>(null);
 	const [userForStatus, setUserForStatus] = useState<AdminUserView | null>(null);
 	const [userForRole, setUserForRole] = useState<AdminUserView | null>(null);
+	const [userForDelete, setUserForDelete] = useState<AdminUserView | null>(null);
 	const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
 	const [isUpdatingRole, setIsUpdatingRole] = useState(false);
+	const [isDeletingUser, setIsDeletingUser] = useState(false);
+	const [refreshKey, setRefreshKey] = useState(0);
 
 	useEffect(() => {
 		const loadUsers = async () => {
@@ -65,7 +70,7 @@ export const Users = () => {
 		};
 
 		loadUsers();
-	}, [currentPage, searchQuery, roleFilter, statusFilter]);
+	}, [currentPage, searchQuery, roleFilter, statusFilter, refreshKey]);
 
 	const handleConfirmStatus = async (targetUser: AdminUserView) => {
 		try {
@@ -102,6 +107,25 @@ export const Users = () => {
 		}
 	};
 
+	const handleConfirmDelete = async (targetUser: AdminUserView) => {
+		try {
+			setIsDeletingUser(true);
+			setActionError(null);
+			await deleteAdminUser(targetUser.id);
+			setUserForDelete(null);
+			if (users.length === 1 && currentPage > 1) {
+				setCurrentPage((prev) => prev - 1);
+			} else {
+				setRefreshKey((prev) => prev + 1);
+			}
+		} catch (error) {
+			console.error("Failed to delete user:", error);
+			setActionError(t("AdminUsers.table.errorDeleteFailed"));
+		} finally {
+			setIsDeletingUser(false);
+		}
+	};
+
 	return (
 		<>
 			<PageHeader
@@ -129,12 +153,7 @@ export const Users = () => {
 			/>
 
 			{actionError && (
-				<Alert
-					variant="danger"
-					title={t("AdminUsers.table.errorLoadFailed")}
-					onClose={() => setActionError(null)}
-					className="mb-6"
-				>
+				<Alert variant="danger" onClose={() => setActionError(null)} className="mb-6">
 					{actionError}
 				</Alert>
 			)}
@@ -147,6 +166,7 @@ export const Users = () => {
 				onViewUser={(user) => setUserForView(user)}
 				onChangeRole={(user) => setUserForRole(user)}
 				onToggleStatus={(user) => setUserForStatus(user)}
+				onDeleteUser={(user) => setUserForDelete(user)}
 			/>
 
 			{totalPages > 1 && (
@@ -180,6 +200,13 @@ export const Users = () => {
 				isUpdating={isUpdatingRole}
 				onClose={() => setUserForRole(null)}
 				onConfirm={handleConfirmRole}
+			/>
+
+			<DeleteUserModal
+				user={userForDelete}
+				isDeleting={isDeletingUser}
+				onClose={() => setUserForDelete(null)}
+				onConfirm={handleConfirmDelete}
 			/>
 		</>
 	);
