@@ -466,6 +466,8 @@
 		"reasonLabel": "سبب الرفض",
 		"reasonPlaceholder": "اشرح سبب عدم إمكانية اعتماد هذه الفعالية...",
 		"reasonRequired": "سبب الرفض مطلوب.",
+		"reasonMinLength": "يجب أن لا يقل سبب الرفض عن 5 أحرف.",
+		"reasonMaxLength": "يجب أن لا يتجاوز سبب الرفض 500 حرف.",
 		"cancel": "إلغاء",
 		"confirmReject": "تأكيد الرفض"
 	},

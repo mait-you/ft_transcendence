@@ -462,6 +462,8 @@
 		"reasonLabel": "Rejection reason",
 		"reasonPlaceholder": "Explain why this event cannot be approved...",
 		"reasonRequired": "Rejection reason is required.",
+		"reasonMinLength": "Rejection reason must be at least 5 characters.",
+		"reasonMaxLength": "Rejection reason must be at most 500 characters.",
 		"cancel": "Cancel",
 		"confirmReject": "Reject Event"
 	},

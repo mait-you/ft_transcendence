@@ -462,6 +462,8 @@
 		"reasonLabel": "Motif du refus",
 		"reasonPlaceholder": "Expliquez pourquoi cet événement ne peut pas être approuvé...",
 		"reasonRequired": "Le motif du refus est obligatoire.",
+		"reasonMinLength": "Le motif du refus doit contenir au moins 5 caractères.",
+		"reasonMaxLength": "Le motif du refus ne doit pas dépasser 500 caractères.",
 		"cancel": "Annuler",
 		"confirmReject": "Refuser l'événement"
 	},

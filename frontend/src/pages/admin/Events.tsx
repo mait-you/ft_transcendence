@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import axios from "axios";
 import { useTranslation } from "react-i18next";
 import { Table } from "@heroui/react";
 import { Avatar, Chip, Alert, Button, Pagination, ResultsState } from "@/components/ui";
@@ -38,31 +39,21 @@ export const Events = () => {
 	const [isSubmittingReject, setIsSubmittingReject] = useState(false);
 
 	useEffect(() => {
-		let isMounted = true;
-
 		const loadEvents = async () => {
 			setResultsStatus("loading");
 			setActionError(null);
 			try {
 				const data = await fetchAdminEvents({ page: currentPage, limit });
-				if (isMounted) {
-					setEvents(data.events);
-					setTotalPages(data.totalPages);
-					setTotalEvents(data.totalEvents);
-					setResultsStatus(data.events.length === 0 ? "empty" : "results");
-				}
+				setEvents(data.events);
+				setTotalPages(data.totalPages);
+				setTotalEvents(data.totalEvents);
+				setResultsStatus(data.events.length === 0 ? "empty" : "results");
 			} catch {
-				if (isMounted) {
-					setResultsStatus("error");
-				}
+				setResultsStatus("error");
 			}
 		};
 
 		loadEvents();
-
-		return () => {
-			isMounted = false;
-		};
 	}, [currentPage]);
 
 	const handleApprove = async (id: string) => {
@@ -75,8 +66,12 @@ export const Events = () => {
 					e.id === id ? { ...e, event_status: "approved" as EventStatus } : e,
 				),
 			);
-		} catch {
-			setActionError(t("AdminEvents.errorActionFailed"));
+		} catch (err) {
+			if (axios.isAxiosError(err)) {
+				setActionError(err.response?.data?.message || t("AdminEvents.errorActionFailed"));
+			} else {
+				setActionError(t("AdminEvents.errorActionFailed"));
+			}
 		} finally {
 			setActionLoadingId(null);
 		}
@@ -98,10 +93,14 @@ export const Events = () => {
 						: e,
 				),
 			);
-			setEventForReject(null);
-		} catch {
-			setActionError(t("AdminEvents.errorActionFailed"));
+		} catch (err) {
+			if (axios.isAxiosError(err)) {
+				setActionError(err.response?.data?.message || t("AdminEvents.errorActionFailed"));
+			} else {
+				setActionError(t("AdminEvents.errorActionFailed"));
+			}
 		} finally {
+			setEventForReject(null);
 			setIsSubmittingReject(false);
 		}
 	};
@@ -118,8 +117,12 @@ export const Events = () => {
 						: e,
 				),
 			);
-		} catch {
-			setActionError(t("AdminEvents.errorActionFailed"));
+		} catch (err) {
+			if (axios.isAxiosError(err)) {
+				setActionError(err.response?.data?.message || t("AdminEvents.errorActionFailed"));
+			} else {
+				setActionError(t("AdminEvents.errorActionFailed"));
+			}
 		} finally {
 			setActionLoadingId(null);
 		}
@@ -135,8 +138,12 @@ export const Events = () => {
 					e.id === id ? { ...e, event_status: "approved" as EventStatus } : e,
 				),
 			);
-		} catch {
-			setActionError(t("AdminEvents.errorActionFailed"));
+		} catch (err) {
+			if (axios.isAxiosError(err)) {
+				setActionError(err.response?.data?.message || t("AdminEvents.errorActionFailed"));
+			} else {
+				setActionError(t("AdminEvents.errorActionFailed"));
+			}
 		} finally {
 			setActionLoadingId(null);
 		}

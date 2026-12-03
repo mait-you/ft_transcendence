@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AlertDialog } from "@heroui/react";
+import { z } from "zod";
 import { Button } from "@/components/ui";
 import type { AdminEventDetail } from "@/types";
 
@@ -21,13 +22,21 @@ export const RejectEventModal = ({
 	const [reason, setReason] = useState("");
 	const [error, setError] = useState<string | null>(null);
 
+	const reasonSchema = z
+		.string()
+		.trim()
+		.min(1, t("AdminEvents.reasonRequired"))
+		.min(5, t("AdminEvents.reasonMinLength"))
+		.max(500, t("AdminEvents.reasonMaxLength"));
+
 	const handleConfirm = () => {
-		if (!reason.trim()) {
-			setError(t("AdminEvents.reasonRequired"));
+		const result = reasonSchema.safeParse(reason);
+		if (!result.success) {
+			setError(result.error.issues[0].message);
 			return;
 		}
 		if (event) {
-			onConfirm(event.id, reason.trim());
+			onConfirm(event.id, result.data);
 		}
 	};
 
