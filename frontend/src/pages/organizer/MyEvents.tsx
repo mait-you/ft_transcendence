@@ -51,6 +51,7 @@ export const MyEvents = () => {
 	const [currentPage, setCurrentPage] = useState(1);
 	const [sortBy, setSortBy] = useState<SortOption>("newest");
 	const [eventToView, setEventToView] = useState<OrganizerEvent | null>(null);
+	const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
 	const filteredEvents = events.filter((event) => {
 		const matchTab = activeTab === "all" || event.event_status === activeTab;
@@ -136,7 +137,10 @@ export const MyEvents = () => {
 				skeletonCount={limit}
 				loading={loading}
 				isDeleting={isDeleting}
-				onView={setEventToView}
+				onView={(event) => {
+					setEventToView(event);
+					setIsDetailsOpen(true);
+				}}
 				onSubmit={handleSubmit}
 				onPublish={handlePublish}
 				onUnpublish={handleUnpublish}
@@ -163,14 +167,7 @@ export const MyEvents = () => {
 				}}
 			/>
 
-			<Modal
-				isOpen={eventToView !== null}
-				onOpenChange={(open) => {
-					if (!open) {
-						setEventToView(null);
-					}
-				}}
-			>
+			<Modal isOpen={isDetailsOpen} onOpenChange={setIsDetailsOpen}>
 				{eventToView && <EventDetailsModal event={eventToView} />}
 			</Modal>
 		</>

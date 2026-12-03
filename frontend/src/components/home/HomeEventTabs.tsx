@@ -101,7 +101,7 @@ export const HomeEventTabs = ({
 			sort: defined.sort ?? tabFilters.sort,
 		};
 	}, [tabFilters, advancedFilters, categoryId]);
-	const { events, meta: pagination, loading, error, refetch } = useEventPage(filters, page);
+	const { events, meta: pagination, loading, error, refetch } = useEventPage(filters, page, 6);
 
 	const tabs: TabItem[] = [
 		{ id: "all", label: t("HomeEventTabs.allUpcoming") },
@@ -150,7 +150,7 @@ export const HomeEventTabs = ({
 			>
 				<div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 					{events.map((event) => (
-						<EventCard key={event.id} event={event} />
+						<EventCard key={event.id} event={event} clickable />
 					))}
 				</div>
 			</ResultsState>

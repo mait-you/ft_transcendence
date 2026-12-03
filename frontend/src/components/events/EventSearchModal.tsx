@@ -1,4 +1,4 @@
-import { useContext, useMemo, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Description, Kbd, Label, ListBox, Modal, OverlayTriggerStateContext } from "@heroui/react";
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 import { useTranslation } from "react-i18next";
@@ -19,10 +19,34 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 	const [searchTxt, setSearchTxt] = useState("");
 	const [prevOpen, setPrevOpen] = useState(false);
 	const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
+	const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+	const pendingDetailsOpenRef = useRef(false);
+	const openDetailsFrameRef = useRef<number | null>(null);
 	const { language } = useLanguage();
 
 	const overlayState = useContext(OverlayTriggerStateContext);
 	const isOpen = overlayState?.isOpen ?? false;
+
+	useEffect(() => {
+		return () => {
+			if (openDetailsFrameRef.current !== null) {
+				window.cancelAnimationFrame(openDetailsFrameRef.current);
+			}
+		};
+	}, []);
+
+	const handleSearchDialogRef = useCallback((node: HTMLDivElement | null) => {
+		if (node === null && pendingDetailsOpenRef.current) {
+			pendingDetailsOpenRef.current = false;
+			if (openDetailsFrameRef.current !== null) {
+				window.cancelAnimationFrame(openDetailsFrameRef.current);
+			}
+			openDetailsFrameRef.current = window.requestAnimationFrame(() => {
+				openDetailsFrameRef.current = null;
+				setIsDetailsOpen(true);
+			});
+		}
+	}, []);
 
 	// Reset search text when closing the modal
 	if (prevOpen !== isOpen) {
@@ -42,10 +66,18 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 
 	const openEvent = (id: string, close?: () => void) => {
 		const event = events.find((item) => item.id === id) ?? null;
+		if (!event) {
+			return;
+		}
+		setSelectedEvent(event);
+		if (overlayState?.isOpen) {
+			pendingDetailsOpenRef.current = true;
+		} else {
+			setIsDetailsOpen(true);
+		}
 		close?.();
 		overlayState?.close();
 		onClose?.();
-		setSelectedEvent(event);
 	};
 
 	return (
@@ -55,7 +87,10 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 					<Modal.Dialog className="p-2 rounded-lg">
 						{({ close }) => (
 							<>
-								<Modal.Header className="flex flex-row items-center  gap-1">
+								<Modal.Header
+									ref={handleSearchDialogRef}
+									className="flex flex-row items-center  gap-1"
+								>
 									<SearchField
 										variant="ghost"
 										value={searchTxt}
@@ -149,14 +184,7 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 					</Modal.Dialog>
 				</Modal.Container>
 			</Modal.Backdrop>
-			<Modal
-				isOpen={selectedEvent !== null}
-				onOpenChange={(open) => {
-					if (!open) {
-						setSelectedEvent(null);
-					}
-				}}
-			>
+			<Modal isOpen={isDetailsOpen} onOpenChange={setIsDetailsOpen}>
 				{selectedEvent && <EventDetailsModal event={selectedEvent} />}
 			</Modal>
 		</>

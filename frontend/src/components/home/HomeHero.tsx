@@ -34,11 +34,12 @@ const RandomEventCard = ({ event, loading }: HomeHeroProps) => {
 		<EventCard.Container
 			event={event}
 			clickable
+			size="lg"
 			className="h-full min-h-72 gap-2 rounded-lg border-thin border-secondary text-start lg:min-h-104"
 		>
 			<EventCard.Header showCategory={false} />
 			<EventCard.Content compact className="mt-auto" />
-			<EventCard.Footer variant="location" />
+			<EventCard.Footer variant="location" className="mb-3 lg:mb-4" />
 		</EventCard.Container>
 	);
 };

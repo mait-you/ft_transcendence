@@ -23,6 +23,7 @@ export const PublishedEventsSection = ({ events, resultsStatus }: PublishedEvent
 	const { language } = useLanguage();
 	const navigate = useNavigate();
 	const [eventToView, setEventToView] = useState<OrganizerEvent | null>(null);
+	const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
 	const publishedEvents = events
 		.filter((event) => event.event_status === "published")
@@ -103,7 +104,10 @@ export const PublishedEventsSection = ({ events, resultsStatus }: PublishedEvent
 									variant="ghost-soft"
 									className="text-primary"
 									size="sm"
-									onClick={() => setEventToView(event)}
+									onClick={() => {
+										setEventToView(event);
+										setIsDetailsOpen(true);
+									}}
 								>
 									{t("PublishedEventsSection.actionView")}
 								</Button>
@@ -113,14 +117,7 @@ export const PublishedEventsSection = ({ events, resultsStatus }: PublishedEvent
 				})}
 			</DashboardEventsSection>
 
-			<Modal
-				isOpen={eventToView !== null}
-				onOpenChange={(open) => {
-					if (!open) {
-						setEventToView(null);
-					}
-				}}
-			>
+			<Modal isOpen={isDetailsOpen} onOpenChange={setIsDetailsOpen}>
 				{eventToView && <EventDetailsModal event={eventToView} />}
 			</Modal>
 		</>
