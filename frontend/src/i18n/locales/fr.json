@@ -77,6 +77,9 @@
 		"price": "Prix",
 		"uncategorized": "Non catégorisé",
 		"purchase": {
+			"buyAnother": "Acheter un autre billet",
+			"checkoutInProgress": "Un paiement est déjà en cours. Patientez quelques minutes ou terminez-le avant de réessayer.",
+			"loginToSeeTicket": "Connectez-vous pour voir votre billet.",
 			"title": "Obtenir votre billet",
 			"firstName": "Prénom",
 			"lastName": "Nom",
@@ -97,7 +100,10 @@
 			"cancelledTitle": "Paiement annulé",
 			"cancelledBody": "Votre paiement a été annulé. Vous pourrez réessayer quand vous le souhaitez.",
 			"errorTitle": "Impossible de finaliser la réservation",
-			"viewTickets": "Voir mes billets"
+			"viewTickets": "Voir mes billets",
+			"required": "Ce champ est obligatoire.",
+			"invalidEmail": "Saisissez une adresse e-mail valide.",
+			"invalidPhone": "Saisissez un numéro de mobile marocain, par exemple 0612345678."
 		}
 	},
 	"EventFilters": {

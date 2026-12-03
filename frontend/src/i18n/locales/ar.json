@@ -77,6 +77,9 @@
 		"price": "السعر",
 		"uncategorized": "غير مصنف",
 		"purchase": {
+			"buyAnother": "شراء تذكرة أخرى",
+			"checkoutInProgress": "لديك عملية دفع قيد التنفيذ. انتظر بضع دقائق أو أكملها أولاً.",
+			"loginToSeeTicket": "سجّل الدخول لعرض تذكرتك.",
 			"title": "احصل على تذكرتك",
 			"firstName": "الاسم الأول",
 			"lastName": "اسم العائلة",
@@ -97,7 +100,10 @@
 			"cancelledTitle": "تم إلغاء الدفع",
 			"cancelledBody": "ألغيت عملية الدفع. يمكنك المحاولة مجددًا متى شئت.",
 			"errorTitle": "تعذر إكمال الحجز",
-			"viewTickets": "عرض تذاكري"
+			"viewTickets": "عرض تذاكري",
+			"required": "هذا الحقل مطلوب.",
+			"invalidEmail": "أدخل بريدًا إلكترونيًا صالحًا.",
+			"invalidPhone": "أدخل رقم هاتف محمول مغربي، مثل 0612345678."
 		}
 	},
 	"EventFilters": {

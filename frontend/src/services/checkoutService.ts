@@ -15,7 +15,7 @@ const createCheckoutSession = async (
 
 const fetchCheckoutTicket = async (sessionId: string): Promise<PurchasedTicket> => {
 	const response = await api.get<ApiSuccessResponse<PurchasedTicket>>(
-		`/api/checkout/${sessionId}`,
+		`/api/checkout/${encodeURIComponent(sessionId)}`,
 	);
 	return response.data.data;
 };

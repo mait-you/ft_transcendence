@@ -77,6 +77,9 @@
 		"price": "Price",
 		"uncategorized": "Uncategorized",
 		"purchase": {
+			"buyAnother": "Buy another ticket",
+			"checkoutInProgress": "You already have a checkout in progress. Wait a few minutes, or finish or cancel it first.",
+			"loginToSeeTicket": "Log in to see your ticket.",
 			"title": "Get your ticket",
 			"firstName": "First name",
 			"lastName": "Last name",
@@ -97,7 +100,10 @@
 			"cancelledTitle": "Checkout cancelled",
 			"cancelledBody": "Your payment was cancelled. You can try again whenever you are ready.",
 			"errorTitle": "Unable to complete booking",
-			"viewTickets": "View my tickets"
+			"viewTickets": "View my tickets",
+			"required": "This field is required.",
+			"invalidEmail": "Enter a valid email address.",
+			"invalidPhone": "Enter a Moroccan mobile number, for example 0612345678."
 		}
 	},
 	"EventFilters": {

@@ -15,19 +15,30 @@ import { z } from "zod";
 
 type FieldErrors = Partial<Record<"firstName" | "lastName" | "email" | "phoneNumber", string>>;
 
-export const PurchaseForm = ({ event }: { event: Event }) => {
+export const PurchaseForm = ({
+	event,
+	purchased = false,
+}: {
+	event: Event;
+	purchased?: boolean;
+}) => {
 	const { t } = useTranslation();
 	const { user, isAuthenticated } = useAuth();
 	const { language } = useLanguage();
-	const [initialName] = useState(() => {
-		const parts = user?.display_name.trim().split(/\s+/) ?? [];
-		return { firstName: parts.shift() ?? "", lastName: parts.join(" ") };
-	});
-	const [firstName, setFirstName] = useState(initialName.firstName);
-	const [lastName, setLastName] = useState(initialName.lastName);
-	const [email, setEmail] = useState(user?.email ?? "");
+	const [firstName, setFirstName] = useState(
+		() => user?.display_name.trim().split(/\s+/)[0] ?? "",
+	);
+	const [lastName, setLastName] = useState(
+		() => user?.display_name.trim().split(/\s+/).slice(1).join(" ") ?? "",
+	);
+	const [email, setEmail] = useState(() => user?.email ?? "");
 	const [phoneNumber, setPhoneNumber] = useState("");
-	const [clientRequestId] = useState(() => crypto.randomUUID());
+	const storageKey = `checkout:${event.id}`;
+	const newRequestId = () => {
+		const id = crypto.randomUUID();
+		sessionStorage.setItem(storageKey, id);
+		return id;
+	};
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 	const [apiError, setApiError] = useState<string | null>(null);
@@ -41,6 +52,23 @@ export const PurchaseForm = ({ event }: { event: Event }) => {
 		e.preventDefault();
 		setApiError(null);
 		setFieldErrors({});
+		const errors: FieldErrors = {};
+		if (!firstName.trim()) {
+			errors.firstName = t("EventDetails.purchase.required");
+		}
+		if (!lastName.trim()) {
+			errors.lastName = t("EventDetails.purchase.required");
+		}
+		if (!z.email().safeParse(email.trim()).success) {
+			errors.email = t("EventDetails.purchase.invalidEmail");
+		}
+		if (phoneNumber && !/^(06|07)\d{8}$/.test(phoneNumber.trim())) {
+			errors.phoneNumber = t("EventDetails.purchase.invalidPhone");
+		}
+		if (Object.keys(errors).length > 0) {
+			setFieldErrors(errors);
+			return;
+		}
 		const validation = checkoutFormSchema.safeParse({
 			firstName,
 			lastName,
@@ -48,13 +76,6 @@ export const PurchaseForm = ({ event }: { event: Event }) => {
 			phoneNumber,
 		});
 		if (!validation.success) {
-			const errors = z.flattenError(validation.error).fieldErrors;
-			setFieldErrors({
-				firstName: errors.firstName?.[0],
-				lastName: errors.lastName?.[0],
-				email: errors.email?.[0],
-				phoneNumber: errors.phoneNumber?.[0],
-			});
 			return;
 		}
 		setIsSubmitting(true);
@@ -66,21 +87,25 @@ export const PurchaseForm = ({ event }: { event: Event }) => {
 			if (Number(event.price) === 0) {
 				const ticket = await bookFreeTicket({ ...payload, eventId: event.id });
 				setTicketCode(ticket.ticket_code);
+				newRequestId();
 			} else {
+				const requestId = purchased
+					? newRequestId()
+					: (sessionStorage.getItem(storageKey) ?? newRequestId());
 				const session = await createCheckoutSession({
 					...payload,
 					eventId: event.id,
-					clientRequestId,
+					clientRequestId: requestId,
 				});
 				window.location.assign(session.url);
 			}
 		} catch (error) {
+			const status = axios.isAxiosError(error) ? error.response?.status : undefined;
 			setApiError(
-				axios.isAxiosError(error) &&
-					(error.response?.status === 400 || error.response?.status === 409)
-					? getApiErrorMessage(error, t("EventDetails.purchase.errorTitle"))
-					: axios.isAxiosError(error) && error.response?.status === 402
-						? t("EventDetails.purchase.pendingBody")
+				status === 409
+					? t("EventDetails.purchase.checkoutInProgress")
+					: status === 400
+						? t("EventDetails.purchase.notAvailable")
 						: getApiErrorMessage(error, t("EventDetails.purchase.errorTitle")),
 			);
 		} finally {
@@ -122,13 +147,15 @@ export const PurchaseForm = ({ event }: { event: Event }) => {
 						</p>
 					)}
 					{ticketCode && (
-						<Alert
-							className="mt-4"
-							variant="success"
-							title={t("EventDetails.purchase.successTitle")}
-						>
-							{t("EventDetails.purchase.successBody", { code: ticketCode })}
-						</Alert>
+						<div role="status" aria-live="polite">
+							<Alert
+								className="mt-4"
+								variant="success"
+								title={t("EventDetails.purchase.successTitle")}
+							>
+								{t("EventDetails.purchase.successBody", { code: ticketCode })}
+							</Alert>
+						</div>
 					)}
 					{apiError && (
 						<Alert
@@ -141,6 +168,7 @@ export const PurchaseForm = ({ event }: { event: Event }) => {
 					)}
 					<Form
 						className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2"
+						validationBehavior="aria"
 						onSubmit={handleSubmit}
 					>
 						{(["firstName", "lastName", "email", "phoneNumber"] as const).map(
@@ -170,16 +198,22 @@ export const PurchaseForm = ({ event }: { event: Event }) => {
 												? setEmail
 												: setPhoneNumber;
 								return (
-									<TextField
-										key={field}
-										isInvalid={!!fieldErrors[field]}
-										isRequired={field !== "phoneNumber"}
-									>
+									<TextField key={field} isInvalid={!!fieldErrors[field]}>
 										<Label className="text-sm font-medium text-primary">
 											{t(`EventDetails.purchase.${label}`)}
+											{field !== "phoneNumber" && " *"}
 										</Label>
 										<Input
 											name={field}
+											autoComplete={
+												field === "firstName"
+													? "given-name"
+													: field === "lastName"
+														? "family-name"
+														: field === "phoneNumber"
+															? "tel"
+															: "email"
+											}
 											type={
 												field === "email"
 													? "email"
@@ -216,11 +250,13 @@ export const PurchaseForm = ({ event }: { event: Event }) => {
 						>
 							{isSubmitting
 								? t("EventDetails.purchase.submitting")
-								: Number(event.price) === 0
-									? t("EventDetails.purchase.book")
-									: t("EventDetails.purchase.pay", {
-											price: formatPrice(event.price, language),
-										})}
+								: (purchased || ticketCode) && Number(event.price) !== 0
+									? t("EventDetails.purchase.buyAnother")
+									: Number(event.price) === 0
+										? t("EventDetails.purchase.book")
+										: t("EventDetails.purchase.pay", {
+												price: formatPrice(event.price, language),
+											})}
 						</Button>
 					</Form>
 				</>

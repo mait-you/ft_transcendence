@@ -19,7 +19,7 @@ export const EventDetails = () => {
 	const { id } = useParams();
 	const { event, loading, error } = useEventDetails(id);
 	const { language } = useLanguage();
-	const { isAuthenticated } = useAuth();
+	const { user, isAuthenticated } = useAuth();
 	const [searchParams, setSearchParams] = useSearchParams();
 	const [checkoutResult, setCheckoutResult] = useState<{
 		ticket?: PurchasedTicket;
@@ -88,36 +88,52 @@ export const EventDetails = () => {
 					</Alert>
 				)}
 				{checkoutResult?.ticket && (
-					<Alert
-						className="mt-4"
-						variant="success"
-						title={t("EventDetails.purchase.successTitle")}
-					>
-						{t("EventDetails.purchase.successBody", {
-							code: checkoutResult.ticket.ticket_code,
-						})}{" "}
-						<Link className="ml-2 underline" to={ROUTES.MY_TICKETS}>
-							{t("EventDetails.purchase.viewTickets")}
-						</Link>
-					</Alert>
+					<div role="status" aria-live="polite">
+						<Alert
+							className="mt-4"
+							variant="success"
+							title={t("EventDetails.purchase.successTitle")}
+						>
+							{t("EventDetails.purchase.successBody", {
+								code: checkoutResult.ticket.ticket_code,
+							})}{" "}
+							<Link className="ms-2 underline" to={ROUTES.MY_TICKETS}>
+								{t("EventDetails.purchase.viewTickets")}
+							</Link>
+						</Alert>
+					</div>
 				)}
 				{checkoutResult?.pending && (
-					<Alert
-						className="mt-4"
-						variant="primary"
-						title={t("EventDetails.purchase.pendingTitle")}
-					>
-						{t("EventDetails.purchase.pendingBody")}
-					</Alert>
+					<div role="status" aria-live="polite">
+						<Alert
+							className="mt-4"
+							variant="primary"
+							title={t("EventDetails.purchase.pendingTitle")}
+						>
+							{t("EventDetails.purchase.pendingBody")}
+						</Alert>
+					</div>
 				)}
 				{checkoutResult?.error && (
-					<Alert
-						className="mt-4"
-						variant="danger"
-						title={t("EventDetails.purchase.errorTitle")}
-					>
-						{checkoutResult.error}
-					</Alert>
+					<div role="status" aria-live="polite">
+						<Alert
+							className="mt-4"
+							variant="danger"
+							title={t("EventDetails.purchase.errorTitle")}
+						>
+							{checkoutResult.error}
+						</Alert>
+					</div>
+				)}
+				{checkout === "success" && sessionId && !isAuthenticated && (
+					<div role="status" aria-live="polite">
+						<Alert variant="secondary">
+							{t("EventDetails.purchase.loginToSeeTicket")}{" "}
+							<Link className="underline" to={ROUTES.LOGIN}>
+								{t("EventDetails.purchase.loginRequired")}
+							</Link>
+						</Alert>
+					</div>
 				)}
 				{event.cover_image && (
 					<div className="overflow-hidden rounded-lg">
@@ -212,7 +228,11 @@ export const EventDetails = () => {
 					</div>
 				</div>
 				<div className="mt-12 max-w-2xl">
-					<PurchaseForm event={event} />
+					<PurchaseForm
+						key={user?.id ?? "guest"}
+						event={event}
+						purchased={Boolean(checkoutResult?.ticket)}
+					/>
 				</div>
 			</div>
 		</section>
