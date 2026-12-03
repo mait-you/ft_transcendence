@@ -143,6 +143,7 @@ enum roles_enum {
 
 enum ticket_status {
   active
+  pending
   used
   cancelled
 }

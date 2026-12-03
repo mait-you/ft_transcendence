@@ -12,7 +12,7 @@ import { toNotificationDTO } from "../utils/notificationUtils.js";
 async function fetchUserTickets(userId: string, query: TicketQuery) {
 	const [tickets, meta] = await prisma.tickets
 		.paginate({
-			where: { user_id: userId },
+			where: { user_id: userId, status: { not: "pending" } },
 			orderBy: { created_at: "desc" },
 		})
 		.withPages({ page: query.page, limit: query.limit, includePageCount: true });
