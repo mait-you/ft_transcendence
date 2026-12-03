@@ -128,9 +128,10 @@ services:
             - -ec
             - |
                 rm -f /tmp/exporter-ready
-                psql -w -v ON_ERROR_STOP=1 -f /scripts/postgres_init/01-create-exporter.sql
+                psql -w -v ON_ERROR_STOP=1 -f /scripts/postgres_init/01-create-exporter.sql \
+                    && touch /tmp/exporter-ready \
+                    || echo "postgres exporter init failed; continuing without it" >&2
                 cp /scripts/backup.cron /etc/crontabs/root
-                touch /tmp/exporter-ready
                 exec crond -f -c /etc/crontabs
         depends_on:
             postgres:
@@ -174,15 +175,7 @@ services:
             - app-network
         restart: unless-stopped
         healthcheck:
-            test:
-                [
-                    "CMD",
-                    "wget",
-                    "-q",
-                    "-O",
-                    "/dev/null",
-                    "http://localhost:9187/metrics | grep -q '^pg_up 1$'",
-                ]
+            test: ["CMD-SHELL", "wget -q -O - http://localhost:9187/metrics | grep -q '^pg_up 1$'"]
             interval: 30s
             timeout: 5s
             retries: 3
