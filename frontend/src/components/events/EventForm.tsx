@@ -20,9 +20,10 @@ import { LuTrash2, LuUpload } from "react-icons/lu";
 import { Alert, Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { fetchCategories } from "@/services/categoryService";
-import { createEvent, submitEvent, uploadEventCover } from "@/services/eventService";
-import { createEventSchema } from "@/validations/eventValidation";
-import type { Category } from "@/types";
+import { createEvent, submitEvent, updateEvent, uploadEventCover } from "@/services/eventService";
+import { createEventSchema, getUpdateEventSchema } from "@/validations/eventValidation";
+import { toDateTimeLocal } from "@/utils/formatDate";
+import type { Category, Event } from "@/types";
 
 type FieldErrors = {
 	title?: string;
@@ -35,21 +36,27 @@ type FieldErrors = {
 	eventCapacity?: string;
 };
 
-export const CreateEventForm = () => {
+interface EventFormProps {
+	event?: Event;
+}
+
+export const EventForm = ({ event }: EventFormProps) => {
 	const navigate = useNavigate();
 
-	const [title, setTitle] = useState("");
-	const [categoryId, setCategoryId] = useState("");
-	const [eventDesc, setEventDesc] = useState("");
-	const [startDate, setStartDate] = useState("");
-	const [endDate, setEndDate] = useState("");
-	const [eventLocation, setEventLocation] = useState("");
-	const [isFree, setIsFree] = useState(true);
-	const [price, setPrice] = useState<number>(0);
-	const [eventCapacity, setEventCapacity] = useState("");
+	const [title, setTitle] = useState(event?.title ?? "");
+	const [categoryId, setCategoryId] = useState(event?.category_id ?? "");
+	const [eventDesc, setEventDesc] = useState(event?.event_desc ?? "");
+	const [startDate, setStartDate] = useState(toDateTimeLocal(event?.start_date));
+	const [endDate, setEndDate] = useState(toDateTimeLocal(event?.end_date));
+	const [eventLocation, setEventLocation] = useState(event?.event_location ?? "");
+	const [isFree, setIsFree] = useState(event ? Number(event.price) === 0 : true);
+	const [price, setPrice] = useState(event ? Number(event.price) : 0);
+	const [eventCapacity, setEventCapacity] = useState(
+		event?.event_capacity ? String(event.event_capacity) : "",
+	);
 	const [coverFile, setCoverFile] = useState<File | null>(null);
-	const [coverPreview, setCoverPreview] = useState("");
-	const [coverImage, setCoverImage] = useState("");
+	const [coverPreview, setCoverPreview] = useState(event?.cover_image ?? "");
+	const [coverImage, setCoverImage] = useState(event?.cover_image ?? "");
 	const [imageError, setImageError] = useState(false);
 
 	const [categories, setCategories] = useState<Category[]>([]);
@@ -115,15 +122,28 @@ export const CreateEventForm = () => {
 		setError(null);
 	};
 
+	const schema = event
+		? getUpdateEventSchema({ startDate: event.start_date, endDate: event.end_date })
+		: createEventSchema;
+
+	const toIso = (value: string, original?: string | null) => {
+		if (!value) {
+			return "";
+		}
+		return original && toDateTimeLocal(original) === value
+			? new Date(original).toISOString()
+			: new Date(value).toISOString();
+	};
+
 	const handleSave = async (submitForReview: boolean) => {
 		setError(null);
 
-		const validationRes = createEventSchema.safeParse({
+		const validationRes = schema.safeParse({
 			title,
 			categoryId,
 			eventDesc: eventDesc || undefined,
-			startDate: startDate ? new Date(startDate).toISOString() : "",
-			endDate: endDate ? new Date(endDate).toISOString() : "",
+			startDate: toIso(startDate, event?.start_date),
+			endDate: toIso(endDate, event?.end_date),
 			eventLocation,
 			eventCapacity: eventCapacity ? Number(eventCapacity) : undefined,
 			price: isFree ? 0 : price,
@@ -166,20 +186,31 @@ export const CreateEventForm = () => {
 				categoryId: validationRes.data.categoryId || null,
 			};
 
-			const newEvent = await createEvent(payload);
+			const savedEvent = event
+				? await updateEvent(event.id, payload)
+				: await createEvent(payload);
 
 			if (submitForReview) {
-				await submitEvent(newEvent.id);
-				toast.success("Event submitted for review successfully!");
+				await submitEvent(savedEvent.id);
+				toast.success(
+					event
+						? "Event updated and submitted for review!"
+						: "Event submitted for review successfully!",
+				);
 			} else {
-				toast.success("Event saved as draft successfully!");
+				toast.success(
+					event ? "Event updated successfully!" : "Event saved as draft successfully!",
+				);
 			}
 
 			navigate(ROUTES.DASHBOARD_MY_EVENTS);
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
 				setError(
-					err.response?.data?.message || "Failed to create event. Please try again.",
+					err.response?.data?.message ||
+						(event
+							? "Failed to update event. Please try again."
+							: "Failed to create event. Please try again."),
 				);
 			} else {
 				setError("An unexpected error occurred. Please try again.");
@@ -553,4 +584,4 @@ export const CreateEventForm = () => {
 	);
 };
 
-export default CreateEventForm;
+export default EventForm;
