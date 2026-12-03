@@ -123,7 +123,7 @@
 		"helpCenter": "Help Center",
 		"instagram": "Instagram",
 		"login": "Log in",
-		"myTickets": "My Tickets",
+		"myTickets": "Event Tickets",
 		"organizer": "Organizer",
 		"platform": "Platform",
 		"profile": "Profile",
@@ -231,11 +231,16 @@
 		"dashboard": "Dashboard",
 		"discover": "Discover",
 		"login": "Log in",
-		"myTickets": "My Tickets",
+		"myTickets": "Event Tickets",
 		"preferences": "Preferences",
 		"search": "Search",
 		"signup": "Sign up",
 		"systemStatus": "System Status"
+	},
+	"OrganizerTickets": {
+		"badge": "Organizer Workspace",
+		"title": "Event Tickets & Check-In",
+		"description": "Manage tickets sold for your events, track attendee check-ins, and scan QR codes."
 	},
 	"NotFound": {
 		"badge": "Error 404",
@@ -350,7 +355,7 @@
 		"expand": "Expand Sidebar",
 		"guest": "Guest",
 		"myEvents": "My Events",
-		"myTickets": "My Tickets",
+		"myTickets": "Event Tickets",
 		"organizerMenu": "Organizer menu",
 		"overview": "Overview",
 		"systemStatus": "System Status",

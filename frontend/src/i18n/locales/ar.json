@@ -123,7 +123,7 @@
 		"helpCenter": "مركز المساعدة",
 		"instagram": "إنستغرام",
 		"login": "تسجيل الدخول",
-		"myTickets": "تذاكري",
+		"myTickets": "تذاكر الفعاليات",
 		"organizer": "المنظم",
 		"platform": "المنصة",
 		"profile": "الملف الشخصي",
@@ -235,11 +235,16 @@
 		"dashboard": "لوحة التحكم",
 		"discover": "استكشاف",
 		"login": "تسجيل الدخول",
-		"myTickets": "تذاكري",
+		"myTickets": "تذاكر الفعاليات",
 		"preferences": "التفضيلات",
 		"search": "بحث",
 		"signup": "إنشاء حساب",
 		"systemStatus": "حالة النظام"
+	},
+	"OrganizerTickets": {
+		"badge": "مساحة المنظم",
+		"title": "تذاكر الفعاليات وتسجيل الدخول",
+		"description": "أدر التذاكر المباعة لفعالياتك، وتابع تسجيل دخول الحضور، وامسح رموز QR."
 	},
 	"NotFound": {
 		"badge": "خطأ 404",
@@ -354,7 +359,7 @@
 		"expand": "توسيع الشريط الجانبي",
 		"guest": "ضيف",
 		"myEvents": "فعالياتي",
-		"myTickets": "تذاكري",
+		"myTickets": "تذاكر الفعاليات",
 		"organizerMenu": "قائمة المنظم",
 		"overview": "نظرة عامة",
 		"systemStatus": "حالة النظام",

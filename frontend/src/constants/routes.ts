@@ -12,7 +12,7 @@ export const ROUTES = {
 	ADMIN_DASHBOARD: "/admin-dashboard",
 	ADMIN_USERS: "/admin-dashboard/users",
 	ADMIN_EVENTS: "/admin-dashboard/events",
-	SYSTEM_STATUS: "/admin/status",
+	SYSTEM_STATUS: "/admin-dashboard/status",
 	LOGIN: "/login",
 	SIGNUP: "/signup",
 	AUTH_CALLBACK: "/auth/callback",

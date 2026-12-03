@@ -123,7 +123,7 @@
 		"helpCenter": "Centre d'aide",
 		"instagram": "Instagram",
 		"login": "Se connecter",
-		"myTickets": "Mes billets",
+		"myTickets": "Billets des événements",
 		"organizer": "Organisateur",
 		"platform": "Plateforme",
 		"profile": "Profil",
@@ -231,11 +231,16 @@
 		"dashboard": "Tableau de bord",
 		"discover": "Découvrir",
 		"login": "Se connecter",
-		"myTickets": "Mes billets",
+		"myTickets": "Billets des événements",
 		"preferences": "Préférences",
 		"search": "Rechercher",
 		"signup": "S'inscrire",
 		"systemStatus": "État du système"
+	},
+	"OrganizerTickets": {
+		"badge": "Espace organisateur",
+		"title": "Billets & Contrôle d'accès",
+		"description": "Gérez les billets vendus pour vos événements, suivez les entrées des participants et scannez les QR codes."
 	},
 	"NotFound": {
 		"badge": "Erreur 404",
@@ -350,7 +355,7 @@
 		"expand": "Agrandir la barre",
 		"guest": "Invité",
 		"myEvents": "Mes événements",
-		"myTickets": "Mes billets",
+		"myTickets": "Billets des événements",
 		"organizerMenu": "Menu organisateur",
 		"overview": "Aperçu",
 		"systemStatus": "État du système",
