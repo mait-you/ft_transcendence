@@ -14,6 +14,8 @@ import notificationsRouter from "./routes/notificationsRoutes.js";
 import checkoutRouter from "./routes/checkoutRoutes.js";
 import { UPLOADS_ROOT } from "./utils/image.js";
 import { stripeWebhook } from "./controllers/stripeWebhookController.js";
+import { registry } from "./config/metrics.js";
+import { metricsMiddleware } from "./middleware/metricsMiddleware.js";
 
 const app: Application = express();
 
@@ -23,6 +25,11 @@ app.post(
 	stripeWebhook,
 );
 
+app.get("/metrics", async (_req, res) => {
+	res.set("Content-Type", registry.contentType);
+	res.send(await registry.metrics());
+});
+
 app.use(
 	cors({
 		origin: process.env.FRONTEND_URL || "https://localhost:8443",
@@ -31,6 +38,8 @@ app.use(
 		allowedHeaders: ["Content-Type", "Authorization"],
 	}),
 );
+
+app.use(metricsMiddleware);
 app.use(express.json());
 app.use(cookieParser());
 app.use("/api/uploads", express.static(UPLOADS_ROOT));

@@ -13,6 +13,15 @@ async function main() {
 
 	const users: Prisma.usersCreateInput[] = [
 		{
+			email: "user@email.com",
+			hashed_password: hashedPassword,
+			username: "user",
+			display_name: "Demo User",
+			bio: "lorm epsum.",
+			user_lang: "en" as const,
+			user_role: "USER" as const,
+		},
+		{
 			email: "admin@email.com",
 			hashed_password: hashedPassword,
 			username: "admin",
