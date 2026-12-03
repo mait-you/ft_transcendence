@@ -57,6 +57,7 @@ async function createCheckoutSession(userId: string, data: ticketPurchaseForm) {
 	const frontendUrl = process.env.FRONTEND_URL || "https://localhost:8443";
 	const sessionParams = {
 		mode: "payment",
+		allowed_payment_method_types: ["card"],
 		line_items: [
 			{
 				quantity: 1,
