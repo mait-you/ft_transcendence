@@ -11,7 +11,7 @@ import adminRouter from "./routes/adminRoutes.js";
 import ticketRouter from "./routes/ticketRoute.js";
 import friendshipRouter from "./routes/friendshipRoutes.js";
 import notificationsRouter from "./routes/notificationsRoutes.js";
-import { UPLOADS_ROOT } from "./utils/image.js";
+import uploadRouter from "./routes/uploadRoutes.js";
 import { registry } from "./config/metrics.js";
 import { metricsMiddleware } from "./middleware/metricsMiddleware.js";
 
@@ -34,7 +34,7 @@ app.use(
 app.use(metricsMiddleware);
 app.use(express.json());
 app.use(cookieParser());
-app.use("/api/uploads", express.static(UPLOADS_ROOT));
+app.use("/api/uploads", uploadRouter);
 
 app.use("/api/health", healthRouter);
 app.use("/api/categories", categoryRouter);

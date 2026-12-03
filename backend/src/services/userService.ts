@@ -9,8 +9,10 @@ import type {
 	UpdatedAvatar,
 	UpdatedBanner,
 } from "../types/user.types.js";
+import type { OrganizerApplicationResponse } from "../types/organizerApplication.types.js";
 import { AppError } from "../utils/errors.js";
 import { prepareImage, removeImage, saveImage } from "../utils/image.js";
+import { removePdf, savePdf, validatePdf } from "../utils/pdf.js";
 import type { PaginationQueryInput } from "../validations/globalValidation.js";
 import type { UpdateMeInput, UpdatePreferencesInput } from "../validations/userValidation.js";
 
@@ -38,6 +40,16 @@ const ME_USER_SELECT = {
 	user_theme: true,
 	user_role: true,
 	created_at: true,
+	updated_at: true,
+} as const;
+
+const APPLICATION_SELECT = {
+	id: true,
+	user_id: true,
+	reason: true,
+	document_path: true,
+	status: true,
+	submitted_at: true,
 	updated_at: true,
 } as const;
 
@@ -310,6 +322,94 @@ async function removeUserBanner(id: string): Promise<UpdatedBanner> {
 	}
 }
 
+async function fetchMyOrganizerApplication(
+	userId: string,
+): Promise<OrganizerApplicationResponse | null> {
+	return prisma.organizer_applications.findFirst({
+		where: { user_id: userId },
+		orderBy: { submitted_at: "desc" },
+		select: APPLICATION_SELECT,
+	});
+}
+
+async function submitOrganizerApplication(
+	userId: string,
+	reason: string,
+	fileBuffer: Buffer,
+): Promise<OrganizerApplicationResponse> {
+	const existingUser = await prisma.users.findUnique({
+		where: { id: userId },
+		select: { id: true, user_role: true },
+	});
+	if (!existingUser) {
+		throw new AppError(404, "User not found");
+	}
+	if (existingUser.user_role === "ORGANIZER" || existingUser.user_role === "ADMIN") {
+		throw new AppError(400, "You already have organizer access");
+	}
+
+	const existingPending = await prisma.organizer_applications.findFirst({
+		where: { user_id: userId, status: "pending" },
+		select: { id: true },
+	});
+	if (existingPending) {
+		throw new AppError(409, "You already have a pending organizer application");
+	}
+
+	await validatePdf(fileBuffer);
+	const documentPath = await savePdf(fileBuffer);
+
+	try {
+		return await prisma.organizer_applications.create({
+			data: {
+				user_id: userId,
+				reason,
+				document_path: documentPath,
+				status: "pending",
+			},
+			select: APPLICATION_SELECT,
+		});
+	} catch (err: unknown) {
+		await removePdf(documentPath);
+		throw err;
+	}
+}
+
+async function withdrawOrganizerApplication(
+	userId: string,
+	applicationId: string,
+): Promise<{ id: string }> {
+	const existing = await prisma.organizer_applications.findUnique({
+		where: { id: applicationId },
+		select: { id: true, user_id: true, status: true },
+	});
+
+	if (!existing || existing.user_id !== userId) {
+		throw new AppError(404, "Application not found");
+	}
+	if (existing.status !== "pending") {
+		throw new AppError(400, "Only pending applications can be withdrawn");
+	}
+
+	try {
+		const deleted = await prisma.organizer_applications.delete({
+			where: {
+				id: applicationId,
+				user_id: userId,
+				status: "pending",
+			},
+			select: { id: true, document_path: true },
+		});
+		await removePdf(deleted.document_path);
+		return { id: deleted.id };
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			throw new AppError(409, "Application is no longer pending and cannot be withdrawn");
+		}
+		throw err;
+	}
+}
+
 export {
 	fetchAllUsers,
 	searchUsers,
@@ -322,4 +422,7 @@ export {
 	removeUserAvatar,
 	updateUserBanner,
 	removeUserBanner,
+	fetchMyOrganizerApplication,
+	submitOrganizerApplication,
+	withdrawOrganizerApplication,
 };

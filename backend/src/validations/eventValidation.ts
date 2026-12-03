@@ -64,9 +64,12 @@ const baseEventSchema = z.object({
 	coverImage: z
 		.string()
 		.trim()
-		.refine((val) => !val || val.startsWith("/api/uploads/") || /^https?:\/\//.test(val), {
-			message: "Invalid image URL or upload path",
-		})
+		.refine(
+			(val) => !val || val.startsWith("/api/uploads/events/") || /^https?:\/\//.test(val),
+			{
+				message: "Invalid image URL or upload path",
+			},
+		)
 		.optional()
 		.nullable()
 		.or(z.literal("")),

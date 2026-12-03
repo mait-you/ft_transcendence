@@ -22,7 +22,7 @@ export const createEventSchema = z
 		coverImage: z
 			.string()
 			.trim()
-			.refine((val) => !val || val.startsWith("/api/uploads/"), {
+			.refine((val) => !val || val.startsWith("/api/uploads/events/"), {
 				message: "Invalid image URL or upload path",
 			})
 			.optional()
