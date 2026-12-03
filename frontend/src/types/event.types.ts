@@ -14,7 +14,6 @@ export interface Event {
 	event_location: string | null;
 	remaining_tickets?: number | null;
 	price: string;
-	is_published: boolean;
 	event_status?: EventStatus;
 	organizer_id?: string;
 	category_id?: string | null;
@@ -41,7 +40,6 @@ export interface OrganizerEvent {
 	event_capacity: number | null;
 	remaining_tickets: number | null;
 	price: string;
-	is_published: boolean;
 	event_status: EventStatus;
 	rejection_reason: string | null;
 	organizer_id: string;
@@ -51,6 +49,34 @@ export interface OrganizerEvent {
 	categories?: {
 		categorie_name: string;
 	} | null;
+}
+
+export interface AdminEventDetail {
+	id: string;
+	title: string;
+	event_desc: string | null;
+	cover_image: string | null;
+	start_date: string;
+	end_date: string;
+	event_location: string | null;
+	event_capacity: number | null;
+	remaining_tickets: number | null;
+	price: string;
+	event_status: EventStatus;
+	rejection_reason: string | null;
+	organizer_id: string;
+	category_id: string | null;
+	created_at: string;
+	updated_at: string;
+	categories?: {
+		categorie_name: string;
+	} | null;
+	users: {
+		id: string;
+		display_name: string;
+		avatar_url: string | null;
+		email: string;
+	};
 }
 
 export interface CreateEventInput {

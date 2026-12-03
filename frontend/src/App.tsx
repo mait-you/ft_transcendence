@@ -19,6 +19,7 @@ const BecomeOrganizer = lazy(() => import("@/pages/user/BecomeOrganizer"));
 const Dashboard = lazy(() => import("@/pages/organizer/Dashboard"));
 const AdminDashboard = lazy(() => import("@/pages/admin/AdminDashboard"));
 const Users = lazy(() => import("@/pages/admin/Users"));
+const AdminEvents = lazy(() => import("@/pages/admin/Events"));
 const SystemStatus = lazy(() => import("@/pages/admin/SystemStatus"));
 const EventDetails = lazy(() => import("@/pages/events/EventDetails"));
 const DesignSystemPreview = lazy(() => import("@/pages/internal-tools/DesignSystemPreview"));
@@ -29,6 +30,7 @@ const Terms = lazy(() => import("@/pages/legal/Terms"));
 const Privacy = lazy(() => import("@/pages/legal/Privacy"));
 const NotFound = lazy(() => import("@/pages/errors/NotFound"));
 const MyEvents = lazy(() => import("@/pages/organizer/MyEvents"));
+const OrganizerTickets = lazy(() => import("@/pages/organizer/OrganizerTickets"));
 
 const PageLoadingFallback = () => (
 	<div className="flex min-h-screen items-center justify-center">
@@ -96,9 +98,7 @@ const App = () => {
 							<Route path={ROUTES.DASHBOARD_CREATE_EVENT} element={<CreateEvent />} />
 							<Route
 								path={ROUTES.DASHBOARD_MY_TICKETS}
-								element={
-									<h1 className="text-2xl font-bold">Organizer Tickets Page</h1>
-								}
+								element={<OrganizerTickets />}
 							/>
 						</Route>
 						<Route
@@ -110,6 +110,7 @@ const App = () => {
 						>
 							<Route path={ROUTES.ADMIN_DASHBOARD} element={<AdminDashboard />} />
 							<Route path={ROUTES.ADMIN_USERS} element={<Users />} />
+							<Route path={ROUTES.ADMIN_EVENTS} element={<AdminEvents />} />
 							<Route path={ROUTES.SYSTEM_STATUS} element={<SystemStatus />} />
 						</Route>
 						<Route path={ROUTES.EVENT_DETAILS} element={<EventDetails />} />
