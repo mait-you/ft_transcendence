@@ -470,7 +470,10 @@
 		"reasonMinLength": "Rejection reason must be at least 5 characters.",
 		"reasonMaxLength": "Rejection reason must be at most 500 characters.",
 		"cancel": "Cancel",
-		"confirmReject": "Reject Event"
+		"confirmReject": "Reject Event",
+		"suspendModalTitle": "Suspend Event",
+		"suspendModalMessage": "Are you sure you want to suspend \"{{title}}\"? Ticket sales will stop immediately and if restored later, it will return to Approved status so the organizer must republish it.",
+		"confirmSuspend": "Suspend Event"
 	},
 	"SystemStatus": {
 		"card": {

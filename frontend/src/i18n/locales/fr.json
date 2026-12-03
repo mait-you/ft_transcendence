@@ -470,7 +470,10 @@
 		"reasonMinLength": "Le motif du refus doit contenir au moins 5 caractères.",
 		"reasonMaxLength": "Le motif du refus ne doit pas dépasser 500 caractères.",
 		"cancel": "Annuler",
-		"confirmReject": "Refuser l'événement"
+		"confirmReject": "Refuser l'événement",
+		"suspendModalTitle": "Suspendre l'événement",
+		"suspendModalMessage": "Êtes-vous sûr de vouloir suspendre « {{title}} » ? La vente de billets s'arrêtera immédiatement et s'il est restauré plus tard, il repassera au statut Approuvé et l'organisateur devra le republier.",
+		"confirmSuspend": "Suspendre l'événement"
 	},
 	"SystemStatus": {
 		"card": {

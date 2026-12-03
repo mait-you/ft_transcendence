@@ -3,6 +3,7 @@ import { Avatar, Chip, Button } from "@/components/ui";
 import { useTranslation } from "react-i18next";
 import { useLanguage } from "@/hooks/language/useLanguage";
 import { formatDate } from "@/utils/formatDate";
+import formatPrice from "@/utils/formatPrice";
 import { statusMap } from "@/components/layout/dashboard/constants";
 import type { AdminEventDetail } from "@/types";
 import { LuCalendar, LuMapPin, LuTicket, LuTag } from "react-icons/lu";
@@ -22,7 +23,6 @@ export const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) =>
 
 	const startDate = formatDate(event.start_date, language);
 	const endDate = formatDate(event.end_date, language);
-	const isFree = parseFloat(event.price) === 0;
 
 	return (
 		<Modal isOpen={event !== null} onOpenChange={(isOpen) => !isOpen && onClose()}>
@@ -113,7 +113,7 @@ export const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) =>
 											{t("AdminEvents.price")}
 										</span>
 										<span className="font-medium text-default text-xs">
-											{isFree ? t("AdminEvents.free") : `${event.price} MAD`}
+											{formatPrice(event.price, language)}
 										</span>
 									</div>
 								</div>

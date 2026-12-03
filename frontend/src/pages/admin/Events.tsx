@@ -6,6 +6,7 @@ import { Avatar, Chip, Alert, Button, Pagination, ResultsState, Tabs } from "@/c
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { statusMap } from "@/components/layout/dashboard/constants";
 import { formatDate } from "@/utils/formatDate";
+import formatPrice from "@/utils/formatPrice";
 import { useLanguage } from "@/hooks/language/useLanguage";
 import {
 	fetchAdminEvents,
@@ -15,6 +16,7 @@ import {
 	restoreAdminEvent,
 } from "@/services/adminEventService";
 import { RejectEventModal } from "@/components/admin/events/RejectEventModal";
+import { SuspendEventModal } from "@/components/admin/events/SuspendEventModal";
 import { EventDetailsModal } from "@/components/admin/events/EventDetailsModal";
 import type { AdminEventDetail, EventStatus } from "@/types";
 
@@ -38,9 +40,13 @@ export const Events = () => {
 
 	const [eventForView, setEventForView] = useState<AdminEventDetail | null>(null);
 	const [eventForReject, setEventForReject] = useState<AdminEventDetail | null>(null);
+	const [eventForSuspend, setEventForSuspend] = useState<AdminEventDetail | null>(null);
 	const [isSubmittingReject, setIsSubmittingReject] = useState(false);
+	const [isSubmittingSuspend, setIsSubmittingSuspend] = useState(false);
 
 	useEffect(() => {
+		let cancelled = false;
+
 		const loadEvents = async () => {
 			setResultsStatus("loading");
 			setActionError(null);
@@ -50,16 +56,30 @@ export const Events = () => {
 					limit,
 					status: activeTab === "all" ? undefined : (activeTab as EventStatus),
 				});
+				if (cancelled) {
+					return;
+				}
+				if (data.events.length === 0 && currentPage > 1 && data.totalPages > 0) {
+					setCurrentPage(data.totalPages);
+					return;
+				}
 				setEvents(data.events);
 				setTotalPages(data.totalPages);
 				setTotalEvents(data.totalEvents);
 				setResultsStatus(data.events.length === 0 ? "empty" : "results");
 			} catch {
+				if (cancelled) {
+					return;
+				}
 				setResultsStatus("error");
 			}
 		};
 
 		loadEvents();
+
+		return () => {
+			cancelled = true;
+		};
 	}, [currentPage, activeTab, refreshKey]);
 
 	const handleApprove = async (id: string) => {
@@ -84,6 +104,7 @@ export const Events = () => {
 			setIsSubmittingReject(true);
 			setActionError(null);
 			await rejectAdminEvent(id, reason);
+			setEventForReject(null);
 			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
@@ -92,16 +113,16 @@ export const Events = () => {
 				setActionError(t("AdminEvents.errorActionFailed"));
 			}
 		} finally {
-			setEventForReject(null);
 			setIsSubmittingReject(false);
 		}
 	};
 
-	const handleSuspend = async (id: string) => {
+	const handleConfirmSuspend = async (id: string) => {
 		try {
-			setActionLoadingId(id);
+			setIsSubmittingSuspend(true);
 			setActionError(null);
 			await suspendAdminEvent(id);
+			setEventForSuspend(null);
 			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
 			if (axios.isAxiosError(err)) {
@@ -110,7 +131,7 @@ export const Events = () => {
 				setActionError(t("AdminEvents.errorActionFailed"));
 			}
 		} finally {
-			setActionLoadingId(null);
+			setIsSubmittingSuspend(false);
 		}
 	};
 
@@ -205,7 +226,6 @@ export const Events = () => {
 								<Table.Body>
 									{events.map((event) => {
 										const startDate = formatDate(event.start_date, language);
-										const isFree = parseFloat(event.price) === 0;
 
 										return (
 											<Table.Row key={event.id}>
@@ -288,9 +308,7 @@ export const Events = () => {
 												<Table.Cell className="whitespace-nowrap">
 													<div className="flex flex-col">
 														<span className="font-medium text-default text-xs">
-															{isFree
-																? t("AdminEvents.free")
-																: `${event.price} MAD`}
+															{formatPrice(event.price, language)}
 														</span>
 														<span className="text-[11px] text-tertiary">
 															{event.event_capacity
@@ -347,22 +365,18 @@ export const Events = () => {
 															<Button
 																variant="danger"
 																size="sm"
-																isPending={
-																	actionLoadingId === event.id
-																}
 																isDisabled={
 																	actionLoadingId !== null
 																}
 																onClick={() =>
-																	handleSuspend(event.id)
+																	setEventForSuspend(event)
 																}
 															>
 																{t("AdminEvents.actionSuspend")}
 															</Button>
 														)}
 
-														{(event.event_status === "suspended" ||
-															event.event_status === "rejected") && (
+														{event.event_status === "suspended" && (
 															<Button
 																variant="secondary"
 																size="sm"
@@ -393,7 +407,6 @@ export const Events = () => {
 				<div className="flex flex-col gap-4 md:hidden">
 					{events.map((event) => {
 						const startDate = formatDate(event.start_date, language);
-						const isFree = parseFloat(event.price) === 0;
 
 						return (
 							<div
@@ -430,7 +443,7 @@ export const Events = () => {
 										{startDate.day} {startDate.month} {startDate.year}
 									</span>
 									<span className="font-medium text-default">
-										{isFree ? t("AdminEvents.free") : `${event.price} MAD`}
+										{formatPrice(event.price, language)}
 									</span>
 								</div>
 
@@ -474,16 +487,14 @@ export const Events = () => {
 											variant="danger"
 											size="sm"
 											className="flex-1"
-											isPending={actionLoadingId === event.id}
 											isDisabled={actionLoadingId !== null}
-											onClick={() => handleSuspend(event.id)}
+											onClick={() => setEventForSuspend(event)}
 										>
 											{t("AdminEvents.actionSuspend")}
 										</Button>
 									)}
 
-									{(event.event_status === "suspended" ||
-										event.event_status === "rejected") && (
+									{event.event_status === "suspended" && (
 										<Button
 											variant="secondary"
 											size="sm"
@@ -517,10 +528,18 @@ export const Events = () => {
 			<EventDetailsModal event={eventForView} onClose={() => setEventForView(null)} />
 
 			<RejectEventModal
+				key={eventForReject?.id}
 				event={eventForReject}
 				isSubmitting={isSubmittingReject}
 				onClose={() => setEventForReject(null)}
 				onConfirm={handleConfirmReject}
+			/>
+
+			<SuspendEventModal
+				event={eventForSuspend}
+				isSubmitting={isSubmittingSuspend}
+				onClose={() => setEventForSuspend(null)}
+				onConfirm={handleConfirmSuspend}
 			/>
 		</>
 	);

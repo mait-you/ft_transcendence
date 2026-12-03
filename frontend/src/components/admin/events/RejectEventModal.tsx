@@ -54,7 +54,7 @@ export const RejectEventModal = ({
 		<AlertDialog
 			isOpen={event !== null}
 			onOpenChange={(isOpen) => {
-				if (!isOpen) {
+				if (!isOpen && !isSubmitting) {
 					handleClose();
 				}
 			}}
@@ -123,6 +123,7 @@ export const RejectEventModal = ({
 								variant="danger"
 								size="sm"
 								isPending={isSubmitting}
+								isDisabled={isSubmitting}
 								onClick={handleConfirm}
 							>
 								{t("AdminEvents.confirmReject")}

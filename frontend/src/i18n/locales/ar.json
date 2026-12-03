@@ -474,7 +474,10 @@
 		"reasonMinLength": "يجب أن لا يقل سبب الرفض عن 5 أحرف.",
 		"reasonMaxLength": "يجب أن لا يتجاوز سبب الرفض 500 حرف.",
 		"cancel": "إلغاء",
-		"confirmReject": "تأكيد الرفض"
+		"confirmReject": "تأكيد الرفض",
+		"suspendModalTitle": "تعليق الفعالية",
+		"suspendModalMessage": "هل أنت متأكد من رغبتك في تعليق فعالية \"{{title}}\"؟ ستتوقف مبيعات التذاكر فوراً وعند استعادتها لاحقاً ستعود إلى حالة معتمدة وسيحتاج المنظم لإعادة نشرها.",
+		"confirmSuspend": "تأكيد التعليق"
 	},
 	"SystemStatus": {
 		"card": {
