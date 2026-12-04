@@ -46,16 +46,33 @@
 		"successTitle": "Candidature envoyée !",
 		"title": "Devenir organisateur"
 	},
-	"DiscoverModal": {
-		"accept": "Accepter",
-		"addFriend": "Ajouter un ami",
-		"cancel": "Annuler",
-		"emptyDiscover": "Aucun utilisateur disponible.",
-		"emptyNoSearchResults": "Aucun utilisateur ne correspond à votre recherche.",
-		"errorTitle": "Une erreur est survenue",
-		"reject": "Refuser",
-		"searchPlaceholder": "Rechercher des utilisateurs...",
-		"unfriend": "Retirer l'ami"
+	"CheckIn": {
+		"alreadyUsed": "Ce billet a déjà été utilisé ou annulé.",
+		"codeLabel": "Code du billet",
+		"codePlaceholder": "tck_...",
+		"cameraUnavailable": "La caméra est indisponible. Veuillez réessayer.",
+		"closeScanner": "Fermer",
+		"description": "Saisissez le code du billet d'un participant pour le marquer comme utilisé.",
+		"error": "Impossible de valider ce billet. Veuillez réessayer.",
+		"errorTitle": "Échec de la validation",
+		"forbidden": "Vous n'avez pas l'autorisation de valider des billets.",
+		"invalidCode": "Ceci ne ressemble pas à un code de billet.",
+		"noCamera": "Aucune caméra n'a été détectée sur cet appareil.",
+		"notFound": "Aucun billet ne correspond à ce code pour vos événements.",
+		"notOpen": "L’enregistrement ouvre le jour de l’événement.",
+		"pageSubtitle": "Contrôlez les codes des participants à l'entrée.",
+		"pageTitle": "Valider les billets",
+		"permissionDenied": "L'accès à la caméra a été refusé. Autorisez l'accès puis réessayez.",
+		"retry": "Réessayer",
+		"scanQr": "Scanner le QR",
+		"scannerHint": "Pointez la caméra vers le QR code du participant.",
+		"scannerTitle": "Scanner le QR du billet",
+		"submit": "Valider",
+		"submitting": "Validation...",
+		"successMessage": "{{name}} — {{email}}",
+		"successEvent": "{{event}}",
+		"successTitle": "Billet validé",
+		"title": "Valider un billet"
 	},
 	"EventCard": {
 		"free": "Gratuit",
@@ -64,18 +81,56 @@
 		"viewEvent": "Voir l'événement"
 	},
 	"EventDetails": {
-		"arrivalNotice": "Veuillez arriver 15 minutes avant le début de l'événement pour l'enregistrement et le placement.",
-		"contactOrganizer": "Contacter l'organisateur",
-		"errorTitle": "Impossible d'afficher l'événement",
+		"about": "À propos de l'événement",
+		"capacity": "Capacité",
+		"close": "Fermer",
+		"ends": "Fin",
 		"free": "Gratuit",
-		"loading": "Chargement de l'événement...",
 		"location": "Lieu",
 		"locationNotProvided": "Lieu non renseigné",
 		"noDescription": "Aucune description fournie.",
-		"notFound": "Événement introuvable.",
 		"organizer": "Organisateur",
-		"price": "Prix",
-		"uncategorized": "Non catégorisé"
+		"remainingTickets": "Billets restants",
+		"soldOut": "Complet",
+		"starts": "Début",
+		"ticketsLeft_one": "{{count}} billet restant",
+		"ticketsLeft_other": "{{count}} billets restants",
+		"uncategorized": "Non catégorisé",
+		"unlimited": "Places illimitées",
+		"purchase": {
+			"buyAnother": "Acheter un autre billet",
+			"nonRefundable": "Les paiements ne sont pas remboursables. Annuler un billet avant l’événement libère la place, mais le montant n’est pas restitué.",
+			"checkoutInProgress": "Un paiement est déjà en cours. Patientez quelques minutes ou terminez-le avant de réessayer.",
+			"paymentUnavailable": "Les paiements sont momentanément indisponibles. Réessayez.",
+			"checkoutNotFound": "Nous n'avons pas trouvé ce paiement.",
+			"notYourCheckout": "Ce paiement appartient à un autre compte.",
+			"paymentMismatch": "Les détails du paiement ne correspondent pas à cette réservation.",
+			"loginToSeeTicket": "Connectez-vous pour voir votre billet.",
+			"title": "Obtenir votre billet",
+			"firstName": "Prénom",
+			"lastName": "Nom",
+			"email": "Adresse e-mail",
+			"phone": "Téléphone (facultatif)",
+			"phoneHint": "Saisissez un numéro de mobile marocain, par exemple 0612345678.",
+			"pay": "Payer {{price}}",
+			"book": "Réserver gratuitement",
+			"submitting": "Traitement en cours…",
+			"loginRequired": "Connectez-vous pour réserver cet événement.",
+			"soldOut": "Cet événement affiche complet.",
+			"notAvailable": "La réservation n’est pas disponible pour cet événement.",
+			"alreadyStarted": "Cet événement a déjà commencé.",
+			"successTitle": "Billet confirmé",
+			"successBody": "Le code de votre billet est {{code}}.",
+			"pendingTitle": "Paiement en attente",
+			"pendingBody": "La confirmation de votre paiement est en cours. Consultez à nouveau vos billets dans quelques instants.",
+			"cancelledTitle": "Paiement annulé",
+			"cancelledBody": "Votre paiement a été annulé. Vous pourrez réessayer quand vous le souhaitez.",
+			"errorTitle": "Impossible de finaliser la réservation",
+			"viewTickets": "Voir mes billets",
+			"required": "Ce champ est obligatoire.",
+			"invalidEmail": "Saisissez une adresse e-mail valide.",
+			"invalidPhone": "Saisissez un numéro de mobile marocain, par exemple 0612345678."
+		}
 	},
 	"EventForm": {
 		"sections": {
@@ -184,10 +239,8 @@
 		}
 	},
 	"EventFilters": {
-		"allCategories": "Toutes les catégories",
 		"anyDate": "Toutes les dates",
 		"anyPrice": "Tous les prix",
-		"category": "Catégorie",
 		"clearAll": "Tout effacer",
 		"customRange": "Période personnalisée",
 		"date": "Date",
@@ -229,7 +282,7 @@
 		"helpCenter": "Centre d'aide",
 		"instagram": "Instagram",
 		"login": "Se connecter",
-		"myTickets": "Mes billets",
+		"myTickets": "Billets des événements",
 		"organizer": "Organisateur",
 		"platform": "Plateforme",
 		"profile": "Profil",
@@ -242,22 +295,11 @@
 		"currencyAmount": "{{amount}} MAD",
 		"free": "Gratuit"
 	},
-	"Friends": {
-		"description": "Gérez vos amis, vos demandes et connectez-vous avec d'autres utilisateurs.",
-		"errorTitle": "Une erreur est survenue",
-		"tabsFriends": "Amis",
-		"tabsIncoming": "Demandes",
-		"tabsOutgoing": "Envoyées",
-		"title": "Amis"
-	},
-	"FriendsListTab": {
-		"emptyFriends": "Vous n'avez pas encore d'amis.",
-		"unfriend": "Retirer l'ami"
-	},
 	"GuestRoute": {
 		"loading": "Chargement..."
 	},
 	"Home": {
+		"loadingEvent": "Chargement de l’événement...",
 		"badge": "Accueil",
 		"description": "Recherchez ce dont vous avez besoin ou commencez à explorer la plateforme.",
 		"eventsEmpty": "Aucun événement disponible.",
@@ -267,6 +309,39 @@
 		"showingEvents_one": "{{count}} événement affiché",
 		"showingEvents_other": "{{count}} événements affichés",
 		"welcomeBack": "Bon retour"
+	},
+	"HomeBenefits": {
+		"bookingDescription": "Réservez en quelques clics et gardez tous vos billets au même endroit.",
+		"bookingTitle": "Réservation simple et sécurisée",
+		"communityDescription": "Suivez des organisateurs et trouvez des expériences avec des gens qui vous ressemblent.",
+		"communityTitle": "Pensé pour la communauté",
+		"curatedDescription": "Découvrez des expériences soigneusement sélectionnées auprès d’organisateurs de confiance.",
+		"curatedTitle": "Des événements qui valent le détour",
+		"label": "Pourquoi Eventra ?",
+		"title": "Tout ce qu’il faut pour être de la partie"
+	},
+	"HomeCategories": {
+		"allCategories": "Toutes les catégories",
+		"allDescription": "Explorez les événements à venir dans toutes les catégories.",
+		"empty": "Aucune catégorie disponible.",
+		"title": "Catégories"
+	},
+	"HomeEventTabs": {
+		"allUpcoming": "À venir",
+		"label": "Filtrer les événements par date",
+		"thisMonth": "Ce mois-ci",
+		"thisWeek": "Cette semaine",
+		"thisWeekend": "Ce week-end",
+		"today": "Aujourd'hui"
+	},
+	"HomeHero": {
+		"title": "Trouvez votre prochaine expérience inoubliable"
+	},
+	"HomeOrganizerBanner": {
+		"description": "Créez des pages d’événement, vendez des billets et développez votre communauté avec des outils qui simplifient chaque étape.",
+		"eyebrow": "Pour les organisateurs",
+		"startCreating": "Commencer à créer",
+		"title": "Rassemblez les gens. Nous nous occupons des détails."
 	},
 	"IncomingRequestsTab": {
 		"accept": "Accepter",
@@ -325,11 +400,32 @@
 		"tabSuspended": "Suspendu"
 	},
 	"MyTickets": {
+		"loadingEvent": "Chargement de l’événement...",
+		"actions": "Actions du billet",
 		"badge": "Mes billets",
+		"cancelDialogCancelling": "Annulation...",
+		"cancelDialogConfirm": "Annuler le billet",
+		"cancelDialogKeep": "Conserver le billet",
+		"cancelDialogMessage": "Annuler votre billet pour \"{{title}}\" ? Cette action est irréversible.",
+		"cancelDialogNonRefundable": "Les paiements ne sont pas remboursables. Annuler un billet avant l’événement libère la place, mais le montant n’est pas restitué.",
+		"cancelDialogTitle": "Annuler ce billet ?",
+		"cancelErrorGeneric": "Impossible d'annuler ce billet. Veuillez réessayer.",
+		"cancelErrorNotAllowed": "Ce billet ne peut plus être annulé.",
+		"cancelErrorUnavailable": "Ce billet a déjà été utilisé ou annulé.",
+		"cancelTicket": "Annuler le billet",
+		"close": "Fermer",
 		"description": "Consultez vos événements à venir et gérez tous les billets que vous avez achetés.",
-		"emptyDescription": "Vous n'avez encore réservé aucun billet. Explorez les événements à venir sur la page d'accueil pour trouver les sessions qui vous intéressent.",
-		"emptyTitle": "Aucun billet réservé pour le moment",
-		"title": "Vos billets, réunis au même endroit"
+		"empty": "Aucun billet réservé pour le moment — explorez les événements à venir pour trouver le prochain.",
+		"error": "Impossible de charger vos billets. Veuillez réessayer.",
+		"locationNotProvided": "Lieu non renseigné",
+		"qrHint": "Présentez ce code à l'entrée.",
+		"qrTitle": "QR code de votre billet",
+		"showQr": "Afficher le QR code",
+		"statusActive": "Actif",
+		"statusCancelled": "Annulé",
+		"statusUsed": "Utilisé",
+		"title": "Vos billets, réunis au même endroit",
+		"viewEvent": "Voir les détails de l'événement"
 	},
 	"Navbar": {
 		"adminDashboard": "Tableau de bord administrateur",
@@ -337,11 +433,10 @@
 		"dashboard": "Tableau de bord",
 		"discover": "Découvrir",
 		"login": "Se connecter",
-		"myTickets": "Mes billets",
+		"myTickets": "Billets des événements",
 		"preferences": "Préférences",
 		"search": "Rechercher",
-		"signup": "S'inscrire",
-		"systemStatus": "État du système"
+		"signup": "S'inscrire"
 	},
 	"NotFound": {
 		"badge": "Erreur 404",
@@ -350,10 +445,6 @@
 	},
 	"OAuthCallback": {
 		"completingGoogle": "Connexion avec Google en cours..."
-	},
-	"OutgoingRequestsTab": {
-		"cancel": "Annuler",
-		"emptyOutgoing": "Aucune demande d'ami envoyée."
 	},
 	"Pagination": {
 		"next": "Suivant",
@@ -388,7 +479,6 @@
 		"community": "Communauté",
 		"email": "E-mail",
 		"events": "Événements",
-		"friends": "Amis",
 		"memberSince": "Membre depuis",
 		"tickets": "Billets"
 	},
@@ -406,7 +496,6 @@
 	},
 	"ProfileMenu": {
 		"createEvent": "Créer un événement",
-		"friends": "Amis",
 		"logout": "Se déconnecter",
 		"profile": "Profil"
 	},
@@ -451,16 +540,17 @@
 	"Sidebar": {
 		"adminMenu": "Menu administrateur",
 		"backToEventra": "Retour à Eventra",
+		"checkIn": "Validation des billets",
 		"collapse": "Réduire la barre",
 		"createEvent": "Créer un événement",
 		"expand": "Agrandir la barre",
 		"guest": "Invité",
 		"myEvents": "Mes événements",
-		"myTickets": "Mes billets",
 		"organizerMenu": "Menu organisateur",
 		"overview": "Aperçu",
 		"systemStatus": "État du système",
 		"users": "Utilisateurs",
+		"events": "Événements",
 		"workspace": "Espace de travail"
 	},
 	"AdminUsers": {
@@ -530,6 +620,50 @@
 			"cancel": "Annuler",
 			"close": "Fermer"
 		}
+	},
+	"AdminEvents": {
+		"badge": "Gestion de la plateforme",
+		"title": "Modération des événements",
+		"subtitle": "Examinez, approuvez, refusez et modérez tous les événements des organisateurs.",
+		"tableAria": "Tableau de modération des événements",
+		"tableEvent": "Événement",
+		"tableOrganizer": "Organisateur",
+		"tableStatus": "Statut",
+		"tableDate": "Date & Lieu",
+		"tablePriceTickets": "Prix & Billets",
+		"tableActions": "Actions",
+		"actionView": "Voir",
+		"actionApprove": "Approuver",
+		"actionReject": "Refuser",
+		"actionSuspend": "Suspendre",
+		"actionRestore": "Rétablir",
+		"emptyMessage": "Aucun événement trouvé.",
+		"errorLoadFailed": "Échec du chargement des événements.",
+		"errorActionFailed": "Échec de la mise à jour du statut de l'événement.",
+		"reason": "Motif",
+		"noLocation": "Lieu non précisé",
+		"free": "Gratuit",
+		"unlimited": "Illimité",
+		"organizer": "Organisateur",
+		"dateTime": "Date & Heure",
+		"location": "Lieu",
+		"price": "Prix",
+		"capacity": "Capacité",
+		"description": "Description",
+		"rejectionReason": "Motif du refus",
+		"close": "Fermer",
+		"rejectModalTitle": "Refuser l'événement",
+		"rejectModalMessage": "Veuillez indiquer un motif de refus pour « {{title}} ». L'organisateur verra ce retour.",
+		"reasonLabel": "Motif du refus",
+		"reasonPlaceholder": "Expliquez pourquoi cet événement ne peut pas être approuvé...",
+		"reasonRequired": "Le motif du refus est obligatoire.",
+		"reasonMinLength": "Le motif du refus doit contenir au moins 5 caractères.",
+		"reasonMaxLength": "Le motif du refus ne doit pas dépasser 500 caractères.",
+		"cancel": "Annuler",
+		"confirmReject": "Refuser l'événement",
+		"suspendModalTitle": "Suspendre l'événement",
+		"suspendModalMessage": "Êtes-vous sûr de vouloir suspendre « {{title}} » ? La vente de billets s'arrêtera immédiatement et s'il est restauré plus tard, il repassera au statut Approuvé et l'organisateur devra le republier.",
+		"confirmSuspend": "Suspendre l'événement"
 	},
 	"SystemStatus": {
 		"card": {

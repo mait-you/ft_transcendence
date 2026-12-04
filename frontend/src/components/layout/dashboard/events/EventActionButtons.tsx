@@ -9,6 +9,7 @@ interface EventActionButtonsProps {
 	event: OrganizerEvent;
 	loading: string | null;
 	isDeleting: boolean;
+	onView: (event: OrganizerEvent) => void;
 	onSubmit: (id: string) => void;
 	onPublish: (id: string) => void;
 	onUnpublish: (id: string) => void;
@@ -19,6 +20,7 @@ export const EventActionButtons = ({
 	event,
 	loading,
 	isDeleting,
+	onView,
 	onSubmit,
 	onPublish,
 	onUnpublish,
@@ -70,7 +72,7 @@ export const EventActionButtons = ({
 						variant="ghost-soft"
 						className="text-primary"
 						size="sm"
-						onClick={() => navigate(`/events/${event.id}`)}
+						onClick={() => onView(event)}
 					>
 						{t("EventActionButtons.actionView")}
 					</Button>
@@ -109,7 +111,7 @@ export const EventActionButtons = ({
 						variant="ghost-soft"
 						className="text-primary"
 						size="sm"
-						onClick={() => navigate(`/events/${event.id}`)}
+						onClick={() => onView(event)}
 					>
 						{t("EventActionButtons.actionView")}
 					</Button>
@@ -168,7 +170,7 @@ export const EventActionButtons = ({
 						variant="ghost-soft"
 						className="text-primary"
 						size="sm"
-						onClick={() => navigate(`/events/${event.id}`)}
+						onClick={() => onView(event)}
 					>
 						{t("EventActionButtons.actionView")}
 					</Button>
