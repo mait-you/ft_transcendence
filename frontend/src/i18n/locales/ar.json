@@ -598,8 +598,7 @@
 		"services": {
 			"backend": "الواجهة الخلفية (API)",
 			"frontend": "الواجهة الأمامية",
-			"postgresql": "PostgreSQL",
-			"redis": "Redis"
+			"postgresql": "PostgreSQL"
 		},
 		"statusUnavailable": "حالة النظام غير متاحة",
 		"title": "حالة النظام",

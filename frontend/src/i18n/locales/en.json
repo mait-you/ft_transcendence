@@ -591,8 +591,7 @@
 		"services": {
 			"backend": "Backend API",
 			"frontend": "Frontend",
-			"postgresql": "PostgreSQL",
-			"redis": "Redis"
+			"postgresql": "PostgreSQL"
 		},
 		"statusUnavailable": "Status unavailable",
 		"title": "System Status",

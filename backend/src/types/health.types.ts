@@ -10,7 +10,6 @@ export interface HealthReport {
 		backend: ServiceHealth;
 		frontend: ServiceHealth;
 		postgresql: ServiceHealth;
-		redis: ServiceHealth;
 	};
 	timestamp: string;
 }
