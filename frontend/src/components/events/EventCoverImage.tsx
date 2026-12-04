@@ -1,11 +1,11 @@
 import type { ImgHTMLAttributes } from "react";
 
-import { useFilePreview } from "@/hooks";
+import { usePrivateFilePreview } from "@/hooks";
 
 type CoverProps = ImgHTMLAttributes<HTMLImageElement> & { src: string };
 
 function PrivateCoverImage({ src, ...props }: CoverProps) {
-	const url = useFilePreview(src);
+	const url = usePrivateFilePreview(src);
 
 	return url ? <img src={url} {...props} /> : null;
 }
@@ -16,7 +16,7 @@ export function EventCoverImage({
 	...props
 }: CoverProps & { isPublished?: boolean }) {
 	if (!isPublished) {
-		return <PrivateCoverImage key={src} src={src} {...props} />;
+		return <PrivateCoverImage src={src} {...props} />;
 	}
 
 	return <img src={src} {...props} />;

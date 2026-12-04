@@ -3,7 +3,6 @@ import { Blobatar } from "@blobatar/react";
 import { Avatar as HeroAvatar, type AvatarProps as HeroAvatarProps } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 
-import { useFilePreview } from "@/hooks";
 import { type AvatarStyleProps, avatarStyles } from "./avatarStyles";
 
 export interface AvatarProps
@@ -36,15 +35,12 @@ export const Avatar = ({
 		travel: 15,
 		lookAt: "pointer",
 	});
-	const resolvedSrc = useFilePreview(src);
 	const styles = avatarStyles({ size, variant, radius, outline });
 	const imageAlt = alt || name || t("Avatar.avatar");
 
 	return (
 		<HeroAvatar {...props} className={styles.base({ className })}>
-			{resolvedSrc && (
-				<HeroAvatar.Image src={resolvedSrc} alt={imageAlt} className={styles.image()} />
-			)}
+			{src && <HeroAvatar.Image src={src} alt={imageAlt} className={styles.image()} />}
 			<HeroAvatar.Fallback className={styles.fallback()}>
 				<Blobatar
 					ref={followCursor ? ref : undefined}

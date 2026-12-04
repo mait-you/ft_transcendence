@@ -1,13 +1,12 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Badge, Description, Form, Input, toast } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuImageUp, LuCheck, LuSquarePen, LuTrash2, LuX } from "react-icons/lu";
 
 import { Avatar, Button, Chip, ProgressBar } from "@/components/ui";
-import { useFilePreview, useLanguage } from "@/hooks";
+import { useBlobPreview, useLanguage } from "@/hooks";
 import type { ProfileField } from "@/pages/user/Profile";
 import type { MeUser, PublicUser } from "@/types";
-import { createFilePreview, type FilePreview } from "@/utils/filePreview";
 import { MAX_IMAGE_SIZE_MB, validateImageFile } from "@/validations/fileValidation";
 
 type ImageField = Extract<ProfileField, "avatar" | "banner">;
@@ -55,19 +54,23 @@ export const ProfileHeader = ({
 }: ProfileHeaderProps) => {
 	const { t } = useTranslation();
 	const { language } = useLanguage();
-	const [preview, setPreview] = useState<({ field: ImageField } & FilePreview) | null>(null);
+	const [selectedImage, setSelectedImage] = useState<{ field: ImageField; file: File } | null>(
+		null,
+	);
 	const isEditable = Boolean(setEditingField);
 
-	if (preview && preview.field !== editingField) {
-		setPreview(null);
+	if (selectedImage && selectedImage.field !== editingField) {
+		setSelectedImage(null);
 	}
 
-	const avatarSrc = preview?.field === "avatar" ? preview.url : user.avatar_path;
-	const bannerSrc = useFilePreview(preview?.field === "banner" ? preview.url : user.banner_path);
-
-	useEffect(() => {
-		return () => preview?.revoke();
-	}, [preview]);
+	const avatarPreviewUrl = useBlobPreview(
+		selectedImage?.field === "avatar" ? selectedImage.file : null,
+	);
+	const bannerPreviewUrl = useBlobPreview(
+		selectedImage?.field === "banner" ? selectedImage.file : null,
+	);
+	const avatarSrc = avatarPreviewUrl ?? user.avatar_path;
+	const bannerSrc = bannerPreviewUrl ?? user.banner_path;
 
 	const handleEdit = (field: ImageField) => {
 		if (!clearError || !setEditingField) {
@@ -116,7 +119,7 @@ export const ProfileHeader = ({
 		}
 
 		clearError();
-		setPreview({ field, ...createFilePreview(file) });
+		setSelectedImage({ field, file });
 		setEditingField(field);
 	};
 
@@ -124,22 +127,22 @@ export const ProfileHeader = ({
 		if (!clearError || !setEditingField) {
 			return;
 		}
-		if (preview) {
-			const input = document.getElementById(`${preview.field}-file`);
+		if (selectedImage) {
+			const input = document.getElementById(`${selectedImage.field}-file`);
 			if (input instanceof HTMLInputElement) {
 				input.value = "";
 			}
 		}
 
 		clearError();
-		setPreview(null);
+		setSelectedImage(null);
 		setEditingField(null);
 	};
 
-	const handleSave = async (form: HTMLFormElement) => {
+	const handleSave = async () => {
 		if (
-			!preview ||
-			preview.field !== editingField ||
+			!selectedImage ||
+			selectedImage.field !== editingField ||
 			isSaving ||
 			!setError ||
 			!saveAvatar ||
@@ -148,19 +151,14 @@ export const ProfileHeader = ({
 			return;
 		}
 
-		const file = new FormData(form).get(preview.field);
-		if (!(file instanceof File)) {
-			return;
-		}
-
-		const validationMessage = getImageValidationMessage(file);
+		const validationMessage = getImageValidationMessage(selectedImage.file);
 		if (validationMessage) {
 			setError(validationMessage);
 			return;
 		}
 
-		const save = preview.field === "avatar" ? saveAvatar : saveBanner;
-		const saved = await save(file);
+		const save = selectedImage.field === "avatar" ? saveAvatar : saveBanner;
+		const saved = await save(selectedImage.file);
 
 		if (saved) {
 			toast.success(t("ProfileHeader.imageUploadSuccess"));
@@ -189,7 +187,7 @@ export const ProfileHeader = ({
 		const size = isAvatar ? "sm" : "md";
 		const buttonClassName = isAvatar ? "size-8" : undefined;
 
-		if (preview?.field === field) {
+		if (selectedImage?.field === field) {
 			return (
 				<div className="flex shrink-0 gap-1">
 					<Button
@@ -288,7 +286,7 @@ export const ProfileHeader = ({
 			<Form
 				onSubmit={(event) => {
 					event.preventDefault();
-					void handleSave(event.currentTarget);
+					void handleSave();
 				}}
 			>
 				{isEditable && (
