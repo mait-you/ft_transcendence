@@ -9,6 +9,7 @@ export * from "./events/EventDetails";
 export * from "./admin/AdminDashboard";
 export * from "./admin/Users";
 export * from "./admin/Events";
+export * from "./admin/OrganizerApplications";
 export * from "./admin/SystemStatus";
 export * from "./internal-tools/DesignSystemPreview";
 export * from "./errors/NotFound";

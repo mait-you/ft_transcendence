@@ -9,3 +9,13 @@ export interface OrganizerApplication {
 	submitted_at: string;
 	updated_at: string;
 }
+
+export interface AdminOrganizerApplication extends OrganizerApplication {
+	users: {
+		id: string;
+		display_name: string;
+		email: string;
+		avatar_url: string | null;
+		user_role: "USER" | "ORGANIZER" | "ADMIN";
+	};
+}

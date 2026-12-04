@@ -11,6 +11,7 @@ export const ROUTES = {
 	ADMIN_DASHBOARD: "/admin-dashboard",
 	ADMIN_USERS: "/admin-dashboard/users",
 	ADMIN_EVENTS: "/admin-dashboard/events",
+	ADMIN_ORGANIZER_APPLICATIONS: "/admin-dashboard/organizer-applications",
 	SYSTEM_STATUS: "/admin-dashboard/status",
 	LOGIN: "/login",
 	SIGNUP: "/signup",

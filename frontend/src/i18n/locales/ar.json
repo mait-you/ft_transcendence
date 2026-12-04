@@ -445,7 +445,27 @@
 		"systemStatus": "حالة النظام",
 		"users": "المستخدمون",
 		"events": "الفعاليات",
+		"organizerApplications": "طلبات المنظمين",
 		"workspace": "مساحة العمل"
+	},
+	"AdminApplications": {
+		"badge": "إدارة المنصة",
+		"title": "طلبات المنظمين",
+		"subtitle": "راجع طلبات التنظيم وافحص ملفات PDF المرفقة واقبل الطلبات أو ارفضها.",
+		"tableAria": "جدول طلبات المنظمين",
+		"tableApplicant": "مقدم الطلب",
+		"tableReason": "السبب",
+		"tableDate": "تاريخ التقديم",
+		"tableStatus": "الحالة",
+		"tableDocument": "المستند",
+		"tableActions": "الإجراءات",
+		"openPdf": "فتح PDF",
+		"openPdfError": "تعذر فتح ملف PDF الخاص بالطلب.",
+		"actionApprove": "قبول",
+		"actionReject": "رفض",
+		"emptyMessage": "لا توجد طلبات منظمين.",
+		"errorLoadFailed": "فشل تحميل طلبات المنظمين.",
+		"errorActionFailed": "فشل تحديث حالة الطلب."
 	},
 	"AdminUsers": {
 		"headerBadge": "إدارة المنصة",

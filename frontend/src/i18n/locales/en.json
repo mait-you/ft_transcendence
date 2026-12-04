@@ -438,7 +438,27 @@
 		"systemStatus": "System Status",
 		"users": "Users",
 		"events": "Events",
+		"organizerApplications": "Organizer Applications",
 		"workspace": "Workspace"
+	},
+	"AdminApplications": {
+		"badge": "Platform management",
+		"title": "Organizer Applications",
+		"subtitle": "Review organizer requests, inspect submitted PDFs, and approve or reject applications.",
+		"tableAria": "Organizer applications table",
+		"tableApplicant": "Applicant",
+		"tableReason": "Reason",
+		"tableDate": "Submitted",
+		"tableStatus": "Status",
+		"tableDocument": "Document",
+		"tableActions": "Actions",
+		"openPdf": "Open PDF",
+		"openPdfError": "Failed to open the application PDF.",
+		"actionApprove": "Approve",
+		"actionReject": "Reject",
+		"emptyMessage": "No organizer applications found.",
+		"errorLoadFailed": "Failed to load organizer applications.",
+		"errorActionFailed": "Failed to update application status."
 	},
 	"AdminUsers": {
 		"headerBadge": "Platform management",
