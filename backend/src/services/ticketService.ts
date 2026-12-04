@@ -14,7 +14,7 @@ async function fetchUserTickets(userId: string, query: TicketQuery) {
 		.paginate({
 			where: { user_id: userId, status: { not: "pending" } },
 			orderBy: { created_at: "desc" },
-			omit: { stripe_session_id: true, client_request_id: true },
+			omit: { stripe_session_id: true },
 		})
 		.withPages({ page: query.page, limit: query.limit, includePageCount: true });
 	return { tickets, pageCount: meta.pageCount, totalCount: meta.totalCount };
@@ -27,7 +27,7 @@ async function fetchUserTicketById(ticketId: string, userId: string) {
 			user_id: userId,
 			status: { not: "pending" },
 		},
-		omit: { stripe_session_id: true, client_request_id: true },
+		omit: { stripe_session_id: true },
 		include: {
 			events: true,
 		},
@@ -224,7 +224,7 @@ async function fetchOrganizerTickets(organizerId: string, query: TicketQuery) {
 		.paginate({
 			where: { events: { organizer_id: organizerId }, status: { not: "pending" } },
 			orderBy: { created_at: "desc" },
-			omit: { stripe_session_id: true, client_request_id: true },
+			omit: { stripe_session_id: true },
 		})
 		.withPages({ page: query.page, limit: query.limit, includePageCount: true });
 	return { tickets, pageCount: meta.pageCount, totalCount: meta.totalCount };
@@ -239,7 +239,7 @@ async function fetchOrganizerTicketById(ticketId: string, organizerId: string) {
 				organizer_id: organizerId,
 			},
 		},
-		omit: { stripe_session_id: true, client_request_id: true },
+		omit: { stripe_session_id: true },
 	});
 }
 
