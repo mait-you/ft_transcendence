@@ -77,6 +77,112 @@
 		"price": "Price",
 		"uncategorized": "Uncategorized"
 	},
+	"EventForm": {
+		"sections": {
+			"generalTitle": "General Details",
+			"generalDescription": "Title, category, and event description.",
+			"dateTitle": "Date & Location",
+			"dateDescription": "When and where will your event take place?",
+			"ticketsTitle": "Tickets & Capacity",
+			"ticketsDescription": "Configure ticket pricing and optional attendance limits.",
+			"mediaTitle": "Event Media",
+			"mediaDescription": "Upload a cover image to make your event stand out (JPEG, PNG, or WebP, max 3 MB)."
+		},
+		"fields": {
+			"title": "Event Title",
+			"titlePlaceholder": "e.g. Summer Music Festival 2026",
+			"category": "Category",
+			"categoryLoading": "Loading categories...",
+			"categoryPlaceholder": "Select a category",
+			"description": "Description",
+			"descriptionPlaceholder": "Tell attendees what this event is about...",
+			"startDate": "Start Date & Time",
+			"endDate": "End Date & Time",
+			"location": "Venue / Location",
+			"locationPlaceholder": "e.g. Grand Theatre, Casablanca or Online (Zoom)",
+			"free": "This is a free event",
+			"freeHint": "Toggle off if you wish to sell paid tickets for this event.",
+			"price": "Ticket Price (MAD)",
+			"priceDisabled": "Disabled because event is free",
+			"priceHint": "Price per attendee ticket",
+			"capacity": "Maximum Capacity",
+			"capacityPlaceholder": "e.g. 250 (leave empty for unlimited)",
+			"capacityHint": "Optional attendance limit. Leave empty for unlimited.",
+			"coverAlt": "Event cover preview"
+		},
+		"media": {
+			"change": "Change Image",
+			"remove": "Remove",
+			"uploadTitle": "Click to upload cover image",
+			"uploadHint": "PNG, JPG, or WebP (max 3 MB)",
+			"previewError": "Failed to load preview",
+			"invalidType": "Only JPEG, PNG, and WebP images are allowed",
+			"tooLarge": "Image must be smaller than 3MB"
+		},
+		"actions": {
+			"cancel": "Cancel",
+			"saveDraft": "Save as Draft",
+			"submit": "Submit for Review"
+		},
+		"toasts": {
+			"updatedAndSubmitted": "Event updated and submitted for review!",
+			"submitted": "Event submitted for review successfully!",
+			"updated": "Event updated successfully!",
+			"draftSaved": "Event saved as draft successfully!"
+		},
+		"errors": {
+			"categories": "Failed to load categories",
+			"updateFailed": "Failed to update event. Please try again.",
+			"createFailed": "Failed to create event. Please try again.",
+			"unexpected": "An unexpected error occurred. Please try again."
+		},
+		"validation": {
+			"titleRequired": "Title is required",
+			"titleMin": "Title must be at least 3 characters",
+			"titleMax": "Title must be less than 255 characters",
+			"categoryRequired": "Please select a category",
+			"descriptionMax": "Description must be less than 1000 characters",
+			"invalidImage": "Invalid image URL or upload path",
+			"startRequired": "Start date is required",
+			"endRequired": "End date is required",
+			"invalidDate": "Invalid date format",
+			"locationRequired": "Location is required",
+			"locationMax": "Location must be less than 255 characters",
+			"capacityInteger": "Capacity must be an integer",
+			"capacityPositive": "Capacity must be greater than 0",
+			"priceNumber": "Price must be a number",
+			"priceNegative": "Price cannot be negative",
+			"endBeforeStart": "End date must be after start date",
+			"startInFuture": "Event start date must be in the future",
+			"endInFuture": "Event end date must be in the future"
+		}
+	},
+	"OrganizerTips": {
+		"title": "Organizer Tips",
+		"description": "Best practices for a great event listing",
+		"items": {
+			"image": {
+				"title": "Use a high-quality cover",
+				"body": "Pick a horizontal (16:9) image of at least 1280×720 px. Clear, vibrant photos convert significantly better than blurry or text-heavy banners."
+			},
+			"title": {
+				"title": "Write a compelling title",
+				"body": "Keep it under 60 characters. Lead with the most exciting word — the event name, artist, or theme — so it stands out in search results and listings."
+			},
+			"description": {
+				"title": "Describe what attendees gain",
+				"body": "Answer the 5 Ws: who, what, when, where, why. Bullet key highlights first, then add context. Avoid walls of text — most readers scan."
+			},
+			"location": {
+				"title": "Be specific about the venue",
+				"body": "Include the full address or a recognizable landmark. For online events, write \"Online\" and add the platform (Zoom, Google Meet…) in the description."
+			},
+			"pricing": {
+				"title": "Price your tickets fairly",
+				"body": "Free events attract wider audiences but may see higher no-show rates. If charging, justify the value clearly in your description to reduce cart abandonment."
+			}
+		}
+	},
 	"EventFilters": {
 		"allCategories": "All categories",
 		"anyDate": "Any date",

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
 	Description,
 	FieldError,
@@ -14,6 +14,7 @@ import {
 } from "@heroui/react";
 import axios from "axios";
 import { z } from "zod";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { LuTrash2, LuUpload } from "react-icons/lu";
 
@@ -21,7 +22,7 @@ import { Alert, Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { fetchCategories } from "@/services/categoryService";
 import { createEvent, submitEvent, updateEvent, uploadEventCover } from "@/services/eventService";
-import { createEventSchema, getUpdateEventSchema } from "@/validations/eventValidation";
+import { getCreateEventSchema, getUpdateEventSchema } from "@/validations/eventValidation";
 import { toDateTimeLocal } from "@/utils/formatDate";
 import type { Category, Event } from "@/types";
 
@@ -42,6 +43,7 @@ interface EventFormProps {
 
 export const EventForm = ({ event }: EventFormProps) => {
 	const navigate = useNavigate();
+	const { t } = useTranslation();
 
 	const [title, setTitle] = useState(event?.title ?? "");
 	const [categoryId, setCategoryId] = useState(event?.category_id ?? "");
@@ -72,9 +74,9 @@ export const EventForm = ({ event }: EventFormProps) => {
 				setCategories(data);
 			} catch (err) {
 				if (axios.isAxiosError(err)) {
-					setError(err.response?.data?.message || "Failed to load categories");
+					setError(err.response?.data?.message || t("EventForm.errors.categories"));
 				} else {
-					setError("Failed to load categories");
+					setError(t("EventForm.errors.categories"));
 				}
 			} finally {
 				setLoadingCategories(false);
@@ -82,7 +84,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 		};
 
 		loadCategories();
-	}, []);
+	}, [t]);
 
 	useEffect(() => {
 		return () => {
@@ -106,12 +108,12 @@ export const EventForm = ({ event }: EventFormProps) => {
 		}
 
 		if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-			setError("Only JPEG, PNG, and WebP images are allowed");
+			setError(t("EventForm.media.invalidType"));
 			return;
 		}
 
 		if (file.size > 3 * 1024 * 1024) {
-			setError("Image must be smaller than 3MB");
+			setError(t("EventForm.media.tooLarge"));
 			return;
 		}
 
@@ -122,9 +124,16 @@ export const EventForm = ({ event }: EventFormProps) => {
 		setError(null);
 	};
 
-	const schema = event
-		? getUpdateEventSchema({ startDate: event.start_date, endDate: event.end_date })
-		: createEventSchema;
+	const schema = useMemo(
+		() =>
+			event
+				? getUpdateEventSchema(t, {
+						startDate: event.start_date,
+						endDate: event.end_date,
+					})
+				: getCreateEventSchema(t),
+		[t, event],
+	);
 
 	const toIso = (value: string, original?: string | null) => {
 		if (!value) {
@@ -194,12 +203,12 @@ export const EventForm = ({ event }: EventFormProps) => {
 				await submitEvent(savedEvent.id);
 				toast.success(
 					event
-						? "Event updated and submitted for review!"
-						: "Event submitted for review successfully!",
+						? t("EventForm.toasts.updatedAndSubmitted")
+						: t("EventForm.toasts.submitted"),
 				);
 			} else {
 				toast.success(
-					event ? "Event updated successfully!" : "Event saved as draft successfully!",
+					event ? t("EventForm.toasts.updated") : t("EventForm.toasts.draftSaved"),
 				);
 			}
 
@@ -209,11 +218,11 @@ export const EventForm = ({ event }: EventFormProps) => {
 				setError(
 					err.response?.data?.message ||
 						(event
-							? "Failed to update event. Please try again."
-							: "Failed to create event. Please try again."),
+							? t("EventForm.errors.updateFailed")
+							: t("EventForm.errors.createFailed")),
 				);
 			} else {
-				setError("An unexpected error occurred. Please try again.");
+				setError(t("EventForm.errors.unexpected"));
 			}
 		} finally {
 			setSubmittingAction(null);
@@ -234,18 +243,22 @@ export const EventForm = ({ event }: EventFormProps) => {
 			{/* ================= CARD 1: GENERAL DETAILS ================= */}
 			<div className="bg-surface border border-default rounded-xl p-6 shadow-sm space-y-4">
 				<div>
-					<h2 className="text-lg font-bold text-default">General Details</h2>
+					<h2 className="text-lg font-bold text-default">
+						{t("EventForm.sections.generalTitle")}
+					</h2>
 					<p className="text-sm text-secondary">
-						Title, category, and event description.
+						{t("EventForm.sections.generalDescription")}
 					</p>
 				</div>
 
 				{/* Title */}
 				<TextField isRequired isInvalid={!!fieldErrors.title}>
-					<Label className="text-sm font-medium text-default">Event Title</Label>
+					<Label className="text-sm font-medium text-default">
+						{t("EventForm.fields.title")}
+					</Label>
 					<Input
 						name="title"
-						placeholder="e.g. Summer Music Festival 2026"
+						placeholder={t("EventForm.fields.titlePlaceholder")}
 						value={title}
 						onChange={(e) => {
 							setTitle(e.target.value);
@@ -267,10 +280,16 @@ export const EventForm = ({ event }: EventFormProps) => {
 						setCategoryId(val ? String(val) : "");
 						clearError("categoryId");
 					}}
-					placeholder={loadingCategories ? "Loading categories..." : "Select a category"}
+					placeholder={
+						loadingCategories
+							? t("EventForm.fields.categoryLoading")
+							: t("EventForm.fields.categoryPlaceholder")
+					}
 					className="w-full"
 				>
-					<Label className="text-sm font-medium text-default">Category</Label>
+					<Label className="text-sm font-medium text-default">
+						{t("EventForm.fields.category")}
+					</Label>
 					<Select.Trigger className="h-11 border border-default text-sm">
 						<Select.Value />
 						<Select.Indicator />
@@ -295,12 +314,14 @@ export const EventForm = ({ event }: EventFormProps) => {
 				{/* Description */}
 				<TextField isInvalid={!!fieldErrors.eventDesc}>
 					<div className="flex items-center justify-between">
-						<Label className="text-sm font-medium text-default">Description</Label>
+						<Label className="text-sm font-medium text-default">
+							{t("EventForm.fields.description")}
+						</Label>
 						<span className="text-xs text-secondary">{eventDesc.length}/1000</span>
 					</div>
 					<TextArea
 						name="eventDesc"
-						placeholder="Tell attendees what this event is about..."
+						placeholder={t("EventForm.fields.descriptionPlaceholder")}
 						value={eventDesc}
 						onChange={(e) => {
 							setEventDesc(e.target.value);
@@ -317,9 +338,11 @@ export const EventForm = ({ event }: EventFormProps) => {
 			{/* ================= CARD 2: DATE & LOCATION ================= */}
 			<div className="bg-surface border border-default rounded-xl p-6 shadow-sm space-y-4">
 				<div>
-					<h2 className="text-lg font-bold text-default">Date & Location</h2>
+					<h2 className="text-lg font-bold text-default">
+						{t("EventForm.sections.dateTitle")}
+					</h2>
 					<p className="text-sm text-secondary">
-						When and where will your event take place?
+						{t("EventForm.sections.dateDescription")}
 					</p>
 				</div>
 
@@ -327,7 +350,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 					{/* Start Date */}
 					<TextField isRequired isInvalid={!!fieldErrors.startDate}>
 						<Label className="text-sm font-medium text-default">
-							Start Date & Time
+							{t("EventForm.fields.startDate")}
 						</Label>
 						<Input
 							type="datetime-local"
@@ -344,7 +367,9 @@ export const EventForm = ({ event }: EventFormProps) => {
 
 					{/* End Date */}
 					<TextField isRequired isInvalid={!!fieldErrors.endDate}>
-						<Label className="text-sm font-medium text-default">End Date & Time</Label>
+						<Label className="text-sm font-medium text-default">
+							{t("EventForm.fields.endDate")}
+						</Label>
 						<Input
 							type="datetime-local"
 							name="endDate"
@@ -361,10 +386,12 @@ export const EventForm = ({ event }: EventFormProps) => {
 
 				{/* Location */}
 				<TextField isRequired isInvalid={!!fieldErrors.eventLocation}>
-					<Label className="text-sm font-medium text-default">Venue / Location</Label>
+					<Label className="text-sm font-medium text-default">
+						{t("EventForm.fields.location")}
+					</Label>
 					<Input
 						name="eventLocation"
-						placeholder="e.g. Grand Theatre, Casablanca or Online (Zoom)"
+						placeholder={t("EventForm.fields.locationPlaceholder")}
 						value={eventLocation}
 						onChange={(e) => {
 							setEventLocation(e.target.value);
@@ -379,9 +406,11 @@ export const EventForm = ({ event }: EventFormProps) => {
 			{/* ================= CARD 3: TICKETS & CAPACITY ================= */}
 			<div className="bg-surface border border-default rounded-xl p-6 shadow-sm space-y-4">
 				<div>
-					<h2 className="text-lg font-bold text-default">Tickets & Capacity</h2>
+					<h2 className="text-lg font-bold text-default">
+						{t("EventForm.sections.ticketsTitle")}
+					</h2>
 					<p className="text-sm text-secondary">
-						Configure ticket pricing and optional attendance limits.
+						{t("EventForm.sections.ticketsDescription")}
 					</p>
 				</div>
 
@@ -402,20 +431,18 @@ export const EventForm = ({ event }: EventFormProps) => {
 								<Switch.Thumb />
 							</Switch.Control>
 							<Label className="text-sm font-medium text-default cursor-pointer">
-								This is a free event
+								{t("EventForm.fields.free")}
 							</Label>
 						</Switch.Content>
 					</Switch>
-					<p className="text-xs text-secondary">
-						Toggle off if you wish to sell paid tickets for this event.
-					</p>
+					<p className="text-xs text-secondary">{t("EventForm.fields.freeHint")}</p>
 				</div>
 
 				<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 					{/* Price */}
 					<TextField isInvalid={!!fieldErrors.price} isDisabled={isFree}>
 						<Label className="text-sm font-medium text-default">
-							Ticket Price (MAD)
+							{t("EventForm.fields.price")}
 						</Label>
 						<Input
 							type="number"
@@ -431,19 +458,21 @@ export const EventForm = ({ event }: EventFormProps) => {
 						/>
 						<Description className="text-xs text-secondary">
 							{isFree
-								? "Disabled because event is free"
-								: "Price per attendee ticket"}
+								? t("EventForm.fields.priceDisabled")
+								: t("EventForm.fields.priceHint")}
 						</Description>
 						<FieldError>{fieldErrors.price}</FieldError>
 					</TextField>
 
 					{/* Capacity */}
 					<TextField isInvalid={!!fieldErrors.eventCapacity}>
-						<Label className="text-sm font-medium text-default">Maximum Capacity</Label>
+						<Label className="text-sm font-medium text-default">
+							{t("EventForm.fields.capacity")}
+						</Label>
 						<Input
 							type="number"
 							min="1"
-							placeholder="e.g. 250 (leave empty for unlimited)"
+							placeholder={t("EventForm.fields.capacityPlaceholder")}
 							value={eventCapacity}
 							onChange={(e) => {
 								setEventCapacity(e.target.value);
@@ -452,7 +481,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 							className="h-11 text-sm border border-default"
 						/>
 						<Description className="text-xs text-secondary">
-							Optional attendance limit. Leave empty for unlimited.
+							{t("EventForm.fields.capacityHint")}
 						</Description>
 						<FieldError>{fieldErrors.eventCapacity}</FieldError>
 					</TextField>
@@ -462,10 +491,11 @@ export const EventForm = ({ event }: EventFormProps) => {
 			{/* ================= CARD 4: EVENT MEDIA ================= */}
 			<div className="bg-surface border border-default rounded-xl p-6 shadow-sm space-y-4">
 				<div>
-					<h2 className="text-lg font-bold text-default">Event Media</h2>
+					<h2 className="text-lg font-bold text-default">
+						{t("EventForm.sections.mediaTitle")}
+					</h2>
 					<p className="text-sm text-secondary">
-						Upload a cover image to make your event stand out (JPEG, PNG, or WebP, max 3
-						MB).
+						{t("EventForm.sections.mediaDescription")}
 					</p>
 				</div>
 
@@ -483,7 +513,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 						<div className="relative aspect-video w-full max-w-lg overflow-hidden rounded-xl border border-default bg-surface-sunken shadow-xs">
 							<img
 								src={coverPreview}
-								alt="Event cover preview"
+								alt={t("EventForm.fields.coverAlt")}
 								className="h-full w-full object-cover"
 								onError={() => setImageError(true)}
 							/>
@@ -498,7 +528,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 								}`}
 							>
 								<LuUpload className="size-3.5" />
-								Change Image
+								{t("EventForm.media.change")}
 							</label>
 							<Button
 								type="button"
@@ -514,7 +544,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 								className="text-danger hover:bg-danger-soft text-xs"
 							>
 								<LuTrash2 className="size-3.5 mr-1" />
-								Remove
+								{t("EventForm.media.remove")}
 							</Button>
 						</div>
 					</div>
@@ -533,14 +563,16 @@ export const EventForm = ({ event }: EventFormProps) => {
 							</div>
 							<div>
 								<p className="text-sm font-semibold text-default">
-									Click to upload cover image
+									{t("EventForm.media.uploadTitle")}
 								</p>
 								<p className="text-xs text-secondary mt-0.5">
-									PNG, JPG, or WebP (max 3 MB)
+									{t("EventForm.media.uploadHint")}
 								</p>
 							</div>
 							{imageError && (
-								<p className="text-xs text-danger mt-1">Failed to load preview</p>
+								<p className="text-xs text-danger mt-1">
+									{t("EventForm.media.previewError")}
+								</p>
 							)}
 						</div>
 					</label>
@@ -555,7 +587,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 					isDisabled={submittingAction !== null}
 					onClick={() => navigate(ROUTES.DASHBOARD_MY_EVENTS)}
 				>
-					Cancel
+					{t("EventForm.actions.cancel")}
 				</Button>
 
 				<Button
@@ -566,7 +598,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 					isDisabled={submittingAction !== null}
 					onClick={() => handleSave(false)}
 				>
-					Save as Draft
+					{t("EventForm.actions.saveDraft")}
 				</Button>
 
 				<Button
@@ -577,7 +609,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 					isDisabled={submittingAction !== null}
 					onClick={() => handleSave(true)}
 				>
-					Submit for Review
+					{t("EventForm.actions.submit")}
 				</Button>
 			</div>
 		</Form>
