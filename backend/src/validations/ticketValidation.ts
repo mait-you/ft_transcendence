@@ -15,7 +15,6 @@ const ticketPurchaseForm = z.object({
 		.regex(/^(06|07)[\d]{8}$/)
 		.trim()
 		.optional(),
-	clientRequestId: z.uuid().optional(),
 });
 
 const ticketCheckInFormSchema = z.object({

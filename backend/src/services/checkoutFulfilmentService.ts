@@ -85,11 +85,21 @@ async function activateTicketForSession(sessionId: string, userId?: string) {
 	return activatedTicket;
 }
 
-async function releasePendingTicket(ticketId: string): Promise<boolean> {
+interface ReleaseGuard {
+	requireNoSession?: boolean;
+	olderThan?: Date;
+}
+
+async function releasePendingTicket(ticketId: string, guard: ReleaseGuard = {}): Promise<boolean> {
 	return prisma.$transaction(async (tx) => {
 		const now = new Date();
 		const update = await tx.tickets.updateMany({
-			where: { id: ticketId, status: "pending" },
+			where: {
+				id: ticketId,
+				status: "pending",
+				...(guard.requireNoSession ? { stripe_session_id: null } : {}),
+				...(guard.olderThan ? { created_at: { lt: guard.olderThan } } : {}),
+			},
 			data: { status: "cancelled", cancelled_at: now, updated_at: now },
 		});
 		if (update.count !== 1) {

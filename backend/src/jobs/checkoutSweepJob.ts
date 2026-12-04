@@ -22,7 +22,8 @@ export function initCheckoutSweepJob(): void {
 		for (const ticket of tickets) {
 			try {
 				if (!ticket.stripe_session_id) {
-					await releasePendingTicket(ticket.id);
+					// A session can attach between the read and this release.
+					await releasePendingTicket(ticket.id, { requireNoSession: true });
 					continue;
 				}
 				const session = await getStripe().checkout.sessions.retrieve(

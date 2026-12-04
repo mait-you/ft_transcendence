@@ -13,8 +13,8 @@ const createCheckout = async (req: Request, res: Response) => {
 			return res.status(400).json({ status: "error", message: STATUS_CODES[400] });
 		}
 
-		const { url, sessionId } = await createCheckoutSession(userId, parsed.data);
-		res.status(201).json({ status: "success", data: { url, sessionId } });
+		const { url, sessionId, resumed } = await createCheckoutSession(userId, parsed.data);
+		res.status(resumed ? 200 : 201).json({ status: "success", data: { url, sessionId } });
 	} catch (err) {
 		if (err instanceof AppError) {
 			return res.status(err.statusCode).json({ status: "error", message: err.message });

@@ -12,6 +12,7 @@ import { getApiErrorMessage } from "@/utils/apiError";
 import formatPrice from "@/utils/formatPrice";
 import { bookFreeTicket, createCheckoutSession } from "@/services/checkoutService";
 import { checkoutFormSchema } from "@/validations/checkoutValidation";
+import type { CheckoutForm } from "@/validations/checkoutValidation";
 import { z } from "zod";
 
 export type PurchasableEvent = Pick<
@@ -40,12 +41,6 @@ export const PurchaseForm = ({
 	);
 	const [email, setEmail] = useState(() => user?.email ?? "");
 	const [phoneNumber, setPhoneNumber] = useState("");
-	const storageKey = `checkout:${event.id}`;
-	const newRequestId = () => {
-		const id = crypto.randomUUID();
-		sessionStorage.setItem(storageKey, id);
-		return id;
-	};
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 	const [apiError, setApiError] = useState<string | null>(null);
@@ -54,6 +49,22 @@ export const PurchaseForm = ({
 	const unavailable = !event.event_status || event.event_status !== "published";
 	const alreadyStarted = new Date(event.start_date).getTime() <= now;
 	const soldOut = event.remaining_tickets === 0;
+
+	const requestCheckout = async (payload: CheckoutForm) => {
+		for (let attempt = 0; ; attempt += 1) {
+			try {
+				return await createCheckoutSession({ ...payload, eventId: event.id });
+			} catch (error) {
+				const status = axios.isAxiosError(error) ? error.response?.status : undefined;
+				if (status !== 425 || attempt >= 2) {
+					throw error;
+				}
+				// The ticket is written before its Stripe session so the id can be
+				// the idempotency key. Wait for that gap to close, then resume.
+				await new Promise((resolve) => setTimeout(resolve, 600 * (attempt + 1)));
+			}
+		}
+	};
 
 	const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
 		e.preventDefault();
@@ -94,39 +105,12 @@ export const PurchaseForm = ({
 			if (Number(event.price) === 0) {
 				const ticket = await bookFreeTicket({ ...payload, eventId: event.id });
 				setTicketCode(ticket.ticket_code);
-				newRequestId();
 				await Promise.all([
 					queryClient.invalidateQueries({ queryKey: ["event", event.id] }),
 					queryClient.invalidateQueries({ queryKey: ["events"] }),
 				]);
 			} else {
-				const storedId = sessionStorage.getItem(storageKey);
-				const requestId = purchased ? newRequestId() : (storedId ?? newRequestId());
-				let session;
-				try {
-					session = await createCheckoutSession({
-						...payload,
-						eventId: event.id,
-						clientRequestId: requestId,
-					});
-				} catch (error) {
-					// A stored id can point at a checkout that already finished or was
-					// swept. The server answers 409 for those; mint one fresh id once
-					// instead of leaving the tab stuck on an error.
-					const status = axios.isAxiosError(error) ? error.response?.status : undefined;
-					// Only a retry of a stored id can be stale. A fresh id was minted a
-					// moment ago, so its 409 is real and must reach the user.
-					const retriedStoredId = !purchased && Boolean(storedId);
-					if (status !== 409 || !retriedStoredId) {
-						throw error;
-					}
-					session = await createCheckoutSession({
-						...payload,
-						eventId: event.id,
-						clientRequestId: newRequestId(),
-					});
-				}
-				window.location.assign(session.url);
+				window.location.assign((await requestCheckout(payload)).url);
 			}
 		} catch (error) {
 			const status = axios.isAxiosError(error) ? error.response?.status : undefined;

@@ -4,7 +4,7 @@ import type { CheckoutForm } from "@/validations/checkoutValidation";
 import api from "./api";
 
 const createCheckoutSession = async (
-	payload: CheckoutForm & { eventId: string; clientRequestId: string },
+	payload: CheckoutForm & { eventId: string },
 ): Promise<CheckoutSessionData> => {
 	const response = await api.post<ApiSuccessResponse<CheckoutSessionData>>(
 		"/api/checkout",

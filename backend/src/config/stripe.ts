@@ -11,7 +11,9 @@ export function getStripe(): Stripe {
 	if (!secretKey) {
 		throw new AppError(503, "Payments are not configured");
 	}
-	client ??= new Stripe(secretKey);
+	// Bounded so a hung call cannot outlive the window in which a ticket row is
+	// considered "starting" and gets released by another request.
+	client ??= new Stripe(secretKey, { timeout: 15_000, maxNetworkRetries: 1 });
 	return client;
 }
 
