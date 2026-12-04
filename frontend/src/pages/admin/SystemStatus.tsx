@@ -20,7 +20,6 @@ export const SystemStatus = () => {
 		backend: t("SystemStatus.services.backend"),
 		frontend: t("SystemStatus.services.frontend"),
 		postgresql: t("SystemStatus.services.postgresql"),
-		redis: t("SystemStatus.services.redis"),
 	};
 	const [report, setReport] = useState<HealthReport | null>(null);
 	const [loading, setLoading] = useState(true);
