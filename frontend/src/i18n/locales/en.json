@@ -69,6 +69,7 @@
 		"successMessage": "Thank you for applying. We will review your application soon.",
 		"successTitle": "Application submitted!",
 		"title": "Become an Organizer",
+		"uploading": "Uploading PDF...",
 		"withdraw": "Withdraw application",
 		"withdrawError": "Failed to withdraw your application.",
 		"withdrawSuccess": "Application withdrawn."
@@ -324,11 +325,15 @@
 		"chooseBanner": "Choose banner",
 		"editAvatar": "Edit avatar",
 		"editBanner": "Edit banner",
+		"imageEmpty": "The selected image file is empty.",
+		"imageInvalidType": "Only JPEG, PNG, and WebP images are allowed.",
 		"imageRemoveSuccess": "Image removed.",
+		"imageTooLarge": "Image must be {{maxSize}} MB or smaller.",
 		"imageUploadSuccess": "Image saved.",
 		"removeAvatar": "Remove avatar",
 		"removeBanner": "Remove banner",
-		"saveImage": "Save image"
+		"saveImage": "Save image",
+		"uploading": "Uploading image..."
 	},
 	"ProfileMenu": {
 		"createEvent": "Create event",

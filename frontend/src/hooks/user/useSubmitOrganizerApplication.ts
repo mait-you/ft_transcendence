@@ -8,6 +8,7 @@ import { getApiErrorMessage } from "@/utils/apiError";
 
 export const useSubmitOrganizerApplication = () => {
 	const [isSubmitting, setIsSubmitting] = useState(false);
+	const [uploadProgress, setUploadProgress] = useState<number | null>(null);
 	const [submitError, setSubmitError] = useState<string | null>(null);
 
 	const clearSubmitError = () => setSubmitError(null);
@@ -17,10 +18,11 @@ export const useSubmitOrganizerApplication = () => {
 		file: File,
 	): Promise<OrganizerApplication | null> => {
 		setIsSubmitting(true);
+		setUploadProgress(0);
 		setSubmitError(null);
 
 		try {
-			const application = await submitOrganizerApplication(reason, file);
+			const application = await submitOrganizerApplication(reason, file, setUploadProgress);
 			toast.success(i18n.t("BecomeOrganizer.successTitle"));
 			return application;
 		} catch (err) {
@@ -28,11 +30,13 @@ export const useSubmitOrganizerApplication = () => {
 			return null;
 		} finally {
 			setIsSubmitting(false);
+			setUploadProgress(null);
 		}
 	};
 
 	return {
 		isSubmitting,
+		uploadProgress,
 		submitError,
 		clearSubmitError,
 		submitApplication,

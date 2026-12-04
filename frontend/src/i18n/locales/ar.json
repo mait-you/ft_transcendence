@@ -69,6 +69,7 @@
 		"successMessage": "شكراً لتقديم طلبك. سنراجع طلبك قريباً.",
 		"successTitle": "تم إرسال الطلب!",
 		"title": "كن منظم فعاليات",
+		"uploading": "جاري رفع ملف PDF...",
 		"withdraw": "سحب الطلب",
 		"withdrawError": "تعذر سحب طلبك.",
 		"withdrawSuccess": "تم سحب الطلب."
@@ -328,11 +329,15 @@
 		"chooseBanner": "اختيار صورة الغلاف",
 		"editAvatar": "تعديل الصورة الرمزية",
 		"editBanner": "تعديل صورة الغلاف",
+		"imageEmpty": "ملف الصورة المحدد فارغ.",
+		"imageInvalidType": "يُسمح بصور JPEG وPNG وWebP فقط.",
 		"imageRemoveSuccess": "تمت إزالة الصورة.",
+		"imageTooLarge": "يجب ألا يتجاوز حجم الصورة {{maxSize}} ميجابايت.",
 		"imageUploadSuccess": "تم حفظ الصورة.",
 		"removeAvatar": "إزالة الصورة الرمزية",
 		"removeBanner": "إزالة صورة الغلاف",
-		"saveImage": "حفظ الصورة"
+		"saveImage": "حفظ الصورة",
+		"uploading": "جاري رفع الصورة..."
 	},
 	"ProfileMenu": {
 		"createEvent": "إنشاء فعالية",

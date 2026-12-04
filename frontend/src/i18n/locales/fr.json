@@ -69,6 +69,7 @@
 		"successMessage": "Merci pour votre candidature. Nous l'examinerons prochainement.",
 		"successTitle": "Candidature envoyée !",
 		"title": "Devenir organisateur",
+		"uploading": "Envoi du PDF...",
 		"withdraw": "Retirer la candidature",
 		"withdrawError": "Impossible de retirer votre candidature.",
 		"withdrawSuccess": "Candidature retirée."
@@ -324,11 +325,15 @@
 		"chooseBanner": "Choisir une bannière",
 		"editAvatar": "Modifier l'avatar",
 		"editBanner": "Modifier la bannière",
+		"imageEmpty": "Le fichier image sélectionné est vide.",
+		"imageInvalidType": "Seules les images JPEG, PNG et WebP sont autorisées.",
 		"imageRemoveSuccess": "Image supprimée.",
+		"imageTooLarge": "L'image doit faire {{maxSize}} Mo ou moins.",
 		"imageUploadSuccess": "Image enregistrée.",
 		"removeAvatar": "Supprimer l'avatar",
 		"removeBanner": "Supprimer la bannière",
-		"saveImage": "Enregistrer l'image"
+		"saveImage": "Enregistrer l'image",
+		"uploading": "Envoi de l'image..."
 	},
 	"ProfileMenu": {
 		"createEvent": "Créer un événement",
