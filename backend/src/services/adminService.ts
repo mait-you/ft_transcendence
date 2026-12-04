@@ -524,6 +524,81 @@ async function fetchEvents(): Promise<NonNullable<DashboardData["recentEvents"]>
 	return FormattedEvents;
 }
 
+const adminApplicationSelect = {
+	id: true,
+	user_id: true,
+	reason: true,
+	document_path: true,
+	status: true,
+	submitted_at: true,
+	updated_at: true,
+	users: {
+		select: {
+			id: true,
+			display_name: true,
+			email: true,
+			avatar_url: true,
+			user_role: true,
+		},
+	},
+} as const;
+
+async function adminFetchOrganizerApplications() {
+	return prisma.organizer_applications.findMany({
+		orderBy: { submitted_at: "desc" },
+		select: adminApplicationSelect,
+	});
+}
+
+async function adminApproveOrganizerApplication(id: string) {
+	const existing = await prisma.organizer_applications.findUnique({
+		where: { id },
+		select: { id: true, user_id: true, status: true, users: { select: { user_role: true } } },
+	});
+
+	if (!existing) {
+		return null;
+	}
+	if (existing.status !== "pending") {
+		return "NOT_PENDING" as const;
+	}
+
+	const updated = await prisma.organizer_applications.update({
+		where: { id },
+		data: { status: "approved" },
+		select: adminApplicationSelect,
+	});
+
+	if (existing.users.user_role === "USER") {
+		await prisma.users.update({
+			where: { id: existing.user_id },
+			data: { user_role: "ORGANIZER" },
+		});
+	}
+
+	return updated;
+}
+
+async function adminRejectOrganizerApplication(id: string) {
+	const existing = await prisma.organizer_applications.findUnique({
+		where: { id },
+		select: { id: true, status: true },
+	});
+
+	if (!existing) {
+		return null;
+	}
+	if (existing.status !== "pending") {
+		return "NOT_PENDING" as const;
+	}
+
+	return prisma.organizer_applications.update({
+		where: { id },
+		data: { status: "rejected" },
+		select: adminApplicationSelect,
+	});
+}
+
 export {
 	adminFetchAllUsers,
 	adminFetchUserById,
@@ -539,4 +614,7 @@ export {
 	fetchOverview,
 	fetchActivity,
 	fetchEvents,
+	adminFetchOrganizerApplications,
+	adminApproveOrganizerApplication,
+	adminRejectOrganizerApplication,
 };

@@ -388,7 +388,27 @@
 		"systemStatus": "État du système",
 		"users": "Utilisateurs",
 		"events": "Événements",
+		"organizerApplications": "Demandes d'organisateur",
 		"workspace": "Espace de travail"
+	},
+	"AdminApplications": {
+		"badge": "Gestion de la plateforme",
+		"title": "Demandes d'organisateur",
+		"subtitle": "Examinez les demandes, consultez les PDF soumis et approuvez ou refusez les candidatures.",
+		"tableAria": "Tableau des demandes d'organisateur",
+		"tableApplicant": "Candidat",
+		"tableReason": "Motif",
+		"tableDate": "Soumise le",
+		"tableStatus": "Statut",
+		"tableDocument": "Document",
+		"tableActions": "Actions",
+		"openPdf": "Ouvrir le PDF",
+		"openPdfError": "Impossible d'ouvrir le PDF de la demande.",
+		"actionApprove": "Approuver",
+		"actionReject": "Refuser",
+		"emptyMessage": "Aucune demande d'organisateur trouvée.",
+		"errorLoadFailed": "Échec du chargement des demandes.",
+		"errorActionFailed": "Échec de la mise à jour du statut de la demande."
 	},
 	"AdminUsers": {
 		"headerBadge": "Gestion de la plateforme",
