@@ -112,7 +112,6 @@ export const Users = () => {
 			setIsDeletingUser(true);
 			setActionError(null);
 			await deleteAdminUser(targetUser.id);
-			setUserForDelete(null);
 			if (users.length === 1 && currentPage > 1) {
 				setCurrentPage((prev) => prev - 1);
 			} else {
@@ -122,6 +121,7 @@ export const Users = () => {
 			console.error("Failed to delete user:", error);
 			setActionError(t("AdminUsers.table.errorDeleteFailed"));
 		} finally {
+			setUserForDelete(null);
 			setIsDeletingUser(false);
 		}
 	};
