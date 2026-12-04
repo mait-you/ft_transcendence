@@ -74,17 +74,6 @@
 		"withdrawError": "Impossible de retirer votre candidature.",
 		"withdrawSuccess": "Candidature retirée."
 	},
-	"DiscoverModal": {
-		"accept": "Accepter",
-		"addFriend": "Ajouter un ami",
-		"cancel": "Annuler",
-		"emptyDiscover": "Aucun utilisateur disponible.",
-		"emptyNoSearchResults": "Aucun utilisateur ne correspond à votre recherche.",
-		"errorTitle": "Une erreur est survenue",
-		"reject": "Refuser",
-		"searchPlaceholder": "Rechercher des utilisateurs...",
-		"unfriend": "Retirer l'ami"
-	},
 	"EventCard": {
 		"free": "Gratuit",
 		"locationNotProvided": "Lieu non renseigné",
@@ -92,8 +81,12 @@
 		"viewEvent": "Voir l'événement"
 	},
 	"EventDetails": {
+		"about": "À propos de l'événement",
 		"arrivalNotice": "Veuillez arriver 15 minutes avant le début de l'événement pour l'enregistrement et le placement.",
+		"capacity": "Capacité",
+		"close": "Fermer",
 		"contactOrganizer": "Contacter l'organisateur",
+		"ends": "Fin",
 		"errorTitle": "Impossible d'afficher l'événement",
 		"free": "Gratuit",
 		"loading": "Chargement de l'événement...",
@@ -103,13 +96,51 @@
 		"notFound": "Événement introuvable.",
 		"organizer": "Organisateur",
 		"price": "Prix",
-		"uncategorized": "Non catégorisé"
+		"remainingTickets": "Billets restants",
+		"soldOut": "Complet",
+		"starts": "Début",
+		"ticketsLeft_one": "{{count}} billet restant",
+		"ticketsLeft_other": "{{count}} billets restants",
+		"uncategorized": "Non catégorisé",
+		"unlimited": "Places illimitées",
+		"purchase": {
+			"buyAnother": "Acheter un autre billet",
+			"nonRefundable": "Les paiements ne sont pas remboursables. Annuler un billet avant l’événement libère la place, mais le montant n’est pas restitué.",
+			"checkoutInProgress": "Un paiement est déjà en cours. Patientez quelques minutes ou terminez-le avant de réessayer.",
+			"paymentUnavailable": "Les paiements sont momentanément indisponibles. Réessayez.",
+			"checkoutNotFound": "Nous n'avons pas trouvé ce paiement.",
+			"notYourCheckout": "Ce paiement appartient à un autre compte.",
+			"paymentMismatch": "Les détails du paiement ne correspondent pas à cette réservation.",
+			"loginToSeeTicket": "Connectez-vous pour voir votre billet.",
+			"title": "Obtenir votre billet",
+			"firstName": "Prénom",
+			"lastName": "Nom",
+			"email": "Adresse e-mail",
+			"phone": "Téléphone (facultatif)",
+			"phoneHint": "Saisissez un numéro de mobile marocain, par exemple 0612345678.",
+			"pay": "Payer {{price}}",
+			"book": "Réserver gratuitement",
+			"submitting": "Traitement en cours…",
+			"loginRequired": "Connectez-vous pour réserver cet événement.",
+			"soldOut": "Cet événement affiche complet.",
+			"notAvailable": "La réservation n’est pas disponible pour cet événement.",
+			"alreadyStarted": "Cet événement a déjà commencé.",
+			"successTitle": "Billet confirmé",
+			"successBody": "Le code de votre billet est {{code}}.",
+			"pendingTitle": "Paiement en attente",
+			"pendingBody": "La confirmation de votre paiement est en cours. Consultez à nouveau vos billets dans quelques instants.",
+			"cancelledTitle": "Paiement annulé",
+			"cancelledBody": "Votre paiement a été annulé. Vous pourrez réessayer quand vous le souhaitez.",
+			"errorTitle": "Impossible de finaliser la réservation",
+			"viewTickets": "Voir mes billets",
+			"required": "Ce champ est obligatoire.",
+			"invalidEmail": "Saisissez une adresse e-mail valide.",
+			"invalidPhone": "Saisissez un numéro de mobile marocain, par exemple 0612345678."
+		}
 	},
 	"EventFilters": {
-		"allCategories": "Toutes les catégories",
 		"anyDate": "Toutes les dates",
 		"anyPrice": "Tous les prix",
-		"category": "Catégorie",
 		"clearAll": "Tout effacer",
 		"customRange": "Période personnalisée",
 		"date": "Date",
@@ -164,18 +195,6 @@
 		"currencyAmount": "{{amount}} MAD",
 		"free": "Gratuit"
 	},
-	"Friends": {
-		"description": "Gérez vos amis, vos demandes et connectez-vous avec d'autres utilisateurs.",
-		"errorTitle": "Une erreur est survenue",
-		"tabsFriends": "Amis",
-		"tabsIncoming": "Demandes",
-		"tabsOutgoing": "Envoyées",
-		"title": "Amis"
-	},
-	"FriendsListTab": {
-		"emptyFriends": "Vous n'avez pas encore d'amis.",
-		"unfriend": "Retirer l'ami"
-	},
 	"GuestRoute": {
 		"loading": "Chargement..."
 	},
@@ -189,6 +208,39 @@
 		"showingEvents_one": "{{count}} événement affiché",
 		"showingEvents_other": "{{count}} événements affichés",
 		"welcomeBack": "Bon retour"
+	},
+	"HomeBenefits": {
+		"bookingDescription": "Réservez en quelques clics et gardez tous vos billets au même endroit.",
+		"bookingTitle": "Réservation simple et sécurisée",
+		"communityDescription": "Suivez des organisateurs et trouvez des expériences avec des gens qui vous ressemblent.",
+		"communityTitle": "Pensé pour la communauté",
+		"curatedDescription": "Découvrez des expériences soigneusement sélectionnées auprès d’organisateurs de confiance.",
+		"curatedTitle": "Des événements qui valent le détour",
+		"label": "Pourquoi Eventra ?",
+		"title": "Tout ce qu’il faut pour être de la partie"
+	},
+	"HomeCategories": {
+		"allCategories": "Toutes les catégories",
+		"allDescription": "Explorez les événements à venir dans toutes les catégories.",
+		"empty": "Aucune catégorie disponible.",
+		"title": "Catégories"
+	},
+	"HomeEventTabs": {
+		"allUpcoming": "À venir",
+		"label": "Filtrer les événements par date",
+		"thisMonth": "Ce mois-ci",
+		"thisWeek": "Cette semaine",
+		"thisWeekend": "Ce week-end",
+		"today": "Aujourd'hui"
+	},
+	"HomeHero": {
+		"title": "Trouvez votre prochaine expérience inoubliable"
+	},
+	"HomeOrganizerBanner": {
+		"description": "Créez des pages d’événement, vendez des billets et développez votre communauté avec des outils qui simplifient chaque étape.",
+		"eyebrow": "Pour les organisateurs",
+		"startCreating": "Commencer à créer",
+		"title": "Rassemblez les gens. Nous nous occupons des détails."
 	},
 	"IncomingRequestsTab": {
 		"accept": "Accepter",
@@ -262,8 +314,7 @@
 		"myTickets": "Billets des événements",
 		"preferences": "Préférences",
 		"search": "Rechercher",
-		"signup": "S'inscrire",
-		"systemStatus": "État du système"
+		"signup": "S'inscrire"
 	},
 	"OrganizerTickets": {
 		"badge": "Espace organisateur",
@@ -277,10 +328,6 @@
 	},
 	"OAuthCallback": {
 		"completingGoogle": "Connexion avec Google en cours..."
-	},
-	"OutgoingRequestsTab": {
-		"cancel": "Annuler",
-		"emptyOutgoing": "Aucune demande d'ami envoyée."
 	},
 	"Pagination": {
 		"next": "Suivant",
@@ -315,7 +362,6 @@
 		"community": "Communauté",
 		"email": "E-mail",
 		"events": "Événements",
-		"friends": "Amis",
 		"memberSince": "Membre depuis",
 		"tickets": "Billets"
 	},
@@ -337,7 +383,6 @@
 	},
 	"ProfileMenu": {
 		"createEvent": "Créer un événement",
-		"friends": "Amis",
 		"logout": "Se déconnecter",
 		"profile": "Profil"
 	},

@@ -74,17 +74,6 @@
 		"withdrawError": "Failed to withdraw your application.",
 		"withdrawSuccess": "Application withdrawn."
 	},
-	"DiscoverModal": {
-		"accept": "Accept",
-		"addFriend": "Add Friend",
-		"cancel": "Cancel",
-		"emptyDiscover": "No users available.",
-		"emptyNoSearchResults": "No users match your search.",
-		"errorTitle": "Something went wrong",
-		"reject": "Reject",
-		"searchPlaceholder": "Search users...",
-		"unfriend": "Unfriend"
-	},
 	"EventCard": {
 		"free": "Free",
 		"locationNotProvided": "Location not provided",
@@ -92,8 +81,12 @@
 		"viewEvent": "View Event"
 	},
 	"EventDetails": {
+		"about": "About this event",
 		"arrivalNotice": "Please arrive 15 minutes before the event starts for check-in and seating.",
+		"capacity": "Capacity",
+		"close": "Close",
 		"contactOrganizer": "Contact organizer",
+		"ends": "Ends",
 		"errorTitle": "Unable to display event",
 		"free": "Free",
 		"loading": "Loading event...",
@@ -103,13 +96,51 @@
 		"notFound": "Event not found.",
 		"organizer": "Organizer",
 		"price": "Price",
-		"uncategorized": "Uncategorized"
+		"remainingTickets": "Remaining tickets",
+		"soldOut": "Sold out",
+		"starts": "Starts",
+		"ticketsLeft_one": "{{count}} ticket left",
+		"ticketsLeft_other": "{{count}} tickets left",
+		"uncategorized": "Uncategorized",
+		"unlimited": "Unlimited spots",
+		"purchase": {
+			"buyAnother": "Buy another ticket",
+			"nonRefundable": "Payments are not refundable. Cancelling a ticket before the event frees the seat, but the money is not returned.",
+			"checkoutInProgress": "You already have a checkout in progress. Wait a few minutes, or finish or cancel it first.",
+			"paymentUnavailable": "Payments are temporarily unavailable. Please try again.",
+			"checkoutNotFound": "We could not find that checkout.",
+			"notYourCheckout": "That checkout belongs to another account.",
+			"paymentMismatch": "The payment details do not match this reservation.",
+			"loginToSeeTicket": "Log in to see your ticket.",
+			"title": "Get your ticket",
+			"firstName": "First name",
+			"lastName": "Last name",
+			"email": "Email address",
+			"phone": "Phone number (optional)",
+			"phoneHint": "Use a Moroccan mobile number, for example 0612345678.",
+			"pay": "Pay {{price}}",
+			"book": "Book free ticket",
+			"submitting": "Processing…",
+			"loginRequired": "Log in to book this event.",
+			"soldOut": "This event is sold out.",
+			"notAvailable": "Ticket booking is not available for this event.",
+			"alreadyStarted": "This event has already started.",
+			"successTitle": "Ticket confirmed",
+			"successBody": "Your ticket code is {{code}}.",
+			"pendingTitle": "Payment pending",
+			"pendingBody": "Your payment is still being confirmed. Check your tickets again shortly.",
+			"cancelledTitle": "Checkout cancelled",
+			"cancelledBody": "Your payment was cancelled. You can try again whenever you are ready.",
+			"errorTitle": "Unable to complete booking",
+			"viewTickets": "View my tickets",
+			"required": "This field is required.",
+			"invalidEmail": "Enter a valid email address.",
+			"invalidPhone": "Enter a Moroccan mobile number, for example 0612345678."
+		}
 	},
 	"EventFilters": {
-		"allCategories": "All categories",
 		"anyDate": "Any date",
 		"anyPrice": "Any price",
-		"category": "Category",
 		"clearAll": "Clear all",
 		"customRange": "Custom range",
 		"date": "Date",
@@ -164,18 +195,6 @@
 		"currencyAmount": "{{amount}} MAD",
 		"free": "Free"
 	},
-	"Friends": {
-		"description": "Manage your friends, requests, and connect with other users.",
-		"errorTitle": "Something went wrong",
-		"tabsFriends": "Friends",
-		"tabsIncoming": "Requests",
-		"tabsOutgoing": "Sent",
-		"title": "Friends"
-	},
-	"FriendsListTab": {
-		"emptyFriends": "You don't have any friends yet.",
-		"unfriend": "Unfriend"
-	},
 	"GuestRoute": {
 		"loading": "Loading..."
 	},
@@ -189,6 +208,39 @@
 		"showingEvents_one": "Showing {{count}} event",
 		"showingEvents_other": "Showing {{count}} events",
 		"welcomeBack": "Welcome back"
+	},
+	"HomeBenefits": {
+		"bookingDescription": "Reserve in a few clicks and keep every ticket in one place.",
+		"bookingTitle": "Simple, secure booking",
+		"communityDescription": "Follow organizers and find experiences with people like you.",
+		"communityTitle": "Made for community",
+		"curatedDescription": "Discover thoughtfully curated experiences from trusted organizers.",
+		"curatedTitle": "Events worth your time",
+		"label": "Why Eventra?",
+		"title": "Everything you need to show up"
+	},
+	"HomeCategories": {
+		"allCategories": "All Categories",
+		"allDescription": "Explore upcoming events across every category.",
+		"empty": "No categories available.",
+		"title": "Categories"
+	},
+	"HomeEventTabs": {
+		"allUpcoming": "All Upcoming",
+		"label": "Filter events by date",
+		"thisMonth": "This Month",
+		"thisWeek": "This Week",
+		"thisWeekend": "This Weekend",
+		"today": "Today"
+	},
+	"HomeHero": {
+		"title": "Find your next unforgettable experience."
+	},
+	"HomeOrganizerBanner": {
+		"description": "Create event pages, sell tickets, and grow your community with tools that keep every step simple.",
+		"eyebrow": "For event organizers",
+		"startCreating": "Start creating",
+		"title": "Bring people together. We’ll handle the details."
 	},
 	"IncomingRequestsTab": {
 		"accept": "Accept",
@@ -262,8 +314,7 @@
 		"myTickets": "Event Tickets",
 		"preferences": "Preferences",
 		"search": "Search",
-		"signup": "Sign up",
-		"systemStatus": "System Status"
+		"signup": "Sign up"
 	},
 	"OrganizerTickets": {
 		"badge": "Organizer Workspace",
@@ -277,10 +328,6 @@
 	},
 	"OAuthCallback": {
 		"completingGoogle": "Completing Google login..."
-	},
-	"OutgoingRequestsTab": {
-		"cancel": "Cancel",
-		"emptyOutgoing": "No sent friend requests."
 	},
 	"Pagination": {
 		"next": "Next",
@@ -315,7 +362,6 @@
 		"community": "Community",
 		"email": "Email",
 		"events": "Events",
-		"friends": "Friends",
 		"memberSince": "Member since",
 		"tickets": "Tickets"
 	},
@@ -337,7 +383,6 @@
 	},
 	"ProfileMenu": {
 		"createEvent": "Create event",
-		"friends": "Friends",
 		"logout": "Log out",
 		"profile": "Profile"
 	},
