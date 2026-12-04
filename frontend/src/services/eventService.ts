@@ -8,6 +8,8 @@ import type {
 	CreateEventInput,
 } from "@/types";
 
+import { createUploadProgressHandler, type UploadProgressCallback } from "@/utils/uploadProgress";
+
 import api from "./api";
 
 type EventResponse = ApiSuccessResponse<Event>;
@@ -71,13 +73,19 @@ const deleteEvent = async (id: string): Promise<void> => {
 	await api.delete(`/api/events/${id}`);
 };
 
-const uploadEventCover = async (file: File): Promise<string> => {
+const uploadEventCover = async (
+	file: File,
+	onProgress?: UploadProgressCallback,
+): Promise<string> => {
 	const formData = new FormData();
 	formData.append("image", file);
 
 	const response = await api.post<ApiSuccessResponse<{ url: string }>>(
 		"/api/events/upload-cover",
 		formData,
+		{
+			onUploadProgress: createUploadProgressHandler(onProgress),
+		},
 	);
 	return response.data.data.url;
 };

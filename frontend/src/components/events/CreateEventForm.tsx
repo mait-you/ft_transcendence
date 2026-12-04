@@ -6,6 +6,7 @@ import {
 	Input,
 	Label,
 	ListBox,
+	ProgressBar,
 	Select,
 	Switch,
 	TextArea,
@@ -22,6 +23,7 @@ import { ROUTES } from "@/constants";
 import { fetchCategories } from "@/services/categoryService";
 import { createEvent, submitEvent, uploadEventCover } from "@/services/eventService";
 import { createEventSchema } from "@/validations/eventValidation";
+import { MAX_IMAGE_SIZE_MB, validateImageFile } from "@/validations/fileValidation";
 import type { Category } from "@/types";
 
 type FieldErrors = {
@@ -50,6 +52,7 @@ export const CreateEventForm = () => {
 	const [coverFile, setCoverFile] = useState<File | null>(null);
 	const [coverPreview, setCoverPreview] = useState("");
 	const [coverImage, setCoverImage] = useState("");
+	const [coverUploadProgress, setCoverUploadProgress] = useState<number | null>(null);
 	const [imageError, setImageError] = useState(false);
 
 	const [categories, setCategories] = useState<Category[]>([]);
@@ -98,13 +101,14 @@ export const CreateEventForm = () => {
 			return;
 		}
 
-		if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-			setError("Only JPEG, PNG, and WebP images are allowed");
-			return;
-		}
-
-		if (file.size > 3 * 1024 * 1024) {
-			setError("Image must be smaller than 3MB");
+		const validationError = validateImageFile(file);
+		if (validationError) {
+			const messageByError = {
+				empty: "The selected image file is empty",
+				type: "Only JPEG, PNG, and WebP images are allowed",
+				size: `Image must be ${MAX_IMAGE_SIZE_MB} MB or smaller`,
+			};
+			setError(messageByError[validationError]);
 			return;
 		}
 
@@ -149,7 +153,9 @@ export const CreateEventForm = () => {
 		try {
 			let uploadedCoverUrl = coverImage;
 			if (coverFile) {
-				uploadedCoverUrl = await uploadEventCover(coverFile);
+				setCoverUploadProgress(0);
+				uploadedCoverUrl = await uploadEventCover(coverFile, setCoverUploadProgress);
+				setCoverUploadProgress(null);
 				setCoverImage(uploadedCoverUrl);
 				setCoverFile(null);
 			}
@@ -185,6 +191,7 @@ export const CreateEventForm = () => {
 				setError("An unexpected error occurred. Please try again.");
 			}
 		} finally {
+			setCoverUploadProgress(null);
 			setSubmittingAction(null);
 		}
 	};
@@ -513,6 +520,23 @@ export const CreateEventForm = () => {
 							)}
 						</div>
 					</label>
+				)}
+
+				{coverUploadProgress !== null && (
+					<ProgressBar
+						value={coverUploadProgress}
+						size="sm"
+						color="accent"
+						className="w-full max-w-lg"
+					>
+						<div className="flex items-center justify-between text-xs">
+							<Label className="text-secondary">Uploading cover image...</Label>
+							<ProgressBar.Output className="font-medium text-default" />
+						</div>
+						<ProgressBar.Track>
+							<ProgressBar.Fill />
+						</ProgressBar.Track>
+					</ProgressBar>
 				)}
 			</div>
 

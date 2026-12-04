@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Badge, Description, Form, Input, toast } from "@heroui/react";
+import { Badge, Description, Form, Input, Label, ProgressBar, toast } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuImageUp, LuCheck, LuSquarePen, LuTrash2, LuX } from "react-icons/lu";
 
@@ -7,6 +7,7 @@ import { Avatar, Button, Chip } from "@/components/ui";
 import { useLanguage } from "@/hooks";
 import type { ProfileField } from "@/pages/user/Profile";
 import type { MeUser, PublicUser } from "@/types";
+import { MAX_IMAGE_SIZE_MB, validateImageFile } from "@/validations/fileValidation";
 
 type ImageField = Extract<ProfileField, "avatar" | "banner">;
 
@@ -16,6 +17,8 @@ type ProfileHeaderProps =
 			editingField: ProfileField | null;
 			setEditingField: (field: ProfileField | null) => void;
 			isSaving: boolean;
+			uploadProgress: number | null;
+			setError: (message: string | null) => void;
 			clearError: () => void;
 			saveAvatar: (file: File) => Promise<boolean>;
 			removeAvatar: () => Promise<boolean>;
@@ -27,6 +30,8 @@ type ProfileHeaderProps =
 			editingField?: undefined;
 			setEditingField?: undefined;
 			isSaving?: undefined;
+			uploadProgress?: undefined;
+			setError?: undefined;
 			clearError?: undefined;
 			saveAvatar?: undefined;
 			removeAvatar?: undefined;
@@ -39,6 +44,8 @@ export const ProfileHeader = ({
 	editingField,
 	setEditingField,
 	isSaving,
+	uploadProgress,
+	setError,
 	clearError,
 	saveAvatar,
 	removeAvatar,
@@ -84,8 +91,31 @@ export const ProfileHeader = ({
 		input.click();
 	};
 
+	const getImageValidationMessage = (file: File) => {
+		const validationError = validateImageFile(file);
+		if (!validationError) {
+			return null;
+		}
+		const messageByError = {
+			empty: t("ProfileHeader.imageEmpty"),
+			type: t("ProfileHeader.imageInvalidType"),
+			size: t("ProfileHeader.imageTooLarge", { maxSize: MAX_IMAGE_SIZE_MB }),
+		};
+		return messageByError[validationError];
+	};
+
 	const handleSelect = (field: ImageField, file: File | undefined) => {
-		if (!file || !clearError || !setEditingField) {
+		if (!file || !setError || !clearError || !setEditingField) {
+			return;
+		}
+
+		const validationMessage = getImageValidationMessage(file);
+		if (validationMessage) {
+			const input = document.getElementById(`${field}-file`);
+			if (input instanceof HTMLInputElement) {
+				input.value = "";
+			}
+			setError(validationMessage);
 			return;
 		}
 
@@ -111,12 +141,25 @@ export const ProfileHeader = ({
 	};
 
 	const handleSave = async (form: HTMLFormElement) => {
-		if (!preview || preview.field !== editingField || isSaving || !saveAvatar || !saveBanner) {
+		if (
+			!preview ||
+			preview.field !== editingField ||
+			isSaving ||
+			!setError ||
+			!saveAvatar ||
+			!saveBanner
+		) {
 			return;
 		}
 
 		const file = new FormData(form).get(preview.field);
-		if (!(file instanceof File) || file.size === 0) {
+		if (!(file instanceof File)) {
+			return;
+		}
+
+		const validationMessage = getImageValidationMessage(file);
+		if (validationMessage) {
+			setError(validationMessage);
 			return;
 		}
 
@@ -330,6 +373,20 @@ export const ProfileHeader = ({
 					</div>
 				</div>
 			</Form>
+
+			{uploadProgress !== null && uploadProgress !== undefined && (
+				<div className="px-4 pt-3 sm:px-6">
+					<ProgressBar value={uploadProgress} size="sm" color="accent" className="w-full">
+						<div className="flex items-center justify-between text-xs">
+							<Label className="text-secondary">{t("ProfileHeader.uploading")}</Label>
+							<ProgressBar.Output className="font-medium text-default" />
+						</div>
+						<ProgressBar.Track>
+							<ProgressBar.Fill />
+						</ProgressBar.Track>
+					</ProgressBar>
+				</div>
+			)}
 
 			<Description className="p-5 text-center sm:text-start sm:ps-10">{user.bio}</Description>
 		</header>
