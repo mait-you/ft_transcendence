@@ -2,14 +2,14 @@ import type { AxiosProgressEvent } from "axios";
 
 export type UploadProgressCallback = (percent: number) => void;
 
-export const createUploadProgressHandler =
-	(onProgress?: UploadProgressCallback) => (event: AxiosProgressEvent) => {
-		if (!onProgress) {
+export const createUploadProgressHandler = (onProgress?: UploadProgressCallback) => {
+	const handleProgress = (e: AxiosProgressEvent) => {
+		if (!onProgress || typeof e.progress !== "number") {
 			return;
 		}
-		if (event.total) {
-			onProgress(Math.min(100, Math.round((event.loaded * 100) / event.total)));
-		} else if (typeof event.progress === "number") {
-			onProgress(Math.min(100, Math.round(event.progress * 100)));
-		}
+		const percent = Math.round(e.progress * 100);
+		onProgress(Math.min(100, percent));
 	};
+
+	return handleProgress;
+};

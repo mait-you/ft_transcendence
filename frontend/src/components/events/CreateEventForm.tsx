@@ -6,7 +6,6 @@ import {
 	Input,
 	Label,
 	ListBox,
-	ProgressBar,
 	Select,
 	Switch,
 	TextArea,
@@ -18,7 +17,7 @@ import { z } from "zod";
 import { useNavigate } from "react-router-dom";
 import { LuTrash2, LuUpload } from "react-icons/lu";
 
-import { Alert, Button } from "@/components/ui";
+import { Alert, Button, ProgressBar } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { fetchCategories } from "@/services/categoryService";
 import { createEvent, submitEvent, uploadEventCover } from "@/services/eventService";
@@ -522,22 +521,11 @@ export const CreateEventForm = () => {
 					</label>
 				)}
 
-				{coverUploadProgress !== null && (
-					<ProgressBar
-						value={coverUploadProgress}
-						size="sm"
-						color="accent"
-						className="w-full max-w-lg"
-					>
-						<div className="flex items-center justify-between text-xs">
-							<Label className="text-secondary">Uploading cover image...</Label>
-							<ProgressBar.Output className="font-medium text-default" />
-						</div>
-						<ProgressBar.Track>
-							<ProgressBar.Fill />
-						</ProgressBar.Track>
-					</ProgressBar>
-				)}
+				<ProgressBar
+					value={coverUploadProgress}
+					label="Uploading cover image..."
+					className="max-w-lg"
+				/>
 			</div>
 
 			{/* ================= ACTION BUTTONS ================= */}
