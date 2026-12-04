@@ -32,8 +32,3 @@ export const submitOrganizerApplication = async (
 export const withdrawOrganizerApplication = async (id: string): Promise<void> => {
 	await api.delete(`/api/users/organizer-applications/${id}`);
 };
-
-export const fetchProtectedPdfBlob = async (url: string): Promise<Blob> => {
-	const response = await api.get<Blob>(url, { responseType: "blob" });
-	return response.data;
-};

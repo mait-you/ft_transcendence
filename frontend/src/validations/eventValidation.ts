@@ -19,7 +19,7 @@ export const createEventSchema = z
 			.nullable()
 			.or(z.literal("")),
 
-		coverImage: z
+		coverPath: z
 			.string()
 			.trim()
 			.refine((val) => !val || val.startsWith("/api/uploads/events/"), {

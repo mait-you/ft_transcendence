@@ -12,7 +12,7 @@ import {
 	approveOrganizerApplication,
 	rejectOrganizerApplication,
 } from "@/services/adminApplicationService";
-import { fetchProtectedPdfBlob } from "@/services/organizerApplicationService";
+import { fetchPrivateFileBlob } from "@/services/fileService";
 import type { AdminOrganizerApplication, OrganizerApplicationStatusType } from "@/types";
 
 type ResultTypes = "results" | "loading" | "error" | "empty";
@@ -63,7 +63,7 @@ export const OrganizerApplications = () => {
 		setOpeningPdfId(application.id);
 		setActionError(null);
 		try {
-			const blob = await fetchProtectedPdfBlob(application.document_path);
+			const blob = await fetchPrivateFileBlob(application.document_path);
 			const objectUrl = URL.createObjectURL(blob);
 			window.open(objectUrl, "_blank", "noopener,noreferrer");
 			window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);

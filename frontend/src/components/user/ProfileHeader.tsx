@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
-import { Badge, Description, Form, Input, Label, ProgressBar, toast } from "@heroui/react";
+import { Badge, Description, Form, Input, toast } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuImageUp, LuCheck, LuSquarePen, LuTrash2, LuX } from "react-icons/lu";
 
-import { Avatar, Button, Chip } from "@/components/ui";
-import { useLanguage } from "@/hooks";
+import { Avatar, Button, Chip, ProgressBar } from "@/components/ui";
+import { useFilePreview, useLanguage } from "@/hooks";
 import type { ProfileField } from "@/pages/user/Profile";
 import type { MeUser, PublicUser } from "@/types";
+import { createFilePreview, type FilePreview } from "@/utils/filePreview";
 import { MAX_IMAGE_SIZE_MB, validateImageFile } from "@/validations/fileValidation";
 
 type ImageField = Extract<ProfileField, "avatar" | "banner">;
@@ -54,24 +55,19 @@ export const ProfileHeader = ({
 }: ProfileHeaderProps) => {
 	const { t } = useTranslation();
 	const { language } = useLanguage();
-	const [preview, setPreview] = useState<{ field: ImageField; url: string } | null>(null);
+	const [preview, setPreview] = useState<({ field: ImageField } & FilePreview) | null>(null);
 	const isEditable = Boolean(setEditingField);
 
 	if (preview && preview.field !== editingField) {
 		setPreview(null);
 	}
 
-	const previewUrl = preview?.url;
-	const avatarSrc = preview?.field === "avatar" ? preview.url : user.avatar_url;
-	const bannerSrc = preview?.field === "banner" ? preview.url : user.banner_url;
+	const avatarSrc = preview?.field === "avatar" ? preview.url : user.avatar_path;
+	const bannerSrc = useFilePreview(preview?.field === "banner" ? preview.url : user.banner_path);
 
 	useEffect(() => {
-		if (!previewUrl) {
-			return;
-		}
-
-		return () => URL.revokeObjectURL(previewUrl);
-	}, [previewUrl]);
+		return () => preview?.revoke();
+	}, [preview]);
 
 	const handleEdit = (field: ImageField) => {
 		if (!clearError || !setEditingField) {
@@ -120,7 +116,7 @@ export const ProfileHeader = ({
 		}
 
 		clearError();
-		setPreview({ field, url: URL.createObjectURL(file) });
+		setPreview({ field, ...createFilePreview(file) });
 		setEditingField(field);
 	};
 
@@ -188,7 +184,7 @@ export const ProfileHeader = ({
 			return null;
 		}
 		const isAvatar = field === "avatar";
-		const savedUrl = isAvatar ? user.avatar_url : user.banner_url;
+		const savedUrl = isAvatar ? user.avatar_path : user.banner_path;
 		const remove = isAvatar ? removeAvatar : removeBanner;
 		const size = isAvatar ? "sm" : "md";
 		const buttonClassName = isAvatar ? "size-8" : undefined;
@@ -374,19 +370,11 @@ export const ProfileHeader = ({
 				</div>
 			</Form>
 
-			{uploadProgress !== null && uploadProgress !== undefined && (
-				<div className="px-4 pt-3 sm:px-6">
-					<ProgressBar value={uploadProgress} size="sm" color="accent" className="w-full">
-						<div className="flex items-center justify-between text-xs">
-							<Label className="text-secondary">{t("ProfileHeader.uploading")}</Label>
-							<ProgressBar.Output className="font-medium text-default" />
-						</div>
-						<ProgressBar.Track>
-							<ProgressBar.Fill />
-						</ProgressBar.Track>
-					</ProgressBar>
-				</div>
-			)}
+			<ProgressBar
+				value={uploadProgress}
+				label={t("ProfileHeader.uploading")}
+				className="px-4 pt-3 sm:px-6"
+			/>
 
 			<Description className="p-5 text-center sm:text-start sm:ps-10">{user.bio}</Description>
 		</header>

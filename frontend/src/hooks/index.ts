@@ -3,6 +3,7 @@ export * from "./events/useEventDetails";
 export * from "./events/useOrganizerEvents";
 export * from "./events/useEventFilters";
 export * from "./events/useEventPage";
+export * from "./files/useFilePreview";
 export * from "./categories/useCategories";
 export * from "./auth/useAuth";
 export * from "./theme/useTheme";

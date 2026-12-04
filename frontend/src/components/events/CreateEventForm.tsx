@@ -6,7 +6,6 @@ import {
 	Input,
 	Label,
 	ListBox,
-	ProgressBar,
 	Select,
 	Switch,
 	TextArea,
@@ -18,10 +17,11 @@ import { z } from "zod";
 import { useNavigate } from "react-router-dom";
 import { LuTrash2, LuUpload } from "react-icons/lu";
 
-import { Alert, Button } from "@/components/ui";
+import { Alert, Button, ProgressBar } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { fetchCategories } from "@/services/categoryService";
 import { createEvent, submitEvent, uploadEventCover } from "@/services/eventService";
+import { createFilePreview, type FilePreview } from "@/utils/filePreview";
 import { createEventSchema } from "@/validations/eventValidation";
 import { MAX_IMAGE_SIZE_MB, validateImageFile } from "@/validations/fileValidation";
 import type { Category } from "@/types";
@@ -50,8 +50,8 @@ export const CreateEventForm = () => {
 	const [price, setPrice] = useState<number>(0);
 	const [eventCapacity, setEventCapacity] = useState("");
 	const [coverFile, setCoverFile] = useState<File | null>(null);
-	const [coverPreview, setCoverPreview] = useState("");
-	const [coverImage, setCoverImage] = useState("");
+	const [coverPreview, setCoverPreview] = useState<FilePreview | null>(null);
+	const [coverPath, setCoverPath] = useState("");
 	const [coverUploadProgress, setCoverUploadProgress] = useState<number | null>(null);
 	const [imageError, setImageError] = useState(false);
 
@@ -81,11 +81,7 @@ export const CreateEventForm = () => {
 	}, []);
 
 	useEffect(() => {
-		return () => {
-			if (coverPreview) {
-				URL.revokeObjectURL(coverPreview);
-			}
-		};
+		return () => coverPreview?.revoke();
 	}, [coverPreview]);
 
 	const clearError = (field: keyof FieldErrors) => {
@@ -113,8 +109,8 @@ export const CreateEventForm = () => {
 		}
 
 		setCoverFile(file);
-		setCoverPreview(URL.createObjectURL(file));
-		setCoverImage("");
+		setCoverPreview(createFilePreview(file));
+		setCoverPath("");
 		setImageError(false);
 		setError(null);
 	};
@@ -151,19 +147,19 @@ export const CreateEventForm = () => {
 		setSubmittingAction(submitForReview ? "review" : "draft");
 
 		try {
-			let uploadedCoverUrl = coverImage;
+			let uploadedCoverUrl = coverPath;
 			if (coverFile) {
 				setCoverUploadProgress(0);
 				uploadedCoverUrl = await uploadEventCover(coverFile, setCoverUploadProgress);
 				setCoverUploadProgress(null);
-				setCoverImage(uploadedCoverUrl);
+				setCoverPath(uploadedCoverUrl);
 				setCoverFile(null);
 			}
 
 			const payload = {
 				title: validationRes.data.title,
 				eventDesc: validationRes.data.eventDesc || null,
-				coverImage: uploadedCoverUrl || null,
+				coverPath: uploadedCoverUrl || null,
 				startDate: validationRes.data.startDate,
 				endDate: validationRes.data.endDate,
 				eventLocation: validationRes.data.eventLocation,
@@ -458,7 +454,7 @@ export const CreateEventForm = () => {
 					<div className="space-y-3">
 						<div className="relative aspect-video w-full max-w-lg overflow-hidden rounded-xl border border-default bg-surface-sunken shadow-xs">
 							<img
-								src={coverPreview}
+								src={coverPreview.url}
 								alt="Event cover preview"
 								className="h-full w-full object-cover"
 								onError={() => setImageError(true)}
@@ -483,8 +479,8 @@ export const CreateEventForm = () => {
 								isDisabled={submittingAction !== null}
 								onClick={() => {
 									setCoverFile(null);
-									setCoverPreview("");
-									setCoverImage("");
+									setCoverPreview(null);
+									setCoverPath("");
 									setImageError(false);
 								}}
 								className="text-danger hover:bg-danger-soft text-xs"
@@ -522,22 +518,11 @@ export const CreateEventForm = () => {
 					</label>
 				)}
 
-				{coverUploadProgress !== null && (
-					<ProgressBar
-						value={coverUploadProgress}
-						size="sm"
-						color="accent"
-						className="w-full max-w-lg"
-					>
-						<div className="flex items-center justify-between text-xs">
-							<Label className="text-secondary">Uploading cover image...</Label>
-							<ProgressBar.Output className="font-medium text-default" />
-						</div>
-						<ProgressBar.Track>
-							<ProgressBar.Fill />
-						</ProgressBar.Track>
-					</ProgressBar>
-				)}
+				<ProgressBar
+					value={coverUploadProgress}
+					label="Uploading cover image..."
+					className="max-w-lg"
+				/>
 			</div>
 
 			{/* ================= ACTION BUTTONS ================= */}
