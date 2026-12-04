@@ -203,7 +203,6 @@ const adminEventSelect = {
 	event_capacity: true,
 	remaining_tickets: true,
 	price: true,
-	is_published: true,
 	event_status: true,
 	rejection_reason: true,
 	organizer_id: true,
@@ -278,7 +277,7 @@ async function adminFetchEventById(id: string): Promise<AdminEventDetail | null>
 	};
 }
 
-async function adminApproveEventById(id: string): Promise<Event | null> {
+async function adminApproveEventById(id: string): Promise<AdminEventDetail | null> {
 	try {
 		const event = await prisma.events.update({
 			where: {
@@ -289,6 +288,7 @@ async function adminApproveEventById(id: string): Promise<Event | null> {
 				event_status: "approved",
 				rejection_reason: null,
 			},
+			select: adminEventSelect,
 		});
 		const notification = await createNotification(
 			event.organizer_id,
@@ -311,7 +311,7 @@ async function adminApproveEventById(id: string): Promise<Event | null> {
 	}
 }
 
-async function adminRejectEventById(id: string, reason: string): Promise<Event | null> {
+async function adminRejectEventById(id: string, reason: string): Promise<AdminEventDetail | null> {
 	try {
 		const event = await prisma.events.update({
 			where: {
@@ -322,6 +322,7 @@ async function adminRejectEventById(id: string, reason: string): Promise<Event |
 				event_status: "rejected",
 				rejection_reason: reason,
 			},
+			select: adminEventSelect,
 		});
 		const notification = await createNotification(
 			event.organizer_id,
@@ -345,7 +346,7 @@ async function adminRejectEventById(id: string, reason: string): Promise<Event |
 	}
 }
 
-async function adminSuspendEventById(id: string): Promise<Event | null> {
+async function adminSuspendEventById(id: string): Promise<AdminEventDetail | null> {
 	try {
 		const event = await prisma.events.update({
 			where: {
@@ -354,8 +355,8 @@ async function adminSuspendEventById(id: string): Promise<Event | null> {
 			},
 			data: {
 				event_status: "suspended",
-				is_published: false,
 			},
+			select: adminEventSelect,
 		});
 		return { ...event, price: event.price.toString() };
 	} catch (err: unknown) {
@@ -366,17 +367,18 @@ async function adminSuspendEventById(id: string): Promise<Event | null> {
 	}
 }
 
-async function adminRestoreEventById(id: string): Promise<Event | null> {
+async function adminRestoreEventById(id: string): Promise<AdminEventDetail | null> {
 	try {
 		const event = await prisma.events.update({
 			where: {
 				id,
-				event_status: { in: ["suspended", "rejected"] },
+				event_status: "suspended",
 			},
 			data: {
 				event_status: "approved",
 				rejection_reason: null,
 			},
+			select: adminEventSelect,
 		});
 		return { ...event, price: event.price.toString() };
 	} catch (err: unknown) {
@@ -413,7 +415,6 @@ async function getTicketStats(): Promise<TicketStats> {
 	] = await Promise.all([
 		prisma.events.aggregate({
 			where: {
-				is_published: true,
 				event_status: "published",
 				end_date: {
 					gt: new Date(),
@@ -426,7 +427,6 @@ async function getTicketStats(): Promise<TicketStats> {
 		}),
 		prisma.events.count({
 			where: {
-				is_published: true,
 				event_status: "published",
 				end_date: {
 					gt: new Date(),

@@ -46,16 +46,33 @@
 		"successTitle": "Application submitted!",
 		"title": "Become an Organizer"
 	},
-	"DiscoverModal": {
-		"accept": "Accept",
-		"addFriend": "Add Friend",
-		"cancel": "Cancel",
-		"emptyDiscover": "No users available.",
-		"emptyNoSearchResults": "No users match your search.",
-		"errorTitle": "Something went wrong",
-		"reject": "Reject",
-		"searchPlaceholder": "Search users...",
-		"unfriend": "Unfriend"
+	"CheckIn": {
+		"alreadyUsed": "This ticket has already been used or cancelled.",
+		"codeLabel": "Ticket code",
+		"codePlaceholder": "tck_...",
+		"cameraUnavailable": "The camera is unavailable. Please try again.",
+		"closeScanner": "Close",
+		"description": "Enter the code from an attendee's ticket to mark it as used.",
+		"error": "We couldn't check in this ticket. Please try again.",
+		"errorTitle": "Check-in failed",
+		"forbidden": "You don't have permission to check in tickets.",
+		"invalidCode": "This doesn't look like a ticket code.",
+		"noCamera": "No camera was found on this device.",
+		"notFound": "No ticket matches this code for your events.",
+		"notOpen": "Check-in opens on the day of the event.",
+		"pageSubtitle": "Validate attendee codes at the door.",
+		"pageTitle": "Check in tickets",
+		"permissionDenied": "Camera permission was denied. Allow camera access and try again.",
+		"retry": "Retry",
+		"scanQr": "Scan QR",
+		"scannerHint": "Point the camera at the attendee's QR code.",
+		"scannerTitle": "Scan ticket QR code",
+		"submit": "Check in",
+		"submitting": "Checking in...",
+		"successMessage": "{{name}} — {{email}}",
+		"successEvent": "{{event}}",
+		"successTitle": "Ticket checked in",
+		"title": "Check in a ticket"
 	},
 	"EventCard": {
 		"free": "Free",
@@ -64,24 +81,60 @@
 		"viewEvent": "View Event"
 	},
 	"EventDetails": {
-		"arrivalNotice": "Please arrive 15 minutes before the event starts for check-in and seating.",
-		"contactOrganizer": "Contact organizer",
-		"errorTitle": "Unable to display event",
+		"about": "About this event",
+		"capacity": "Capacity",
+		"close": "Close",
+		"ends": "Ends",
 		"free": "Free",
-		"loading": "Loading event...",
 		"location": "Location",
 		"locationNotProvided": "Location not provided",
 		"noDescription": "No description provided.",
-		"notFound": "Event not found.",
 		"organizer": "Organizer",
-		"price": "Price",
-		"uncategorized": "Uncategorized"
+		"remainingTickets": "Remaining tickets",
+		"soldOut": "Sold out",
+		"starts": "Starts",
+		"ticketsLeft_one": "{{count}} ticket left",
+		"ticketsLeft_other": "{{count}} tickets left",
+		"uncategorized": "Uncategorized",
+		"unlimited": "Unlimited spots",
+		"purchase": {
+			"buyAnother": "Buy another ticket",
+			"nonRefundable": "Payments are not refundable. Cancelling a ticket before the event frees the seat, but the money is not returned.",
+			"checkoutInProgress": "You already have a checkout in progress. Wait a few minutes, or finish or cancel it first.",
+			"paymentUnavailable": "Payments are temporarily unavailable. Please try again.",
+			"checkoutNotFound": "We could not find that checkout.",
+			"notYourCheckout": "That checkout belongs to another account.",
+			"paymentMismatch": "The payment details do not match this reservation.",
+			"loginToSeeTicket": "Log in to see your ticket.",
+			"title": "Get your ticket",
+			"firstName": "First name",
+			"lastName": "Last name",
+			"email": "Email address",
+			"phone": "Phone number (optional)",
+			"phoneHint": "Use a Moroccan mobile number, for example 0612345678.",
+			"pay": "Pay {{price}}",
+			"book": "Book free ticket",
+			"submitting": "Processing…",
+			"loginRequired": "Log in to book this event.",
+			"soldOut": "This event is sold out.",
+			"notAvailable": "Ticket booking is not available for this event.",
+			"alreadyStarted": "This event has already started.",
+			"successTitle": "Ticket confirmed",
+			"successBody": "Your ticket code is {{code}}.",
+			"pendingTitle": "Payment pending",
+			"pendingBody": "Your payment is still being confirmed. Check your tickets again shortly.",
+			"cancelledTitle": "Checkout cancelled",
+			"cancelledBody": "Your payment was cancelled. You can try again whenever you are ready.",
+			"errorTitle": "Unable to complete booking",
+			"viewTickets": "View my tickets",
+			"required": "This field is required.",
+			"invalidEmail": "Enter a valid email address.",
+			"invalidPhone": "Enter a Moroccan mobile number, for example 0612345678."
+		}
 	},
 	"EventFilters": {
-		"allCategories": "All categories",
 		"anyDate": "Any date",
 		"anyPrice": "Any price",
-		"category": "Category",
 		"clearAll": "Clear all",
 		"customRange": "Custom range",
 		"date": "Date",
@@ -123,7 +176,7 @@
 		"helpCenter": "Help Center",
 		"instagram": "Instagram",
 		"login": "Log in",
-		"myTickets": "My Tickets",
+		"myTickets": "Event Tickets",
 		"organizer": "Organizer",
 		"platform": "Platform",
 		"profile": "Profile",
@@ -136,23 +189,12 @@
 		"currencyAmount": "{{amount}} MAD",
 		"free": "Free"
 	},
-	"Friends": {
-		"description": "Manage your friends, requests, and connect with other users.",
-		"errorTitle": "Something went wrong",
-		"tabsFriends": "Friends",
-		"tabsIncoming": "Requests",
-		"tabsOutgoing": "Sent",
-		"title": "Friends"
-	},
-	"FriendsListTab": {
-		"emptyFriends": "You don't have any friends yet.",
-		"unfriend": "Unfriend"
-	},
 	"GuestRoute": {
 		"loading": "Loading..."
 	},
 	"Home": {
 		"badge": "Home",
+		"loadingEvent": "Loading event...",
 		"description": "Search for what you need, or start exploring the platform.",
 		"eventsEmpty": "No events available.",
 		"eventsError": "Failed to load events.",
@@ -161,6 +203,39 @@
 		"showingEvents_one": "Showing {{count}} event",
 		"showingEvents_other": "Showing {{count}} events",
 		"welcomeBack": "Welcome back"
+	},
+	"HomeBenefits": {
+		"bookingDescription": "Reserve in a few clicks and keep every ticket in one place.",
+		"bookingTitle": "Simple, secure booking",
+		"communityDescription": "Follow organizers and find experiences with people like you.",
+		"communityTitle": "Made for community",
+		"curatedDescription": "Discover thoughtfully curated experiences from trusted organizers.",
+		"curatedTitle": "Events worth your time",
+		"label": "Why Eventra?",
+		"title": "Everything you need to show up"
+	},
+	"HomeCategories": {
+		"allCategories": "All Categories",
+		"allDescription": "Explore upcoming events across every category.",
+		"empty": "No categories available.",
+		"title": "Categories"
+	},
+	"HomeEventTabs": {
+		"allUpcoming": "All Upcoming",
+		"label": "Filter events by date",
+		"thisMonth": "This Month",
+		"thisWeek": "This Week",
+		"thisWeekend": "This Weekend",
+		"today": "Today"
+	},
+	"HomeHero": {
+		"title": "Find your next unforgettable experience."
+	},
+	"HomeOrganizerBanner": {
+		"description": "Create event pages, sell tickets, and grow your community with tools that keep every step simple.",
+		"eyebrow": "For event organizers",
+		"startCreating": "Start creating",
+		"title": "Bring people together. We’ll handle the details."
 	},
 	"IncomingRequestsTab": {
 		"accept": "Accept",
@@ -219,11 +294,32 @@
 		"tabSuspended": "Suspended"
 	},
 	"MyTickets": {
+		"loadingEvent": "Loading event...",
+		"actions": "Ticket actions",
 		"badge": "My Tickets",
+		"cancelDialogCancelling": "Cancelling...",
+		"cancelDialogConfirm": "Cancel ticket",
+		"cancelDialogKeep": "Keep ticket",
+		"cancelDialogMessage": "Cancel your ticket for \"{{title}}\"? This cannot be undone.",
+		"cancelDialogNonRefundable": "Payments are not refundable. Cancelling a ticket before the event frees the seat, but the money is not returned.",
+		"cancelDialogTitle": "Cancel this ticket?",
+		"cancelErrorGeneric": "We couldn't cancel this ticket. Please try again.",
+		"cancelErrorNotAllowed": "This ticket can no longer be cancelled.",
+		"cancelErrorUnavailable": "This ticket is already used or cancelled.",
+		"cancelTicket": "Cancel ticket",
+		"close": "Close",
 		"description": "View your upcoming events and manage all the tickets you have purchased.",
-		"emptyDescription": "You haven't booked any tickets yet. Explore upcoming events on the home page to find sessions that interest you.",
-		"emptyTitle": "No tickets booked yet",
-		"title": "Your tickets, all in one place"
+		"empty": "No tickets booked yet — explore upcoming events to find your next one.",
+		"error": "We couldn't load your tickets. Please try again.",
+		"locationNotProvided": "Location not provided",
+		"qrHint": "Present this code at the entrance.",
+		"qrTitle": "Your ticket QR code",
+		"showQr": "Show QR code",
+		"statusActive": "Active",
+		"statusCancelled": "Cancelled",
+		"statusUsed": "Used",
+		"title": "Your tickets, all in one place",
+		"viewEvent": "View event details"
 	},
 	"Navbar": {
 		"adminDashboard": "Admin Dashboard",
@@ -231,11 +327,10 @@
 		"dashboard": "Dashboard",
 		"discover": "Discover",
 		"login": "Log in",
-		"myTickets": "My Tickets",
+		"myTickets": "Event Tickets",
 		"preferences": "Preferences",
 		"search": "Search",
-		"signup": "Sign up",
-		"systemStatus": "System Status"
+		"signup": "Sign up"
 	},
 	"NotFound": {
 		"badge": "Error 404",
@@ -244,10 +339,6 @@
 	},
 	"OAuthCallback": {
 		"completingGoogle": "Completing Google login..."
-	},
-	"OutgoingRequestsTab": {
-		"cancel": "Cancel",
-		"emptyOutgoing": "No sent friend requests."
 	},
 	"Pagination": {
 		"next": "Next",
@@ -282,7 +373,6 @@
 		"community": "Community",
 		"email": "Email",
 		"events": "Events",
-		"friends": "Friends",
 		"memberSince": "Member since",
 		"tickets": "Tickets"
 	},
@@ -300,7 +390,6 @@
 	},
 	"ProfileMenu": {
 		"createEvent": "Create event",
-		"friends": "Friends",
 		"logout": "Log out",
 		"profile": "Profile"
 	},
@@ -345,16 +434,17 @@
 	"Sidebar": {
 		"adminMenu": "Admin menu",
 		"backToEventra": "Back to Eventra",
+		"checkIn": "Check-in",
 		"collapse": "Collapse Sidebar",
 		"createEvent": "Create Event",
 		"expand": "Expand Sidebar",
 		"guest": "Guest",
 		"myEvents": "My Events",
-		"myTickets": "My Tickets",
 		"organizerMenu": "Organizer menu",
 		"overview": "Overview",
 		"systemStatus": "System Status",
 		"users": "Users",
+		"events": "Events",
 		"workspace": "Workspace"
 	},
 	"AdminUsers": {
@@ -430,6 +520,50 @@
 			"close": "Close"
 		}
 	},
+	"AdminEvents": {
+		"badge": "Platform management",
+		"title": "Events Moderation",
+		"subtitle": "Review, approve, reject, and moderate all platform events across organizers.",
+		"tableAria": "Events moderation table",
+		"tableEvent": "Event",
+		"tableOrganizer": "Organizer",
+		"tableStatus": "Status",
+		"tableDate": "Date & Location",
+		"tablePriceTickets": "Price & Tickets",
+		"tableActions": "Actions",
+		"actionView": "View",
+		"actionApprove": "Approve",
+		"actionReject": "Reject",
+		"actionSuspend": "Suspend",
+		"actionRestore": "Restore",
+		"emptyMessage": "No events found.",
+		"errorLoadFailed": "Failed to load events.",
+		"errorActionFailed": "Failed to update event status.",
+		"reason": "Reason",
+		"noLocation": "Location not specified",
+		"free": "Free",
+		"unlimited": "Unlimited",
+		"organizer": "Organizer",
+		"dateTime": "Date & Time",
+		"location": "Location",
+		"price": "Price",
+		"capacity": "Capacity",
+		"description": "Description",
+		"rejectionReason": "Rejection Reason",
+		"close": "Close",
+		"rejectModalTitle": "Reject Event",
+		"rejectModalMessage": "Please provide a reason for rejecting \"{{title}}\". The organizer will see this feedback.",
+		"reasonLabel": "Rejection reason",
+		"reasonPlaceholder": "Explain why this event cannot be approved...",
+		"reasonRequired": "Rejection reason is required.",
+		"reasonMinLength": "Rejection reason must be at least 5 characters.",
+		"reasonMaxLength": "Rejection reason must be at most 500 characters.",
+		"cancel": "Cancel",
+		"confirmReject": "Reject Event",
+		"suspendModalTitle": "Suspend Event",
+		"suspendModalMessage": "Are you sure you want to suspend \"{{title}}\"? Ticket sales will stop immediately and if restored later, it will return to Approved status so the organizer must republish it.",
+		"confirmSuspend": "Suspend Event"
+	},
 	"SystemStatus": {
 		"card": {
 			"historyUnavailable": "Daily uptime history is not yet available.",
@@ -462,8 +596,7 @@
 		"services": {
 			"backend": "Backend API",
 			"frontend": "Frontend",
-			"postgresql": "PostgreSQL",
-			"redis": "Redis"
+			"postgresql": "PostgreSQL"
 		},
 		"statusUnavailable": "Status unavailable",
 		"title": "System Status",
