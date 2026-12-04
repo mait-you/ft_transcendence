@@ -15,7 +15,7 @@ export interface AdminOrganizerApplication extends OrganizerApplication {
 		id: string;
 		display_name: string;
 		email: string;
-		avatar_url: string | null;
+		avatar_path: string | null;
 		user_role: "USER" | "ORGANIZER" | "ADMIN";
 	};
 }

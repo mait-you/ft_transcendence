@@ -537,7 +537,7 @@ const adminApplicationSelect = {
 			id: true,
 			display_name: true,
 			email: true,
-			avatar_url: true,
+			avatar_path: true,
 			user_role: true,
 		},
 	},

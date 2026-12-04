@@ -192,7 +192,7 @@ export const OrganizerApplications = () => {
 														<Avatar
 															name={application.users.display_name}
 															src={
-																application.users.avatar_url ??
+																application.users.avatar_path ??
 																undefined
 															}
 															size="sm"
@@ -316,7 +316,7 @@ export const OrganizerApplications = () => {
 									<div className="flex min-w-0 items-center gap-2.5">
 										<Avatar
 											name={application.users.display_name}
-											src={application.users.avatar_url ?? undefined}
+											src={application.users.avatar_path ?? undefined}
 											size="sm"
 										/>
 										<div className="flex min-w-0 flex-col">
