@@ -4,9 +4,10 @@ import { LuExternalLink, LuFileText, LuTrash2 } from "react-icons/lu";
 
 import { Alert, Button, Chip } from "@/components/ui";
 import { useLanguage } from "@/hooks";
-import { fetchProtectedPdfBlob } from "@/services/organizerApplicationService";
+import { fetchPrivateFileBlob } from "@/services/fileService";
 import type { OrganizerApplication, OrganizerApplicationStatusType } from "@/types";
 import { getApiErrorMessage } from "@/utils/apiError";
+import { createFilePreview } from "@/utils/filePreview";
 import { formatDate } from "@/utils/formatDate";
 
 type OrganizerApplicationStatusProps = {
@@ -39,10 +40,10 @@ export const OrganizerApplicationStatus = ({
 		setIsOpeningPdf(true);
 		setPdfError(null);
 		try {
-			const blob = await fetchProtectedPdfBlob(application.document_path);
-			const objectUrl = URL.createObjectURL(blob);
-			window.open(objectUrl, "_blank", "noopener,noreferrer");
-			window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
+			const blob = await fetchPrivateFileBlob(application.document_path);
+			const preview = createFilePreview(blob);
+			window.open(preview.url, "_blank", "noopener,noreferrer");
+			window.setTimeout(() => preview.revoke(), 60_000);
 		} catch (err) {
 			setPdfError(getApiErrorMessage(err, t("BecomeOrganizer.openPdfError")));
 		} finally {

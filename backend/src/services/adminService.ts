@@ -34,8 +34,8 @@ const adminUserSelect = {
 	email: true,
 	username: true,
 	display_name: true,
-	avatar_url: true,
-	banner_url: true,
+	avatar_path: true,
+	banner_path: true,
 	bio: true,
 	location: true,
 	user_lang: true,
@@ -148,7 +148,7 @@ export interface AdminEventDetail extends Event {
 	users: {
 		id: string;
 		display_name: string;
-		avatar_url: string | null;
+		avatar_path: string | null;
 		email: string;
 	};
 }
@@ -164,7 +164,7 @@ const adminEventSelect = {
 	id: true,
 	title: true,
 	event_desc: true,
-	cover_image: true,
+	cover_path: true,
 	start_date: true,
 	end_date: true,
 	event_location: true,
@@ -186,7 +186,7 @@ const adminEventSelect = {
 		select: {
 			id: true,
 			display_name: true,
-			avatar_url: true,
+			avatar_path: true,
 			email: true,
 		},
 	},
@@ -361,9 +361,9 @@ async function adminDeleteById(id: string): Promise<{ id: string } | null> {
 	try {
 		const event = await prisma.events.delete({
 			where: { id },
-			select: { id: true, cover_image: true },
+			select: { id: true, cover_path: true },
 		});
-		await removeImage(event.cover_image, "cover");
+		await removeImage(event.cover_path, "cover");
 		return { id: event.id };
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
@@ -496,7 +496,7 @@ async function fetchEvents(): Promise<NonNullable<DashboardData["recentEvents"]>
 			title: true,
 			event_status: true,
 			start_date: true,
-			cover_image: true,
+			cover_path: true,
 			_count: {
 				select: {
 					tickets: true,
@@ -514,7 +514,7 @@ async function fetchEvents(): Promise<NonNullable<DashboardData["recentEvents"]>
 			title: event.title,
 			status: event.event_status,
 			startDate: event.start_date.toISOString(),
-			coverImage: event.cover_image,
+			coverPath: event.cover_path,
 			ticketCount: event._count.tickets,
 		};
 

@@ -78,8 +78,9 @@ async function getEvent(req: Request, res: Response) {
 		}
 		const isPublic = event.event_status === "published";
 		const isOwner = req.user && req.user.id === event.organizer_id;
+		const isAdmin = req.user?.role === "ADMIN";
 
-		if (!isPublic && !isOwner) {
+		if (!isPublic && !isOwner && !isAdmin) {
 			return res.status(404).json({ status: "error", message: "Event not found" });
 		}
 		res.status(200).json({ status: "success", data: event });
@@ -331,6 +332,9 @@ async function uploadCover(req: Request, res: Response) {
 			data: { url: imageUrl },
 		});
 	} catch (err: unknown) {
+		if (err instanceof AppError) {
+			return res.status(err.statusCode).json({ status: "error", message: err.message });
+		}
 		if (err instanceof Error) {
 			console.error(err.message);
 		}

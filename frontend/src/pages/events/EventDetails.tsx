@@ -4,6 +4,7 @@ import axios from "axios";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 
 import { Alert, Avatar, Chip } from "@/components/ui";
+import { EventCoverImage } from "@/components/events/EventCoverImage";
 import { PurchaseForm } from "@/components/events/PurchaseForm";
 import { ROUTES } from "@/constants";
 import { useEventDetails, useLanguage } from "@/hooks";
@@ -149,10 +150,11 @@ export const EventDetails = () => {
 						</Alert>
 					</div>
 				)}
-				{event.cover_image && (
+				{event.cover_path && (
 					<div className="overflow-hidden rounded-lg">
-						<img
-							src={event.cover_image}
+						<EventCoverImage
+							src={event.cover_path}
+							isPublished={event.event_status === "published"}
 							alt={event.title}
 							className="h-64 w-full object-cover sm:h-80 lg:h-96"
 						/>
@@ -218,7 +220,7 @@ export const EventDetails = () => {
 
 						<Avatar
 							name={event.users.display_name}
-							src={event.users.avatar_url ?? undefined}
+							src={event.users.avatar_path ?? undefined}
 							size="xl"
 							variant="secondary"
 						/>

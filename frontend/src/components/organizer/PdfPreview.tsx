@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LuExternalLink, LuEye, LuEyeOff, LuFileText, LuTrash2, LuUpload } from "react-icons/lu";
 
 import { Button } from "@/components/ui";
+import { useFilePreview } from "@/hooks";
 import { formatFileSize } from "@/validations/fileValidation";
 
 type PdfPreviewProps = {
@@ -14,11 +15,7 @@ type PdfPreviewProps = {
 export const PdfPreview = ({ file, onChangeFile, onRemoveFile }: PdfPreviewProps) => {
 	const { t } = useTranslation();
 	const [showPreview, setShowPreview] = useState(true);
-	const previewUrl = useMemo(() => URL.createObjectURL(file), [file]);
-
-	useEffect(() => {
-		return () => URL.revokeObjectURL(previewUrl);
-	}, [previewUrl]);
+	const previewUrl = useFilePreview(file);
 
 	return (
 		<div className="flex flex-col gap-3 rounded-xl border border-default bg-surface p-4">
@@ -54,7 +51,10 @@ export const PdfPreview = ({ file, onChangeFile, onRemoveFile }: PdfPreviewProps
 						type="button"
 						variant="ghost"
 						size="sm"
-						onClick={() => window.open(previewUrl, "_blank", "noopener,noreferrer")}
+						isDisabled={!previewUrl}
+						onClick={() =>
+							previewUrl && window.open(previewUrl, "_blank", "noopener,noreferrer")
+						}
 						aria-label={t("BecomeOrganizer.documentOpenInNewTab")}
 					>
 						<LuExternalLink className="size-3.5" aria-hidden="true" />
@@ -78,7 +78,7 @@ export const PdfPreview = ({ file, onChangeFile, onRemoveFile }: PdfPreviewProps
 				</div>
 			</div>
 
-			{showPreview && (
+			{showPreview && previewUrl && (
 				<iframe
 					src={previewUrl}
 					title={t("BecomeOrganizer.documentPreviewTitle")}

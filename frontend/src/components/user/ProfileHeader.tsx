@@ -4,9 +4,10 @@ import { useTranslation } from "react-i18next";
 import { LuImageUp, LuCheck, LuSquarePen, LuTrash2, LuX } from "react-icons/lu";
 
 import { Avatar, Button, Chip, ProgressBar } from "@/components/ui";
-import { useLanguage } from "@/hooks";
+import { useFilePreview, useLanguage } from "@/hooks";
 import type { ProfileField } from "@/pages/user/Profile";
 import type { MeUser, PublicUser } from "@/types";
+import { createFilePreview, type FilePreview } from "@/utils/filePreview";
 import { MAX_IMAGE_SIZE_MB, validateImageFile } from "@/validations/fileValidation";
 
 type ImageField = Extract<ProfileField, "avatar" | "banner">;
@@ -54,24 +55,19 @@ export const ProfileHeader = ({
 }: ProfileHeaderProps) => {
 	const { t } = useTranslation();
 	const { language } = useLanguage();
-	const [preview, setPreview] = useState<{ field: ImageField; url: string } | null>(null);
+	const [preview, setPreview] = useState<({ field: ImageField } & FilePreview) | null>(null);
 	const isEditable = Boolean(setEditingField);
 
 	if (preview && preview.field !== editingField) {
 		setPreview(null);
 	}
 
-	const previewUrl = preview?.url;
-	const avatarSrc = preview?.field === "avatar" ? preview.url : user.avatar_url;
-	const bannerSrc = preview?.field === "banner" ? preview.url : user.banner_url;
+	const avatarSrc = preview?.field === "avatar" ? preview.url : user.avatar_path;
+	const bannerSrc = useFilePreview(preview?.field === "banner" ? preview.url : user.banner_path);
 
 	useEffect(() => {
-		if (!previewUrl) {
-			return;
-		}
-
-		return () => URL.revokeObjectURL(previewUrl);
-	}, [previewUrl]);
+		return () => preview?.revoke();
+	}, [preview]);
 
 	const handleEdit = (field: ImageField) => {
 		if (!clearError || !setEditingField) {
@@ -120,7 +116,7 @@ export const ProfileHeader = ({
 		}
 
 		clearError();
-		setPreview({ field, url: URL.createObjectURL(file) });
+		setPreview({ field, ...createFilePreview(file) });
 		setEditingField(field);
 	};
 
@@ -188,7 +184,7 @@ export const ProfileHeader = ({
 			return null;
 		}
 		const isAvatar = field === "avatar";
-		const savedUrl = isAvatar ? user.avatar_url : user.banner_url;
+		const savedUrl = isAvatar ? user.avatar_path : user.banner_path;
 		const remove = isAvatar ? removeAvatar : removeBanner;
 		const size = isAvatar ? "sm" : "md";
 		const buttonClassName = isAvatar ? "size-8" : undefined;
