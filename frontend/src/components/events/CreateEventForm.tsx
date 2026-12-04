@@ -19,9 +19,9 @@ import { LuTrash2, LuUpload } from "react-icons/lu";
 
 import { Alert, Button, ProgressBar } from "@/components/ui";
 import { ROUTES } from "@/constants";
+import { useBlobPreview, usePrivateFilePreview } from "@/hooks";
 import { fetchCategories } from "@/services/categoryService";
 import { createEvent, submitEvent, uploadEventCover } from "@/services/eventService";
-import { createFilePreview, type FilePreview } from "@/utils/filePreview";
 import { createEventSchema } from "@/validations/eventValidation";
 import { MAX_IMAGE_SIZE_MB, validateImageFile } from "@/validations/fileValidation";
 import type { Category } from "@/types";
@@ -50,8 +50,10 @@ export const CreateEventForm = () => {
 	const [price, setPrice] = useState<number>(0);
 	const [eventCapacity, setEventCapacity] = useState("");
 	const [coverFile, setCoverFile] = useState<File | null>(null);
-	const [coverPreview, setCoverPreview] = useState<FilePreview | null>(null);
 	const [coverPath, setCoverPath] = useState("");
+	const localCoverPreviewUrl = useBlobPreview(coverFile);
+	const uploadedCoverPreviewUrl = usePrivateFilePreview(coverFile ? null : coverPath || null);
+	const coverPreviewUrl = localCoverPreviewUrl ?? uploadedCoverPreviewUrl;
 	const [coverUploadProgress, setCoverUploadProgress] = useState<number | null>(null);
 	const [imageError, setImageError] = useState(false);
 
@@ -80,10 +82,6 @@ export const CreateEventForm = () => {
 		loadCategories();
 	}, []);
 
-	useEffect(() => {
-		return () => coverPreview?.revoke();
-	}, [coverPreview]);
-
 	const clearError = (field: keyof FieldErrors) => {
 		if (fieldErrors[field]) {
 			setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
@@ -109,7 +107,6 @@ export const CreateEventForm = () => {
 		}
 
 		setCoverFile(file);
-		setCoverPreview(createFilePreview(file));
 		setCoverPath("");
 		setImageError(false);
 		setError(null);
@@ -450,11 +447,11 @@ export const CreateEventForm = () => {
 					className="hidden"
 				/>
 
-				{coverPreview && !imageError ? (
+				{coverPreviewUrl && !imageError ? (
 					<div className="space-y-3">
 						<div className="relative aspect-video w-full max-w-lg overflow-hidden rounded-xl border border-default bg-surface-sunken shadow-xs">
 							<img
-								src={coverPreview.url}
+								src={coverPreviewUrl}
 								alt="Event cover preview"
 								className="h-full w-full object-cover"
 								onError={() => setImageError(true)}
@@ -479,7 +476,6 @@ export const CreateEventForm = () => {
 								isDisabled={submittingAction !== null}
 								onClick={() => {
 									setCoverFile(null);
-									setCoverPreview(null);
 									setCoverPath("");
 									setImageError(false);
 								}}
