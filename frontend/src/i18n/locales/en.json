@@ -257,7 +257,6 @@
 		"emailLabel": "Email Address",
 		"emailPlaceholder": "you@example.com",
 		"failedTitle": "Sign-in Failed",
-		"forgotPassword": "Forgot Password?",
 		"googleFailedTitle": "Google authentication failed",
 		"hidePassword": "Hide password",
 		"invalidCredentials": "Invalid credentials. Please try again.",
