@@ -22,6 +22,7 @@ const eventWithDetailsSelect = {
 	start_date: true,
 	end_date: true,
 	event_location: true,
+	event_capacity: true,
 	remaining_tickets: true,
 	price: true,
 	event_status: true,
