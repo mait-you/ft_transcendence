@@ -1,6 +1,8 @@
 import { lazy, Suspense } from "react";
 import { Spinner } from "@heroui/react";
+import { useTranslation } from "react-i18next";
 import { Route, Routes } from "react-router-dom";
+import logo from "@/assets/logo.svg";
 import { GuestRoute } from "@/components/auth/GuestRoute";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import MainLayout from "@/components/layout/MainLayout";
@@ -21,8 +23,8 @@ const AdminDashboard = lazy(() => import("@/pages/admin/AdminDashboard"));
 const Users = lazy(() => import("@/pages/admin/Users"));
 const AdminEvents = lazy(() => import("@/pages/admin/Events"));
 const SystemStatus = lazy(() => import("@/pages/admin/SystemStatus"));
-const EventDetails = lazy(() => import("@/pages/events/EventDetails"));
 const DesignSystemPreview = lazy(() => import("@/pages/internal-tools/DesignSystemPreview"));
+const EventDetails = lazy(() => import("@/pages/events/EventDetails"));
 const Login = lazy(() => import("@/pages/auth/Login"));
 const Register = lazy(() => import("@/pages/auth/Register"));
 const OAuthCallback = lazy(() => import("@/pages/auth/OAuthCallback"));
@@ -32,11 +34,19 @@ const NotFound = lazy(() => import("@/pages/errors/NotFound"));
 const MyEvents = lazy(() => import("@/pages/organizer/MyEvents"));
 const OrganizerTickets = lazy(() => import("@/pages/organizer/OrganizerTickets"));
 
-const PageLoadingFallback = () => (
-	<div className="flex min-h-screen items-center justify-center">
-		<Spinner size="xl" />
-	</div>
-);
+const PageLoadingFallback = () => {
+	const { t } = useTranslation();
+
+	return (
+		<div className="flex min-h-screen items-center justify-center gap-4">
+			<Spinner size="xl" />
+			<span className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-primary">
+				<img src={logo} alt="" className="size-8" />
+				{t("Navbar.brandName")}
+			</span>
+		</div>
+	);
+};
 
 const App = () => {
 	return (
@@ -113,8 +123,8 @@ const App = () => {
 							<Route path={ROUTES.ADMIN_EVENTS} element={<AdminEvents />} />
 							<Route path={ROUTES.SYSTEM_STATUS} element={<SystemStatus />} />
 						</Route>
-						<Route path={ROUTES.EVENT_DETAILS} element={<EventDetails />} />
 						<Route path={ROUTES.DESIGN_SYSTEM} element={<DesignSystemPreview />} />
+						<Route path={ROUTES.EVENT_DETAILS} element={<EventDetails />} />
 						<Route
 							path={ROUTES.LOGIN}
 							element={

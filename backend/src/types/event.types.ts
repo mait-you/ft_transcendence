@@ -36,6 +36,7 @@ export interface EventWithDetails {
 	start_date: Date;
 	end_date: Date;
 	event_location: string | null;
+	event_capacity: number | null;
 	remaining_tickets: number | null;
 	price: string;
 	event_status?: EventStatus;
