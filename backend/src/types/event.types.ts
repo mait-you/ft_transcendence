@@ -15,7 +15,6 @@ export interface Event {
 	event_capacity: number | null;
 	remaining_tickets: number | null;
 	price: string;
-	is_published: boolean;
 	event_status: EventStatus;
 	rejection_reason: string | null;
 	organizer_id: string;
@@ -40,7 +39,6 @@ export interface EventWithDetails {
 	event_capacity: number | null;
 	remaining_tickets: number | null;
 	price: string;
-	is_published: boolean;
 	event_status?: EventStatus;
 	organizer_id?: string;
 	category_id?: string | null;
@@ -62,7 +60,6 @@ export interface CreateEventParams {
 	eventLocation: string;
 	eventCapacity?: number | null;
 	price?: number;
-	isPublished?: boolean;
 	categoryId?: string | null;
 	organizerId: string;
 }

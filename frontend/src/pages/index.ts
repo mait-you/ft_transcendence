@@ -8,6 +8,8 @@ export * from "./user/BecomeOrganizer";
 export * from "./organizer/Dashboard";
 export * from "./events/EventDetails";
 export * from "./admin/AdminDashboard";
+export * from "./admin/Users";
+export * from "./admin/Events";
 export * from "./admin/SystemStatus";
 export * from "./internal-tools/DesignSystemPreview";
 export * from "./errors/NotFound";

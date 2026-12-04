@@ -17,7 +17,7 @@ import { z } from "zod";
 
 export type PurchasableEvent = Pick<
 	Event,
-	"id" | "title" | "price" | "start_date" | "event_status" | "is_published" | "remaining_tickets"
+	"id" | "title" | "price" | "start_date" | "event_status" | "remaining_tickets"
 >;
 
 type FieldErrors = Partial<Record<"firstName" | "lastName" | "email" | "phoneNumber", string>>;

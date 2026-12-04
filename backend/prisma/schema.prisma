@@ -26,7 +26,6 @@ model events {
   event_capacity    Int?
   remaining_tickets Int?
   price             Decimal           @default(0.00) @db.Decimal(10, 2)
-  is_published      Boolean           @default(false)
   event_status      event_status_enum @default(draft)
   rejection_reason  String?
   organizer_id      String            @db.Uuid

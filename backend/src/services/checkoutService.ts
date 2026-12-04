@@ -117,7 +117,7 @@ async function createCheckoutSession(
 	if (!event) {
 		throw new AppError(404, "Event not found");
 	}
-	if (!event.is_published || event.event_status !== "published") {
+	if (event.event_status !== "published") {
 		throw new AppError(400, "Event is not available for booking");
 	}
 	if (event.start_date <= new Date()) {
