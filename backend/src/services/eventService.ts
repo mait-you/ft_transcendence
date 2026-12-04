@@ -209,6 +209,12 @@ async function removeCoverIfUnused(coverUrl: string | null | undefined): Promise
 	}
 }
 
+async function cleanupUnusedCover(coverPath: unknown): Promise<void> {
+	if (typeof coverPath === "string" && coverPath.length > 0) {
+		await removeCoverIfUnused(coverPath);
+	}
+}
+
 async function createEventRecord({
 	title,
 	eventDesc = null,
@@ -438,4 +444,5 @@ export {
 	unpublishEventRecord,
 	autoCompleteEvent,
 	removeCoverIfUnused,
+	cleanupUnusedCover,
 };
