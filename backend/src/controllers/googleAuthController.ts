@@ -53,7 +53,11 @@ function googleOAuth(req: Request, res: Response): void {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		res.status(500).json({ status: "error", message: "Internal server error" });
+		res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: "Internal server error",
+		});
 	}
 }
 
