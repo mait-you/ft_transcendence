@@ -2,7 +2,42 @@
 	"AdminDashboard": {
 		"badge": "لوحة تحكم المشرف",
 		"description": "أدر المستخدمين والفعاليات ونشاط المنصة من مكان واحد.",
-		"title": "إدارة منصتك"
+		"title": "إدارة منصتك",
+		"overview": "نظرة عامة على المنصة",
+		"totalUsers": "إجمالي المستخدمين",
+		"totalEvents": "إجمالي الفعاليات",
+		"pendingReview": "بانتظار المراجعة",
+		"validTickets": "التذاكر (النشطة والمستخدمة)",
+		"reviewPending": "مراجعة الفعاليات المعلقة",
+		"activityTitle": "نشاط المنصة",
+		"activityDescription": "عدد التذاكر المنشأة يوميًا بجميع حالاتها. التواريخ بالتوقيت العالمي المنسق (UTC).",
+		"activityRange": "فترة النشاط",
+		"range7d": "7 أيام",
+		"range30d": "30 يومًا",
+		"range90d": "90 يومًا",
+		"activityAxis": "التذاكر المنشأة يوميًا",
+		"activityHint": "يعرض كل عمود عدد التذاكر المنشأة في اليوم. مرّر أفقيًا لرؤية المزيد من التواريخ.",
+		"noActivity": "لم تُنشأ أي تذاكر خلال هذه الفترة.",
+		"activityUnavailable": "بيانات النشاط غير متاحة لهذه الفترة.",
+		"recentEvents": "أحدث الفعاليات",
+		"recentEventsDescription": "آخر الفعاليات المنشأة على المنصة.",
+		"eventTickets": "التذاكر: {{value}}",
+		"viewAll": "عرض الكل",
+		"noRecentEvents": "لم تُنشأ أي فعاليات بعد.",
+		"eventsUnavailable": "أحدث الفعاليات غير متاحة.",
+		"quickActions": "إجراءات سريعة",
+		"manageEvents": "إدارة الفعاليات",
+		"manageUsers": "إدارة المستخدمين",
+		"viewSystemStatus": "عرض حالة النظام",
+		"servicesHealthy": "الخدمات الثلاث تعمل بشكل طبيعي.",
+		"servicesDown": "واحدة أو أكثر من هذه الخدمات غير متاحة.",
+		"servicesUnknown": "بيانات حالة الخدمات غير مكتملة أو غير متاحة.",
+		"healthError": "تعذّر التحقق من حالة الخدمات",
+		"healthRetry": "حدّث الحالة للمحاولة مجددًا.",
+		"loading": "جارٍ تحميل لوحة التحكم…",
+		"loadError": "تعذّر تحميل لوحة التحكم",
+		"loadErrorDescription": "تعذّر جلب الإحصاءات. يُرجى المحاولة مجددًا.",
+		"retry": "إعادة المحاولة"
 	},
 	"Alert": {
 		"dismissAlert": "إغلاق التنبيه"
@@ -46,6 +81,34 @@
 		"successTitle": "تم إرسال الطلب!",
 		"title": "كن منظم فعاليات"
 	},
+	"CheckIn": {
+		"alreadyUsed": "تم استخدام هذه التذكرة أو إلغاؤها بالفعل.",
+		"codeLabel": "رمز التذكرة",
+		"codePlaceholder": "tck_...",
+		"cameraUnavailable": "الكاميرا غير متاحة. يُرجى المحاولة مرة أخرى.",
+		"closeScanner": "إغلاق",
+		"description": "أدخل رمز تذكرة أحد الحاضرين لتمييزها كمستخدمة.",
+		"error": "تعذّر التحقق من هذه التذكرة. يُرجى المحاولة مرة أخرى.",
+		"errorTitle": "فشل التحقق",
+		"forbidden": "ليس لديك إذن للتحقق من التذاكر.",
+		"invalidCode": "لا يبدو هذا رمز تذكرة صالحًا.",
+		"noCamera": "لم يتم العثور على كاميرا على هذا الجهاز.",
+		"notFound": "لا توجد تذكرة تطابق هذا الرمز في فعالياتك.",
+		"notOpen": "يتاح تسجيل الحضور في يوم الفعالية.",
+		"pageSubtitle": "تحقّق من رموز الحاضرين عند المدخل.",
+		"pageTitle": "التحقق من التذاكر",
+		"permissionDenied": "تم رفض إذن الكاميرا. اسمح بالوصول إلى الكاميرا ثم أعد المحاولة.",
+		"retry": "إعادة المحاولة",
+		"scanQr": "مسح QR",
+		"scannerHint": "وجّه الكاميرا نحو رمز QR الخاص بالحاضر.",
+		"scannerTitle": "مسح رمز QR للتذكرة",
+		"submit": "تحقق",
+		"submitting": "جارٍ التحقق...",
+		"successMessage": "{{name}} — {{email}}",
+		"successEvent": "{{event}}",
+		"successTitle": "تم التحقق من التذكرة",
+		"title": "التحقق من تذكرة"
+	},
 	"EventCard": {
 		"free": "مجاني",
 		"locationNotProvided": "الموقع غير محدد",
@@ -54,20 +117,14 @@
 	},
 	"EventDetails": {
 		"about": "عن الفعالية",
-		"arrivalNotice": "يُرجى الحضور قبل 15 دقيقة من بدء الفعالية لتسجيل الدخول والجلوس.",
 		"capacity": "السعة",
 		"close": "إغلاق",
-		"contactOrganizer": "التواصل مع المنظم",
 		"ends": "ينتهي",
-		"errorTitle": "تعذّر عرض الفعالية",
 		"free": "مجاني",
-		"loading": "جاري تحميل الفعالية...",
 		"location": "الموقع",
 		"locationNotProvided": "الموقع غير محدد",
 		"noDescription": "لا يوجد وصف متاح.",
-		"notFound": "الفعالية غير موجودة.",
 		"organizer": "المنظم",
-		"price": "السعر",
 		"remainingTickets": "التذاكر المتبقية",
 		"soldOut": "نفدت التذاكر",
 		"starts": "يبدأ",
@@ -174,6 +231,7 @@
 		"loading": "جاري التحميل..."
 	},
 	"Home": {
+		"loadingEvent": "جارٍ تحميل الفعالية...",
 		"badge": "الرئيسية",
 		"description": "ابحث عما تحتاجه، أو ابدأ في استكشاف المنصة.",
 		"eventsEmpty": "لا توجد فعاليات متاحة.",
@@ -278,11 +336,32 @@
 		"tabSuspended": "معلقة"
 	},
 	"MyTickets": {
+		"loadingEvent": "جارٍ تحميل الفعالية...",
+		"actions": "إجراءات التذكرة",
 		"badge": "تذاكري",
+		"cancelDialogCancelling": "جارٍ الإلغاء...",
+		"cancelDialogConfirm": "إلغاء التذكرة",
+		"cancelDialogKeep": "الاحتفاظ بالتذكرة",
+		"cancelDialogMessage": "هل تريد إلغاء تذكرتك لفعالية \"{{title}}\"؟ لا يمكن التراجع عن هذا الإجراء.",
+		"cancelDialogNonRefundable": "المدفوعات غير قابلة للاسترداد. إلغاء التذكرة قبل الحدث يحرر المقعد، لكن المبلغ لا يُعاد.",
+		"cancelDialogTitle": "إلغاء هذه التذكرة؟",
+		"cancelErrorGeneric": "تعذّر إلغاء هذه التذكرة. يُرجى المحاولة مرة أخرى.",
+		"cancelErrorNotAllowed": "لم يعد بالإمكان إلغاء هذه التذكرة.",
+		"cancelErrorUnavailable": "تم استخدام هذه التذكرة أو إلغاؤها بالفعل.",
+		"cancelTicket": "إلغاء التذكرة",
+		"close": "إغلاق",
 		"description": "اعرض فعالياتك القادمة وأدر جميع التذاكر التي اشتريتها.",
-		"emptyDescription": "لم تحجز أي تذاكر بعد. استكشف الفعاليات القادمة في الصفحة الرئيسية للعثور على الجلسات التي تهمك.",
-		"emptyTitle": "لا توجد تذاكر محجوزة بعد",
-		"title": "تذاكرك، كلها في مكان واحد"
+		"empty": "لا توجد تذاكر محجوزة بعد — استكشف الفعاليات القادمة للعثور على فعاليتك القادمة.",
+		"error": "تعذر تحميل تذاكرك. يُرجى المحاولة مرة أخرى.",
+		"locationNotProvided": "لم يتم تحديد الموقع",
+		"qrHint": "اعرض هذا الرمز عند المدخل.",
+		"qrTitle": "رمز QR لتذكرتك",
+		"showQr": "إظهار رمز QR",
+		"statusActive": "نشطة",
+		"statusCancelled": "ملغاة",
+		"statusUsed": "مستخدمة",
+		"title": "تذاكرك، كلها في مكان واحد",
+		"viewEvent": "عرض تفاصيل الفعالية"
 	},
 	"Navbar": {
 		"adminDashboard": "لوحة تحكم المشرف",
@@ -294,11 +373,6 @@
 		"preferences": "التفضيلات",
 		"search": "بحث",
 		"signup": "إنشاء حساب"
-	},
-	"OrganizerTickets": {
-		"badge": "مساحة المنظم",
-		"title": "تذاكر الفعاليات وتسجيل الدخول",
-		"description": "أدر التذاكر المباعة لفعالياتك، وتابع تسجيل دخول الحضور، وامسح رموز QR."
 	},
 	"NotFound": {
 		"badge": "خطأ 404",
@@ -402,12 +476,12 @@
 	"Sidebar": {
 		"adminMenu": "قائمة الإدارة",
 		"backToEventra": "العودة إلى إيفنترا",
+		"checkIn": "التحقق من التذاكر",
 		"collapse": "طي الشريط الجانبي",
 		"createEvent": "إنشاء فعالية",
 		"expand": "توسيع الشريط الجانبي",
 		"guest": "ضيف",
 		"myEvents": "فعالياتي",
-		"myTickets": "تذاكر الفعاليات",
 		"organizerMenu": "قائمة المنظم",
 		"overview": "نظرة عامة",
 		"systemStatus": "حالة النظام",
@@ -444,12 +518,14 @@
 			"joined": "انضم في {{month}} {{year}}",
 			"currentAccount": "الحساب الحالي · محمي من التعطيل الذاتي",
 			"emptyMessage": "لم يتم العثور على مستخدمين يطابقون معايير البحث.",
-			"errorLoadFailed": "فشل تحميل المستخدمين."
+			"errorLoadFailed": "فشل تحميل المستخدمين.",
+			"errorDeleteFailed": "فشل حذف المستخدم."
 		},
 		"actions": {
 			"view": "عرض",
 			"deactivate": "تعطيل / حظر",
 			"activate": "تفعيل",
+			"delete": "حذف",
 			"protected": "محمي",
 			"changeRole": "تغيير الدور",
 			"cannotChangeSelfRole": "لا يمكنك تغيير دور حسابك الحالي"
@@ -479,6 +555,9 @@
 			"roleAdminDesc": "مشرف المنصة. وصول إداري كامل للمنصة والتحكم في الإشراف والإعدادات.",
 			"saveRole": "حفظ الدور",
 			"savingRole": "جاري الحفظ...",
+			"deleteTitle": "حذف حساب المستخدم",
+			"deleteMessage": "هل أنت متأكد من رغبتك في حذف حساب \"{{name}}\" ({{email}}) نهائياً؟ سيتم حذف جميع فعالياته وتذاكره وبياناته. لا يمكن التراجع عن هذا الإجراء.",
+			"deletingUser": "جاري الحذف...",
 			"cancel": "إلغاء",
 			"close": "إغلاق"
 		}
@@ -559,8 +638,7 @@
 		"services": {
 			"backend": "الواجهة الخلفية (API)",
 			"frontend": "الواجهة الأمامية",
-			"postgresql": "PostgreSQL",
-			"redis": "Redis"
+			"postgresql": "PostgreSQL"
 		},
 		"statusUnavailable": "حالة النظام غير متاحة",
 		"title": "حالة النظام",

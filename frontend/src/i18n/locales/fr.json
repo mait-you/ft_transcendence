@@ -2,7 +2,42 @@
 	"AdminDashboard": {
 		"badge": "Tableau de bord admin",
 		"description": "Gérez les utilisateurs, les événements et l'activité de la plateforme au même endroit.",
-		"title": "Gérez votre plateforme"
+		"title": "Gérez votre plateforme",
+		"overview": "Vue d’ensemble de la plateforme",
+		"totalUsers": "Utilisateurs au total",
+		"totalEvents": "Événements au total",
+		"pendingReview": "En attente de validation",
+		"validTickets": "Billets (actifs + utilisés)",
+		"reviewPending": "Examiner les événements en attente",
+		"activityTitle": "Activité de la plateforme",
+		"activityDescription": "Créations quotidiennes de billets, tous statuts confondus. Dates en UTC.",
+		"activityRange": "Période d’activité",
+		"range7d": "7 jours",
+		"range30d": "30 jours",
+		"range90d": "90 jours",
+		"activityAxis": "Billets créés par jour",
+		"activityHint": "Chaque barre indique le nombre de billets créés dans la journée. Faites défiler horizontalement pour voir les autres dates.",
+		"noActivity": "Aucun billet n’a été créé pendant cette période.",
+		"activityUnavailable": "Les données d’activité sont indisponibles pour cette période.",
+		"recentEvents": "Événements récents",
+		"recentEventsDescription": "Les derniers événements créés sur la plateforme.",
+		"eventTickets": "Billets : {{value}}",
+		"viewAll": "Tout voir",
+		"noRecentEvents": "Aucun événement n’a encore été créé.",
+		"eventsUnavailable": "Les événements récents sont indisponibles.",
+		"quickActions": "Actions rapides",
+		"manageEvents": "Gérer les événements",
+		"manageUsers": "Gérer les utilisateurs",
+		"viewSystemStatus": "Voir l’état du système",
+		"servicesHealthy": "Les trois services sont opérationnels.",
+		"servicesDown": "Un ou plusieurs de ces services sont indisponibles.",
+		"servicesUnknown": "Les données de santé sont incomplètes ou indisponibles.",
+		"healthError": "Impossible de vérifier l’état des services",
+		"healthRetry": "Actualisez pour réessayer.",
+		"loading": "Chargement du tableau de bord…",
+		"loadError": "Impossible de charger le tableau de bord",
+		"loadErrorDescription": "Les statistiques n’ont pas pu être récupérées. Veuillez réessayer.",
+		"retry": "Réessayer"
 	},
 	"Alert": {
 		"dismissAlert": "Fermer l'alerte"
@@ -46,6 +81,34 @@
 		"successTitle": "Candidature envoyée !",
 		"title": "Devenir organisateur"
 	},
+	"CheckIn": {
+		"alreadyUsed": "Ce billet a déjà été utilisé ou annulé.",
+		"codeLabel": "Code du billet",
+		"codePlaceholder": "tck_...",
+		"cameraUnavailable": "La caméra est indisponible. Veuillez réessayer.",
+		"closeScanner": "Fermer",
+		"description": "Saisissez le code du billet d'un participant pour le marquer comme utilisé.",
+		"error": "Impossible de valider ce billet. Veuillez réessayer.",
+		"errorTitle": "Échec de la validation",
+		"forbidden": "Vous n'avez pas l'autorisation de valider des billets.",
+		"invalidCode": "Ceci ne ressemble pas à un code de billet.",
+		"noCamera": "Aucune caméra n'a été détectée sur cet appareil.",
+		"notFound": "Aucun billet ne correspond à ce code pour vos événements.",
+		"notOpen": "L’enregistrement ouvre le jour de l’événement.",
+		"pageSubtitle": "Contrôlez les codes des participants à l'entrée.",
+		"pageTitle": "Valider les billets",
+		"permissionDenied": "L'accès à la caméra a été refusé. Autorisez l'accès puis réessayez.",
+		"retry": "Réessayer",
+		"scanQr": "Scanner le QR",
+		"scannerHint": "Pointez la caméra vers le QR code du participant.",
+		"scannerTitle": "Scanner le QR du billet",
+		"submit": "Valider",
+		"submitting": "Validation...",
+		"successMessage": "{{name}} — {{email}}",
+		"successEvent": "{{event}}",
+		"successTitle": "Billet validé",
+		"title": "Valider un billet"
+	},
 	"EventCard": {
 		"free": "Gratuit",
 		"locationNotProvided": "Lieu non renseigné",
@@ -54,20 +117,14 @@
 	},
 	"EventDetails": {
 		"about": "À propos de l'événement",
-		"arrivalNotice": "Veuillez arriver 15 minutes avant le début de l'événement pour l'enregistrement et le placement.",
 		"capacity": "Capacité",
 		"close": "Fermer",
-		"contactOrganizer": "Contacter l'organisateur",
 		"ends": "Fin",
-		"errorTitle": "Impossible d'afficher l'événement",
 		"free": "Gratuit",
-		"loading": "Chargement de l'événement...",
 		"location": "Lieu",
 		"locationNotProvided": "Lieu non renseigné",
 		"noDescription": "Aucune description fournie.",
-		"notFound": "Événement introuvable.",
 		"organizer": "Organisateur",
-		"price": "Prix",
 		"remainingTickets": "Billets restants",
 		"soldOut": "Complet",
 		"starts": "Début",
@@ -171,6 +228,7 @@
 		"loading": "Chargement..."
 	},
 	"Home": {
+		"loadingEvent": "Chargement de l’événement...",
 		"badge": "Accueil",
 		"description": "Recherchez ce dont vous avez besoin ou commencez à explorer la plateforme.",
 		"eventsEmpty": "Aucun événement disponible.",
@@ -271,11 +329,32 @@
 		"tabSuspended": "Suspendu"
 	},
 	"MyTickets": {
+		"loadingEvent": "Chargement de l’événement...",
+		"actions": "Actions du billet",
 		"badge": "Mes billets",
+		"cancelDialogCancelling": "Annulation...",
+		"cancelDialogConfirm": "Annuler le billet",
+		"cancelDialogKeep": "Conserver le billet",
+		"cancelDialogMessage": "Annuler votre billet pour \"{{title}}\" ? Cette action est irréversible.",
+		"cancelDialogNonRefundable": "Les paiements ne sont pas remboursables. Annuler un billet avant l’événement libère la place, mais le montant n’est pas restitué.",
+		"cancelDialogTitle": "Annuler ce billet ?",
+		"cancelErrorGeneric": "Impossible d'annuler ce billet. Veuillez réessayer.",
+		"cancelErrorNotAllowed": "Ce billet ne peut plus être annulé.",
+		"cancelErrorUnavailable": "Ce billet a déjà été utilisé ou annulé.",
+		"cancelTicket": "Annuler le billet",
+		"close": "Fermer",
 		"description": "Consultez vos événements à venir et gérez tous les billets que vous avez achetés.",
-		"emptyDescription": "Vous n'avez encore réservé aucun billet. Explorez les événements à venir sur la page d'accueil pour trouver les sessions qui vous intéressent.",
-		"emptyTitle": "Aucun billet réservé pour le moment",
-		"title": "Vos billets, réunis au même endroit"
+		"empty": "Aucun billet réservé pour le moment — explorez les événements à venir pour trouver le prochain.",
+		"error": "Impossible de charger vos billets. Veuillez réessayer.",
+		"locationNotProvided": "Lieu non renseigné",
+		"qrHint": "Présentez ce code à l'entrée.",
+		"qrTitle": "QR code de votre billet",
+		"showQr": "Afficher le QR code",
+		"statusActive": "Actif",
+		"statusCancelled": "Annulé",
+		"statusUsed": "Utilisé",
+		"title": "Vos billets, réunis au même endroit",
+		"viewEvent": "Voir les détails de l'événement"
 	},
 	"Navbar": {
 		"adminDashboard": "Tableau de bord administrateur",
@@ -287,11 +366,6 @@
 		"preferences": "Préférences",
 		"search": "Rechercher",
 		"signup": "S'inscrire"
-	},
-	"OrganizerTickets": {
-		"badge": "Espace organisateur",
-		"title": "Billets & Contrôle d'accès",
-		"description": "Gérez les billets vendus pour vos événements, suivez les entrées des participants et scannez les QR codes."
 	},
 	"NotFound": {
 		"badge": "Erreur 404",
@@ -395,12 +469,12 @@
 	"Sidebar": {
 		"adminMenu": "Menu administrateur",
 		"backToEventra": "Retour à Eventra",
+		"checkIn": "Validation des billets",
 		"collapse": "Réduire la barre",
 		"createEvent": "Créer un événement",
 		"expand": "Agrandir la barre",
 		"guest": "Invité",
 		"myEvents": "Mes événements",
-		"myTickets": "Billets des événements",
 		"organizerMenu": "Menu organisateur",
 		"overview": "Aperçu",
 		"systemStatus": "État du système",
@@ -437,12 +511,14 @@
 			"joined": "Inscrit en {{month}} {{year}}",
 			"currentAccount": "Compte actuel · Auto-désactivation protégée",
 			"emptyMessage": "Aucun utilisateur trouvé correspondant à vos critères.",
-			"errorLoadFailed": "Échec du chargement des utilisateurs."
+			"errorLoadFailed": "Échec du chargement des utilisateurs.",
+			"errorDeleteFailed": "Échec de la suppression de l'utilisateur."
 		},
 		"actions": {
 			"view": "Voir",
 			"deactivate": "Désactiver / Bannir",
 			"activate": "Activer",
+			"delete": "Supprimer",
 			"protected": "Protégé",
 			"changeRole": "Changer de rôle",
 			"cannotChangeSelfRole": "Impossible de modifier votre propre rôle"
@@ -472,6 +548,9 @@
 			"roleAdminDesc": "Administrateur de la plateforme. Accès administratif complet à la modération.",
 			"saveRole": "Enregistrer le rôle",
 			"savingRole": "Enregistrement...",
+			"deleteTitle": "Supprimer le compte utilisateur",
+			"deleteMessage": "Êtes-vous sûr de vouloir supprimer définitivement \"{{name}}\" ({{email}}) ? Tous ses événements, billets et données seront supprimés. Cette action est irréversible.",
+			"deletingUser": "Suppression...",
 			"cancel": "Annuler",
 			"close": "Fermer"
 		}
@@ -552,8 +631,7 @@
 		"services": {
 			"backend": "API Backend",
 			"frontend": "Frontend",
-			"postgresql": "PostgreSQL",
-			"redis": "Redis"
+			"postgresql": "PostgreSQL"
 		},
 		"statusUnavailable": "État indisponible",
 		"title": "État du système",

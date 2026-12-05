@@ -18,6 +18,7 @@ export interface UserCardProps {
 	onViewUser?: (user: AdminUserView) => void;
 	onChangeRole?: (user: AdminUserView) => void;
 	onToggleStatus?: (user: AdminUserView) => void;
+	onDeleteUser?: (user: AdminUserView) => void;
 }
 
 export const UserCard = ({
@@ -26,6 +27,7 @@ export const UserCard = ({
 	onViewUser,
 	onChangeRole,
 	onToggleStatus,
+	onDeleteUser,
 }: UserCardProps) => {
 	const { t } = useTranslation();
 	const { language } = useLanguage();
@@ -105,6 +107,7 @@ export const UserCard = ({
 					onViewUser={onViewUser}
 					onChangeRole={onChangeRole}
 					onToggleStatus={onToggleStatus}
+					onDeleteUser={onDeleteUser}
 				/>
 			</Card.Footer>
 		</Card>
