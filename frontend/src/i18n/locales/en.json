@@ -527,12 +527,14 @@
 			"joined": "Joined {{month}} {{year}}",
 			"currentAccount": "Current account · Self-deactivation protected",
 			"emptyMessage": "No users found matching your criteria.",
-			"errorLoadFailed": "Failed to load users."
+			"errorLoadFailed": "Failed to load users.",
+			"errorDeleteFailed": "Failed to delete user."
 		},
 		"actions": {
 			"view": "View",
 			"deactivate": "Deactivate / Ban",
 			"activate": "Activate",
+			"delete": "Delete",
 			"protected": "Protected",
 			"changeRole": "Change Role",
 			"cannotChangeSelfRole": "Cannot change your own role"
@@ -562,6 +564,9 @@
 			"roleAdminDesc": "Platform administrator. Full administrative access to moderation and settings.",
 			"saveRole": "Save Role",
 			"savingRole": "Saving...",
+			"deleteTitle": "Delete User Account",
+			"deleteMessage": "Are you sure you want to permanently delete \"{{name}}\" ({{email}})? All of their events, tickets, and data will be removed. This action cannot be undone.",
+			"deletingUser": "Deleting...",
 			"cancel": "Cancel",
 			"close": "Close"
 		}
