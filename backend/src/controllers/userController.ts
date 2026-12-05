@@ -180,6 +180,7 @@ async function postApplication(req: Request, res: Response): Promise<void | Resp
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
+				code: "VALIDATION_ERROR",
 				message: parsed.error.issues.map((issue) => issue.message),
 			});
 		}
@@ -198,7 +199,11 @@ async function deleteApplication(req: Request, res: Response): Promise<void | Re
 	try {
 		const parsed = uuidSchema.safeParse(req.params.id);
 		if (!parsed.success) {
-			return res.status(400).json({ status: "error", message: "Invalid application id" });
+			return res.status(400).json({
+				status: "error",
+				code: "INVALID_APPLICATION_ID",
+				message: "Invalid application id",
+			});
 		}
 		const deleted = await withdrawOrganizerApplication(req.user!.id, parsed.data);
 		res.status(200).json({
