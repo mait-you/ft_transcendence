@@ -44,4 +44,15 @@ export const NotificationPayloadSchema = z.discriminatedUnion("action", [
 	z.object({
 		action: z.literal("event_reminder"),
 	}),
+	z.object({ action: z.literal("event_suspended"), eventTitle: z.string() }),
+	z.object({ action: z.literal("event_restored"), eventTitle: z.string() }),
+	z.object({ action: z.literal("event_deleted"), eventTitle: z.string() }),
+	z.object({ action: z.literal("event_unpublished"), eventTitle: z.string() }),
+	z.object({ action: z.literal("event_completed"), eventTitle: z.string() }),
+	z.object({
+		action: z.literal("event_updated"),
+		eventTitle: z.string(),
+		fields: z.array(z.string()).optional(),
+	}),
+	z.object({ action: z.literal("role_changed"), role: z.string() }),
 ]);

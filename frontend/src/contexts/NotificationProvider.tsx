@@ -36,6 +36,8 @@ import {
 } from "@/utils/notificationCache";
 import { NotificationPayloadSchema } from "@/validations/notificationValidation";
 
+const SILENT_ACTIONS = new Set(["event_updated", "event_unpublished", "event_completed"]);
+
 import { NotificationContext } from "./NotificationContext";
 
 const subscribeToSocketStore = (onChange: () => void) => subscribeToSocketState(() => onChange());
@@ -118,7 +120,9 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 					refresh();
 					return;
 				}
-				toastRef.current(notification);
+				if (!SILENT_ACTIONS.has(parsedPayload.data.action)) {
+					toastRef.current(notification);
+				}
 				if (snapshotCaches().length === 0) {
 					refresh();
 					return;

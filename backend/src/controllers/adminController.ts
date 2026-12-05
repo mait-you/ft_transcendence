@@ -278,7 +278,7 @@ async function adminSuspendEvent(req: Request, res: Response) {
 				data: event,
 			});
 		}
-		const updated_event = await adminSuspendEventById(parsedId.data);
+		const updated_event = await adminSuspendEventById(parsedId.data, req.user!.id);
 		if (!updated_event) {
 			return res.status(409).json({
 				status: "error",
@@ -311,7 +311,7 @@ async function adminRestoreEvent(req: Request, res: Response) {
 				data: event,
 			});
 		}
-		const updated_event = await adminRestoreEventById(parsedId.data);
+		const updated_event = await adminRestoreEventById(parsedId.data, req.user!.id);
 		if (!updated_event) {
 			return res.status(409).json({
 				status: "error",
@@ -333,7 +333,7 @@ async function adminDeleteEvent(req: Request, res: Response) {
 		if (!parsedId.success) {
 			return res.status(400).json({ status: "error", message: "Invalid event id" });
 		}
-		const event = await adminDeleteById(parsedId.data);
+		const event = await adminDeleteById(parsedId.data, req.user!.id);
 		if (!event) {
 			return res.status(404).json({ status: "error", message: "event not found" });
 		}

@@ -9,7 +9,7 @@ import type {
 	DashboardData,
 	ranges,
 } from "../types/adminDashboard.types.js";
-import { createNotification } from "./notificationsService.js";
+import { createNotification, notifyEventChange } from "./notificationsService.js";
 import { emitNotification } from "../config/socket.js";
 import { removeImage } from "../utils/image.js";
 import { toNotificationDTO } from "../utils/notificationUtils.js";
@@ -103,6 +103,13 @@ async function adminFetchUserById(id: string): Promise<AdminUserDetail | null> {
 
 async function updateUserRole(id: string, role: UserRole): Promise<AdminUserView | null> {
 	try {
+		const current = await prisma.users.findUnique({
+			where: { id },
+			select: { user_role: true },
+		});
+		if (!current) {
+			return null;
+		}
 		const user = await prisma.users.update({
 			where: { id },
 			data: {
@@ -110,6 +117,9 @@ async function updateUserRole(id: string, role: UserRole): Promise<AdminUserView
 			},
 			select: adminUserSelect,
 		});
+		if (current.user_role !== role) {
+			await notifyEventChange([user.id], { action: "role_changed", role }, null);
+		}
 		return user;
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
@@ -314,8 +324,23 @@ async function adminRejectEventById(id: string, reason: string): Promise<AdminEv
 	}
 }
 
-async function adminSuspendEventById(id: string): Promise<AdminEventDetail | null> {
+async function adminSuspendEventById(
+	id: string,
+	actorId?: string,
+): Promise<AdminEventDetail | null> {
 	try {
+		const current = await prisma.events.findUnique({
+			where: { id },
+			select: { title: true, organizer_id: true },
+		});
+		if (!current) {
+			return null;
+		}
+		const holders = await prisma.tickets.findMany({
+			where: { event_id: id, status: { in: ["active", "used"] } },
+			distinct: ["user_id"],
+			select: { user_id: true },
+		});
 		const event = await prisma.events.update({
 			where: {
 				id,
@@ -326,6 +351,13 @@ async function adminSuspendEventById(id: string): Promise<AdminEventDetail | nul
 			},
 			select: adminEventSelect,
 		});
+		await notifyEventChange(
+			[current.organizer_id, ...holders.map(({ user_id }) => user_id)].filter(
+				(userId) => userId !== actorId,
+			),
+			{ action: "event_suspended", eventTitle: current.title },
+			id,
+		);
 		return { ...event, price: event.price.toString() };
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
@@ -335,8 +367,23 @@ async function adminSuspendEventById(id: string): Promise<AdminEventDetail | nul
 	}
 }
 
-async function adminRestoreEventById(id: string): Promise<AdminEventDetail | null> {
+async function adminRestoreEventById(
+	id: string,
+	actorId?: string,
+): Promise<AdminEventDetail | null> {
 	try {
+		const current = await prisma.events.findUnique({
+			where: { id },
+			select: { title: true, organizer_id: true },
+		});
+		if (!current) {
+			return null;
+		}
+		const holders = await prisma.tickets.findMany({
+			where: { event_id: id, status: { in: ["active", "used"] } },
+			distinct: ["user_id"],
+			select: { user_id: true },
+		});
 		const event = await prisma.events.update({
 			where: {
 				id,
@@ -348,6 +395,13 @@ async function adminRestoreEventById(id: string): Promise<AdminEventDetail | nul
 			},
 			select: adminEventSelect,
 		});
+		await notifyEventChange(
+			[current.organizer_id, ...holders.map(({ user_id }) => user_id)].filter(
+				(userId) => userId !== actorId,
+			),
+			{ action: "event_restored", eventTitle: current.title },
+			id,
+		);
 		return { ...event, price: event.price.toString() };
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
@@ -357,12 +411,31 @@ async function adminRestoreEventById(id: string): Promise<AdminEventDetail | nul
 	}
 }
 
-async function adminDeleteById(id: string): Promise<{ id: string } | null> {
+async function adminDeleteById(id: string, actorId?: string): Promise<{ id: string } | null> {
 	try {
+		const current = await prisma.events.findUnique({
+			where: { id },
+			select: { title: true, organizer_id: true },
+		});
+		if (!current) {
+			return null;
+		}
+		const holders = await prisma.tickets.findMany({
+			where: { event_id: id, status: { in: ["active", "used"] } },
+			distinct: ["user_id"],
+			select: { user_id: true },
+		});
 		const event = await prisma.events.delete({
 			where: { id },
 			select: { id: true, cover_image: true },
 		});
+		await notifyEventChange(
+			[current.organizer_id, ...holders.map(({ user_id }) => user_id)].filter(
+				(userId) => userId !== actorId,
+			),
+			{ action: "event_deleted", eventTitle: current.title },
+			null,
+		);
 		await removeImage(event.cover_image, "cover");
 		return { id: event.id };
 	} catch (err: unknown) {

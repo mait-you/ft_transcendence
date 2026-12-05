@@ -729,6 +729,13 @@
 			"eventSubmitted": "تم إرسال فعاليتك {{event}} للمراجعة",
 			"eventAwaiting": "فعالية جديدة بانتظار المراجعة: {{event}}",
 			"eventReminder": "تذكير بفعالية {{event}}",
+			"eventSuspended": "تم تعليق فعالية {{event}}",
+			"eventRestored": "تمت استعادة فعالية {{event}}",
+			"eventDeleted": "تم حذف فعالية {{event}}",
+			"eventUpdated": "تغيرت تفاصيل فعالية {{event}}",
+			"eventUnpublished": "لم تعد فعالية {{event}} منشورة",
+			"eventCompleted": "انتهت فعالية {{event}}",
+			"roleChanged": "أصبح دور حسابك الآن {{role}}",
 			"ticketBookedNoEvent": "تم تأكيد تذكرتك",
 			"ticketSold": "تم بيع تذكرة لفعالية {{event}}",
 			"ticketSoldNoEvent": "تم بيع تذكرة",
@@ -746,7 +753,12 @@
 		"bellLabel_two": "الإشعارات، إشعاران غير مقروءان",
 		"bellLabel_few": "الإشعارات، {{count}} إشعارات غير مقروءة",
 		"bellLabel_many": "الإشعارات، {{count}} إشعارًا غير مقروءًا",
-		"bellLabel_other": "الإشعارات، {{count}} إشعار غير مقروء"
+		"bellLabel_other": "الإشعارات، {{count}} إشعار غير مقروء",
+		"roles": {
+			"user": "مستخدم",
+			"organizer": "منظّم",
+			"admin": "مسؤول"
+		}
 	},
 	"NotificationsPage": {
 		"title": "الإشعارات",

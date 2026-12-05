@@ -170,7 +170,6 @@ export const CreateEventForm = () => {
 
 			if (submitForReview) {
 				await submitEvent(newEvent.id);
-				toast.success("Event submitted for review successfully!");
 			} else {
 				toast.success("Event saved as draft successfully!");
 			}

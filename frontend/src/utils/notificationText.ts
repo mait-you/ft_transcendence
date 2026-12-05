@@ -3,7 +3,10 @@ import type { TFunction } from "i18next";
 import type { NotificationDTO } from "@/types";
 
 export const getNotificationText = (notification: NotificationDTO, t: TFunction): string => {
-	const title = notification.event?.title;
+	const title =
+		notification.payload && "eventTitle" in notification.payload
+			? notification.payload.eventTitle
+			: notification.event?.title;
 	const action = notification.payload?.action;
 
 	switch (action) {
@@ -51,6 +54,24 @@ export const getNotificationText = (notification: NotificationDTO, t: TFunction)
 		case "event_reminder":
 			return t(`Notifications.actions.${title ? "eventReminder" : "eventReminderNoEvent"}`, {
 				event: title,
+			});
+		case "event_suspended":
+			return t("Notifications.actions.eventSuspended", { event: title });
+		case "event_restored":
+			return t("Notifications.actions.eventRestored", { event: title });
+		case "event_deleted":
+			return t("Notifications.actions.eventDeleted", { event: title });
+		case "event_updated":
+			return t("Notifications.actions.eventUpdated", { event: title });
+		case "event_unpublished":
+			return t("Notifications.actions.eventUnpublished", { event: title });
+		case "event_completed":
+			return t("Notifications.actions.eventCompleted", { event: title });
+		case "role_changed":
+			return t("Notifications.actions.roleChanged", {
+				role: t(`Notifications.roles.${notification.payload.role.toLowerCase()}`, {
+					defaultValue: notification.payload.role,
+				}),
 			});
 		default:
 			return t("Notifications.generic");
