@@ -1,4 +1,5 @@
 import { checkPostgres } from "../services/healthService.js";
+import { createEmptyMonitoring } from "../services/monitoringService.js";
 import type { ServiceHealth } from "../types/health.types.js";
 import type { Request, Response } from "express";
 import packageJson from "../../package.json" with { type: "json" };
@@ -13,6 +14,7 @@ export const getHealth = async (_: Request, res: Response): Promise<void> => {
 
 async function checkFrontend(): Promise<ServiceHealth> {
 	const start = performance.now();
+	const emptyMonitoring = createEmptyMonitoring();
 
 	try {
 		const response = await fetch("http://frontend:5173/", {
@@ -22,14 +24,14 @@ async function checkFrontend(): Promise<ServiceHealth> {
 		return {
 			status: response.ok ? "up" : "down",
 			responseTimeMs: Math.floor(resTimeMs * 100) / 100,
-			uptime30d: null,
+			...emptyMonitoring,
 		};
 	} catch (error) {
 		console.error("frontend check failed", error);
 		return {
 			status: "down",
 			responseTimeMs: null,
-			uptime30d: null,
+			...emptyMonitoring,
 		};
 	}
 }
@@ -38,7 +40,7 @@ function checkBackend(): ServiceHealth {
 	return {
 		status: "up",
 		responseTimeMs: null,
-		uptime30d: null,
+		...createEmptyMonitoring(),
 	};
 }
 

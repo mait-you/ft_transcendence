@@ -652,10 +652,26 @@
 	},
 	"SystemStatus": {
 		"card": {
-			"historyUnavailable": "Daily uptime history is not yet available.",
+			"dailyHistoryAriaLabel": "{{service}} 30-day daily uptime history",
+			"dailyHistoryTitle": "30-day history (UTC)",
+			"dayNoData": "No monitoring data",
+			"dayOperational": "Operational",
+			"dayOutage": "Outage",
+			"dayPartial": "Partial downtime",
+			"incompleteDayNote": "Incomplete monitoring coverage",
+			"legendNoData": "No data",
+			"legendOperational": "100% up",
+			"legendOutage": "0% up",
+			"legendPartial": "Partial",
+			"monitoringUnavailable": "Monitoring history unavailable",
+			"noDataYet": "No monitoring data recorded yet",
 			"notMeasured": "Not measured",
 			"operational": "Operational",
+			"partialHistoryBadge": "Partial history",
+			"partialHistorySummary": "{{observed}}/{{total}} days ({{percent}}% coverage)",
 			"responseTime": "Response time",
+			"todayLabel": "{{date}} (Today)",
+			"todayPartialNote": "Today (in progress)",
 			"unavailable": "Unavailable",
 			"uptime": "30-day uptime"
 		},
@@ -663,6 +679,9 @@
 		"degraded": "System degraded",
 		"description": "Health and performance from the latest service check.",
 		"errors": {
+			"adminRequired": "Administrator privileges are required to view system status.",
+			"fetchFailed": "Failed to fetch system status. Please try again.",
+			"signInAgain": "Your session has expired. Please sign in again.",
 			"title": "Unable to check system health"
 		},
 		"healthy": "All systems operational",
@@ -675,8 +694,7 @@
 		"refreshing": "Refreshing...",
 		"resources": {
 			"grafana": "Open Grafana monitoring",
-			"notConfigured": "Link not configured",
-			"prometheus": "View Prometheus metrics",
+			"grafanaHint": "Opens in a new tab (Grafana login required)",
 			"title": "Operations resources"
 		},
 		"services": {

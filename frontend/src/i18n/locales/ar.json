@@ -659,10 +659,26 @@
 	},
 	"SystemStatus": {
 		"card": {
-			"historyUnavailable": "سجل التشغيل اليومي غير متاح بعد.",
+			"dailyHistoryAriaLabel": "سجل التشغيل اليومي لـ {{service}} خلال 30 يومًا",
+			"dailyHistoryTitle": "سجل 30 يومًا (UTC)",
+			"dayNoData": "لا توجد بيانات مراقبة",
+			"dayOperational": "يعمل",
+			"dayOutage": "انقطاع كامل",
+			"dayPartial": "انقطاع جزئي",
+			"incompleteDayNote": "تغطية مراقبة غير مكتملة",
+			"legendNoData": "لا توجد بيانات",
+			"legendOperational": "100% متاح",
+			"legendOutage": "0% متاح",
+			"legendPartial": "جزئي",
+			"monitoringUnavailable": "سجل المراقبة غير متاح",
+			"noDataYet": "لم تُسجّل بيانات مراقبة بعد",
 			"notMeasured": "غير مقاس",
 			"operational": "يعمل",
+			"partialHistoryBadge": "سجل جزئي",
+			"partialHistorySummary": "{{observed}}/{{total}} يومًا (تغطية {{percent}}%)",
 			"responseTime": "زمن الاستجابة",
+			"todayLabel": "{{date}} (اليوم)",
+			"todayPartialNote": "اليوم (قيد التسجيل)",
 			"unavailable": "غير متاح",
 			"uptime": "نسبة التشغيل (30 يومًا)"
 		},
@@ -670,6 +686,9 @@
 		"degraded": "تراجع في أداء النظام",
 		"description": "حالة الخدمات وأداؤها حسب آخر فحص.",
 		"errors": {
+			"adminRequired": "تتطلب هذه الصفحة صلاحيات المسؤول لعرض حالة النظام.",
+			"fetchFailed": "فشل في جلب حالة النظام. يرجى المحاولة مرة أخرى.",
+			"signInAgain": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
 			"title": "تعذّر فحص حالة النظام"
 		},
 		"healthy": "جميع الأنظمة تعمل بشكل طبيعي",
@@ -682,8 +701,7 @@
 		"refreshing": "جارٍ التحديث...",
 		"resources": {
 			"grafana": "فتح لوحة مراقبة Grafana",
-			"notConfigured": "الرابط غير مضبوط",
-			"prometheus": "عرض مؤشرات Prometheus",
+			"grafanaHint": "يُفتح في علامة تبويب جديدة (يتطلب تسجيل الدخول إلى Grafana)",
 			"title": "موارد التشغيل"
 		},
 		"services": {
