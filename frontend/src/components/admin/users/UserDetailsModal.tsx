@@ -71,16 +71,17 @@ export const UserDetailsModal = ({ user, onClose, isCurrent }: UserDetailsModalP
 							</p>
 						</Modal.Header>
 
-						<Modal.Body className="flex flex-col gap-5 p-0 py-2">
-							<div className="flex items-center gap-4 rounded-xl bg-surface-raised p-4 border-thin border-default">
+						<Modal.Body className="flex min-w-0 flex-col gap-5 p-0 py-2">
+							<div className="flex min-w-0 items-center gap-4 rounded-xl bg-surface-raised p-4 border-thin border-default">
 								<Avatar
 									name={displayData.display_name}
 									src={displayData.avatar_path ?? undefined}
 									size="lg"
+									className="shrink-0"
 								/>
 								<div className="flex flex-col min-w-0 flex-1">
-									<div className="flex items-center gap-2 flex-wrap">
-										<span className="font-semibold text-default text-base truncate">
+									<div className="flex min-w-0 items-center gap-2 flex-wrap">
+										<span className="min-w-0 max-w-full font-semibold text-default text-base truncate">
 											{displayData.display_name}
 										</span>
 										{isCurrent && (
@@ -99,7 +100,7 @@ export const UserDetailsModal = ({ user, onClose, isCurrent }: UserDetailsModalP
 									</span>
 								</div>
 
-								<div className="flex flex-col items-end gap-1.5">
+								<div className="flex shrink-0 flex-col items-end gap-1.5">
 									<Chip
 										color={roleColorMap[displayData.user_role] ?? "default"}
 										variant="secondary"
@@ -120,9 +121,9 @@ export const UserDetailsModal = ({ user, onClose, isCurrent }: UserDetailsModalP
 							</div>
 
 							<div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-								<div className="flex items-center gap-3 rounded-lg border-thin border-default bg-surface p-3 text-xs">
-									<LuTicket className="size-4 text-primary" />
-									<div className="flex flex-col">
+								<div className="flex min-w-0 items-center gap-3 rounded-lg border-thin border-default bg-surface p-3 text-xs">
+									<LuTicket className="size-4 shrink-0 text-primary" />
+									<div className="flex min-w-0 flex-1 flex-col">
 										<span className="text-tertiary">
 											{t("AdminUsers.modals.totalEvents")}
 										</span>
@@ -134,9 +135,9 @@ export const UserDetailsModal = ({ user, onClose, isCurrent }: UserDetailsModalP
 									</div>
 								</div>
 
-								<div className="flex items-center gap-3 rounded-lg border-thin border-default bg-surface p-3 text-xs">
-									<LuCalendar className="size-4 text-primary" />
-									<div className="flex flex-col">
+								<div className="flex min-w-0 items-center gap-3 rounded-lg border-thin border-default bg-surface p-3 text-xs">
+									<LuCalendar className="size-4 shrink-0 text-primary" />
+									<div className="flex min-w-0 flex-1 flex-col">
 										<span className="text-tertiary">
 											{t("AdminUsers.modals.joinedDate")}
 										</span>
@@ -146,22 +147,25 @@ export const UserDetailsModal = ({ user, onClose, isCurrent }: UserDetailsModalP
 									</div>
 								</div>
 
-								<div className="flex items-center gap-3 rounded-lg border-thin border-default bg-surface p-3 text-xs">
-									<LuMapPin className="size-4 text-primary" />
-									<div className="flex flex-col">
+								<div className="flex min-w-0 items-center gap-3 rounded-lg border-thin border-default bg-surface p-3 text-xs">
+									<LuMapPin className="size-4 shrink-0 text-primary" />
+									<div className="flex min-w-0 flex-1 flex-col">
 										<span className="text-tertiary">
 											{t("AdminUsers.modals.location")}
 										</span>
-										<span className="font-medium text-default">
+										<span
+											className="truncate font-medium text-default"
+											title={displayData.location || undefined}
+										>
 											{displayData.location ||
 												t("AdminUsers.modals.notSpecified")}
 										</span>
 									</div>
 								</div>
 
-								<div className="flex items-center gap-3 rounded-lg border-thin border-default bg-surface p-3 text-xs">
-									<LuMail className="size-4 text-primary" />
-									<div className="flex flex-col">
+								<div className="flex min-w-0 items-center gap-3 rounded-lg border-thin border-default bg-surface p-3 text-xs">
+									<LuMail className="size-4 shrink-0 text-primary" />
+									<div className="flex min-w-0 flex-1 flex-col">
 										<span className="text-tertiary">
 											{t("AdminUsers.modals.lastUpdated")}
 										</span>
@@ -172,11 +176,11 @@ export const UserDetailsModal = ({ user, onClose, isCurrent }: UserDetailsModalP
 								</div>
 							</div>
 
-							<div className="flex flex-col gap-1.5 rounded-lg border-thin border-default bg-surface p-3 text-xs">
+							<div className="flex min-w-0 flex-col gap-1.5 rounded-lg border-thin border-default bg-surface p-3 text-xs">
 								<span className="font-medium text-tertiary">
 									{t("AdminUsers.modals.bio")}
 								</span>
-								<p className="text-secondary leading-relaxed">
+								<p className="wrap-break-word whitespace-pre-wrap text-secondary leading-relaxed">
 									{displayData.bio || t("AdminUsers.modals.noBio")}
 								</p>
 							</div>
