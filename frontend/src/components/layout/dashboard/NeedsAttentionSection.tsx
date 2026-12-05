@@ -15,6 +15,7 @@ import { formatDate } from "@/utils/formatDate";
 export interface NeedsAttentionSectionProps {
 	events: OrganizerEvent[];
 	resultsStatus: ResultTypes;
+	errorMessage: string | null;
 	loadingId: string | null;
 	onSubmit: (eventId: string) => void;
 	onPublish: (eventId: string) => void;
@@ -23,6 +24,7 @@ export interface NeedsAttentionSectionProps {
 export const NeedsAttentionSection = ({
 	events,
 	resultsStatus,
+	errorMessage,
 	loadingId,
 	onSubmit,
 	onPublish,
@@ -48,7 +50,7 @@ export const NeedsAttentionSection = ({
 			viewAllLabel={t("NeedsAttentionSection.viewAll")}
 			onViewAll={() => navigate(ROUTES.DASHBOARD_MY_EVENTS)}
 			resultsStatus={resultsStatus}
-			errorMessage={t("NeedsAttentionSection.errorLoadFailed")}
+			errorMessage={errorMessage ?? t("NeedsAttentionSection.errorLoadFailed")}
 			isEmpty={actionableEvents.length === 0}
 			emptyMessage={t("NeedsAttentionSection.emptyDescription")}
 		>

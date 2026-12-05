@@ -1,8 +1,7 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { useAuth } from "@/hooks/auth/useAuth";
-import i18n from "@/i18n";
-import { getApiErrorMessage } from "@/utils/apiError";
 import {
 	removeMyAvatar,
 	removeMyBanner,
@@ -12,15 +11,18 @@ import {
 	updateMyProfile,
 } from "@/services/userService";
 import type { PreferencesInput, UpdatedUserFields } from "@/types";
+import { getApiErrorMessage } from "@/utils/apiError";
 import type { ProfileInput } from "@/validations/userValidation";
 
 export const useProfile = () => {
 	const { user, updateUser } = useAuth();
+	const { t } = useTranslation();
 	const [isSaving, setIsSaving] = useState(false);
 	const [uploadProgress, setUploadProgress] = useState<number | null>(null);
-	const [error, setError] = useState<string | null>(null);
+	const [failure, setFailure] = useState<{ cause: unknown } | { message: string } | null>(null);
 
-	const clearError = () => setError(null);
+	const clearError = () => setFailure(null);
+	const setError = (message: string | null) => setFailure(message === null ? null : { message });
 
 	const runUpdate = async (request: () => Promise<UpdatedUserFields>, trackProgress = false) => {
 		setIsSaving(true);
@@ -34,7 +36,7 @@ export const useProfile = () => {
 			updateUser(updatedUser);
 			return true;
 		} catch (err) {
-			setError(getApiErrorMessage(err, i18n.t("Profile.errorMessage")));
+			setFailure({ cause: err });
 			return false;
 		} finally {
 			setIsSaving(false);
@@ -43,6 +45,12 @@ export const useProfile = () => {
 			}
 		}
 	};
+
+	const error =
+		failure &&
+		("message" in failure
+			? failure.message
+			: getApiErrorMessage(failure.cause, t("Profile.errorMessage")));
 
 	return {
 		user,

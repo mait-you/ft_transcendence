@@ -1,10 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
+import { useTranslation } from "react-i18next";
 
 import { fetchUserById } from "@/services/userService";
-import type { ApiErrorResponse } from "@/types";
+import { getApiErrorMessage } from "@/utils/apiError";
 
 export const usePublicProfile = (id: string | undefined) => {
+	const { t } = useTranslation();
 	const {
 		data: user,
 		isPending: loading,
@@ -15,18 +17,14 @@ export const usePublicProfile = (id: string | undefined) => {
 		enabled: Boolean(id),
 	});
 
-	const notFound = isAxiosError<ApiErrorResponse>(error) && error.response?.status === 404;
-	const apiMessage = isAxiosError<ApiErrorResponse>(error)
-		? error.response?.data?.message
-		: undefined;
-	const errorMessage = (Array.isArray(apiMessage) ? apiMessage[0] : apiMessage) ?? null;
+	const notFound = isAxiosError(error) && error.response?.status === 404;
+	const errorMessage = error ? getApiErrorMessage(error, t("Profile.loadError")) : null;
 
 	return {
 		user,
 		loading,
 		notFound,
-		hasError: Boolean(error),
-		errorMessage,
+		error: errorMessage,
 	};
 };
 

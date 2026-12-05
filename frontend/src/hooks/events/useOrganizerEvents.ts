@@ -1,4 +1,3 @@
-import axios from "axios";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ResultTypes } from "@/components/layout/dashboard/events/DataTable";
@@ -10,13 +9,19 @@ import {
 	UnpublishEvent,
 } from "@/services/eventService";
 import type { EventStatus, OrganizerEvent } from "@/types";
+import { getApiErrorMessage } from "@/utils/apiError";
 
 export const useOrganizerEvents = () => {
 	const { t } = useTranslation();
 	const [events, setEvents] = useState<OrganizerEvent[]>([]);
 	const [resultsStatus, setResultsStatus] = useState<ResultTypes>("loading");
 	const [loading, setLoading] = useState<string | null>(null);
-	const [actionError, setActionError] = useState<string | null>(null);
+	const [loadFailure, setLoadFailure] = useState<{ cause: unknown } | null>(null);
+	const [actionFailure, setActionFailure] = useState<{
+		cause: unknown;
+		fallbackKey: string;
+	} | null>(null);
+	const clearActionError = () => setActionFailure(null);
 	const [eventToDelete, setEventToDelete] = useState<OrganizerEvent | null>(null);
 	const [isDeleting, setIsDeleting] = useState(false);
 
@@ -27,7 +32,8 @@ export const useOrganizerEvents = () => {
 				const data = await fetchOrganizerEvents();
 				setEvents(data);
 				setResultsStatus(data.length === 0 ? "empty" : "results");
-			} catch {
+			} catch (error) {
+				setLoadFailure({ cause: error });
 				setResultsStatus("error");
 			}
 		};
@@ -36,7 +42,7 @@ export const useOrganizerEvents = () => {
 
 	const handleSubmit = async (eventId: string) => {
 		try {
-			setActionError(null);
+			clearActionError();
 			setLoading(eventId);
 			await submitEvent(eventId);
 			setEvents((prevEvents) =>
@@ -47,11 +53,7 @@ export const useOrganizerEvents = () => {
 				),
 			);
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data?.message || t("MyEvents.errorSubmit"));
-			} else {
-				setActionError(t("MyEvents.errorSubmit"));
-			}
+			setActionFailure({ cause: err, fallbackKey: "MyEvents.errorSubmit" });
 		} finally {
 			setLoading(null);
 		}
@@ -59,7 +61,7 @@ export const useOrganizerEvents = () => {
 
 	const handlePublish = async (eventId: string) => {
 		try {
-			setActionError(null);
+			clearActionError();
 			setLoading(eventId);
 			await PublishEvent(eventId);
 			setEvents((prevEvents) =>
@@ -70,11 +72,7 @@ export const useOrganizerEvents = () => {
 				),
 			);
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data?.message || t("MyEvents.errorPublish"));
-			} else {
-				setActionError(t("MyEvents.errorPublish"));
-			}
+			setActionFailure({ cause: err, fallbackKey: "MyEvents.errorPublish" });
 		} finally {
 			setLoading(null);
 		}
@@ -82,7 +80,7 @@ export const useOrganizerEvents = () => {
 
 	const handleUnpublish = async (eventId: string) => {
 		try {
-			setActionError(null);
+			clearActionError();
 			setLoading(eventId);
 			await UnpublishEvent(eventId);
 			setEvents((prevEvents) =>
@@ -93,11 +91,7 @@ export const useOrganizerEvents = () => {
 				),
 			);
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data?.message || t("MyEvents.errorUnpublish"));
-			} else {
-				setActionError(t("MyEvents.errorUnpublish"));
-			}
+			setActionFailure({ cause: err, fallbackKey: "MyEvents.errorUnpublish" });
 		} finally {
 			setLoading(null);
 		}
@@ -105,17 +99,13 @@ export const useOrganizerEvents = () => {
 
 	const handleDelete = async (eventId: string) => {
 		try {
-			setActionError(null);
+			clearActionError();
 			setIsDeleting(true);
 			await deleteEvent(eventId);
 			setEvents((prevEvents) => prevEvents.filter((event) => event.id !== eventId));
 			setEventToDelete(null);
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data?.message || t("MyEvents.errorDelete"));
-			} else {
-				setActionError(t("MyEvents.errorDelete"));
-			}
+			setActionFailure({ cause: err, fallbackKey: "MyEvents.errorDelete" });
 		} finally {
 			setIsDeleting(false);
 		}
@@ -126,8 +116,13 @@ export const useOrganizerEvents = () => {
 		setEvents,
 		resultsStatus,
 		loading,
-		actionError,
-		setActionError,
+		error: loadFailure
+			? getApiErrorMessage(loadFailure.cause, t("DataTable.errorLoadFailed"))
+			: null,
+		actionError: actionFailure
+			? getApiErrorMessage(actionFailure.cause, t(actionFailure.fallbackKey))
+			: null,
+		clearActionError,
 		eventToDelete,
 		setEventToDelete,
 		isDeleting,

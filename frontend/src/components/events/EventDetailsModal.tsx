@@ -1,6 +1,5 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext, useState } from "react";
 import { Modal, OverlayTriggerStateContext } from "@heroui/react";
-import { isAxiosError } from "axios";
 import { useTranslation } from "react-i18next";
 import { LuCalendar, LuClock, LuMapPin, LuTicket, LuUsers } from "react-icons/lu";
 import { Link, useLocation } from "react-router-dom";
@@ -9,10 +8,8 @@ import { EventCoverImage } from "@/components/events/EventCoverImage";
 import { Alert, Avatar, Chip } from "@/components/ui";
 import { PurchaseForm } from "@/components/events/PurchaseForm";
 import { ROUTES } from "@/constants";
-import { useAuth, useLanguage } from "@/hooks";
-import { fetchCheckoutTicket } from "@/services/checkoutService";
-import type { Event, OrganizerEvent, PurchasedTicket } from "@/types";
-import { getApiErrorMessage } from "@/utils/apiError";
+import { useAuth, useCheckoutTicket, useLanguage } from "@/hooks";
+import type { Event, OrganizerEvent } from "@/types";
 import { formatDate } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
 
@@ -40,45 +37,12 @@ export const EventDetailsModal = ({
 	const { language } = useLanguage();
 	const { user, isAuthenticated } = useAuth();
 	const [failedCover, setFailedCover] = useState<string | null>(null);
-	const [checkoutResult, setCheckoutResult] = useState<{
-		sessionId: string;
-		ticket?: PurchasedTicket;
-		pending?: boolean;
-		error?: string;
-	} | null>(null);
+	const {
+		ticket,
+		pending,
+		error: checkoutError,
+	} = useCheckoutTicket(checkoutSessionId, isAuthenticated);
 	const overlayState = useContext(OverlayTriggerStateContext);
-	const activeCheckoutResult =
-		checkoutResult?.sessionId === checkoutSessionId ? checkoutResult : null;
-
-	useEffect(() => {
-		if (!checkoutSessionId || !isAuthenticated) {
-			return;
-		}
-
-		void fetchCheckoutTicket(checkoutSessionId)
-			.then((ticket) => setCheckoutResult({ sessionId: checkoutSessionId, ticket }))
-			.catch((error: unknown) => {
-				const status = isAxiosError(error) ? error.response?.status : undefined;
-				if (status === 402) {
-					setCheckoutResult({ sessionId: checkoutSessionId, pending: true });
-					return;
-				}
-				const message =
-					status === 403
-						? t("EventDetails.purchase.notYourCheckout")
-						: status === 404
-							? t("EventDetails.purchase.checkoutNotFound")
-							: status === 409
-								? t("EventDetails.purchase.paymentMismatch")
-								: status === 502
-									? t("EventDetails.purchase.paymentUnavailable")
-									: getApiErrorMessage(
-											error,
-											t("EventDetails.purchase.errorTitle"),
-										);
-				setCheckoutResult({ sessionId: checkoutSessionId, error: message });
-			});
-	}, [checkoutSessionId, isAuthenticated, t]);
 
 	const cover = event.cover_path;
 	const category = event.categories?.categorie_name ?? t("EventDetails.uncategorized");
@@ -190,14 +154,14 @@ export const EventDetailsModal = ({
 									</Link>
 								</Alert>
 							)}
-							{activeCheckoutResult?.ticket && (
+							{ticket && (
 								<div role="status" aria-live="polite">
 									<Alert
 										variant="success"
 										title={t("EventDetails.purchase.successTitle")}
 									>
 										{t("EventDetails.purchase.successBody", {
-											code: activeCheckoutResult.ticket.ticket_code,
+											code: ticket.ticket_code,
 										})}{" "}
 										<Link className="ms-2 underline" to={ROUTES.MY_TICKETS}>
 											{t("EventDetails.purchase.viewTickets")}
@@ -205,7 +169,7 @@ export const EventDetailsModal = ({
 									</Alert>
 								</div>
 							)}
-							{activeCheckoutResult?.pending && (
+							{pending && (
 								<div role="status" aria-live="polite">
 									<Alert
 										variant="primary"
@@ -215,13 +179,13 @@ export const EventDetailsModal = ({
 									</Alert>
 								</div>
 							)}
-							{activeCheckoutResult?.error && (
+							{checkoutError && (
 								<div role="status" aria-live="polite">
 									<Alert
 										variant="danger"
 										title={t("EventDetails.purchase.errorTitle")}
 									>
-										{activeCheckoutResult.error}
+										{checkoutError}
 									</Alert>
 								</div>
 							)}
@@ -316,10 +280,7 @@ export const EventDetailsModal = ({
 
 							{user?.user_role === "USER" && (
 								<div className="border-t-thin border-secondary pt-4">
-									<PurchaseForm
-										event={event}
-										purchased={Boolean(activeCheckoutResult?.ticket)}
-									/>
+									<PurchaseForm event={event} purchased={Boolean(ticket)} />
 								</div>
 							)}
 						</div>

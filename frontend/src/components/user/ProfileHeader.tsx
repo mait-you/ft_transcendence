@@ -53,7 +53,7 @@ export const ProfileHeader = ({
 	saveBanner,
 	removeBanner,
 }: ProfileHeaderProps) => {
-	const { t } = useTranslation();
+	const { t, i18n } = useTranslation();
 	const { language } = useLanguage();
 	const [selectedImage, setSelectedImage] = useState<{ field: ImageField; file: File } | null>(
 		null,
@@ -163,7 +163,7 @@ export const ProfileHeader = ({
 		const saved = await save(selectedImage.file);
 
 		if (saved) {
-			toast.success(t("ProfileHeader.imageUploadSuccess"));
+			toast.success(i18n.t("ProfileHeader.imageUploadSuccess"));
 			handleCancel();
 		}
 	};
@@ -174,7 +174,7 @@ export const ProfileHeader = ({
 		}
 		const removed = await remove();
 		if (removed) {
-			toast.success(t("ProfileHeader.imageRemoveSuccess"));
+			toast.success(i18n.t("ProfileHeader.imageRemoveSuccess"));
 			setEditingField(null);
 		}
 	};

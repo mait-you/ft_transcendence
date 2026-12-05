@@ -10,7 +10,9 @@ async function authorizeApplicationPdf(
 	const documentPath = `${req.baseUrl}${req.path}`;
 	const parsed = uploadedPdfUrlSchema.safeParse(documentPath);
 	if (!parsed.success) {
-		return res.status(404).json({ status: "error", message: "Document not found" });
+		return res
+			.status(404)
+			.json({ status: "error", code: "DOCUMENT_NOT_FOUND", message: "Document not found" });
 	}
 
 	try {
@@ -20,12 +22,17 @@ async function authorizeApplicationPdf(
 		});
 
 		if (!application) {
-			return res.status(404).json({ status: "error", message: "Document not found" });
+			return res.status(404).json({
+				status: "error",
+				code: "DOCUMENT_NOT_FOUND",
+				message: "Document not found",
+			});
 		}
 
 		if (application.user_id !== req.user!.id && req.user!.role !== "ADMIN") {
 			return res.status(403).json({
 				status: "error",
+				code: "FORBIDDEN",
 				message: "You are not authorized to access this document",
 			});
 		}
@@ -35,7 +42,11 @@ async function authorizeApplicationPdf(
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		return res.status(500).json({ status: "error", message: "Internal server error" });
+		return res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: "Internal server error",
+		});
 	}
 }
 

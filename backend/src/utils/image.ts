@@ -31,11 +31,15 @@ async function prepareImage(buffer: Buffer, type: ImageType): Promise<Buffer> {
 	const image = sharp(buffer, { limitInputPixels: MAX_INPUT_PIXELS });
 
 	const { format } = await image.metadata().catch(() => {
-		throw new AppError(400, "Invalid or corrupted image file");
+		throw new AppError(400, "Invalid or corrupted image file", "INVALID_IMAGE");
 	});
 
 	if (!format || !ALLOWED_FORMATS.includes(format)) {
-		throw new AppError(400, "Only JPEG, PNG, and WebP images are allowed");
+		throw new AppError(
+			400,
+			"Only JPEG, PNG, and WebP images are allowed",
+			"UNSUPPORTED_IMAGE_FORMAT",
+		);
 	}
 
 	const target = IMAGE_DIMENSIONS[type];
@@ -45,7 +49,7 @@ async function prepareImage(buffer: Buffer, type: ImageType): Promise<Buffer> {
 		.webp()
 		.toBuffer()
 		.catch(() => {
-			throw new AppError(400, "Failed to process image");
+			throw new AppError(400, "Failed to process image", "IMAGE_PROCESSING_FAILED");
 		});
 }
 

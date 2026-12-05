@@ -10,7 +10,7 @@ import { NotFound } from "@/pages/errors/NotFound";
 export const PublicProfile = () => {
 	const { t } = useTranslation();
 	const { id } = useParams<{ id: string }>();
-	const { user, loading, notFound, hasError, errorMessage } = usePublicProfile(id);
+	const { user, loading, notFound, error } = usePublicProfile(id);
 
 	if (!id) {
 		return <NotFound />;
@@ -30,9 +30,9 @@ export const PublicProfile = () => {
 
 	return (
 		<div className="max-w-page mx-auto flex w-full flex-col gap-4 px-4 py-4 sm:gap-6 sm:px-6 sm:py-8 lg:px-8">
-			{hasError || !user ? (
+			{error || !user ? (
 				<Alert variant="danger" title={t("Profile.loadErrorTitle")}>
-					{errorMessage ?? t("Profile.loadError")}
+					{error ?? t("Profile.loadError")}
 				</Alert>
 			) : (
 				<ProfileHeader user={user} />
