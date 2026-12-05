@@ -35,10 +35,15 @@ import {
 	type NotificationsData,
 } from "@/utils/notificationCache";
 import { NotificationPayloadSchema } from "@/validations/notificationValidation";
-
-const SILENT_ACTIONS = new Set(["event_updated", "event_unpublished", "event_completed"]);
+import type { NotificationAction } from "@/types/notification.types";
 
 import { NotificationContext } from "./NotificationContext";
+
+const SILENT_ACTIONS = new Set<NotificationAction>([
+	"event_updated",
+	"event_unpublished",
+	"event_completed",
+]);
 
 const subscribeToSocketStore = (onChange: () => void) => subscribeToSocketState(() => onChange());
 

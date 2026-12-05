@@ -179,7 +179,7 @@ async function deleteEvent(req: Request, res: Response) {
 				.status(403)
 				.json({ status: "error", message: "You are not authorized to modify this event" });
 		}
-		const deletedEvent = await deleteEventRecord(parsedId.data);
+		const deletedEvent = await deleteEventRecord(parsedId.data, req.user!.id);
 		res.status(200).json({
 			status: "success",
 			message: "Event deleted successfully",
@@ -301,7 +301,7 @@ async function unpublishEvent(req: Request, res: Response) {
 				data: event,
 			});
 		}
-		const updatedEvent = await unpublishEventRecord(parsedId.data);
+		const updatedEvent = await unpublishEventRecord(parsedId.data, req.user!.id);
 		if (!updatedEvent) {
 			return res.status(409).json({
 				status: "error",

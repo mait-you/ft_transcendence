@@ -711,7 +711,6 @@
 		"generic": "You have a new notification",
 		"unread": "Unread",
 		"viewAll": "View all",
-		"toastAction": "View",
 		"actions": {
 			"ticketBooked": "Your ticket for {{event}} is confirmed",
 			"ticketCancelled": "Your ticket for {{event}} was cancelled",
