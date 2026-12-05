@@ -20,7 +20,7 @@ export const OAuthCallback = () => {
 	}, [isAuthenticated, isLoading, navigate]);
 	return (
 		<div className="min-h-screen flex flex-col items-center justify-center">
-			{t("OAuthCallback.completingGoogle")}
+			<h1 className="text-lg font-semibold">{t("OAuthCallback.completingGoogle")}</h1>
 		</div>
 	);
 };

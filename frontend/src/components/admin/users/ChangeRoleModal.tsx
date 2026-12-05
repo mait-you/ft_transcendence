@@ -75,7 +75,7 @@ export const ChangeRoleModal = ({ user, isUpdating, onClose, onConfirm }: Change
 								<Label className="text-xs font-medium text-tertiary">
 									{t("AdminUsers.filters.roleLabel")}
 								</Label>
-								<Select.Trigger className="h-10 border border-default text-sm bg-surface">
+								<Select.Trigger className="h-10 border border-input text-sm bg-surface">
 									<Select.Value />
 									<Select.Indicator />
 								</Select.Trigger>

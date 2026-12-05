@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Badge, Description, Form, Input, toast } from "@heroui/react";
 import { useObjectUrl } from "@reactuses/core";
 import { useTranslation } from "react-i18next";
@@ -58,6 +58,7 @@ export const ProfileHeader = ({
 	const [selectedImage, setSelectedImage] = useState<{ field: ImageField; file: File } | null>(
 		null,
 	);
+	const editRefs = useRef<Partial<Record<ImageField, HTMLButtonElement | null>>>({});
 	const isEditable = Boolean(setEditingField);
 
 	const activeImage =
@@ -129,6 +130,7 @@ export const ProfileHeader = ({
 		if (!clearError || !setEditingField) {
 			return;
 		}
+		const field = selectedImage?.field ?? editingField;
 		if (selectedImage) {
 			const input = document.getElementById(`${selectedImage.field}-file`);
 			if (input instanceof HTMLInputElement) {
@@ -139,6 +141,9 @@ export const ProfileHeader = ({
 		clearError();
 		setSelectedImage(null);
 		setEditingField(null);
+		if (field === "avatar" || field === "banner") {
+			requestAnimationFrame(() => editRefs.current[field]?.focus());
+		}
 	};
 
 	const handleSave = async () => {
@@ -235,6 +240,9 @@ export const ProfileHeader = ({
 						isAvatar ? t("ProfileHeader.editAvatar") : t("ProfileHeader.editBanner")
 					}
 					className={buttonClassName}
+					ref={(node) => {
+						editRefs.current[field] = node;
+					}}
 					onClick={() => handleEdit(field)}
 				>
 					<LuSquarePen />
@@ -255,6 +263,9 @@ export const ProfileHeader = ({
 						isAvatar ? t("ProfileHeader.chooseAvatar") : t("ProfileHeader.chooseBanner")
 					}
 					className={buttonClassName}
+					ref={(node) => {
+						editRefs.current[field] = node;
+					}}
 					onClick={() => openPicker(field)}
 				>
 					<LuImageUp />
