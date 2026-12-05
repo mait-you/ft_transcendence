@@ -8,8 +8,16 @@ type ServiceStatusCardProps = {
 	status: "up" | "down";
 	responseTimeMs: number | null;
 	uptime30d: number | null;
-	dailyHistory: DailyUptimeEntry[];
-	coverage: MonitoringCoverage;
+	dailyHistory?: DailyUptimeEntry[];
+	coverage?: MonitoringCoverage;
+};
+
+const DEFAULT_COVERAGE: MonitoringCoverage = {
+	observedDays: 0,
+	totalDays: 30,
+	coveragePercent: 0,
+	isComplete: false,
+	prometheusAvailable: false,
 };
 
 const LEGEND = [
@@ -51,16 +59,18 @@ export const ServiceStatusCard = ({
 }: ServiceStatusCardProps) => {
 	const { t, i18n } = useTranslation();
 	const isUp = status === "up";
+	const safeDailyHistory = Array.isArray(dailyHistory) ? dailyHistory : [];
+	const safeCoverage = coverage ?? DEFAULT_COVERAGE;
 
-	const coverageNote = !coverage.prometheusAvailable
+	const coverageNote = !safeCoverage.prometheusAvailable
 		? t("SystemStatus.card.monitoringUnavailable")
-		: coverage.observedDays === 0
+		: safeCoverage.observedDays === 0
 			? t("SystemStatus.card.noDataYet")
-			: !coverage.isComplete
+			: !safeCoverage.isComplete
 				? t("SystemStatus.card.partialHistorySummary", {
-						observed: coverage.observedDays,
-						total: coverage.totalDays,
-						percent: coverage.coveragePercent,
+						observed: safeCoverage.observedDays,
+						total: safeCoverage.totalDays,
+						percent: safeCoverage.coveragePercent,
 					})
 				: null;
 
@@ -91,7 +101,7 @@ export const ServiceStatusCard = ({
 					<p className="mt-1 font-semibold">
 						{uptime30d !== null ? `${uptime30d}%` : t("SystemStatus.notAvailable")}
 					</p>
-					{uptime30d !== null && !coverage.isComplete && (
+					{uptime30d !== null && !safeCoverage.isComplete && (
 						<p className="mt-0.5 text-xs text-secondary">
 							{t("SystemStatus.card.partialHistoryBadge")}
 						</p>
@@ -121,7 +131,7 @@ export const ServiceStatusCard = ({
 					aria-label={t("SystemStatus.card.dailyHistoryAriaLabel", { service: name })}
 					className="mt-2.5 flex gap-1"
 				>
-					{dailyHistory.map((day) => {
+					{safeDailyHistory.map((day) => {
 						const { color, statusKey } = getBarInfo(day.uptime);
 						const statusText = t(statusKey);
 						const fullDate = formatUtcDay(day.date, i18n.language, true);
@@ -156,13 +166,13 @@ export const ServiceStatusCard = ({
 					})}
 				</div>
 
-				{dailyHistory.length > 0 && (
+				{safeDailyHistory.length > 0 && (
 					<div className="mt-1.5 flex justify-between text-xs text-secondary">
-						<span>{formatUtcDay(dailyHistory[0].date, i18n.language)}</span>
+						<span>{formatUtcDay(safeDailyHistory[0].date, i18n.language)}</span>
 						<span>
 							{t("SystemStatus.card.todayLabel", {
 								date: formatUtcDay(
-									dailyHistory[dailyHistory.length - 1].date,
+									safeDailyHistory[safeDailyHistory.length - 1].date,
 									i18n.language,
 								),
 							})}
