@@ -28,7 +28,8 @@ function handleError(res: Response, err: unknown): Response {
 		console.error(err.message);
 		return res.status(err.statusCode).json({
 			status: "error",
-			code: err.code ?? "INTERNAL_SERVER_ERROR",
+			...(err.code && { code: err.code }),
+			...(!err.code && err.statusCode >= 500 && { code: "INTERNAL_SERVER_ERROR" }),
 			message: err.message,
 		});
 	}
