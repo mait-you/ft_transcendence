@@ -52,6 +52,22 @@ async function notifyEventChange(
 	}
 }
 
+async function notifyAdmins(payload: NotificationPayload, excludeUserId?: string): Promise<void> {
+	try {
+		const admins = await prisma.users.findMany({
+			where: { user_role: "ADMIN", is_active: true },
+			select: { id: true },
+		});
+		await notifyEventChange(
+			admins.map(({ id }) => id).filter((id) => id !== excludeUserId),
+			payload,
+			null,
+		);
+	} catch (err) {
+		console.error("Failed to fetch admins:", err);
+	}
+}
+
 const fetchUserNotifications = async (userId: string, query: NotificationQuery) => {
 	const where: Prisma.notificationsWhereInput = {
 		user_id: userId,
@@ -146,4 +162,5 @@ export {
 	readUserNotificationById,
 	createNotification,
 	notifyEventChange,
+	notifyAdmins,
 };

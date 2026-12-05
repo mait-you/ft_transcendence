@@ -13,6 +13,7 @@ import { createNotification, notifyEventChange } from "./notificationsService.js
 import { emitNotification } from "../config/socket.js";
 import { toNotificationDTO } from "../utils/notificationUtils.js";
 import { removeImage } from "../utils/image.js";
+import { AppError } from "../utils/errors.js";
 
 const eventWithDetailsSelect = {
 	id: true,
@@ -255,13 +256,16 @@ async function createEventRecord({
 }
 
 async function updateEventRecord(id: string, data: Partial<CreateEventParams>): Promise<Event> {
-	const current = await prisma.events.findUniqueOrThrow({ where: { id } });
+	const current = await prisma.events.findUnique({ where: { id } });
+	if (!current) {
+		throw new AppError(404, "Event not found");
+	}
+	const toMinutes = (value: string | Date) => Math.floor(new Date(value).getTime() / 60000);
 	const fields: string[] = [];
 	if (
 		(data.startDate !== undefined &&
-			new Date(data.startDate).getTime() !== current.start_date.getTime()) ||
-		(data.endDate !== undefined &&
-			new Date(data.endDate).getTime() !== current.end_date.getTime())
+			toMinutes(data.startDate) !== toMinutes(current.start_date)) ||
+		(data.endDate !== undefined && toMinutes(data.endDate) !== toMinutes(current.end_date))
 	) {
 		fields.push("dates");
 	}
@@ -278,11 +282,7 @@ async function updateEventRecord(id: string, data: Partial<CreateEventParams>): 
 	if (data.eventCapacity !== undefined && data.eventCapacity !== current.event_capacity) {
 		fields.push("capacity");
 	}
-	const existing = await prisma.events.findUnique({
-		where: { id },
-		select: { cover_path: true },
-	});
-	const previousCover = existing?.cover_path ?? null;
+	const previousCover = current.cover_path ?? null;
 	const hasCoverChange = data.coverPath !== undefined && data.coverPath !== previousCover;
 
 	try {
@@ -325,20 +325,24 @@ async function updateEventRecord(id: string, data: Partial<CreateEventParams>): 
 		}
 
 		if (fields.length > 0) {
-			const holders = await prisma.tickets.findMany({
-				where: {
-					event_id: id,
-					user_id: { not: current.organizer_id },
-					status: { in: [ticket_status.active, ticket_status.used] },
-				},
-				distinct: ["user_id"],
-				select: { user_id: true },
-			});
-			await notifyEventChange(
-				holders.map(({ user_id }) => user_id),
-				{ action: "event_updated", eventTitle: updatedEvent.title, fields },
-				id,
-			);
+			try {
+				const holders = await prisma.tickets.findMany({
+					where: {
+						event_id: id,
+						user_id: { not: current.organizer_id },
+						status: { in: [ticket_status.active, ticket_status.used] },
+					},
+					distinct: ["user_id"],
+					select: { user_id: true },
+				});
+				await notifyEventChange(
+					holders.map(({ user_id }) => user_id),
+					{ action: "event_updated", eventTitle: updatedEvent.title, fields },
+					id,
+				);
+			} catch (err) {
+				console.error("Failed to notify event update:", err);
+			}
 		}
 		return { ...updatedEvent, price: updatedEvent.price.toString() };
 	} catch (err: unknown) {

@@ -153,7 +153,7 @@ async function adminDeleteUser(req: Request, res: Response) {
 				.status(400)
 				.json({ status: "error", message: "Admin cannot delete their own account" });
 		}
-		const user = await adminDeleteUserById(parsedId.data);
+		const user = await adminDeleteUserById(parsedId.data, req.user!.id);
 		if (!user) {
 			return res.status(404).json({ status: "error", message: "user not found" });
 		}

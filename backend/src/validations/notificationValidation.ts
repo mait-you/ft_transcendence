@@ -55,4 +55,7 @@ export const NotificationPayloadSchema = z.discriminatedUnion("action", [
 		fields: z.array(z.string()).optional(),
 	}),
 	z.object({ action: z.literal("role_changed"), role: z.string() }),
+	z.object({ action: z.literal("application_submitted") }),
+	z.object({ action: z.literal("application_approved") }),
+	z.object({ action: z.literal("application_rejected") }),
 ]);

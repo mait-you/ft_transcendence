@@ -67,6 +67,12 @@ export const getNotificationText = (notification: NotificationDTO, t: TFunction)
 			return t("Notifications.actions.eventUnpublished", { event: title });
 		case "event_completed":
 			return t("Notifications.actions.eventCompleted", { event: title });
+		case "application_submitted":
+			return t("Notifications.actions.applicationSubmitted");
+		case "application_approved":
+			return t("Notifications.actions.applicationApproved");
+		case "application_rejected":
+			return t("Notifications.actions.applicationRejected");
 		case "role_changed":
 			return t("Notifications.actions.roleChanged", {
 				role: t(`Notifications.roles.${notification.payload.role.toLowerCase()}`, {
