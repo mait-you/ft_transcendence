@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { LuCalendar, LuClock, LuMapPin, LuTicket, LuUsers } from "react-icons/lu";
 import { Link, useLocation } from "react-router-dom";
 
+import { EventCoverImage } from "@/components/events/EventCoverImage";
 import { Alert, Avatar, Chip } from "@/components/ui";
 import { PurchaseForm } from "@/components/events/PurchaseForm";
 import { ROUTES } from "@/constants";
@@ -43,7 +44,7 @@ export const EventDetailsModal = ({
 	} = useCheckoutTicket(checkoutSessionId, isAuthenticated);
 	const overlayState = useContext(OverlayTriggerStateContext);
 
-	const cover = event.cover_image;
+	const cover = event.cover_path;
 	const category = event.categories?.categorie_name ?? t("EventDetails.uncategorized");
 	const formattedPrice =
 		Number(event.price) === 0 ? t("EventDetails.free") : formatPrice(event.price, language);
@@ -74,7 +75,7 @@ export const EventDetailsModal = ({
 	const organizerAvatar = organizerName ? (
 		<Avatar
 			name={organizerName}
-			src={organizer?.avatar_url ?? undefined}
+			src={organizer?.avatar_path ?? undefined}
 			size="sm"
 			variant="secondary"
 		/>
@@ -124,8 +125,9 @@ export const EventDetailsModal = ({
 
 					<Modal.Body className="flex flex-col p-0">
 						{cover && cover !== failedCover ? (
-							<img
+							<EventCoverImage
 								src={cover}
+								isPublished={event.event_status === "published"}
 								alt={event.title}
 								loading="lazy"
 								decoding="async"
