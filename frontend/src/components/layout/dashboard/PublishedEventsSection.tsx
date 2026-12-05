@@ -16,9 +16,14 @@ import { formatDate } from "@/utils/formatDate";
 export interface PublishedEventsSectionProps {
 	events: OrganizerEvent[];
 	resultsStatus: ResultTypes;
+	errorMessage: string | null;
 }
 
-export const PublishedEventsSection = ({ events, resultsStatus }: PublishedEventsSectionProps) => {
+export const PublishedEventsSection = ({
+	events,
+	resultsStatus,
+	errorMessage,
+}: PublishedEventsSectionProps) => {
 	const { t } = useTranslation();
 	const { language } = useLanguage();
 	const navigate = useNavigate();
@@ -44,7 +49,7 @@ export const PublishedEventsSection = ({ events, resultsStatus }: PublishedEvent
 				viewAllLabel={t("PublishedEventsSection.viewAll")}
 				onViewAll={() => navigate(`${ROUTES.DASHBOARD_MY_EVENTS}?status=published`)}
 				resultsStatus={resultsStatus}
-				errorMessage={t("PublishedEventsSection.errorLoadFailed")}
+				errorMessage={errorMessage ?? t("PublishedEventsSection.errorLoadFailed")}
 				isEmpty={publishedEvents.length === 0}
 				emptyMessage={t("PublishedEventsSection.emptyDescription")}
 			>

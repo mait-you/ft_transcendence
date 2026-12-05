@@ -22,12 +22,18 @@ import type { Request, Response } from "express";
 function handleError(res: Response, err: unknown): Response {
 	if (err instanceof AppError) {
 		console.error(err.message);
-		return res.status(err.statusCode).json({ status: "error", message: err.message });
+		return res.status(err.statusCode).json({
+			status: "error",
+			code: err.code ?? "INTERNAL_SERVER_ERROR",
+			message: err.message,
+		});
 	}
 	if (err instanceof Error) {
 		console.error(err.message);
 	}
-	return res.status(500).json({ status: "error", message: "internal server error" });
+	return res
+		.status(500)
+		.json({ status: "error", code: "INTERNAL_SERVER_ERROR", message: "internal server error" });
 }
 
 async function getUsers(req: Request, res: Response): Promise<void | Response> {
@@ -36,6 +42,7 @@ async function getUsers(req: Request, res: Response): Promise<void | Response> {
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
+				code: "INVALID_QUERY",
 				message: parsed.error.issues.map((issue) => issue.message),
 			});
 		}
@@ -63,7 +70,9 @@ async function getUser(req: Request, res: Response): Promise<void | Response> {
 	try {
 		const parsed = uuidSchema.safeParse(req.params.id);
 		if (!parsed.success) {
-			return res.status(400).json({ status: "error", message: "Invalid user id" });
+			return res
+				.status(400)
+				.json({ status: "error", code: "INVALID_USER_ID", message: "Invalid user id" });
 		}
 		const user = await fetchUserById(parsed.data);
 		res.status(200).json({ status: "success", data: user });
@@ -87,6 +96,7 @@ async function putMe(req: Request, res: Response): Promise<void | Response> {
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
+				code: "VALIDATION_ERROR",
 				message: parsed.error.issues.map((issue) => issue.message),
 			});
 		}
@@ -103,6 +113,7 @@ async function putPreferences(req: Request, res: Response): Promise<void | Respo
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
+				code: "VALIDATION_ERROR",
 				message: parsed.error.issues.map((issue) => issue.message),
 			});
 		}

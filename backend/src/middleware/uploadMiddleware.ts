@@ -18,6 +18,7 @@ function uploadImage(req: Request, res: Response, next: NextFunction): void {
 			if (!req.file || req.file.size === 0) {
 				res.status(400).json({
 					status: "error",
+					code: "IMAGE_REQUIRED",
 					message: "A non-empty image file is required",
 				});
 				return;
@@ -28,11 +29,13 @@ function uploadImage(req: Request, res: Response, next: NextFunction): void {
 			if (err.code === "LIMIT_FILE_SIZE") {
 				res.status(413).json({
 					status: "error",
+					code: err.code,
 					message: "Image must be 3 MB or smaller",
 				});
 			} else {
 				res.status(400).json({
 					status: "error",
+					code: err.code,
 					message: err.message,
 				});
 			}

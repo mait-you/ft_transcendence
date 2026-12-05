@@ -13,5 +13,6 @@ export * from "./notifications/useNotificationList";
 export * from "./user/usePublicProfile";
 export * from "./tickets/useOrganizerTickets";
 export * from "./tickets/useMyTickets";
+export * from "./tickets/useCheckoutTicket";
 export * from "./tickets/useCancelTicket";
 export * from "./tickets/useCheckInTicket";

@@ -33,9 +33,10 @@ export const MyEvents = () => {
 	const {
 		events,
 		resultsStatus,
+		error,
 		loading,
 		actionError,
-		setActionError,
+		clearActionError,
 		eventToDelete,
 		setEventToDelete,
 		isDeleting,
@@ -112,7 +113,7 @@ export const MyEvents = () => {
 				<Alert
 					variant="danger"
 					title={t("MyEvents.errorActionFailed")}
-					onClose={() => setActionError(null)}
+					onClose={clearActionError}
 					className="mb-6"
 				>
 					{actionError}
@@ -133,6 +134,7 @@ export const MyEvents = () => {
 			<DataTable
 				events={paginatedEvents}
 				resultsStatus={resultsStatus}
+				errorMessage={error}
 				totalFilteredCount={filteredEvents.length}
 				skeletonCount={limit}
 				loading={loading}

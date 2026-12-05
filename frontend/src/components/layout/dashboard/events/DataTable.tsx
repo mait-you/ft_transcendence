@@ -13,6 +13,7 @@ export type ResultTypes = "results" | "loading" | "error" | "empty";
 interface DataTableProps {
 	events: OrganizerEvent[];
 	resultsStatus: ResultTypes;
+	errorMessage?: string | null;
 	totalFilteredCount: number;
 	skeletonCount?: number;
 	loading: string | null;
@@ -27,6 +28,7 @@ interface DataTableProps {
 export const DataTable = ({
 	events,
 	resultsStatus,
+	errorMessage,
 	totalFilteredCount,
 	skeletonCount = 4,
 	loading,
@@ -69,7 +71,11 @@ export const DataTable = ({
 	return (
 		<ResultsState
 			loading={resultsStatus === "loading"}
-			error={resultsStatus === "error" ? { message: t("DataTable.errorLoadFailed") } : null}
+			error={
+				resultsStatus === "error"
+					? { message: errorMessage ?? t("DataTable.errorLoadFailed") }
+					: null
+			}
 			isEmpty={
 				resultsStatus === "empty" ||
 				(resultsStatus === "results" && totalFilteredCount === 0)

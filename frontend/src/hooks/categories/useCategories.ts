@@ -1,10 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 
-import i18n from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { fetchCategories } from "@/services/categoryService";
 import { getApiErrorMessage } from "@/utils/apiError";
 
 export const useCategories = () => {
+	const { t } = useTranslation();
 	const {
 		data: categories = [],
 		isPending: loading,
@@ -18,7 +19,7 @@ export const useCategories = () => {
 	return {
 		categories,
 		loading,
-		error: error ? getApiErrorMessage(error, i18n.t("UseCategories.error")) : null,
+		error: error ? getApiErrorMessage(error, t("UseCategories.error")) : null,
 		refetch,
 	};
 };

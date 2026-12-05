@@ -1,10 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 
-import i18n from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { fetchEvents } from "@/services/eventService";
 import { getApiErrorMessage } from "@/utils/apiError";
 
 export const useEvents = () => {
+	const { t } = useTranslation();
 	const {
 		data: events = [],
 		isPending: loading,
@@ -14,7 +15,7 @@ export const useEvents = () => {
 		queryFn: () => fetchEvents(),
 	});
 
-	const errorMessage = error ? getApiErrorMessage(error, i18n.t("UseEvents.error")) : null;
+	const errorMessage = error ? getApiErrorMessage(error, t("UseEvents.error")) : null;
 
 	return { events, loading, error: errorMessage };
 };
