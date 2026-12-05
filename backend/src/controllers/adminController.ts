@@ -44,7 +44,7 @@ async function adminGetUsers(req: Request, res: Response) {
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
-				code: "INVALID_QUERY",
+				code: "VALIDATION_ERROR",
 				message: parsed.error.issues[0].message,
 			});
 		}
@@ -172,7 +172,7 @@ async function changeUserStatus(req: Request, res: Response) {
 		if (req.user!.id.toLowerCase() === parsedId.data.toLowerCase()) {
 			return res.status(400).json({
 				status: "error",
-				code: "SELF_ACTION_FORBIDDEN",
+				code: "ADMIN_SELF_STATUS",
 				message: "Admin cannot change their own status",
 			});
 		}
@@ -217,7 +217,7 @@ async function adminDeleteUser(req: Request, res: Response) {
 		if (req.user!.id.toLowerCase() === parsedId.data.toLowerCase()) {
 			return res.status(400).json({
 				status: "error",
-				code: "SELF_ACTION_FORBIDDEN",
+				code: "ADMIN_SELF_DELETE",
 				message: "Admin cannot delete their own account",
 			});
 		}
@@ -261,7 +261,7 @@ async function adminGetEvents(req: Request, res: Response) {
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
-				code: "INVALID_QUERY",
+				code: "VALIDATION_ERROR",
 				message: parsed.error.issues[0].message,
 			});
 		}
@@ -583,7 +583,7 @@ async function adminDashboard(req: Request, res: Response): Promise<void> {
 	if (!parsedRange.success) {
 		res.status(400).json({
 			status: "error",
-			code: "INVALID_QUERY",
+			code: "INVALID_ACTIVITY_RANGE",
 			message: "invalid Activity range. Use 7d, 30d or 90d",
 		});
 		return;

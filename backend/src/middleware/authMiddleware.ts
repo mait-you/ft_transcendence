@@ -13,9 +13,11 @@ async function authenticateUser(
 ): Promise<void | Response> {
 	const authHeader = req.headers["authorization"];
 	if (!authHeader || !authHeader.startsWith("Bearer ")) {
-		return res
-			.status(401)
-			.json({ status: "error", code: "TOKEN_MISSING", message: "access token required" });
+		return res.status(401).json({
+			status: "error",
+			code: "TOKEN_MISSING",
+			message: "access token required",
+		});
 	}
 	const token = authHeader.split(" ")[1];
 	try {
@@ -46,7 +48,7 @@ async function authenticateUser(
 		}
 		res.status(401).json({
 			status: "error",
-			code: "TOKEN_INVALID",
+			code: err instanceof jwt.TokenExpiredError ? "TOKEN_EXPIRED" : "TOKEN_INVALID",
 			message: "Invalid or expired token",
 		});
 	}
@@ -66,10 +68,10 @@ function authAccessToken(req: Request, res: Response, next: NextFunction): void 
 	try {
 		const payload = verifyAccessToken(token);
 		req.user = payload;
-	} catch {
+	} catch (err: unknown) {
 		res.status(401).json({
 			status: "error",
-			code: "TOKEN_INVALID",
+			code: err instanceof jwt.TokenExpiredError ? "TOKEN_EXPIRED" : "TOKEN_INVALID",
 			message: "invalid or expired token",
 		});
 		return;

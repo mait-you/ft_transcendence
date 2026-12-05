@@ -26,7 +26,7 @@ async function registerUser(req: Request, res: Response) {
 		if (existUser) {
 			return res.status(409).json({
 				status: "error",
-				code: "EMAIL_ALREADY_EXISTS",
+				code: "EMAIL_TAKEN",
 				message: "Email is already registered",
 			});
 		}
@@ -39,7 +39,7 @@ async function registerUser(req: Request, res: Response) {
 			const isUsername = String(err.meta?.target ?? "").includes("username");
 			return res.status(409).json({
 				status: "error",
-				code: isUsername ? "USERNAME_TAKEN" : "EMAIL_ALREADY_EXISTS",
+				code: isUsername ? "USERNAME_TAKEN" : "EMAIL_TAKEN",
 				message: isUsername ? "Username is already taken" : "Email is already registered",
 			});
 		}
@@ -151,7 +151,7 @@ async function refreshToken(req: Request, res: Response) {
 		if (!refreshToken) {
 			return res.status(401).json({
 				status: "fail",
-				code: "REFRESH_TOKEN_MISSING",
+				code: "TOKEN_MISSING",
 				message: "No refresh token provided",
 			});
 		}
@@ -160,7 +160,7 @@ async function refreshToken(req: Request, res: Response) {
 		} catch {
 			return res.status(403).json({
 				status: "error",
-				code: "INVALID_REFRESH_TOKEN",
+				code: "TOKEN_INVALID",
 				message: "Invalid or expired refresh token",
 			});
 		}

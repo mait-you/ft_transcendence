@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { toast } from "@heroui/react";
-import { useTranslation } from "react-i18next";
 
 import type { Language } from "@/contexts/LanguageContext";
 import type { Theme } from "@/contexts/ThemeContext";
@@ -10,20 +9,17 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 
 export const PreferenceControls = () => {
-	const { i18n } = useTranslation();
-	const activeLanguage = i18n.resolvedLanguage;
 	const { user, isSaving, error, clearError, savePreferences } = useProfile();
 	const { language, setLanguage } = useLanguage();
 	const { theme, setTheme } = useTheme();
 
 	useEffect(() => {
-		if (!error || activeLanguage !== language) {
+		if (!error) {
 			return;
 		}
-
 		toast.danger(error);
 		clearError();
-	}, [activeLanguage, language, error, clearError]);
+	}, [error, clearError]);
 
 	const handleLanguageChange = async (userLang: Language) => {
 		if (isSaving) {
