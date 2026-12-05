@@ -4,18 +4,7 @@
 	"metadata": {
 		"name": "eventra-infra-health",
 		"namespace": "default",
-		"uid": "f09a5364-0597-492c-b0f9-8c987667d857",
-		"resourceVersion": "1796327207328996",
-		"generation": 1,
-		"creationTimestamp": "2026-12-03T19:46:47Z",
-		"labels": {
-			"grafana.app/deprecatedInternalID": "2877577914388480"
-		},
-		"annotations": {
-			"grafana.app/createdBy": "user:eg663oasnqneoa",
-			"grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
-			"grafana.app/updatedBy": "user:eg663oasnqneoa"
-		}
+		"uid": "f09a5364-0597-492c-b0f9-8c987667d857"
 	},
 	"spec": {
 		"annotations": [

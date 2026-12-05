@@ -2,20 +2,9 @@
 	"apiVersion": "dashboard.grafana.app/v2",
 	"kind": "Dashboard",
 	"metadata": {
-		"name": "mut6lmf",
+		"name": "eventra-app-monitoring",
 		"namespace": "default",
-		"uid": "eea7b392-a126-4570-a839-23b5263ccc88",
-		"resourceVersion": "1796326274432990",
-		"generation": 1,
-		"creationTimestamp": "2026-12-03T19:31:14Z",
-		"labels": {
-			"grafana.app/deprecatedInternalID": "2873664879173632"
-		},
-		"annotations": {
-			"grafana.app/createdBy": "user:eg663oasnqneoa",
-			"grafana.app/saved-from-ui": "Grafana v13.3.2 (bd75498687)",
-			"grafana.app/updatedBy": "user:eg663oasnqneoa"
-		}
+		"uid": "eea7b392-a126-4570-a839-23b5263ccc88"
 	},
 	"spec": {
 		"annotations": [
@@ -230,7 +219,7 @@
 											},
 											"spec": {
 												"editorMode": "code",
-												"expr": "100 * (\n  sum(rate(http_requests_total{job=\"express\", status_code=~\"5..\"}[5m]))\n  or vector(0)\n) / (sum(rate(http_requests_total{job=\"express\"}[5m])) > 0)",
+												"expr": "100 * (\n  sum(rate(http_requests_total{job=\"express\",status_code=~\"5..\"}[5m]))\n  or vector(0)\n) / clamp_min(\n  sum(rate(http_requests_total{job=\"express\"}[5m]))\n  or vector(0),\n  0.000001\n)",
 												"legendFormat": "Error Rate (%)",
 												"range": true
 											}
