@@ -5,7 +5,7 @@ import { EncryptedPDFError, PDFDocument } from "pdf-lib";
 import { APPLICATION_PDF_URL_PREFIX, uploadedPdfUrlSchema } from "../validations/pdfValidation.js";
 import { AppError } from "./errors.js";
 
-const PRIVATE_UPLOADS_ROOT = path.resolve("uploads", "privet");
+const PRIVATE_UPLOADS_ROOT = path.resolve("uploads", "private");
 const APPLICATIONS_PDF_DIR = path.join(PRIVATE_UPLOADS_ROOT, "organizer-applications");
 
 async function validatePdf(buffer: Buffer): Promise<Buffer> {

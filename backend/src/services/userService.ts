@@ -348,12 +348,13 @@ async function submitOrganizerApplication(
 		throw new AppError(400, "You already have organizer access");
 	}
 
-	const existingPending = await prisma.organizer_applications.findFirst({
-		where: { user_id: userId, status: "pending" },
+	const existingApplication = await prisma.organizer_applications.findFirst({
+		where: { user_id: userId, status: { not: "rejected" } },
 		select: { id: true },
 	});
-	if (existingPending) {
-		throw new AppError(409, "You already have a pending organizer application");
+	const conflictMessage = "You already have a pending or approved organizer application";
+	if (existingApplication) {
+		throw new AppError(409, conflictMessage);
 	}
 
 	await validatePdf(fileBuffer);
@@ -371,6 +372,9 @@ async function submitOrganizerApplication(
 		});
 	} catch (err: unknown) {
 		await removePdf(documentPath);
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
+			throw new AppError(409, conflictMessage);
+		}
 		throw err;
 	}
 }

@@ -91,7 +91,7 @@ const App = () => {
 						<Route
 							path={ROUTES.BECOME_ORGANIZER}
 							element={
-								<ProtectedRoute>
+								<ProtectedRoute allowedRoles={["USER"]}>
 									<BecomeOrganizer />
 								</ProtectedRoute>
 							}

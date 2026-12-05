@@ -1,9 +1,9 @@
 import { useState, type SyntheticEvent } from "react";
-import { FieldError, Form, Label, ProgressBar, TextArea, TextField } from "@heroui/react";
+import { FieldError, Form, Label, TextArea, TextField } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuSend } from "react-icons/lu";
 
-import { Alert, Button } from "@/components/ui";
+import { Alert, Button, ProgressBar } from "@/components/ui";
 import { useSubmitOrganizerApplication } from "@/hooks";
 import type { OrganizerApplication } from "@/types";
 
@@ -114,17 +114,7 @@ export const OrganizerApplicationForm = ({ onSubmitted }: OrganizerApplicationFo
 				onValidationError={handleValidationError}
 			/>
 
-			{uploadProgress !== null && (
-				<ProgressBar value={uploadProgress} size="sm" color="accent" className="w-full">
-					<div className="flex items-center justify-between text-xs">
-						<Label className="text-secondary">{t("BecomeOrganizer.uploading")}</Label>
-						<ProgressBar.Output className="font-medium text-default" />
-					</div>
-					<ProgressBar.Track>
-						<ProgressBar.Fill />
-					</ProgressBar.Track>
-				</ProgressBar>
-			)}
+			<ProgressBar value={uploadProgress} label={t("BecomeOrganizer.uploading")} />
 
 			<div className="flex w-full flex-col gap-3 border-t-thin border-secondary pt-5 sm:flex-row sm:items-center sm:justify-between">
 				<p className="text-xs text-tertiary">{t("BecomeOrganizer.privacyNote")}</p>
