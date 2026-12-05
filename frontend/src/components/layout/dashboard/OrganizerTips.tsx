@@ -53,9 +53,12 @@ export const OrganizerTips = () => {
 					{tips.map(({ id, icon: Icon, title, body }) => (
 						<Accordion.Item key={id} id={id}>
 							<Accordion.Heading>
-								<Accordion.Trigger className="flex w-full items-center justify-between gap-3 py-3 text-left text-sm font-medium text-default transition-colors hover:text-primary focus:outline-none">
+								<Accordion.Trigger className="flex w-full items-center justify-between gap-3 rounded-sm py-3 text-left text-sm font-medium text-default transition-colors hover:text-primary focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
 									<span className="flex items-center gap-2.5">
-										<Icon className="size-4 shrink-0 text-primary" />
+										<Icon
+											className="size-4 shrink-0 text-primary"
+											aria-hidden="true"
+										/>
 										{title}
 									</span>
 									<Accordion.Indicator className="size-4 shrink-0 text-secondary transition-transform duration-200 group-data-expanded:rotate-180" />

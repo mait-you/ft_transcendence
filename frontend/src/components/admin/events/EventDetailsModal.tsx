@@ -29,7 +29,10 @@ export const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) =>
 		<Modal isOpen={event !== null} onOpenChange={(isOpen) => !isOpen && onClose()}>
 			<Modal.Backdrop variant="opaque">
 				<Modal.Container size="lg" placement="center">
-					<Modal.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised max-h-[90vh] overflow-y-auto">
+					<Modal.Dialog
+						aria-labelledby="event-details-title"
+						className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised max-h-[90vh] overflow-y-auto"
+					>
 						<Modal.CloseTrigger />
 						<Modal.Header className="flex flex-col gap-1 p-0 pb-4">
 							<div className="flex items-center gap-2">
@@ -44,7 +47,10 @@ export const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) =>
 									</span>
 								)}
 							</div>
-							<h3 className="font-display text-xl font-bold text-default mt-1">
+							<h3
+								id="event-details-title"
+								className="font-display text-xl font-bold text-default mt-1"
+							>
 								{event.title}
 							</h3>
 						</Modal.Header>
@@ -80,7 +86,10 @@ export const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) =>
 
 							<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
 								<div className="flex items-start gap-2.5 rounded-lg bg-surface-raised p-3 border-thin border-default">
-									<LuCalendar className="size-4 text-primary shrink-0 mt-0.5" />
+									<LuCalendar
+										className="size-4 text-primary shrink-0 mt-0.5"
+										aria-hidden="true"
+									/>
 									<div className="flex flex-col">
 										<span className="text-xs text-secondary">
 											{t("AdminEvents.dateTime")}
@@ -97,7 +106,10 @@ export const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) =>
 								</div>
 
 								<div className="flex items-start gap-2.5 rounded-lg bg-surface-raised p-3 border-thin border-default">
-									<LuMapPin className="size-4 text-primary shrink-0 mt-0.5" />
+									<LuMapPin
+										className="size-4 text-primary shrink-0 mt-0.5"
+										aria-hidden="true"
+									/>
 									<div className="flex flex-col">
 										<span className="text-xs text-secondary">
 											{t("AdminEvents.location")}
@@ -109,7 +121,10 @@ export const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) =>
 								</div>
 
 								<div className="flex items-start gap-2.5 rounded-lg bg-surface-raised p-3 border-thin border-default">
-									<LuTag className="size-4 text-primary shrink-0 mt-0.5" />
+									<LuTag
+										className="size-4 text-primary shrink-0 mt-0.5"
+										aria-hidden="true"
+									/>
 									<div className="flex flex-col">
 										<span className="text-xs text-secondary">
 											{t("AdminEvents.price")}
@@ -121,7 +136,10 @@ export const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) =>
 								</div>
 
 								<div className="flex items-start gap-2.5 rounded-lg bg-surface-raised p-3 border-thin border-default">
-									<LuTicket className="size-4 text-primary shrink-0 mt-0.5" />
+									<LuTicket
+										className="size-4 text-primary shrink-0 mt-0.5"
+										aria-hidden="true"
+									/>
 									<div className="flex flex-col">
 										<span className="text-xs text-secondary">
 											{t("AdminEvents.capacity")}

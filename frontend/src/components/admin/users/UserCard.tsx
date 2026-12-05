@@ -61,13 +61,18 @@ export const UserCard = ({
 				<div className="flex items-center gap-1.5">
 					<button
 						type="button"
-						className={`inline-flex items-center gap-1 transition-transform ${
+						className={`inline-flex items-center gap-1 rounded-sm transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
 							isProtected
 								? "cursor-default opacity-80"
 								: "cursor-pointer hover:scale-105"
 						}`}
 						disabled={isProtected}
 						onClick={() => !isProtected && onChangeRole?.(user)}
+						aria-label={
+							isProtected
+								? `${t("AdminUsers.actions.protected")}: ${user.display_name}`
+								: `${t("AdminUsers.actions.changeRole")}: ${user.display_name}`
+						}
 						title={
 							isCurrent
 								? t("AdminUsers.actions.cannotChangeSelfRole")

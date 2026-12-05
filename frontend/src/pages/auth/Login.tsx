@@ -119,14 +119,18 @@ export const Login = () => {
 					</Alert>
 				)}
 				{error && (
-					<Alert variant="danger" title={t("Login.failedTitle")}>
-						{error}
-					</Alert>
+					<div role="alert">
+						<Alert variant="danger" title={t("Login.failedTitle")}>
+							{error}
+						</Alert>
+					</div>
 				)}
 				{errorFromUrl && (
-					<Alert variant="danger" title={t("Login.googleFailedTitle")}>
-						{getOAuthErrorMessage(errorFromUrl)}
-					</Alert>
+					<div role="alert">
+						<Alert variant="danger" title={t("Login.googleFailedTitle")}>
+							{getOAuthErrorMessage(errorFromUrl)}
+						</Alert>
+					</div>
 				)}
 				<TextField isInvalid={!!fieldErrors.email} isRequired>
 					<Label className="text-md font-medium text-default">
@@ -170,7 +174,11 @@ export const Login = () => {
 								}
 								className="max-w-max"
 							>
-								{showPassword ? <LuEyeOff /> : <LuEye />}
+								{showPassword ? (
+									<LuEyeOff aria-hidden="true" />
+								) : (
+									<LuEye aria-hidden="true" />
+								)}
 							</Button>
 						</InputGroup.Suffix>
 					</InputGroup>
@@ -210,7 +218,7 @@ export const Login = () => {
 					className="w-full gap-3"
 					onClick={handleGoogleLogin}
 				>
-					<FcGoogle />
+					<FcGoogle aria-hidden="true" />
 					{t("Login.continueWithGoogle")}
 				</Button>
 			</div>

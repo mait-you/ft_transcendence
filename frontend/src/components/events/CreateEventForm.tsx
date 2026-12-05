@@ -200,7 +200,11 @@ export const CreateEventForm = () => {
 			}}
 			className="space-y-6"
 		>
-			{error && <Alert variant="danger">{error}</Alert>}
+			{error && (
+				<div role="alert">
+					<Alert variant="danger">{error}</Alert>
+				</div>
+			)}
 
 			{/* ================= CARD 1: GENERAL DETAILS ================= */}
 			<div className="bg-surface-raised border-thin border-default rounded-xl p-6 shadow-raised space-y-4">
@@ -446,11 +450,11 @@ export const CreateEventForm = () => {
 					accept="image/jpeg,image/png,image/webp"
 					onChange={handleImageFileChange}
 					disabled={submittingAction !== null}
-					className="hidden"
+					className="sr-only peer"
 				/>
 
 				{previewUrl && !imageError ? (
-					<div className="space-y-3">
+					<div className="space-y-3 peer-focus-visible:[&_label]:outline-2 peer-focus-visible:[&_label]:outline-offset-2 peer-focus-visible:[&_label]:outline-primary">
 						<div className="relative aspect-video w-full max-w-lg overflow-hidden rounded-xl border border-default bg-surface-sunken shadow-xs">
 							<img
 								src={previewUrl}
@@ -468,7 +472,7 @@ export const CreateEventForm = () => {
 										: "cursor-pointer"
 								}`}
 							>
-								<LuUpload className="size-3.5" />
+								<LuUpload className="size-3.5" aria-hidden="true" />
 								Change Image
 							</label>
 							<Button
@@ -483,7 +487,7 @@ export const CreateEventForm = () => {
 								}}
 								className="text-danger hover:bg-danger-soft text-xs"
 							>
-								<LuTrash2 className="size-3.5 mr-1" />
+								<LuTrash2 className="size-3.5 mr-1" aria-hidden="true" />
 								Remove
 							</Button>
 						</div>
@@ -491,7 +495,7 @@ export const CreateEventForm = () => {
 				) : (
 					<label
 						htmlFor="cover-image-upload"
-						className={`flex aspect-video w-full max-w-lg flex-col items-center justify-center rounded-xl border-2 border-dashed border-default bg-surface-sunken hover:border-primary/60 hover:bg-surface-hovered text-secondary transition-all p-6 ${
+						className={`flex aspect-video w-full max-w-lg flex-col items-center justify-center rounded-xl border-2 border-dashed border-default bg-surface-sunken hover:border-primary/60 hover:bg-surface-hovered peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary text-secondary transition-all p-6 ${
 							submittingAction !== null
 								? "opacity-70 pointer-events-none cursor-wait"
 								: "cursor-pointer"
@@ -499,7 +503,7 @@ export const CreateEventForm = () => {
 					>
 						<div className="flex flex-col items-center gap-2 text-center">
 							<div className="p-3 rounded-full bg-surface border border-default shadow-xs text-primary">
-								<LuUpload className="size-6" />
+								<LuUpload className="size-6" aria-hidden="true" />
 							</div>
 							<div>
 								<p className="text-sm font-semibold text-default">

@@ -35,6 +35,7 @@ export const EventActionButtons = ({
 					<Button
 						variant="secondary"
 						size="sm"
+						aria-label={`${t("EventActionButtons.actionEdit")}: ${event.title}`}
 						onClick={() => navigate(`/dashboard/events/${event.id}/edit`)}
 					>
 						{t("EventActionButtons.actionEdit")}
@@ -42,6 +43,7 @@ export const EventActionButtons = ({
 					<Button
 						variant="primary"
 						size="sm"
+						aria-label={`${t("EventActionButtons.actionSubmit")}: ${event.title}`}
 						isPending={loading === event.id}
 						isDisabled={loading !== null}
 						onClick={() => onSubmit(event.id)}
@@ -69,6 +71,7 @@ export const EventActionButtons = ({
 						variant="ghost-soft"
 						className="text-primary"
 						size="sm"
+						aria-label={`${t("EventActionButtons.actionView")}: ${event.title}`}
 						onClick={() => onView(event)}
 					>
 						{t("EventActionButtons.actionView")}
@@ -81,6 +84,7 @@ export const EventActionButtons = ({
 					<Button
 						variant="primary"
 						size="sm"
+						aria-label={`${t("EventActionButtons.actionPublish")}: ${event.title}`}
 						isPending={loading === event.id}
 						isDisabled={loading !== null}
 						onClick={() => onPublish(event.id)}
@@ -108,6 +112,7 @@ export const EventActionButtons = ({
 						variant="ghost-soft"
 						className="text-primary"
 						size="sm"
+						aria-label={`${t("EventActionButtons.actionView")}: ${event.title}`}
 						onClick={() => onView(event)}
 					>
 						{t("EventActionButtons.actionView")}
@@ -115,6 +120,7 @@ export const EventActionButtons = ({
 					<Button
 						variant="primary"
 						size="sm"
+						aria-label={`${t("EventActionButtons.actionUnpublish")}: ${event.title}`}
 						isPending={loading === event.id}
 						isDisabled={loading !== null}
 						onClick={() => onUnpublish(event.id)}
@@ -131,6 +137,7 @@ export const EventActionButtons = ({
 					<Button
 						variant="secondary"
 						size="sm"
+						aria-label={`${t("EventActionButtons.actionEdit")}: ${event.title}`}
 						onClick={() => navigate(`/dashboard/events/${event.id}/edit`)}
 					>
 						{t("EventActionButtons.actionEdit")}
@@ -138,6 +145,7 @@ export const EventActionButtons = ({
 					<Button
 						variant="primary"
 						size="sm"
+						aria-label={`${t("EventActionButtons.actionSubmit")}: ${event.title}`}
 						isPending={loading === event.id}
 						isDisabled={loading !== null}
 						onClick={() => onSubmit(event.id)}
@@ -165,6 +173,7 @@ export const EventActionButtons = ({
 						variant="ghost-soft"
 						className="text-primary"
 						size="sm"
+						aria-label={`${t("EventActionButtons.actionView")}: ${event.title}`}
 						onClick={() => onView(event)}
 					>
 						{t("EventActionButtons.actionView")}
