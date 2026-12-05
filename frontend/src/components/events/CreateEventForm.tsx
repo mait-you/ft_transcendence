@@ -12,6 +12,7 @@ import {
 	TextField,
 	toast,
 } from "@heroui/react";
+import { useObjectUrl } from "@reactuses/core";
 import axios from "axios";
 import { z } from "zod";
 import { useNavigate } from "react-router-dom";
@@ -19,7 +20,6 @@ import { LuTrash2, LuUpload } from "react-icons/lu";
 
 import { Alert, Button, ProgressBar } from "@/components/ui";
 import { ROUTES } from "@/constants";
-import { useBlobPreview, usePrivateFilePreview } from "@/hooks";
 import { fetchCategories } from "@/services/categoryService";
 import { createEvent, submitEvent, uploadEventCover } from "@/services/eventService";
 import { createEventSchema } from "@/validations/eventValidation";
@@ -51,9 +51,7 @@ export const CreateEventForm = () => {
 	const [eventCapacity, setEventCapacity] = useState("");
 	const [coverFile, setCoverFile] = useState<File | null>(null);
 	const [coverPath, setCoverPath] = useState("");
-	const localCoverPreviewUrl = useBlobPreview(coverFile);
-	const uploadedCoverPreviewUrl = usePrivateFilePreview(coverFile ? null : coverPath || null);
-	const coverPreviewUrl = localCoverPreviewUrl ?? uploadedCoverPreviewUrl;
+	const previewUrl = useObjectUrl(coverFile ?? undefined);
 	const [coverUploadProgress, setCoverUploadProgress] = useState<number | null>(null);
 	const [imageError, setImageError] = useState(false);
 
@@ -447,11 +445,11 @@ export const CreateEventForm = () => {
 					className="hidden"
 				/>
 
-				{coverPreviewUrl && !imageError ? (
+				{previewUrl && !imageError ? (
 					<div className="space-y-3">
 						<div className="relative aspect-video w-full max-w-lg overflow-hidden rounded-xl border border-default bg-surface-sunken shadow-xs">
 							<img
-								src={coverPreviewUrl}
+								src={previewUrl}
 								alt="Event cover preview"
 								className="h-full w-full object-cover"
 								onError={() => setImageError(true)}

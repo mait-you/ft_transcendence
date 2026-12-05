@@ -105,12 +105,7 @@ export const PdfUploadField = ({
 			/>
 
 			{file ? (
-				<PdfPreview
-					key={`${file.name}-${file.size}-${file.lastModified}`}
-					file={file}
-					onChangeFile={openFilePicker}
-					onRemoveFile={onRemoveFile}
-				/>
+				<PdfPreview file={file} onChangeFile={openFilePicker} onRemoveFile={onRemoveFile} />
 			) : (
 				<Button
 					type="button"

@@ -1,9 +1,9 @@
 import { useState } from "react";
+import { useObjectUrl } from "@reactuses/core";
 import { useTranslation } from "react-i18next";
 import { LuExternalLink, LuEye, LuEyeOff, LuFileText, LuTrash2, LuUpload } from "react-icons/lu";
 
 import { Button } from "@/components/ui";
-import { useBlobPreview } from "@/hooks";
 import { formatFileSize } from "@/validations/fileValidation";
 
 type PdfPreviewProps = {
@@ -15,7 +15,7 @@ type PdfPreviewProps = {
 export const PdfPreview = ({ file, onChangeFile, onRemoveFile }: PdfPreviewProps) => {
 	const { t } = useTranslation();
 	const [showPreview, setShowPreview] = useState(true);
-	const previewUrl = useBlobPreview(file);
+	const previewUrl = useObjectUrl(file ?? undefined);
 
 	return (
 		<div className="flex flex-col gap-3 rounded-xl border border-default bg-surface p-4">

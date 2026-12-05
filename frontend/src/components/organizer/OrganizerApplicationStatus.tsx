@@ -7,7 +7,6 @@ import { useLanguage } from "@/hooks";
 import { fetchPrivateFileBlob } from "@/services/fileService";
 import type { OrganizerApplication, OrganizerApplicationStatusType } from "@/types";
 import { getApiErrorMessage } from "@/utils/apiError";
-import { createFilePreview } from "@/utils/filePreview";
 import { formatDate } from "@/utils/formatDate";
 
 type OrganizerApplicationStatusProps = {
@@ -41,9 +40,9 @@ export const OrganizerApplicationStatus = ({
 		setPdfError(null);
 		try {
 			const blob = await fetchPrivateFileBlob(application.document_path);
-			const preview = createFilePreview(blob);
-			window.open(preview.url, "_blank", "noopener,noreferrer");
-			window.setTimeout(() => preview.revoke(), 60_000);
+			const objectUrl = URL.createObjectURL(blob);
+			window.open(objectUrl, "_blank", "noopener,noreferrer");
+			window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
 		} catch (err) {
 			setPdfError(getApiErrorMessage(err, t("BecomeOrganizer.openPdfError")));
 		} finally {

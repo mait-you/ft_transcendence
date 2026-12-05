@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Badge, Description, Form, Input, toast } from "@heroui/react";
+import { useObjectUrl } from "@reactuses/core";
 import { useTranslation } from "react-i18next";
 import { LuImageUp, LuCheck, LuSquarePen, LuTrash2, LuX } from "react-icons/lu";
 
 import { Avatar, Button, Chip, ProgressBar } from "@/components/ui";
-import { useBlobPreview, useLanguage } from "@/hooks";
+import { useLanguage } from "@/hooks";
 import type { ProfileField } from "@/pages/user/Profile";
 import type { MeUser, PublicUser } from "@/types";
 import { MAX_IMAGE_SIZE_MB, validateImageFile } from "@/validations/fileValidation";
@@ -59,24 +60,25 @@ export const ProfileHeader = ({
 	);
 	const isEditable = Boolean(setEditingField);
 
-	if (selectedImage && selectedImage.field !== editingField) {
+	const activeImage =
+		selectedImage && selectedImage.field === editingField ? selectedImage : null;
+
+	if (selectedImage && !activeImage) {
 		setSelectedImage(null);
 	}
 
-	const avatarPreviewUrl = useBlobPreview(
-		selectedImage?.field === "avatar" ? selectedImage.file : null,
-	);
-	const bannerPreviewUrl = useBlobPreview(
-		selectedImage?.field === "banner" ? selectedImage.file : null,
-	);
-	const avatarSrc = avatarPreviewUrl ?? user.avatar_path;
-	const bannerSrc = bannerPreviewUrl ?? user.banner_path;
+	const previewUrl = useObjectUrl(activeImage?.file ?? undefined);
+	const avatarSrc =
+		activeImage?.field === "avatar" ? (previewUrl ?? user.avatar_path) : user.avatar_path;
+	const bannerSrc =
+		activeImage?.field === "banner" ? (previewUrl ?? user.banner_path) : user.banner_path;
 
 	const handleEdit = (field: ImageField) => {
 		if (!clearError || !setEditingField) {
 			return;
 		}
 		clearError();
+		setSelectedImage(null);
 		setEditingField(field);
 	};
 
@@ -187,7 +189,7 @@ export const ProfileHeader = ({
 		const size = isAvatar ? "sm" : "md";
 		const buttonClassName = isAvatar ? "size-8" : undefined;
 
-		if (selectedImage?.field === field) {
+		if (activeImage?.field === field) {
 			return (
 				<div className="flex shrink-0 gap-1">
 					<Button

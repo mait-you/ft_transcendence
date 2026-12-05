@@ -1,9 +1,8 @@
+import { useObjectUrl } from "@reactuses/core";
 import { useQuery } from "@tanstack/react-query";
 
 import { useAuth } from "@/hooks/auth/useAuth";
 import { fetchPrivateFileBlob } from "@/services/fileService";
-
-import { useBlobPreview } from "./useBlobPreview";
 
 export const usePrivateFilePreview = (path: string | null | undefined): string | null => {
 	const { user } = useAuth();
@@ -16,7 +15,9 @@ export const usePrivateFilePreview = (path: string | null | undefined): string |
 		retry: false,
 	});
 
-	return useBlobPreview(apiPath ? blob : null);
+	const previewUrl = useObjectUrl(apiPath ? blob : undefined);
+
+	return previewUrl ?? null;
 };
 
 export default usePrivateFilePreview;
