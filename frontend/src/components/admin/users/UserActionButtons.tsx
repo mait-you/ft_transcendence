@@ -8,6 +8,7 @@ export interface UserActionButtonsProps {
 	onViewUser?: (user: AdminUserView) => void;
 	onChangeRole?: (user: AdminUserView) => void;
 	onToggleStatus?: (user: AdminUserView) => void;
+	onDeleteUser?: (user: AdminUserView) => void;
 }
 
 export const UserActionButtons = ({
@@ -16,11 +17,12 @@ export const UserActionButtons = ({
 	onViewUser,
 	onChangeRole,
 	onToggleStatus,
+	onDeleteUser,
 }: UserActionButtonsProps) => {
 	const { t } = useTranslation();
 
 	return (
-		<div className="flex items-center gap-2">
+		<div className="flex flex-wrap items-center gap-2">
 			<Button variant="secondary" size="sm" onClick={() => onViewUser?.(user)}>
 				{t("AdminUsers.actions.view")}
 			</Button>
@@ -47,6 +49,9 @@ export const UserActionButtons = ({
 						{user.is_active
 							? t("AdminUsers.actions.deactivate")
 							: t("AdminUsers.actions.activate")}
+					</Button>
+					<Button variant="danger" size="sm" onClick={() => onDeleteUser?.(user)}>
+						{t("AdminUsers.actions.delete")}
 					</Button>
 				</>
 			)}

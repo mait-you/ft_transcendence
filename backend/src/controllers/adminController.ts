@@ -11,6 +11,7 @@ import {
 	adminFetchUserById,
 	updateUserRole,
 	updateUserStatus,
+	adminDeleteUserById,
 	adminFetchAllEvents,
 	adminFetchEventById,
 	adminApproveEventById,
@@ -130,6 +131,34 @@ async function changeUserStatus(req: Request, res: Response) {
 			return res.status(404).json({ status: "error", message: "user not found" });
 		}
 		res.status(200).json({ status: "success", data: user });
+	} catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		res.status(500).json({ status: "error", message: "internal server error" });
+	}
+}
+
+async function adminDeleteUser(req: Request, res: Response) {
+	try {
+		const parsedId = uuidSchema.safeParse(req.params.id);
+		if (!parsedId.success) {
+			return res.status(400).json({ status: "error", message: "Invalid user id" });
+		}
+		if (req.user!.id.toLowerCase() === parsedId.data.toLowerCase()) {
+			return res
+				.status(400)
+				.json({ status: "error", message: "Admin cannot delete their own account" });
+		}
+		const user = await adminDeleteUserById(parsedId.data);
+		if (!user) {
+			return res.status(404).json({ status: "error", message: "user not found" });
+		}
+		res.status(200).json({
+			status: "success",
+			message: "User deleted successfully",
+			data: user,
+		});
 	} catch (err: unknown) {
 		if (err instanceof Error) {
 			console.error(err.message);
@@ -415,6 +444,7 @@ export {
 	adminGetUser,
 	changeUserRole,
 	changeUserStatus,
+	adminDeleteUser,
 	adminGetEvents,
 	adminGetEvent,
 	adminApproveEvent,
