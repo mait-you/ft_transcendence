@@ -1,5 +1,5 @@
 import { prisma } from "../config/prisma.js";
-import { Prisma } from "@prisma/client";
+import { Prisma, ticket_status } from "@prisma/client";
 import type { UserRole } from "../types/auth.types.js";
 import type { User } from "../types/user.types.js";
 import type { Event, EventStatus } from "../types/event.types.js";
@@ -9,7 +9,7 @@ import type {
 	DashboardData,
 	ranges,
 } from "../types/adminDashboard.types.js";
-import { createNotification } from "./notificationsService.js";
+import { createNotification, notifyEventChange } from "./notificationsService.js";
 import { emitNotification } from "../config/socket.js";
 import { removeImage } from "../utils/image.js";
 import { removePdf } from "../utils/pdf.js";
@@ -104,6 +104,13 @@ async function adminFetchUserById(id: string): Promise<AdminUserDetail | null> {
 
 async function updateUserRole(id: string, role: UserRole): Promise<AdminUserView | null> {
 	try {
+		const current = await prisma.users.findUnique({
+			where: { id },
+			select: { user_role: true },
+		});
+		if (!current) {
+			return null;
+		}
 		const user = await prisma.users.update({
 			where: { id },
 			data: {
@@ -111,6 +118,9 @@ async function updateUserRole(id: string, role: UserRole): Promise<AdminUserView
 			},
 			select: adminUserSelect,
 		});
+		if (current.user_role !== role) {
+			await notifyEventChange([user.id], { action: "role_changed", role }, null);
+		}
 		return user;
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
@@ -145,7 +155,10 @@ async function updateUserStatus(
 	}
 }
 
-async function adminDeleteUserById(id: string): Promise<{ id: string } | "ADMIN_PROTECTED" | null> {
+async function adminDeleteUserById(
+	id: string,
+	actorId?: string,
+): Promise<{ id: string } | "ADMIN_PROTECTED" | null> {
 	const existingUser = await prisma.users.findUnique({
 		where: { id },
 		select: {
@@ -153,7 +166,7 @@ async function adminDeleteUserById(id: string): Promise<{ id: string } | "ADMIN_
 			user_role: true,
 			avatar_path: true,
 			banner_path: true,
-			events: { select: { cover_path: true } },
+			events: { select: { id: true, title: true, cover_path: true } },
 			organizer_applications: { select: { document_path: true } },
 			tickets: {
 				where: { status: { not: "cancelled" } },
@@ -167,6 +180,16 @@ async function adminDeleteUserById(id: string): Promise<{ id: string } | "ADMIN_
 	if (existingUser.user_role === "ADMIN") {
 		return "ADMIN_PROTECTED";
 	}
+	const eventIds = existingUser.events.map((event) => event.id);
+	const ticketHolders = await prisma.tickets.findMany({
+		where: {
+			event_id: { in: eventIds },
+			status: { in: [ticket_status.active, ticket_status.used] },
+			user_id: { not: id },
+		},
+		select: { event_id: true, user_id: true },
+		distinct: ["event_id", "user_id"],
+	});
 	try {
 		const user = await prisma.users.delete({
 			where: { id, user_role: { not: "ADMIN" } },
@@ -189,6 +212,20 @@ async function adminDeleteUserById(id: string): Promise<{ id: string } | "ADMIN_
 					data: { remaining_tickets: remaining >= 0 ? remaining : 0 },
 				});
 			}
+		}
+
+		for (const event of existingUser.events) {
+			const holderIds = ticketHolders
+				.filter((ticket) => ticket.event_id === event.id && ticket.user_id !== actorId)
+				.map((ticket) => ticket.user_id);
+			if (holderIds.length === 0) {
+				continue;
+			}
+			await notifyEventChange(
+				holderIds,
+				{ action: "event_deleted", eventTitle: event.title },
+				null,
+			);
 		}
 
 		await removeImage(existingUser.avatar_path, "avatar");
@@ -387,8 +424,23 @@ async function adminRejectEventById(id: string, reason: string): Promise<AdminEv
 	}
 }
 
-async function adminSuspendEventById(id: string): Promise<AdminEventDetail | null> {
+async function adminSuspendEventById(
+	id: string,
+	actorId?: string,
+): Promise<AdminEventDetail | null> {
 	try {
+		const current = await prisma.events.findUnique({
+			where: { id },
+			select: { title: true, organizer_id: true },
+		});
+		if (!current) {
+			return null;
+		}
+		const holders = await prisma.tickets.findMany({
+			where: { event_id: id, status: { in: ["active", "used"] } },
+			distinct: ["user_id"],
+			select: { user_id: true },
+		});
 		const event = await prisma.events.update({
 			where: {
 				id,
@@ -399,6 +451,13 @@ async function adminSuspendEventById(id: string): Promise<AdminEventDetail | nul
 			},
 			select: adminEventSelect,
 		});
+		await notifyEventChange(
+			[current.organizer_id, ...holders.map(({ user_id }) => user_id)].filter(
+				(userId) => userId !== actorId,
+			),
+			{ action: "event_suspended", eventTitle: current.title },
+			id,
+		);
 		return { ...event, price: event.price.toString() };
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
@@ -408,8 +467,23 @@ async function adminSuspendEventById(id: string): Promise<AdminEventDetail | nul
 	}
 }
 
-async function adminRestoreEventById(id: string): Promise<AdminEventDetail | null> {
+async function adminRestoreEventById(
+	id: string,
+	actorId?: string,
+): Promise<AdminEventDetail | null> {
 	try {
+		const current = await prisma.events.findUnique({
+			where: { id },
+			select: { title: true, organizer_id: true },
+		});
+		if (!current) {
+			return null;
+		}
+		const holders = await prisma.tickets.findMany({
+			where: { event_id: id, status: { in: ["active", "used"] } },
+			distinct: ["user_id"],
+			select: { user_id: true },
+		});
 		const event = await prisma.events.update({
 			where: {
 				id,
@@ -421,6 +495,13 @@ async function adminRestoreEventById(id: string): Promise<AdminEventDetail | nul
 			},
 			select: adminEventSelect,
 		});
+		await notifyEventChange(
+			[current.organizer_id, ...holders.map(({ user_id }) => user_id)].filter(
+				(userId) => userId !== actorId,
+			),
+			{ action: "event_restored", eventTitle: current.title },
+			id,
+		);
 		return { ...event, price: event.price.toString() };
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
@@ -430,12 +511,31 @@ async function adminRestoreEventById(id: string): Promise<AdminEventDetail | nul
 	}
 }
 
-async function adminDeleteById(id: string): Promise<{ id: string } | null> {
+async function adminDeleteById(id: string, actorId?: string): Promise<{ id: string } | null> {
 	try {
+		const current = await prisma.events.findUnique({
+			where: { id },
+			select: { title: true, organizer_id: true },
+		});
+		if (!current) {
+			return null;
+		}
+		const holders = await prisma.tickets.findMany({
+			where: { event_id: id, status: { in: ["active", "used"] } },
+			distinct: ["user_id"],
+			select: { user_id: true },
+		});
 		const event = await prisma.events.delete({
 			where: { id },
 			select: { id: true, cover_path: true },
 		});
+		await notifyEventChange(
+			[current.organizer_id, ...holders.map(({ user_id }) => user_id)].filter(
+				(userId) => userId !== actorId,
+			),
+			{ action: "event_deleted", eventTitle: current.title },
+			null,
+		);
 		await removeImage(event.cover_path, "cover");
 		return { id: event.id };
 	} catch (err: unknown) {
@@ -616,6 +716,10 @@ const adminApplicationSelect = {
 	},
 } as const;
 
+type AdminApplicationRow = Prisma.organizer_applicationsGetPayload<{
+	select: typeof adminApplicationSelect;
+}>;
+
 async function adminFetchOrganizerApplications() {
 	return prisma.organizer_applications.findMany({
 		orderBy: { submitted_at: "desc" },
@@ -624,23 +728,24 @@ async function adminFetchOrganizerApplications() {
 }
 
 async function adminApproveOrganizerApplication(id: string) {
+	let updated: AdminApplicationRow | "NOT_PENDING" | null;
 	try {
-		return await prisma.$transaction(async (tx) => {
-			const updated = await tx.organizer_applications.update({
+		updated = await prisma.$transaction(async (tx) => {
+			const application = await tx.organizer_applications.update({
 				where: { id, status: "pending" },
 				data: { status: "approved" },
 				select: adminApplicationSelect,
 			});
 
-			if (updated.users.user_role === "USER") {
+			if (application.users.user_role === "USER") {
 				await tx.users.update({
-					where: { id: updated.user_id },
+					where: { id: application.user_id },
 					data: { user_role: "ORGANIZER" },
 				});
-				updated.users.user_role = "ORGANIZER";
+				application.users.user_role = "ORGANIZER";
 			}
 
-			return updated;
+			return application;
 		});
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
@@ -648,15 +753,21 @@ async function adminApproveOrganizerApplication(id: string) {
 				where: { id },
 				select: { id: true },
 			});
-			return existing ? ("NOT_PENDING" as const) : null;
+			updated = existing ? ("NOT_PENDING" as const) : null;
+		} else {
+			throw err;
 		}
-		throw err;
 	}
+	if (updated && updated !== "NOT_PENDING") {
+		await notifyEventChange([updated.user_id], { action: "application_approved" }, null);
+	}
+	return updated;
 }
 
 async function adminRejectOrganizerApplication(id: string) {
+	let updated: AdminApplicationRow | "NOT_PENDING" | null;
 	try {
-		return await prisma.organizer_applications.update({
+		updated = await prisma.organizer_applications.update({
 			where: { id, status: "pending" },
 			data: { status: "rejected" },
 			select: adminApplicationSelect,
@@ -667,10 +778,15 @@ async function adminRejectOrganizerApplication(id: string) {
 				where: { id },
 				select: { id: true },
 			});
-			return existing ? ("NOT_PENDING" as const) : null;
+			updated = existing ? ("NOT_PENDING" as const) : null;
+		} else {
+			throw err;
 		}
-		throw err;
 	}
+	if (updated && updated !== "NOT_PENDING") {
+		await notifyEventChange([updated.user_id], { action: "application_rejected" }, null);
+	}
+	return updated;
 }
 
 export {

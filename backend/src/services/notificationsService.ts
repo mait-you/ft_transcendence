@@ -5,6 +5,7 @@ import type { NotificationQuery } from "../types/notification.types.js";
 import type { notification_type, Prisma } from "@prisma/client";
 
 import type { NotificationPayload } from "../types/notification.types.js";
+import { emitNotification } from "../config/socket.js";
 import { NotificationPayloadSchema } from "../validations/notificationValidation.js";
 import { notificationInclude, toNotificationDTO } from "../utils/notificationUtils.js";
 
@@ -13,7 +14,7 @@ const createNotification = async (
 	tx: Prisma.TransactionClient,
 	type: notification_type,
 	payload: NotificationPayload,
-	eventId: string,
+	eventId: string | null,
 ) => {
 	try {
 		const validatedPayload = NotificationPayloadSchema.parse(payload);
@@ -31,6 +32,41 @@ const createNotification = async (
 		console.error("Failed to create notification:", err);
 	}
 };
+
+async function notifyEventChange(
+	userIds: string[],
+	payload: NotificationPayload,
+	eventId: string | null,
+): Promise<void> {
+	for (const userId of new Set(userIds)) {
+		const notification = await createNotification(
+			userId,
+			prisma,
+			"announcement",
+			payload,
+			eventId,
+		);
+		if (notification) {
+			emitNotification(userId, toNotificationDTO(notification));
+		}
+	}
+}
+
+async function notifyAdmins(payload: NotificationPayload, excludeUserId?: string): Promise<void> {
+	try {
+		const admins = await prisma.users.findMany({
+			where: { user_role: "ADMIN", is_active: true },
+			select: { id: true },
+		});
+		await notifyEventChange(
+			admins.map(({ id }) => id).filter((id) => id !== excludeUserId),
+			payload,
+			null,
+		);
+	} catch (err) {
+		console.error("Failed to fetch admins:", err);
+	}
+}
 
 const fetchUserNotifications = async (userId: string, query: NotificationQuery) => {
 	const where: Prisma.notificationsWhereInput = {
@@ -125,4 +161,6 @@ export {
 	readUserNotifications,
 	readUserNotificationById,
 	createNotification,
+	notifyEventChange,
+	notifyAdmins,
 };

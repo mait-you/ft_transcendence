@@ -16,6 +16,7 @@ export interface Event {
 	remaining_tickets?: number | null;
 	price: string;
 	event_status?: EventStatus;
+	rejection_reason?: string | null;
 	organizer_id?: string;
 	category_id?: string | null;
 	created_at?: string;

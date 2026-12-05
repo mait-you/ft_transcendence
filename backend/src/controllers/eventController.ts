@@ -150,6 +150,20 @@ async function updateEvent(req: Request, res: Response) {
 		if (Object.keys(parsedData.data).length === 0) {
 			return res.status(400).json({ status: "error", message: "No data provided to update" });
 		}
+		const toMinutes = (value: string | Date) => Math.floor(new Date(value).getTime() / 60000);
+		const isPastDateChange = (next: string | undefined, current: Date) =>
+			next !== undefined &&
+			new Date(next) <= new Date() &&
+			toMinutes(next) !== toMinutes(current);
+		if (
+			isPastDateChange(parsedData.data.startDate, event.start_date) ||
+			isPastDateChange(parsedData.data.endDate, event.end_date)
+		) {
+			return res.status(400).json({
+				status: "error",
+				message: "Event dates can only be moved to the future",
+			});
+		}
 		const start = new Date(parsedData.data.startDate || event.start_date);
 		const end = new Date(parsedData.data.endDate || event.end_date);
 		if (end <= start) {
@@ -184,7 +198,7 @@ async function deleteEvent(req: Request, res: Response) {
 				.status(403)
 				.json({ status: "error", message: "You are not authorized to modify this event" });
 		}
-		const deletedEvent = await deleteEventRecord(parsedId.data);
+		const deletedEvent = await deleteEventRecord(parsedId.data, req.user!.id);
 		res.status(200).json({
 			status: "success",
 			message: "Event deleted successfully",
@@ -306,7 +320,7 @@ async function unpublishEvent(req: Request, res: Response) {
 				data: event,
 			});
 		}
-		const updatedEvent = await unpublishEventRecord(parsedId.data);
+		const updatedEvent = await unpublishEventRecord(parsedId.data, req.user!.id);
 		if (!updatedEvent) {
 			return res.status(409).json({
 				status: "error",

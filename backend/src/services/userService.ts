@@ -11,6 +11,7 @@ import type {
 } from "../types/user.types.js";
 import type { OrganizerApplicationResponse } from "../types/organizerApplication.types.js";
 import { AppError } from "../utils/errors.js";
+import { notifyAdmins } from "./notificationsService.js";
 import { prepareImage, removeImage, saveImage } from "../utils/image.js";
 import { removePdf, savePdf, validatePdf } from "../utils/pdf.js";
 import type { PaginationQueryInput } from "../validations/globalValidation.js";
@@ -360,8 +361,9 @@ async function submitOrganizerApplication(
 	await validatePdf(fileBuffer);
 	const documentPath = await savePdf(fileBuffer);
 
+	let application: OrganizerApplicationResponse;
 	try {
-		return await prisma.organizer_applications.create({
+		application = await prisma.organizer_applications.create({
 			data: {
 				user_id: userId,
 				reason,
@@ -377,6 +379,8 @@ async function submitOrganizerApplication(
 		}
 		throw err;
 	}
+	await notifyAdmins({ action: "application_submitted" }, userId);
+	return application;
 }
 
 async function withdrawOrganizerApplication(
