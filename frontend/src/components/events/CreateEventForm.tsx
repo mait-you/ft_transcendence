@@ -203,7 +203,7 @@ export const CreateEventForm = () => {
 			{error && <Alert variant="danger">{error}</Alert>}
 
 			{/* ================= CARD 1: GENERAL DETAILS ================= */}
-			<div className="bg-surface border border-default rounded-xl p-6 shadow-sm space-y-4">
+			<div className="bg-surface-raised border-thin border-default rounded-xl p-6 shadow-raised space-y-4">
 				<div>
 					<h2 className="text-lg font-bold text-default">General Details</h2>
 					<p className="text-sm text-secondary">
@@ -247,7 +247,7 @@ export const CreateEventForm = () => {
 						<Select.Indicator />
 					</Select.Trigger>
 					<FieldError>{fieldErrors.categoryId}</FieldError>
-					<Select.Popover className="border border-default bg-surface shadow-raised rounded-xl p-1">
+					<Select.Popover className="border-thin border-default bg-surface-overlay shadow-raised rounded-xl p-1">
 						<ListBox>
 							{categories.map((cat) => (
 								<ListBox.Item
@@ -286,7 +286,7 @@ export const CreateEventForm = () => {
 			</div>
 
 			{/* ================= CARD 2: DATE & LOCATION ================= */}
-			<div className="bg-surface border border-default rounded-xl p-6 shadow-sm space-y-4">
+			<div className="bg-surface-raised border-thin border-default rounded-xl p-6 shadow-raised space-y-4">
 				<div>
 					<h2 className="text-lg font-bold text-default">Date & Location</h2>
 					<p className="text-sm text-secondary">
@@ -348,7 +348,7 @@ export const CreateEventForm = () => {
 			</div>
 
 			{/* ================= CARD 3: TICKETS & CAPACITY ================= */}
-			<div className="bg-surface border border-default rounded-xl p-6 shadow-sm space-y-4">
+			<div className="bg-surface-raised border-thin border-default rounded-xl p-6 shadow-raised space-y-4">
 				<div>
 					<h2 className="text-lg font-bold text-default">Tickets & Capacity</h2>
 					<p className="text-sm text-secondary">
@@ -431,7 +431,7 @@ export const CreateEventForm = () => {
 			</div>
 
 			{/* ================= CARD 4: EVENT MEDIA ================= */}
-			<div className="bg-surface border border-default rounded-xl p-6 shadow-sm space-y-4">
+			<div className="bg-surface-raised border-thin border-default rounded-xl p-6 shadow-raised space-y-4">
 				<div>
 					<h2 className="text-lg font-bold text-default">Event Media</h2>
 					<p className="text-sm text-secondary">
@@ -462,7 +462,7 @@ export const CreateEventForm = () => {
 						<div className="flex items-center gap-2">
 							<label
 								htmlFor="cover-image-upload"
-								className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-default bg-surface hover:bg-surface-raised text-default shadow-xs transition-colors ${
+								className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-default bg-surface hover:bg-surface-hovered text-default shadow-xs transition-colors ${
 									submittingAction !== null
 										? "opacity-50 pointer-events-none"
 										: "cursor-pointer"
@@ -491,7 +491,7 @@ export const CreateEventForm = () => {
 				) : (
 					<label
 						htmlFor="cover-image-upload"
-						className={`flex aspect-video w-full max-w-lg flex-col items-center justify-center rounded-xl border-2 border-dashed border-default bg-surface-sunken hover:border-primary/60 hover:bg-surface-raised text-secondary transition-all p-6 ${
+						className={`flex aspect-video w-full max-w-lg flex-col items-center justify-center rounded-xl border-2 border-dashed border-default bg-surface-sunken hover:border-primary/60 hover:bg-surface-hovered text-secondary transition-all p-6 ${
 							submittingAction !== null
 								? "opacity-70 pointer-events-none cursor-wait"
 								: "cursor-pointer"

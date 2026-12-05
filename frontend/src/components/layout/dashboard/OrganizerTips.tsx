@@ -36,7 +36,7 @@ const tips = [
 
 export const OrganizerTips = () => {
 	return (
-		<Card className="border border-default bg-surface rounded-xl shadow-sm">
+		<Card className="border-thin border-default bg-surface-raised rounded-xl shadow-raised">
 			<Card.Header className="px-6 pt-5 pb-3">
 				<div>
 					<Card.Title className="text-sm font-semibold text-default uppercase tracking-wider">
