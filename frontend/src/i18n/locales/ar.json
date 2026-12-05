@@ -180,6 +180,7 @@
 		"actions": {
 			"cancel": "إلغاء",
 			"saveDraft": "حفظ كمسودة",
+			"saveChanges": "حفظ التغييرات",
 			"submit": "إرسال للمراجعة"
 		},
 		"toasts": {

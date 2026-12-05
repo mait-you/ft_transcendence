@@ -177,6 +177,7 @@
 		"actions": {
 			"cancel": "Cancel",
 			"saveDraft": "Save as Draft",
+			"saveChanges": "Save Changes",
 			"submit": "Submit for Review"
 		},
 		"toasts": {

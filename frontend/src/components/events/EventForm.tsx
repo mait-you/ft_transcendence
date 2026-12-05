@@ -14,6 +14,7 @@ import {
 } from "@heroui/react";
 import axios from "axios";
 import { z } from "zod";
+import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { LuTrash2, LuUpload } from "react-icons/lu";
@@ -43,6 +44,7 @@ interface EventFormProps {
 
 export const EventForm = ({ event }: EventFormProps) => {
 	const navigate = useNavigate();
+	const queryClient = useQueryClient();
 	const { t } = useTranslation();
 
 	const [title, setTitle] = useState(event?.title ?? "");
@@ -88,7 +90,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 
 	useEffect(() => {
 		return () => {
-			if (coverPreview) {
+			if (coverPreview.startsWith("blob:")) {
 				URL.revokeObjectURL(coverPreview);
 			}
 		};
@@ -139,9 +141,8 @@ export const EventForm = ({ event }: EventFormProps) => {
 		if (!value) {
 			return "";
 		}
-		return original && toDateTimeLocal(original) === value
-			? new Date(original).toISOString()
-			: new Date(value).toISOString();
+		const date = new Date(original && toDateTimeLocal(original) === value ? original : value);
+		return Number.isNaN(date.getTime()) ? value : date.toISOString();
 	};
 
 	const handleSave = async (submitForReview: boolean) => {
@@ -198,6 +199,10 @@ export const EventForm = ({ event }: EventFormProps) => {
 			const savedEvent = event
 				? await updateEvent(event.id, payload)
 				: await createEvent(payload);
+
+			if (event) {
+				await queryClient.invalidateQueries({ queryKey: ["event", event.id] });
+			}
 
 			if (submitForReview) {
 				await submitEvent(savedEvent.id);
@@ -598,7 +603,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 					isDisabled={submittingAction !== null}
 					onClick={() => handleSave(false)}
 				>
-					{t("EventForm.actions.saveDraft")}
+					{event ? t("EventForm.actions.saveChanges") : t("EventForm.actions.saveDraft")}
 				</Button>
 
 				<Button

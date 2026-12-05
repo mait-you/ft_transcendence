@@ -177,6 +177,7 @@
 		"actions": {
 			"cancel": "Annuler",
 			"saveDraft": "Enregistrer comme brouillon",
+			"saveChanges": "Enregistrer les modifications",
 			"submit": "Soumettre pour examen"
 		},
 		"toasts": {
