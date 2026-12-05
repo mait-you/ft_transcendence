@@ -695,7 +695,7 @@
 		"sortBy": "ترتيب حسب:",
 		"sortAria": "ترتيب",
 		"sortNewest": "الأحدث إنشاءً",
-		"sortDate": "الفعاليات القادمة",
+		"sortDate": "تاريخ الفعالية (الأقدم)",
 		"sortMenuAria": "خيارات الترتيب"
 	},
 	"DeleteModal": {

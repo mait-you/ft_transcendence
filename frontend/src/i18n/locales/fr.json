@@ -688,7 +688,7 @@
 		"sortBy": "Trier par :",
 		"sortAria": "Trier",
 		"sortNewest": "Récemment créés",
-		"sortDate": "Événements à venir",
+		"sortDate": "Date de l'événement (plus ancienne)",
 		"sortMenuAria": "Options de tri"
 	},
 	"DeleteModal": {
