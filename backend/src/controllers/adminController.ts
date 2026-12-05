@@ -2,7 +2,6 @@ import type { HealthReport, SystemStatus } from "../types/health.types.js";
 import {
 	checkPostgres,
 	checkFrontend,
-	checkRedis,
 	checkBackend,
 	appVersion,
 	appName,
@@ -351,18 +350,14 @@ async function adminDeleteEvent(req: Request, res: Response) {
 }
 
 async function adminGetStatus(req: Request, res: Response): Promise<void> {
-	const [frontendStatus, postgreStatus, redisStatus] = await Promise.all([
-		checkFrontend(),
-		checkPostgres(),
-		checkRedis(),
-	]);
+	const [frontendStatus, postgreStatus] = await Promise.all([checkFrontend(), checkPostgres()]);
 
 	const backendStatus = checkBackend();
 
 	let overallStatus: SystemStatus;
 	if (postgreStatus.status === "down") {
 		overallStatus = "unhealthy";
-	} else if (frontendStatus.status === "down" || redisStatus.status === "down") {
+	} else if (frontendStatus.status === "down") {
 		overallStatus = "degraded";
 	} else {
 		overallStatus = "healthy";
@@ -376,7 +371,6 @@ async function adminGetStatus(req: Request, res: Response): Promise<void> {
 			backend: backendStatus,
 			frontend: frontendStatus,
 			postgresql: postgreStatus,
-			redis: redisStatus,
 		},
 		timestamp: new Date().toISOString(),
 	};
