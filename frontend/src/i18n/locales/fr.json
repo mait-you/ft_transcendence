@@ -582,12 +582,14 @@
 			"joined": "Inscrit en {{month}} {{year}}",
 			"currentAccount": "Compte actuel · Auto-désactivation protégée",
 			"emptyMessage": "Aucun utilisateur trouvé correspondant à vos critères.",
-			"errorLoadFailed": "Échec du chargement des utilisateurs."
+			"errorLoadFailed": "Échec du chargement des utilisateurs.",
+			"errorDeleteFailed": "Échec de la suppression de l'utilisateur."
 		},
 		"actions": {
 			"view": "Voir",
 			"deactivate": "Désactiver / Bannir",
 			"activate": "Activer",
+			"delete": "Supprimer",
 			"protected": "Protégé",
 			"changeRole": "Changer de rôle",
 			"cannotChangeSelfRole": "Impossible de modifier votre propre rôle"
@@ -617,6 +619,9 @@
 			"roleAdminDesc": "Administrateur de la plateforme. Accès administratif complet à la modération.",
 			"saveRole": "Enregistrer le rôle",
 			"savingRole": "Enregistrement...",
+			"deleteTitle": "Supprimer le compte utilisateur",
+			"deleteMessage": "Êtes-vous sûr de vouloir supprimer définitivement \"{{name}}\" ({{email}}) ? Tous ses événements, billets et données seront supprimés. Cette action est irréversible.",
+			"deletingUser": "Suppression...",
 			"cancel": "Annuler",
 			"close": "Fermer"
 		}
@@ -697,8 +702,7 @@
 		"services": {
 			"backend": "API Backend",
 			"frontend": "Frontend",
-			"postgresql": "PostgreSQL",
-			"redis": "Redis"
+			"postgresql": "PostgreSQL"
 		},
 		"statusUnavailable": "État indisponible",
 		"title": "État du système",

@@ -61,3 +61,7 @@ export const fetchAdminUserById = async (userId: string): Promise<AdminUserDetai
 	);
 	return response.data.data;
 };
+
+export const deleteAdminUser = async (userId: string): Promise<void> => {
+	await api.delete(`/api/admin/users/${userId}`);
+};
