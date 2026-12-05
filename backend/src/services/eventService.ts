@@ -26,6 +26,7 @@ const eventWithDetailsSelect = {
 	remaining_tickets: true,
 	price: true,
 	event_status: true,
+	rejection_reason: true,
 	organizer_id: true,
 	category_id: true,
 	created_at: true,

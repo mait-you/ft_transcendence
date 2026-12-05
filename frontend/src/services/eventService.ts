@@ -27,6 +27,14 @@ const createEvent = async (data: CreateEventInput): Promise<Event> => {
 	return response.data.data;
 };
 
+const updateEvent = async (
+	id: string,
+	data: Partial<CreateEventInput>,
+): Promise<Pick<Event, "id">> => {
+	const response = await api.put<EventResponse>(`/api/events/${id}`, data);
+	return response.data.data;
+};
+
 const fetchEventById = async (id: string): Promise<Event> => {
 	const response = await api.get<EventResponse>(`/api/events/${id}`);
 	return response.data.data;
@@ -101,4 +109,5 @@ export {
 	UnpublishEvent,
 	deleteEvent,
 	uploadEventCover,
+	updateEvent,
 };
