@@ -8,6 +8,7 @@ type SingleFileUploadOptions = {
 	fieldName: string;
 	maxSize: number;
 	emptyMessage: string;
+	emptyCode?: string;
 	tooLargeMessage: string;
 };
 
@@ -15,6 +16,7 @@ function createSingleFileUpload({
 	fieldName,
 	maxSize,
 	emptyMessage,
+	emptyCode,
 	tooLargeMessage,
 }: SingleFileUploadOptions) {
 	const uploadMiddleware = multer({
@@ -30,6 +32,7 @@ function createSingleFileUpload({
 				if (!req.file || req.file.size === 0) {
 					res.status(400).json({
 						status: "error",
+						code: emptyCode,
 						message: emptyMessage,
 					});
 					return;
@@ -39,11 +42,13 @@ function createSingleFileUpload({
 				if (err.code === "LIMIT_FILE_SIZE") {
 					res.status(413).json({
 						status: "error",
+						code: emptyCode ? err.code : undefined,
 						message: tooLargeMessage,
 					});
 				} else {
 					res.status(400).json({
 						status: "error",
+						code: emptyCode ? err.code : undefined,
 						message: err.message,
 					});
 				}
@@ -58,6 +63,7 @@ const uploadImage = createSingleFileUpload({
 	fieldName: "image",
 	maxSize: MAX_IMAGE_SIZE,
 	emptyMessage: "A non-empty image file is required",
+	emptyCode: "IMAGE_REQUIRED",
 	tooLargeMessage: "Image must be 3 MB or smaller",
 });
 

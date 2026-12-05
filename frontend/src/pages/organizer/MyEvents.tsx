@@ -35,7 +35,7 @@ export const MyEvents = () => {
 		resultsStatus,
 		loading,
 		actionError,
-		setActionError,
+		clearActionError,
 		eventToDelete,
 		setEventToDelete,
 		isDeleting,
@@ -112,7 +112,7 @@ export const MyEvents = () => {
 				<Alert
 					variant="danger"
 					title={t("MyEvents.errorActionFailed")}
-					onClose={() => setActionError(null)}
+					onClose={clearActionError}
 					className="mb-6"
 				>
 					{actionError}

@@ -12,7 +12,9 @@ async function authorizeEventCover(
 	const coverPath = `${req.baseUrl}${req.path}`;
 	const parsed = eventCoverUrlSchema.safeParse(coverPath);
 	if (!parsed.success) {
-		return res.status(404).json({ status: "error", message: "Cover image not found" });
+		return res
+			.status(404)
+			.json({ status: "error", code: "COVER_NOT_FOUND", message: "Cover image not found" });
 	}
 
 	try {
@@ -22,7 +24,11 @@ async function authorizeEventCover(
 		});
 
 		if (!event) {
-			return res.status(404).json({ status: "error", message: "Cover image not found" });
+			return res.status(404).json({
+				status: "error",
+				code: "COVER_NOT_FOUND",
+				message: "Cover image not found",
+			});
 		}
 
 		if (event.event_status === "published") {
@@ -31,12 +37,15 @@ async function authorizeEventCover(
 		}
 
 		if (!req.user) {
-			return res.status(401).json({ status: "error", message: "access token required" });
+			return res
+				.status(401)
+				.json({ status: "error", code: "TOKEN_MISSING", message: "access token required" });
 		}
 
 		if (event.organizer_id !== req.user.id && req.user.role !== "ADMIN") {
 			return res.status(403).json({
 				status: "error",
+				code: "FORBIDDEN",
 				message: "You are not authorized to access this cover image",
 			});
 		}
@@ -47,7 +56,11 @@ async function authorizeEventCover(
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		return res.status(500).json({ status: "error", message: "Internal server error" });
+		return res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: "Internal server error",
+		});
 	}
 }
 

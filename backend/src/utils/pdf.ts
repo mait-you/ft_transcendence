@@ -16,13 +16,17 @@ async function validatePdf(buffer: Buffer): Promise<Buffer> {
 		pageCount = pdfDoc.getPageCount();
 	} catch (err: unknown) {
 		if (err instanceof EncryptedPDFError) {
-			throw new AppError(400, "Encrypted or password-protected PDFs are not allowed");
+			throw new AppError(
+				400,
+				"Encrypted or password-protected PDFs are not allowed",
+				"PDF_ENCRYPTED",
+			);
 		}
-		throw new AppError(400, "Invalid or corrupted PDF file");
+		throw new AppError(400, "Invalid or corrupted PDF file", "INVALID_PDF");
 	}
 
 	if (pageCount < 1) {
-		throw new AppError(400, "PDF must contain at least one page");
+		throw new AppError(400, "PDF must contain at least one page", "PDF_EMPTY");
 	}
 
 	return buffer;

@@ -130,7 +130,7 @@ async function fetchUserById(id: string): Promise<PublicUser> {
 		select: PUBLIC_USER_SELECT,
 	});
 	if (!user) {
-		throw new AppError(404, "User not found");
+		throw new AppError(404, "User not found", "USER_NOT_FOUND");
 	}
 	return user;
 }
@@ -141,7 +141,7 @@ async function fetchMeById(id: string): Promise<MeUser> {
 		select: ME_USER_SELECT,
 	});
 	if (!userMe) {
-		throw new AppError(404, "User not found");
+		throw new AppError(404, "User not found", "USER_NOT_FOUND");
 	}
 	return userMe;
 }
@@ -177,7 +177,7 @@ async function updateMe(id: string, data: UpdateMeInput): Promise<UpdatedProfile
 		});
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			throw new AppError(404, "User not found");
+			throw new AppError(404, "User not found", "USER_NOT_FOUND");
 		}
 		throw err;
 	}
@@ -201,7 +201,7 @@ async function updatePreferences(
 		});
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			throw new AppError(404, "User not found");
+			throw new AppError(404, "User not found", "USER_NOT_FOUND");
 		}
 		throw err;
 	}
@@ -213,7 +213,7 @@ async function updateUserAvatar(id: string, fileBuffer: Buffer): Promise<Updated
 		select: { avatar_path: true },
 	});
 	if (!existingUser) {
-		throw new AppError(404, "User not found");
+		throw new AppError(404, "User not found", "USER_NOT_FOUND");
 	}
 
 	const processedBuffer = await prepareImage(fileBuffer, "avatar");
@@ -232,7 +232,7 @@ async function updateUserAvatar(id: string, fileBuffer: Buffer): Promise<Updated
 	} catch (err: unknown) {
 		await removeImage(avatarPath, "avatar");
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			throw new AppError(404, "User not found");
+			throw new AppError(404, "User not found", "USER_NOT_FOUND");
 		}
 		throw err;
 	}
@@ -244,7 +244,7 @@ async function removeUserAvatar(id: string): Promise<UpdatedAvatar> {
 		select: { avatar_path: true },
 	});
 	if (!existingUser) {
-		throw new AppError(404, "User not found");
+		throw new AppError(404, "User not found", "USER_NOT_FOUND");
 	}
 
 	try {
@@ -259,7 +259,7 @@ async function removeUserAvatar(id: string): Promise<UpdatedAvatar> {
 		return user;
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			throw new AppError(404, "User not found");
+			throw new AppError(404, "User not found", "USER_NOT_FOUND");
 		}
 		throw err;
 	}
@@ -271,7 +271,7 @@ async function updateUserBanner(id: string, fileBuffer: Buffer): Promise<Updated
 		select: { banner_path: true },
 	});
 	if (!existingUser) {
-		throw new AppError(404, "User not found");
+		throw new AppError(404, "User not found", "USER_NOT_FOUND");
 	}
 
 	const processedBuffer = await prepareImage(fileBuffer, "banner");
@@ -290,7 +290,7 @@ async function updateUserBanner(id: string, fileBuffer: Buffer): Promise<Updated
 	} catch (err: unknown) {
 		await removeImage(bannerPath, "banner");
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			throw new AppError(404, "User not found");
+			throw new AppError(404, "User not found", "USER_NOT_FOUND");
 		}
 		throw err;
 	}
@@ -302,7 +302,7 @@ async function removeUserBanner(id: string): Promise<UpdatedBanner> {
 		select: { banner_path: true },
 	});
 	if (!existingUser) {
-		throw new AppError(404, "User not found");
+		throw new AppError(404, "User not found", "USER_NOT_FOUND");
 	}
 
 	try {
@@ -317,7 +317,7 @@ async function removeUserBanner(id: string): Promise<UpdatedBanner> {
 		return user;
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			throw new AppError(404, "User not found");
+			throw new AppError(404, "User not found", "USER_NOT_FOUND");
 		}
 		throw err;
 	}

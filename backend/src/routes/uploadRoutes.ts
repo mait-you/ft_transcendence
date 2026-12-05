@@ -22,6 +22,13 @@ router.use(
 			res.setHeader("X-Content-Type-Options", "nosniff");
 		},
 	}),
+	(_req, res) => {
+		res.status(404).json({
+			status: "error",
+			code: "COVER_NOT_FOUND",
+			message: "Cover image not found",
+		});
+	},
 );
 
 router.use(
@@ -35,6 +42,13 @@ router.use(
 			res.setHeader("X-Content-Type-Options", "nosniff");
 		},
 	}),
+	(_req, res) => {
+		res.status(404).json({
+			status: "error",
+			code: "DOCUMENT_NOT_FOUND",
+			message: "Document not found",
+		});
+	},
 );
 
 export default router;

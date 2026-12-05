@@ -351,12 +351,20 @@ async function uploadCover(req: Request, res: Response) {
 		});
 	} catch (err: unknown) {
 		if (err instanceof AppError) {
-			return res.status(err.statusCode).json({ status: "error", message: err.message });
+			return res.status(err.statusCode).json({
+				status: "error",
+				code: err.code ?? "IMAGE_UPLOAD_FAILED",
+				message: err.message,
+			});
 		}
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		res.status(500).json({ status: "error", message: "Failed to upload image" });
+		res.status(500).json({
+			status: "error",
+			code: "IMAGE_UPLOAD_FAILED",
+			message: "Failed to upload image",
+		});
 	}
 }
 

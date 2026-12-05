@@ -1,9 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 
 import { fetchEventPage } from "@/services/eventService";
 import type { EventFilters, EventPageMeta } from "@/types";
+import { getApiErrorMessage } from "@/utils/apiError";
 
 export const useEventPage = (filters: EventFilters, page: number, limit = 12) => {
+	const { t } = useTranslation();
 	const { data, error, isPending, refetch } = useQuery({
 		queryKey: ["events", "page", filters, page, limit],
 		queryFn: () => fetchEventPage({ ...filters, page, limit }),
@@ -20,7 +23,7 @@ export const useEventPage = (filters: EventFilters, page: number, limit = 12) =>
 		events: data?.events ?? [],
 		meta,
 		loading: isPending,
-		error: error?.message ?? null,
+		error: error ? getApiErrorMessage(error, t("Home.eventsError")) : null,
 		refetch,
 	};
 };
