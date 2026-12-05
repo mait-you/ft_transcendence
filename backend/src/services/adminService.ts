@@ -12,6 +12,7 @@ import type {
 import { createNotification } from "./notificationsService.js";
 import { emitNotification } from "../config/socket.js";
 import { removeImage } from "../utils/image.js";
+import { removePdf } from "../utils/pdf.js";
 import { toNotificationDTO } from "../utils/notificationUtils.js";
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
@@ -147,6 +148,7 @@ async function adminDeleteUserById(id: string): Promise<{ id: string } | null> {
 			avatar_path: true,
 			banner_path: true,
 			events: { select: { cover_path: true } },
+			organizer_applications: { select: { document_path: true } },
 			tickets: {
 				where: { status: { not: "cancelled" } },
 				select: { event_id: true },
@@ -184,6 +186,9 @@ async function adminDeleteUserById(id: string): Promise<{ id: string } | null> {
 		await removeImage(existingUser.banner_path, "banner");
 		for (const event of existingUser.events) {
 			await removeImage(event.cover_path, "cover");
+		}
+		for (const application of existingUser.organizer_applications) {
+			await removePdf(application.document_path);
 		}
 		return user;
 	} catch (err: unknown) {
