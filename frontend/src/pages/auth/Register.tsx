@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { FieldError, Form, Input, InputGroup, Label, TextField } from "@heroui/react";
-import axios from "axios";
 import { FcGoogle } from "react-icons/fc";
 import { useTranslation } from "react-i18next";
 import { LuEye, LuEyeOff } from "react-icons/lu";
@@ -15,6 +14,7 @@ import { loginUser, registerUser } from "@/services/authService";
 import { fetchMyProfile } from "@/services/userService";
 import { getRegisterSchema } from "@/validations/authValidation";
 import { AuthLayout } from "@/components/layout/AuthLayout";
+import { getApiErrorMessage } from "@/utils/apiError";
 
 type FieldErrors = {
 	name?: string;
@@ -66,11 +66,7 @@ export const Register = () => {
 				password: validationRes.data.password,
 			});
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setError(err.response?.data.message || t("Register.networkError"));
-			} else {
-				setError(t("Register.defaultError"));
-			}
+			setError(getApiErrorMessage(err, t("Register.defaultError")));
 			setLoading(false);
 			return;
 		}

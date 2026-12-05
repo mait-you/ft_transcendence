@@ -142,13 +142,13 @@ const readUserNotificationById = async (userId: string, notificationId: string) 
 			include: notificationInclude,
 		});
 		if (!notification) {
-			throw new AppError(404, "Notification not found");
+			throw new AppError(404, "Notification not found", "NOTIFICATION_NOT_FOUND");
 		}
 		return notification;
 	} catch (err) {
 		if (err instanceof PrismaClientKnownRequestError) {
 			if (err.code === "P2025") {
-				throw new AppError(404, "Notification not found");
+				throw new AppError(404, "Notification not found", "NOTIFICATION_NOT_FOUND");
 			}
 		}
 		console.error(`prisma error: ${err}`);

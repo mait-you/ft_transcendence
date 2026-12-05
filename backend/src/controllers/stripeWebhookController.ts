@@ -10,13 +10,13 @@ import {
 const stripeWebhook = async (req: Request, res: Response) => {
 	if (!isStripeConfigured()) {
 		console.error("STRIPE_SECRET_KEY is not defined");
-		return res.status(500).json({ status: "error" });
+		return res.status(500).json({ status: "error", code: "INTERNAL_SERVER_ERROR" });
 	}
 
 	const secret = process.env.STRIPE_WEBHOOK_SECRET;
 	if (!secret) {
 		console.error("STRIPE_WEBHOOK_SECRET is not defined");
-		return res.status(500).json({ status: "error" });
+		return res.status(500).json({ status: "error", code: "INTERNAL_SERVER_ERROR" });
 	}
 
 	let event;
@@ -28,7 +28,7 @@ const stripeWebhook = async (req: Request, res: Response) => {
 		);
 	} catch (err) {
 		console.error("Invalid Stripe webhook signature:", err);
-		return res.status(400).json({ status: "error" });
+		return res.status(400).json({ status: "error", code: "VALIDATION_ERROR" });
 	}
 
 	try {
@@ -63,7 +63,7 @@ const stripeWebhook = async (req: Request, res: Response) => {
 			}
 			return res.status(200).json({ received: true });
 		}
-		return res.status(500).json({ status: "error" });
+		return res.status(500).json({ status: "error", code: "INTERNAL_SERVER_ERROR" });
 	}
 
 	return res.status(200).json({ received: true });

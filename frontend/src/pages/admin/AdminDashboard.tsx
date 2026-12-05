@@ -16,6 +16,7 @@ import { ROUTES } from "@/constants";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { fetchAdminDashboard } from "@/services/adminDashboardService";
 import type { DashboardRange } from "@/types/adminDashboard.types";
+import { getApiErrorMessage } from "@/utils/apiError";
 
 const ranges: DashboardRange[] = ["7d", "30d", "90d"];
 const panelClass =
@@ -25,7 +26,7 @@ export const AdminDashboard = () => {
 	const { t, i18n } = useTranslation();
 	const { user } = useAuth();
 	const [range, setRange] = useState<DashboardRange>("7d");
-	const { data, isFetching, isError, refetch } = useQuery({
+	const { data, error, isFetching, isError, refetch } = useQuery({
 		queryKey: ["admin-dashboard", user?.id, range],
 		queryFn: ({ signal }) => fetchAdminDashboard(range, signal),
 		gcTime: 0,
@@ -87,7 +88,7 @@ export const AdminDashboard = () => {
 			{isError && (
 				<Alert variant="danger" title={t("AdminDashboard.loadError")}>
 					<div className="flex flex-wrap items-center gap-3">
-						<p>{t("AdminDashboard.loadErrorDescription")}</p>
+						<p>{getApiErrorMessage(error, t("AdminDashboard.loadErrorDescription"))}</p>
 						<Button
 							variant="secondary"
 							size="sm"

@@ -11,16 +11,16 @@ async function activateTicketForSession(sessionId: string, userId?: string) {
 		where: { stripe_session_id: sessionId },
 	});
 	if (!ticket) {
-		throw new AppError(404, "Checkout not found");
+		throw new AppError(404, "Checkout not found", "CHECKOUT_NOT_FOUND");
 	}
 	if (userId && ticket.user_id !== userId) {
-		throw new AppError(403, "Checkout does not belong to this user");
+		throw new AppError(403, "Checkout does not belong to this user", "CHECKOUT_FORBIDDEN");
 	}
 	if (ticket.status === "active") {
 		return ticket;
 	}
 	if (ticket.status !== "pending") {
-		throw new AppError(409, "Ticket is no longer pending");
+		throw new AppError(409, "Ticket is no longer pending", "TICKET_NOT_PENDING");
 	}
 
 	let session;
@@ -29,21 +29,33 @@ async function activateTicketForSession(sessionId: string, userId?: string) {
 	} catch (err) {
 		if (err instanceof Stripe.errors.StripeError) {
 			console.error(err.type, err.message);
-			throw new AppError(502, "Payment provider error");
+			throw new AppError(502, "Payment provider error", "PAYMENT_PROVIDER_ERROR");
 		}
 		throw err;
 	}
 	if (session.payment_status !== "paid") {
-		throw new AppError(402, "Payment not completed");
+		throw new AppError(402, "Payment not completed", "PAYMENT_NOT_COMPLETED");
 	}
 	if (ticket.amount_paid === null || session.amount_total === null) {
-		throw new AppError(409, "Reservation is missing its recorded amount");
+		throw new AppError(
+			409,
+			"Reservation is missing its recorded amount",
+			"RESERVATION_AMOUNT_MISSING",
+		);
 	}
 	if (ticket.currency && session.currency !== ticket.currency) {
-		throw new AppError(409, "Paid currency does not match the reservation");
+		throw new AppError(
+			409,
+			"Paid currency does not match the reservation",
+			"PAYMENT_CURRENCY_MISMATCH",
+		);
 	}
 	if (session.amount_total !== toMinorUnits(ticket.amount_paid)) {
-		throw new AppError(409, "Paid amount does not match the reservation");
+		throw new AppError(
+			409,
+			"Paid amount does not match the reservation",
+			"PAYMENT_AMOUNT_MISMATCH",
+		);
 	}
 
 	const update = await prisma.tickets.updateMany({

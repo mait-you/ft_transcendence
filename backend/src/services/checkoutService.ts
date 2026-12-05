@@ -61,7 +61,7 @@ async function resumeCheckout(
 			}
 		}
 		if (!pending.stripe_session_id) {
-			throw new AppError(425, "Checkout is starting");
+			throw new AppError(425, "Checkout is starting", "CHECKOUT_IN_PROGRESS");
 		}
 	}
 
@@ -115,26 +115,26 @@ async function createCheckoutSession(
 
 	const event = await prisma.events.findUnique({ where: { id: data.eventId } });
 	if (!event) {
-		throw new AppError(404, "Event not found");
+		throw new AppError(404, "Event not found", "EVENT_NOT_FOUND");
 	}
 	if (event.event_status !== "published") {
-		throw new AppError(400, "Event is not available for booking");
+		throw new AppError(400, "Event is not available for booking", "EVENT_NOT_BOOKABLE");
 	}
 	if (event.start_date <= new Date()) {
-		throw new AppError(400, "Event has already started");
+		throw new AppError(400, "Event has already started", "EVENT_ALREADY_STARTED");
 	}
 	if (event.price.lte(0)) {
-		throw new AppError(400, "Free events do not need checkout");
+		throw new AppError(400, "Free events do not need checkout", "FREE_EVENT_NO_CHECKOUT");
 	}
 	if (event.remaining_tickets !== null && event.remaining_tickets <= 0) {
-		throw new AppError(409, "No tickets remaining for this event");
+		throw new AppError(409, "No tickets remaining for this event", "NO_TICKETS_LEFT");
 	}
 
 	const openTotal = await prisma.tickets.count({
 		where: { user_id: userId, status: "pending" },
 	});
 	if (openTotal >= MAX_OPEN_CHECKOUTS) {
-		throw new AppError(409, "Too many checkouts in progress");
+		throw new AppError(409, "Too many checkouts in progress", "TOO_MANY_CHECKOUTS");
 	}
 
 	const ticket = await prisma.$transaction(async (tx) => {
@@ -146,10 +146,10 @@ async function createCheckoutSession(
 			select: { event_id: true },
 		});
 		if (pending.some((row) => row.event_id === event.id)) {
-			throw new AppError(425, "Checkout is starting");
+			throw new AppError(425, "Checkout is starting", "CHECKOUT_IN_PROGRESS");
 		}
 		if (pending.length >= MAX_OPEN_CHECKOUTS) {
-			throw new AppError(409, "Too many checkouts in progress");
+			throw new AppError(409, "Too many checkouts in progress", "TOO_MANY_CHECKOUTS");
 		}
 
 		if (event.remaining_tickets !== null && event.event_capacity !== null) {
@@ -161,7 +161,7 @@ async function createCheckoutSession(
 				data: { remaining_tickets: { decrement: 1 } },
 			});
 			if (reservation.count !== 1) {
-				throw new AppError(409, "No tickets remaining for this event");
+				throw new AppError(409, "No tickets remaining for this event", "NO_TICKETS_LEFT");
 			}
 		}
 
@@ -211,14 +211,14 @@ async function createCheckoutSession(
 		await releasePendingTicket(ticket.id);
 		if (err instanceof Stripe.errors.StripeError) {
 			console.error(err.type, err.message);
-			throw new AppError(502, "Payment provider error");
+			throw new AppError(502, "Payment provider error", "PAYMENT_PROVIDER_ERROR");
 		}
 		throw err;
 	}
 
 	if (!session.url) {
 		await releasePendingTicket(ticket.id);
-		throw new AppError(502, "Unable to start checkout");
+		throw new AppError(502, "Unable to start checkout", "CHECKOUT_START_FAILED");
 	}
 
 	// Attach only while the row is still the pending attempt it was created as.
@@ -234,7 +234,7 @@ async function createCheckoutSession(
 		} catch {
 			// The session expires on its own; the important part is not to use it.
 		}
-		throw new AppError(425, "Checkout is starting");
+		throw new AppError(425, "Checkout is starting", "CHECKOUT_IN_PROGRESS");
 	}
 
 	return {

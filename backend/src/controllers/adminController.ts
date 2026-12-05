@@ -42,9 +42,11 @@ async function adminGetUsers(req: Request, res: Response) {
 	try {
 		const parsed = UserQuerySchema.safeParse(req.query);
 		if (!parsed.success) {
-			return res
-				.status(400)
-				.json({ status: "error", message: parsed.error.issues[0].message });
+			return res.status(400).json({
+				status: "error",
+				code: "VALIDATION_ERROR",
+				message: parsed.error.issues[0].message,
+			});
 		}
 		const { users, totalUsers } = await adminFetchAllUsers(parsed.data);
 		const totalPages = Math.ceil(totalUsers / parsed.data.limit);
@@ -64,7 +66,11 @@ async function adminGetUsers(req: Request, res: Response) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: "internal server error",
+		});
 	}
 }
 
@@ -72,18 +78,30 @@ async function adminGetUser(req: Request, res: Response) {
 	try {
 		const parsed = uuidSchema.safeParse(req.params.id);
 		if (!parsed.success) {
-			return res.status(400).json({ status: "error", message: "Invalid user id" });
+			return res.status(400).json({
+				status: "error",
+				code: "INVALID_USER_ID",
+				message: "Invalid user id",
+			});
 		}
 		const user = await adminFetchUserById(parsed.data);
 		if (!user) {
-			return res.status(404).json({ status: "error", message: "user not found" });
+			return res.status(404).json({
+				status: "error",
+				code: "USER_NOT_FOUND",
+				message: "user not found",
+			});
 		}
 		res.status(200).json({ status: "success", data: user });
 	} catch (err: unknown) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: "internal server error",
+		});
 	}
 }
 
@@ -91,21 +109,32 @@ async function changeUserRole(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
-			return res.status(400).json({ status: "error", message: "Invalid user id" });
+			return res.status(400).json({
+				status: "error",
+				code: "INVALID_USER_ID",
+				message: "Invalid user id",
+			});
 		}
 		const parsedBody = roleSchema.safeParse(req.body);
 		if (!parsedBody.success) {
-			return res
-				.status(400)
-				.json({ status: "error", message: parsedBody.error.issues[0].message });
+			return res.status(400).json({
+				status: "error",
+				code: "VALIDATION_ERROR",
+				message: parsedBody.error.issues[0].message,
+			});
 		}
 		const user = await updateUserRole(parsedId.data, parsedBody.data.role);
 		if (!user) {
-			return res.status(404).json({ status: "error", message: "user not found" });
+			return res.status(404).json({
+				status: "error",
+				code: "USER_NOT_FOUND",
+				message: "user not found",
+			});
 		}
 		if (user === "ADMIN_PROTECTED") {
 			return res.status(403).json({
 				status: "error",
+				code: "ADMIN_PROTECTED",
 				message: "Cannot change the role of an admin account",
 			});
 		}
@@ -114,7 +143,11 @@ async function changeUserRole(req: Request, res: Response) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: "internal server error",
+		});
 	}
 }
 
@@ -122,26 +155,39 @@ async function changeUserStatus(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
-			return res.status(400).json({ status: "error", message: "Invalid user id" });
+			return res.status(400).json({
+				status: "error",
+				code: "INVALID_USER_ID",
+				message: "Invalid user id",
+			});
 		}
 		const parsedBody = statusSchema.safeParse(req.body);
 		if (!parsedBody.success) {
-			return res
-				.status(400)
-				.json({ status: "error", message: parsedBody.error.issues[0].message });
+			return res.status(400).json({
+				status: "error",
+				code: "VALIDATION_ERROR",
+				message: parsedBody.error.issues[0].message,
+			});
 		}
 		if (req.user!.id.toLowerCase() === parsedId.data.toLowerCase()) {
-			return res
-				.status(400)
-				.json({ status: "error", message: "Admin cannot change their own status" });
+			return res.status(400).json({
+				status: "error",
+				code: "ADMIN_SELF_STATUS",
+				message: "Admin cannot change their own status",
+			});
 		}
 		const user = await updateUserStatus(parsedId.data, parsedBody.data.isActive);
 		if (!user) {
-			return res.status(404).json({ status: "error", message: "user not found" });
+			return res.status(404).json({
+				status: "error",
+				code: "USER_NOT_FOUND",
+				message: "user not found",
+			});
 		}
 		if (user === "ADMIN_PROTECTED") {
 			return res.status(403).json({
 				status: "error",
+				code: "ADMIN_PROTECTED",
 				message: "Cannot ban or deactivate another admin account",
 			});
 		}
@@ -150,7 +196,11 @@ async function changeUserStatus(req: Request, res: Response) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: "internal server error",
+		});
 	}
 }
 
@@ -158,20 +208,31 @@ async function adminDeleteUser(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
-			return res.status(400).json({ status: "error", message: "Invalid user id" });
+			return res.status(400).json({
+				status: "error",
+				code: "INVALID_USER_ID",
+				message: "Invalid user id",
+			});
 		}
 		if (req.user!.id.toLowerCase() === parsedId.data.toLowerCase()) {
-			return res
-				.status(400)
-				.json({ status: "error", message: "Admin cannot delete their own account" });
+			return res.status(400).json({
+				status: "error",
+				code: "ADMIN_SELF_DELETE",
+				message: "Admin cannot delete their own account",
+			});
 		}
 		const user = await adminDeleteUserById(parsedId.data, req.user!.id);
 		if (!user) {
-			return res.status(404).json({ status: "error", message: "user not found" });
+			return res.status(404).json({
+				status: "error",
+				code: "USER_NOT_FOUND",
+				message: "user not found",
+			});
 		}
 		if (user === "ADMIN_PROTECTED") {
 			return res.status(403).json({
 				status: "error",
+				code: "ADMIN_PROTECTED",
 				message: "Cannot delete another admin account",
 			});
 		}
@@ -184,7 +245,11 @@ async function adminDeleteUser(req: Request, res: Response) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: "internal server error",
+		});
 	}
 }
 
@@ -194,9 +259,11 @@ async function adminGetEvents(req: Request, res: Response) {
 	try {
 		const parsed = EventQuerySchema.safeParse(req.query);
 		if (!parsed.success) {
-			return res
-				.status(400)
-				.json({ status: "error", message: parsed.error.issues[0].message });
+			return res.status(400).json({
+				status: "error",
+				code: "VALIDATION_ERROR",
+				message: parsed.error.issues[0].message,
+			});
 		}
 		const { events, totalEvents } = await adminFetchAllEvents(parsed.data);
 		const totalPages = Math.ceil(totalEvents / parsed.data.limit);
@@ -216,7 +283,11 @@ async function adminGetEvents(req: Request, res: Response) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: "internal server error",
+		});
 	}
 }
 
@@ -224,18 +295,30 @@ async function adminGetEvent(req: Request, res: Response) {
 	try {
 		const parsed = uuidSchema.safeParse(req.params.id);
 		if (!parsed.success) {
-			return res.status(400).json({ status: "error", message: "Invalid event id" });
+			return res.status(400).json({
+				status: "error",
+				code: "INVALID_EVENT_ID",
+				message: "Invalid event id",
+			});
 		}
 		const event = await adminFetchEventById(parsed.data);
 		if (!event) {
-			return res.status(404).json({ status: "error", message: "event not found" });
+			return res.status(404).json({
+				status: "error",
+				code: "EVENT_NOT_FOUND",
+				message: "event not found",
+			});
 		}
 		res.status(200).json({ status: "success", data: event });
 	} catch (err: unknown) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: "internal server error",
+		});
 	}
 }
 
@@ -243,15 +326,24 @@ async function adminApproveEvent(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
-			return res.status(400).json({ status: "error", message: "Invalid event id" });
+			return res.status(400).json({
+				status: "error",
+				code: "INVALID_EVENT_ID",
+				message: "Invalid event id",
+			});
 		}
 		const event = await adminFetchEventById(parsedId.data);
 		if (!event) {
-			return res.status(404).json({ status: "error", message: "event not found" });
+			return res.status(404).json({
+				status: "error",
+				code: "EVENT_NOT_FOUND",
+				message: "event not found",
+			});
 		}
 		if (event.event_status !== "pending") {
 			return res.status(400).json({
 				status: "error",
+				code: "INVALID_EVENT_STATUS",
 				message: "Event must be in pending status to be approved",
 				data: event,
 			});
@@ -260,6 +352,7 @@ async function adminApproveEvent(req: Request, res: Response) {
 		if (!updated_event) {
 			return res.status(409).json({
 				status: "error",
+				code: "EVENT_STATUS_CONFLICT",
 				message: "Event status was modified concurrently and is no longer pending",
 			});
 		}
@@ -268,7 +361,11 @@ async function adminApproveEvent(req: Request, res: Response) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: "internal server error",
+		});
 	}
 }
 
@@ -276,29 +373,41 @@ async function adminRejectEvent(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
-			return res.status(400).json({ status: "error", message: "Invalid event id" });
+			return res.status(400).json({
+				status: "error",
+				code: "INVALID_EVENT_ID",
+				message: "Invalid event id",
+			});
 		}
 		const event = await adminFetchEventById(parsedId.data);
 		if (!event) {
-			return res.status(404).json({ status: "error", message: "event not found" });
+			return res.status(404).json({
+				status: "error",
+				code: "EVENT_NOT_FOUND",
+				message: "event not found",
+			});
 		}
 		if (event.event_status !== "pending") {
 			return res.status(400).json({
 				status: "error",
+				code: "INVALID_EVENT_STATUS",
 				message: "Event must be in pending status to be rejected",
 				data: event,
 			});
 		}
 		const parsedBody = rejectEventSchema.safeParse(req.body);
 		if (!parsedBody.success) {
-			return res
-				.status(400)
-				.json({ status: "error", message: parsedBody.error.issues[0].message });
+			return res.status(400).json({
+				status: "error",
+				code: "VALIDATION_ERROR",
+				message: parsedBody.error.issues[0].message,
+			});
 		}
 		const updated_event = await adminRejectEventById(parsedId.data, parsedBody.data.reason);
 		if (!updated_event) {
 			return res.status(409).json({
 				status: "error",
+				code: "EVENT_STATUS_CONFLICT",
 				message: "Event status was modified concurrently and is no longer pending",
 			});
 		}
@@ -307,7 +416,11 @@ async function adminRejectEvent(req: Request, res: Response) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: "internal server error",
+		});
 	}
 }
 
@@ -315,15 +428,24 @@ async function adminSuspendEvent(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
-			return res.status(400).json({ status: "error", message: "Invalid event id" });
+			return res.status(400).json({
+				status: "error",
+				code: "INVALID_EVENT_ID",
+				message: "Invalid event id",
+			});
 		}
 		const event = await adminFetchEventById(parsedId.data);
 		if (!event) {
-			return res.status(404).json({ status: "error", message: "event not found" });
+			return res.status(404).json({
+				status: "error",
+				code: "EVENT_NOT_FOUND",
+				message: "event not found",
+			});
 		}
 		if (event.event_status !== "approved" && event.event_status !== "published") {
 			return res.status(400).json({
 				status: "error",
+				code: "INVALID_EVENT_STATUS",
 				message: "Event must be in approved or published status to be suspended",
 				data: event,
 			});
@@ -332,6 +454,7 @@ async function adminSuspendEvent(req: Request, res: Response) {
 		if (!updated_event) {
 			return res.status(409).json({
 				status: "error",
+				code: "EVENT_STATUS_CONFLICT",
 				message: "Event status was modified concurrently and cannot be suspended",
 			});
 		}
@@ -340,7 +463,11 @@ async function adminSuspendEvent(req: Request, res: Response) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: "internal server error",
+		});
 	}
 }
 
@@ -348,15 +475,24 @@ async function adminRestoreEvent(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
-			return res.status(400).json({ status: "error", message: "Invalid event id" });
+			return res.status(400).json({
+				status: "error",
+				code: "INVALID_EVENT_ID",
+				message: "Invalid event id",
+			});
 		}
 		const event = await adminFetchEventById(parsedId.data);
 		if (!event) {
-			return res.status(404).json({ status: "error", message: "event not found" });
+			return res.status(404).json({
+				status: "error",
+				code: "EVENT_NOT_FOUND",
+				message: "event not found",
+			});
 		}
 		if (event.event_status !== "suspended") {
 			return res.status(400).json({
 				status: "error",
+				code: "INVALID_EVENT_STATUS",
 				message: "Event must be in suspended status to be restored",
 				data: event,
 			});
@@ -365,6 +501,7 @@ async function adminRestoreEvent(req: Request, res: Response) {
 		if (!updated_event) {
 			return res.status(409).json({
 				status: "error",
+				code: "EVENT_STATUS_CONFLICT",
 				message: "Event status was modified concurrently and cannot be restored",
 			});
 		}
@@ -373,7 +510,11 @@ async function adminRestoreEvent(req: Request, res: Response) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: "internal server error",
+		});
 	}
 }
 
@@ -381,18 +522,30 @@ async function adminDeleteEvent(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
-			return res.status(400).json({ status: "error", message: "Invalid event id" });
+			return res.status(400).json({
+				status: "error",
+				code: "INVALID_EVENT_ID",
+				message: "Invalid event id",
+			});
 		}
 		const event = await adminDeleteById(parsedId.data, req.user!.id);
 		if (!event) {
-			return res.status(404).json({ status: "error", message: "event not found" });
+			return res.status(404).json({
+				status: "error",
+				code: "EVENT_NOT_FOUND",
+				message: "event not found",
+			});
 		}
 		res.status(200).json({ status: "success", message: "Event deleted successfully by admin" });
 	} catch (err: unknown) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: "internal server error",
+		});
 	}
 }
 
@@ -430,6 +583,7 @@ async function adminDashboard(req: Request, res: Response): Promise<void> {
 	if (!parsedRange.success) {
 		res.status(400).json({
 			status: "error",
+			code: "INVALID_ACTIVITY_RANGE",
 			message: "invalid Activity range. Use 7d, 30d or 90d",
 		});
 		return;
@@ -455,6 +609,7 @@ async function adminDashboard(req: Request, res: Response): Promise<void> {
 
 		res.status(500).json({
 			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
 			message: "internal server error",
 		});
 	}
@@ -468,7 +623,11 @@ async function adminGetOrganizerApplications(_req: Request, res: Response) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: "internal server error",
+		});
 	}
 }
 
@@ -476,16 +635,25 @@ async function adminApproveApplication(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
-			return res.status(400).json({ status: "error", message: "Invalid application id" });
+			return res.status(400).json({
+				status: "error",
+				code: "INVALID_APPLICATION_ID",
+				message: "Invalid application id",
+			});
 		}
 
 		const result = await adminApproveOrganizerApplication(parsedId.data);
 		if (!result) {
-			return res.status(404).json({ status: "error", message: "application not found" });
+			return res.status(404).json({
+				status: "error",
+				code: "APPLICATION_NOT_FOUND",
+				message: "application not found",
+			});
 		}
 		if (result === "NOT_PENDING") {
 			return res.status(400).json({
 				status: "error",
+				code: "APPLICATION_NOT_PENDING",
 				message: "Application must be in pending status to be approved",
 			});
 		}
@@ -495,7 +663,11 @@ async function adminApproveApplication(req: Request, res: Response) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: "internal server error",
+		});
 	}
 }
 
@@ -503,16 +675,25 @@ async function adminRejectApplication(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
 		if (!parsedId.success) {
-			return res.status(400).json({ status: "error", message: "Invalid application id" });
+			return res.status(400).json({
+				status: "error",
+				code: "INVALID_APPLICATION_ID",
+				message: "Invalid application id",
+			});
 		}
 
 		const result = await adminRejectOrganizerApplication(parsedId.data);
 		if (!result) {
-			return res.status(404).json({ status: "error", message: "application not found" });
+			return res.status(404).json({
+				status: "error",
+				code: "APPLICATION_NOT_FOUND",
+				message: "application not found",
+			});
 		}
 		if (result === "NOT_PENDING") {
 			return res.status(400).json({
 				status: "error",
+				code: "APPLICATION_NOT_PENDING",
 				message: "Application must be in pending status to be rejected",
 			});
 		}
@@ -522,7 +703,11 @@ async function adminRejectApplication(req: Request, res: Response) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		res.status(500).json({ status: "error", message: "internal server error" });
+		res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: "internal server error",
+		});
 	}
 }
 

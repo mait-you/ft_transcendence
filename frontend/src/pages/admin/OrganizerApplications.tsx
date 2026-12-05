@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
 import { useTranslation } from "react-i18next";
 import { Table } from "@heroui/react";
 import { LuExternalLink, LuFileText } from "react-icons/lu";
@@ -13,6 +12,7 @@ import {
 	rejectOrganizerApplication,
 } from "@/services/adminApplicationService";
 import { fetchPrivateFileBlob } from "@/services/fileService";
+import { getApiErrorMessage } from "@/utils/apiError";
 import type { AdminOrganizerApplication, OrganizerApplicationStatusType } from "@/types";
 
 type ResultTypes = "results" | "loading" | "error" | "empty";
@@ -68,11 +68,7 @@ export const OrganizerApplications = () => {
 			window.open(objectUrl, "_blank", "noopener,noreferrer");
 			window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data?.message || t("AdminApplications.openPdfError"));
-			} else {
-				setActionError(t("AdminApplications.openPdfError"));
-			}
+			setActionError(getApiErrorMessage(err, t("AdminApplications.openPdfError")));
 		} finally {
 			setOpeningPdfId(null);
 		}
@@ -87,13 +83,7 @@ export const OrganizerApplications = () => {
 				prev.map((application) => (application.id === id ? updated : application)),
 			);
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setActionError(
-					err.response?.data?.message || t("AdminApplications.errorActionFailed"),
-				);
-			} else {
-				setActionError(t("AdminApplications.errorActionFailed"));
-			}
+			setActionError(getApiErrorMessage(err, t("AdminApplications.errorActionFailed")));
 		} finally {
 			setActionLoadingId(null);
 		}
@@ -108,13 +98,7 @@ export const OrganizerApplications = () => {
 				prev.map((application) => (application.id === id ? updated : application)),
 			);
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setActionError(
-					err.response?.data?.message || t("AdminApplications.errorActionFailed"),
-				);
-			} else {
-				setActionError(t("AdminApplications.errorActionFailed"));
-			}
+			setActionError(getApiErrorMessage(err, t("AdminApplications.errorActionFailed")));
 		} finally {
 			setActionLoadingId(null);
 		}
