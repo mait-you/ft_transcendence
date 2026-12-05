@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Spinner } from "@heroui/react";
 import { useTranslation } from "react-i18next";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import logo from "@/assets/logo.svg";
 import { GuestRoute } from "@/components/auth/GuestRoute";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
@@ -24,7 +24,6 @@ const AdminEvents = lazy(() => import("@/pages/admin/Events"));
 const AdminOrganizerApplications = lazy(() => import("@/pages/admin/OrganizerApplications"));
 const SystemStatus = lazy(() => import("@/pages/admin/SystemStatus"));
 const DesignSystemPreview = lazy(() => import("@/pages/internal-tools/DesignSystemPreview"));
-const EventDetails = lazy(() => import("@/pages/events/EventDetails"));
 const Login = lazy(() => import("@/pages/auth/Login"));
 const Register = lazy(() => import("@/pages/auth/Register"));
 const OAuthCallback = lazy(() => import("@/pages/auth/OAuthCallback"));
@@ -32,7 +31,16 @@ const Terms = lazy(() => import("@/pages/legal/Terms"));
 const Privacy = lazy(() => import("@/pages/legal/Privacy"));
 const NotFound = lazy(() => import("@/pages/errors/NotFound"));
 const MyEvents = lazy(() => import("@/pages/organizer/MyEvents"));
-const OrganizerTickets = lazy(() => import("@/pages/organizer/OrganizerTickets"));
+const CheckIn = lazy(() => import("@/pages/organizer/CheckIn"));
+
+const EventRedirect = () => {
+	const { id } = useParams();
+	const { search } = useLocation();
+	const query = new URLSearchParams(search);
+	const target = new URLSearchParams(query);
+	target.set("event", id ?? "");
+	return <Navigate to={`/?${target.toString()}`} replace />;
+};
 
 const PageLoadingFallback = () => {
 	const { t } = useTranslation();
@@ -67,7 +75,7 @@ const App = () => {
 						<Route
 							path={ROUTES.MY_TICKETS}
 							element={
-								<ProtectedRoute>
+								<ProtectedRoute allowedRoles={["USER"]}>
 									<MyTickets />
 								</ProtectedRoute>
 							}
@@ -98,10 +106,7 @@ const App = () => {
 							<Route path={ROUTES.DASHBOARD} element={<Dashboard />} />
 							<Route path={ROUTES.DASHBOARD_MY_EVENTS} element={<MyEvents />} />
 							<Route path={ROUTES.DASHBOARD_CREATE_EVENT} element={<CreateEvent />} />
-							<Route
-								path={ROUTES.DASHBOARD_MY_TICKETS}
-								element={<OrganizerTickets />}
-							/>
+							<Route path={ROUTES.DASHBOARD_MY_TICKETS} element={<CheckIn />} />
 						</Route>
 						<Route
 							element={
@@ -120,7 +125,7 @@ const App = () => {
 							<Route path={ROUTES.SYSTEM_STATUS} element={<SystemStatus />} />
 						</Route>
 						<Route path={ROUTES.DESIGN_SYSTEM} element={<DesignSystemPreview />} />
-						<Route path={ROUTES.EVENT_DETAILS} element={<EventDetails />} />
+						<Route path={ROUTES.EVENT_DETAILS} element={<EventRedirect />} />
 						<Route
 							path={ROUTES.LOGIN}
 							element={

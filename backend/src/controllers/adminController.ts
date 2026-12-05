@@ -2,7 +2,6 @@ import type { HealthReport, SystemStatus } from "../types/health.types.js";
 import {
 	checkPostgres,
 	checkFrontend,
-	checkRedis,
 	checkBackend,
 	appVersion,
 	appName,
@@ -12,6 +11,7 @@ import {
 	adminFetchUserById,
 	updateUserRole,
 	updateUserStatus,
+	adminDeleteUserById,
 	adminFetchAllEvents,
 	adminFetchEventById,
 	adminApproveEventById,
@@ -134,6 +134,34 @@ async function changeUserStatus(req: Request, res: Response) {
 			return res.status(404).json({ status: "error", message: "user not found" });
 		}
 		res.status(200).json({ status: "success", data: user });
+	} catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		res.status(500).json({ status: "error", message: "internal server error" });
+	}
+}
+
+async function adminDeleteUser(req: Request, res: Response) {
+	try {
+		const parsedId = uuidSchema.safeParse(req.params.id);
+		if (!parsedId.success) {
+			return res.status(400).json({ status: "error", message: "Invalid user id" });
+		}
+		if (req.user!.id.toLowerCase() === parsedId.data.toLowerCase()) {
+			return res
+				.status(400)
+				.json({ status: "error", message: "Admin cannot delete their own account" });
+		}
+		const user = await adminDeleteUserById(parsedId.data);
+		if (!user) {
+			return res.status(404).json({ status: "error", message: "user not found" });
+		}
+		res.status(200).json({
+			status: "success",
+			message: "User deleted successfully",
+			data: user,
+		});
 	} catch (err: unknown) {
 		if (err instanceof Error) {
 			console.error(err.message);
@@ -351,18 +379,14 @@ async function adminDeleteEvent(req: Request, res: Response) {
 }
 
 async function adminGetStatus(req: Request, res: Response): Promise<void> {
-	const [frontendStatus, postgreStatus, redisStatus] = await Promise.all([
-		checkFrontend(),
-		checkPostgres(),
-		checkRedis(),
-	]);
+	const [frontendStatus, postgreStatus] = await Promise.all([checkFrontend(), checkPostgres()]);
 
 	const backendStatus = checkBackend();
 
 	let overallStatus: SystemStatus;
 	if (postgreStatus.status === "down") {
 		overallStatus = "unhealthy";
-	} else if (frontendStatus.status === "down" || redisStatus.status === "down") {
+	} else if (frontendStatus.status === "down") {
 		overallStatus = "degraded";
 	} else {
 		overallStatus = "healthy";
@@ -376,7 +400,6 @@ async function adminGetStatus(req: Request, res: Response): Promise<void> {
 			backend: backendStatus,
 			frontend: frontendStatus,
 			postgresql: postgreStatus,
-			redis: redisStatus,
 		},
 		timestamp: new Date().toISOString(),
 	};
@@ -490,6 +513,7 @@ export {
 	adminGetUser,
 	changeUserRole,
 	changeUserStatus,
+	adminDeleteUser,
 	adminGetEvents,
 	adminGetEvent,
 	adminApproveEvent,

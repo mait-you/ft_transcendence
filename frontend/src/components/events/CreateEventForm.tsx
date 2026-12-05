@@ -147,8 +147,6 @@ export const CreateEventForm = () => {
 				setCoverUploadProgress(0);
 				uploadedCoverUrl = await uploadEventCover(coverFile, setCoverUploadProgress);
 				setCoverUploadProgress(null);
-				setCoverPath(uploadedCoverUrl);
-				setCoverFile(null);
 			}
 
 			const payload = {
@@ -164,10 +162,16 @@ export const CreateEventForm = () => {
 			};
 
 			const newEvent = await createEvent(payload);
+			setCoverPath(uploadedCoverUrl);
+			setCoverFile(null);
 
 			if (submitForReview) {
-				await submitEvent(newEvent.id);
-				toast.success("Event submitted for review successfully!");
+				try {
+					await submitEvent(newEvent.id);
+					toast.success("Event submitted for review successfully!");
+				} catch {
+					toast.danger("Event saved as draft, but failed to submit for review.");
+				}
 			} else {
 				toast.success("Event saved as draft successfully!");
 			}

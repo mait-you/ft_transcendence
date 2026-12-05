@@ -69,7 +69,6 @@ services:
             GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
             GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
             GOOGLE_CLIENT_REDIRECT_URI: ${GOOGLE_CLIENT_REDIRECT_URI}
-            REDIS_URL: ${REDIS_URL}
             STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
             STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}
         volumes:
@@ -183,22 +182,6 @@ services:
             timeout: 5s
             retries: 3
 
-    redis:
-        image: redis:8-alpine
-        container_name: redis
-        expose:
-            - "6379"
-        volumes:
-            - redis_data:/data
-        restart: unless-stopped
-        networks:
-            - app-network
-        healthcheck:
-            test: ["CMD", "redis-cli", "ping"]
-            interval: 2s
-            timeout: 2s
-            retries: 5
-
     stripe-cli:
         image: stripe/stripe-cli:v1.55.17
         container_name: stripe-cli
@@ -227,8 +210,6 @@ volumes:
         name: postgres_data
     prometheus_data:
         name: prometheus_data
-    redis_data:
-        name: redis_data
 
 networks:
     app-network:

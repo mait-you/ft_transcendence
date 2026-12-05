@@ -8,6 +8,7 @@ import {
 	submitEventRecord,
 	publishEventRecord,
 	unpublishEventRecord,
+	cleanupUnusedCover,
 } from "../services/eventService.js";
 import {
 	createEventSchema,
@@ -96,6 +97,7 @@ async function createEvent(req: Request, res: Response) {
 	try {
 		const parsedData = createEventSchema.safeParse(req.body);
 		if (!parsedData.success) {
+			await cleanupUnusedCover(req.body?.coverPath);
 			return res
 				.status(400)
 				.json({ status: "error", message: parsedData.error.issues[0].message });
@@ -140,6 +142,7 @@ async function updateEvent(req: Request, res: Response) {
 		}
 		const parsedData = updateEventSchema.safeParse(req.body);
 		if (!parsedData.success) {
+			await cleanupUnusedCover(req.body?.coverPath);
 			return res
 				.status(400)
 				.json({ status: "error", message: parsedData.error.issues[0].message });
@@ -150,6 +153,7 @@ async function updateEvent(req: Request, res: Response) {
 		const start = new Date(parsedData.data.startDate || event.start_date);
 		const end = new Date(parsedData.data.endDate || event.end_date);
 		if (end <= start) {
+			await cleanupUnusedCover(parsedData.data.coverPath);
 			return res.status(400).json({
 				status: "error",
 				message: "End date must be after start date",

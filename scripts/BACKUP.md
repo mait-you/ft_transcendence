@@ -62,6 +62,6 @@ Backups must not be committed to Git or publicly accessible.
 
 - Backups require the backup service to be running.
 - Changes since the last successful backup may be lost.
-- Redis data and external files are not included.
+- External files (such as uploaded media) are not included.
 - Archive verification does not guarantee full recovery.
   Restoration is covered by the disaster recovery procedure.

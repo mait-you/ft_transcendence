@@ -24,6 +24,7 @@ export interface UsersTableProps {
 	onViewUser?: (user: AdminUserView) => void;
 	onChangeRole?: (user: AdminUserView) => void;
 	onToggleStatus?: (user: AdminUserView) => void;
+	onDeleteUser?: (user: AdminUserView) => void;
 }
 
 export const UsersTable = ({
@@ -35,6 +36,7 @@ export const UsersTable = ({
 	onViewUser,
 	onChangeRole,
 	onToggleStatus,
+	onDeleteUser,
 }: UsersTableProps) => {
 	const { t } = useTranslation();
 	const { language } = useLanguage();
@@ -148,6 +150,7 @@ export const UsersTable = ({
 													onViewUser={onViewUser}
 													onChangeRole={onChangeRole}
 													onToggleStatus={onToggleStatus}
+													onDeleteUser={onDeleteUser}
 												/>
 											</Table.Cell>
 										</Table.Row>
@@ -169,6 +172,7 @@ export const UsersTable = ({
 						onViewUser={onViewUser}
 						onChangeRole={onChangeRole}
 						onToggleStatus={onToggleStatus}
+						onDeleteUser={onDeleteUser}
 					/>
 				))}
 			</div>
