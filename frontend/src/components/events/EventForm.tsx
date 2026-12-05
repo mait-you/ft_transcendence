@@ -12,6 +12,7 @@ import {
 	TextField,
 	toast,
 } from "@heroui/react";
+import { useObjectUrl } from "@reactuses/core";
 import axios from "axios";
 import { z } from "zod";
 import { useQueryClient } from "@tanstack/react-query";
@@ -19,11 +20,13 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { LuTrash2, LuUpload } from "react-icons/lu";
 
-import { Alert, Button } from "@/components/ui";
+import { Alert, Button, ProgressBar } from "@/components/ui";
 import { ROUTES } from "@/constants";
+import { usePrivateFilePreview } from "@/hooks";
 import { fetchCategories } from "@/services/categoryService";
 import { createEvent, submitEvent, updateEvent, uploadEventCover } from "@/services/eventService";
 import { getCreateEventSchema, getUpdateEventSchema } from "@/validations/eventValidation";
+import { validateImageFile } from "@/validations/fileValidation";
 import { toDateTimeLocal } from "@/utils/formatDate";
 import type { Category, Event } from "@/types";
 
@@ -59,8 +62,12 @@ export const EventForm = ({ event }: EventFormProps) => {
 		event?.event_capacity ? String(event.event_capacity) : "",
 	);
 	const [coverFile, setCoverFile] = useState<File | null>(null);
-	const [coverPreview, setCoverPreview] = useState(event?.cover_image ?? "");
-	const [coverImage, setCoverImage] = useState(event?.cover_image ?? "");
+	const [coverPath, setCoverPath] = useState(event?.cover_path ?? "");
+	const previewUrl = useObjectUrl(coverFile ?? undefined);
+	const [coverUploadProgress, setCoverUploadProgress] = useState<number | null>(null);
+	// unpublished covers are private, so an <img src> would get a 401
+	const savedCoverUrl = usePrivateFilePreview(coverPath);
+	const displayedCover = previewUrl || savedCoverUrl;
 	const [imageError, setImageError] = useState(false);
 
 	const [categories, setCategories] = useState<Category[]>([]);
@@ -88,14 +95,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 		loadCategories();
 	}, [t]);
 
-	useEffect(() => {
-		return () => {
-			if (coverPreview.startsWith("blob:")) {
-				URL.revokeObjectURL(coverPreview);
-			}
-		};
-	}, [coverPreview]);
-
 	const clearError = (field: keyof FieldErrors) => {
 		if (fieldErrors[field]) {
 			setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
@@ -109,19 +108,19 @@ export const EventForm = ({ event }: EventFormProps) => {
 			return;
 		}
 
-		if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-			setError(t("EventForm.media.invalidType"));
-			return;
-		}
-
-		if (file.size > 3 * 1024 * 1024) {
-			setError(t("EventForm.media.tooLarge"));
+		const validationError = validateImageFile(file);
+		if (validationError) {
+			const messageByError = {
+				empty: t("EventForm.media.empty"),
+				type: t("EventForm.media.invalidType"),
+				size: t("EventForm.media.tooLarge"),
+			};
+			setError(messageByError[validationError]);
 			return;
 		}
 
 		setCoverFile(file);
-		setCoverPreview(URL.createObjectURL(file));
-		setCoverImage("");
+		setCoverPath("");
 		setImageError(false);
 		setError(null);
 	};
@@ -177,17 +176,17 @@ export const EventForm = ({ event }: EventFormProps) => {
 		setSubmittingAction(submitForReview ? "review" : "draft");
 
 		try {
-			let uploadedCoverUrl = coverImage;
+			let uploadedCoverUrl = coverPath;
 			if (coverFile) {
-				uploadedCoverUrl = await uploadEventCover(coverFile);
-				setCoverImage(uploadedCoverUrl);
-				setCoverFile(null);
+				setCoverUploadProgress(0);
+				uploadedCoverUrl = await uploadEventCover(coverFile, setCoverUploadProgress);
+				setCoverUploadProgress(null);
 			}
 
 			const payload = {
 				title: validationRes.data.title,
 				eventDesc: validationRes.data.eventDesc || null,
-				coverImage: uploadedCoverUrl || null,
+				coverPath: uploadedCoverUrl || null,
 				startDate: validationRes.data.startDate,
 				endDate: validationRes.data.endDate,
 				eventLocation: validationRes.data.eventLocation,
@@ -199,18 +198,24 @@ export const EventForm = ({ event }: EventFormProps) => {
 			const savedEvent = event
 				? await updateEvent(event.id, payload)
 				: await createEvent(payload);
+			setCoverPath(uploadedCoverUrl);
+			setCoverFile(null);
 
 			if (event) {
 				await queryClient.invalidateQueries({ queryKey: ["event", event.id] });
 			}
 
 			if (submitForReview) {
-				await submitEvent(savedEvent.id);
-				toast.success(
-					event
-						? t("EventForm.toasts.updatedAndSubmitted")
-						: t("EventForm.toasts.submitted"),
-				);
+				try {
+					await submitEvent(savedEvent.id);
+					toast.success(
+						event
+							? t("EventForm.toasts.updatedAndSubmitted")
+							: t("EventForm.toasts.submitted"),
+					);
+				} catch {
+					toast.danger(t("EventForm.errors.submitFailed"));
+				}
 			} else {
 				toast.success(
 					event ? t("EventForm.toasts.updated") : t("EventForm.toasts.draftSaved"),
@@ -230,6 +235,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 				setError(t("EventForm.errors.unexpected"));
 			}
 		} finally {
+			setCoverUploadProgress(null);
 			setSubmittingAction(null);
 		}
 	};
@@ -513,11 +519,11 @@ export const EventForm = ({ event }: EventFormProps) => {
 					className="hidden"
 				/>
 
-				{coverPreview && !imageError ? (
+				{displayedCover && !imageError ? (
 					<div className="space-y-3">
 						<div className="relative aspect-video w-full max-w-lg overflow-hidden rounded-xl border border-default bg-surface-sunken shadow-xs">
 							<img
-								src={coverPreview}
+								src={displayedCover}
 								alt={t("EventForm.fields.coverAlt")}
 								className="h-full w-full object-cover"
 								onError={() => setImageError(true)}
@@ -542,8 +548,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 								isDisabled={submittingAction !== null}
 								onClick={() => {
 									setCoverFile(null);
-									setCoverPreview("");
-									setCoverImage("");
+									setCoverPath("");
 									setImageError(false);
 								}}
 								className="text-danger hover:bg-danger-soft text-xs"
@@ -582,6 +587,12 @@ export const EventForm = ({ event }: EventFormProps) => {
 						</div>
 					</label>
 				)}
+
+				<ProgressBar
+					value={coverUploadProgress}
+					label="Uploading cover image..."
+					className="max-w-lg"
+				/>
 			</div>
 
 			{/* ================= ACTION BUTTONS ================= */}

@@ -22,10 +22,10 @@ const getEventFormSchema = (t: Translator) =>
 				.nullable()
 				.or(z.literal("")),
 
-			coverImage: z
+			coverPath: z
 				.string()
 				.trim()
-				.refine((val) => !val || val.startsWith("/api/uploads/"), {
+				.refine((val) => !val || val.startsWith("/api/uploads/events/"), {
 					message: t("EventForm.validation.invalidImage"),
 				})
 				.optional()
