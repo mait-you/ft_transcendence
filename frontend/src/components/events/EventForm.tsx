@@ -244,10 +244,14 @@ export const EventForm = ({ event }: EventFormProps) => {
 			}}
 			className="space-y-6"
 		>
-			{error && <Alert variant="danger">{error}</Alert>}
+			{error && (
+				<div role="alert">
+					<Alert variant="danger">{error}</Alert>
+				</div>
+			)}
 
 			{/* ================= CARD 1: GENERAL DETAILS ================= */}
-			<div className="bg-surface border border-default rounded-xl p-6 shadow-sm space-y-4">
+			<div className="bg-surface-raised border-thin border-default rounded-xl p-6 shadow-raised space-y-4">
 				<div>
 					<h2 className="text-lg font-bold text-default">
 						{t("EventForm.sections.generalTitle")}
@@ -301,7 +305,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 						<Select.Indicator />
 					</Select.Trigger>
 					<FieldError>{fieldErrors.categoryId}</FieldError>
-					<Select.Popover className="border border-default bg-surface shadow-raised rounded-xl p-1">
+					<Select.Popover className="border-thin border-default bg-surface-overlay shadow-raised rounded-xl p-1">
 						<ListBox>
 							{categories.map((cat) => (
 								<ListBox.Item
@@ -342,7 +346,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 			</div>
 
 			{/* ================= CARD 2: DATE & LOCATION ================= */}
-			<div className="bg-surface border border-default rounded-xl p-6 shadow-sm space-y-4">
+			<div className="bg-surface-raised border-thin border-default rounded-xl p-6 shadow-raised space-y-4">
 				<div>
 					<h2 className="text-lg font-bold text-default">
 						{t("EventForm.sections.dateTitle")}
@@ -410,7 +414,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 			</div>
 
 			{/* ================= CARD 3: TICKETS & CAPACITY ================= */}
-			<div className="bg-surface border border-default rounded-xl p-6 shadow-sm space-y-4">
+			<div className="bg-surface-raised border-thin border-default rounded-xl p-6 shadow-raised space-y-4">
 				<div>
 					<h2 className="text-lg font-bold text-default">
 						{t("EventForm.sections.ticketsTitle")}
@@ -495,7 +499,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 			</div>
 
 			{/* ================= CARD 4: EVENT MEDIA ================= */}
-			<div className="bg-surface border border-default rounded-xl p-6 shadow-sm space-y-4">
+			<div className="bg-surface-raised border-thin border-default rounded-xl p-6 shadow-raised space-y-4">
 				<div>
 					<h2 className="text-lg font-bold text-default">
 						{t("EventForm.sections.mediaTitle")}
@@ -511,11 +515,11 @@ export const EventForm = ({ event }: EventFormProps) => {
 					accept="image/jpeg,image/png,image/webp"
 					onChange={handleImageFileChange}
 					disabled={submittingAction !== null}
-					className="hidden"
+					className="sr-only peer"
 				/>
 
 				{displayedCover && !imageError ? (
-					<div className="space-y-3">
+					<div className="space-y-3 peer-focus-visible:[&_label]:outline-2 peer-focus-visible:[&_label]:outline-offset-2 peer-focus-visible:[&_label]:outline-primary">
 						<div className="relative aspect-video w-full max-w-lg overflow-hidden rounded-xl border border-default bg-surface-sunken shadow-xs">
 							<img
 								src={displayedCover}
@@ -527,13 +531,13 @@ export const EventForm = ({ event }: EventFormProps) => {
 						<div className="flex items-center gap-2">
 							<label
 								htmlFor="cover-image-upload"
-								className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-default bg-surface hover:bg-surface-raised text-default shadow-xs transition-colors ${
+								className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-default bg-surface hover:bg-surface-hovered text-default shadow-xs transition-colors ${
 									submittingAction !== null
 										? "opacity-50 pointer-events-none"
 										: "cursor-pointer"
 								}`}
 							>
-								<LuUpload className="size-3.5" />
+								<LuUpload className="size-3.5" aria-hidden="true" />
 								{t("EventForm.media.change")}
 							</label>
 							<Button
@@ -548,7 +552,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 								}}
 								className="text-danger hover:bg-danger-soft text-xs"
 							>
-								<LuTrash2 className="size-3.5 mr-1" />
+								<LuTrash2 className="size-3.5 mr-1" aria-hidden="true" />
 								{t("EventForm.media.remove")}
 							</Button>
 						</div>
@@ -556,7 +560,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 				) : (
 					<label
 						htmlFor="cover-image-upload"
-						className={`flex aspect-video w-full max-w-lg flex-col items-center justify-center rounded-xl border-2 border-dashed border-default bg-surface-sunken hover:border-primary/60 hover:bg-surface-raised text-secondary transition-all p-6 ${
+						className={`flex aspect-video w-full max-w-lg flex-col items-center justify-center rounded-xl border-2 border-dashed border-default bg-surface-sunken hover:border-primary/60 hover:bg-surface-hovered peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary text-secondary transition-all p-6 ${
 							submittingAction !== null
 								? "opacity-70 pointer-events-none cursor-wait"
 								: "cursor-pointer"
@@ -564,7 +568,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 					>
 						<div className="flex flex-col items-center gap-2 text-center">
 							<div className="p-3 rounded-full bg-surface border border-default shadow-xs text-primary">
-								<LuUpload className="size-6" />
+								<LuUpload className="size-6" aria-hidden="true" />
 							</div>
 							<div>
 								<p className="text-sm font-semibold text-default">

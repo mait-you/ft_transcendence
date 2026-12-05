@@ -514,8 +514,20 @@
 		"previous": "Précédent"
 	},
 	"Privacy": {
-		"comingSoon": "Contenu de la politique de confidentialité bientôt disponible...",
-		"title": "Politique de confidentialité"
+		"badge": "Mentions légales",
+		"lastUpdated": "Dernière mise à jour : décembre 2026",
+		"title": "Politique de confidentialité",
+		"intro": "Eventra respecte votre vie privée et s'engage à protéger les données personnelles que vous partagez lors de la découverte d'événements, de la réservation de billets ou de la gestion d'événements.",
+		"section1Title": "1. Données collectées",
+		"section1Body": "Nous collectons les informations fournies lors de l'inscription ou de la mise à jour de votre profil (nom affiché, adresse e-mail, mot de passe chiffré ou profil Google OAuth), vos préférences (langue, thème, biographie, localisation, avatar et bannière), vos candidatures d'organisateur (motif et document PDF), les événements publiés ainsi que vos réservations et validations de billets. Les données bancaires sont traitées directement par Stripe et ne sont jamais stockées sur Eventra.",
+		"section2Title": "2. Utilisation des données",
+		"section2Body": "Vos données servent à sécuriser l'authentification (jetons JWT et cookies de rafraîchissement HTTP-only), gérer les réservations et le contrôle d'accès par QR code, examiner les candidatures d'organisateur, modérer les événements, envoyer des notifications en temps réel et assurer la sécurité de la plateforme.",
+		"section3Title": "3. Services tiers et partage",
+		"section3Body": "Nous ne vendons jamais vos données personnelles. Elles ne sont transmises qu'aux services essentiels utilisés : Google OAuth 2.0 lors de la connexion Google, Stripe lors des paiements de billets, ainsi qu'aux organisateurs concernés pour la gestion des entrées à leurs événements. De plus, si vous postulez pour devenir organisateur et êtes approuvé, votre adresse e-mail sera publiquement visible par les utilisateurs sur vos événements publiés.",
+		"section4Title": "4. Sécurité, contrôle d'accès et conservation",
+		"section4Body": "Toutes les communications sont chiffrées via HTTPS. Les mots de passe sont hachés avec bcrypt, et les fichiers privés (documents PDF de candidature et couvertures d'événements non publiés) sont protégés par des contrôles d'autorisation côté serveur. Les fichiers associés sont supprimés lors du retrait d'une candidature ou de la suppression d'un événement ou d'un compte.",
+		"section5Title": "5. Vos droits",
+		"section5Body": "Vous pouvez à tout moment consulter ou modifier votre profil et vos préférences, retirer une candidature en attente, annuler un billet éligible avant le début de l'événement ou contacter l'administration pour toute demande liée à votre compte."
 	},
 	"Profile": {
 		"bioMax": "La bio doit comporter moins de {{max}} caractères",
@@ -799,8 +811,20 @@
 		"options": "Options"
 	},
 	"Terms": {
-		"comingSoon": "Contenu des conditions d'utilisation bientôt disponible...",
-		"title": "Conditions d'utilisation"
+		"badge": "Mentions légales",
+		"lastUpdated": "Dernière mise à jour : décembre 2026",
+		"title": "Conditions d'utilisation",
+		"intro": "En accédant à Eventra ou en l'utilisant, vous acceptez de respecter les présentes Conditions d'utilisation régissant la création d'événements, la modération et la réservation de billets.",
+		"section1Title": "1. Comptes et rôles",
+		"section1Body": "Vous êtes responsable de l'exactitude de vos informations et de la confidentialité de vos identifiants. L'accès dépend des rôles de la plateforme (Utilisateur, Organisateur, Administrateur). Les demandes pour devenir organisateur doivent contenir des informations exactes et un justificatif PDF valide, et impliquent qu'une fois approuvée, votre adresse e-mail sera publiquement visible par les utilisateurs sur vos événements.",
+		"section2Title": "2. Création et modération d'événements",
+		"section2Body": "Les organisateurs sont seuls responsables de l'exactitude, de la légalité, des tarifs, de la capacité et de la tenue de leurs événements. Les événements soumis sont vérifiés par les administrateurs avant publication et peuvent être refusés ou suspendus en cas de non-conformité.",
+		"section3Title": "3. Billets, contrôle d'accès et annulations",
+		"section3Body": "Chaque réservation génère un code QR unique valable pour l'événement correspondant. Les billets actifs éligibles peuvent être annulés avant le début d'un événement publié pour libérer la place ; toutefois, les paiements ne sont pas remboursables via la plateforme sauf accord direct avec l'organisateur.",
+		"section4Title": "4. Utilisation acceptable",
+		"section4Body": "Vous vous engagez à ne pas téléverser de fichiers malveillants, à ne pas contourner les contrôles d'accès ou d'authentification et à ne pas perturber les services de la plateforme. Tout compte en infraction peut être désactivé ou supprimé.",
+		"section5Title": "5. Disponibilité et modifications",
+		"section5Body": "Eventra est fourni en l'état et peut faire évoluer ses fonctionnalités, ses règles de modération ou les présentes conditions. L'utilisation continue de la plateforme vaut acceptation des mises à jour."
 	},
 	"ThemeSwitcher": {
 		"dark": "Sombre",
@@ -830,7 +854,7 @@
 		"sortBy": "Trier par :",
 		"sortAria": "Trier",
 		"sortNewest": "Récemment créés",
-		"sortDate": "Événements à venir",
+		"sortDate": "Date de l'événement (plus ancienne)",
 		"sortMenuAria": "Options de tri"
 	},
 	"DeleteModal": {

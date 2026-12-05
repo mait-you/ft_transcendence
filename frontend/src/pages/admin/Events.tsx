@@ -328,6 +328,7 @@ export const Events = () => {
 														<Button
 															variant="secondary"
 															size="sm"
+															aria-label={`${t("AdminEvents.actionView")}: ${event.title}`}
 															onClick={() => setEventForView(event)}
 														>
 															{t("AdminEvents.actionView")}
@@ -338,6 +339,7 @@ export const Events = () => {
 																<Button
 																	variant="primary"
 																	size="sm"
+																	aria-label={`${t("AdminEvents.actionApprove")}: ${event.title}`}
 																	isPending={
 																		actionLoadingId === event.id
 																	}
@@ -353,6 +355,7 @@ export const Events = () => {
 																<Button
 																	variant="danger"
 																	size="sm"
+																	aria-label={`${t("AdminEvents.actionReject")}: ${event.title}`}
 																	isDisabled={
 																		actionLoadingId !== null
 																	}
@@ -370,6 +373,7 @@ export const Events = () => {
 															<Button
 																variant="danger"
 																size="sm"
+																aria-label={`${t("AdminEvents.actionSuspend")}: ${event.title}`}
 																isDisabled={
 																	actionLoadingId !== null
 																}
@@ -385,6 +389,7 @@ export const Events = () => {
 															<Button
 																variant="secondary"
 																size="sm"
+																aria-label={`${t("AdminEvents.actionRestore")}: ${event.title}`}
 																isPending={
 																	actionLoadingId === event.id
 																}
@@ -458,6 +463,7 @@ export const Events = () => {
 										variant="secondary"
 										size="sm"
 										className="flex-1"
+										aria-label={`${t("AdminEvents.actionView")}: ${event.title}`}
 										onClick={() => setEventForView(event)}
 									>
 										{t("AdminEvents.actionView")}
@@ -469,6 +475,7 @@ export const Events = () => {
 												variant="primary"
 												size="sm"
 												className="flex-1"
+												aria-label={`${t("AdminEvents.actionApprove")}: ${event.title}`}
 												isPending={actionLoadingId === event.id}
 												isDisabled={actionLoadingId !== null}
 												onClick={() => handleApprove(event.id)}
@@ -479,6 +486,7 @@ export const Events = () => {
 												variant="danger"
 												size="sm"
 												className="flex-1"
+												aria-label={`${t("AdminEvents.actionReject")}: ${event.title}`}
 												isDisabled={actionLoadingId !== null}
 												onClick={() => setEventForReject(event)}
 											>
@@ -493,6 +501,7 @@ export const Events = () => {
 											variant="danger"
 											size="sm"
 											className="flex-1"
+											aria-label={`${t("AdminEvents.actionSuspend")}: ${event.title}`}
 											isDisabled={actionLoadingId !== null}
 											onClick={() => setEventForSuspend(event)}
 										>
@@ -505,6 +514,7 @@ export const Events = () => {
 											variant="secondary"
 											size="sm"
 											className="flex-1"
+											aria-label={`${t("AdminEvents.actionRestore")}: ${event.title}`}
 											isPending={actionLoadingId === event.id}
 											isDisabled={actionLoadingId !== null}
 											onClick={() => handleRestore(event.id)}

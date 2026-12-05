@@ -514,8 +514,20 @@
 		"previous": "Previous"
 	},
 	"Privacy": {
-		"comingSoon": "Privacy Policy content coming soon...",
-		"title": "Privacy Policy"
+		"badge": "Legal",
+		"lastUpdated": "Last updated: December 2026",
+		"title": "Privacy Policy",
+		"intro": "Eventra respects your privacy and is committed to protecting the personal data you share when discovering events, booking tickets, or managing events on our platform.",
+		"section1Title": "1. Information We Collect",
+		"section1Body": "We collect information you provide when registering or updating your account (display name, email address, hashed password, or Google OAuth profile details), optional profile settings (language, theme, bio, location, avatar, and banner), organizer verification applications (reason and uploaded PDF document), event details you publish, and ticket booking or check-in records. Payment card details are processed directly by Stripe and are never stored on Eventra servers.",
+		"section2Title": "2. How We Use Your Information",
+		"section2Body": "Your data is used to authenticate sessions securely (JWT access tokens and HTTP-only refresh cookies), process ticket bookings and QR check-ins, review organizer applications, moderate published events, send real-time booking and moderation notifications, and maintain platform reliability and security.",
+		"section3Title": "3. Third-Party Services & Sharing",
+		"section3Body": "We do not sell your personal information. Data is only shared with essential infrastructure providers you choose to interact with: Google OAuth 2.0 when signing in with Google, Stripe when completing paid ticket checkouts, and event organizers who receive attendee names, emails, and ticket codes needed to run check-in for their events. Additionally, if you apply to become an organizer and are approved, your email address will be publicly visible to users alongside your published events.",
+		"section4Title": "4. Security, Access Control & Retention",
+		"section4Body": "All traffic is encrypted over HTTPS. Passwords are salted and hashed with bcrypt, and private files such as organizer application PDFs and unpublished event covers are protected behind server-side authorization checks. When you withdraw a pending application, delete an event, or an account is deleted, associated uploaded files are removed from storage.",
+		"section5Title": "5. Your Rights & Choices",
+		"section5Body": "You may view or update your profile details and preferences at any time, withdraw a pending organizer application, cancel eligible active tickets before an event begins, or contact platform administrators for account removal inquiries."
 	},
 	"Profile": {
 		"bioMax": "Bio must be less than {{max}} characters",
@@ -799,8 +811,20 @@
 		"options": "Options"
 	},
 	"Terms": {
-		"comingSoon": "Terms of Service content coming soon...",
-		"title": "Terms of Service"
+		"badge": "Legal",
+		"lastUpdated": "Last updated: December 2026",
+		"title": "Terms of Service",
+		"intro": "By accessing or using Eventra, you agree to comply with these Terms of Service governing event creation, moderation, ticket bookings, and platform participation.",
+		"section1Title": "1. Accounts & Eligibility",
+		"section1Body": "You are responsible for maintaining accurate account information and safeguarding your credentials. Access is governed by platform roles (User, Organizer, and Admin). Users applying to become organizers must submit truthful application details and supporting PDF documentation, and acknowledge that upon approval, their account email address will be publicly visible to users on their events.",
+		"section2Title": "2. Event Creation & Moderation",
+		"section2Body": "Organizers are solely responsible for the accuracy, legality, pricing, capacity, and delivery of their events. Submitted events are reviewed by administrators before they can be published and may be rejected or suspended if they violate platform standards or contain misleading information.",
+		"section3Title": "3. Ticket Bookings, Check-In & Cancellations",
+		"section3Body": "Each confirmed booking generates a unique QR ticket code valid for entry at the corresponding event. Eligible active tickets for upcoming published events can be cancelled before the event start time to release the seat; however, ticket payments are non-refundable through the platform unless arranged directly with the organizer.",
+		"section4Title": "4. Acceptable Use",
+		"section4Body": "You agree not to upload malicious or invalid files, attempt to bypass authentication or role-based access controls, scrape private endpoints, or interfere with other users' bookings or real-time services. Accounts violating these terms may be deactivated or permanently deleted.",
+		"section5Title": "5. Service Availability & Changes",
+		"section5Body": "Eventra is provided on an 'as is' basis and may update features, moderation policies, or these Terms of Service as the platform evolves. Continued use of the platform constitutes acceptance of the updated terms."
 	},
 	"ThemeSwitcher": {
 		"dark": "Dark",
@@ -830,7 +854,7 @@
 		"sortBy": "Sort by:",
 		"sortAria": "Sort",
 		"sortNewest": "Recently Created",
-		"sortDate": "Upcoming Events",
+		"sortDate": "Event Date (Earliest)",
 		"sortMenuAria": "Sort options"
 	},
 	"DeleteModal": {

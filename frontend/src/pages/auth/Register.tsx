@@ -109,9 +109,11 @@ export const Register = () => {
 
 			<Form validationBehavior="aria" className="space-y-4" onSubmit={handleSubmit}>
 				{error && (
-					<Alert variant="danger" title={t("Register.failedTitle")}>
-						{error}
-					</Alert>
+					<div role="alert">
+						<Alert variant="danger" title={t("Register.failedTitle")}>
+							{error}
+						</Alert>
+					</div>
 				)}
 
 				<TextField isInvalid={!!fieldErrors.name} isRequired>
@@ -179,7 +181,11 @@ export const Register = () => {
 								}
 								className="max-w-max"
 							>
-								{showPassword ? <LuEyeOff /> : <LuEye />}
+								{showPassword ? (
+									<LuEyeOff aria-hidden="true" />
+								) : (
+									<LuEye aria-hidden="true" />
+								)}
 							</Button>
 						</InputGroup.Suffix>
 					</InputGroup>
@@ -224,7 +230,7 @@ export const Register = () => {
 					className="w-full gap-3"
 					onClick={handleGoogleLogin}
 				>
-					<FcGoogle />
+					<FcGoogle aria-hidden="true" />
 					{t("Register.continueWithGoogle")}
 				</Button>
 				<p className="text-sm text-center text-secondary">
