@@ -558,7 +558,7 @@ async function fetchEvents(): Promise<NonNullable<DashboardData["recentEvents"]>
 				},
 			},
 		},
-		take: 5,
+		take: 3,
 	});
 
 	const FormattedEvents: NonNullable<DashboardData["recentEvents"]> = [];
