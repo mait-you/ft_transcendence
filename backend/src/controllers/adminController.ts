@@ -6,6 +6,7 @@ import {
 	appVersion,
 	appName,
 } from "./healthController.js";
+import { fetchAllServicesMonitoring } from "../services/monitoringService.js";
 import {
 	adminFetchAllUsers,
 	adminFetchUserById,
@@ -550,7 +551,12 @@ async function adminDeleteEvent(req: Request, res: Response) {
 }
 
 async function adminGetStatus(req: Request, res: Response): Promise<void> {
-	const [frontendStatus, postgreStatus] = await Promise.all([checkFrontend(), checkPostgres()]);
+	const now = new Date();
+	const [frontendStatus, postgreStatus, monitoring] = await Promise.all([
+		checkFrontend(),
+		checkPostgres(),
+		fetchAllServicesMonitoring(now),
+	]);
 
 	const backendStatus = checkBackend();
 
@@ -568,11 +574,20 @@ async function adminGetStatus(req: Request, res: Response): Promise<void> {
 		version: appVersion,
 		name: appName,
 		dependencies: {
-			backend: backendStatus,
-			frontend: frontendStatus,
-			postgresql: postgreStatus,
+			backend: {
+				...backendStatus,
+				...monitoring.backend,
+			},
+			frontend: {
+				...frontendStatus,
+				...monitoring.frontend,
+			},
+			postgresql: {
+				...postgreStatus,
+				...monitoring.postgresql,
+			},
 		},
-		timestamp: new Date().toISOString(),
+		timestamp: now.toISOString(),
 	};
 
 	res.status(overallStatus === "unhealthy" ? 503 : 200).json(report);

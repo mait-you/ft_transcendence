@@ -846,10 +846,26 @@
 	},
 	"SystemStatus": {
 		"card": {
-			"historyUnavailable": "L'historique quotidien de disponibilité n'est pas encore disponible.",
+			"dailyHistoryAriaLabel": "Historique quotidien de disponibilité sur 30 jours pour {{service}}",
+			"dailyHistoryTitle": "Historique sur 30 jours (UTC)",
+			"dayNoData": "Aucune donnée de supervision",
+			"dayOperational": "Opérationnel",
+			"dayOutage": "Panne",
+			"dayPartial": "Indisponibilité partielle",
+			"incompleteDayNote": "Couverture de supervision incomplète",
+			"legendNoData": "Aucune donnée",
+			"legendOperational": "100 % actif",
+			"legendOutage": "0 % actif",
+			"legendPartial": "Partiel",
+			"monitoringUnavailable": "Historique de supervision indisponible",
+			"noDataYet": "Aucune donnée enregistrée pour le moment",
 			"notMeasured": "Non mesuré",
 			"operational": "Opérationnel",
+			"partialHistoryBadge": "Historique partiel",
+			"partialHistorySummary": "{{observed}}/{{total}} jours ({{percent}} % de couverture)",
 			"responseTime": "Temps de réponse",
+			"todayLabel": "{{date}} (Aujourd'hui)",
+			"todayPartialNote": "Aujourd'hui (en cours)",
 			"unavailable": "Indisponible",
 			"uptime": "Disponibilité (30 jours)"
 		},
@@ -857,6 +873,9 @@
 		"degraded": "Système dégradé",
 		"description": "État et performances des services selon la dernière vérification.",
 		"errors": {
+			"adminRequired": "Les droits administrateur sont requis pour consulter l'état du système.",
+			"fetchFailed": "Impossible de récupérer l'état du système. Veuillez réessayer.",
+			"signInAgain": "Votre session a expiré. Veuillez vous reconnecter.",
 			"title": "Impossible de vérifier l'état du système"
 		},
 		"healthy": "Tous les systèmes sont opérationnels",
@@ -869,8 +888,7 @@
 		"refreshing": "Actualisation...",
 		"resources": {
 			"grafana": "Ouvrir la supervision Grafana",
-			"notConfigured": "Lien non configuré",
-			"prometheus": "Voir les métriques Prometheus",
+			"grafanaHint": "S'ouvre dans un nouvel onglet (connexion Grafana requise)",
 			"title": "Ressources d'exploitation"
 		},
 		"services": {

@@ -1,7 +1,7 @@
 import { isAxiosError } from "axios";
 import { useState, useEffect } from "react";
 import type { HealthReport, StatusColorTypes } from "@/types";
-import { Chip, Button, Alert } from "@/components/ui";
+import { Chip, Button, Alert, Link } from "@/components/ui";
 import { fetchSystemStatus } from "@/services/systemStatusService";
 import { ServiceStatusCard } from "@/components/admin/ServiceStatusCard";
 import { useTranslation } from "react-i18next";
@@ -12,11 +12,6 @@ import type { Language } from "@/contexts/LanguageContext";
 export const SystemStatus = () => {
 	const { t, i18n } = useTranslation();
 
-	// TODO: Use flat SystemStatus.key instead of nested keys
-	const resourceNames = [
-		t("SystemStatus.resources.grafana"),
-		t("SystemStatus.resources.prometheus"),
-	];
 	const ServicesName: Record<string, string> = {
 		backend: t("SystemStatus.services.backend"),
 		frontend: t("SystemStatus.services.frontend"),
@@ -167,6 +162,8 @@ export const SystemStatus = () => {
 									status={service.status}
 									responseTimeMs={service.responseTimeMs}
 									uptime30d={service.uptime30d}
+									dailyHistory={service.dailyHistory}
+									coverage={service.coverage}
 								/>
 							))}
 						</div>
@@ -179,18 +176,22 @@ export const SystemStatus = () => {
 					</h2>
 
 					<div className="divide-y divide-default">
-						{resourceNames.map((resource) => (
-							<div
-								key={resource}
-								className="flex flex-wrap items-center justify-between gap-3 py-4"
+						<div className="flex flex-wrap items-center justify-between gap-3 py-4">
+							<Link
+								href="/grafana/"
+								target="_blank"
+								rel="noopener noreferrer"
+								variant="primary"
+								showIcon
+								className="text-sm font-medium"
 							>
-								<p className="mt-1 font-medium text-sm text-primary">{resource}</p>
+								{t("SystemStatus.resources.grafana")}
+							</Link>
 
-								<span className="text-xs text-secondary">
-									{t("SystemStatus.resources.notConfigured")}
-								</span>
-							</div>
-						))}
+							<span className="text-xs text-secondary">
+								{t("SystemStatus.resources.grafanaHint")}
+							</span>
+						</div>
 					</div>
 				</section>
 			</div>
