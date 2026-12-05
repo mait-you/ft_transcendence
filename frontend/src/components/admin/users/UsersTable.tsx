@@ -24,6 +24,7 @@ export interface UsersTableProps {
 	onViewUser?: (user: AdminUserView) => void;
 	onChangeRole?: (user: AdminUserView) => void;
 	onToggleStatus?: (user: AdminUserView) => void;
+	onDeleteUser?: (user: AdminUserView) => void;
 }
 
 export const UsersTable = ({
@@ -35,6 +36,7 @@ export const UsersTable = ({
 	onViewUser,
 	onChangeRole,
 	onToggleStatus,
+	onDeleteUser,
 }: UsersTableProps) => {
 	const { t } = useTranslation();
 	const { language } = useLanguage();
@@ -85,7 +87,7 @@ export const UsersTable = ({
 												<div className="flex items-center gap-3">
 													<Avatar
 														name={user.display_name}
-														src={user.avatar_url ?? undefined}
+														src={user.avatar_path ?? undefined}
 														size="md"
 													/>
 													<div className="flex flex-col min-w-0">
@@ -148,6 +150,7 @@ export const UsersTable = ({
 													onViewUser={onViewUser}
 													onChangeRole={onChangeRole}
 													onToggleStatus={onToggleStatus}
+													onDeleteUser={onDeleteUser}
 												/>
 											</Table.Cell>
 										</Table.Row>
@@ -169,6 +172,7 @@ export const UsersTable = ({
 						onViewUser={onViewUser}
 						onChangeRole={onChangeRole}
 						onToggleStatus={onToggleStatus}
+						onDeleteUser={onDeleteUser}
 					/>
 				))}
 			</div>

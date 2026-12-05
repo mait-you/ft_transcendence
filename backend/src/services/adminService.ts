@@ -12,6 +12,7 @@ import type {
 import { createNotification, notifyEventChange } from "./notificationsService.js";
 import { emitNotification } from "../config/socket.js";
 import { removeImage } from "../utils/image.js";
+import { removePdf } from "../utils/pdf.js";
 import { toNotificationDTO } from "../utils/notificationUtils.js";
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
@@ -34,8 +35,8 @@ const adminUserSelect = {
 	email: true,
 	username: true,
 	display_name: true,
-	avatar_url: true,
-	banner_url: true,
+	avatar_path: true,
+	banner_path: true,
 	bio: true,
 	location: true,
 	user_lang: true,
@@ -149,6 +150,65 @@ async function updateUserStatus(id: string, status: boolean): Promise<AdminUserV
 	}
 }
 
+async function adminDeleteUserById(id: string): Promise<{ id: string } | null> {
+	const existingUser = await prisma.users.findUnique({
+		where: { id },
+		select: {
+			id: true,
+			avatar_path: true,
+			banner_path: true,
+			events: { select: { cover_path: true } },
+			organizer_applications: { select: { document_path: true } },
+			tickets: {
+				where: { status: { not: "cancelled" } },
+				select: { event_id: true },
+			},
+		},
+	});
+	if (!existingUser) {
+		return null;
+	}
+	try {
+		const user = await prisma.users.delete({
+			where: { id },
+			select: { id: true },
+		});
+
+		for (const ticket of existingUser.tickets) {
+			const event = await prisma.events.findUnique({
+				where: { id: ticket.event_id },
+				select: { event_capacity: true },
+			});
+
+			if (event && event.event_capacity !== null) {
+				const bookedCount = await prisma.tickets.count({
+					where: { event_id: ticket.event_id, status: { not: "cancelled" } },
+				});
+				const remaining = event.event_capacity - bookedCount;
+				await prisma.events.update({
+					where: { id: ticket.event_id },
+					data: { remaining_tickets: remaining >= 0 ? remaining : 0 },
+				});
+			}
+		}
+
+		await removeImage(existingUser.avatar_path, "avatar");
+		await removeImage(existingUser.banner_path, "banner");
+		for (const event of existingUser.events) {
+			await removeImage(event.cover_path, "cover");
+		}
+		for (const application of existingUser.organizer_applications) {
+			await removePdf(application.document_path);
+		}
+		return user;
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			return null;
+		}
+		throw err;
+	}
+}
+
 // Admin Event Management and Moderation
 
 export interface AdminEventDetail extends Event {
@@ -158,7 +218,7 @@ export interface AdminEventDetail extends Event {
 	users: {
 		id: string;
 		display_name: string;
-		avatar_url: string | null;
+		avatar_path: string | null;
 		email: string;
 	};
 }
@@ -174,7 +234,7 @@ const adminEventSelect = {
 	id: true,
 	title: true,
 	event_desc: true,
-	cover_image: true,
+	cover_path: true,
 	start_date: true,
 	end_date: true,
 	event_location: true,
@@ -196,7 +256,7 @@ const adminEventSelect = {
 		select: {
 			id: true,
 			display_name: true,
-			avatar_url: true,
+			avatar_path: true,
 			email: true,
 		},
 	},
@@ -427,7 +487,7 @@ async function adminDeleteById(id: string, actorId?: string): Promise<{ id: stri
 		});
 		const event = await prisma.events.delete({
 			where: { id },
-			select: { id: true, cover_image: true },
+			select: { id: true, cover_path: true },
 		});
 		await notifyEventChange(
 			[current.organizer_id, ...holders.map(({ user_id }) => user_id)].filter(
@@ -436,7 +496,7 @@ async function adminDeleteById(id: string, actorId?: string): Promise<{ id: stri
 			{ action: "event_deleted", eventTitle: current.title },
 			null,
 		);
-		await removeImage(event.cover_image, "cover");
+		await removeImage(event.cover_path, "cover");
 		return { id: event.id };
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
@@ -569,14 +629,14 @@ async function fetchEvents(): Promise<NonNullable<DashboardData["recentEvents"]>
 			title: true,
 			event_status: true,
 			start_date: true,
-			cover_image: true,
+			cover_path: true,
 			_count: {
 				select: {
 					tickets: true,
 				},
 			},
 		},
-		take: 5,
+		take: 3,
 	});
 
 	const FormattedEvents: NonNullable<DashboardData["recentEvents"]> = [];
@@ -587,7 +647,7 @@ async function fetchEvents(): Promise<NonNullable<DashboardData["recentEvents"]>
 			title: event.title,
 			status: event.event_status,
 			startDate: event.start_date.toISOString(),
-			coverImage: event.cover_image,
+			coverPath: event.cover_path,
 			ticketCount: event._count.tickets,
 		};
 
@@ -597,11 +657,88 @@ async function fetchEvents(): Promise<NonNullable<DashboardData["recentEvents"]>
 	return FormattedEvents;
 }
 
+const adminApplicationSelect = {
+	id: true,
+	user_id: true,
+	reason: true,
+	document_path: true,
+	status: true,
+	submitted_at: true,
+	updated_at: true,
+	users: {
+		select: {
+			id: true,
+			display_name: true,
+			email: true,
+			avatar_path: true,
+			user_role: true,
+		},
+	},
+} as const;
+
+async function adminFetchOrganizerApplications() {
+	return prisma.organizer_applications.findMany({
+		orderBy: { submitted_at: "desc" },
+		select: adminApplicationSelect,
+	});
+}
+
+async function adminApproveOrganizerApplication(id: string) {
+	try {
+		return await prisma.$transaction(async (tx) => {
+			const updated = await tx.organizer_applications.update({
+				where: { id, status: "pending" },
+				data: { status: "approved" },
+				select: adminApplicationSelect,
+			});
+
+			if (updated.users.user_role === "USER") {
+				await tx.users.update({
+					where: { id: updated.user_id },
+					data: { user_role: "ORGANIZER" },
+				});
+				updated.users.user_role = "ORGANIZER";
+			}
+
+			return updated;
+		});
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			const existing = await prisma.organizer_applications.findUnique({
+				where: { id },
+				select: { id: true },
+			});
+			return existing ? ("NOT_PENDING" as const) : null;
+		}
+		throw err;
+	}
+}
+
+async function adminRejectOrganizerApplication(id: string) {
+	try {
+		return await prisma.organizer_applications.update({
+			where: { id, status: "pending" },
+			data: { status: "rejected" },
+			select: adminApplicationSelect,
+		});
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			const existing = await prisma.organizer_applications.findUnique({
+				where: { id },
+				select: { id: true },
+			});
+			return existing ? ("NOT_PENDING" as const) : null;
+		}
+		throw err;
+	}
+}
+
 export {
 	adminFetchAllUsers,
 	adminFetchUserById,
 	updateUserRole,
 	updateUserStatus,
+	adminDeleteUserById,
 	adminFetchAllEvents,
 	adminFetchEventById,
 	adminApproveEventById,
@@ -612,4 +749,7 @@ export {
 	fetchOverview,
 	fetchActivity,
 	fetchEvents,
+	adminFetchOrganizerApplications,
+	adminApproveOrganizerApplication,
+	adminRejectOrganizerApplication,
 };
