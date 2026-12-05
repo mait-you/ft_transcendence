@@ -15,7 +15,7 @@ export function EventCoverImage({
 	isPublished = false,
 	...props
 }: CoverProps & { isPublished?: boolean }) {
-	if (!isPublished) {
+	if (!isPublished && src.startsWith("/api/")) {
 		return <PrivateCoverImage src={src} {...props} />;
 	}
 
