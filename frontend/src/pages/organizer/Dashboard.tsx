@@ -17,8 +17,9 @@ export const Dashboard = () => {
 		events,
 		resultsStatus,
 		loading,
+		error,
 		actionError,
-		setActionError,
+		clearActionError,
 		handleSubmit,
 		handlePublish,
 	} = useOrganizerEvents();
@@ -47,7 +48,7 @@ export const Dashboard = () => {
 				<Alert
 					variant="danger"
 					title={t("Dashboard.errorActionFailed")}
-					onClose={() => setActionError(null)}
+					onClose={clearActionError}
 					className="mb-6"
 				>
 					{actionError}
@@ -61,6 +62,7 @@ export const Dashboard = () => {
 					<NeedsAttentionSection
 						events={events}
 						resultsStatus={resultsStatus}
+						errorMessage={error}
 						loadingId={loading}
 						onSubmit={handleSubmit}
 						onPublish={handlePublish}
@@ -68,7 +70,11 @@ export const Dashboard = () => {
 				</div>
 
 				<div className="lg:col-span-5">
-					<PublishedEventsSection events={events} resultsStatus={resultsStatus} />
+					<PublishedEventsSection
+						events={events}
+						resultsStatus={resultsStatus}
+						errorMessage={error}
+					/>
 				</div>
 			</div>
 		</div>

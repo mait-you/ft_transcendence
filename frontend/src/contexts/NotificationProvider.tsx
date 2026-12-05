@@ -1,5 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useLocation, useNavigate } from "react-router-dom";
+import { toast } from "@heroui/react";
+import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
 	useCallback,
@@ -24,7 +25,6 @@ import {
 } from "@/services/socket";
 import { getApiErrorMessage } from "@/utils/apiError";
 import { getNotificationText } from "@/utils/notificationText";
-import { showNotificationToast } from "@/utils/notificationToast";
 import {
 	addNotification,
 	findNotification,
@@ -35,13 +35,19 @@ import {
 	type NotificationsData,
 } from "@/utils/notificationCache";
 import { NotificationPayloadSchema } from "@/validations/notificationValidation";
+import type { NotificationAction } from "@/types/notification.types";
 
 import { NotificationContext } from "./NotificationContext";
+
+const SILENT_ACTIONS = new Set<NotificationAction>([
+	"event_updated",
+	"event_unpublished",
+	"event_completed",
+]);
 
 const subscribeToSocketStore = (onChange: () => void) => subscribeToSocketState(() => onChange());
 
 export const NotificationProvider = ({ children }: { children: ReactNode }) => {
-	const navigate = useNavigate();
 	const location = useLocation();
 	const { t } = useTranslation();
 	const { accessToken, updateAccessToken } = useAuth();
@@ -103,13 +109,9 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 			if (location.pathname === ROUTES.NOTIFICATIONS) {
 				return;
 			}
-			showNotificationToast({
-				message: getNotificationText(notification, t),
-				actionLabel: t("Notifications.toastAction"),
-				onAction: () => navigate(ROUTES.NOTIFICATIONS),
-			});
+			toast(getNotificationText(notification, t));
 		};
-	}, [location.pathname, navigate, t]);
+	}, [location.pathname, t]);
 
 	useEffect(() => {
 		if (!accessToken) {
@@ -123,7 +125,9 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 					refresh();
 					return;
 				}
-				toastRef.current(notification);
+				if (!SILENT_ACTIONS.has(parsedPayload.data.action)) {
+					toastRef.current(notification);
+				}
 				if (snapshotCaches().length === 0) {
 					refresh();
 					return;

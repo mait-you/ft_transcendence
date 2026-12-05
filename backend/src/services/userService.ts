@@ -9,8 +9,11 @@ import type {
 	UpdatedAvatar,
 	UpdatedBanner,
 } from "../types/user.types.js";
+import type { OrganizerApplicationResponse } from "../types/organizerApplication.types.js";
 import { AppError } from "../utils/errors.js";
+import { notifyAdmins } from "./notificationsService.js";
 import { prepareImage, removeImage, saveImage } from "../utils/image.js";
+import { removePdf, savePdf, validatePdf } from "../utils/pdf.js";
 import type { PaginationQueryInput } from "../validations/globalValidation.js";
 import type { UpdateMeInput, UpdatePreferencesInput } from "../validations/userValidation.js";
 
@@ -18,8 +21,8 @@ const PUBLIC_USER_SELECT = {
 	id: true,
 	username: true,
 	display_name: true,
-	avatar_url: true,
-	banner_url: true,
+	avatar_path: true,
+	banner_path: true,
 	bio: true,
 	user_role: true,
 	created_at: true,
@@ -30,14 +33,24 @@ const ME_USER_SELECT = {
 	email: true,
 	username: true,
 	display_name: true,
-	avatar_url: true,
-	banner_url: true,
+	avatar_path: true,
+	banner_path: true,
 	bio: true,
 	location: true,
 	user_lang: true,
 	user_theme: true,
 	user_role: true,
 	created_at: true,
+	updated_at: true,
+} as const;
+
+const APPLICATION_SELECT = {
+	id: true,
+	user_id: true,
+	reason: true,
+	document_path: true,
+	status: true,
+	submitted_at: true,
 	updated_at: true,
 } as const;
 
@@ -117,7 +130,7 @@ async function fetchUserById(id: string): Promise<PublicUser> {
 		select: PUBLIC_USER_SELECT,
 	});
 	if (!user) {
-		throw new AppError(404, "User not found");
+		throw new AppError(404, "User not found", "USER_NOT_FOUND");
 	}
 	return user;
 }
@@ -128,7 +141,7 @@ async function fetchMeById(id: string): Promise<MeUser> {
 		select: ME_USER_SELECT,
 	});
 	if (!userMe) {
-		throw new AppError(404, "User not found");
+		throw new AppError(404, "User not found", "USER_NOT_FOUND");
 	}
 	return userMe;
 }
@@ -164,7 +177,7 @@ async function updateMe(id: string, data: UpdateMeInput): Promise<UpdatedProfile
 		});
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			throw new AppError(404, "User not found");
+			throw new AppError(404, "User not found", "USER_NOT_FOUND");
 		}
 		throw err;
 	}
@@ -188,7 +201,7 @@ async function updatePreferences(
 		});
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			throw new AppError(404, "User not found");
+			throw new AppError(404, "User not found", "USER_NOT_FOUND");
 		}
 		throw err;
 	}
@@ -197,29 +210,29 @@ async function updatePreferences(
 async function updateUserAvatar(id: string, fileBuffer: Buffer): Promise<UpdatedAvatar> {
 	const existingUser = await prisma.users.findUnique({
 		where: { id },
-		select: { avatar_url: true },
+		select: { avatar_path: true },
 	});
 	if (!existingUser) {
-		throw new AppError(404, "User not found");
+		throw new AppError(404, "User not found", "USER_NOT_FOUND");
 	}
 
 	const processedBuffer = await prepareImage(fileBuffer, "avatar");
-	const avatarUrl = await saveImage(processedBuffer, "avatar");
+	const avatarPath = await saveImage(processedBuffer, "avatar");
 
 	try {
 		const user = await prisma.users.update({
 			where: { id },
 			data: {
-				avatar_url: avatarUrl,
+				avatar_path: avatarPath,
 			},
-			select: { avatar_url: true },
+			select: { avatar_path: true },
 		});
-		await removeImage(existingUser.avatar_url, "avatar");
+		await removeImage(existingUser.avatar_path, "avatar");
 		return user;
 	} catch (err: unknown) {
-		await removeImage(avatarUrl, "avatar");
+		await removeImage(avatarPath, "avatar");
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			throw new AppError(404, "User not found");
+			throw new AppError(404, "User not found", "USER_NOT_FOUND");
 		}
 		throw err;
 	}
@@ -228,25 +241,25 @@ async function updateUserAvatar(id: string, fileBuffer: Buffer): Promise<Updated
 async function removeUserAvatar(id: string): Promise<UpdatedAvatar> {
 	const existingUser = await prisma.users.findUnique({
 		where: { id },
-		select: { avatar_url: true },
+		select: { avatar_path: true },
 	});
 	if (!existingUser) {
-		throw new AppError(404, "User not found");
+		throw new AppError(404, "User not found", "USER_NOT_FOUND");
 	}
 
 	try {
 		const user = await prisma.users.update({
 			where: { id },
 			data: {
-				avatar_url: null,
+				avatar_path: null,
 			},
-			select: { avatar_url: true },
+			select: { avatar_path: true },
 		});
-		await removeImage(existingUser.avatar_url, "avatar");
+		await removeImage(existingUser.avatar_path, "avatar");
 		return user;
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			throw new AppError(404, "User not found");
+			throw new AppError(404, "User not found", "USER_NOT_FOUND");
 		}
 		throw err;
 	}
@@ -255,29 +268,29 @@ async function removeUserAvatar(id: string): Promise<UpdatedAvatar> {
 async function updateUserBanner(id: string, fileBuffer: Buffer): Promise<UpdatedBanner> {
 	const existingUser = await prisma.users.findUnique({
 		where: { id },
-		select: { banner_url: true },
+		select: { banner_path: true },
 	});
 	if (!existingUser) {
-		throw new AppError(404, "User not found");
+		throw new AppError(404, "User not found", "USER_NOT_FOUND");
 	}
 
 	const processedBuffer = await prepareImage(fileBuffer, "banner");
-	const bannerUrl = await saveImage(processedBuffer, "banner");
+	const bannerPath = await saveImage(processedBuffer, "banner");
 
 	try {
 		const user = await prisma.users.update({
 			where: { id },
 			data: {
-				banner_url: bannerUrl,
+				banner_path: bannerPath,
 			},
-			select: { banner_url: true },
+			select: { banner_path: true },
 		});
-		await removeImage(existingUser.banner_url, "banner");
+		await removeImage(existingUser.banner_path, "banner");
 		return user;
 	} catch (err: unknown) {
-		await removeImage(bannerUrl, "banner");
+		await removeImage(bannerPath, "banner");
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			throw new AppError(404, "User not found");
+			throw new AppError(404, "User not found", "USER_NOT_FOUND");
 		}
 		throw err;
 	}
@@ -286,25 +299,128 @@ async function updateUserBanner(id: string, fileBuffer: Buffer): Promise<Updated
 async function removeUserBanner(id: string): Promise<UpdatedBanner> {
 	const existingUser = await prisma.users.findUnique({
 		where: { id },
-		select: { banner_url: true },
+		select: { banner_path: true },
 	});
 	if (!existingUser) {
-		throw new AppError(404, "User not found");
+		throw new AppError(404, "User not found", "USER_NOT_FOUND");
 	}
 
 	try {
 		const user = await prisma.users.update({
 			where: { id },
 			data: {
-				banner_url: null,
+				banner_path: null,
 			},
-			select: { banner_url: true },
+			select: { banner_path: true },
 		});
-		await removeImage(existingUser.banner_url, "banner");
+		await removeImage(existingUser.banner_path, "banner");
 		return user;
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			throw new AppError(404, "User not found");
+			throw new AppError(404, "User not found", "USER_NOT_FOUND");
+		}
+		throw err;
+	}
+}
+
+async function fetchMyOrganizerApplication(
+	userId: string,
+): Promise<OrganizerApplicationResponse | null> {
+	return prisma.organizer_applications.findFirst({
+		where: { user_id: userId },
+		orderBy: { submitted_at: "desc" },
+		select: APPLICATION_SELECT,
+	});
+}
+
+async function submitOrganizerApplication(
+	userId: string,
+	reason: string,
+	fileBuffer: Buffer,
+): Promise<OrganizerApplicationResponse> {
+	const existingUser = await prisma.users.findUnique({
+		where: { id: userId },
+		select: { id: true, user_role: true },
+	});
+	if (!existingUser) {
+		throw new AppError(404, "User not found", "USER_NOT_FOUND");
+	}
+	if (existingUser.user_role === "ORGANIZER" || existingUser.user_role === "ADMIN") {
+		throw new AppError(400, "You already have organizer access", "ALREADY_ORGANIZER");
+	}
+
+	const existingApplication = await prisma.organizer_applications.findFirst({
+		where: { user_id: userId, status: { not: "rejected" } },
+		select: { id: true },
+	});
+	const conflictMessage = "You already have a pending or approved organizer application";
+	if (existingApplication) {
+		throw new AppError(409, conflictMessage, "APPLICATION_CONFLICT");
+	}
+
+	await validatePdf(fileBuffer);
+	const documentPath = await savePdf(fileBuffer);
+
+	let application: OrganizerApplicationResponse;
+	try {
+		application = await prisma.organizer_applications.create({
+			data: {
+				user_id: userId,
+				reason,
+				document_path: documentPath,
+				status: "pending",
+			},
+			select: APPLICATION_SELECT,
+		});
+	} catch (err: unknown) {
+		await removePdf(documentPath);
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
+			throw new AppError(409, conflictMessage, "APPLICATION_CONFLICT");
+		}
+		throw err;
+	}
+	await notifyAdmins({ action: "application_submitted" }, userId);
+	return application;
+}
+
+async function withdrawOrganizerApplication(
+	userId: string,
+	applicationId: string,
+): Promise<{ id: string }> {
+	const existing = await prisma.organizer_applications.findUnique({
+		where: { id: applicationId },
+		select: { id: true, user_id: true, status: true },
+	});
+
+	if (!existing || existing.user_id !== userId) {
+		throw new AppError(404, "Application not found", "APPLICATION_NOT_FOUND");
+	}
+	if (existing.status !== "pending") {
+		throw new AppError(
+			400,
+			"Only pending applications can be withdrawn",
+			"APPLICATION_NOT_PENDING",
+		);
+	}
+
+	try {
+		const deleted = await prisma.organizer_applications.delete({
+			where: {
+				id: applicationId,
+				user_id: userId,
+				status: "pending",
+			},
+			select: { id: true, document_path: true },
+		});
+		await removePdf(deleted.document_path);
+		return { id: deleted.id };
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			throw new AppError(
+				409,
+				"Application is no longer pending and cannot be withdrawn",
+				"APPLICATION_NOT_PENDING",
+			);
 		}
 		throw err;
 	}
@@ -322,4 +438,7 @@ export {
 	removeUserAvatar,
 	updateUserBanner,
 	removeUserBanner,
+	fetchMyOrganizerApplication,
+	submitOrganizerApplication,
+	withdrawOrganizerApplication,
 };

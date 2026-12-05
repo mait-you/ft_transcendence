@@ -22,6 +22,9 @@ import {
 	fetchOverview,
 	fetchActivity,
 	fetchEvents,
+	adminFetchOrganizerApplications,
+	adminApproveOrganizerApplication,
+	adminRejectOrganizerApplication,
 } from "../services/adminService.js";
 import { uuidSchema } from "../validations/globalValidation.js";
 import {
@@ -100,6 +103,12 @@ async function changeUserRole(req: Request, res: Response) {
 		if (!user) {
 			return res.status(404).json({ status: "error", message: "user not found" });
 		}
+		if (user === "ADMIN_PROTECTED") {
+			return res.status(403).json({
+				status: "error",
+				message: "Cannot change the role of an admin account",
+			});
+		}
 		res.status(200).json({ status: "success", data: user });
 	} catch (err: unknown) {
 		if (err instanceof Error) {
@@ -130,6 +139,12 @@ async function changeUserStatus(req: Request, res: Response) {
 		if (!user) {
 			return res.status(404).json({ status: "error", message: "user not found" });
 		}
+		if (user === "ADMIN_PROTECTED") {
+			return res.status(403).json({
+				status: "error",
+				message: "Cannot ban or deactivate another admin account",
+			});
+		}
 		res.status(200).json({ status: "success", data: user });
 	} catch (err: unknown) {
 		if (err instanceof Error) {
@@ -150,9 +165,15 @@ async function adminDeleteUser(req: Request, res: Response) {
 				.status(400)
 				.json({ status: "error", message: "Admin cannot delete their own account" });
 		}
-		const user = await adminDeleteUserById(parsedId.data);
+		const user = await adminDeleteUserById(parsedId.data, req.user!.id);
 		if (!user) {
 			return res.status(404).json({ status: "error", message: "user not found" });
+		}
+		if (user === "ADMIN_PROTECTED") {
+			return res.status(403).json({
+				status: "error",
+				message: "Cannot delete another admin account",
+			});
 		}
 		res.status(200).json({
 			status: "success",
@@ -307,7 +328,7 @@ async function adminSuspendEvent(req: Request, res: Response) {
 				data: event,
 			});
 		}
-		const updated_event = await adminSuspendEventById(parsedId.data);
+		const updated_event = await adminSuspendEventById(parsedId.data, req.user!.id);
 		if (!updated_event) {
 			return res.status(409).json({
 				status: "error",
@@ -340,7 +361,7 @@ async function adminRestoreEvent(req: Request, res: Response) {
 				data: event,
 			});
 		}
-		const updated_event = await adminRestoreEventById(parsedId.data);
+		const updated_event = await adminRestoreEventById(parsedId.data, req.user!.id);
 		if (!updated_event) {
 			return res.status(409).json({
 				status: "error",
@@ -362,7 +383,7 @@ async function adminDeleteEvent(req: Request, res: Response) {
 		if (!parsedId.success) {
 			return res.status(400).json({ status: "error", message: "Invalid event id" });
 		}
-		const event = await adminDeleteById(parsedId.data);
+		const event = await adminDeleteById(parsedId.data, req.user!.id);
 		if (!event) {
 			return res.status(404).json({ status: "error", message: "event not found" });
 		}
@@ -439,6 +460,72 @@ async function adminDashboard(req: Request, res: Response): Promise<void> {
 	}
 }
 
+async function adminGetOrganizerApplications(_req: Request, res: Response) {
+	try {
+		const applications = await adminFetchOrganizerApplications();
+		res.status(200).json({ status: "success", data: applications });
+	} catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		res.status(500).json({ status: "error", message: "internal server error" });
+	}
+}
+
+async function adminApproveApplication(req: Request, res: Response) {
+	try {
+		const parsedId = uuidSchema.safeParse(req.params.id);
+		if (!parsedId.success) {
+			return res.status(400).json({ status: "error", message: "Invalid application id" });
+		}
+
+		const result = await adminApproveOrganizerApplication(parsedId.data);
+		if (!result) {
+			return res.status(404).json({ status: "error", message: "application not found" });
+		}
+		if (result === "NOT_PENDING") {
+			return res.status(400).json({
+				status: "error",
+				message: "Application must be in pending status to be approved",
+			});
+		}
+
+		res.status(200).json({ status: "success", data: result });
+	} catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		res.status(500).json({ status: "error", message: "internal server error" });
+	}
+}
+
+async function adminRejectApplication(req: Request, res: Response) {
+	try {
+		const parsedId = uuidSchema.safeParse(req.params.id);
+		if (!parsedId.success) {
+			return res.status(400).json({ status: "error", message: "Invalid application id" });
+		}
+
+		const result = await adminRejectOrganizerApplication(parsedId.data);
+		if (!result) {
+			return res.status(404).json({ status: "error", message: "application not found" });
+		}
+		if (result === "NOT_PENDING") {
+			return res.status(400).json({
+				status: "error",
+				message: "Application must be in pending status to be rejected",
+			});
+		}
+
+		res.status(200).json({ status: "success", data: result });
+	} catch (err: unknown) {
+		if (err instanceof Error) {
+			console.error(err.message);
+		}
+		res.status(500).json({ status: "error", message: "internal server error" });
+	}
+}
+
 export {
 	adminGetUsers,
 	adminGetUser,
@@ -454,4 +541,7 @@ export {
 	adminDeleteEvent,
 	adminGetStatus,
 	adminDashboard,
+	adminGetOrganizerApplications,
+	adminApproveApplication,
+	adminRejectApplication,
 };

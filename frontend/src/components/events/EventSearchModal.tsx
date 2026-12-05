@@ -121,11 +121,7 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 									<Modal.Body>
 										<ResultsState
 											loading={loading}
-											error={
-												error
-													? { message: t("EventSearchModal.eventsError") }
-													: null
-											}
+											error={error ? { message: error } : null}
 											isEmpty={filteredEvents.length === 0}
 											emptyMessage={
 												events.length === 0

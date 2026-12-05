@@ -9,8 +9,12 @@ import {
 	removeUserAvatar,
 	updateUserBanner,
 	removeUserBanner,
+	fetchMyOrganizerApplication,
+	submitOrganizerApplication,
+	withdrawOrganizerApplication,
 } from "../services/userService.js";
 import { uuidSchema } from "../validations/globalValidation.js";
+import { createOrganizerApplicationSchema } from "../validations/organizerApplicationValidation.js";
 import {
 	usersQuerySchema,
 	updateMeSchema,
@@ -22,12 +26,19 @@ import type { Request, Response } from "express";
 function handleError(res: Response, err: unknown): Response {
 	if (err instanceof AppError) {
 		console.error(err.message);
-		return res.status(err.statusCode).json({ status: "error", message: err.message });
+		return res.status(err.statusCode).json({
+			status: "error",
+			...(err.code && { code: err.code }),
+			...(!err.code && err.statusCode >= 500 && { code: "INTERNAL_SERVER_ERROR" }),
+			message: err.message,
+		});
 	}
 	if (err instanceof Error) {
 		console.error(err.message);
 	}
-	return res.status(500).json({ status: "error", message: "internal server error" });
+	return res
+		.status(500)
+		.json({ status: "error", code: "INTERNAL_SERVER_ERROR", message: "internal server error" });
 }
 
 async function getUsers(req: Request, res: Response): Promise<void | Response> {
@@ -36,6 +47,7 @@ async function getUsers(req: Request, res: Response): Promise<void | Response> {
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
+				code: "INVALID_QUERY",
 				message: parsed.error.issues.map((issue) => issue.message),
 			});
 		}
@@ -63,7 +75,9 @@ async function getUser(req: Request, res: Response): Promise<void | Response> {
 	try {
 		const parsed = uuidSchema.safeParse(req.params.id);
 		if (!parsed.success) {
-			return res.status(400).json({ status: "error", message: "Invalid user id" });
+			return res
+				.status(400)
+				.json({ status: "error", code: "INVALID_USER_ID", message: "Invalid user id" });
 		}
 		const user = await fetchUserById(parsed.data);
 		res.status(200).json({ status: "success", data: user });
@@ -87,6 +101,7 @@ async function putMe(req: Request, res: Response): Promise<void | Response> {
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
+				code: "VALIDATION_ERROR",
 				message: parsed.error.issues.map((issue) => issue.message),
 			});
 		}
@@ -103,6 +118,7 @@ async function putPreferences(req: Request, res: Response): Promise<void | Respo
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
+				code: "VALIDATION_ERROR",
 				message: parsed.error.issues.map((issue) => issue.message),
 			});
 		}
@@ -149,6 +165,52 @@ async function deleteBanner(req: Request, res: Response): Promise<void | Respons
 	}
 }
 
+async function getMyApplication(req: Request, res: Response): Promise<void | Response> {
+	try {
+		const application = await fetchMyOrganizerApplication(req.user!.id);
+		res.status(200).json({ status: "success", data: application });
+	} catch (err: unknown) {
+		return handleError(res, err);
+	}
+}
+
+async function postApplication(req: Request, res: Response): Promise<void | Response> {
+	try {
+		const parsed = createOrganizerApplicationSchema.safeParse(req.body);
+		if (!parsed.success) {
+			return res.status(400).json({
+				status: "error",
+				message: parsed.error.issues.map((issue) => issue.message),
+			});
+		}
+		const application = await submitOrganizerApplication(
+			req.user!.id,
+			parsed.data.reason,
+			req.file!.buffer,
+		);
+		res.status(201).json({ status: "success", data: application });
+	} catch (err: unknown) {
+		return handleError(res, err);
+	}
+}
+
+async function deleteApplication(req: Request, res: Response): Promise<void | Response> {
+	try {
+		const parsed = uuidSchema.safeParse(req.params.id);
+		if (!parsed.success) {
+			return res.status(400).json({ status: "error", message: "Invalid application id" });
+		}
+		const deleted = await withdrawOrganizerApplication(req.user!.id, parsed.data);
+		res.status(200).json({
+			status: "success",
+			message: "Application withdrawn successfully",
+			data: deleted,
+		});
+	} catch (err: unknown) {
+		return handleError(res, err);
+	}
+}
+
 export {
 	getUsers,
 	getUser,
@@ -159,4 +221,7 @@ export {
 	deleteAvatar,
 	putBanner,
 	deleteBanner,
+	getMyApplication,
+	postApplication,
+	deleteApplication,
 };

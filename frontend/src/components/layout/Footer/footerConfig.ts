@@ -24,8 +24,8 @@ const footerColumns = (t: (key: string) => string): Record<UserRole, FooterColum
 	const support = {
 		title: t("Footer.support"),
 		links: [
-			{ label: t("Footer.helpCenter"), to: ROUTES.HELP },
-			{ label: t("Footer.contact"), to: ROUTES.CONTACT },
+			{ label: t("Privacy.title"), to: ROUTES.PRIVACY },
+			{ label: t("Terms.title"), to: ROUTES.TERMS },
 		],
 	};
 
