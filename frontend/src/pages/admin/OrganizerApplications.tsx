@@ -220,7 +220,6 @@ export const OrganizerApplications = () => {
 													<Button
 														variant="secondary"
 														size="sm"
-														aria-label={`${t("AdminApplications.openPdf")}: ${application.users.display_name}`}
 														isPending={openingPdfId === application.id}
 														isDisabled={openingPdfId !== null}
 														onClick={() => handleOpenPdf(application)}
@@ -243,7 +242,6 @@ export const OrganizerApplications = () => {
 															<Button
 																variant="primary"
 																size="sm"
-																aria-label={`${t("AdminApplications.actionApprove")}: ${application.users.display_name}`}
 																isPending={
 																	actionLoadingId ===
 																	application.id
@@ -262,7 +260,6 @@ export const OrganizerApplications = () => {
 															<Button
 																variant="danger"
 																size="sm"
-																aria-label={`${t("AdminApplications.actionReject")}: ${application.users.display_name}`}
 																isPending={
 																	actionLoadingId ===
 																	application.id
@@ -334,7 +331,6 @@ export const OrganizerApplications = () => {
 									<Button
 										variant="secondary"
 										size="sm"
-										aria-label={`${t("AdminApplications.openPdf")}: ${application.users.display_name}`}
 										isPending={openingPdfId === application.id}
 										isDisabled={openingPdfId !== null}
 										onClick={() => handleOpenPdf(application)}
@@ -350,7 +346,6 @@ export const OrganizerApplications = () => {
 											variant="primary"
 											size="sm"
 											className="flex-1"
-											aria-label={`${t("AdminApplications.actionApprove")}: ${application.users.display_name}`}
 											isPending={actionLoadingId === application.id}
 											isDisabled={actionLoadingId !== null}
 											onClick={() => handleApprove(application.id)}
@@ -361,7 +356,6 @@ export const OrganizerApplications = () => {
 											variant="danger"
 											size="sm"
 											className="flex-1"
-											aria-label={`${t("AdminApplications.actionReject")}: ${application.users.display_name}`}
 											isPending={actionLoadingId === application.id}
 											isDisabled={actionLoadingId !== null}
 											onClick={() => handleReject(application.id)}
