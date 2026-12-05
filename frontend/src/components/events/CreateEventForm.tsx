@@ -12,16 +12,18 @@ import {
 	TextField,
 	toast,
 } from "@heroui/react";
+import { useObjectUrl } from "@reactuses/core";
 import axios from "axios";
 import { z } from "zod";
 import { useNavigate } from "react-router-dom";
 import { LuTrash2, LuUpload } from "react-icons/lu";
 
-import { Alert, Button } from "@/components/ui";
+import { Alert, Button, ProgressBar } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { fetchCategories } from "@/services/categoryService";
 import { createEvent, submitEvent, uploadEventCover } from "@/services/eventService";
 import { createEventSchema } from "@/validations/eventValidation";
+import { MAX_IMAGE_SIZE_MB, validateImageFile } from "@/validations/fileValidation";
 import type { Category } from "@/types";
 
 type FieldErrors = {
@@ -48,8 +50,9 @@ export const CreateEventForm = () => {
 	const [price, setPrice] = useState<number>(0);
 	const [eventCapacity, setEventCapacity] = useState("");
 	const [coverFile, setCoverFile] = useState<File | null>(null);
-	const [coverPreview, setCoverPreview] = useState("");
-	const [coverImage, setCoverImage] = useState("");
+	const [coverPath, setCoverPath] = useState("");
+	const previewUrl = useObjectUrl(coverFile ?? undefined);
+	const [coverUploadProgress, setCoverUploadProgress] = useState<number | null>(null);
 	const [imageError, setImageError] = useState(false);
 
 	const [categories, setCategories] = useState<Category[]>([]);
@@ -77,14 +80,6 @@ export const CreateEventForm = () => {
 		loadCategories();
 	}, []);
 
-	useEffect(() => {
-		return () => {
-			if (coverPreview) {
-				URL.revokeObjectURL(coverPreview);
-			}
-		};
-	}, [coverPreview]);
-
 	const clearError = (field: keyof FieldErrors) => {
 		if (fieldErrors[field]) {
 			setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
@@ -98,19 +93,19 @@ export const CreateEventForm = () => {
 			return;
 		}
 
-		if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-			setError("Only JPEG, PNG, and WebP images are allowed");
-			return;
-		}
-
-		if (file.size > 3 * 1024 * 1024) {
-			setError("Image must be smaller than 3MB");
+		const validationError = validateImageFile(file);
+		if (validationError) {
+			const messageByError = {
+				empty: "The selected image file is empty",
+				type: "Only JPEG, PNG, and WebP images are allowed",
+				size: `Image must be ${MAX_IMAGE_SIZE_MB} MB or smaller`,
+			};
+			setError(messageByError[validationError]);
 			return;
 		}
 
 		setCoverFile(file);
-		setCoverPreview(URL.createObjectURL(file));
-		setCoverImage("");
+		setCoverPath("");
 		setImageError(false);
 		setError(null);
 	};
@@ -147,17 +142,17 @@ export const CreateEventForm = () => {
 		setSubmittingAction(submitForReview ? "review" : "draft");
 
 		try {
-			let uploadedCoverUrl = coverImage;
+			let uploadedCoverUrl = coverPath;
 			if (coverFile) {
-				uploadedCoverUrl = await uploadEventCover(coverFile);
-				setCoverImage(uploadedCoverUrl);
-				setCoverFile(null);
+				setCoverUploadProgress(0);
+				uploadedCoverUrl = await uploadEventCover(coverFile, setCoverUploadProgress);
+				setCoverUploadProgress(null);
 			}
 
 			const payload = {
 				title: validationRes.data.title,
 				eventDesc: validationRes.data.eventDesc || null,
-				coverImage: uploadedCoverUrl || null,
+				coverPath: uploadedCoverUrl || null,
 				startDate: validationRes.data.startDate,
 				endDate: validationRes.data.endDate,
 				eventLocation: validationRes.data.eventLocation,
@@ -167,10 +162,16 @@ export const CreateEventForm = () => {
 			};
 
 			const newEvent = await createEvent(payload);
+			setCoverPath(uploadedCoverUrl);
+			setCoverFile(null);
 
 			if (submitForReview) {
-				await submitEvent(newEvent.id);
-				toast.success("Event submitted for review successfully!");
+				try {
+					await submitEvent(newEvent.id);
+					toast.success("Event submitted for review successfully!");
+				} catch {
+					toast.danger("Event saved as draft, but failed to submit for review.");
+				}
 			} else {
 				toast.success("Event saved as draft successfully!");
 			}
@@ -185,6 +186,7 @@ export const CreateEventForm = () => {
 				setError("An unexpected error occurred. Please try again.");
 			}
 		} finally {
+			setCoverUploadProgress(null);
 			setSubmittingAction(null);
 		}
 	};
@@ -447,11 +449,11 @@ export const CreateEventForm = () => {
 					className="hidden"
 				/>
 
-				{coverPreview && !imageError ? (
+				{previewUrl && !imageError ? (
 					<div className="space-y-3">
 						<div className="relative aspect-video w-full max-w-lg overflow-hidden rounded-xl border border-default bg-surface-sunken shadow-xs">
 							<img
-								src={coverPreview}
+								src={previewUrl}
 								alt="Event cover preview"
 								className="h-full w-full object-cover"
 								onError={() => setImageError(true)}
@@ -476,8 +478,7 @@ export const CreateEventForm = () => {
 								isDisabled={submittingAction !== null}
 								onClick={() => {
 									setCoverFile(null);
-									setCoverPreview("");
-									setCoverImage("");
+									setCoverPath("");
 									setImageError(false);
 								}}
 								className="text-danger hover:bg-danger-soft text-xs"
@@ -514,6 +515,12 @@ export const CreateEventForm = () => {
 						</div>
 					</label>
 				)}
+
+				<ProgressBar
+					value={coverUploadProgress}
+					label="Uploading cover image..."
+					className="max-w-lg"
+				/>
 			</div>
 
 			{/* ================= ACTION BUTTONS ================= */}
