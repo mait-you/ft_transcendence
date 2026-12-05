@@ -116,69 +116,93 @@ async function fetchServiceMonitoring(metric: string, now: Date): Promise<Servic
 	const elapsed = Math.max(0, nowSec - today);
 	const rangeStart = today - (DAYS - 2) * DAY_SEC;
 
-	try {
-		const [raw30d, count30d, pastUptime, pastCounts, todayRaw, todayCount] = await Promise.all([
+	const [raw30dRes, count30dRes, pastUptimeRes, pastCountsRes, todayRawRes, todayCountRes] =
+		await Promise.allSettled([
 			queryInstant(`avg_over_time(${metric}[30d]) * 100`, nowSec),
 			queryInstant(`count_over_time(${metric}[30d])`, nowSec),
 			queryDailyRange(`avg_over_time(${metric}[1d]) * 100`, rangeStart, today),
 			queryDailyRange(`count_over_time(${metric}[1d])`, rangeStart, today),
 			elapsed > 0
 				? queryInstant(`avg_over_time(${metric}[${elapsed}s]) * 100`, nowSec)
-				: null,
-			elapsed > 0 ? queryInstant(`count_over_time(${metric}[${elapsed}s])`, nowSec) : null,
+				: Promise.resolve(null),
+			elapsed > 0
+				? queryInstant(`count_over_time(${metric}[${elapsed}s])`, nowSec)
+				: Promise.resolve(null),
 		]);
 
-		const dailyHistory: DailyUptimeEntry[] = [];
-		for (let offset = DAYS - 1; offset >= 1; offset -= 1) {
-			const dayStart = today - offset * DAY_SEC;
-			const dayEnd = dayStart + DAY_SEC;
-			const raw = pastUptime.get(dayEnd) ?? null;
-			const count = pastCounts.get(dayEnd) ?? 0;
-			const ok = raw !== null && count > 0;
-			dailyHistory.push({
-				date: toUtcDate(dayStart),
-				uptime: ok ? roundUptime(raw) : null,
-				isPartial: false,
-				hasDataGap: ok && count < DAY_SAMPLES * MIN_COVERAGE,
-			});
+	const executed =
+		elapsed > 0
+			? [raw30dRes, count30dRes, pastUptimeRes, pastCountsRes, todayRawRes, todayCountRes]
+			: [raw30dRes, count30dRes, pastUptimeRes, pastCountsRes];
+
+	for (const res of executed) {
+		if (res.status === "rejected") {
+			console.error(`Prometheus monitoring query failed for ${metric}:`, res.reason);
 		}
+	}
 
-		const tCount = todayCount ?? 0;
-		const hasToday = todayRaw !== null && tCount > 0;
-		const expectedToday = Math.max(1, Math.floor(elapsed / SCRAPE_SEC));
-		dailyHistory.push({
-			date: toUtcDate(today),
-			uptime: hasToday ? roundUptime(todayRaw) : null,
-			isPartial: true,
-			hasDataGap: hasToday && elapsed >= 300 && tCount < expectedToday * MIN_COVERAGE,
-		});
-
-		const observedDays = dailyHistory.filter((d) => d.uptime !== null).length;
-		const totalSamples = count30d ?? 0;
-		const coveragePercent = Math.min(
-			100,
-			Math.round((totalSamples / FULL_SAMPLES) * 10000) / 100,
-		);
-		const isComplete =
-			observedDays === DAYS &&
-			coveragePercent >= MIN_COVERAGE * 100 &&
-			!dailyHistory.some((d) => d.hasDataGap);
-
-		return {
-			uptime30d: raw30d !== null && totalSamples > 0 ? roundUptime(raw30d) : null,
-			dailyHistory,
-			coverage: {
-				observedDays,
-				totalDays: DAYS,
-				coveragePercent,
-				isComplete,
-				prometheusAvailable: true,
-			},
-		};
-	} catch (error) {
-		console.error(`Prometheus monitoring query failed for ${metric}:`, error);
+	if (!executed.some((res) => res.status === "fulfilled")) {
 		return createEmptyMonitoring(now, false);
 	}
+
+	const raw30d = raw30dRes.status === "fulfilled" ? raw30dRes.value : null;
+	const count30d = count30dRes.status === "fulfilled" ? count30dRes.value : null;
+	const pastUptime = pastUptimeRes.status === "fulfilled" ? pastUptimeRes.value : null;
+	const pastCounts = pastCountsRes.status === "fulfilled" ? pastCountsRes.value : null;
+	const todayRaw = todayRawRes.status === "fulfilled" ? todayRawRes.value : null;
+	const todayCount = todayCountRes.status === "fulfilled" ? todayCountRes.value : null;
+
+	const dailyHistory: DailyUptimeEntry[] = [];
+	for (let offset = DAYS - 1; offset >= 1; offset -= 1) {
+		const dayStart = today - offset * DAY_SEC;
+		const dayEnd = dayStart + DAY_SEC;
+		const raw = pastUptime?.get(dayEnd) ?? null;
+		const count = pastCounts ? (pastCounts.get(dayEnd) ?? 0) : null;
+		const ok = raw !== null && (count === null || count > 0);
+		dailyHistory.push({
+			date: toUtcDate(dayStart),
+			uptime: ok ? roundUptime(raw) : null,
+			isPartial: false,
+			hasDataGap: ok && count !== null && count < DAY_SAMPLES * MIN_COVERAGE,
+		});
+	}
+
+	const hasTodayCount = todayCountRes.status === "fulfilled";
+	const tCount = hasTodayCount ? (todayCount ?? 0) : null;
+	const hasToday = todayRaw !== null && (tCount === null || tCount > 0);
+	const expectedToday = Math.max(1, Math.floor(elapsed / SCRAPE_SEC));
+	dailyHistory.push({
+		date: toUtcDate(today),
+		uptime: hasToday ? roundUptime(todayRaw) : null,
+		isPartial: true,
+		hasDataGap:
+			hasToday && tCount !== null && elapsed >= 300 && tCount < expectedToday * MIN_COVERAGE,
+	});
+
+	const observedDays = dailyHistory.filter((d) => d.uptime !== null).length;
+	const has30dCount = count30dRes.status === "fulfilled";
+	const totalSamples = count30d ?? 0;
+	const coveragePercent = Math.min(100, Math.round((totalSamples / FULL_SAMPLES) * 10000) / 100);
+	const isComplete =
+		observedDays === DAYS &&
+		has30dCount &&
+		pastCounts !== null &&
+		hasTodayCount &&
+		coveragePercent >= MIN_COVERAGE * 100 &&
+		!dailyHistory.some((d) => d.hasDataGap);
+
+	return {
+		uptime30d:
+			raw30d !== null && (!has30dCount || totalSamples > 0) ? roundUptime(raw30d) : null,
+		dailyHistory,
+		coverage: {
+			observedDays,
+			totalDays: DAYS,
+			coveragePercent,
+			isComplete,
+			prometheusAvailable: true,
+		},
+	};
 }
 
 export async function fetchAllServicesMonitoring(now = new Date()) {
