@@ -32,6 +32,7 @@ export const UserCard = ({
 	const { t } = useTranslation();
 	const { language } = useLanguage();
 	const joinedDate = formatDate(String(user.created_at), language);
+	const isProtected = Boolean(isCurrent || user.user_role === "ADMIN");
 
 	return (
 		<Card className="rounded-xl border-thin border-default bg-surface-raised p-4 shadow-sm">
@@ -61,16 +62,18 @@ export const UserCard = ({
 					<button
 						type="button"
 						className={`inline-flex items-center gap-1 transition-transform ${
-							isCurrent
+							isProtected
 								? "cursor-default opacity-80"
 								: "cursor-pointer hover:scale-105"
 						}`}
-						disabled={isCurrent}
-						onClick={() => !isCurrent && onChangeRole?.(user)}
+						disabled={isProtected}
+						onClick={() => !isProtected && onChangeRole?.(user)}
 						title={
 							isCurrent
 								? t("AdminUsers.actions.cannotChangeSelfRole")
-								: t("AdminUsers.actions.changeRole")
+								: user.user_role === "ADMIN"
+									? t("AdminUsers.actions.protected")
+									: t("AdminUsers.actions.changeRole")
 						}
 					>
 						<Chip

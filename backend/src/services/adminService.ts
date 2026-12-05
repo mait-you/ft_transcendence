@@ -120,31 +120,37 @@ async function updateUserRole(id: string, role: UserRole): Promise<AdminUserView
 	}
 }
 
-async function updateUserStatus(id: string, status: boolean): Promise<AdminUserView | null> {
-	let user;
+async function updateUserStatus(
+	id: string,
+	status: boolean,
+): Promise<AdminUserView | "ADMIN_PROTECTED" | null> {
 	try {
-		user = await prisma.users.update({
-			where: { id },
+		return await prisma.users.update({
+			where: { id, user_role: { not: "ADMIN" } },
 			data: {
 				is_active: status,
 				...(status === false && { refresh_token: null }),
 			},
 			select: adminUserSelect,
 		});
-		return user;
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			return null;
+			const existing = await prisma.users.findUnique({
+				where: { id },
+				select: { user_role: true },
+			});
+			return existing?.user_role === "ADMIN" ? "ADMIN_PROTECTED" : null;
 		}
 		throw err;
 	}
 }
 
-async function adminDeleteUserById(id: string): Promise<{ id: string } | null> {
+async function adminDeleteUserById(id: string): Promise<{ id: string } | "ADMIN_PROTECTED" | null> {
 	const existingUser = await prisma.users.findUnique({
 		where: { id },
 		select: {
 			id: true,
+			user_role: true,
 			avatar_path: true,
 			banner_path: true,
 			events: { select: { cover_path: true } },
@@ -158,9 +164,12 @@ async function adminDeleteUserById(id: string): Promise<{ id: string } | null> {
 	if (!existingUser) {
 		return null;
 	}
+	if (existingUser.user_role === "ADMIN") {
+		return "ADMIN_PROTECTED";
+	}
 	try {
 		const user = await prisma.users.delete({
-			where: { id },
+			where: { id, user_role: { not: "ADMIN" } },
 			select: { id: true },
 		});
 
@@ -193,7 +202,11 @@ async function adminDeleteUserById(id: string): Promise<{ id: string } | null> {
 		return user;
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			return null;
+			const existing = await prisma.users.findUnique({
+				where: { id },
+				select: { user_role: true },
+			});
+			return existing?.user_role === "ADMIN" ? "ADMIN_PROTECTED" : null;
 		}
 		throw err;
 	}

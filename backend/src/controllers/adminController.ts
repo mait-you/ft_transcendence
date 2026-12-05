@@ -133,6 +133,12 @@ async function changeUserStatus(req: Request, res: Response) {
 		if (!user) {
 			return res.status(404).json({ status: "error", message: "user not found" });
 		}
+		if (user === "ADMIN_PROTECTED") {
+			return res.status(403).json({
+				status: "error",
+				message: "Cannot ban or deactivate another admin account",
+			});
+		}
 		res.status(200).json({ status: "success", data: user });
 	} catch (err: unknown) {
 		if (err instanceof Error) {
@@ -156,6 +162,12 @@ async function adminDeleteUser(req: Request, res: Response) {
 		const user = await adminDeleteUserById(parsedId.data);
 		if (!user) {
 			return res.status(404).json({ status: "error", message: "user not found" });
+		}
+		if (user === "ADMIN_PROTECTED") {
+			return res.status(403).json({
+				status: "error",
+				message: "Cannot delete another admin account",
+			});
 		}
 		res.status(200).json({
 			status: "success",

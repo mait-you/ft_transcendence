@@ -20,6 +20,7 @@ export const UserActionButtons = ({
 	onDeleteUser,
 }: UserActionButtonsProps) => {
 	const { t } = useTranslation();
+	const isProtected = Boolean(isCurrent || user.user_role === "ADMIN");
 
 	return (
 		<div className="flex flex-wrap items-center gap-2">
@@ -27,7 +28,7 @@ export const UserActionButtons = ({
 				{t("AdminUsers.actions.view")}
 			</Button>
 
-			{isCurrent ? (
+			{isProtected ? (
 				<Button
 					variant="secondary"
 					size="sm"
