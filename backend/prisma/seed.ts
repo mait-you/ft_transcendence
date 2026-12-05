@@ -854,7 +854,7 @@ async function main() {
 		{
 			title: "Community Tech Meetup",
 			event_desc: "Meet local developers for an evening of practical talks and conversation.",
-			cover_image: null,
+			cover_path: null,
 			start_date: new Date(Date.now() + 2 * 60 * 60 * 1000),
 			end_date: new Date(Date.now() + 6 * 60 * 60 * 1000),
 			event_location: "Casablanca - Community Lab",

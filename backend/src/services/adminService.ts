@@ -146,7 +146,7 @@ async function adminDeleteUserById(id: string): Promise<{ id: string } | null> {
 			id: true,
 			avatar_url: true,
 			banner_url: true,
-			events: { select: { cover_image: true } },
+			events: { select: { cover_path: true } },
 			tickets: {
 				where: { status: { not: "cancelled" } },
 				select: { event_id: true },
@@ -183,7 +183,7 @@ async function adminDeleteUserById(id: string): Promise<{ id: string } | null> {
 		await removeImage(existingUser.avatar_url, "avatar");
 		await removeImage(existingUser.banner_url, "banner");
 		for (const event of existingUser.events) {
-			await removeImage(event.cover_image, "cover");
+			await removeImage(event.cover_path, "cover");
 		}
 		return user;
 	} catch (err: unknown) {
