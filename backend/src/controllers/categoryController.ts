@@ -9,11 +9,7 @@ async function getCategories(req: Request, res: Response): Promise<void> {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		res.status(500).json({
-			status: "error",
-			code: "INTERNAL_SERVER_ERROR",
-			message: "internal server error",
-		});
+		res.status(500).json({ status: "error", message: "internal server error" });
 	}
 }
 

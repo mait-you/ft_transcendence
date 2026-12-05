@@ -43,7 +43,7 @@ export const PurchaseForm = ({
 	const [phoneNumber, setPhoneNumber] = useState("");
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-	const [apiFailure, setApiFailure] = useState<{ cause: unknown } | null>(null);
+	const [apiError, setApiError] = useState<string | null>(null);
 	const [ticketCode, setTicketCode] = useState<string | null>(null);
 	const [now] = useState(() => Date.now());
 	const unavailable = !event.event_status || event.event_status !== "published";
@@ -68,7 +68,7 @@ export const PurchaseForm = ({
 
 	const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
 		e.preventDefault();
-		setApiFailure(null);
+		setApiError(null);
 		setFieldErrors({});
 		const errors: FieldErrors = {};
 		if (!firstName.trim()) {
@@ -113,15 +113,20 @@ export const PurchaseForm = ({
 				window.location.assign((await requestCheckout(payload)).url);
 			}
 		} catch (error) {
-			setApiFailure({ cause: error });
+			const status = axios.isAxiosError(error) ? error.response?.status : undefined;
+			setApiError(
+				status === 409
+					? t("EventDetails.purchase.checkoutInProgress")
+					: status === 400
+						? t("EventDetails.purchase.notAvailable")
+						: status === 502
+							? t("EventDetails.purchase.paymentUnavailable")
+							: getApiErrorMessage(error, t("EventDetails.purchase.errorTitle")),
+			);
 		} finally {
 			setIsSubmitting(false);
 		}
 	};
-
-	const apiError = apiFailure
-		? getApiErrorMessage(apiFailure.cause, t("EventDetails.purchase.errorTitle"))
-		: null;
 
 	return (
 		<section className="rounded-lg border-thin border-default bg-surface-raised p-6">

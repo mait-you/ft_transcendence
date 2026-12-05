@@ -33,7 +33,6 @@ export const MyEvents = () => {
 	const {
 		events,
 		resultsStatus,
-		error,
 		loading,
 		actionError,
 		clearActionError,
@@ -134,7 +133,6 @@ export const MyEvents = () => {
 			<DataTable
 				events={paginatedEvents}
 				resultsStatus={resultsStatus}
-				errorMessage={error}
 				totalFilteredCount={filteredEvents.length}
 				skeletonCount={limit}
 				loading={loading}
