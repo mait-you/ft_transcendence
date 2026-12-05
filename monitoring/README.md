@@ -2,61 +2,89 @@
 
 ## Overview
 
-Eventra uses **Prometheus** to collect application and infrastructure metrics and **Grafana** to visualize metrics and evaluate alert rules.
+Eventra uses **Prometheus** (with **PostgreSQL Exporter** and **Blackbox Exporter**) to collect service availability and application metrics, and **Grafana** to visualize dashboards and evaluate alert rules.
 
-Monitoring services run through Docker Compose.
+The **Admin System Status** page (`/admin-dashboard/status`) combines real-time health checks with historical 30-day availability queried from Prometheus via `GET /api/admin/status` (ADMIN-only).
 
-## Access
+Monitoring services run internally on the Docker `app-network` with no published host ports.
 
-Start the project from the repository root:
+## How Availability Is Measured
+
+Prometheus scrapes every `15s` and stores TSDB data persistently in the `prometheus_data` Docker volume with `30d` time retention and `1GB` size retention (`monitoring/prometheus/prometheus.yml`).
+
+| Service    | Prometheus Job | Metric                          | What It Measures                                                                                             |
+| ---------- | -------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Backend    | `express`      | `up{job="express"}`             | Whether Prometheus successfully scrapes `backend:3000/metrics` (process scrape availability, not DB health). |
+| PostgreSQL | `postgres`     | `pg_up{job="postgres"}`         | Whether `postgres-exporter` can connect to PostgreSQL (`1` = connected, `0` = unreachable).                  |
+| Frontend   | `frontend`     | `probe_success{job="frontend"}` | Whether `blackbox-exporter` receives an HTTP 2xx response from `http://frontend:5173/`.                      |
+
+> **Note:** For PostgreSQL, `pg_up` measures actual database connectivity rather than exporter liveness. If `postgres-exporter` itself is unavailable, no `pg_up` samples are recorded and availability is treated as unknown (`null`).
+
+## PromQL Queries & 30-Day Uptime Calculation
+
+All historical queries are fixed server-side in `backend/src/services/monitoringService.ts` (arbitrary PromQL is never accepted from API clients):
+
+1. **Overall 30-day uptime** (instant query at `now`):
+
+    ```promql
+    avg_over_time(<metric>[30d]) * 100
+    count_over_time(<metric>[30d])
+    ```
+
+    Calculated directly across all raw observed samples in `[now - 30d, now]`, not as an unweighted average of daily percentages.
+
+2. **Past 29 completed UTC days** (range query with `step=86400` from `todayStartUTC - 28d` to `todayStartUTC`):
+
+    ```promql
+    avg_over_time(<metric>[1d]) * 100
+    count_over_time(<metric>[1d])
+    ```
+
+    Each evaluation at midnight `T` covers the exact UTC day `(T - 24h, T]`, producing non-overlapping UTC calendar days (`YYYY-MM-DD`).
+
+3. **Current UTC day (partial day)** (instant query at `now`, with `elapsed = now - todayStartUTC`):
+    ```promql
+    avg_over_time(<metric>[<elapsed>s]) * 100
+    count_over_time(<metric>[<elapsed>s])
+    ```
+    Measures only samples from `00:00:00 UTC` today up to `now`.
+
+## Missing Data & Incomplete Coverage
+
+- **No fabrication:** Days or windows with zero observed samples return `uptime: null` (rendered in gray as "No monitoring data") and are never converted to `0%` or `100%`.
+- **Rounding guard:** Any real downtime (even a single failed scrape) rounds strictly below `100%` (at most `99.99%`), and any real uptime rounds strictly above `0%` (at least `0.01%`), so `100%` (green) and `0%` (red) stay exact.
+- **Coverage indicators:** Each service reports `observedDays`, `totalDays` (30), `coveragePercent`, `isComplete`, and per-day `isPartial` / `hasDataGap` flags (flagged when observed samples fall below 90% of expected `15s` scrapes). Partial histories are clearly labeled in the UI.
+- **Graceful degradation:** If Prometheus is unreachable or times out (`3s`), live service checks and `/api/health` continue normally while historical fields return `null` with `prometheusAvailable: false`.
+
+## Accessing Grafana
+
+Start the stack from the repository root:
 
 ```bash
 make
 ```
 
-Grafana is **not exposed through a host port by default**. It is accessible internally at `http://grafana:3000` from containers on `app-network`.
+Grafana is served securely behind Nginx at:
 
-### Local Development Access
+- **https://localhost:8443/grafana/** (also linked from the Admin System Status page)
 
-To access Grafana from your browser, run this temporary Docker Compose override from the project root:
-
-```bash
-docker compose -f compose.yaml -f - up -d --no-deps --force-recreate grafana <<'YAML'
-services:
-  grafana:
-    ports:
-      - "127.0.0.1:3001:3000"
-    environment:
-      GF_SERVER_ROOT_URL: "http://localhost:3001/"
-      GF_SERVER_SERVE_FROM_SUB_PATH: "false"
-YAML
-```
-
-Open **http://localhost:3001** and log in using the credentials configured in `.env`:
+Log in with the credentials configured in `.env`:
 
 - `GRAFANA_ADMIN_USER`
 - `GRAFANA_ADMIN_PASSWORD`
 
-This override is temporary and binds Grafana only to the local machine. No additional Compose file is required.
+Security notes:
 
-To return Grafana to its default private configuration:
+- Anonymous access and public sign-up are disabled (`GF_AUTH_ANONYMOUS_ENABLED=false`, `GF_USERS_ALLOW_SIGN_UP=false`).
+- Grafana uses its own built-in authentication, independent of Eventra's ADMIN JWT auth.
+- Neither Grafana (`3000`), Prometheus (`9090`), PostgreSQL Exporter (`9187`), nor Blackbox Exporter (`9115`) publishes host ports, and Prometheus is not exposed through Nginx.
 
-```bash
-docker compose up -d --no-deps --force-recreate grafana
-```
-
-**Planned:** Access through the Eventra System Status admin page will be implemented in a separate PR, using Nginx and server-side ADMIN authorization.
-
-## Dashboards
+## Dashboards & Alert Rules
 
 | Dashboard              | Purpose                                                                  |
 | ---------------------- | ------------------------------------------------------------------------ |
 | Application Monitoring | HTTP request rate, 5xx errors, latency, status codes, and Node.js memory |
 | Infrastructure Health  | Backend availability, PostgreSQL availability, and database connections  |
-
-Dashboards are automatically provisioned from the repository.
-
-## Alert Rules
 
 | Alert               | Trigger                                              |
 | ------------------- | ---------------------------------------------------- |
@@ -64,29 +92,48 @@ Dashboards are automatically provisioned from the repository.
 | `PostgreSQLDown`    | PostgreSQL monitoring reports a failure              |
 | `HighHTTPErrorRate` | HTTP 5xx error rate exceeds the configured threshold |
 
-View alert states under **Grafana → Alerting → Alert rules**.
+View alert states under **Grafana → Alerting → Alert rules** (evaluated in Grafana only; no external notification contact point is configured).
 
-**Note:** Alerts are evaluated and displayed in Grafana only. No external notification contact point is currently configured.
+## Testing Service Downtime & Recovery
 
-## Useful Commands
+To verify real downtime and recovery locally without removing persistent volumes:
 
 ```bash
-# Check monitoring containers
-docker compose ps grafana prometheus postgres-exporter
+# 1. Stop a monitored service (e.g., frontend) for ~45 seconds (2–3 scrape intervals)
+docker compose stop frontend
 
-# View Grafana logs
-docker compose logs --tail=100 grafana
+# 2. Observe probe_success{job="frontend"} drop to 0 and today's uptime drop below 100%
+docker compose exec prometheus wget -q -O - \
+  'http://localhost:9090/api/v1/query?query=probe_success%7Bjob%3D%22frontend%22%7D'
 
-# Recreate Grafana without deleting persistent data
-docker compose up -d --force-recreate grafana
+# 3. Restore the service
+docker compose start frontend
+
+# 4. Test Prometheus unavailability without breaking live health checks
+docker compose stop prometheus
+# GET /api/admin/status still returns live status with prometheusAvailable: false
+docker compose start prometheus
 ```
 
-## Configuration
+## Configuration & Useful Commands
 
-- `monitoring/prometheus/prometheus.yml` — Prometheus scrape configuration
-- `monitoring/grafana/dashboards/` — Dashboard definitions
+- `monitoring/prometheus/prometheus.yml` — Prometheus scrape jobs and TSDB retention (`30d` / `1GB`)
+- `monitoring/blackbox/blackbox.yml` — Blackbox HTTP 2xx probe configuration
+- `monitoring/grafana/dashboards/` — Provisioned dashboard definitions
 - `monitoring/grafana/provisioning/` — Data source, dashboard, and alert provisioning
+- `nginx/app.conf` — HTTPS reverse proxy for `/grafana/` (including WebSocket headers for Grafana Live)
 
-Grafana stores persistent data in the `grafana_data` Docker volume.
+```bash
+# Validate Docker Compose and Nginx configuration
+docker compose config --quiet
+docker compose exec nginx nginx -t
 
-Do not use `docker compose down -v` unless you intentionally want to remove persistent project data.
+# Check monitoring container health and verify no host ports are published
+docker compose ps prometheus grafana postgres-exporter blackbox-exporter
+
+# View Prometheus or Grafana logs
+docker compose logs --tail=100 prometheus
+docker compose logs --tail=100 grafana
+```
+
+Do not use `docker compose down -v` unless you intentionally want to delete persistent database and monitoring volumes (`postgres_data`, `prometheus_data`, `grafana_data`).

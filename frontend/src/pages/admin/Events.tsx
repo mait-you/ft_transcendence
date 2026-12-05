@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
 import { useTranslation } from "react-i18next";
 import { Table } from "@heroui/react";
 import { EventCoverImage } from "@/components/events/EventCoverImage";
@@ -8,6 +7,7 @@ import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { statusMap } from "@/components/layout/dashboard/constants";
 import { formatDate } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
+import { getApiErrorMessage } from "@/utils/apiError";
 import { useLanguage } from "@/hooks/language/useLanguage";
 import {
 	fetchAdminEvents,
@@ -90,11 +90,7 @@ export const Events = () => {
 			await approveAdminEvent(id);
 			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data?.message || t("AdminEvents.errorActionFailed"));
-			} else {
-				setActionError(t("AdminEvents.errorActionFailed"));
-			}
+			setActionError(getApiErrorMessage(err, t("AdminEvents.errorActionFailed")));
 		} finally {
 			setActionLoadingId(null);
 		}
@@ -108,11 +104,7 @@ export const Events = () => {
 			setEventForReject(null);
 			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data?.message || t("AdminEvents.errorActionFailed"));
-			} else {
-				setActionError(t("AdminEvents.errorActionFailed"));
-			}
+			setActionError(getApiErrorMessage(err, t("AdminEvents.errorActionFailed")));
 		} finally {
 			setIsSubmittingReject(false);
 		}
@@ -126,11 +118,7 @@ export const Events = () => {
 			setEventForSuspend(null);
 			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data?.message || t("AdminEvents.errorActionFailed"));
-			} else {
-				setActionError(t("AdminEvents.errorActionFailed"));
-			}
+			setActionError(getApiErrorMessage(err, t("AdminEvents.errorActionFailed")));
 		} finally {
 			setIsSubmittingSuspend(false);
 		}
@@ -143,11 +131,7 @@ export const Events = () => {
 			await restoreAdminEvent(id);
 			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data?.message || t("AdminEvents.errorActionFailed"));
-			} else {
-				setActionError(t("AdminEvents.errorActionFailed"));
-			}
+			setActionError(getApiErrorMessage(err, t("AdminEvents.errorActionFailed")));
 		} finally {
 			setActionLoadingId(null);
 		}

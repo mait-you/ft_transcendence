@@ -13,7 +13,6 @@ import {
 	toast,
 } from "@heroui/react";
 import { useObjectUrl } from "@reactuses/core";
-import axios from "axios";
 import { z } from "zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -28,6 +27,7 @@ import { createEvent, submitEvent, updateEvent, uploadEventCover } from "@/servi
 import { getCreateEventSchema, getUpdateEventSchema } from "@/validations/eventValidation";
 import { validateImageFile } from "@/validations/fileValidation";
 import { toDateTimeLocal } from "@/utils/formatDate";
+import { getApiErrorMessage } from "@/utils/apiError";
 import type { Category, Event } from "@/types";
 
 type FieldErrors = {
@@ -82,11 +82,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 				const data = await fetchCategories();
 				setCategories(data);
 			} catch (err) {
-				if (axios.isAxiosError(err)) {
-					setError(err.response?.data?.message || t("EventForm.errors.categories"));
-				} else {
-					setError(t("EventForm.errors.categories"));
-				}
+				setError(getApiErrorMessage(err, t("EventForm.errors.categories")));
 			} finally {
 				setLoadingCategories(false);
 			}
@@ -219,16 +215,12 @@ export const EventForm = ({ event }: EventFormProps) => {
 
 			navigate(ROUTES.DASHBOARD_MY_EVENTS);
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setError(
-					err.response?.data?.message ||
-						(event
-							? t("EventForm.errors.updateFailed")
-							: t("EventForm.errors.createFailed")),
-				);
-			} else {
-				setError(t("EventForm.errors.unexpected"));
-			}
+			setError(
+				getApiErrorMessage(
+					err,
+					event ? t("EventForm.errors.updateFailed") : t("EventForm.errors.createFailed"),
+				),
+			);
 		} finally {
 			setCoverUploadProgress(null);
 			setSubmittingAction(null);

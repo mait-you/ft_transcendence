@@ -9,7 +9,6 @@ import {
 	Separator,
 	TextField,
 } from "@heroui/react";
-import axios from "axios";
 import { FcGoogle } from "react-icons/fc";
 import { useTranslation } from "react-i18next";
 import { LuEye, LuEyeOff } from "react-icons/lu";
@@ -23,6 +22,7 @@ import { loginUser } from "@/services/authService";
 import { fetchMyProfile } from "@/services/userService";
 import { getLoginSchema } from "@/validations/authValidation";
 import { AuthLayout } from "@/components/layout/AuthLayout";
+import { getApiErrorMessage } from "@/utils/apiError";
 
 type FieldErrors = {
 	email?: string;
@@ -86,11 +86,7 @@ export const Login = () => {
 			const destination = from ? `${from.pathname}${from.search}` : ROUTES.HOME;
 			navigate(destination, { replace: true });
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setError(err.response?.data.message);
-			} else {
-				setError(t("Login.invalidCredentials"));
-			}
+			setError(getApiErrorMessage(err, t("Login.invalidCredentials")));
 		} finally {
 			setLoading(false);
 		}

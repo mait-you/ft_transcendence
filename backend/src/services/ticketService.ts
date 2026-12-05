@@ -86,7 +86,7 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 		});
 
 		if (update.count !== 1) {
-			throw new AppError(409, `${STATUS_CODES[409]}`);
+			throw new AppError(409, `${STATUS_CODES[409]}`, "CONFLICT");
 		}
 
 		const ticket = await db.tickets.findUniqueOrThrow({
@@ -178,19 +178,23 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 	const { ticket, eventId, organizerId } = await prisma.$transaction(async (tx) => {
 		const event = await tx.events.findUnique({ where: { id: ticketData.eventId } });
 		if (!event) {
-			throw new AppError(404, `${STATUS_CODES[404]}`);
+			throw new AppError(404, `${STATUS_CODES[404]}`, "NOT_FOUND");
 		}
 		if (event.event_status !== "published") {
-			throw new AppError(400, "Event is not available for booking");
+			throw new AppError(400, "Event is not available for booking", "EVENT_NOT_BOOKABLE");
 		}
 		if (event.start_date <= new Date()) {
-			throw new AppError(400, "Event has already started");
+			throw new AppError(400, "Event has already started", "EVENT_ALREADY_STARTED");
 		}
 		if (event.price.gt(0)) {
-			throw new AppError(400, "Paid events must be purchased through checkout");
+			throw new AppError(
+				400,
+				"Paid events must be purchased through checkout",
+				"PAID_EVENT_REQUIRES_CHECKOUT",
+			);
 		}
 		if (event.remaining_tickets !== null && event.remaining_tickets <= 0) {
-			throw new AppError(409, "No tickets remaining for this event");
+			throw new AppError(409, "No tickets remaining for this event", "NO_TICKETS_LEFT");
 		}
 
 		if (event.remaining_tickets !== null && event.event_capacity !== null) {
@@ -204,7 +208,7 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 				},
 			});
 			if (reservation.count !== 1) {
-				throw new AppError(409, "No tickets remaining for this event");
+				throw new AppError(409, "No tickets remaining for this event", "NO_TICKETS_LEFT");
 			}
 		}
 
