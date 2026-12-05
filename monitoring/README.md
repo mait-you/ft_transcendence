@@ -2,49 +2,71 @@
 
 ## Overview
 
-Eventra uses **Prometheus** to collect metrics and **Grafana** to visualize them and monitor service failures.
+Eventra uses **Prometheus** to collect application and infrastructure metrics and **Grafana** to visualize metrics and evaluate alert rules.
 
-All monitoring services run through Docker Compose.
+Monitoring services run through Docker Compose.
 
 ## Access
 
-Start the services from the project root:
+Start the project from the repository root:
 
 ```bash
 make
 ```
 
-Open Grafana at:
+Grafana is **not exposed through a host port by default**. It is accessible internally at `http://grafana:3000` from containers on `app-network`.
 
-**http://localhost:3000**
+### Local Development Access
 
-Log in using the credentials configured in `.env`:
+To access Grafana from your browser, run this temporary Docker Compose override from the project root:
+
+```bash
+docker compose -f compose.yaml -f - up -d --no-deps --force-recreate grafana <<'YAML'
+services:
+  grafana:
+    ports:
+      - "127.0.0.1:3001:3000"
+    environment:
+      GF_SERVER_ROOT_URL: "http://localhost:3001/"
+      GF_SERVER_SERVE_FROM_SUB_PATH: "false"
+YAML
+```
+
+Open **http://localhost:3001** and log in using the credentials configured in `.env`:
 
 - `GRAFANA_ADMIN_USER`
 - `GRAFANA_ADMIN_PASSWORD`
 
-Grafana is intended for internal development and administrators only. Do not expose its port publicly.
+This override is temporary and binds Grafana only to the local machine. No additional Compose file is required.
+
+To return Grafana to its default private configuration:
+
+```bash
+docker compose up -d --no-deps --force-recreate grafana
+```
+
+**Planned:** Access through the Eventra System Status admin page will be implemented in a separate PR, using Nginx and server-side ADMIN authorization.
 
 ## Dashboards
-
-Grafana provides two dashboards:
 
 | Dashboard              | Purpose                                                                  |
 | ---------------------- | ------------------------------------------------------------------------ |
 | Application Monitoring | HTTP request rate, 5xx errors, latency, status codes, and Node.js memory |
 | Infrastructure Health  | Backend availability, PostgreSQL availability, and database connections  |
 
-Metrics are collected automatically by Prometheus.
+Dashboards are automatically provisioned from the repository.
 
 ## Alert Rules
 
-| Alert               | Trigger                                 |
-| ------------------- | --------------------------------------- |
-| `BackendDown`       | Express backend is unreachable          |
-| `PostgreSQLDown`    | PostgreSQL monitoring reports a failure |
-| `HighHTTPErrorRate` | HTTP 5xx error rate exceeds 5%          |
+| Alert               | Trigger                                              |
+| ------------------- | ---------------------------------------------------- |
+| `BackendDown`       | Express backend is unavailable                       |
+| `PostgreSQLDown`    | PostgreSQL monitoring reports a failure              |
+| `HighHTTPErrorRate` | HTTP 5xx error rate exceeds the configured threshold |
 
-View their states under **Grafana → Alerting → Alert rules**.
+View alert states under **Grafana → Alerting → Alert rules**.
+
+**Note:** Alerts are evaluated and displayed in Grafana only. No external notification contact point is currently configured.
 
 ## Useful Commands
 
@@ -55,18 +77,16 @@ docker compose ps grafana prometheus postgres-exporter
 # View Grafana logs
 docker compose logs --tail=100 grafana
 
-# Recreate Grafana without deleting data
+# Recreate Grafana without deleting persistent data
 docker compose up -d --force-recreate grafana
 ```
 
 ## Configuration
 
-Monitoring configurations are stored in:
+- `monitoring/prometheus/prometheus.yml` — Prometheus scrape configuration
+- `monitoring/grafana/dashboards/` — Dashboard definitions
+- `monitoring/grafana/provisioning/` — Data source, dashboard, and alert provisioning
 
-- `monitoring/prometheus/prometheus.yml` — Prometheus scraping configuration
-- `monitoring/grafana/dashboards/` — Dashboard JSON files
-- `monitoring/grafana/provisioning/` — Grafana data source, dashboard, and alert configurations
+Grafana stores persistent data in the `grafana_data` Docker volume.
 
-Grafana data is persisted using the `grafana_data` Docker volume.
-
-**Important:** Do not run `docker compose down -v` unless you intentionally want to remove persistent project data.
+Do not use `docker compose down -v` unless you intentionally want to remove persistent project data.

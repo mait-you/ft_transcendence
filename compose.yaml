@@ -171,7 +171,7 @@ services:
             GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Grafana password is required}
             GF_AUTH_ANONYMOUS_ENABLED: "false"
             GF_USERS_ALLOW_SIGN_UP: "false"
-            GF_SERVER_ROOT_URL: "https://localhost:3000/grafana/"
+            GF_SERVER_ROOT_URL: "https://localhost:8443/grafana/"
             GF_SERVER_SERVE_FROM_SUB_PATH: "true"
         volumes:
             - grafana_data:/var/lib/grafana
@@ -180,6 +180,12 @@ services:
         networks:
             - app-network
         restart: unless-stopped
+        healthcheck:
+            test:
+                ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:3000/grafana/api/health"]
+            interval: 30s
+            timeout: 5s
+            retries: 3
 
     postgres-exporter:
         image: quay.io/prometheuscommunity/postgres-exporter:v0.21.1
