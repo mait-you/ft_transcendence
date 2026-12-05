@@ -245,8 +245,6 @@
 			"submit": "Submit for Review"
 		},
 		"toasts": {
-			"updatedAndSubmitted": "Event updated and submitted for review!",
-			"submitted": "Event submitted for review successfully!",
 			"updated": "Event updated successfully!",
 			"draftSaved": "Event saved as draft successfully!"
 		},
@@ -921,7 +919,6 @@
 		"generic": "You have a new notification",
 		"unread": "Unread",
 		"viewAll": "View all",
-		"toastAction": "View",
 		"actions": {
 			"ticketBooked": "Your ticket for {{event}} is confirmed",
 			"ticketCancelled": "Your ticket for {{event}} was cancelled",
@@ -932,6 +929,16 @@
 			"eventSubmitted": "Your event {{event}} was submitted for review",
 			"eventAwaiting": "A new event is awaiting review: {{event}}",
 			"eventReminder": "Reminder for {{event}}",
+			"eventSuspended": "Event {{event}} was suspended",
+			"eventRestored": "Event {{event}} was restored",
+			"eventDeleted": "Event {{event}} was deleted",
+			"eventUpdated": "The details of {{event}} changed",
+			"eventUnpublished": "Event {{event}} is no longer published",
+			"eventCompleted": "Event {{event}} has ended",
+			"roleChanged": "Your account role is now {{role}}",
+			"applicationSubmitted": "A new organizer application is awaiting review",
+			"applicationApproved": "Your organizer application was approved. You can now create events.",
+			"applicationRejected": "Your organizer application was rejected",
 			"ticketBookedNoEvent": "Your ticket is confirmed",
 			"ticketSold": "A ticket for {{event}} was sold",
 			"ticketSoldNoEvent": "A ticket was sold",
@@ -945,7 +952,12 @@
 			"eventReminderNoEvent": "Reminder for your event"
 		},
 		"bellLabel_one": "Notifications, {{count}} unread",
-		"bellLabel_other": "Notifications, {{count}} unread"
+		"bellLabel_other": "Notifications, {{count}} unread",
+		"roles": {
+			"user": "user",
+			"organizer": "organizer",
+			"admin": "admin"
+		}
 	},
 	"NotificationsPage": {
 		"title": "Notifications",

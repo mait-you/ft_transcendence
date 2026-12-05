@@ -208,11 +208,6 @@ export const EventForm = ({ event }: EventFormProps) => {
 			if (submitForReview) {
 				try {
 					await submitEvent(savedEvent.id);
-					toast.success(
-						event
-							? t("EventForm.toasts.updatedAndSubmitted")
-							: t("EventForm.toasts.submitted"),
-					);
 				} catch {
 					toast.danger(t("EventForm.errors.submitFailed"));
 				}

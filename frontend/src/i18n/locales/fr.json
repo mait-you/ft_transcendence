@@ -245,8 +245,6 @@
 			"submit": "Soumettre pour examen"
 		},
 		"toasts": {
-			"updatedAndSubmitted": "Événement modifié et soumis pour examen !",
-			"submitted": "Événement soumis pour examen avec succès !",
 			"updated": "Événement modifié avec succès !",
 			"draftSaved": "Brouillon de l’événement enregistré avec succès !"
 		},
@@ -921,7 +919,6 @@
 		"generic": "Vous avez une nouvelle notification",
 		"unread": "Non lue",
 		"viewAll": "Tout voir",
-		"toastAction": "Voir",
 		"actions": {
 			"ticketBooked": "Votre billet pour {{event}} est confirmé",
 			"ticketCancelled": "Votre billet pour {{event}} a été annulé",
@@ -932,6 +929,16 @@
 			"eventSubmitted": "Votre événement {{event}} a été soumis pour examen",
 			"eventAwaiting": "Un nouvel événement attend une validation : {{event}}",
 			"eventReminder": "Rappel pour {{event}}",
+			"eventSuspended": "L’événement {{event}} a été suspendu",
+			"eventRestored": "L’événement {{event}} a été rétabli",
+			"eventDeleted": "L’événement {{event}} a été supprimé",
+			"eventUpdated": "Les détails de {{event}} ont changé",
+			"eventUnpublished": "L’événement {{event}} n’est plus publié",
+			"eventCompleted": "L’événement {{event}} est terminé",
+			"roleChanged": "Le rôle de votre compte est maintenant {{role}}",
+			"applicationSubmitted": "Une nouvelle demande d’organisateur attend votre examen",
+			"applicationApproved": "Votre demande d’organisateur a été approuvée. Vous pouvez désormais créer des événements.",
+			"applicationRejected": "Votre demande d’organisateur a été refusée",
 			"ticketBookedNoEvent": "Votre billet est confirmé",
 			"ticketSold": "Un billet pour {{event}} a été vendu",
 			"ticketSoldNoEvent": "Un billet a été vendu",
@@ -945,7 +952,12 @@
 			"eventReminderNoEvent": "Rappel pour votre événement"
 		},
 		"bellLabel_one": "Notifications, {{count}} non lue",
-		"bellLabel_other": "Notifications, {{count}} non lues"
+		"bellLabel_other": "Notifications, {{count}} non lues",
+		"roles": {
+			"user": "utilisateur",
+			"organizer": "organisateur",
+			"admin": "administrateur"
+		}
 	},
 	"NotificationsPage": {
 		"title": "Notifications",

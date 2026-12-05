@@ -248,8 +248,6 @@
 			"submit": "إرسال للمراجعة"
 		},
 		"toasts": {
-			"updatedAndSubmitted": "تم تحديث الفعالية وإرسالها للمراجعة!",
-			"submitted": "تم إرسال الفعالية للمراجعة بنجاح!",
 			"updated": "تم تحديث الفعالية بنجاح!",
 			"draftSaved": "تم حفظ الفعالية كمسودة بنجاح!"
 		},
@@ -928,7 +926,6 @@
 		"generic": "لديك إشعار جديد",
 		"unread": "غير مقروء",
 		"viewAll": "عرض الكل",
-		"toastAction": "عرض",
 		"actions": {
 			"ticketBooked": "تم تأكيد تذكرتك لفعالية {{event}}",
 			"ticketCancelled": "تم إلغاء تذكرتك لفعالية {{event}}",
@@ -939,6 +936,16 @@
 			"eventSubmitted": "تم إرسال فعاليتك {{event}} للمراجعة",
 			"eventAwaiting": "فعالية جديدة بانتظار المراجعة: {{event}}",
 			"eventReminder": "تذكير بفعالية {{event}}",
+			"eventSuspended": "تم تعليق فعالية {{event}}",
+			"eventRestored": "تمت استعادة فعالية {{event}}",
+			"eventDeleted": "تم حذف فعالية {{event}}",
+			"eventUpdated": "تغيرت تفاصيل فعالية {{event}}",
+			"eventUnpublished": "لم تعد فعالية {{event}} منشورة",
+			"eventCompleted": "انتهت فعالية {{event}}",
+			"roleChanged": "أصبح دور حسابك الآن {{role}}",
+			"applicationSubmitted": "طلب منظّم جديد بانتظار المراجعة",
+			"applicationApproved": "تمت الموافقة على طلبك لتصبح منظّمًا. يمكنك الآن إنشاء الفعاليات.",
+			"applicationRejected": "تم رفض طلبك لتصبح منظّمًا",
 			"ticketBookedNoEvent": "تم تأكيد تذكرتك",
 			"ticketSold": "تم بيع تذكرة لفعالية {{event}}",
 			"ticketSoldNoEvent": "تم بيع تذكرة",
@@ -956,7 +963,12 @@
 		"bellLabel_two": "الإشعارات، إشعاران غير مقروءان",
 		"bellLabel_few": "الإشعارات، {{count}} إشعارات غير مقروءة",
 		"bellLabel_many": "الإشعارات، {{count}} إشعارًا غير مقروءًا",
-		"bellLabel_other": "الإشعارات، {{count}} إشعار غير مقروء"
+		"bellLabel_other": "الإشعارات، {{count}} إشعار غير مقروء",
+		"roles": {
+			"user": "مستخدم",
+			"organizer": "منظّم",
+			"admin": "مسؤول"
+		}
 	},
 	"NotificationsPage": {
 		"title": "الإشعارات",
