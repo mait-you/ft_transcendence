@@ -102,7 +102,10 @@ async function adminFetchUserById(id: string): Promise<AdminUserDetail | null> {
 	};
 }
 
-async function updateUserRole(id: string, role: UserRole): Promise<AdminUserView | null> {
+async function updateUserRole(
+	id: string,
+	role: UserRole,
+): Promise<AdminUserView | "ADMIN_PROTECTED" | null> {
 	try {
 		const current = await prisma.users.findUnique({
 			where: { id },
@@ -111,8 +114,11 @@ async function updateUserRole(id: string, role: UserRole): Promise<AdminUserView
 		if (!current) {
 			return null;
 		}
+		if (current.user_role === "ADMIN") {
+			return "ADMIN_PROTECTED";
+		}
 		const user = await prisma.users.update({
-			where: { id },
+			where: { id, user_role: { not: "ADMIN" } },
 			data: {
 				user_role: role,
 			},
@@ -124,7 +130,11 @@ async function updateUserRole(id: string, role: UserRole): Promise<AdminUserView
 		return user;
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			return null;
+			const existing = await prisma.users.findUnique({
+				where: { id },
+				select: { id: true },
+			});
+			return existing ? "ADMIN_PROTECTED" : null;
 		}
 		throw err;
 	}
