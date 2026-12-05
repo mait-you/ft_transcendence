@@ -611,52 +611,53 @@ async function adminFetchOrganizerApplications() {
 }
 
 async function adminApproveOrganizerApplication(id: string) {
-	const existing = await prisma.organizer_applications.findUnique({
-		where: { id },
-		select: { id: true, user_id: true, status: true, users: { select: { user_role: true } } },
-	});
+	try {
+		return await prisma.$transaction(async (tx) => {
+			const updated = await tx.organizer_applications.update({
+				where: { id, status: "pending" },
+				data: { status: "approved" },
+				select: adminApplicationSelect,
+			});
 
-	if (!existing) {
-		return null;
-	}
-	if (existing.status !== "pending") {
-		return "NOT_PENDING" as const;
-	}
+			if (updated.users.user_role === "USER") {
+				await tx.users.update({
+					where: { id: updated.user_id },
+					data: { user_role: "ORGANIZER" },
+				});
+				updated.users.user_role = "ORGANIZER";
+			}
 
-	const updated = await prisma.organizer_applications.update({
-		where: { id },
-		data: { status: "approved" },
-		select: adminApplicationSelect,
-	});
-
-	if (existing.users.user_role === "USER") {
-		await prisma.users.update({
-			where: { id: existing.user_id },
-			data: { user_role: "ORGANIZER" },
+			return updated;
 		});
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			const existing = await prisma.organizer_applications.findUnique({
+				where: { id },
+				select: { id: true },
+			});
+			return existing ? ("NOT_PENDING" as const) : null;
+		}
+		throw err;
 	}
-
-	return updated;
 }
 
 async function adminRejectOrganizerApplication(id: string) {
-	const existing = await prisma.organizer_applications.findUnique({
-		where: { id },
-		select: { id: true, status: true },
-	});
-
-	if (!existing) {
-		return null;
+	try {
+		return await prisma.organizer_applications.update({
+			where: { id, status: "pending" },
+			data: { status: "rejected" },
+			select: adminApplicationSelect,
+		});
+	} catch (err: unknown) {
+		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
+			const existing = await prisma.organizer_applications.findUnique({
+				where: { id },
+				select: { id: true },
+			});
+			return existing ? ("NOT_PENDING" as const) : null;
+		}
+		throw err;
 	}
-	if (existing.status !== "pending") {
-		return "NOT_PENDING" as const;
-	}
-
-	return prisma.organizer_applications.update({
-		where: { id },
-		data: { status: "rejected" },
-		select: adminApplicationSelect,
-	});
 }
 
 export {
