@@ -47,7 +47,7 @@ export const HomeBenefits = () => {
 				{benefits.map(({ icon: Icon, iconClass, cardClass, title, description }) => (
 					<Card
 						key={title}
-						className={`flex-col items-start gap-4 rounded-2xl border border-default/70 bg-gradient-to-br p-6 transition-all duration-200 hover:-translate-y-0.5 ${cardClass}`}
+						className={`flex-col items-start gap-4 rounded-2xl border border-default/70 bg-linear-to-br p-6 transition-all duration-200 hover:-translate-y-0.5 ${cardClass}`}
 					>
 						<span
 							className={`flex size-12 shrink-0 items-center justify-center rounded-2xl ${iconClass}`}
