@@ -60,20 +60,13 @@ export const UserDetailsModal = ({ user, onClose, isCurrent }: UserDetailsModalP
 		<Modal isOpen={user !== null} onOpenChange={(isOpen) => !isOpen && onClose()}>
 			<Modal.Backdrop variant="opaque">
 				<Modal.Container size="lg" placement="center">
-					<Modal.Dialog
-						aria-labelledby="user-details-title"
-						aria-describedby="user-details-description"
-						className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised"
-					>
+					<Modal.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
 						<Modal.CloseTrigger />
 						<Modal.Header className="flex flex-col gap-1 p-0 pb-4">
-							<h3
-								id="user-details-title"
-								className="font-display text-xl font-bold text-default"
-							>
+							<h3 className="font-display text-xl font-bold text-default">
 								{t("AdminUsers.modals.viewTitle")}
 							</h3>
-							<p id="user-details-description" className="text-xs text-secondary">
+							<p className="text-xs text-secondary">
 								{t("AdminUsers.modals.viewSubtitle")}
 							</p>
 						</Modal.Header>
@@ -129,10 +122,7 @@ export const UserDetailsModal = ({ user, onClose, isCurrent }: UserDetailsModalP
 
 							<div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
 								<div className="flex min-w-0 items-center gap-3 rounded-lg border-thin border-default bg-surface p-3 text-xs">
-									<LuTicket
-										className="size-4 shrink-0 text-primary"
-										aria-hidden="true"
-									/>
+									<LuTicket className="size-4 shrink-0 text-primary" />
 									<div className="flex min-w-0 flex-1 flex-col">
 										<span className="text-tertiary">
 											{t("AdminUsers.modals.totalEvents")}
@@ -146,10 +136,7 @@ export const UserDetailsModal = ({ user, onClose, isCurrent }: UserDetailsModalP
 								</div>
 
 								<div className="flex min-w-0 items-center gap-3 rounded-lg border-thin border-default bg-surface p-3 text-xs">
-									<LuCalendar
-										className="size-4 shrink-0 text-primary"
-										aria-hidden="true"
-									/>
+									<LuCalendar className="size-4 shrink-0 text-primary" />
 									<div className="flex min-w-0 flex-1 flex-col">
 										<span className="text-tertiary">
 											{t("AdminUsers.modals.joinedDate")}
@@ -161,10 +148,7 @@ export const UserDetailsModal = ({ user, onClose, isCurrent }: UserDetailsModalP
 								</div>
 
 								<div className="flex min-w-0 items-center gap-3 rounded-lg border-thin border-default bg-surface p-3 text-xs">
-									<LuMapPin
-										className="size-4 shrink-0 text-primary"
-										aria-hidden="true"
-									/>
+									<LuMapPin className="size-4 shrink-0 text-primary" />
 									<div className="flex min-w-0 flex-1 flex-col">
 										<span className="text-tertiary">
 											{t("AdminUsers.modals.location")}
@@ -180,10 +164,7 @@ export const UserDetailsModal = ({ user, onClose, isCurrent }: UserDetailsModalP
 								</div>
 
 								<div className="flex min-w-0 items-center gap-3 rounded-lg border-thin border-default bg-surface p-3 text-xs">
-									<LuMail
-										className="size-4 shrink-0 text-primary"
-										aria-hidden="true"
-									/>
+									<LuMail className="size-4 shrink-0 text-primary" />
 									<div className="flex min-w-0 flex-1 flex-col">
 										<span className="text-tertiary">
 											{t("AdminUsers.modals.lastUpdated")}

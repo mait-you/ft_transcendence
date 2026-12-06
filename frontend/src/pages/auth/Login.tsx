@@ -115,18 +115,14 @@ export const Login = () => {
 					</Alert>
 				)}
 				{error && (
-					<div role="alert">
-						<Alert variant="danger" title={t("Login.failedTitle")}>
-							{error}
-						</Alert>
-					</div>
+					<Alert variant="danger" title={t("Login.failedTitle")}>
+						{error}
+					</Alert>
 				)}
 				{errorFromUrl && (
-					<div role="alert">
-						<Alert variant="danger" title={t("Login.googleFailedTitle")}>
-							{getOAuthErrorMessage(errorFromUrl)}
-						</Alert>
-					</div>
+					<Alert variant="danger" title={t("Login.googleFailedTitle")}>
+						{getOAuthErrorMessage(errorFromUrl)}
+					</Alert>
 				)}
 				<TextField isInvalid={!!fieldErrors.email} isRequired>
 					<Label className="text-md font-medium text-default">
@@ -165,16 +161,9 @@ export const Login = () => {
 								size="sm"
 								isIconOnly
 								onClick={() => setShowPassword(!showPassword)}
-								aria-label={
-									showPassword ? t("Login.hidePassword") : t("Login.showPassword")
-								}
 								className="max-w-max"
 							>
-								{showPassword ? (
-									<LuEyeOff aria-hidden="true" />
-								) : (
-									<LuEye aria-hidden="true" />
-								)}
+								{showPassword ? <LuEyeOff /> : <LuEye />}
 							</Button>
 						</InputGroup.Suffix>
 					</InputGroup>
@@ -214,7 +203,7 @@ export const Login = () => {
 					className="w-full gap-3"
 					onClick={handleGoogleLogin}
 				>
-					<FcGoogle aria-hidden="true" />
+					<FcGoogle />
 					{t("Login.continueWithGoogle")}
 				</Button>
 			</div>
