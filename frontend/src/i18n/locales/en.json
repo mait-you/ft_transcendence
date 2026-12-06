@@ -482,7 +482,7 @@
 		"title": "Categories"
 	},
 	"HomeEventTabs": {
-		"allUpcoming": "All Upcoming",
+		"allUpcoming": "All",
 		"label": "Filter events by date",
 		"thisMonth": "This Month",
 		"thisWeek": "This Week",
