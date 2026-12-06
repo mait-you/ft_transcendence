@@ -356,7 +356,7 @@ async function main() {
 			event_desc:
 				"A practical summit on modern frontend architecture, tooling, and accessible interfaces.",
 			cover_path:
-				"https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1080&q=85",
+				"https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-01-05T09:00:00Z"),
 			end_date: new Date("2027-01-05T17:00:00Z"),
 			event_location: "Rabat - Cultural Center",
@@ -491,7 +491,7 @@ async function main() {
 			event_desc:
 				"A technical lab exploring multiplayer networking, latency, and game server design.",
 			cover_path:
-				"https://images.unsplash.com/photo-1534972195531-d756b9cfa9f2?auto=format&fit=crop&w=1080&q=85",
+				"https://images.unsplash.com/photo-1762983701995-9e75c4d5a812?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-02-25T09:00:00Z"),
 			end_date: new Date("2027-02-25T17:00:00Z"),
 			event_location: "Marrakech - Medina Hall",
@@ -573,7 +573,7 @@ async function main() {
 			event_desc:
 				"Practice branches, pull requests, and resolving merge conflicts with a partner.",
 			cover_path:
-				"https://images.unsplash.com/photo-1561201703-548f6bd3ee6c?auto=format&fit=crop&w=1080&q=85",
+				"https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2026-12-19T11:00:00Z"),
 			end_date: new Date("2026-12-19T14:00:00Z"),
 			event_location: "1337 Khouribga - Cluster 1",
@@ -589,7 +589,7 @@ async function main() {
 			title: "Chess Blitz Open",
 			event_desc: "Play a series of five-minute chess games. Beginners are welcome.",
 			cover_path:
-				"https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=1080&q=85",
+				"https://images.unsplash.com/photo-1523875194681-bedd468c58bf?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2026-12-22T16:00:00Z"),
 			end_date: new Date("2026-12-22T19:00:00Z"),
 			event_location: "Beni Mellal - Community Center",
@@ -819,7 +819,7 @@ async function main() {
 			title: "Game Audio Workshop",
 			event_desc: "Create sound effects for a small game and test them in a playable demo.",
 			cover_path:
-				"https://images.unsplash.com/photo-1637070155805-e6fbee6ec2cf?auto=format&fit=crop&w=1080&q=85",
+				"https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1080&q=85",
 			start_date: new Date("2027-01-23T11:00:00Z"),
 			end_date: new Date("2027-01-23T14:00:00Z"),
 			event_location: "Marrakech - Creative Studio",
