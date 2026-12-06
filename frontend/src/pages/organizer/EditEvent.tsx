@@ -17,7 +17,7 @@ export const EditEvent = () => {
 
 	const backToEvents = (
 		<Button variant="outline" size="md" onClick={() => navigate(ROUTES.DASHBOARD_MY_EVENTS)}>
-			<LuArrowLeft className="size-4 rtl:rotate-180" aria-hidden="true" />
+			<LuArrowLeft className="size-4 rtl:rotate-180" />
 			{t("EditEvent.backToEvents")}
 		</Button>
 	);
@@ -34,7 +34,7 @@ export const EditEvent = () => {
 					title={t("EditEvent.title")}
 					action={backToEvents}
 				/>
-				<div role="alert">
+				<div>
 					<Alert variant="danger" title={t("EditEvent.loadError")}>
 						{error ?? t("EditEvent.loadError")}
 					</Alert>
@@ -52,7 +52,7 @@ export const EditEvent = () => {
 					subtitle={event.title}
 					action={backToEvents}
 				/>
-				<div role="alert">
+				<div>
 					<Alert variant="danger" title={t("EditEvent.ineligibleTitle")}>
 						{t("EditEvent.ineligibleBody")}
 					</Alert>
@@ -71,7 +71,7 @@ export const EditEvent = () => {
 			/>
 
 			{event.rejection_reason && (
-				<div role="alert">
+				<div>
 					<Alert variant="danger" title={t("EditEvent.rejectionTitle")} className="mb-6">
 						{event.rejection_reason}
 					</Alert>

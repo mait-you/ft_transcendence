@@ -68,10 +68,9 @@ const Footer = () => {
 								href={social.href}
 								target="_blank"
 								rel="noopener noreferrer"
-								aria-label={social.label}
 								className="p-2 text-icon-secondary transition-colors hover:text-icon-primary"
 							>
-								<social.icon className="size-4" aria-hidden />
+								<social.icon className="size-4" />
 							</Link>
 						))}
 					</div>

@@ -57,11 +57,10 @@ export const EventActionButtons = ({
 						variant="danger-soft"
 						size="sm"
 						isIconOnly
-						aria-label={`${t("EventActionButtons.actionDeleteEvent")}: ${event.title}`}
 						isDisabled={isDeleting}
 						onClick={() => onDelete(event)}
 					>
-						<LuTrash2 className="size-4" aria-hidden="true" />
+						<LuTrash2 className="size-4" />
 					</Button>
 				</div>
 			);
@@ -96,11 +95,10 @@ export const EventActionButtons = ({
 						variant="danger-soft"
 						size="sm"
 						isIconOnly
-						aria-label={`${t("EventActionButtons.actionDeleteEvent")}: ${event.title}`}
 						isDisabled={isDeleting}
 						onClick={() => onDelete(event)}
 					>
-						<LuTrash2 className="size-4" aria-hidden="true" />
+						<LuTrash2 className="size-4" />
 					</Button>
 				</div>
 			);
@@ -155,11 +153,10 @@ export const EventActionButtons = ({
 						variant="danger-soft"
 						size="sm"
 						isIconOnly
-						aria-label={`${t("EventActionButtons.actionDeleteEvent")}: ${event.title}`}
 						isDisabled={isDeleting}
 						onClick={() => onDelete(event)}
 					>
-						<LuTrash2 className="size-4" aria-hidden="true" />
+						<LuTrash2 className="size-4" />
 					</Button>
 				</div>
 			);

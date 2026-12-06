@@ -50,7 +50,7 @@ const Navbar = () => {
 
 					<div className="inline-flex items-center gap-2">
 						<Modal>
-							<Button variant="ghost-soft" isIconOnly aria-label={t("Navbar.search")}>
+							<Button variant="ghost-soft" isIconOnly>
 								<LuSearch size={18} />
 							</Button>
 
@@ -61,11 +61,7 @@ const Navbar = () => {
 							!isLoading && (
 								<>
 									<Popover>
-										<Button
-											variant="ghost-soft"
-											isIconOnly
-											aria-label={t("Navbar.preferences")}
-										>
+										<Button variant="ghost-soft" isIconOnly>
 											<LuSlidersHorizontal size={18} />
 										</Button>
 
@@ -73,10 +69,7 @@ const Navbar = () => {
 											placement="bottom end"
 											className="rounded-lg bg-surface-sunken"
 										>
-											<Popover.Dialog
-												aria-label={t("Navbar.preferences")}
-												className="grid w-48 gap-3 p-3"
-											>
+											<Popover.Dialog className="grid w-48 gap-3 p-3">
 												<PreferenceControls />
 											</Popover.Dialog>
 										</Popover.Content>
@@ -87,11 +80,7 @@ const Navbar = () => {
 										size="sm"
 										onClick={() => navigate(ROUTES.LOGIN)}
 									>
-										<LuLogIn
-											size={16}
-											className="rtl:-scale-x-100"
-											aria-hidden
-										/>
+										<LuLogIn size={16} className="rtl:-scale-x-100" />
 										{t("Navbar.login")}
 									</Button>
 
@@ -100,7 +89,7 @@ const Navbar = () => {
 										size="sm"
 										onClick={() => navigate(ROUTES.SIGNUP)}
 									>
-										<LuUserPlus size={16} aria-hidden />
+										<LuUserPlus size={16} />
 										{t("Navbar.signup")}
 									</Button>
 								</>

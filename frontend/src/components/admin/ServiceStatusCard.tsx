@@ -79,7 +79,6 @@ export const ServiceStatusCard = ({
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<div className="flex items-center gap-2.5">
 					<span
-						aria-hidden="true"
 						className={`size-3 shrink-0 rounded-full ${isUp ? "bg-success" : "bg-danger"}`}
 					/>
 					<h3 className="font-semibold text-default">{name}</h3>
@@ -126,11 +125,7 @@ export const ServiceStatusCard = ({
 					{coverageNote && <p className="text-secondary">{coverageNote}</p>}
 				</div>
 
-				<div
-					role="group"
-					aria-label={t("SystemStatus.card.dailyHistoryAriaLabel", { service: name })}
-					className="mt-2.5 flex gap-1"
-				>
+				<div className="mt-2.5 flex gap-1">
 					{safeDailyHistory.map((day) => {
 						const { color, statusKey } = getBarInfo(day.uptime);
 						const statusText = t(statusKey);
@@ -145,8 +140,7 @@ export const ServiceStatusCard = ({
 						return (
 							<Tooltip key={day.date} delay={0}>
 								<Tooltip.Trigger
-									aria-label={[fullDate, summary, ...extraNotes].join(" — ")}
-									className={`h-7 flex-1 cursor-pointer rounded-xs transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary ${color}`}
+									className={`h-7 flex-1 cursor-pointer rounded-xs transition-opacity hover:opacity-80 ${color}`}
 								/>
 								<Tooltip.Content
 									offset={6}
@@ -183,7 +177,7 @@ export const ServiceStatusCard = ({
 				<div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-secondary">
 					{LEGEND.map(({ color, key }) => (
 						<span key={key} className="inline-flex items-center gap-1.5">
-							<span aria-hidden="true" className={`size-2 rounded-xs ${color}`} />
+							<span className={`size-2 rounded-xs ${color}`} />
 							{t(key)}
 						</span>
 					))}

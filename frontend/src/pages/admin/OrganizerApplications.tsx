@@ -142,7 +142,7 @@ export const OrganizerApplications = () => {
 				<div className="hidden md:block">
 					<Table>
 						<Table.ScrollContainer>
-							<Table.Content aria-label={t("AdminApplications.tableAria")}>
+							<Table.Content>
 								<Table.Header className="bg-surface-raised">
 									<Table.Column isRowHeader>
 										{t("AdminApplications.tableApplicant")}
@@ -224,15 +224,9 @@ export const OrganizerApplications = () => {
 														isDisabled={openingPdfId !== null}
 														onClick={() => handleOpenPdf(application)}
 													>
-														<LuFileText
-															className="size-3.5"
-															aria-hidden="true"
-														/>
+														<LuFileText className="size-3.5" />
 														{t("AdminApplications.openPdf")}
-														<LuExternalLink
-															className="size-3"
-															aria-hidden="true"
-														/>
+														<LuExternalLink className="size-3" />
 													</Button>
 												</Table.Cell>
 
@@ -335,7 +329,7 @@ export const OrganizerApplications = () => {
 										isDisabled={openingPdfId !== null}
 										onClick={() => handleOpenPdf(application)}
 									>
-										<LuFileText className="size-3.5" aria-hidden="true" />
+										<LuFileText className="size-3.5" />
 										{t("AdminApplications.openPdf")}
 									</Button>
 								</div>
