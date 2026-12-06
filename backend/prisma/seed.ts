@@ -166,14 +166,6 @@ async function main() {
 			categorie_name: "Sports & Fitness",
 			categorie_desc: "Sports competitions, fitness, and active community events.",
 		},
-		{
-			categorie_name: "Art & Culture",
-			categorie_desc: "Arts, culture, exhibitions, and creative gatherings.",
-		},
-		{
-			categorie_name: "Business & Startups",
-			categorie_desc: "Entrepreneurship, startups, and business networking.",
-		},
 	];
 	for (const category of categories) {
 		await prisma.categories.upsert({
@@ -273,7 +265,7 @@ async function main() {
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer2.id,
-			category_id: categoryId("Business & Startups"),
+			category_id: categoryId("Tech & Coding"),
 		},
 		{
 			title: "Midnight Retro Gaming Jam",
@@ -306,7 +298,7 @@ async function main() {
 			event_status: "suspended" as const,
 			rejection_reason: null,
 			organizer_id: organizer.id,
-			category_id: categoryId("Business & Startups"),
+			category_id: categoryId("Tech & Coding"),
 		},
 		{
 			title: "Web3 & Solidity Devcon 2026",
@@ -374,7 +366,7 @@ async function main() {
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer.id,
-			category_id: categoryId("Business & Startups"),
+			category_id: categoryId("Tech & Coding"),
 		},
 		{
 			title: "Indie Game Showcase 2026",
@@ -475,7 +467,7 @@ async function main() {
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer.id,
-			category_id: categoryId("Art & Culture"),
+			category_id: categoryId("Tech & Coding"),
 		},
 		{
 			title: "Autumn Game Dev Playtest Night",
@@ -492,7 +484,7 @@ async function main() {
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer2.id,
-			category_id: categoryId("Art & Culture"),
+			category_id: categoryId("Gaming & Esports"),
 		},
 		{
 			title: "Next-Gen Networked Games Lab",
