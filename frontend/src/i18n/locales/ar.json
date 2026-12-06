@@ -502,7 +502,9 @@
 		"today": "اليوم"
 	},
 	"HomeHero": {
-		"title": "اكتشف تجربتك القادمة <emphasis>التي لا تُنسى.</emphasis>"
+		"titleStart": "اكتشف تجربتك القادمة",
+		"titleEmphasis": "التي لا تُنسى.",
+		"titleEnd": ""
 	},
 	"HomeOrganizerBanner": {
 		"description": "أنشئ صفحات فعالياتك، وبِع التذاكر، ونمِّ مجتمعك بأدوات تجعل كل خطوة بسيطة.",

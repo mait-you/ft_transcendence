@@ -495,7 +495,9 @@
 		"today": "Today"
 	},
 	"HomeHero": {
-		"title": "Find your next <emphasis>unforgettable</emphasis> experience."
+		"titleStart": "Find your next",
+		"titleEmphasis": "unforgettable",
+		"titleEnd": "experience."
 	},
 	"HomeOrganizerBanner": {
 		"description": "Create event pages, sell tickets, and grow your community with tools that keep every step simple.",
