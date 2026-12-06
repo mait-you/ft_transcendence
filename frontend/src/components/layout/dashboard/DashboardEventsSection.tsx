@@ -28,7 +28,7 @@ export const DashboardEventsSection = ({
 }: DashboardEventsSectionProps) => {
 	return (
 		<Card className="rounded-lg border-thin border-solid border-default bg-surface-raised p-4 shadow-raised sm:p-6">
-			<Card.Header className="flex flex-wrap items-start justify-between gap-3 p-0">
+			<Card.Header className="flex flex-row items-center justify-between gap-3 p-0">
 				<div>
 					<Card.Title className="font-display text-xl font-semibold text-default">
 						{title}

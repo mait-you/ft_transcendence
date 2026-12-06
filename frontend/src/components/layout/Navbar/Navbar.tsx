@@ -81,7 +81,9 @@ const Navbar = () => {
 										onClick={() => navigate(ROUTES.LOGIN)}
 									>
 										<LuLogIn className="size-4 rtl:-scale-x-100" />
-										{t("Navbar.login")}
+										<span className="hidden md:inline">
+											{t("Navbar.login")}
+										</span>
 									</Button>
 
 									<Button
@@ -90,7 +92,9 @@ const Navbar = () => {
 										onClick={() => navigate(ROUTES.SIGNUP)}
 									>
 										<LuUserPlus className="size-4" />
-										{t("Navbar.signup")}
+										<span className="hidden md:inline">
+											{t("Navbar.signup")}
+										</span>
 									</Button>
 								</>
 							)

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Popover, Separator } from "@heroui/react";
 import { useTranslation } from "react-i18next";
-import { LuLogOut, LuPlus } from "react-icons/lu";
+import { LuLogOut } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
 
 import { PreferenceControls } from "@/components/settings";
@@ -19,8 +19,6 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 	const [isOpen, setIsOpen] = useState(false);
 	const navigate = useNavigate();
 	const { logout } = useAuth();
-
-	const canCreateEvent = user.user_role === "ADMIN" || user.user_role === "ORGANIZER";
 
 	const avatar = (
 		<Avatar
@@ -74,13 +72,6 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 					</Button>
 
 					<Separator variant="secondary" />
-
-					{canCreateEvent && (
-						<Button variant="ghost-soft" className="w-full justify-between" isDisabled>
-							{t("ProfileMenu.createEvent")}
-							<LuPlus className="size-4" />
-						</Button>
-					)}
 
 					<PreferenceControls />
 

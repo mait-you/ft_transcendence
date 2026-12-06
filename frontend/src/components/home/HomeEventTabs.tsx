@@ -125,7 +125,7 @@ export const HomeEventTabs = ({
 					<Tabs
 						label={t("HomeEventTabs.label")}
 						variant="default"
-						size="lg"
+						size="md"
 						fitContent
 						items={tabs}
 						selectedKey={activeTab}
@@ -161,6 +161,7 @@ export const HomeEventTabs = ({
 						page={page}
 						totalPages={pagination.totalPages}
 						onPageChange={setPage}
+						className="max-w-full max-sm:[&_[data-slot=pagination-content]]:flex-wrap max-sm:[&_[data-slot=pagination-content]]:justify-center"
 					/>
 				)}
 			</div>
