@@ -1,6 +1,6 @@
 import { Card } from "@heroui/react";
 import { useTranslation } from "react-i18next";
-import { LuSparkles, LuTicket, LuUsers } from "react-icons/lu";
+import { LuBell, LuSparkles, LuTicket } from "react-icons/lu";
 
 export const HomeBenefits = () => {
 	const { t } = useTranslation();
@@ -23,7 +23,7 @@ export const HomeBenefits = () => {
 			description: t("HomeBenefits.bookingDescription"),
 		},
 		{
-			icon: LuUsers,
+			icon: LuBell,
 			iconClass: "bg-warning-secondary text-warning ring-1 ring-warning/25",
 			cardClass:
 				"from-warning/10 via-surface-raised to-surface-raised hover:border-warning/40",
