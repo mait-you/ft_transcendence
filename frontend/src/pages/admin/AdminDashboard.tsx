@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Card } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -26,6 +26,7 @@ export const AdminDashboard = () => {
 	const { t, i18n } = useTranslation();
 	const { user } = useAuth();
 	const [range, setRange] = useState<DashboardRange>("7d");
+	const wasError = useRef(false);
 	const { data, error, isFetching, isError, refetch } = useQuery({
 		queryKey: ["admin-dashboard", user?.id, range],
 		queryFn: ({ signal }) => fetchAdminDashboard(range, signal),
@@ -34,6 +35,13 @@ export const AdminDashboard = () => {
 	});
 	const dashboard = isError ? undefined : data;
 	const number = new Intl.NumberFormat(i18n.language);
+
+	useEffect(() => {
+		if (wasError.current && !isError && !isFetching) {
+			document.getElementById("overview-heading")?.focus();
+		}
+		wasError.current = isError;
+	}, [isError, isFetching]);
 	const dailyActivity = dashboard?.platformActivity?.daily ?? [];
 	const recentEvents = dashboard?.recentEvents ?? [];
 	const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: "medium" });
@@ -116,7 +124,7 @@ export const AdminDashboard = () => {
 				aria-busy={isFetching}
 				className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
 			>
-				<h2 id="overview-heading" className="sr-only">
+				<h2 id="overview-heading" tabIndex={-1} className="sr-only">
 					{t("AdminDashboard.overview")}
 				</h2>
 				{cards.map(({ label, value, icon, color }) => (

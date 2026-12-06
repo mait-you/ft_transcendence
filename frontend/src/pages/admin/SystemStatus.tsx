@@ -136,17 +136,17 @@ export const SystemStatus = () => {
 							isPending={loading}
 							onPress={() => setRefreshCount((counter: number) => counter + 1)}
 						>
-							{loading ? t("SystemStatus.refreshing") : t("SystemStatus.refresh")}
+							{t("SystemStatus.refresh")}
 						</Button>
 					</div>
 				</header>
 
-				<section aria-labelledby="services-heading" aria-busy={loading}>
+				<section aria-labelledby="services-heading">
 					<h2 id="services-heading" className="sr-only">
 						{t("SystemStatus.monitoredServices")}
 					</h2>
 					<p role="status" className={loading && !report ? "text-secondary" : "sr-only"}>
-						{loading ? t("SystemStatus.loadingServices") : report ? statusLabel : ""}
+						{loading ? t("SystemStatus.loadingServices") : ""}
 					</p>
 
 					{error && (
