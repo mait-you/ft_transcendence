@@ -222,18 +222,69 @@ export const ProfileHeader = ({
 				</Button>
 
 				{savedUrl && (
-					<Button
-						variant="danger-soft"
-						size={size}
-						isIconOnly
-						radius="full"
-						type="button"
-						isDisabled={isSaving}
-						className={buttonClassName}
-						onClick={() => setImageToRemove(field)}
+					<AlertDialog
+						isOpen={imageToRemove === field}
+						onOpenChange={(isOpen) => {
+							if (!isSaving) {
+								setImageToRemove(isOpen ? field : null);
+							}
+						}}
 					>
-						<LuTrash2 className="size-4" />
-					</Button>
+						<Button
+							variant="danger-soft"
+							size={size}
+							isIconOnly
+							radius="full"
+							type="button"
+							isDisabled={isSaving}
+							className={buttonClassName}
+						>
+							<LuTrash2 className="size-4" />
+						</Button>
+						<AlertDialog.Backdrop isKeyboardDismissDisabled={isSaving}>
+							<AlertDialog.Container size="sm" placement="center">
+								<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
+									<AlertDialog.Header>
+										<AlertDialog.Icon status="danger" />
+										<AlertDialog.Heading className="font-display text-lg font-bold text-default">
+											{t(
+												isAvatar
+													? "ProfileHeader.removeAvatarTitle"
+													: "ProfileHeader.removeBannerTitle",
+											)}
+										</AlertDialog.Heading>
+									</AlertDialog.Header>
+									<AlertDialog.Body>
+										<p className="text-sm text-secondary">
+											{t(
+												isAvatar
+													? "ProfileHeader.removeAvatarDescription"
+													: "ProfileHeader.removeBannerDescription",
+											)}
+										</p>
+									</AlertDialog.Body>
+									<AlertDialog.Footer className="flex justify-end gap-3">
+										<Button
+											variant="secondary"
+											size="sm"
+											isDisabled={isSaving}
+											onPress={() => setImageToRemove(null)}
+										>
+											{t("ProfileHeader.cancelRemoval")}
+										</Button>
+										<Button
+											variant="danger"
+											size="sm"
+											isPending={isSaving}
+											onPress={() => void handleRemove()}
+										>
+											{t("ProfileHeader.confirmRemoval")}
+										</Button>
+									</AlertDialog.Footer>
+								</AlertDialog.Dialog>
+							</AlertDialog.Container>
+						</AlertDialog.Backdrop>
+					</AlertDialog>
 				)}
 			</div>
 		);
@@ -314,59 +365,6 @@ export const ProfileHeader = ({
 					</div>
 				</div>
 			</Form>
-
-			<AlertDialog
-				isOpen={imageToRemove !== null}
-				onOpenChange={(isOpen) => {
-					if (!isOpen && !isSaving) {
-						setImageToRemove(null);
-					}
-				}}
-			>
-				<AlertDialog.Backdrop isKeyboardDismissDisabled={isSaving}>
-					<AlertDialog.Container size="sm" placement="center">
-						<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
-							<AlertDialog.Header>
-								<AlertDialog.Icon status="danger" />
-								<AlertDialog.Heading className="font-display text-lg font-bold text-default">
-									{t(
-										imageToRemove === "avatar"
-											? "ProfileHeader.removeAvatarTitle"
-											: "ProfileHeader.removeBannerTitle",
-									)}
-								</AlertDialog.Heading>
-							</AlertDialog.Header>
-							<AlertDialog.Body>
-								<p className="text-sm text-secondary">
-									{t(
-										imageToRemove === "avatar"
-											? "ProfileHeader.removeAvatarDescription"
-											: "ProfileHeader.removeBannerDescription",
-									)}
-								</p>
-							</AlertDialog.Body>
-							<AlertDialog.Footer className="flex justify-end gap-3">
-								<Button
-									variant="secondary"
-									size="sm"
-									isDisabled={isSaving}
-									onPress={() => setImageToRemove(null)}
-								>
-									{t("ProfileHeader.cancelRemoval")}
-								</Button>
-								<Button
-									variant="danger"
-									size="sm"
-									isPending={isSaving}
-									onPress={() => void handleRemove()}
-								>
-									{t("ProfileHeader.confirmRemoval")}
-								</Button>
-							</AlertDialog.Footer>
-						</AlertDialog.Dialog>
-					</AlertDialog.Container>
-				</AlertDialog.Backdrop>
-			</AlertDialog>
 
 			<ProgressBar
 				value={uploadProgress}

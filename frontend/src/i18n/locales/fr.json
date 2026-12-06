@@ -495,9 +495,7 @@
 		"today": "Aujourd'hui"
 	},
 	"HomeHero": {
-		"titleEmphasis": "inoubliable.",
-		"titleEnd": "",
-		"titleStart": "Trouvez votre prochaine expérience"
+		"title": "Trouvez votre prochaine expérience <emphasis>inoubliable.</emphasis>"
 	},
 	"HomeOrganizerBanner": {
 		"description": "Créez des pages d’événement, vendez des billets et développez votre communauté avec des outils qui simplifient chaque étape.",
@@ -659,7 +657,6 @@
 		"uploading": "Envoi de l'image..."
 	},
 	"ProfileMenu": {
-		"createEvent": "Créer un événement",
 		"logout": "Se déconnecter"
 	},
 	"ProtectedRoute": {
@@ -1114,7 +1111,6 @@
 		"coverAlt": "Image de couverture",
 		"emptyDescription": "Aucun événement en brouillon, approuvé ou refusé n'attend votre action.",
 		"emptyTitle": "Tout est à jour !",
-		"errorLoadFailed": "Échec du chargement de la liste des événements.",
 		"reason": "Motif :",
 		"statusApproved": "Approuvé",
 		"statusDraft": "Brouillon",
@@ -1127,7 +1123,6 @@
 		"actionView": "Voir",
 		"coverAlt": "Image de couverture",
 		"emptyDescription": "Aucun événement publié pour le moment.",
-		"errorLoadFailed": "Échec du chargement des événements publiés.",
 		"subtitle": "Vos événements en ligne et la disponibilité des billets.",
 		"title": "Événements publiés",
 		"unlimited": "Illimité",

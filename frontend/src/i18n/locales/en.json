@@ -495,9 +495,7 @@
 		"today": "Today"
 	},
 	"HomeHero": {
-		"titleEmphasis": "unforgettable",
-		"titleEnd": "experience.",
-		"titleStart": "Find your next"
+		"title": "Find your next <emphasis>unforgettable</emphasis> experience."
 	},
 	"HomeOrganizerBanner": {
 		"description": "Create event pages, sell tickets, and grow your community with tools that keep every step simple.",
@@ -659,7 +657,6 @@
 		"uploading": "Uploading image..."
 	},
 	"ProfileMenu": {
-		"createEvent": "Create event",
 		"logout": "Log out"
 	},
 	"ProtectedRoute": {
@@ -1114,7 +1111,6 @@
 		"coverAlt": "Cover image",
 		"emptyDescription": "You have no draft, approved, or rejected events waiting for your action.",
 		"emptyTitle": "All caught up!",
-		"errorLoadFailed": "Failed to load events list.",
 		"reason": "Reason:",
 		"statusApproved": "Approved",
 		"statusDraft": "Draft",
@@ -1127,7 +1123,6 @@
 		"actionView": "View",
 		"coverAlt": "Cover image",
 		"emptyDescription": "No published events yet.",
-		"errorLoadFailed": "Failed to load published events.",
 		"subtitle": "Your live events and remaining ticket availability.",
 		"title": "Published Events",
 		"unlimited": "Unlimited",

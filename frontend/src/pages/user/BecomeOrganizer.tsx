@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { AlertDialog, toast } from "@heroui/react";
+import { toast } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 
-import { Alert, Button, ResultsState } from "@/components/ui";
+import { Alert, ResultsState } from "@/components/ui";
 import { OrganizerApplicationForm } from "@/components/organizer/OrganizerApplicationForm";
 import { OrganizerApplicationStatus } from "@/components/organizer/OrganizerApplicationStatus";
 import { OrganizerIntro } from "@/components/organizer/OrganizerIntro";
@@ -20,14 +20,11 @@ export const BecomeOrganizer = () => {
 		setApplication,
 	} = useOrganizerApplication();
 	const [withdrawError, setWithdrawError] = useState<string | null>(null);
-	const [showWithdrawConfirmation, setShowWithdrawConfirmation] = useState(false);
-	const [isWithdrawing, setIsWithdrawing] = useState(false);
 
 	const handleWithdraw = async () => {
-		if (application?.status !== "pending" || isWithdrawing) {
+		if (application?.status !== "pending") {
 			return;
 		}
-		setIsWithdrawing(true);
 		setWithdrawError(null);
 		try {
 			await withdrawOrganizerApplication(application.id);
@@ -35,9 +32,6 @@ export const BecomeOrganizer = () => {
 			toast.success(t("BecomeOrganizer.withdrawSuccess"));
 		} catch (err) {
 			setWithdrawError(getApiErrorMessage(err, t("BecomeOrganizer.withdrawError")));
-		} finally {
-			setIsWithdrawing(false);
-			setShowWithdrawConfirmation(false);
 		}
 	};
 
@@ -67,8 +61,7 @@ export const BecomeOrganizer = () => {
 						{application && (
 							<OrganizerApplicationStatus
 								application={application}
-								isWithdrawing={isWithdrawing}
-								onWithdraw={() => setShowWithdrawConfirmation(true)}
+								onWithdraw={handleWithdraw}
 							/>
 						)}
 
@@ -80,51 +73,6 @@ export const BecomeOrganizer = () => {
 					</ResultsState>
 				</div>
 			</div>
-
-			<AlertDialog
-				isOpen={showWithdrawConfirmation}
-				onOpenChange={(isOpen) => {
-					if (!isWithdrawing) {
-						setShowWithdrawConfirmation(isOpen);
-					}
-				}}
-			>
-				<AlertDialog.Backdrop>
-					<AlertDialog.Container size="sm" placement="center">
-						<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
-							<AlertDialog.Header>
-								<AlertDialog.Icon status="danger" />
-								<AlertDialog.Heading className="font-display text-lg font-bold text-default">
-									{t("BecomeOrganizer.withdrawConfirmTitle")}
-								</AlertDialog.Heading>
-							</AlertDialog.Header>
-							<AlertDialog.Body>
-								<p className="text-sm text-secondary">
-									{t("BecomeOrganizer.withdrawConfirmDescription")}
-								</p>
-							</AlertDialog.Body>
-							<AlertDialog.Footer className="flex flex-wrap justify-end gap-3">
-								<Button
-									variant="secondary"
-									size="sm"
-									isDisabled={isWithdrawing}
-									onPress={() => setShowWithdrawConfirmation(false)}
-								>
-									{t("BecomeOrganizer.withdrawCancel")}
-								</Button>
-								<Button
-									variant="danger"
-									size="sm"
-									isPending={isWithdrawing}
-									onPress={() => void handleWithdraw()}
-								>
-									{t("BecomeOrganizer.withdraw")}
-								</Button>
-							</AlertDialog.Footer>
-						</AlertDialog.Dialog>
-					</AlertDialog.Container>
-				</AlertDialog.Backdrop>
-			</AlertDialog>
 		</section>
 	);
 };

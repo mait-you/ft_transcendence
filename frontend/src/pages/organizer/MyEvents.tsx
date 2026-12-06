@@ -126,7 +126,7 @@ export const MyEvents = () => {
 					setCurrentPage(1);
 				}}
 				variant="secondary"
-				className="mb-8 min-w-0 max-w-full="
+				className="mb-8 min-w-0 max-w-full"
 			>
 				<Tabs.ListContainer>
 					<Tabs.List>

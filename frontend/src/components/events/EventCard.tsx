@@ -81,10 +81,7 @@ const EventCardContainer = ({
 					<div className="absolute inset-0 -z-10 bg-linear-to-t from-surface-raised via-surface-raised/92 via-35% to-surface-raised/10 to-50%" />
 				</>
 			) : (
-				<EventCoverFallback
-					category={category}
-					className="min-h-20 flex-1 rounded-lg py-3"
-				/>
+				<EventCoverFallback category={category} className="absolute inset-0 -z-20" />
 			)}
 
 			{children}

@@ -502,9 +502,7 @@
 		"today": "اليوم"
 	},
 	"HomeHero": {
-		"titleEmphasis": "التي لا تُنسى.",
-		"titleEnd": "",
-		"titleStart": "اكتشف تجربتك القادمة"
+		"title": "اكتشف تجربتك القادمة <emphasis>التي لا تُنسى.</emphasis>"
 	},
 	"HomeOrganizerBanner": {
 		"description": "أنشئ صفحات فعالياتك، وبِع التذاكر، ونمِّ مجتمعك بأدوات تجعل كل خطوة بسيطة.",
@@ -666,7 +664,6 @@
 		"uploading": "جاري رفع الصورة..."
 	},
 	"ProfileMenu": {
-		"createEvent": "إنشاء فعالية",
 		"logout": "تسجيل الخروج"
 	},
 	"ProtectedRoute": {
@@ -1121,7 +1118,6 @@
 		"coverAlt": "صورة الغلاف",
 		"emptyDescription": "لا توجد فعاليات مسودة أو مقبولة أو مرفوضة بانتظار إجرائك.",
 		"emptyTitle": "كل شيء محدّث!",
-		"errorLoadFailed": "فشل تحميل قائمة الفعاليات.",
 		"reason": "السبب:",
 		"statusApproved": "مقبولة",
 		"statusDraft": "مسودة",
@@ -1134,7 +1130,6 @@
 		"actionView": "عرض",
 		"coverAlt": "صورة الغلاف",
 		"emptyDescription": "لا توجد فعاليات منشورة حتى الآن.",
-		"errorLoadFailed": "فشل تحميل الفعاليات المنشورة.",
 		"subtitle": "فعالياتك المباشرة وتوفر التذاكر المتبقية.",
 		"title": "الفعاليات المنشورة",
 		"unlimited": "غير محدود",
