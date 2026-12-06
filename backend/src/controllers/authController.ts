@@ -36,11 +36,10 @@ async function registerUser(req: Request, res: Response) {
 		res.status(201).json({ status: "success", data: newUser });
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
-			const isUsername = String(err.meta?.target ?? "").includes("username");
 			return res.status(409).json({
 				status: "error",
-				code: isUsername ? "USERNAME_TAKEN" : "EMAIL_TAKEN",
-				message: isUsername ? "Username is already taken" : "Email is already registered",
+				code: "EMAIL_TAKEN",
+				message: "Email is already registered",
 			});
 		}
 

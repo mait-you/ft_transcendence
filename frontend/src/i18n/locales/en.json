@@ -78,7 +78,6 @@
 		"INVALID_REFRESH_TOKEN": "Your session is invalid or expired. Please sign in again.",
 		"REFRESH_TOKEN_MISSING": "No active session found. Please sign in again.",
 		"SELF_ACTION_FORBIDDEN": "You cannot perform this action on your own account.",
-		"USERNAME_TAKEN": "This username is already taken.",
 		"INVALID_IMAGE": "The image file is invalid or corrupted.",
 		"INVALID_MULTIPART": "The upload could not be read. Please select the file and try again.",
 		"INVALID_NOTIFICATION_ID": "Invalid notification ID.",

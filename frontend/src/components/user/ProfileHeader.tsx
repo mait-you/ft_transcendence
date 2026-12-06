@@ -318,7 +318,7 @@ export const ProfileHeader = ({
 					<Badge.Anchor>
 						<Avatar
 							variant="tertiary"
-							name={user.username || user.id}
+							name={user.display_name || user.id}
 							alt={user.display_name}
 							src={avatarSrc ?? undefined}
 							className="size-20"
@@ -343,7 +343,6 @@ export const ProfileHeader = ({
 							</h1>
 
 							<div className="flex items-center justify-center sm:justify-start gap-x-2">
-								{user.username && <Description>@{user.username}</Description>}
 								<Chip variant="soft" size="sm">
 									{user.user_role}
 								</Chip>
