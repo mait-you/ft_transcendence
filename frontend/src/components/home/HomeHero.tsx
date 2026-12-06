@@ -1,23 +1,9 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-import homeHeroTitleArDark from "@/assets/home-hero-title-ar-dark.svg";
-import homeHeroTitleAr from "@/assets/home-hero-title-ar.svg";
-import homeHeroTitleEnDark from "@/assets/home-hero-title-en-dark.svg";
-import homeHeroTitleEn from "@/assets/home-hero-title-en.svg";
-import homeHeroTitleFrDark from "@/assets/home-hero-title-fr-dark.svg";
-import homeHeroTitleFr from "@/assets/home-hero-title-fr.svg";
-
 import { EventCard } from "@/components/events/EventCard";
 import { Chip, ResultsState } from "@/components/ui";
-import { useLanguage, useTheme } from "@/hooks";
 import type { Event } from "@/types";
-
-const HERO_TITLE_SVGS = {
-	en: { light: homeHeroTitleEn, dark: homeHeroTitleEnDark },
-	fr: { light: homeHeroTitleFr, dark: homeHeroTitleFrDark },
-	ar: { light: homeHeroTitleAr, dark: homeHeroTitleArDark },
-};
 
 interface RandomEventCardProps {
 	event: Event;
@@ -48,11 +34,7 @@ export interface HomeHeroProps {
 
 export const HomeHero = ({ event, loading, error, onRetry, search }: HomeHeroProps) => {
 	const { t } = useTranslation();
-	const { language } = useLanguage();
-	const { resolvedTheme } = useTheme();
-
-	const titleSrc = HERO_TITLE_SVGS[language][resolvedTheme];
-	const titleAlt = t("HomeHero.title");
+	const titleEnd = t("HomeHero.titleEnd");
 
 	return (
 		<section className="relative isolate rounded-lg border-thin border-default bg-surface-raised/20 shadow-raised backdrop-blur-xs">
@@ -70,8 +52,10 @@ export const HomeHero = ({ event, loading, error, onRetry, search }: HomeHeroPro
 						{t("Navbar.brandName")}
 					</Chip>
 
-					<h1>
-						<img src={titleSrc} alt={titleAlt} className="w-full h-auto" />
+					<h1 className="wrap-anywhere font-display text-[clamp(2rem,5vw,3.75rem)] leading-tight font-bold tracking-tight text-default rtl:tracking-normal">
+						{t("HomeHero.titleStart")}{" "}
+						<span className="text-primary">{t("HomeHero.titleEmphasis")}</span>
+						{titleEnd && ` ${titleEnd}`}
 					</h1>
 
 					<p className="max-w-md text-md text-secondary lg:text-lg">

@@ -468,7 +468,9 @@
 		"today": "Aujourd'hui"
 	},
 	"HomeHero": {
-		"title": "Trouvez votre prochaine expérience inoubliable"
+		"titleEmphasis": "inoubliable.",
+		"titleEnd": "",
+		"titleStart": "Trouvez votre prochaine expérience"
 	},
 	"HomeOrganizerBanner": {
 		"description": "Créez des pages d’événement, vendez des billets et développez votre communauté avec des outils qui simplifient chaque étape.",
