@@ -31,13 +31,17 @@ const DashboardLayout = () => {
 	return (
 		<div id="dashboard-content" className="flex flex-1">
 			<Sidebar links={links} menuLabel={menuLabel} />
-			<div className="flex-1 w-full px-6 py-6 md:px-12 md:py-8">
+			<div
+				id="dashboard-main"
+				tabIndex={-1}
+				className="flex-1 w-full px-6 py-6 md:px-12 md:py-8"
+			>
 				<div className="max-w-page mx-auto">
 					<Drawer state={state}>
 						<Button
 							aria-haspopup="dialog"
 							aria-expanded={state.isOpen}
-							aria-controls="mobile-dashboard-drawer"
+							aria-controls={state.isOpen ? "mobile-dashboard-drawer" : undefined}
 							aria-label={menuLabel}
 							variant="tertiary"
 							size="sm"

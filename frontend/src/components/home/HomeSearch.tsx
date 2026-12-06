@@ -22,7 +22,7 @@ export const HomeSearch = ({ state, onChange, onClear }: HomeSearchProps) => {
 					value={state.q}
 					onChange={(event) => onChange("q", event.target.value)}
 					placeholder={t("Home.searchPlaceholder")}
-					className="h-11 border border-secondary bg-surface-raised"
+					className="h-11 border border-input bg-surface-raised"
 				/>
 			</TextField>
 			<EventFilterBar state={state} onChange={onChange} onClear={onClear} />

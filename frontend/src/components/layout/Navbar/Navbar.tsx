@@ -22,13 +22,16 @@ const Navbar = () => {
 
 	const userRole = user?.user_role ?? "GUEST";
 	const links = navigationLinks(t)[userRole];
+	const path = location.pathname.toLowerCase();
 	const isDashboard =
-		location.pathname.startsWith(ROUTES.ADMIN_DASHBOARD) ||
-		location.pathname.startsWith(ROUTES.DASHBOARD);
+		path.startsWith(ROUTES.ADMIN_DASHBOARD) || path.startsWith(ROUTES.DASHBOARD);
 
 	return (
 		<>
-			<nav className="sticky top-0 z-sticky shadow-raised bg-surface-sunken backdrop-blur">
+			<nav
+				aria-label={t("A11y.primaryNav")}
+				className="sticky top-0 z-sticky shadow-raised bg-surface-sunken backdrop-blur"
+			>
 				<div
 					className={`mx-auto flex items-center justify-between ${isDashboard ? "p-3 md:px-12 md:py-3" : "max-w-page p-3"}`}
 				>
@@ -40,11 +43,11 @@ const Navbar = () => {
 					</Button>
 
 					<Tabs
+						isNavigation
 						fitContent
 						items={links}
 						variant="default"
 						selectedKey={location.pathname}
-						onSelectionChange={(key) => navigate(String(key))}
 						className="hidden md:flex"
 					/>
 
@@ -113,12 +116,15 @@ const Navbar = () => {
 					</div>
 				</div>
 			</nav>
-			<nav className="fixed inset-x-0 bottom-0 z-sticky flex h-14 items-center px-2 md:hidden">
+			<nav
+				aria-label={t("A11y.mobileNav")}
+				className="fixed inset-x-0 bottom-0 z-sticky flex h-14 items-center px-2 md:hidden"
+			>
 				<Tabs
+					isNavigation
 					items={links}
 					variant="secondary"
 					selectedKey={location.pathname}
-					onSelectionChange={(key) => navigate(String(key))}
 					className="w-full"
 				/>
 			</nav>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Badge, Description, Form, Input, toast } from "@heroui/react";
 import { useObjectUrl } from "@reactuses/core";
 import { useTranslation } from "react-i18next";
@@ -58,6 +58,12 @@ export const ProfileHeader = ({
 	const [selectedImage, setSelectedImage] = useState<{ field: ImageField; file: File } | null>(
 		null,
 	);
+	const editRefs = useRef<Partial<Record<ImageField, HTMLButtonElement | null>>>({});
+	const editingRef = useRef(editingField);
+
+	useEffect(() => {
+		editingRef.current = editingField;
+	}, [editingField]);
 	const isEditable = Boolean(setEditingField);
 
 	const activeImage =
@@ -129,6 +135,7 @@ export const ProfileHeader = ({
 		if (!clearError || !setEditingField) {
 			return;
 		}
+		const field = selectedImage?.field ?? editingField;
 		if (selectedImage) {
 			const input = document.getElementById(`${selectedImage.field}-file`);
 			if (input instanceof HTMLInputElement) {
@@ -139,6 +146,9 @@ export const ProfileHeader = ({
 		clearError();
 		setSelectedImage(null);
 		setEditingField(null);
+		if (field === "avatar" || field === "banner") {
+			requestAnimationFrame(() => editRefs.current[field]?.focus());
+		}
 	};
 
 	const handleSave = async () => {
@@ -159,23 +169,34 @@ export const ProfileHeader = ({
 			return;
 		}
 
-		const save = selectedImage.field === "avatar" ? saveAvatar : saveBanner;
+		const field = selectedImage.field;
+		const save = field === "avatar" ? saveAvatar : saveBanner;
 		const saved = await save(selectedImage.file);
 
 		if (saved) {
 			toast.success(i18n.t("ProfileHeader.imageUploadSuccess"));
-			handleCancel();
+			if (editingRef.current === field) {
+				handleCancel();
+			} else {
+				setSelectedImage(null);
+			}
 		}
 	};
 
-	const handleRemove = async (remove: (() => Promise<boolean>) | undefined) => {
+	const handleRemove = async (
+		remove: (() => Promise<boolean>) | undefined,
+		field: ImageField,
+	) => {
 		if (!remove || !setEditingField) {
 			return;
 		}
 		const removed = await remove();
 		if (removed) {
 			toast.success(i18n.t("ProfileHeader.imageRemoveSuccess"));
-			setEditingField(null);
+			if (editingRef.current === field) {
+				setEditingField(null);
+				requestAnimationFrame(() => editRefs.current[field]?.focus());
+			}
 		}
 	};
 
@@ -235,6 +256,9 @@ export const ProfileHeader = ({
 						isAvatar ? t("ProfileHeader.editAvatar") : t("ProfileHeader.editBanner")
 					}
 					className={buttonClassName}
+					ref={(node) => {
+						editRefs.current[field] = node;
+					}}
 					onClick={() => handleEdit(field)}
 				>
 					<LuSquarePen />
@@ -255,6 +279,9 @@ export const ProfileHeader = ({
 						isAvatar ? t("ProfileHeader.chooseAvatar") : t("ProfileHeader.chooseBanner")
 					}
 					className={buttonClassName}
+					ref={(node) => {
+						editRefs.current[field] = node;
+					}}
 					onClick={() => openPicker(field)}
 				>
 					<LuImageUp />
@@ -274,7 +301,7 @@ export const ProfileHeader = ({
 								? t("ProfileHeader.removeAvatar")
 								: t("ProfileHeader.removeBanner")
 						}
-						onClick={() => void handleRemove(remove)}
+						onClick={() => void handleRemove(remove, field)}
 					>
 						<LuTrash2 />
 					</Button>

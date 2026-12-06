@@ -84,7 +84,10 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 		<>
 			<Modal.Backdrop variant="blur">
 				<Modal.Container placement="top" size="md" className="pt-14">
-					<Modal.Dialog className="p-2 rounded-lg">
+					<Modal.Dialog
+						aria-label={t("EventSearchModal.searchPlaceholder")}
+						className="p-2 rounded-lg"
+					>
 						{({ close }) => (
 							<>
 								<Modal.Header
@@ -109,7 +112,7 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 											overlayState?.close();
 											onClose?.();
 										}}
-										aria-label={t("EventSearchModal.closeSearch")}
+										aria-label={t("EventSearchModal.closeSearchWithEsc")}
 									>
 										<Kbd>
 											<Kbd.Content>Esc</Kbd.Content>

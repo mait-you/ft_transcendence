@@ -266,7 +266,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 							setTitle(e.target.value);
 							clearError("title");
 						}}
-						className="h-11 text-sm border border-default"
+						className="h-11 text-sm border border-input"
 					/>
 					<FieldError>{fieldErrors.title}</FieldError>
 				</TextField>
@@ -292,7 +292,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 					<Label className="text-sm font-medium text-default">
 						{t("EventForm.fields.category")}
 					</Label>
-					<Select.Trigger className="h-11 border border-default text-sm">
+					<Select.Trigger className="h-11 border border-input text-sm">
 						<Select.Value />
 						<Select.Indicator />
 					</Select.Trigger>
@@ -331,7 +331,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 						}}
 						rows={4}
 						maxLength={1000}
-						className="border border-default text-sm"
+						className="border border-input text-sm"
 					/>
 					<FieldError>{fieldErrors.eventDesc}</FieldError>
 				</TextField>
@@ -362,7 +362,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 								setStartDate(e.target.value);
 								clearError("startDate");
 							}}
-							className="h-11 text-sm border border-default"
+							className="h-11 text-sm border border-input"
 						/>
 						<FieldError>{fieldErrors.startDate}</FieldError>
 					</TextField>
@@ -380,7 +380,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 								setEndDate(e.target.value);
 								clearError("endDate");
 							}}
-							className="h-11 text-sm border border-default"
+							className="h-11 text-sm border border-input"
 						/>
 						<FieldError>{fieldErrors.endDate}</FieldError>
 					</TextField>
@@ -399,7 +399,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 							setEventLocation(e.target.value);
 							clearError("eventLocation");
 						}}
-						className="h-11 text-sm border border-default"
+						className="h-11 text-sm border border-input"
 					/>
 					<FieldError>{fieldErrors.eventLocation}</FieldError>
 				</TextField>
@@ -429,8 +429,8 @@ export const EventForm = ({ event }: EventFormProps) => {
 						}}
 					>
 						<Switch.Content>
-							<Switch.Control>
-								<Switch.Thumb />
+							<Switch.Control className="border border-input">
+								<Switch.Thumb className="border border-inverse" />
 							</Switch.Control>
 							<Label className="text-sm font-medium text-default cursor-pointer">
 								{t("EventForm.fields.free")}
@@ -456,7 +456,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 								setPrice(Number(e.target.value));
 								clearError("price");
 							}}
-							className="h-11 text-sm border border-default disabled:opacity-50"
+							className="h-11 text-sm border border-input disabled:opacity-50"
 						/>
 						<Description className="text-xs text-secondary">
 							{isFree
@@ -480,7 +480,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 								setEventCapacity(e.target.value);
 								clearError("eventCapacity");
 							}}
-							className="h-11 text-sm border border-default"
+							className="h-11 text-sm border border-input"
 						/>
 						<Description className="text-xs text-secondary">
 							{t("EventForm.fields.capacityHint")}
@@ -523,7 +523,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 						<div className="flex items-center gap-2">
 							<label
 								htmlFor="cover-image-upload"
-								className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-default bg-surface hover:bg-surface-hovered text-default shadow-xs transition-colors ${
+								className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-input bg-surface hover:bg-surface-hovered text-default shadow-xs transition-colors ${
 									submittingAction !== null
 										? "opacity-50 pointer-events-none"
 										: "cursor-pointer"
@@ -552,7 +552,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 				) : (
 					<label
 						htmlFor="cover-image-upload"
-						className={`flex aspect-video w-full max-w-lg flex-col items-center justify-center rounded-xl border-2 border-dashed border-default bg-surface-sunken hover:border-primary/60 hover:bg-surface-hovered peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary text-secondary transition-all p-6 ${
+						className={`flex aspect-video w-full max-w-lg flex-col items-center justify-center rounded-xl border-2 border-dashed border-input bg-surface-sunken hover:border-primary/60 hover:bg-surface-hovered peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary text-secondary transition-all p-6 ${
 							submittingAction !== null
 								? "opacity-70 pointer-events-none cursor-wait"
 								: "cursor-pointer"

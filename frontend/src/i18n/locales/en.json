@@ -402,6 +402,7 @@
 	},
 	"EventSearchModal": {
 		"closeSearch": "Close search",
+		"closeSearchWithEsc": "Close search (Esc)",
 		"eventsEmpty": "No events available.",
 		"eventsError": "Failed to load events.",
 		"noResults": "No events found.",
@@ -1135,5 +1136,15 @@
 		"title": "Published Events",
 		"unlimited": "Unlimited",
 		"viewAll": "View all"
+	},
+	"A11y": {
+		"skipToContent": "Skip to main content",
+		"primaryNav": "Primary navigation",
+		"mobileNav": "Mobile navigation",
+		"save": "Save",
+		"cancel": "Cancel",
+		"editField": "Edit {{field}}",
+		"saving": "Saving…",
+		"saved": "Saved"
 	}
 }
