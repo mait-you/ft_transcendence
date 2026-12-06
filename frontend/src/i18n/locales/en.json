@@ -1,4 +1,22 @@
 {
+	"AdminApplications": {
+		"badge": "Platform management",
+		"title": "Organizer Applications",
+		"subtitle": "Review organizer requests, inspect submitted PDFs, and approve or reject applications.",
+		"tableApplicant": "Applicant",
+		"tableReason": "Reason",
+		"tableDate": "Submitted",
+		"tableStatus": "Status",
+		"tableDocument": "Document",
+		"tableActions": "Actions",
+		"openPdf": "Open PDF",
+		"openPdfError": "Failed to open the application PDF.",
+		"actionApprove": "Approve",
+		"actionReject": "Reject",
+		"emptyMessage": "No organizer applications found.",
+		"errorLoadFailed": "Failed to load organizer applications.",
+		"errorActionFailed": "Failed to update application status."
+	},
 	"AdminDashboard": {
 		"badge": "Admin Dashboard",
 		"description": "Manage users, events, and platform activity from one place.",
@@ -35,6 +53,118 @@
 		"loadError": "Unable to load the dashboard",
 		"loadErrorDescription": "Statistics could not be retrieved. Please try again.",
 		"retry": "Retry"
+	},
+	"AdminEvents": {
+		"badge": "Platform management",
+		"title": "Events Moderation",
+		"subtitle": "Review, approve, reject, and moderate all platform events across organizers.",
+		"tableEvent": "Event",
+		"tableOrganizer": "Organizer",
+		"tableStatus": "Status",
+		"tableDate": "Date & Location",
+		"tablePriceTickets": "Price & Tickets",
+		"tableActions": "Actions",
+		"actionView": "View",
+		"actionApprove": "Approve",
+		"actionReject": "Reject",
+		"actionSuspend": "Suspend",
+		"actionRestore": "Restore",
+		"emptyMessage": "No events found.",
+		"errorLoadFailed": "Failed to load events.",
+		"errorActionFailed": "Failed to update event status.",
+		"reason": "Reason",
+		"noLocation": "Location not specified",
+		"free": "Free",
+		"unlimited": "Unlimited",
+		"organizer": "Organizer",
+		"dateTime": "Date & Time",
+		"location": "Location",
+		"price": "Price",
+		"capacity": "Capacity",
+		"description": "Description",
+		"rejectionReason": "Rejection Reason",
+		"close": "Close",
+		"rejectModalTitle": "Reject Event",
+		"rejectModalMessage": "Please provide a reason for rejecting \"{{title}}\". The organizer will see this feedback.",
+		"reasonLabel": "Rejection reason",
+		"reasonPlaceholder": "Explain why this event cannot be approved...",
+		"reasonRequired": "Rejection reason is required.",
+		"reasonMinLength": "Rejection reason must be at least 5 characters.",
+		"reasonMaxLength": "Rejection reason must be at most 500 characters.",
+		"cancel": "Cancel",
+		"confirmReject": "Reject Event",
+		"suspendModalTitle": "Suspend Event",
+		"suspendModalMessage": "Are you sure you want to suspend \"{{title}}\"? Ticket sales will stop immediately and if restored later, it will return to Approved status so the organizer must republish it.",
+		"confirmSuspend": "Suspend Event"
+	},
+	"AdminUsers": {
+		"headerBadge": "Platform management",
+		"headerTitle": "Users",
+		"headerSubtitle": "Manage roles, access, and account health across Eventra.",
+		"filters": {
+			"searchPlaceholder": "Search users by name",
+			"roleLabel": "Role",
+			"allRoles": "All roles",
+			"roleUser": "User",
+			"roleOrganizer": "Organizer",
+			"roleAdmin": "Admin",
+			"statusLabel": "Status",
+			"allStatuses": "All statuses",
+			"statusActive": "Active",
+			"statusInactive": "Inactive"
+		},
+		"table": {
+			"colUser": "User",
+			"colRole": "Role",
+			"colStatus": "Status",
+			"colEmail": "Email",
+			"colActions": "Actions",
+			"joined": "Joined {{month}} {{year}}",
+			"currentAccount": "Current account · Self-deactivation protected",
+			"emptyMessage": "No users found matching your criteria.",
+			"errorLoadFailed": "Failed to load users.",
+			"errorDeleteFailed": "Failed to delete user."
+		},
+		"actions": {
+			"view": "View",
+			"deactivate": "Deactivate / Ban",
+			"activate": "Activate",
+			"delete": "Delete",
+			"protected": "Protected",
+			"changeRole": "Change Role",
+			"cannotChangeSelfRole": "Cannot change your own role"
+		},
+		"modals": {
+			"viewTitle": "User Details",
+			"viewSubtitle": "Account overview and platform activity",
+			"personalInfo": "Account Information",
+			"activityStats": "Platform Activity",
+			"totalEvents": "Events Created",
+			"bio": "Bio",
+			"location": "Location",
+			"noBio": "No bio provided.",
+			"notSpecified": "Not specified",
+			"language": "Preferred Language",
+			"theme": "Theme",
+			"joinedDate": "Joined Date",
+			"lastUpdated": "Last Profile Update",
+			"deactivateTitle": "Deactivate User Account",
+			"deactivateMessage": "Are you sure you want to deactivate \"{{name}}\"'s account? The user will immediately be barred from signing in and accessing Eventra.",
+			"activateTitle": "Activate User Account",
+			"activateMessage": "Are you sure you want to reactivate \"{{name}}\"'s account? The user will regain access to sign in and interact with Eventra.",
+			"changeRoleTitle": "Change User Role",
+			"changeRoleMessage": "Select the new permission level for \"{{name}}\":",
+			"roleUserDesc": "Standard attendee. Can browse events, purchase tickets, and manage profile.",
+			"roleOrganizerDesc": "Event host. Can create and publish events, manage tickets, and view organizer analytics.",
+			"roleAdminDesc": "Platform administrator. Full administrative access to moderation and settings.",
+			"saveRole": "Save Role",
+			"savingRole": "Saving...",
+			"deleteTitle": "Delete User Account",
+			"deleteMessage": "Are you sure you want to permanently delete \"{{name}}\" ({{email}})? All of their events, tickets, and data will be removed. This action cannot be undone.",
+			"deletingUser": "Deleting...",
+			"cancel": "Cancel",
+			"close": "Close"
+		}
 	},
 	"ApiErrors": {
 		"ADMIN_PROTECTED": "Admin accounts are protected from this action.",
@@ -78,7 +208,6 @@
 		"INVALID_REFRESH_TOKEN": "Your session is invalid or expired. Please sign in again.",
 		"REFRESH_TOKEN_MISSING": "No active session found. Please sign in again.",
 		"SELF_ACTION_FORBIDDEN": "You cannot perform this action on your own account.",
-		"USERNAME_TAKEN": "This username is already taken.",
 		"INVALID_IMAGE": "The image file is invalid or corrupted.",
 		"INVALID_MULTIPART": "The upload could not be read. Please select the file and try again.",
 		"INVALID_NOTIFICATION_ID": "Invalid notification ID.",
@@ -110,6 +239,17 @@
 		"USER_INACTIVE": "Your account has been deactivated. Please contact support.",
 		"USER_NOT_FOUND": "User not found.",
 		"VALIDATION_ERROR": "Check the information you entered and try again."
+	},
+	"AuthLayout": {
+		"brandName": "Eventra",
+		"badge": "Made for memorable moments",
+		"titlePart1": "Everything starts",
+		"titlePart2": "with showing up.",
+		"description": "Discover, create, and manage events that bring people together.",
+		"testimonialQuote": "“Eventra made organizing our community summit feel effortless.”",
+		"testimonialAuthor": "Monir F.",
+		"testimonialRole": "Community organizer",
+		"backToEventra": "Back to Eventra"
 	},
 	"AuthValidation": {
 		"confirmPasswordRequired": "Please confirm your password",
@@ -231,6 +371,96 @@
 		"successTitle": "Ticket checked in",
 		"title": "Check in a ticket"
 	},
+	"CreateEvent": {
+		"badge": "EVENT CREATION",
+		"workspaceBadge": "EVENT CREATION",
+		"title": "Create New Event",
+		"subtitle": "Fill in the details below to organize and publish your event.",
+		"backToEvents": "Back to Events"
+	},
+	"Dashboard": {
+		"errorActionFailed": "Action Failed",
+		"errorPublish": "Failed to publish event",
+		"errorSubmit": "Failed to submit event",
+		"subtitle": "Track your events, resolve pending actions, and check your upcoming schedule.",
+		"title": "Dashboard Overview",
+		"viewMyEvents": "My Events"
+	},
+	"DashboardStats": {
+		"statPending": "Pending Review",
+		"statPendingDesc": "Awaiting admin approval",
+		"statPublished": "Published",
+		"statPublishedDesc": "Live and bookable",
+		"statTicketsSold": "Tickets Sold",
+		"statTicketsSoldDesc": "Active and used tickets",
+		"statTicketsSoldError": "Unable to load tickets",
+		"statTotal": "Total Events",
+		"statTotalDesc": "All events created"
+	},
+	"DataCard": {
+		"statusDraft": "Draft",
+		"statusPending": "Pending",
+		"statusApproved": "Approved",
+		"statusPublished": "Published",
+		"statusRejected": "Rejected",
+		"statusSuspended": "Suspended",
+		"statusCompleted": "Completed",
+		"unlimited": "Unlimited",
+		"coverAlt": "Cover image",
+		"reason": "Reason:"
+	},
+	"DataTable": {
+		"statusDraft": "Draft",
+		"statusPending": "Pending",
+		"statusApproved": "Approved",
+		"statusPublished": "Published",
+		"statusRejected": "Rejected",
+		"statusSuspended": "Suspended",
+		"statusCompleted": "Completed",
+		"tableUnlimited": "Unlimited",
+		"errorLoadFailed": "Failed to load events list.",
+		"emptyMessage": "No events match your current filter criteria.",
+		"tableEvent": "Event",
+		"tableStatus": "Status",
+		"tableDate": "Date",
+		"tableTickets": "Tickets",
+		"tableActions": "Actions",
+		"coverAlt": "Cover image",
+		"tableReason": "Reason:"
+	},
+	"DataToolbar": {
+		"searchPlaceholder": "Search events by title",
+		"sortBy": "Sort by:",
+		"sortNewest": "Recently Created",
+		"sortDate": "Event Date (Earliest)"
+	},
+	"DeleteModal": {
+		"modalDeleteTitle": "Delete Event",
+		"modalDeleteMessage": "Are you sure you want to delete \"{{title}}\" event? This action is permanent and cannot be undone.",
+		"modalCancel": "Cancel",
+		"modalDeleting": "Deleting...",
+		"modalDelete": "Delete"
+	},
+	"EditEvent": {
+		"badge": "EVENT EDITING",
+		"title": "Edit Event",
+		"backToEvents": "Back to Events",
+		"loading": "Loading event…",
+		"loadError": "Could not load this event.",
+		"rejectionTitle": "Rejected by an admin",
+		"ineligibleTitle": "This event cannot be edited",
+		"ineligibleBody": "Only draft and rejected events can be edited. Published and completed events are read-only."
+	},
+	"EventActionButtons": {
+		"actionEdit": "Edit",
+		"actionSubmitting": "Submitting...",
+		"actionSubmit": "Submit",
+		"actionView": "View",
+		"actionPublishing": "Publishing...",
+		"actionPublish": "Publish",
+		"actionUnpublishing": "Unpublishing...",
+		"actionUnpublish": "Unpublish"
+	},
 	"EventCard": {
 		"free": "Free",
 		"locationNotProvided": "Location not provided",
@@ -287,6 +517,29 @@
 			"invalidEmail": "Enter a valid email address.",
 			"invalidPhone": "Enter a Moroccan mobile number, for example 0612345678."
 		}
+	},
+	"EventFilters": {
+		"anyDate": "Any date",
+		"anyPrice": "Any price",
+		"clearAll": "Clear all",
+		"customRange": "Custom range",
+		"date": "Date",
+		"free": "Free",
+		"from": "From",
+		"location": "Location",
+		"maxPrice": "Max price",
+		"minPrice": "Min price",
+		"paid": "Paid",
+		"price": "Price",
+		"priceRange": "Price range",
+		"sort": "Sort by",
+		"sortCreatedAtDesc": "Newest",
+		"sortDateAsc": "Date: soonest",
+		"sortDateDesc": "Date: latest",
+		"sortPriceAsc": "Price: low to high",
+		"sortPriceDesc": "Price: high to low",
+		"to": "To",
+		"upcoming": "Upcoming"
 	},
 	"EventForm": {
 		"sections": {
@@ -370,55 +623,6 @@
 			"endInFuture": "Event end date must be in the future"
 		}
 	},
-	"OrganizerTips": {
-		"title": "Organizer Tips",
-		"description": "Best practices for a great event listing",
-		"items": {
-			"image": {
-				"title": "Use a high-quality cover",
-				"body": "Pick a horizontal (16:9) image of at least 1280×720 px. Clear, vibrant photos convert significantly better than blurry or text-heavy banners."
-			},
-			"title": {
-				"title": "Write a compelling title",
-				"body": "Keep it under 60 characters. Lead with the most exciting word — the event name, artist, or theme — so it stands out in search results and listings."
-			},
-			"description": {
-				"title": "Describe what attendees gain",
-				"body": "Answer the 5 Ws: who, what, when, where, why. Bullet key highlights first, then add context. Avoid walls of text — most readers scan."
-			},
-			"location": {
-				"title": "Be specific about the venue",
-				"body": "Include the full address or a recognizable landmark. For online events, write \"Online\" and add the platform (Zoom, Google Meet…) in the description."
-			},
-			"pricing": {
-				"title": "Price your tickets fairly",
-				"body": "Free events attract wider audiences but may see higher no-show rates. If charging, justify the value clearly in your description to reduce cart abandonment."
-			}
-		}
-	},
-	"EventFilters": {
-		"anyDate": "Any date",
-		"anyPrice": "Any price",
-		"clearAll": "Clear all",
-		"customRange": "Custom range",
-		"date": "Date",
-		"free": "Free",
-		"from": "From",
-		"location": "Location",
-		"maxPrice": "Max price",
-		"minPrice": "Min price",
-		"paid": "Paid",
-		"price": "Price",
-		"priceRange": "Price range",
-		"sort": "Sort by",
-		"sortCreatedAtDesc": "Newest",
-		"sortDateAsc": "Date: soonest",
-		"sortDateDesc": "Date: latest",
-		"sortPriceAsc": "Price: low to high",
-		"sortPriceDesc": "Price: high to low",
-		"to": "To",
-		"upcoming": "Upcoming"
-	},
 	"EventSearchModal": {
 		"eventsEmpty": "No events available.",
 		"eventsError": "Failed to load events.",
@@ -466,11 +670,22 @@
 		"showingEvents_other": "Showing {{count}} events",
 		"welcomeBack": "Welcome back"
 	},
+	"HomeAbout": {
+		"label": "About Eventra",
+		"title": "Built for organizers and attendees",
+		"description": "Eventra brings local communities together with simple event discovery, instant QR ticketing, and real-time updates across devices.",
+		"languagesTitle": "English, French & Arabic",
+		"languagesDescription": "Switch seamlessly between LTR and RTL layouts.",
+		"ticketsTitle": "Instant QR Check-In",
+		"ticketsDescription": "Book free or paid events and scan tickets at the door.",
+		"updatesTitle": "Live Notifications",
+		"updatesDescription": "Stay informed on approvals, bookings, and event changes."
+	},
 	"HomeBenefits": {
 		"bookingDescription": "Reserve in a few clicks and keep every ticket in one place.",
 		"bookingTitle": "Simple, secure booking",
-		"communityDescription": "Follow organizers and find experiences with people like you.",
-		"communityTitle": "Made for community",
+		"communityDescription": "Get instant notifications when bookings confirm or event details change.",
+		"communityTitle": "Real-time event updates",
 		"curatedDescription": "Discover thoughtfully curated experiences from trusted organizers.",
 		"curatedTitle": "Events worth your time",
 		"label": "Why Eventra?",
@@ -483,7 +698,7 @@
 		"title": "Categories"
 	},
 	"HomeEventTabs": {
-		"allUpcoming": "All Upcoming",
+		"allUpcoming": "All",
 		"label": "Filter events by date",
 		"thisMonth": "This Month",
 		"thisWeek": "This Week",
@@ -492,6 +707,16 @@
 	},
 	"HomeHero": {
 		"title": "Find your next unforgettable experience."
+	},
+	"HomeHowItWorks": {
+		"label": "How It Works",
+		"title": "From discovery to check-in in 3 steps",
+		"step1Title": "Explore Events",
+		"step1Description": "Filter upcoming tech, gaming, music, and sports events by category, date, or price.",
+		"step2Title": "Reserve Your Spot",
+		"step2Description": "Claim free tickets in one click or complete checkout securely with Stripe.",
+		"step3Title": "Attend with QR",
+		"step3Description": "Access your QR ticket anytime and check in smoothly at the venue."
 	},
 	"HomeOrganizerBanner": {
 		"description": "Create event pages, sell tickets, and grow your community with tools that keep every step simple.",
@@ -580,21 +805,143 @@
 		"viewEvent": "View event details"
 	},
 	"Navbar": {
+		"about": "About",
 		"adminDashboard": "Admin Dashboard",
 		"brandName": "Eventra",
 		"dashboard": "Dashboard",
-		"discover": "Discover",
+		"discover": "Home",
+		"events": "Events",
+		"howItWorks": "How It Works",
 		"login": "Log in",
 		"myTickets": "Event Tickets",
 		"signup": "Sign up"
+	},
+	"NeedsAttentionSection": {
+		"actionEdit": "Edit",
+		"actionPublish": "Publish",
+		"actionPublishing": "Publishing...",
+		"actionSubmit": "Submit",
+		"actionSubmitting": "Submitting...",
+		"coverAlt": "Cover image",
+		"emptyDescription": "You have no draft, approved, or rejected events waiting for your action.",
+		"emptyTitle": "All caught up!",
+		"errorLoadFailed": "Failed to load events list.",
+		"reason": "Reason:",
+		"statusApproved": "Approved",
+		"statusDraft": "Draft",
+		"statusRejected": "Rejected",
+		"subtitle": "Events ready to publish, drafts to submit, or rejected events to update.",
+		"title": "Needs Attention",
+		"viewAll": "View all"
 	},
 	"NotFound": {
 		"badge": "Error 404",
 		"description": "The page you are looking for does not exist or may have been moved.",
 		"title": "Page not found"
 	},
+	"Notifications": {
+		"title": "Notifications",
+		"markAllRead": "Mark all as read",
+		"empty": "No notifications yet",
+		"reconnecting": "Reconnecting…",
+		"generic": "You have a new notification",
+		"viewAll": "View all",
+		"actions": {
+			"ticketBooked": "Your ticket for {{event}} is confirmed",
+			"ticketCancelled": "Your ticket for {{event}} was cancelled",
+			"ticketUsed": "Your ticket for {{event}} was checked in",
+			"eventApproved": "Your event {{event}} was approved",
+			"eventRejected": "Your event {{event}} was rejected",
+			"eventRejectedReason": "Your event {{event}} was rejected: {{reason}}",
+			"eventSubmitted": "Your event {{event}} was submitted for review",
+			"eventAwaiting": "A new event is awaiting review: {{event}}",
+			"eventReminder": "Reminder for {{event}}",
+			"eventSuspended": "Event {{event}} was suspended",
+			"eventRestored": "Event {{event}} was restored",
+			"eventDeleted": "Event {{event}} was deleted",
+			"eventUpdated": "The details of {{event}} changed",
+			"eventUnpublished": "Event {{event}} is no longer published",
+			"eventCompleted": "Event {{event}} has ended",
+			"roleChanged": "Your account role is now {{role}}",
+			"applicationSubmitted": "A new organizer application is awaiting review",
+			"applicationApproved": "Your organizer application was approved. You can now create events.",
+			"applicationRejected": "Your organizer application was rejected",
+			"ticketBookedNoEvent": "Your ticket is confirmed",
+			"ticketSold": "A ticket for {{event}} was sold",
+			"ticketSoldNoEvent": "A ticket was sold",
+			"ticketCancelledNoEvent": "Your ticket was cancelled",
+			"ticketUsedNoEvent": "Your ticket was checked in",
+			"eventApprovedNoEvent": "Your event was approved",
+			"eventRejectedNoEvent": "Your event was rejected",
+			"eventRejectedReasonNoEvent": "Your event was rejected: {{reason}}",
+			"eventSubmittedNoEvent": "Your event was submitted for review",
+			"eventAwaitingNoEvent": "A new event is awaiting review",
+			"eventReminderNoEvent": "Reminder for your event",
+			"ticketCancelledByAttendee": "A ticket for {{event}} was cancelled",
+			"ticketCancelledByAttendeeNoEvent": "A ticket was cancelled",
+			"eventCreated": "Your event {{event}} was created",
+			"eventCreatedNoEvent": "Your event was created",
+			"eventPublished": "Your event {{event}} is now published",
+			"eventPublishedNoEvent": "Your event is now published",
+			"checkoutExpired": "Your checkout expired and the seat was released",
+			"paymentNeedsRefund": "A payment was received without a ticket and needs a refund",
+			"accountDeactivated": "Your account has been deactivated",
+			"accountReactivated": "Your account has been reactivated"
+		},
+		"bellLabel_one": "Notifications, {{count}} unread",
+		"bellLabel_other": "Notifications, {{count}} unread",
+		"roles": {
+			"user": "user",
+			"organizer": "organizer",
+			"admin": "admin"
+		}
+	},
+	"NotificationsPage": {
+		"title": "Notifications",
+		"subtitle": "Updates about your tickets and events.",
+		"tabAll": "All",
+		"tabUnread": "Unread",
+		"emptyAll": "No notifications yet",
+		"emptyUnread": "You're all caught up",
+		"emptyUnreadFiltered": "No unread notifications on this page",
+		"loadMore": "Load more",
+		"errorLoad": "Failed to load notifications",
+		"actionFailed": "Could not update notifications"
+	},
 	"OAuthCallback": {
 		"completingGoogle": "Completing Google login..."
+	},
+	"OrganizerTips": {
+		"title": "Organizer Tips",
+		"description": "Best practices for a great event listing",
+		"items": {
+			"image": {
+				"title": "Use a high-quality cover",
+				"body": "Pick a horizontal (16:9) image of at least 1280×720 px. Clear, vibrant photos convert significantly better than blurry or text-heavy banners."
+			},
+			"title": {
+				"title": "Write a compelling title",
+				"body": "Keep it under 60 characters. Lead with the most exciting word — the event name, artist, or theme — so it stands out in search results and listings."
+			},
+			"description": {
+				"title": "Describe what attendees gain",
+				"body": "Answer the 5 Ws: who, what, when, where, why. Bullet key highlights first, then add context. Avoid walls of text — most readers scan."
+			},
+			"location": {
+				"title": "Be specific about the venue",
+				"body": "Include the full address or a recognizable landmark. For online events, write \"Online\" and add the platform (Zoom, Google Meet…) in the description."
+			},
+			"pricing": {
+				"title": "Price your tickets fairly",
+				"body": "Free events attract wider audiences but may see higher no-show rates. If charging, justify the value clearly in your description to reduce cart abandonment."
+			}
+		}
+	},
+	"PageHeader": {
+		"workspaceBadge": "Organizer workspace",
+		"title": "My Events",
+		"subtitle": "Create, review, and manage every stage of your events.",
+		"createButton": "Create Event"
 	},
 	"Pagination": {
 		"next": "Next",
@@ -659,6 +1006,16 @@
 	"ProtectedRoute": {
 		"loading": "Loading..."
 	},
+	"PublishedEventsSection": {
+		"actionView": "View",
+		"coverAlt": "Cover image",
+		"emptyDescription": "No published events yet.",
+		"errorLoadFailed": "Failed to load published events.",
+		"subtitle": "Your live events and remaining ticket availability.",
+		"title": "Published Events",
+		"unlimited": "Unlimited",
+		"viewAll": "View all"
+	},
 	"Register": {
 		"alreadyHaveAccount": "Already have an account?",
 		"and": "and",
@@ -705,136 +1062,6 @@
 		"events": "Events",
 		"organizerApplications": "Organizer Applications",
 		"workspace": "Workspace"
-	},
-	"AdminApplications": {
-		"badge": "Platform management",
-		"title": "Organizer Applications",
-		"subtitle": "Review organizer requests, inspect submitted PDFs, and approve or reject applications.",
-		"tableApplicant": "Applicant",
-		"tableReason": "Reason",
-		"tableDate": "Submitted",
-		"tableStatus": "Status",
-		"tableDocument": "Document",
-		"tableActions": "Actions",
-		"openPdf": "Open PDF",
-		"openPdfError": "Failed to open the application PDF.",
-		"actionApprove": "Approve",
-		"actionReject": "Reject",
-		"emptyMessage": "No organizer applications found.",
-		"errorLoadFailed": "Failed to load organizer applications.",
-		"errorActionFailed": "Failed to update application status."
-	},
-	"AdminUsers": {
-		"headerBadge": "Platform management",
-		"headerTitle": "Users",
-		"headerSubtitle": "Manage roles, access, and account health across Eventra.",
-		"filters": {
-			"searchPlaceholder": "Search users by name",
-			"roleLabel": "Role",
-			"allRoles": "All roles",
-			"roleUser": "User",
-			"roleOrganizer": "Organizer",
-			"roleAdmin": "Admin",
-			"statusLabel": "Status",
-			"allStatuses": "All statuses",
-			"statusActive": "Active",
-			"statusInactive": "Inactive"
-		},
-		"table": {
-			"colUser": "User",
-			"colRole": "Role",
-			"colStatus": "Status",
-			"colEmail": "Email",
-			"colActions": "Actions",
-			"joined": "Joined {{month}} {{year}}",
-			"currentAccount": "Current account · Self-deactivation protected",
-			"emptyMessage": "No users found matching your criteria.",
-			"errorLoadFailed": "Failed to load users.",
-			"errorDeleteFailed": "Failed to delete user."
-		},
-		"actions": {
-			"view": "View",
-			"deactivate": "Deactivate / Ban",
-			"activate": "Activate",
-			"delete": "Delete",
-			"protected": "Protected",
-			"changeRole": "Change Role",
-			"cannotChangeSelfRole": "Cannot change your own role"
-		},
-		"modals": {
-			"viewTitle": "User Details",
-			"viewSubtitle": "Account overview and platform activity",
-			"personalInfo": "Account Information",
-			"activityStats": "Platform Activity",
-			"totalEvents": "Events Created",
-			"bio": "Bio",
-			"location": "Location",
-			"noBio": "No bio provided.",
-			"notSpecified": "Not specified",
-			"language": "Preferred Language",
-			"theme": "Theme",
-			"joinedDate": "Joined Date",
-			"lastUpdated": "Last Profile Update",
-			"deactivateTitle": "Deactivate User Account",
-			"deactivateMessage": "Are you sure you want to deactivate \"{{name}}\"'s account? The user will immediately be barred from signing in and accessing Eventra.",
-			"activateTitle": "Activate User Account",
-			"activateMessage": "Are you sure you want to reactivate \"{{name}}\"'s account? The user will regain access to sign in and interact with Eventra.",
-			"changeRoleTitle": "Change User Role",
-			"changeRoleMessage": "Select the new permission level for \"{{name}}\":",
-			"roleUserDesc": "Standard attendee. Can browse events, purchase tickets, and manage profile.",
-			"roleOrganizerDesc": "Event host. Can create and publish events, manage tickets, and view organizer analytics.",
-			"roleAdminDesc": "Platform administrator. Full administrative access to moderation and settings.",
-			"saveRole": "Save Role",
-			"savingRole": "Saving...",
-			"deleteTitle": "Delete User Account",
-			"deleteMessage": "Are you sure you want to permanently delete \"{{name}}\" ({{email}})? All of their events, tickets, and data will be removed. This action cannot be undone.",
-			"deletingUser": "Deleting...",
-			"cancel": "Cancel",
-			"close": "Close"
-		}
-	},
-	"AdminEvents": {
-		"badge": "Platform management",
-		"title": "Events Moderation",
-		"subtitle": "Review, approve, reject, and moderate all platform events across organizers.",
-		"tableEvent": "Event",
-		"tableOrganizer": "Organizer",
-		"tableStatus": "Status",
-		"tableDate": "Date & Location",
-		"tablePriceTickets": "Price & Tickets",
-		"tableActions": "Actions",
-		"actionView": "View",
-		"actionApprove": "Approve",
-		"actionReject": "Reject",
-		"actionSuspend": "Suspend",
-		"actionRestore": "Restore",
-		"emptyMessage": "No events found.",
-		"errorLoadFailed": "Failed to load events.",
-		"errorActionFailed": "Failed to update event status.",
-		"reason": "Reason",
-		"noLocation": "Location not specified",
-		"free": "Free",
-		"unlimited": "Unlimited",
-		"organizer": "Organizer",
-		"dateTime": "Date & Time",
-		"location": "Location",
-		"price": "Price",
-		"capacity": "Capacity",
-		"description": "Description",
-		"rejectionReason": "Rejection Reason",
-		"close": "Close",
-		"rejectModalTitle": "Reject Event",
-		"rejectModalMessage": "Please provide a reason for rejecting \"{{title}}\". The organizer will see this feedback.",
-		"reasonLabel": "Rejection reason",
-		"reasonPlaceholder": "Explain why this event cannot be approved...",
-		"reasonRequired": "Rejection reason is required.",
-		"reasonMinLength": "Rejection reason must be at least 5 characters.",
-		"reasonMaxLength": "Rejection reason must be at most 500 characters.",
-		"cancel": "Cancel",
-		"confirmReject": "Reject Event",
-		"suspendModalTitle": "Suspend Event",
-		"suspendModalMessage": "Are you sure you want to suspend \"{{title}}\"? Ticket sales will stop immediately and if restored later, it will return to Approved status so the organizer must republish it.",
-		"confirmSuspend": "Suspend Event"
 	},
 	"SystemStatus": {
 		"card": {
@@ -921,209 +1148,5 @@
 	},
 	"UseEvents": {
 		"error": "Failed to load events."
-	},
-	"PageHeader": {
-		"workspaceBadge": "Organizer workspace",
-		"title": "My Events",
-		"subtitle": "Create, review, and manage every stage of your events.",
-		"createButton": "Create Event"
-	},
-	"DataToolbar": {
-		"searchPlaceholder": "Search events by title",
-		"sortBy": "Sort by:",
-		"sortNewest": "Recently Created",
-		"sortDate": "Event Date (Earliest)"
-	},
-	"DeleteModal": {
-		"modalDeleteTitle": "Delete Event",
-		"modalDeleteMessage": "Are you sure you want to delete \"{{title}}\" event? This action is permanent and cannot be undone.",
-		"modalCancel": "Cancel",
-		"modalDeleting": "Deleting...",
-		"modalDelete": "Delete"
-	},
-	"EventActionButtons": {
-		"actionEdit": "Edit",
-		"actionSubmitting": "Submitting...",
-		"actionSubmit": "Submit",
-		"actionView": "View",
-		"actionPublishing": "Publishing...",
-		"actionPublish": "Publish",
-		"actionUnpublishing": "Unpublishing...",
-		"actionUnpublish": "Unpublish"
-	},
-	"DataTable": {
-		"statusDraft": "Draft",
-		"statusPending": "Pending",
-		"statusApproved": "Approved",
-		"statusPublished": "Published",
-		"statusRejected": "Rejected",
-		"statusSuspended": "Suspended",
-		"statusCompleted": "Completed",
-		"tableUnlimited": "Unlimited",
-		"errorLoadFailed": "Failed to load events list.",
-		"emptyMessage": "No events match your current filter criteria.",
-		"tableEvent": "Event",
-		"tableStatus": "Status",
-		"tableDate": "Date",
-		"tableTickets": "Tickets",
-		"tableActions": "Actions",
-		"coverAlt": "Cover image",
-		"tableReason": "Reason:"
-	},
-	"DataCard": {
-		"statusDraft": "Draft",
-		"statusPending": "Pending",
-		"statusApproved": "Approved",
-		"statusPublished": "Published",
-		"statusRejected": "Rejected",
-		"statusSuspended": "Suspended",
-		"statusCompleted": "Completed",
-		"unlimited": "Unlimited",
-		"coverAlt": "Cover image",
-		"reason": "Reason:"
-	},
-	"AuthLayout": {
-		"brandName": "Eventra",
-		"badge": "Made for memorable moments",
-		"titlePart1": "Everything starts",
-		"titlePart2": "with showing up.",
-		"description": "Discover, create, and manage events that bring people together.",
-		"testimonialQuote": "“Eventra made organizing our community summit feel effortless.”",
-		"testimonialAuthor": "Monir F.",
-		"testimonialRole": "Community organizer",
-		"backToEventra": "Back to Eventra"
-	},
-	"CreateEvent": {
-		"badge": "EVENT CREATION",
-		"workspaceBadge": "EVENT CREATION",
-		"title": "Create New Event",
-		"subtitle": "Fill in the details below to organize and publish your event.",
-		"backToEvents": "Back to Events"
-	},
-	"EditEvent": {
-		"badge": "EVENT EDITING",
-		"title": "Edit Event",
-		"backToEvents": "Back to Events",
-		"loading": "Loading event…",
-		"loadError": "Could not load this event.",
-		"rejectionTitle": "Rejected by an admin",
-		"ineligibleTitle": "This event cannot be edited",
-		"ineligibleBody": "Only draft and rejected events can be edited. Published and completed events are read-only."
-	},
-	"Notifications": {
-		"title": "Notifications",
-		"markAllRead": "Mark all as read",
-		"empty": "No notifications yet",
-		"reconnecting": "Reconnecting…",
-		"generic": "You have a new notification",
-		"viewAll": "View all",
-		"actions": {
-			"ticketBooked": "Your ticket for {{event}} is confirmed",
-			"ticketCancelled": "Your ticket for {{event}} was cancelled",
-			"ticketUsed": "Your ticket for {{event}} was checked in",
-			"eventApproved": "Your event {{event}} was approved",
-			"eventRejected": "Your event {{event}} was rejected",
-			"eventRejectedReason": "Your event {{event}} was rejected: {{reason}}",
-			"eventSubmitted": "Your event {{event}} was submitted for review",
-			"eventAwaiting": "A new event is awaiting review: {{event}}",
-			"eventReminder": "Reminder for {{event}}",
-			"eventSuspended": "Event {{event}} was suspended",
-			"eventRestored": "Event {{event}} was restored",
-			"eventDeleted": "Event {{event}} was deleted",
-			"eventUpdated": "The details of {{event}} changed",
-			"eventUnpublished": "Event {{event}} is no longer published",
-			"eventCompleted": "Event {{event}} has ended",
-			"roleChanged": "Your account role is now {{role}}",
-			"applicationSubmitted": "A new organizer application is awaiting review",
-			"applicationApproved": "Your organizer application was approved. You can now create events.",
-			"applicationRejected": "Your organizer application was rejected",
-			"ticketBookedNoEvent": "Your ticket is confirmed",
-			"ticketSold": "A ticket for {{event}} was sold",
-			"ticketSoldNoEvent": "A ticket was sold",
-			"ticketCancelledNoEvent": "Your ticket was cancelled",
-			"ticketUsedNoEvent": "Your ticket was checked in",
-			"eventApprovedNoEvent": "Your event was approved",
-			"eventRejectedNoEvent": "Your event was rejected",
-			"eventRejectedReasonNoEvent": "Your event was rejected: {{reason}}",
-			"eventSubmittedNoEvent": "Your event was submitted for review",
-			"eventAwaitingNoEvent": "A new event is awaiting review",
-			"eventReminderNoEvent": "Reminder for your event",
-			"ticketCancelledByAttendee": "A ticket for {{event}} was cancelled",
-			"ticketCancelledByAttendeeNoEvent": "A ticket was cancelled",
-			"eventCreated": "Your event {{event}} was created",
-			"eventCreatedNoEvent": "Your event was created",
-			"eventPublished": "Your event {{event}} is now published",
-			"eventPublishedNoEvent": "Your event is now published",
-			"checkoutExpired": "Your checkout expired and the seat was released",
-			"paymentNeedsRefund": "A payment was received without a ticket and needs a refund",
-			"accountDeactivated": "Your account has been deactivated",
-			"accountReactivated": "Your account has been reactivated"
-		},
-		"bellLabel_one": "Notifications, {{count}} unread",
-		"bellLabel_other": "Notifications, {{count}} unread",
-		"roles": {
-			"user": "user",
-			"organizer": "organizer",
-			"admin": "admin"
-		}
-	},
-	"NotificationsPage": {
-		"title": "Notifications",
-		"subtitle": "Updates about your tickets and events.",
-		"tabAll": "All",
-		"tabUnread": "Unread",
-		"emptyAll": "No notifications yet",
-		"emptyUnread": "You're all caught up",
-		"emptyUnreadFiltered": "No unread notifications on this page",
-		"loadMore": "Load more",
-		"errorLoad": "Failed to load notifications",
-		"actionFailed": "Could not update notifications"
-	},
-	"Dashboard": {
-		"errorActionFailed": "Action Failed",
-		"errorPublish": "Failed to publish event",
-		"errorSubmit": "Failed to submit event",
-		"subtitle": "Track your events, resolve pending actions, and check your upcoming schedule.",
-		"title": "Dashboard Overview",
-		"viewMyEvents": "My Events"
-	},
-	"DashboardStats": {
-		"statPending": "Pending Review",
-		"statPendingDesc": "Awaiting admin approval",
-		"statPublished": "Published",
-		"statPublishedDesc": "Live and bookable",
-		"statTicketsSold": "Tickets Sold",
-		"statTicketsSoldDesc": "Active and used tickets",
-		"statTicketsSoldError": "Unable to load tickets",
-		"statTotal": "Total Events",
-		"statTotalDesc": "All events created"
-	},
-	"NeedsAttentionSection": {
-		"actionEdit": "Edit",
-		"actionPublish": "Publish",
-		"actionPublishing": "Publishing...",
-		"actionSubmit": "Submit",
-		"actionSubmitting": "Submitting...",
-		"coverAlt": "Cover image",
-		"emptyDescription": "You have no draft, approved, or rejected events waiting for your action.",
-		"emptyTitle": "All caught up!",
-		"errorLoadFailed": "Failed to load events list.",
-		"reason": "Reason:",
-		"statusApproved": "Approved",
-		"statusDraft": "Draft",
-		"statusRejected": "Rejected",
-		"subtitle": "Events ready to publish, drafts to submit, or rejected events to update.",
-		"title": "Needs Attention",
-		"viewAll": "View all"
-	},
-	"PublishedEventsSection": {
-		"actionView": "View",
-		"coverAlt": "Cover image",
-		"emptyDescription": "No published events yet.",
-		"errorLoadFailed": "Failed to load published events.",
-		"subtitle": "Your live events and remaining ticket availability.",
-		"title": "Published Events",
-		"unlimited": "Unlimited",
-		"viewAll": "View all"
 	}
 }

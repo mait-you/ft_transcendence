@@ -195,7 +195,7 @@ export const Events = () => {
 				<div className="hidden md:block">
 					<Table>
 						<Table.ScrollContainer>
-							<Table.Content>
+							<Table.Content aria-label={t("AdminEvents.tableEvent")}>
 								<Table.Header className="bg-surface-raised">
 									<Table.Column isRowHeader>
 										{t("AdminEvents.tableEvent")}

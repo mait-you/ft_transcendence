@@ -51,7 +51,8 @@ export const RejectEventModal = ({
 	}
 
 	return (
-		<AlertDialog
+		<AlertDialog.Backdrop
+			variant="opaque"
 			isOpen={event !== null}
 			onOpenChange={(isOpen) => {
 				if (!isOpen && !isSubmitting) {
@@ -59,74 +60,72 @@ export const RejectEventModal = ({
 				}
 			}}
 		>
-			<AlertDialog.Backdrop variant="opaque">
-				<AlertDialog.Container size="md" placement="center">
-					<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
-						<AlertDialog.CloseTrigger />
-						<AlertDialog.Header>
-							<AlertDialog.Icon />
-							<h3
-								id="reject-dialog-title"
-								className="font-display text-lg font-bold text-default"
-							>
-								{t("AdminEvents.rejectModalTitle")}
-							</h3>
-						</AlertDialog.Header>
+			<AlertDialog.Container size="md" placement="center">
+				<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
+					<AlertDialog.CloseTrigger />
+					<AlertDialog.Header>
+						<AlertDialog.Icon />
+						<AlertDialog.Heading
+							id="reject-dialog-title"
+							className="font-display text-lg font-bold text-default"
+						>
+							{t("AdminEvents.rejectModalTitle")}
+						</AlertDialog.Heading>
+					</AlertDialog.Header>
 
-						<AlertDialog.Body className="space-y-4">
-							<p
-								id="reject-dialog-description"
-								className="text-sm text-secondary leading-relaxed"
-							>
-								{t("AdminEvents.rejectModalMessage", { title: event.title })}
-							</p>
+					<AlertDialog.Body className="space-y-4">
+						<p
+							id="reject-dialog-description"
+							className="text-sm text-secondary leading-relaxed"
+						>
+							{t("AdminEvents.rejectModalMessage", { title: event.title })}
+						</p>
 
-							<div className="flex flex-col gap-1.5">
-								<label
-									htmlFor="rejection-reason"
-									className="text-xs font-medium text-default"
-								>
-									{t("AdminEvents.reasonLabel")}
-								</label>
-								<textarea
-									id="rejection-reason"
-									rows={3}
-									value={reason}
-									onChange={(e) => {
-										setReason(e.target.value);
-										if (error) {
-											setError(null);
-										}
-									}}
-									placeholder={t("AdminEvents.reasonPlaceholder")}
-									className="w-full rounded-lg border-thin border-default bg-surface-raised p-3 text-sm text-default placeholder:text-tertiary focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary resize-none"
-								/>
-								{error && <span className="text-xs text-danger">{error}</span>}
-							</div>
-						</AlertDialog.Body>
+						<div className="flex flex-col gap-1.5">
+							<label
+								htmlFor="rejection-reason"
+								className="text-xs font-medium text-default"
+							>
+								{t("AdminEvents.reasonLabel")}
+							</label>
+							<textarea
+								id="rejection-reason"
+								rows={3}
+								value={reason}
+								onChange={(e) => {
+									setReason(e.target.value);
+									if (error) {
+										setError(null);
+									}
+								}}
+								placeholder={t("AdminEvents.reasonPlaceholder")}
+								className="w-full rounded-lg border-thin border-default bg-surface-raised p-3 text-sm text-default placeholder:text-tertiary focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary resize-none"
+							/>
+							{error && <span className="text-xs text-danger">{error}</span>}
+						</div>
+					</AlertDialog.Body>
 
-						<AlertDialog.Footer className="flex justify-end gap-3 pt-4">
-							<Button
-								variant="secondary"
-								size="sm"
-								isDisabled={isSubmitting}
-								onClick={handleClose}
-							>
-								{t("AdminEvents.cancel")}
-							</Button>
-							<Button
-								variant="danger"
-								size="sm"
-								isPending={isSubmitting}
-								isDisabled={isSubmitting}
-								onClick={handleConfirm}
-							>
-								{t("AdminEvents.confirmReject")}
-							</Button>
-						</AlertDialog.Footer>
-					</AlertDialog.Dialog>
-				</AlertDialog.Container>
-			</AlertDialog.Backdrop>
-		</AlertDialog>
+					<AlertDialog.Footer className="flex justify-end gap-3 pt-4">
+						<Button
+							variant="secondary"
+							size="sm"
+							isDisabled={isSubmitting}
+							onClick={handleClose}
+						>
+							{t("AdminEvents.cancel")}
+						</Button>
+						<Button
+							variant="danger"
+							size="sm"
+							isPending={isSubmitting}
+							isDisabled={isSubmitting}
+							onClick={handleConfirm}
+						>
+							{t("AdminEvents.confirmReject")}
+						</Button>
+					</AlertDialog.Footer>
+				</AlertDialog.Dialog>
+			</AlertDialog.Container>
+		</AlertDialog.Backdrop>
 	);
 };

@@ -22,7 +22,8 @@ export const CancelTicketModal = ({
 	const { t } = useTranslation();
 
 	return (
-		<AlertDialog
+		<AlertDialog.Backdrop
+			variant="opaque"
 			isOpen={ticket !== null}
 			onOpenChange={(isOpen) => {
 				if (!isOpen && !isCancelling) {
@@ -30,64 +31,60 @@ export const CancelTicketModal = ({
 				}
 			}}
 		>
-			<AlertDialog.Backdrop variant="opaque">
-				<AlertDialog.Container size="md" placement="center">
-					<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
-						<AlertDialog.CloseTrigger />
-						<AlertDialog.Header>
-							<AlertDialog.Icon />
-							<h3
-								id="cancel-ticket-dialog-title"
-								className="font-display text-lg font-bold text-default"
-							>
-								{t("MyTickets.cancelDialogTitle")}
-							</h3>
-						</AlertDialog.Header>
+			<AlertDialog.Container size="md" placement="center">
+				<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
+					<AlertDialog.CloseTrigger />
+					<AlertDialog.Header>
+						<AlertDialog.Icon />
+						<AlertDialog.Heading
+							id="cancel-ticket-dialog-title"
+							className="font-display text-lg font-bold text-default"
+						>
+							{t("MyTickets.cancelDialogTitle")}
+						</AlertDialog.Heading>
+					</AlertDialog.Header>
 
-						<AlertDialog.Body>
-							<p
-								id="cancel-ticket-dialog-description"
-								className="text-sm text-secondary leading-relaxed"
-							>
-								{t("MyTickets.cancelDialogMessage", {
-									title: ticket?.events.title,
-								})}
+					<AlertDialog.Body>
+						<p
+							id="cancel-ticket-dialog-description"
+							className="text-sm text-secondary leading-relaxed"
+						>
+							{t("MyTickets.cancelDialogMessage", {
+								title: ticket?.events.title,
+							})}
+						</p>
+						{Number(ticket?.amount_paid ?? 0) > 0 && (
+							<p className="mt-2 text-sm text-secondary leading-relaxed">
+								{t("MyTickets.cancelDialogNonRefundable")}
 							</p>
-							{Number(ticket?.amount_paid ?? 0) > 0 && (
-								<p className="mt-2 text-sm text-secondary leading-relaxed">
-									{t("MyTickets.cancelDialogNonRefundable")}
-								</p>
-							)}
-							{errorMessage && (
-								<p className="mt-3 text-sm text-danger">{errorMessage}</p>
-							)}
-						</AlertDialog.Body>
+						)}
+						{errorMessage && <p className="mt-3 text-sm text-danger">{errorMessage}</p>}
+					</AlertDialog.Body>
 
-						<AlertDialog.Footer className="flex justify-end gap-3">
-							<Button
-								variant="secondary"
-								size="sm"
-								isDisabled={isCancelling}
-								onClick={onClose}
-							>
-								{t("MyTickets.cancelDialogKeep")}
-							</Button>
-							<Button
-								variant="danger"
-								size="sm"
-								isPending={isCancelling}
-								isDisabled={isCancelling}
-								onClick={() => ticket && onConfirm(ticket.id)}
-							>
-								{isCancelling
-									? t("MyTickets.cancelDialogCancelling")
-									: t("MyTickets.cancelDialogConfirm")}
-							</Button>
-						</AlertDialog.Footer>
-					</AlertDialog.Dialog>
-				</AlertDialog.Container>
-			</AlertDialog.Backdrop>
-		</AlertDialog>
+					<AlertDialog.Footer className="flex justify-end gap-3">
+						<Button
+							variant="secondary"
+							size="sm"
+							isDisabled={isCancelling}
+							onClick={onClose}
+						>
+							{t("MyTickets.cancelDialogKeep")}
+						</Button>
+						<Button
+							variant="danger"
+							size="sm"
+							isPending={isCancelling}
+							isDisabled={isCancelling}
+							onClick={() => ticket && onConfirm(ticket.id)}
+						>
+							{isCancelling
+								? t("MyTickets.cancelDialogCancelling")
+								: t("MyTickets.cancelDialogConfirm")}
+						</Button>
+					</AlertDialog.Footer>
+				</AlertDialog.Dialog>
+			</AlertDialog.Container>
+		</AlertDialog.Backdrop>
 	);
 };
 

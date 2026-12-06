@@ -1,4 +1,22 @@
 {
+	"AdminApplications": {
+		"badge": "Gestion de la plateforme",
+		"title": "Demandes d'organisateur",
+		"subtitle": "Examinez les demandes, consultez les PDF soumis et approuvez ou refusez les candidatures.",
+		"tableApplicant": "Candidat",
+		"tableReason": "Motif",
+		"tableDate": "Soumise le",
+		"tableStatus": "Statut",
+		"tableDocument": "Document",
+		"tableActions": "Actions",
+		"openPdf": "Ouvrir le PDF",
+		"openPdfError": "Impossible d'ouvrir le PDF de la demande.",
+		"actionApprove": "Approuver",
+		"actionReject": "Refuser",
+		"emptyMessage": "Aucune demande d'organisateur trouvée.",
+		"errorLoadFailed": "Échec du chargement des demandes.",
+		"errorActionFailed": "Échec de la mise à jour du statut de la demande."
+	},
 	"AdminDashboard": {
 		"badge": "Tableau de bord admin",
 		"description": "Gérez les utilisateurs, les événements et l'activité de la plateforme au même endroit.",
@@ -35,6 +53,118 @@
 		"loadError": "Impossible de charger le tableau de bord",
 		"loadErrorDescription": "Les statistiques n’ont pas pu être récupérées. Veuillez réessayer.",
 		"retry": "Réessayer"
+	},
+	"AdminEvents": {
+		"badge": "Gestion de la plateforme",
+		"title": "Modération des événements",
+		"subtitle": "Examinez, approuvez, refusez et modérez tous les événements des organisateurs.",
+		"tableEvent": "Événement",
+		"tableOrganizer": "Organisateur",
+		"tableStatus": "Statut",
+		"tableDate": "Date & Lieu",
+		"tablePriceTickets": "Prix & Billets",
+		"tableActions": "Actions",
+		"actionView": "Voir",
+		"actionApprove": "Approuver",
+		"actionReject": "Refuser",
+		"actionSuspend": "Suspendre",
+		"actionRestore": "Rétablir",
+		"emptyMessage": "Aucun événement trouvé.",
+		"errorLoadFailed": "Échec du chargement des événements.",
+		"errorActionFailed": "Échec de la mise à jour du statut de l'événement.",
+		"reason": "Motif",
+		"noLocation": "Lieu non précisé",
+		"free": "Gratuit",
+		"unlimited": "Illimité",
+		"organizer": "Organisateur",
+		"dateTime": "Date & Heure",
+		"location": "Lieu",
+		"price": "Prix",
+		"capacity": "Capacité",
+		"description": "Description",
+		"rejectionReason": "Motif du refus",
+		"close": "Fermer",
+		"rejectModalTitle": "Refuser l'événement",
+		"rejectModalMessage": "Veuillez indiquer un motif de refus pour « {{title}} ». L'organisateur verra ce retour.",
+		"reasonLabel": "Motif du refus",
+		"reasonPlaceholder": "Expliquez pourquoi cet événement ne peut pas être approuvé...",
+		"reasonRequired": "Le motif du refus est obligatoire.",
+		"reasonMinLength": "Le motif du refus doit contenir au moins 5 caractères.",
+		"reasonMaxLength": "Le motif du refus ne doit pas dépasser 500 caractères.",
+		"cancel": "Annuler",
+		"confirmReject": "Refuser l'événement",
+		"suspendModalTitle": "Suspendre l'événement",
+		"suspendModalMessage": "Êtes-vous sûr de vouloir suspendre « {{title}} » ? La vente de billets s'arrêtera immédiatement et s'il est restauré plus tard, il repassera au statut Approuvé et l'organisateur devra le republier.",
+		"confirmSuspend": "Suspendre l'événement"
+	},
+	"AdminUsers": {
+		"headerBadge": "Gestion de la plateforme",
+		"headerTitle": "Utilisateurs",
+		"headerSubtitle": "Gérer les rôles, les accès et la santé des comptes sur Eventra.",
+		"filters": {
+			"searchPlaceholder": "Rechercher par nom",
+			"roleLabel": "Rôle",
+			"allRoles": "Tous les rôles",
+			"roleUser": "Utilisateur",
+			"roleOrganizer": "Organisateur",
+			"roleAdmin": "Administrateur",
+			"statusLabel": "Statut",
+			"allStatuses": "Tous les statuts",
+			"statusActive": "Actif",
+			"statusInactive": "Inactif"
+		},
+		"table": {
+			"colUser": "Utilisateur",
+			"colRole": "Rôle",
+			"colStatus": "Statut",
+			"colEmail": "Email",
+			"colActions": "Actions",
+			"joined": "Inscrit en {{month}} {{year}}",
+			"currentAccount": "Compte actuel · Auto-désactivation protégée",
+			"emptyMessage": "Aucun utilisateur trouvé correspondant à vos critères.",
+			"errorLoadFailed": "Échec du chargement des utilisateurs.",
+			"errorDeleteFailed": "Échec de la suppression de l'utilisateur."
+		},
+		"actions": {
+			"view": "Voir",
+			"deactivate": "Désactiver / Bannir",
+			"activate": "Activer",
+			"delete": "Supprimer",
+			"protected": "Protégé",
+			"changeRole": "Changer de rôle",
+			"cannotChangeSelfRole": "Impossible de modifier votre propre rôle"
+		},
+		"modals": {
+			"viewTitle": "Détails de l'utilisateur",
+			"viewSubtitle": "Aperçu du compte et activité sur la plateforme",
+			"personalInfo": "Informations du compte",
+			"activityStats": "Activité sur la plateforme",
+			"totalEvents": "Événements créés",
+			"bio": "Biographie",
+			"location": "Emplacement",
+			"noBio": "Aucune biographie fournie.",
+			"notSpecified": "Non précisé",
+			"language": "Langue préférée",
+			"theme": "Thème",
+			"joinedDate": "Date d'inscription",
+			"lastUpdated": "Dernière mise à jour",
+			"deactivateTitle": "Désactiver le compte utilisateur",
+			"deactivateMessage": "Êtes-vous sûr de vouloir désactiver le compte de \"{{name}}\" ? L'utilisateur sera immédiatement empêché de se connecter.",
+			"activateTitle": "Activer le compte utilisateur",
+			"activateMessage": "Êtes-vous sûr de vouloir réactiver le compte de \"{{name}}\" ? L'utilisateur retrouvera l'accès à la plateforme.",
+			"changeRoleTitle": "Modifier le rôle de l'utilisateur",
+			"changeRoleMessage": "Sélectionnez le nouveau niveau de permission pour \"{{name}}\" :",
+			"roleUserDesc": "Participant standard. Peut consulter les événements, acheter des billets et gérer son profil.",
+			"roleOrganizerDesc": "Hôte d'événements. Peut créer et publier des événements, gérer la billetterie.",
+			"roleAdminDesc": "Administrateur de la plateforme. Accès administratif complet à la modération.",
+			"saveRole": "Enregistrer le rôle",
+			"savingRole": "Enregistrement...",
+			"deleteTitle": "Supprimer le compte utilisateur",
+			"deleteMessage": "Êtes-vous sûr de vouloir supprimer définitivement \"{{name}}\" ({{email}}) ? Tous ses événements, billets et données seront supprimés. Cette action est irréversible.",
+			"deletingUser": "Suppression...",
+			"cancel": "Annuler",
+			"close": "Fermer"
+		}
 	},
 	"ApiErrors": {
 		"ADMIN_PROTECTED": "Les comptes administrateur sont protégés contre cette action.",
@@ -78,7 +208,6 @@
 		"INVALID_REFRESH_TOKEN": "Votre session est invalide ou expirée. Veuillez vous reconnecter.",
 		"REFRESH_TOKEN_MISSING": "Aucune session active trouvée. Veuillez vous reconnecter.",
 		"SELF_ACTION_FORBIDDEN": "Vous ne pouvez pas effectuer cette action sur votre propre compte.",
-		"USERNAME_TAKEN": "Ce nom d’utilisateur est déjà pris.",
 		"INVALID_IMAGE": "Le fichier image est invalide ou endommagé.",
 		"INVALID_MULTIPART": "Impossible de lire le fichier envoyé. Sélectionnez le fichier et réessayez.",
 		"INVALID_NOTIFICATION_ID": "Identifiant de notification invalide.",
@@ -110,6 +239,17 @@
 		"USER_INACTIVE": "Votre compte a été désactivé. Veuillez contacter l'assistance.",
 		"USER_NOT_FOUND": "Utilisateur introuvable.",
 		"VALIDATION_ERROR": "Vérifiez les informations saisies et réessayez."
+	},
+	"AuthLayout": {
+		"brandName": "Eventra",
+		"badge": "Conçu pour des moments mémorables",
+		"titlePart1": "Tout commence",
+		"titlePart2": "par être là.",
+		"description": "Découvrez, créez et gérez des événements qui rassemblent les gens.",
+		"testimonialQuote": "« Eventra a rendu l'organisation de notre sommet communautaire tellement fluide. »",
+		"testimonialAuthor": "Monir F.",
+		"testimonialRole": "Organisateur communautaire",
+		"backToEventra": "Retour à Eventra"
 	},
 	"AuthValidation": {
 		"confirmPasswordRequired": "Veuillez confirmer votre mot de passe",
@@ -231,6 +371,96 @@
 		"successTitle": "Billet validé",
 		"title": "Valider un billet"
 	},
+	"CreateEvent": {
+		"badge": "CRÉATION D'ÉVÉNEMENT",
+		"workspaceBadge": "CRÉATION D'ÉVÉNEMENT",
+		"title": "Créer un nouvel événement",
+		"subtitle": "Remplissez les détails ci-dessous pour organiser et publier votre événement.",
+		"backToEvents": "Retour aux événements"
+	},
+	"Dashboard": {
+		"errorActionFailed": "Échec de l'action",
+		"errorPublish": "Échec de la publication de l'événement",
+		"errorSubmit": "Échec de la soumission de l'événement",
+		"subtitle": "Suivez vos événements, traitez les actions en attente et consultez votre programme à venir.",
+		"title": "Aperçu du tableau de bord",
+		"viewMyEvents": "Mes Événements"
+	},
+	"DashboardStats": {
+		"statPending": "En attente de validation",
+		"statPendingDesc": "En attente de l'administrateur",
+		"statPublished": "Publiés",
+		"statPublishedDesc": "En ligne et réservables",
+		"statTicketsSold": "Billets vendus",
+		"statTicketsSoldDesc": "Billets actifs et utilisés",
+		"statTicketsSoldError": "Impossible de charger les billets",
+		"statTotal": "Total des événements",
+		"statTotalDesc": "Tous les événements créés"
+	},
+	"DataCard": {
+		"statusDraft": "Brouillon",
+		"statusPending": "En attente",
+		"statusApproved": "Approuvé",
+		"statusPublished": "Publié",
+		"statusRejected": "Refusé",
+		"statusSuspended": "Suspendu",
+		"statusCompleted": "Terminé",
+		"unlimited": "Illimité",
+		"coverAlt": "Image de couverture",
+		"reason": "Motif :"
+	},
+	"DataTable": {
+		"statusDraft": "Brouillon",
+		"statusPending": "En attente",
+		"statusApproved": "Approuvé",
+		"statusPublished": "Publié",
+		"statusRejected": "Refusé",
+		"statusSuspended": "Suspendu",
+		"statusCompleted": "Terminé",
+		"tableUnlimited": "Illimité",
+		"errorLoadFailed": "Échec du chargement de la liste des événements.",
+		"emptyMessage": "Aucun événement ne correspond à vos critères de recherche.",
+		"tableEvent": "Événement",
+		"tableStatus": "Statut",
+		"tableDate": "Date",
+		"tableTickets": "Billets",
+		"tableActions": "Actions",
+		"coverAlt": "Image de couverture",
+		"tableReason": "Motif :"
+	},
+	"DataToolbar": {
+		"searchPlaceholder": "Rechercher des événements par titre",
+		"sortBy": "Trier par :",
+		"sortNewest": "Récemment créés",
+		"sortDate": "Date de l'événement (plus ancienne)"
+	},
+	"DeleteModal": {
+		"modalDeleteTitle": "Supprimer l'événement",
+		"modalDeleteMessage": "Êtes-vous sûr de vouloir supprimer l'événement \"{{title}}\" ? Cette action est irréversible.",
+		"modalCancel": "Annuler",
+		"modalDeleting": "Suppression...",
+		"modalDelete": "Supprimer"
+	},
+	"EditEvent": {
+		"badge": "ÉDITION D'ÉVÉNEMENT",
+		"title": "Modifier l'événement",
+		"backToEvents": "Retour aux événements",
+		"loading": "Chargement de l'événement…",
+		"loadError": "Impossible de charger cet événement.",
+		"rejectionTitle": "Refusé par un administrateur",
+		"ineligibleTitle": "Cet événement ne peut pas être modifié",
+		"ineligibleBody": "Seuls les événements en brouillon ou refusés peuvent être modifiés. Les événements publiés ou terminés sont en lecture seule."
+	},
+	"EventActionButtons": {
+		"actionEdit": "Modifier",
+		"actionSubmitting": "Soumission...",
+		"actionSubmit": "Soumettre",
+		"actionView": "Voir",
+		"actionPublishing": "Publication...",
+		"actionPublish": "Publier",
+		"actionUnpublishing": "Dépublication...",
+		"actionUnpublish": "Dépublier"
+	},
 	"EventCard": {
 		"free": "Gratuit",
 		"locationNotProvided": "Lieu non renseigné",
@@ -287,6 +517,29 @@
 			"invalidEmail": "Saisissez une adresse e-mail valide.",
 			"invalidPhone": "Saisissez un numéro de mobile marocain, par exemple 0612345678."
 		}
+	},
+	"EventFilters": {
+		"anyDate": "Toutes les dates",
+		"anyPrice": "Tous les prix",
+		"clearAll": "Tout effacer",
+		"customRange": "Période personnalisée",
+		"date": "Date",
+		"free": "Gratuit",
+		"from": "Du",
+		"location": "Lieu",
+		"maxPrice": "Prix max",
+		"minPrice": "Prix min",
+		"paid": "Payant",
+		"price": "Prix",
+		"priceRange": "Fourchette de prix",
+		"sort": "Trier par",
+		"sortCreatedAtDesc": "Plus récents",
+		"sortDateAsc": "Date : bientôt",
+		"sortDateDesc": "Date : plus tard",
+		"sortPriceAsc": "Prix : croissant",
+		"sortPriceDesc": "Prix : décroissant",
+		"to": "Au",
+		"upcoming": "À venir"
 	},
 	"EventForm": {
 		"sections": {
@@ -370,55 +623,6 @@
 			"endInFuture": "La date de fin doit être dans le futur"
 		}
 	},
-	"OrganizerTips": {
-		"title": "Conseils aux organisateurs",
-		"description": "Bonnes pratiques pour une annonce d’événement réussie",
-		"items": {
-			"image": {
-				"title": "Choisissez une image de couverture de qualité",
-				"body": "Choisissez une image horizontale (16:9) d’au moins 1280×720 px. Les photos nettes et lumineuses attirent nettement plus de participants que les images floues ou les bannières trop chargées en texte."
-			},
-			"title": {
-				"title": "Rédigez un titre accrocheur",
-				"body": "Limitez-vous à 60 caractères. Commencez par le terme le plus marquant — le nom de l’événement, de l’artiste ou le thème — afin qu’il ressorte dans les résultats de recherche et les listes."
-			},
-			"description": {
-				"title": "Expliquez ce que les participants y gagneront",
-				"body": "Répondez aux 5 questions : qui, quoi, quand, où et pourquoi. Présentez d’abord les points forts sous forme de liste, puis ajoutez le contexte. Évitez les longs blocs de texte : la plupart des lecteurs parcourent le contenu."
-			},
-			"location": {
-				"title": "Précisez le lieu",
-				"body": "Indiquez l’adresse complète ou un repère facile à reconnaître. Pour un événement en ligne, indiquez « En ligne » et précisez la plateforme (Zoom, Google Meet…) dans la description."
-			},
-			"pricing": {
-				"title": "Fixez un prix équitable",
-				"body": "Les événements gratuits attirent un public plus large, mais peuvent connaître davantage d’absences. Si l’événement est payant, justifiez clairement le prix dans la description afin de limiter les abandons de réservation."
-			}
-		}
-	},
-	"EventFilters": {
-		"anyDate": "Toutes les dates",
-		"anyPrice": "Tous les prix",
-		"clearAll": "Tout effacer",
-		"customRange": "Période personnalisée",
-		"date": "Date",
-		"free": "Gratuit",
-		"from": "Du",
-		"location": "Lieu",
-		"maxPrice": "Prix max",
-		"minPrice": "Prix min",
-		"paid": "Payant",
-		"price": "Prix",
-		"priceRange": "Fourchette de prix",
-		"sort": "Trier par",
-		"sortCreatedAtDesc": "Plus récents",
-		"sortDateAsc": "Date : bientôt",
-		"sortDateDesc": "Date : plus tard",
-		"sortPriceAsc": "Prix : croissant",
-		"sortPriceDesc": "Prix : décroissant",
-		"to": "Au",
-		"upcoming": "À venir"
-	},
 	"EventSearchModal": {
 		"eventsEmpty": "Aucun événement disponible.",
 		"eventsError": "Échec du chargement des événements.",
@@ -466,11 +670,22 @@
 		"showingEvents_other": "{{count}} événements affichés",
 		"welcomeBack": "Bon retour"
 	},
+	"HomeAbout": {
+		"label": "À propos d'Eventra",
+		"title": "Conçu pour les organisateurs et les participants",
+		"description": "Eventra rassemble les communautés grâce à une découverte simple d'événements, une billetterie QR instantanée et des mises à jour en temps réel.",
+		"languagesTitle": "Français, anglais et arabe",
+		"languagesDescription": "Passez facilement d'une interface LTR à une interface RTL.",
+		"ticketsTitle": "Validation QR instantanée",
+		"ticketsDescription": "Réservez des événements gratuits ou payants et scannez vos billets sur place.",
+		"updatesTitle": "Notifications en direct",
+		"updatesDescription": "Restez informé des validations, réservations et modifications."
+	},
 	"HomeBenefits": {
 		"bookingDescription": "Réservez en quelques clics et gardez tous vos billets au même endroit.",
 		"bookingTitle": "Réservation simple et sécurisée",
-		"communityDescription": "Suivez des organisateurs et trouvez des expériences avec des gens qui vous ressemblent.",
-		"communityTitle": "Pensé pour la communauté",
+		"communityDescription": "Recevez des notifications instantanées dès qu'une réservation est confirmée ou qu'un événement change.",
+		"communityTitle": "Mises à jour en temps réel",
 		"curatedDescription": "Découvrez des expériences soigneusement sélectionnées auprès d’organisateurs de confiance.",
 		"curatedTitle": "Des événements qui valent le détour",
 		"label": "Pourquoi Eventra ?",
@@ -483,7 +698,7 @@
 		"title": "Catégories"
 	},
 	"HomeEventTabs": {
-		"allUpcoming": "À venir",
+		"allUpcoming": "Tous",
 		"label": "Filtrer les événements par date",
 		"thisMonth": "Ce mois-ci",
 		"thisWeek": "Cette semaine",
@@ -492,6 +707,16 @@
 	},
 	"HomeHero": {
 		"title": "Trouvez votre prochaine expérience inoubliable"
+	},
+	"HomeHowItWorks": {
+		"label": "Comment ça marche",
+		"title": "De la découverte à l'entrée en 3 étapes",
+		"step1Title": "Explorez les événements",
+		"step1Description": "Filtrez les événements tech, gaming, musique et sport par catégorie, date ou tarif.",
+		"step2Title": "Réservez votre place",
+		"step2Description": "Obtenez un billet gratuit en un clic ou payez en toute sécurité via Stripe.",
+		"step3Title": "Participez avec votre QR",
+		"step3Description": "Retrouvez votre billet QR à tout moment pour un accueil rapide sur place."
 	},
 	"HomeOrganizerBanner": {
 		"description": "Créez des pages d’événement, vendez des billets et développez votre communauté avec des outils qui simplifient chaque étape.",
@@ -580,21 +805,143 @@
 		"viewEvent": "Voir les détails de l'événement"
 	},
 	"Navbar": {
+		"about": "À propos",
 		"adminDashboard": "Tableau de bord administrateur",
 		"brandName": "Eventra",
 		"dashboard": "Tableau de bord",
-		"discover": "Découvrir",
+		"discover": "Accueil",
+		"events": "Événements",
+		"howItWorks": "Comment ça marche",
 		"login": "Se connecter",
 		"myTickets": "Billets des événements",
 		"signup": "S'inscrire"
+	},
+	"NeedsAttentionSection": {
+		"actionEdit": "Modifier",
+		"actionPublish": "Publier",
+		"actionPublishing": "Publication...",
+		"actionSubmit": "Soumettre",
+		"actionSubmitting": "Soumission...",
+		"coverAlt": "Image de couverture",
+		"emptyDescription": "Aucun événement en brouillon, approuvé ou refusé n'attend votre action.",
+		"emptyTitle": "Tout est à jour !",
+		"errorLoadFailed": "Échec du chargement de la liste des événements.",
+		"reason": "Motif :",
+		"statusApproved": "Approuvé",
+		"statusDraft": "Brouillon",
+		"statusRejected": "Refusé",
+		"subtitle": "Événements prêts à être publiés, brouillons à soumettre ou refus à corriger.",
+		"title": "Action requise",
+		"viewAll": "Voir tout"
 	},
 	"NotFound": {
 		"badge": "Erreur 404",
 		"description": "La page que vous recherchez n'existe pas ou a peut-être été déplacée.",
 		"title": "Page introuvable"
 	},
+	"Notifications": {
+		"title": "Notifications",
+		"markAllRead": "Tout marquer comme lu",
+		"empty": "Aucune notification pour le moment",
+		"reconnecting": "Reconnexion…",
+		"generic": "Vous avez une nouvelle notification",
+		"viewAll": "Tout voir",
+		"actions": {
+			"ticketBooked": "Votre billet pour {{event}} est confirmé",
+			"ticketCancelled": "Votre billet pour {{event}} a été annulé",
+			"ticketUsed": "Votre billet pour {{event}} a été contrôlé",
+			"eventApproved": "Votre événement {{event}} a été approuvé",
+			"eventRejected": "Votre événement {{event}} a été refusé",
+			"eventRejectedReason": "Votre événement {{event}} a été refusé : {{reason}}",
+			"eventSubmitted": "Votre événement {{event}} a été soumis pour examen",
+			"eventAwaiting": "Un nouvel événement attend une validation : {{event}}",
+			"eventReminder": "Rappel pour {{event}}",
+			"eventSuspended": "L’événement {{event}} a été suspendu",
+			"eventRestored": "L’événement {{event}} a été rétabli",
+			"eventDeleted": "L’événement {{event}} a été supprimé",
+			"eventUpdated": "Les détails de {{event}} ont changé",
+			"eventUnpublished": "L’événement {{event}} n’est plus publié",
+			"eventCompleted": "L’événement {{event}} est terminé",
+			"roleChanged": "Le rôle de votre compte est maintenant {{role}}",
+			"applicationSubmitted": "Une nouvelle demande d’organisateur attend votre examen",
+			"applicationApproved": "Votre demande d’organisateur a été approuvée. Vous pouvez désormais créer des événements.",
+			"applicationRejected": "Votre demande d’organisateur a été refusée",
+			"ticketBookedNoEvent": "Votre billet est confirmé",
+			"ticketSold": "Un billet pour {{event}} a été vendu",
+			"ticketSoldNoEvent": "Un billet a été vendu",
+			"ticketCancelledNoEvent": "Votre billet a été annulé",
+			"ticketUsedNoEvent": "Votre billet a été contrôlé",
+			"eventApprovedNoEvent": "Votre événement a été approuvé",
+			"eventRejectedNoEvent": "Votre événement a été refusé",
+			"eventRejectedReasonNoEvent": "Votre événement a été refusé : {{reason}}",
+			"eventSubmittedNoEvent": "Votre événement a été soumis pour examen",
+			"eventAwaitingNoEvent": "Un nouvel événement attend une validation",
+			"eventReminderNoEvent": "Rappel pour votre événement",
+			"ticketCancelledByAttendee": "Un billet pour {{event}} a été annulé",
+			"ticketCancelledByAttendeeNoEvent": "Un billet a été annulé",
+			"eventCreated": "Votre événement {{event}} a été créé",
+			"eventCreatedNoEvent": "Votre événement a été créé",
+			"eventPublished": "Votre événement {{event}} est maintenant publié",
+			"eventPublishedNoEvent": "Votre événement est maintenant publié",
+			"checkoutExpired": "Votre session de paiement a expiré et la place a été libérée",
+			"paymentNeedsRefund": "Un paiement a été reçu sans billet et doit être remboursé",
+			"accountDeactivated": "Votre compte a été désactivé",
+			"accountReactivated": "Votre compte a été réactivé"
+		},
+		"bellLabel_one": "Notifications, {{count}} non lue",
+		"bellLabel_other": "Notifications, {{count}} non lues",
+		"roles": {
+			"user": "utilisateur",
+			"organizer": "organisateur",
+			"admin": "administrateur"
+		}
+	},
+	"NotificationsPage": {
+		"title": "Notifications",
+		"subtitle": "Mises à jour concernant vos billets et vos événements.",
+		"tabAll": "Toutes",
+		"tabUnread": "Non lues",
+		"emptyAll": "Aucune notification pour le moment",
+		"emptyUnread": "Vous êtes à jour",
+		"emptyUnreadFiltered": "Aucune notification non lue sur cette page",
+		"loadMore": "Charger plus",
+		"errorLoad": "Impossible de charger les notifications",
+		"actionFailed": "Impossible de mettre à jour les notifications"
+	},
 	"OAuthCallback": {
 		"completingGoogle": "Connexion avec Google en cours..."
+	},
+	"OrganizerTips": {
+		"title": "Conseils aux organisateurs",
+		"description": "Bonnes pratiques pour une annonce d’événement réussie",
+		"items": {
+			"image": {
+				"title": "Choisissez une image de couverture de qualité",
+				"body": "Choisissez une image horizontale (16:9) d’au moins 1280×720 px. Les photos nettes et lumineuses attirent nettement plus de participants que les images floues ou les bannières trop chargées en texte."
+			},
+			"title": {
+				"title": "Rédigez un titre accrocheur",
+				"body": "Limitez-vous à 60 caractères. Commencez par le terme le plus marquant — le nom de l’événement, de l’artiste ou le thème — afin qu’il ressorte dans les résultats de recherche et les listes."
+			},
+			"description": {
+				"title": "Expliquez ce que les participants y gagneront",
+				"body": "Répondez aux 5 questions : qui, quoi, quand, où et pourquoi. Présentez d’abord les points forts sous forme de liste, puis ajoutez le contexte. Évitez les longs blocs de texte : la plupart des lecteurs parcourent le contenu."
+			},
+			"location": {
+				"title": "Précisez le lieu",
+				"body": "Indiquez l’adresse complète ou un repère facile à reconnaître. Pour un événement en ligne, indiquez « En ligne » et précisez la plateforme (Zoom, Google Meet…) dans la description."
+			},
+			"pricing": {
+				"title": "Fixez un prix équitable",
+				"body": "Les événements gratuits attirent un public plus large, mais peuvent connaître davantage d’absences. Si l’événement est payant, justifiez clairement le prix dans la description afin de limiter les abandons de réservation."
+			}
+		}
+	},
+	"PageHeader": {
+		"workspaceBadge": "Espace organisateur",
+		"title": "Mes Événements",
+		"subtitle": "Créez, examinez et gérez chaque étape de vos événements.",
+		"createButton": "Créer un événement"
 	},
 	"Pagination": {
 		"next": "Suivant",
@@ -659,6 +1006,16 @@
 	"ProtectedRoute": {
 		"loading": "Chargement..."
 	},
+	"PublishedEventsSection": {
+		"actionView": "Voir",
+		"coverAlt": "Image de couverture",
+		"emptyDescription": "Aucun événement publié pour le moment.",
+		"errorLoadFailed": "Échec du chargement des événements publiés.",
+		"subtitle": "Vos événements en ligne et la disponibilité des billets.",
+		"title": "Événements publiés",
+		"unlimited": "Illimité",
+		"viewAll": "Voir tout"
+	},
 	"Register": {
 		"alreadyHaveAccount": "Vous avez déjà un compte ?",
 		"and": "et",
@@ -705,136 +1062,6 @@
 		"events": "Événements",
 		"organizerApplications": "Demandes d'organisateur",
 		"workspace": "Espace de travail"
-	},
-	"AdminApplications": {
-		"badge": "Gestion de la plateforme",
-		"title": "Demandes d'organisateur",
-		"subtitle": "Examinez les demandes, consultez les PDF soumis et approuvez ou refusez les candidatures.",
-		"tableApplicant": "Candidat",
-		"tableReason": "Motif",
-		"tableDate": "Soumise le",
-		"tableStatus": "Statut",
-		"tableDocument": "Document",
-		"tableActions": "Actions",
-		"openPdf": "Ouvrir le PDF",
-		"openPdfError": "Impossible d'ouvrir le PDF de la demande.",
-		"actionApprove": "Approuver",
-		"actionReject": "Refuser",
-		"emptyMessage": "Aucune demande d'organisateur trouvée.",
-		"errorLoadFailed": "Échec du chargement des demandes.",
-		"errorActionFailed": "Échec de la mise à jour du statut de la demande."
-	},
-	"AdminUsers": {
-		"headerBadge": "Gestion de la plateforme",
-		"headerTitle": "Utilisateurs",
-		"headerSubtitle": "Gérer les rôles, les accès et la santé des comptes sur Eventra.",
-		"filters": {
-			"searchPlaceholder": "Rechercher par nom",
-			"roleLabel": "Rôle",
-			"allRoles": "Tous les rôles",
-			"roleUser": "Utilisateur",
-			"roleOrganizer": "Organisateur",
-			"roleAdmin": "Administrateur",
-			"statusLabel": "Statut",
-			"allStatuses": "Tous les statuts",
-			"statusActive": "Actif",
-			"statusInactive": "Inactif"
-		},
-		"table": {
-			"colUser": "Utilisateur",
-			"colRole": "Rôle",
-			"colStatus": "Statut",
-			"colEmail": "Email",
-			"colActions": "Actions",
-			"joined": "Inscrit en {{month}} {{year}}",
-			"currentAccount": "Compte actuel · Auto-désactivation protégée",
-			"emptyMessage": "Aucun utilisateur trouvé correspondant à vos critères.",
-			"errorLoadFailed": "Échec du chargement des utilisateurs.",
-			"errorDeleteFailed": "Échec de la suppression de l'utilisateur."
-		},
-		"actions": {
-			"view": "Voir",
-			"deactivate": "Désactiver / Bannir",
-			"activate": "Activer",
-			"delete": "Supprimer",
-			"protected": "Protégé",
-			"changeRole": "Changer de rôle",
-			"cannotChangeSelfRole": "Impossible de modifier votre propre rôle"
-		},
-		"modals": {
-			"viewTitle": "Détails de l'utilisateur",
-			"viewSubtitle": "Aperçu du compte et activité sur la plateforme",
-			"personalInfo": "Informations du compte",
-			"activityStats": "Activité sur la plateforme",
-			"totalEvents": "Événements créés",
-			"bio": "Biographie",
-			"location": "Emplacement",
-			"noBio": "Aucune biographie fournie.",
-			"notSpecified": "Non précisé",
-			"language": "Langue préférée",
-			"theme": "Thème",
-			"joinedDate": "Date d'inscription",
-			"lastUpdated": "Dernière mise à jour",
-			"deactivateTitle": "Désactiver le compte utilisateur",
-			"deactivateMessage": "Êtes-vous sûr de vouloir désactiver le compte de \"{{name}}\" ? L'utilisateur sera immédiatement empêché de se connecter.",
-			"activateTitle": "Activer le compte utilisateur",
-			"activateMessage": "Êtes-vous sûr de vouloir réactiver le compte de \"{{name}}\" ? L'utilisateur retrouvera l'accès à la plateforme.",
-			"changeRoleTitle": "Modifier le rôle de l'utilisateur",
-			"changeRoleMessage": "Sélectionnez le nouveau niveau de permission pour \"{{name}}\" :",
-			"roleUserDesc": "Participant standard. Peut consulter les événements, acheter des billets et gérer son profil.",
-			"roleOrganizerDesc": "Hôte d'événements. Peut créer et publier des événements, gérer la billetterie.",
-			"roleAdminDesc": "Administrateur de la plateforme. Accès administratif complet à la modération.",
-			"saveRole": "Enregistrer le rôle",
-			"savingRole": "Enregistrement...",
-			"deleteTitle": "Supprimer le compte utilisateur",
-			"deleteMessage": "Êtes-vous sûr de vouloir supprimer définitivement \"{{name}}\" ({{email}}) ? Tous ses événements, billets et données seront supprimés. Cette action est irréversible.",
-			"deletingUser": "Suppression...",
-			"cancel": "Annuler",
-			"close": "Fermer"
-		}
-	},
-	"AdminEvents": {
-		"badge": "Gestion de la plateforme",
-		"title": "Modération des événements",
-		"subtitle": "Examinez, approuvez, refusez et modérez tous les événements des organisateurs.",
-		"tableEvent": "Événement",
-		"tableOrganizer": "Organisateur",
-		"tableStatus": "Statut",
-		"tableDate": "Date & Lieu",
-		"tablePriceTickets": "Prix & Billets",
-		"tableActions": "Actions",
-		"actionView": "Voir",
-		"actionApprove": "Approuver",
-		"actionReject": "Refuser",
-		"actionSuspend": "Suspendre",
-		"actionRestore": "Rétablir",
-		"emptyMessage": "Aucun événement trouvé.",
-		"errorLoadFailed": "Échec du chargement des événements.",
-		"errorActionFailed": "Échec de la mise à jour du statut de l'événement.",
-		"reason": "Motif",
-		"noLocation": "Lieu non précisé",
-		"free": "Gratuit",
-		"unlimited": "Illimité",
-		"organizer": "Organisateur",
-		"dateTime": "Date & Heure",
-		"location": "Lieu",
-		"price": "Prix",
-		"capacity": "Capacité",
-		"description": "Description",
-		"rejectionReason": "Motif du refus",
-		"close": "Fermer",
-		"rejectModalTitle": "Refuser l'événement",
-		"rejectModalMessage": "Veuillez indiquer un motif de refus pour « {{title}} ». L'organisateur verra ce retour.",
-		"reasonLabel": "Motif du refus",
-		"reasonPlaceholder": "Expliquez pourquoi cet événement ne peut pas être approuvé...",
-		"reasonRequired": "Le motif du refus est obligatoire.",
-		"reasonMinLength": "Le motif du refus doit contenir au moins 5 caractères.",
-		"reasonMaxLength": "Le motif du refus ne doit pas dépasser 500 caractères.",
-		"cancel": "Annuler",
-		"confirmReject": "Refuser l'événement",
-		"suspendModalTitle": "Suspendre l'événement",
-		"suspendModalMessage": "Êtes-vous sûr de vouloir suspendre « {{title}} » ? La vente de billets s'arrêtera immédiatement et s'il est restauré plus tard, il repassera au statut Approuvé et l'organisateur devra le republier.",
-		"confirmSuspend": "Suspendre l'événement"
 	},
 	"SystemStatus": {
 		"card": {
@@ -921,209 +1148,5 @@
 	},
 	"UseEvents": {
 		"error": "Échec du chargement des événements."
-	},
-	"PageHeader": {
-		"workspaceBadge": "Espace organisateur",
-		"title": "Mes Événements",
-		"subtitle": "Créez, examinez et gérez chaque étape de vos événements.",
-		"createButton": "Créer un événement"
-	},
-	"DataToolbar": {
-		"searchPlaceholder": "Rechercher des événements par titre",
-		"sortBy": "Trier par :",
-		"sortNewest": "Récemment créés",
-		"sortDate": "Date de l'événement (plus ancienne)"
-	},
-	"DeleteModal": {
-		"modalDeleteTitle": "Supprimer l'événement",
-		"modalDeleteMessage": "Êtes-vous sûr de vouloir supprimer l'événement \"{{title}}\" ? Cette action est irréversible.",
-		"modalCancel": "Annuler",
-		"modalDeleting": "Suppression...",
-		"modalDelete": "Supprimer"
-	},
-	"EventActionButtons": {
-		"actionEdit": "Modifier",
-		"actionSubmitting": "Soumission...",
-		"actionSubmit": "Soumettre",
-		"actionView": "Voir",
-		"actionPublishing": "Publication...",
-		"actionPublish": "Publier",
-		"actionUnpublishing": "Dépublication...",
-		"actionUnpublish": "Dépublier"
-	},
-	"DataTable": {
-		"statusDraft": "Brouillon",
-		"statusPending": "En attente",
-		"statusApproved": "Approuvé",
-		"statusPublished": "Publié",
-		"statusRejected": "Refusé",
-		"statusSuspended": "Suspendu",
-		"statusCompleted": "Terminé",
-		"tableUnlimited": "Illimité",
-		"errorLoadFailed": "Échec du chargement de la liste des événements.",
-		"emptyMessage": "Aucun événement ne correspond à vos critères de recherche.",
-		"tableEvent": "Événement",
-		"tableStatus": "Statut",
-		"tableDate": "Date",
-		"tableTickets": "Billets",
-		"tableActions": "Actions",
-		"coverAlt": "Image de couverture",
-		"tableReason": "Motif :"
-	},
-	"DataCard": {
-		"statusDraft": "Brouillon",
-		"statusPending": "En attente",
-		"statusApproved": "Approuvé",
-		"statusPublished": "Publié",
-		"statusRejected": "Refusé",
-		"statusSuspended": "Suspendu",
-		"statusCompleted": "Terminé",
-		"unlimited": "Illimité",
-		"coverAlt": "Image de couverture",
-		"reason": "Motif :"
-	},
-	"AuthLayout": {
-		"brandName": "Eventra",
-		"badge": "Conçu pour des moments mémorables",
-		"titlePart1": "Tout commence",
-		"titlePart2": "par être là.",
-		"description": "Découvrez, créez et gérez des événements qui rassemblent les gens.",
-		"testimonialQuote": "« Eventra a rendu l'organisation de notre sommet communautaire tellement fluide. »",
-		"testimonialAuthor": "Monir F.",
-		"testimonialRole": "Organisateur communautaire",
-		"backToEventra": "Retour à Eventra"
-	},
-	"CreateEvent": {
-		"badge": "CRÉATION D'ÉVÉNEMENT",
-		"workspaceBadge": "CRÉATION D'ÉVÉNEMENT",
-		"title": "Créer un nouvel événement",
-		"subtitle": "Remplissez les détails ci-dessous pour organiser et publier votre événement.",
-		"backToEvents": "Retour aux événements"
-	},
-	"EditEvent": {
-		"badge": "ÉDITION D'ÉVÉNEMENT",
-		"title": "Modifier l'événement",
-		"backToEvents": "Retour aux événements",
-		"loading": "Chargement de l'événement…",
-		"loadError": "Impossible de charger cet événement.",
-		"rejectionTitle": "Refusé par un administrateur",
-		"ineligibleTitle": "Cet événement ne peut pas être modifié",
-		"ineligibleBody": "Seuls les événements en brouillon ou refusés peuvent être modifiés. Les événements publiés ou terminés sont en lecture seule."
-	},
-	"Notifications": {
-		"title": "Notifications",
-		"markAllRead": "Tout marquer comme lu",
-		"empty": "Aucune notification pour le moment",
-		"reconnecting": "Reconnexion…",
-		"generic": "Vous avez une nouvelle notification",
-		"viewAll": "Tout voir",
-		"actions": {
-			"ticketBooked": "Votre billet pour {{event}} est confirmé",
-			"ticketCancelled": "Votre billet pour {{event}} a été annulé",
-			"ticketUsed": "Votre billet pour {{event}} a été contrôlé",
-			"eventApproved": "Votre événement {{event}} a été approuvé",
-			"eventRejected": "Votre événement {{event}} a été refusé",
-			"eventRejectedReason": "Votre événement {{event}} a été refusé : {{reason}}",
-			"eventSubmitted": "Votre événement {{event}} a été soumis pour examen",
-			"eventAwaiting": "Un nouvel événement attend une validation : {{event}}",
-			"eventReminder": "Rappel pour {{event}}",
-			"eventSuspended": "L’événement {{event}} a été suspendu",
-			"eventRestored": "L’événement {{event}} a été rétabli",
-			"eventDeleted": "L’événement {{event}} a été supprimé",
-			"eventUpdated": "Les détails de {{event}} ont changé",
-			"eventUnpublished": "L’événement {{event}} n’est plus publié",
-			"eventCompleted": "L’événement {{event}} est terminé",
-			"roleChanged": "Le rôle de votre compte est maintenant {{role}}",
-			"applicationSubmitted": "Une nouvelle demande d’organisateur attend votre examen",
-			"applicationApproved": "Votre demande d’organisateur a été approuvée. Vous pouvez désormais créer des événements.",
-			"applicationRejected": "Votre demande d’organisateur a été refusée",
-			"ticketBookedNoEvent": "Votre billet est confirmé",
-			"ticketSold": "Un billet pour {{event}} a été vendu",
-			"ticketSoldNoEvent": "Un billet a été vendu",
-			"ticketCancelledNoEvent": "Votre billet a été annulé",
-			"ticketUsedNoEvent": "Votre billet a été contrôlé",
-			"eventApprovedNoEvent": "Votre événement a été approuvé",
-			"eventRejectedNoEvent": "Votre événement a été refusé",
-			"eventRejectedReasonNoEvent": "Votre événement a été refusé : {{reason}}",
-			"eventSubmittedNoEvent": "Votre événement a été soumis pour examen",
-			"eventAwaitingNoEvent": "Un nouvel événement attend une validation",
-			"eventReminderNoEvent": "Rappel pour votre événement",
-			"ticketCancelledByAttendee": "Un billet pour {{event}} a été annulé",
-			"ticketCancelledByAttendeeNoEvent": "Un billet a été annulé",
-			"eventCreated": "Votre événement {{event}} a été créé",
-			"eventCreatedNoEvent": "Votre événement a été créé",
-			"eventPublished": "Votre événement {{event}} est maintenant publié",
-			"eventPublishedNoEvent": "Votre événement est maintenant publié",
-			"checkoutExpired": "Votre session de paiement a expiré et la place a été libérée",
-			"paymentNeedsRefund": "Un paiement a été reçu sans billet et doit être remboursé",
-			"accountDeactivated": "Votre compte a été désactivé",
-			"accountReactivated": "Votre compte a été réactivé"
-		},
-		"bellLabel_one": "Notifications, {{count}} non lue",
-		"bellLabel_other": "Notifications, {{count}} non lues",
-		"roles": {
-			"user": "utilisateur",
-			"organizer": "organisateur",
-			"admin": "administrateur"
-		}
-	},
-	"NotificationsPage": {
-		"title": "Notifications",
-		"subtitle": "Mises à jour concernant vos billets et vos événements.",
-		"tabAll": "Toutes",
-		"tabUnread": "Non lues",
-		"emptyAll": "Aucune notification pour le moment",
-		"emptyUnread": "Vous êtes à jour",
-		"emptyUnreadFiltered": "Aucune notification non lue sur cette page",
-		"loadMore": "Charger plus",
-		"errorLoad": "Impossible de charger les notifications",
-		"actionFailed": "Impossible de mettre à jour les notifications"
-	},
-	"Dashboard": {
-		"errorActionFailed": "Échec de l'action",
-		"errorPublish": "Échec de la publication de l'événement",
-		"errorSubmit": "Échec de la soumission de l'événement",
-		"subtitle": "Suivez vos événements, traitez les actions en attente et consultez votre programme à venir.",
-		"title": "Aperçu du tableau de bord",
-		"viewMyEvents": "Mes Événements"
-	},
-	"DashboardStats": {
-		"statPending": "En attente de validation",
-		"statPendingDesc": "En attente de l'administrateur",
-		"statPublished": "Publiés",
-		"statPublishedDesc": "En ligne et réservables",
-		"statTicketsSold": "Billets vendus",
-		"statTicketsSoldDesc": "Billets actifs et utilisés",
-		"statTicketsSoldError": "Impossible de charger les billets",
-		"statTotal": "Total des événements",
-		"statTotalDesc": "Tous les événements créés"
-	},
-	"NeedsAttentionSection": {
-		"actionEdit": "Modifier",
-		"actionPublish": "Publier",
-		"actionPublishing": "Publication...",
-		"actionSubmit": "Soumettre",
-		"actionSubmitting": "Soumission...",
-		"coverAlt": "Image de couverture",
-		"emptyDescription": "Aucun événement en brouillon, approuvé ou refusé n'attend votre action.",
-		"emptyTitle": "Tout est à jour !",
-		"errorLoadFailed": "Échec du chargement de la liste des événements.",
-		"reason": "Motif :",
-		"statusApproved": "Approuvé",
-		"statusDraft": "Brouillon",
-		"statusRejected": "Refusé",
-		"subtitle": "Événements prêts à être publiés, brouillons à soumettre ou refus à corriger.",
-		"title": "Action requise",
-		"viewAll": "Voir tout"
-	},
-	"PublishedEventsSection": {
-		"actionView": "Voir",
-		"coverAlt": "Image de couverture",
-		"emptyDescription": "Aucun événement publié pour le moment.",
-		"errorLoadFailed": "Échec du chargement des événements publiés.",
-		"subtitle": "Vos événements en ligne et la disponibilité des billets.",
-		"title": "Événements publiés",
-		"unlimited": "Illimité",
-		"viewAll": "Voir tout"
 	}
 }

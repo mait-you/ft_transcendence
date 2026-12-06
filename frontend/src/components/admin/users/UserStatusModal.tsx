@@ -20,7 +20,8 @@ export const UserStatusModal = ({ user, isUpdating, onClose, onConfirm }: UserSt
 	const isDeactivating = user.is_active;
 
 	return (
-		<AlertDialog
+		<AlertDialog.Backdrop
+			variant="opaque"
 			isOpen={user !== null}
 			onOpenChange={(isOpen) => {
 				if (!isOpen) {
@@ -28,62 +29,60 @@ export const UserStatusModal = ({ user, isUpdating, onClose, onConfirm }: UserSt
 				}
 			}}
 		>
-			<AlertDialog.Backdrop variant="opaque">
-				<AlertDialog.Container size="md" placement="center">
-					<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
-						<AlertDialog.CloseTrigger />
-						<AlertDialog.Header>
-							<AlertDialog.Icon />
-							<h3
-								id="status-dialog-title"
-								className="font-display text-lg font-bold text-default"
-							>
-								{isDeactivating
-									? t("AdminUsers.modals.deactivateTitle")
-									: t("AdminUsers.modals.activateTitle")}
-							</h3>
-						</AlertDialog.Header>
+			<AlertDialog.Container size="md" placement="center">
+				<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
+					<AlertDialog.CloseTrigger />
+					<AlertDialog.Header>
+						<AlertDialog.Icon />
+						<AlertDialog.Heading
+							id="status-dialog-title"
+							className="font-display text-lg font-bold text-default"
+						>
+							{isDeactivating
+								? t("AdminUsers.modals.deactivateTitle")
+								: t("AdminUsers.modals.activateTitle")}
+						</AlertDialog.Heading>
+					</AlertDialog.Header>
 
-						<AlertDialog.Body>
-							<p
-								id="status-dialog-description"
-								className="text-sm text-secondary leading-relaxed"
-							>
-								{isDeactivating
-									? t("AdminUsers.modals.deactivateMessage", {
-											name: user.display_name,
-										})
-									: t("AdminUsers.modals.activateMessage", {
-											name: user.display_name,
-										})}
-							</p>
-						</AlertDialog.Body>
+					<AlertDialog.Body>
+						<p
+							id="status-dialog-description"
+							className="text-sm text-secondary leading-relaxed"
+						>
+							{isDeactivating
+								? t("AdminUsers.modals.deactivateMessage", {
+										name: user.display_name,
+									})
+								: t("AdminUsers.modals.activateMessage", {
+										name: user.display_name,
+									})}
+						</p>
+					</AlertDialog.Body>
 
-						<AlertDialog.Footer className="flex justify-end gap-3">
-							<Button
-								variant="secondary"
-								size="sm"
-								isDisabled={isUpdating}
-								onClick={onClose}
-							>
-								{t("AdminUsers.modals.cancel")}
-							</Button>
-							<Button
-								variant={isDeactivating ? "danger" : "primary"}
-								size="sm"
-								isPending={isUpdating}
-								isDisabled={isUpdating}
-								onClick={() => onConfirm(user)}
-							>
-								{isDeactivating
-									? t("AdminUsers.actions.deactivate")
-									: t("AdminUsers.actions.activate")}
-							</Button>
-						</AlertDialog.Footer>
-					</AlertDialog.Dialog>
-				</AlertDialog.Container>
-			</AlertDialog.Backdrop>
-		</AlertDialog>
+					<AlertDialog.Footer className="flex justify-end gap-3">
+						<Button
+							variant="secondary"
+							size="sm"
+							isDisabled={isUpdating}
+							onClick={onClose}
+						>
+							{t("AdminUsers.modals.cancel")}
+						</Button>
+						<Button
+							variant={isDeactivating ? "danger" : "primary"}
+							size="sm"
+							isPending={isUpdating}
+							isDisabled={isUpdating}
+							onClick={() => onConfirm(user)}
+						>
+							{isDeactivating
+								? t("AdminUsers.actions.deactivate")
+								: t("AdminUsers.actions.activate")}
+						</Button>
+					</AlertDialog.Footer>
+				</AlertDialog.Dialog>
+			</AlertDialog.Container>
+		</AlertDialog.Backdrop>
 	);
 };
 

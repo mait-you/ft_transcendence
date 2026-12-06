@@ -62,7 +62,7 @@ export const UsersTable = ({
 			<div className="hidden md:block">
 				<Table>
 					<Table.ScrollContainer>
-						<Table.Content>
+						<Table.Content aria-label={t("AdminUsers.table.colUser")}>
 							<Table.Header className="bg-surface-raised">
 								<Table.Column isRowHeader>
 									{t("AdminUsers.table.colUser")}

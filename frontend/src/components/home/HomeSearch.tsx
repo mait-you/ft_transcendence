@@ -15,7 +15,7 @@ export const HomeSearch = ({ state, onChange, onClear }: HomeSearchProps) => {
 
 	return (
 		<div className="flex w-full flex-col gap-3">
-			<TextField>
+			<TextField aria-label={t("Home.searchPlaceholder")}>
 				<Input
 					type="search"
 					value={state.q}

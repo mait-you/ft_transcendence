@@ -84,7 +84,7 @@ export const DataTable = ({
 			<div className="hidden md:block">
 				<Table className="">
 					<Table.ScrollContainer>
-						<Table.Content>
+						<Table.Content aria-label={t("DataTable.tableEvent")}>
 							<Table.Header className="bg-surface-raised">
 								<Table.Column isRowHeader>{t("DataTable.tableEvent")}</Table.Column>
 								<Table.Column>{t("DataTable.tableStatus")}</Table.Column>

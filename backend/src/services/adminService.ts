@@ -33,7 +33,6 @@ const adminUserSelect = {
 	id: true,
 	google_id: true,
 	email: true,
-	username: true,
 	display_name: true,
 	avatar_path: true,
 	banner_path: true,

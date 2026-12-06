@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Modal } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuPlus } from "react-icons/lu";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -167,9 +166,13 @@ export const MyEvents = () => {
 				}}
 			/>
 
-			<Modal isOpen={isDetailsOpen} onOpenChange={setIsDetailsOpen}>
-				{eventToView && <EventDetailsModal event={eventToView} />}
-			</Modal>
+			{eventToView && (
+				<EventDetailsModal
+					event={eventToView}
+					isOpen={isDetailsOpen}
+					onOpenChange={setIsDetailsOpen}
+				/>
+			)}
 		</>
 	);
 };

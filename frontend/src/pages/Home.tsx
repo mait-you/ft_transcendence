@@ -1,15 +1,16 @@
-import { useCallback, useState } from "react";
-import { Modal } from "@heroui/react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 
 import { EventDetailsModal } from "@/components/events/EventDetailsModal";
 import { EventModalMessage } from "@/components/events/EventModalMessage";
 import { Alert } from "@/components/ui";
+import { HomeAbout } from "@/components/home/HomeAbout";
 import { HomeBenefits } from "@/components/home/HomeBenefits";
 import { HomeCategories } from "@/components/home/HomeCategories";
 import { HomeEventTabs } from "@/components/home/HomeEventTabs";
 import { HomeHero } from "@/components/home/HomeHero";
+import { HomeHowItWorks } from "@/components/home/HomeHowItWorks";
 import { HomeOrganizerBanner } from "@/components/home/HomeOrganizerBanner";
 import { HomeSearch } from "@/components/home/HomeSearch";
 import { useEventDetails, useEventFilters, useEventPage } from "@/hooks";
@@ -22,7 +23,16 @@ export const Home = () => {
 	const { events, loading, error } = useEventPage(UPCOMING_EVENTS_FILTERS, 1, 10);
 	const [randomValue] = useState(() => Math.random());
 	const [categoryId, setCategoryId] = useState<string>();
+	const { hash } = useLocation();
 	const [searchParams, setSearchParams] = useSearchParams();
+
+	useEffect(() => {
+		if (!hash) {
+			return;
+		}
+		const target = document.getElementById(hash.slice(1));
+		target?.scrollIntoView({ behavior: "smooth" });
+	}, [hash]);
 	const eventId = searchParams.get("event") ?? undefined;
 	const checkout = searchParams.get("checkout");
 	const checkoutSessionId = searchParams.get("session_id") ?? undefined;
@@ -42,7 +52,7 @@ export const Home = () => {
 
 	return (
 		<>
-			<div className="max-w-page mx-auto flex flex-col w-full gap-12 px-4 py-12">
+			<div className="max-w-page mx-auto flex w-full flex-col gap-16 px-4 py-12 md:gap-20 md:py-16">
 				<HomeHero
 					event={RandomEvent}
 					loading={loading}
@@ -54,36 +64,45 @@ export const Home = () => {
 						/>
 					}
 				/>
-				<HomeCategories selectedId={categoryId} onSelect={setCategoryId} />
-				<HomeEventTabs
-					categoryId={categoryId}
-					advancedFilters={filters.filters}
-					onClearDateRange={() => filters.setFilter("date", { kind: "any" })}
-				/>
+				<HomeAbout />
+				<div id="events" className="flex scroll-mt-24 flex-col gap-8">
+					<HomeCategories selectedId={categoryId} onSelect={setCategoryId} />
+					<HomeEventTabs
+						categoryId={categoryId}
+						advancedFilters={filters.filters}
+						onClearDateRange={() => filters.setFilter("date", { kind: "any" })}
+					/>
+				</div>
+				<HomeHowItWorks />
 				<HomeBenefits />
 				<HomeOrganizerBanner />
 			</div>
-			{eventId && (
-				<Modal isOpen onOpenChange={(isOpen) => !isOpen && clearEventParams()}>
-					{eventLoading ? (
-						<EventModalMessage label={eventError ?? t("Home.loadingEvent")}>
-							<p className="text-secondary">{t("Home.loadingEvent")}</p>
-						</EventModalMessage>
-					) : eventError ? (
-						<EventModalMessage label={eventError ?? t("Home.loadingEvent")}>
-							<Alert variant="danger">{eventError}</Alert>
-						</EventModalMessage>
-					) : event ? (
-						<EventDetailsModal
-							event={event}
-							cancelledCheckout={checkout === "cancelled"}
-							checkoutSessionId={
-								checkout === "success" ? checkoutSessionId : undefined
-							}
-						/>
-					) : null}
-				</Modal>
-			)}
+			{eventId &&
+				(eventLoading ? (
+					<EventModalMessage
+						isOpen
+						onOpenChange={(isOpen) => !isOpen && clearEventParams()}
+						label={eventError ?? t("Home.loadingEvent")}
+					>
+						<p className="text-secondary">{t("Home.loadingEvent")}</p>
+					</EventModalMessage>
+				) : eventError ? (
+					<EventModalMessage
+						isOpen
+						onOpenChange={(isOpen) => !isOpen && clearEventParams()}
+						label={eventError ?? t("Home.loadingEvent")}
+					>
+						<Alert variant="danger">{eventError}</Alert>
+					</EventModalMessage>
+				) : event ? (
+					<EventDetailsModal
+						isOpen
+						onOpenChange={(isOpen) => !isOpen && clearEventParams()}
+						event={event}
+						cancelledCheckout={checkout === "cancelled"}
+						checkoutSessionId={checkout === "success" ? checkoutSessionId : undefined}
+					/>
+				) : null)}
 		</>
 	);
 };

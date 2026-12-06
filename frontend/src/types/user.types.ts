@@ -10,7 +10,6 @@ export interface User {
 	google_id: string | null;
 	email: string;
 	hashed_password: string | null;
-	username: string | null;
 	display_name: string;
 	avatar_path: string | null;
 	banner_path: string | null;
@@ -27,21 +26,13 @@ export interface User {
 
 export type PublicUser = Pick<
 	User,
-	| "id"
-	| "username"
-	| "display_name"
-	| "avatar_path"
-	| "banner_path"
-	| "bio"
-	| "user_role"
-	| "created_at"
+	"id" | "display_name" | "avatar_path" | "banner_path" | "bio" | "user_role" | "created_at"
 >;
 
 export type MeUser = Pick<
 	User,
 	| "id"
 	| "email"
-	| "username"
 	| "display_name"
 	| "avatar_path"
 	| "banner_path"

@@ -19,7 +19,6 @@ import type { UpdateMeInput, UpdatePreferencesInput } from "../validations/userV
 
 const PUBLIC_USER_SELECT = {
 	id: true,
-	username: true,
 	display_name: true,
 	avatar_path: true,
 	banner_path: true,
@@ -31,7 +30,6 @@ const PUBLIC_USER_SELECT = {
 const ME_USER_SELECT = {
 	id: true,
 	email: true,
-	username: true,
 	display_name: true,
 	avatar_path: true,
 	banner_path: true,
@@ -100,10 +98,7 @@ async function searchUsers({
 			where: {
 				is_active: true,
 				...(excludeUserId ? { id: { not: excludeUserId } } : {}),
-				OR: [
-					{ display_name: { contains: q, mode: "insensitive" } },
-					{ username: { contains: q, mode: "insensitive" } },
-				],
+				OR: [{ display_name: { contains: q, mode: "insensitive" } }],
 			},
 			orderBy: { created_at: "desc" },
 			select: PUBLIC_USER_SELECT,

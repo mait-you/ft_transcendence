@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Dropdown, Modal } from "@heroui/react";
+import { Dropdown } from "@heroui/react";
 import { isAxiosError } from "axios";
 import { useTranslation } from "react-i18next";
 import { LuEllipsisVertical, LuMapPin } from "react-icons/lu";
@@ -206,22 +206,30 @@ export const MyTickets = () => {
 				<Pagination page={page} totalPages={meta.totalPages} onPageChange={setPage} />
 			</div>
 			<TicketQrModal ticket={qrTicket} onClose={() => setQrTicket(null)} />
-			<Modal
-				isOpen={Boolean(selectedEvent)}
-				onOpenChange={(open) => !open && closeEventModal()}
-			>
-				{eventLoading ? (
-					<EventModalMessage label={eventError ?? t("MyTickets.loadingEvent")}>
+			{Boolean(selectedEvent) &&
+				(eventLoading ? (
+					<EventModalMessage
+						isOpen
+						onOpenChange={(open) => !open && closeEventModal()}
+						label={eventError ?? t("MyTickets.loadingEvent")}
+					>
 						<p className="text-secondary">{t("MyTickets.loadingEvent")}</p>
 					</EventModalMessage>
 				) : eventError ? (
-					<EventModalMessage label={eventError ?? t("MyTickets.loadingEvent")}>
+					<EventModalMessage
+						isOpen
+						onOpenChange={(open) => !open && closeEventModal()}
+						label={eventError ?? t("MyTickets.loadingEvent")}
+					>
 						<Alert variant="danger">{eventError}</Alert>
 					</EventModalMessage>
 				) : event ? (
-					<EventDetailsModal event={event} />
-				) : null}
-			</Modal>
+					<EventDetailsModal
+						event={event}
+						isOpen
+						onOpenChange={(open) => !open && closeEventModal()}
+					/>
+				) : null)}
 			<CancelTicketModal
 				ticket={cancelTicket}
 				isCancelling={isCancelling}
