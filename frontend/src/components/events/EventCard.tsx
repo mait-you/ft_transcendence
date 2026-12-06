@@ -3,6 +3,7 @@ import { Card, Separator, Modal } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuArrowRight, LuCalendar, LuClock, LuMapPin } from "react-icons/lu";
 
+import { EventCoverFallback } from "@/components/events/EventCoverFallback";
 import { Button, Chip } from "@/components/ui";
 import { buttonStyles } from "@/components/ui/Button/buttonStyles";
 import { EventDetailsModal } from "@/components/events/EventDetailsModal";
@@ -66,18 +67,24 @@ const EventCardContainer = ({
 					: ""
 			} ${className}`}
 		>
-			{cover && cover !== failedImage && (
-				<img
-					src={cover}
-					alt={clickable ? "" : event.title}
-					loading="lazy"
-					decoding="async"
-					onError={() => setFailedImage(cover)}
-					className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover:scale-101"
+			{cover && cover !== failedImage ? (
+				<>
+					<img
+						src={cover}
+						alt={clickable ? "" : event.title}
+						loading="lazy"
+						decoding="async"
+						onError={() => setFailedImage(cover)}
+						className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover:scale-101"
+					/>
+					<div className="absolute inset-0 -z-10 bg-linear-to-t from-surface-raised via-surface-raised/92 via-35% to-surface-raised/10 to-50%" />
+				</>
+			) : (
+				<EventCoverFallback
+					category={category}
+					className="min-h-20 flex-1 rounded-lg py-3"
 				/>
 			)}
-
-			<div className="absolute inset-0 -z-10 bg-linear-to-t from-surface-raised via-surface-raised/92 via-35% to-surface-raised/10 to-50%" />
 
 			{children}
 		</Card>

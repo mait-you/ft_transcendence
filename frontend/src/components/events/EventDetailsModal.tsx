@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { LuCalendar, LuClock, LuMapPin, LuTicket, LuUsers } from "react-icons/lu";
 import { Link, useLocation } from "react-router-dom";
 
+import { EventCoverFallback } from "@/components/events/EventCoverFallback";
 import { EventCoverImage } from "@/components/events/EventCoverImage";
 import { Alert, Avatar, Button, Chip, ResultsState } from "@/components/ui";
 import { PurchaseForm } from "@/components/events/PurchaseForm";
@@ -137,10 +138,10 @@ export const EventDetailsModal = ({
 								className="h-56 w-full object-cover sm:h-72"
 							/>
 						) : (
-							<div className="flex h-44 w-full flex-col items-center justify-center gap-2 bg-surface-sunken text-tertiary sm:h-56">
-								<LuCalendar className="size-6 opacity-60" aria-hidden="true" />
-								<span className="text-sm font-medium">{category}</span>
-							</div>
+							<EventCoverFallback
+								category={category}
+								className="h-44 w-full sm:h-56"
+							/>
 						)}
 
 						<div className="flex flex-col gap-5 p-5 sm:p-6">
