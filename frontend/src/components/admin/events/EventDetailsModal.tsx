@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useLanguage } from "@/hooks/language/useLanguage";
 import { formatDate } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
+import { getCategoryName } from "@/utils/categoryText";
 import { statusMap } from "@/components/layout/dashboard/constants";
 import type { AdminEventDetail } from "@/types";
 import { LuCalendar, LuMapPin, LuTicket, LuTag } from "react-icons/lu";
@@ -40,7 +41,7 @@ export const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) =>
 								</Chip>
 								{event.categories?.categorie_name && (
 									<span className="text-xs text-secondary font-medium">
-										{event.categories.categorie_name}
+										{getCategoryName(event.categories.categorie_name, t)}
 									</span>
 								)}
 							</div>

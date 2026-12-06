@@ -11,6 +11,7 @@ import { useLanguage } from "@/hooks";
 import type { Event } from "@/types";
 import { formatDate } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
+import { getCategoryName } from "@/utils/categoryText";
 
 interface EventCardContextValue {
 	event: Event;
@@ -57,7 +58,9 @@ const EventCardContainer = ({
 	const price =
 		Number(event.price) === 0 ? t("EventCard.free") : formatPrice(event.price, language);
 	const location = event.event_location?.trim() || t("EventCard.locationNotProvided");
-	const category = event.categories?.categorie_name ?? t("EventCard.uncategorized");
+	const category = event.categories?.categorie_name
+		? getCategoryName(event.categories.categorie_name, t)
+		: t("EventCard.uncategorized");
 
 	const card = (
 		<Card

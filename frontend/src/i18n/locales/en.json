@@ -178,6 +178,32 @@
 		"withdrawError": "Failed to withdraw your application.",
 		"withdrawSuccess": "Application withdrawn."
 	},
+	"Categories": {
+		"artCulture": {
+			"description": "Arts, culture, exhibitions, and creative gatherings.",
+			"name": "Art & Culture"
+		},
+		"businessStartups": {
+			"description": "Entrepreneurship, startups, and business networking.",
+			"name": "Business & Startups"
+		},
+		"gamingEsports": {
+			"description": "Competitive tournaments, retro gaming, and casual LAN parties.",
+			"name": "Gaming & Esports"
+		},
+		"musicConcerts": {
+			"description": "Live performances, concerts, and music workshops.",
+			"name": "Music & Concerts"
+		},
+		"sportsFitness": {
+			"description": "Sports competitions, fitness, and active community events.",
+			"name": "Sports & Fitness"
+		},
+		"techCoding": {
+			"description": "Workshops, hackathons, and software engineering meetups.",
+			"name": "Tech & Coding"
+		}
+	},
 	"CheckIn": {
 		"alreadyUsed": "This ticket has already been used or cancelled.",
 		"codeLabel": "Ticket code",
@@ -301,6 +327,7 @@
 		"media": {
 			"change": "Change Image",
 			"remove": "Remove",
+			"uploading": "Uploading cover image...",
 			"uploadTitle": "Click to upload cover image",
 			"uploadHint": "PNG, JPG, or WebP (max 3 MB)",
 			"previewError": "Failed to load preview",
@@ -1027,7 +1054,17 @@
 			"eventRejectedReasonNoEvent": "Your event was rejected: {{reason}}",
 			"eventSubmittedNoEvent": "Your event was submitted for review",
 			"eventAwaitingNoEvent": "A new event is awaiting review",
-			"eventReminderNoEvent": "Reminder for your event"
+			"eventReminderNoEvent": "Reminder for your event",
+			"ticketCancelledByAttendee": "A ticket for {{event}} was cancelled",
+			"ticketCancelledByAttendeeNoEvent": "A ticket was cancelled",
+			"eventCreated": "Your event {{event}} was created",
+			"eventCreatedNoEvent": "Your event was created",
+			"eventPublished": "Your event {{event}} is now published",
+			"eventPublishedNoEvent": "Your event is now published",
+			"checkoutExpired": "Your checkout expired and the seat was released",
+			"paymentNeedsRefund": "A payment was received without a ticket and needs a refund",
+			"accountDeactivated": "Your account has been deactivated",
+			"accountReactivated": "Your account has been reactivated"
 		},
 		"bellLabel_one": "Notifications, {{count}} unread",
 		"bellLabel_other": "Notifications, {{count}} unread",
