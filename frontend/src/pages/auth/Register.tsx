@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { FieldError, Form, Input, InputGroup, Label, TextField } from "@heroui/react";
-import axios from "axios";
 import { FcGoogle } from "react-icons/fc";
 import { useTranslation } from "react-i18next";
 import { LuEye, LuEyeOff } from "react-icons/lu";
@@ -15,6 +14,7 @@ import { loginUser, registerUser } from "@/services/authService";
 import { fetchMyProfile } from "@/services/userService";
 import { getRegisterSchema } from "@/validations/authValidation";
 import { AuthLayout } from "@/components/layout/AuthLayout";
+import { getApiErrorMessage } from "@/utils/apiError";
 
 type FieldErrors = {
 	name?: string;
@@ -66,11 +66,7 @@ export const Register = () => {
 				password: validationRes.data.password,
 			});
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setError(err.response?.data.message || t("Register.networkError"));
-			} else {
-				setError(t("Register.defaultError"));
-			}
+			setError(getApiErrorMessage(err, t("Register.defaultError")));
 			setLoading(false);
 			return;
 		}
@@ -109,9 +105,11 @@ export const Register = () => {
 
 			<Form validationBehavior="aria" className="space-y-4" onSubmit={handleSubmit}>
 				{error && (
-					<Alert variant="danger" title={t("Register.failedTitle")}>
-						{error}
-					</Alert>
+					<div role="alert">
+						<Alert variant="danger" title={t("Register.failedTitle")}>
+							{error}
+						</Alert>
+					</div>
 				)}
 
 				<TextField isInvalid={!!fieldErrors.name} isRequired>
@@ -127,7 +125,7 @@ export const Register = () => {
 						onChange={(e) => {
 							setDisplayName(e.target.value);
 						}}
-						className="h-11 text-md border border-default"
+						className="h-11 text-md border border-input"
 					/>
 					<FieldError>{fieldErrors.name}</FieldError>
 				</TextField>
@@ -145,7 +143,7 @@ export const Register = () => {
 						onChange={(e) => {
 							setEmail(e.target.value);
 						}}
-						className="h-11 text-md border border-default"
+						className="h-11 text-md border border-input"
 					/>
 					<FieldError>{fieldErrors.email}</FieldError>
 				</TextField>
@@ -154,7 +152,7 @@ export const Register = () => {
 					<Label className="text-md font-medium text-default">
 						{t("Register.passwordLabel")}
 					</Label>
-					<InputGroup className="h-11 border border-default">
+					<InputGroup className="h-11 border border-input">
 						<InputGroup.Input
 							name="password"
 							type={showPassword ? "text" : "password"}
@@ -179,7 +177,11 @@ export const Register = () => {
 								}
 								className="max-w-max"
 							>
-								{showPassword ? <LuEyeOff /> : <LuEye />}
+								{showPassword ? (
+									<LuEyeOff aria-hidden="true" />
+								) : (
+									<LuEye aria-hidden="true" />
+								)}
 							</Button>
 						</InputGroup.Suffix>
 					</InputGroup>
@@ -199,7 +201,7 @@ export const Register = () => {
 						onChange={(e) => {
 							setConfirmPassword(e.target.value);
 						}}
-						className="h-11 text-md border border-default"
+						className="h-11 text-md border border-input"
 					/>
 					<FieldError>{fieldErrors.confirmPassword}</FieldError>
 				</TextField>
@@ -224,7 +226,7 @@ export const Register = () => {
 					className="w-full gap-3"
 					onClick={handleGoogleLogin}
 				>
-					<FcGoogle />
+					<FcGoogle aria-hidden="true" />
 					{t("Register.continueWithGoogle")}
 				</Button>
 				<p className="text-sm text-center text-secondary">

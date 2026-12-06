@@ -9,7 +9,6 @@ import {
 	Separator,
 	TextField,
 } from "@heroui/react";
-import axios from "axios";
 import { FcGoogle } from "react-icons/fc";
 import { useTranslation } from "react-i18next";
 import { LuEye, LuEyeOff } from "react-icons/lu";
@@ -23,6 +22,7 @@ import { loginUser } from "@/services/authService";
 import { fetchMyProfile } from "@/services/userService";
 import { getLoginSchema } from "@/validations/authValidation";
 import { AuthLayout } from "@/components/layout/AuthLayout";
+import { getApiErrorMessage } from "@/utils/apiError";
 
 type FieldErrors = {
 	email?: string;
@@ -86,11 +86,7 @@ export const Login = () => {
 			const destination = from ? `${from.pathname}${from.search}` : ROUTES.HOME;
 			navigate(destination, { replace: true });
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setError(err.response?.data.message);
-			} else {
-				setError(t("Login.invalidCredentials"));
-			}
+			setError(getApiErrorMessage(err, t("Login.invalidCredentials")));
 		} finally {
 			setLoading(false);
 		}
@@ -119,14 +115,18 @@ export const Login = () => {
 					</Alert>
 				)}
 				{error && (
-					<Alert variant="danger" title={t("Login.failedTitle")}>
-						{error}
-					</Alert>
+					<div role="alert">
+						<Alert variant="danger" title={t("Login.failedTitle")}>
+							{error}
+						</Alert>
+					</div>
 				)}
 				{errorFromUrl && (
-					<Alert variant="danger" title={t("Login.googleFailedTitle")}>
-						{getOAuthErrorMessage(errorFromUrl)}
-					</Alert>
+					<div role="alert">
+						<Alert variant="danger" title={t("Login.googleFailedTitle")}>
+							{getOAuthErrorMessage(errorFromUrl)}
+						</Alert>
+					</div>
 				)}
 				<TextField isInvalid={!!fieldErrors.email} isRequired>
 					<Label className="text-md font-medium text-default">
@@ -139,7 +139,7 @@ export const Login = () => {
 						placeholder={t("Login.emailPlaceholder")}
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
-						className="h-11 text-md border border-default"
+						className="h-11 text-md border border-input"
 					/>
 					<FieldError>{fieldErrors.email}</FieldError>
 				</TextField>
@@ -149,7 +149,7 @@ export const Login = () => {
 						{t("Login.passwordLabel")}
 					</Label>
 
-					<InputGroup className="h-11 border border-default">
+					<InputGroup className="h-11 border border-input">
 						<InputGroup.Input
 							name="password"
 							type={showPassword ? "text" : "password"}
@@ -170,7 +170,11 @@ export const Login = () => {
 								}
 								className="max-w-max"
 							>
-								{showPassword ? <LuEyeOff /> : <LuEye />}
+								{showPassword ? (
+									<LuEyeOff aria-hidden="true" />
+								) : (
+									<LuEye aria-hidden="true" />
+								)}
 							</Button>
 						</InputGroup.Suffix>
 					</InputGroup>
@@ -178,21 +182,15 @@ export const Login = () => {
 					<FieldError>{fieldErrors.password}</FieldError>
 				</TextField>
 
-				<div className="flex justify-between items-center text-md pt-1">
+				<div className="flex items-center text-md pt-1">
 					<Checkbox name="remember" isSelected={rememberMe} onChange={setRememberMe}>
 						<Checkbox.Content className="text-secondary text-md gap-2.5">
-							<Checkbox.Control className="border border-default rounded-sm before:rounded-sm">
+							<Checkbox.Control className="border border-input rounded-sm before:rounded-sm">
 								<Checkbox.Indicator />
 							</Checkbox.Control>
 							<span className="text-md">{t("Login.rememberMe")}</span>
 						</Checkbox.Content>
 					</Checkbox>
-					<Link
-						to={ROUTES.FORGET_PASSWORD}
-						className="text-primary hover:underline font-medium"
-					>
-						{t("Login.forgotPassword")}
-					</Link>
 				</div>
 
 				<Button type="submit" size="lg" isPending={loading} className="w-full">
@@ -216,7 +214,7 @@ export const Login = () => {
 					className="w-full gap-3"
 					onClick={handleGoogleLogin}
 				>
-					<FcGoogle />
+					<FcGoogle aria-hidden="true" />
 					{t("Login.continueWithGoogle")}
 				</Button>
 			</div>

@@ -115,11 +115,11 @@ export const HomeEventTabs = ({
 		<section className="flex flex-col gap-6 text-start">
 			<div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-4">
 				<div className="lg:flex-1">
-					{!loading && !error && (
-						<p className="text-sm text-secondary">
-							{t("Home.showingEvents", { count: pagination.totalItems })}
-						</p>
-					)}
+					<p role="status" className="text-sm text-secondary">
+						{!loading && !error
+							? t("Home.showingEvents", { count: pagination.totalItems })
+							: ""}
+					</p>
 				</div>
 				<div className="flex w-full min-w-0 justify-center lg:w-auto lg:max-w-full">
 					<Tabs
@@ -140,7 +140,7 @@ export const HomeEventTabs = ({
 			</div>
 			<ResultsState
 				loading={loading}
-				error={error ? { message: t("Home.eventsError") } : null}
+				error={error ? { message: error } : null}
 				isEmpty={events.length === 0}
 				emptyMessage={t("Home.eventsEmpty")}
 				layout="grid"

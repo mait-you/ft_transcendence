@@ -110,7 +110,7 @@
 	--ds-text-secondary: var(--color-neutral-300);
 	--ds-text-tertiary: var(--color-neutral-400);
 	--ds-text-disabled: var(--color-neutral-500);
-	--ds-text-primary: var(--color-indigo-400);
+	--ds-text-primary: var(--color-indigo-300);
 	--ds-text-success: var(--color-green-300);
 	--ds-text-warning: var(--color-amber-300);
 	--ds-text-danger: var(--color-red-300);

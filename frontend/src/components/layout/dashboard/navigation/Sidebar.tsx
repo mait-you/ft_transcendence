@@ -27,7 +27,7 @@ const Sidebar = ({ links, menuLabel }: SidebarProps) => {
 			} border-e border-default bg-surface p-4 pb-0 sticky top-15 self-start h-[calc(100vh-60px)]`}
 		>
 			<Tooltip isDisabled={!isCollapsed} delay={0}>
-				<Tooltip.Trigger tabIndex={-1} className="w-full block">
+				<Tooltip.Trigger role="presentation" tabIndex={-1} className="w-full block">
 					<Button
 						variant="tertiary"
 						size="sm"
@@ -64,7 +64,7 @@ const Sidebar = ({ links, menuLabel }: SidebarProps) => {
 			<div className={`flex items-center gap-3 p-4 ${isCollapsed ? "justify-center" : ""}`}>
 				<Avatar
 					src={
-						user?.avatar_url ||
+						user?.avatar_path ||
 						`https://ui-avatars.com/api/?name=${encodeURIComponent(user?.display_name ?? "User")}`
 					}
 					name={user?.display_name}
@@ -94,7 +94,11 @@ const Sidebar = ({ links, menuLabel }: SidebarProps) => {
 					{links.map((link) => (
 						<li key={link.to}>
 							<Tooltip isDisabled={!isCollapsed} delay={0}>
-								<Tooltip.Trigger tabIndex={-1} className="w-full block">
+								<Tooltip.Trigger
+									role="presentation"
+									tabIndex={-1}
+									className="w-full block"
+								>
 									<NavLink
 										to={link.to}
 										aria-label={link.label}
@@ -147,7 +151,7 @@ const Sidebar = ({ links, menuLabel }: SidebarProps) => {
 			<div className="mt-auto mb-0.5">
 				<Separator />
 				<Tooltip isDisabled={!isCollapsed} delay={0}>
-					<Tooltip.Trigger tabIndex={-1} className="w-full block">
+					<Tooltip.Trigger role="presentation" tabIndex={-1} className="w-full block">
 						<Link
 							to="/"
 							aria-label={t("Sidebar.backToEventra")}

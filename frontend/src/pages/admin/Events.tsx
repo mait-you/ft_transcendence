@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
 import { useTranslation } from "react-i18next";
 import { Table } from "@heroui/react";
+import { EventCoverImage } from "@/components/events/EventCoverImage";
 import { Avatar, Chip, Alert, Button, Pagination, ResultsState, Tabs } from "@/components/ui";
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { statusMap } from "@/components/layout/dashboard/constants";
 import { formatDate } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
+import { getApiErrorMessage } from "@/utils/apiError";
 import { useLanguage } from "@/hooks/language/useLanguage";
 import {
 	fetchAdminEvents,
@@ -89,11 +90,7 @@ export const Events = () => {
 			await approveAdminEvent(id);
 			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data?.message || t("AdminEvents.errorActionFailed"));
-			} else {
-				setActionError(t("AdminEvents.errorActionFailed"));
-			}
+			setActionError(getApiErrorMessage(err, t("AdminEvents.errorActionFailed")));
 		} finally {
 			setActionLoadingId(null);
 		}
@@ -107,11 +104,7 @@ export const Events = () => {
 			setEventForReject(null);
 			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data?.message || t("AdminEvents.errorActionFailed"));
-			} else {
-				setActionError(t("AdminEvents.errorActionFailed"));
-			}
+			setActionError(getApiErrorMessage(err, t("AdminEvents.errorActionFailed")));
 		} finally {
 			setIsSubmittingReject(false);
 		}
@@ -125,11 +118,7 @@ export const Events = () => {
 			setEventForSuspend(null);
 			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data?.message || t("AdminEvents.errorActionFailed"));
-			} else {
-				setActionError(t("AdminEvents.errorActionFailed"));
-			}
+			setActionError(getApiErrorMessage(err, t("AdminEvents.errorActionFailed")));
 		} finally {
 			setIsSubmittingSuspend(false);
 		}
@@ -142,11 +131,7 @@ export const Events = () => {
 			await restoreAdminEvent(id);
 			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
-			if (axios.isAxiosError(err)) {
-				setActionError(err.response?.data?.message || t("AdminEvents.errorActionFailed"));
-			} else {
-				setActionError(t("AdminEvents.errorActionFailed"));
-			}
+			setActionError(getApiErrorMessage(err, t("AdminEvents.errorActionFailed")));
 		} finally {
 			setActionLoadingId(null);
 		}
@@ -231,9 +216,13 @@ export const Events = () => {
 											<Table.Row key={event.id}>
 												<Table.Cell className="font-medium">
 													<div className="flex items-center gap-3">
-														{event.cover_image && (
-															<img
-																src={event.cover_image}
+														{event.cover_path && (
+															<EventCoverImage
+																src={event.cover_path}
+																isPublished={
+																	event.event_status ===
+																	"published"
+																}
 																alt={event.title}
 																className="size-10 rounded-lg object-cover "
 															/>
@@ -266,7 +255,7 @@ export const Events = () => {
 														<Avatar
 															name={event.users.display_name}
 															src={
-																event.users.avatar_url ?? undefined
+																event.users.avatar_path ?? undefined
 															}
 															size="sm"
 														/>
@@ -323,6 +312,7 @@ export const Events = () => {
 														<Button
 															variant="secondary"
 															size="sm"
+															aria-label={`${t("AdminEvents.actionView")}: ${event.title}`}
 															onClick={() => setEventForView(event)}
 														>
 															{t("AdminEvents.actionView")}
@@ -333,6 +323,7 @@ export const Events = () => {
 																<Button
 																	variant="primary"
 																	size="sm"
+																	aria-label={`${t("AdminEvents.actionApprove")}: ${event.title}`}
 																	isPending={
 																		actionLoadingId === event.id
 																	}
@@ -348,6 +339,7 @@ export const Events = () => {
 																<Button
 																	variant="danger"
 																	size="sm"
+																	aria-label={`${t("AdminEvents.actionReject")}: ${event.title}`}
 																	isDisabled={
 																		actionLoadingId !== null
 																	}
@@ -365,6 +357,7 @@ export const Events = () => {
 															<Button
 																variant="danger"
 																size="sm"
+																aria-label={`${t("AdminEvents.actionSuspend")}: ${event.title}`}
 																isDisabled={
 																	actionLoadingId !== null
 																}
@@ -380,6 +373,7 @@ export const Events = () => {
 															<Button
 																variant="secondary"
 																size="sm"
+																aria-label={`${t("AdminEvents.actionRestore")}: ${event.title}`}
 																isPending={
 																	actionLoadingId === event.id
 																}
@@ -415,9 +409,10 @@ export const Events = () => {
 							>
 								<div className="flex items-start justify-between gap-3">
 									<div className="flex items-center gap-3 min-w-0">
-										{event.cover_image && (
-											<img
-												src={event.cover_image}
+										{event.cover_path && (
+											<EventCoverImage
+												src={event.cover_path}
+												isPublished={event.event_status === "published"}
 												alt={event.title}
 												className="size-12 rounded-lg object-cover "
 											/>
@@ -452,6 +447,7 @@ export const Events = () => {
 										variant="secondary"
 										size="sm"
 										className="flex-1"
+										aria-label={`${t("AdminEvents.actionView")}: ${event.title}`}
 										onClick={() => setEventForView(event)}
 									>
 										{t("AdminEvents.actionView")}
@@ -463,6 +459,7 @@ export const Events = () => {
 												variant="primary"
 												size="sm"
 												className="flex-1"
+												aria-label={`${t("AdminEvents.actionApprove")}: ${event.title}`}
 												isPending={actionLoadingId === event.id}
 												isDisabled={actionLoadingId !== null}
 												onClick={() => handleApprove(event.id)}
@@ -473,6 +470,7 @@ export const Events = () => {
 												variant="danger"
 												size="sm"
 												className="flex-1"
+												aria-label={`${t("AdminEvents.actionReject")}: ${event.title}`}
 												isDisabled={actionLoadingId !== null}
 												onClick={() => setEventForReject(event)}
 											>
@@ -487,6 +485,7 @@ export const Events = () => {
 											variant="danger"
 											size="sm"
 											className="flex-1"
+											aria-label={`${t("AdminEvents.actionSuspend")}: ${event.title}`}
 											isDisabled={actionLoadingId !== null}
 											onClick={() => setEventForSuspend(event)}
 										>
@@ -499,6 +498,7 @@ export const Events = () => {
 											variant="secondary"
 											size="sm"
 											className="flex-1"
+											aria-label={`${t("AdminEvents.actionRestore")}: ${event.title}`}
 											isPending={actionLoadingId === event.id}
 											isDisabled={actionLoadingId !== null}
 											onClick={() => handleRestore(event.id)}

@@ -17,7 +17,6 @@ export const PreferenceControls = () => {
 		if (!error) {
 			return;
 		}
-
 		toast.danger(error);
 		clearError();
 	}, [error, clearError]);

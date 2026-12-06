@@ -16,7 +16,7 @@ const getNotifications: RequestHandler = async (req: Request, res: Response) => 
 		const userId = req.user!.id;
 		const parsedQuery = NotificationQuerySchema.safeParse(req.query);
 		if (!parsedQuery.success) {
-			throw new AppError(400, "Invalid query parameters");
+			throw new AppError(400, "Invalid query parameters", "VALIDATION_ERROR");
 		}
 		const query: NotificationQuery = parsedQuery.data;
 		const { notifications, unreadCount, hasMore, nextCursor } = await fetchUserNotifications(
@@ -35,10 +35,18 @@ const getNotifications: RequestHandler = async (req: Request, res: Response) => 
 		res.json({ status: "success", data: resData });
 	} catch (err) {
 		if (err instanceof AppError) {
-			return res.status(err.statusCode).json({ status: "error", message: err.message });
+			return res.status(err.statusCode).json({
+				status: "error",
+				...(err.code && { code: err.code }),
+				message: err.message,
+			});
 		}
 		console.error(`Error getting notifications: ${err}`);
-		res.status(500).json({ status: "error", message: STATUS_CODES[500] });
+		res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: STATUS_CODES[500],
+		});
 	}
 };
 const readNotifications: RequestHandler = async (req: Request, res: Response) => {
@@ -49,7 +57,11 @@ const readNotifications: RequestHandler = async (req: Request, res: Response) =>
 		res.json({ status: "success", data: notifications });
 	} catch (err) {
 		console.error(`Error reading notifications: ${err}`);
-		res.status(500).json({ status: "error", message: STATUS_CODES[500] });
+		res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: STATUS_CODES[500],
+		});
 	}
 };
 const readNotificationById: RequestHandler = async (req: Request, res: Response) => {
@@ -57,7 +69,7 @@ const readNotificationById: RequestHandler = async (req: Request, res: Response)
 		const userId = req.user!.id;
 		const notificationId = uuidSchema.safeParse(req.params.id).data;
 		if (!notificationId) {
-			throw new AppError(400, "Invalid notification ID");
+			throw new AppError(400, "Invalid notification ID", "INVALID_NOTIFICATION_ID");
 		}
 		const notification = await readUserNotificationById(userId, notificationId);
 		emitToUser(userId, "notification:read", {
@@ -74,10 +86,18 @@ const readNotificationById: RequestHandler = async (req: Request, res: Response)
 		});
 	} catch (err) {
 		if (err instanceof AppError) {
-			return res.status(err.statusCode).json({ status: "error", message: err.message });
+			return res.status(err.statusCode).json({
+				status: "error",
+				...(err.code && { code: err.code }),
+				message: err.message,
+			});
 		}
 		console.error(`Error reading notification: ${err}`);
-		res.status(500).json({ status: "error", message: STATUS_CODES[500] });
+		res.status(500).json({
+			status: "error",
+			code: "INTERNAL_SERVER_ERROR",
+			message: STATUS_CODES[500],
+		});
 	}
 };
 

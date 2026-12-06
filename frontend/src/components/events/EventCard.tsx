@@ -51,7 +51,7 @@ const EventCardContainer = ({
 	const { language } = useLanguage();
 	const [failedImage, setFailedImage] = useState<string | null>(null);
 
-	const cover = event.cover_image;
+	const cover = event.cover_path;
 	const startDate = event.start_date ? formatDate(event.start_date, language) : null;
 	const price =
 		Number(event.price) === 0 ? t("EventCard.free") : formatPrice(event.price, language);
@@ -126,7 +126,7 @@ const EventCardHeader = ({
 			{children ?? (
 				<>
 					{showCategory && (
-						<span className="rounded-full border-thin border-inverse/20 bg-inverse/15 px-3 py-1 text-xs font-medium backdrop-blur-md">
+						<span className="rounded-full border-thin border-input bg-surface-raised px-3 py-1 text-xs font-medium text-default">
 							{category}
 						</span>
 					)}

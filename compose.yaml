@@ -66,6 +66,7 @@ services:
             ACCESS_TOKEN_SECRET: ${ACCESS_TOKEN_SECRET}
             REFRESH_TOKEN_SECRET: ${REFRESH_TOKEN_SECRET}
             FRONTEND_URL: ${FRONTEND_URL}
+            PROMETHEUS_URL: ${PROMETHEUS_URL:-http://prometheus:9090}
             GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
             GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
             GOOGLE_CLIENT_REDIRECT_URI: ${GOOGLE_CLIENT_REDIRECT_URI}
@@ -163,6 +164,30 @@ services:
             timeout: 5s
             retries: 3
 
+    grafana:
+        image: grafana/grafana:13.3.2
+        container_name: grafana
+        environment:
+            GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER}
+            GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Grafana password is required}
+            GF_AUTH_ANONYMOUS_ENABLED: "false"
+            GF_USERS_ALLOW_SIGN_UP: "false"
+            GF_SERVER_ROOT_URL: ${GF_SERVER_ROOT_URL:-https://localhost:8443/grafana/}
+            GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+        volumes:
+            - grafana_data:/var/lib/grafana
+            - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+            - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+        networks:
+            - app-network
+        restart: unless-stopped
+        healthcheck:
+            test:
+                ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:3000/grafana/api/health"]
+            interval: 30s
+            timeout: 5s
+            retries: 3
+
     postgres-exporter:
         image: quay.io/prometheuscommunity/postgres-exporter:v0.21.1
         container_name: postgres-exporter
@@ -178,6 +203,21 @@ services:
         restart: unless-stopped
         healthcheck:
             test: ["CMD-SHELL", "wget -q -O - http://localhost:9187/metrics | grep -q '^pg_up 1$'"]
+            interval: 30s
+            timeout: 5s
+            retries: 3
+
+    blackbox-exporter:
+        image: prom/blackbox-exporter:v0.26.0
+        container_name: blackbox-exporter
+        volumes:
+            - ./monitoring/blackbox/blackbox.yml:/etc/blackbox_exporter/config.yml:ro
+        command: ["--config.file=/etc/blackbox_exporter/config.yml"]
+        networks:
+            - app-network
+        restart: unless-stopped
+        healthcheck:
+            test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:9115/-/healthy"]
             interval: 30s
             timeout: 5s
             retries: 3
@@ -210,6 +250,10 @@ volumes:
         name: postgres_data
     prometheus_data:
         name: prometheus_data
+    grafana_data:
+        name: grafana_data
+    redis_data:
+        name: redis_data
 
 networks:
     app-network:

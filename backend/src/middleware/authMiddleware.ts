@@ -13,7 +13,11 @@ async function authenticateUser(
 ): Promise<void | Response> {
 	const authHeader = req.headers["authorization"];
 	if (!authHeader || !authHeader.startsWith("Bearer ")) {
-		return res.status(401).json({ status: "error", message: "access token required" });
+		return res.status(401).json({
+			status: "error",
+			code: "TOKEN_MISSING",
+			message: "access token required",
+		});
 	}
 	const token = authHeader.split(" ")[1];
 	try {
@@ -31,32 +35,43 @@ async function authenticateUser(
 				sameSite: "lax",
 				path: "/api/auth",
 			});
-			return res
-				.status(403)
-				.json({ status: "error", message: "Your account has been deactivated" });
+			return res.status(403).json({
+				status: "error",
+				code: "USER_INACTIVE",
+				message: "Your account has been deactivated",
+			});
 		}
 		next();
 	} catch (err: unknown) {
 		if (err instanceof Error) {
 			console.error(err.message);
 		}
-		res.status(401).json({ status: "error", message: "Invalid or expired token" });
+		res.status(401).json({
+			status: "error",
+			code: err instanceof jwt.TokenExpiredError ? "TOKEN_EXPIRED" : "TOKEN_INVALID",
+			message: "Invalid or expired token",
+		});
 	}
 }
 
 function authAccessToken(req: Request, res: Response, next: NextFunction): void {
 	const authHeader = req.headers["authorization"];
 	if (!authHeader?.startsWith("Bearer ")) {
-		res.status(401).json({ status: "error", message: "access token required" });
+		res.status(401).json({
+			status: "error",
+			code: "TOKEN_MISSING",
+			message: "access token required",
+		});
 		return;
 	}
 	const token = authHeader.slice(7);
 	try {
 		const payload = verifyAccessToken(token);
 		req.user = payload;
-	} catch {
+	} catch (err: unknown) {
 		res.status(401).json({
 			status: "error",
+			code: err instanceof jwt.TokenExpiredError ? "TOKEN_EXPIRED" : "TOKEN_INVALID",
 			message: "invalid or expired token",
 		});
 		return;

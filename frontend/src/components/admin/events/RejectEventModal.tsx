@@ -97,6 +97,8 @@ export const RejectEventModal = ({
 									id="rejection-reason"
 									rows={3}
 									value={reason}
+									aria-invalid={Boolean(error)}
+									aria-describedby={error ? "rejection-reason-error" : undefined}
 									onChange={(e) => {
 										setReason(e.target.value);
 										if (error) {
@@ -106,7 +108,15 @@ export const RejectEventModal = ({
 									placeholder={t("AdminEvents.reasonPlaceholder")}
 									className="w-full rounded-lg border-thin border-default bg-surface-raised p-3 text-sm text-default placeholder:text-tertiary focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary resize-none"
 								/>
-								{error && <span className="text-xs text-danger">{error}</span>}
+								{error && (
+									<span
+										id="rejection-reason-error"
+										role="alert"
+										className="text-xs text-danger"
+									>
+										{error}
+									</span>
+								)}
 							</div>
 						</AlertDialog.Body>
 

@@ -238,7 +238,7 @@ export const PurchaseForm = ({
 											}
 											value={value}
 											onChange={(e) => change(e.target.value)}
-											className="h-11 border border-default"
+											className="h-11 border border-input"
 										/>
 										<FieldError>{fieldErrors[field]}</FieldError>
 										{field === "phoneNumber" && (

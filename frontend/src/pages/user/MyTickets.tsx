@@ -11,6 +11,7 @@ import { CancelTicketModal } from "@/components/tickets/CancelTicketModal";
 import { TicketQrModal } from "@/components/tickets/TicketQrModal";
 import { useCancelTicket, useEventDetails, useMyTickets } from "@/hooks";
 import type { UserTicket } from "@/types";
+import { getApiErrorMessage } from "@/utils/apiError";
 
 export const MyTickets = () => {
 	const { t } = useTranslation();
@@ -53,14 +54,14 @@ export const MyTickets = () => {
 
 	const getCancelErrorMessage = (error: unknown) => {
 		const status = isAxiosError(error) ? error.response?.status : undefined;
+		const fallback =
+			status === 409
+				? t("MyTickets.cancelErrorUnavailable")
+				: status === 400
+					? t("MyTickets.cancelErrorNotAllowed")
+					: t("MyTickets.cancelErrorGeneric");
 
-		if (status === 409) {
-			return t("MyTickets.cancelErrorUnavailable");
-		}
-		if (status === 400) {
-			return t("MyTickets.cancelErrorNotAllowed");
-		}
-		return t("MyTickets.cancelErrorGeneric");
+		return getApiErrorMessage(error, fallback);
 	};
 
 	const closeCancelDialog = () => {
@@ -104,7 +105,7 @@ export const MyTickets = () => {
 
 			<ResultsState
 				loading={loading}
-				error={error ? { message: t("MyTickets.error") } : null}
+				error={error ? { message: getApiErrorMessage(error, t("MyTickets.error")) } : null}
 				isEmpty={tickets.length === 0}
 				emptyMessage={t("MyTickets.empty")}
 				layout="list"

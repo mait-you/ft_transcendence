@@ -13,6 +13,7 @@ import { Alert, Pagination } from "@/components/ui";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/hooks/auth/useAuth";
+import { getApiErrorMessage } from "@/utils/apiError";
 import {
 	fetchAdminUsers,
 	updateAdminUserRole,
@@ -78,13 +79,11 @@ export const Users = () => {
 			setActionError(null);
 			const newStatus = !targetUser.is_active;
 			await updateAdminUserStatus(targetUser.id, newStatus);
-			setUsers((prev) =>
-				prev.map((u) => (u.id === targetUser.id ? { ...u, is_active: newStatus } : u)),
-			);
+			setRefreshKey((prev) => prev + 1);
 			setUserForStatus(null);
 		} catch (error) {
 			console.error("Failed to update user status:", error);
-			setActionError(t("AdminUsers.table.errorLoadFailed"));
+			setActionError(getApiErrorMessage(error, t("AdminUsers.table.errorLoadFailed")));
 		} finally {
 			setIsUpdatingStatus(false);
 		}
@@ -95,13 +94,11 @@ export const Users = () => {
 			setIsUpdatingRole(true);
 			setActionError(null);
 			await updateAdminUserRole(targetUser.id, newRole);
-			setUsers((prev) =>
-				prev.map((u) => (u.id === targetUser.id ? { ...u, user_role: newRole } : u)),
-			);
+			setRefreshKey((prev) => prev + 1);
 			setUserForRole(null);
 		} catch (error) {
 			console.error("Failed to update user role:", error);
-			setActionError(t("AdminUsers.table.errorLoadFailed"));
+			setActionError(getApiErrorMessage(error, t("AdminUsers.table.errorLoadFailed")));
 		} finally {
 			setIsUpdatingRole(false);
 		}
@@ -119,7 +116,7 @@ export const Users = () => {
 			}
 		} catch (error) {
 			console.error("Failed to delete user:", error);
-			setActionError(t("AdminUsers.table.errorDeleteFailed"));
+			setActionError(getApiErrorMessage(error, t("AdminUsers.table.errorDeleteFailed")));
 		} finally {
 			setUserForDelete(null);
 			setIsDeletingUser(false);
