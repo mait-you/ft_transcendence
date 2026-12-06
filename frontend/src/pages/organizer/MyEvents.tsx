@@ -167,9 +167,11 @@ export const MyEvents = () => {
 				}}
 			/>
 
-			<Modal isOpen={isDetailsOpen} onOpenChange={setIsDetailsOpen}>
-				{eventToView && <EventDetailsModal event={eventToView} />}
-			</Modal>
+			{eventToView && (
+				<Modal isOpen={isDetailsOpen} onOpenChange={setIsDetailsOpen}>
+					<EventDetailsModal event={eventToView} />
+				</Modal>
+			)}
 		</>
 	);
 };

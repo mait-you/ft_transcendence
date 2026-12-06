@@ -30,6 +30,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 		setSessionId(nextSessionId);
 		setUser(u);
 		setAccessToken(token);
+		localStorage.setItem("eventra_has_session", "1");
 	};
 
 	const logout = async () => {
@@ -45,6 +46,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 			setUser(null);
 			setAccessToken(null);
 			setApiToken(null);
+			localStorage.removeItem("eventra_has_session");
 		}
 	};
 
