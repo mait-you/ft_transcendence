@@ -98,8 +98,6 @@ export const PdfUploadField = ({
 				ref={fileInputRef}
 				id="organizer-application-pdf"
 				name="document"
-				aria-invalid={Boolean(error)}
-				aria-describedby={error ? "organizer-application-pdf-error" : undefined}
 				type="file"
 				accept="application/pdf,.pdf"
 				onChange={handleFileChange}
@@ -107,21 +105,14 @@ export const PdfUploadField = ({
 			/>
 
 			{file ? (
-				<PdfPreview
-					file={file}
-					onChangeFile={openFilePicker}
-					onRemoveFile={onRemoveFile}
-					errorId={error ? "organizer-application-pdf-error" : undefined}
-				/>
+				<PdfPreview file={file} onChangeFile={openFilePicker} onRemoveFile={onRemoveFile} />
 			) : (
 				<Button
 					type="button"
 					variant="ghost"
-					aria-invalid={Boolean(error)}
-					aria-describedby={error ? "organizer-application-pdf-error" : undefined}
 					onClick={openFilePicker}
 					className={`flex h-auto w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed bg-surface p-6 text-center transition-colors hover:border-primary/60 hover:bg-surface-raised ${
-						error ? "border-danger" : "border-input"
+						error ? "border-danger" : "border-default"
 					}`}
 				>
 					<div className="rounded-full border border-default bg-surface-raised p-3 text-primary shadow-xs">
@@ -137,11 +128,7 @@ export const PdfUploadField = ({
 			)}
 
 			{error && (
-				<p
-					id="organizer-application-pdf-error"
-					role="alert"
-					className="text-xs text-danger"
-				>
+				<p role="alert" className="text-xs text-danger">
 					{error}
 				</p>
 			)}

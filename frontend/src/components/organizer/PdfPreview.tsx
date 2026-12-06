@@ -10,10 +10,9 @@ type PdfPreviewProps = {
 	file: File;
 	onChangeFile: () => void;
 	onRemoveFile: () => void;
-	errorId?: string;
 };
 
-export const PdfPreview = ({ file, onChangeFile, onRemoveFile, errorId }: PdfPreviewProps) => {
+export const PdfPreview = ({ file, onChangeFile, onRemoveFile }: PdfPreviewProps) => {
 	const { t } = useTranslation();
 	const [showPreview, setShowPreview] = useState(true);
 	const previewUrl = useObjectUrl(file ?? undefined);
@@ -61,14 +60,7 @@ export const PdfPreview = ({ file, onChangeFile, onRemoveFile, errorId }: PdfPre
 						<LuExternalLink className="size-3.5" aria-hidden="true" />
 					</Button>
 
-					<Button
-						type="button"
-						variant="secondary"
-						size="sm"
-						aria-invalid={Boolean(errorId)}
-						aria-describedby={errorId}
-						onClick={onChangeFile}
-					>
+					<Button type="button" variant="secondary" size="sm" onClick={onChangeFile}>
 						<LuUpload className="size-3.5" aria-hidden="true" />
 						{t("BecomeOrganizer.documentChange")}
 					</Button>

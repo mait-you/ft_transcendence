@@ -125,7 +125,7 @@ export const Register = () => {
 						onChange={(e) => {
 							setDisplayName(e.target.value);
 						}}
-						className="h-11 text-md border border-input"
+						className="h-11 text-md border border-default"
 					/>
 					<FieldError>{fieldErrors.name}</FieldError>
 				</TextField>
@@ -143,7 +143,7 @@ export const Register = () => {
 						onChange={(e) => {
 							setEmail(e.target.value);
 						}}
-						className="h-11 text-md border border-input"
+						className="h-11 text-md border border-default"
 					/>
 					<FieldError>{fieldErrors.email}</FieldError>
 				</TextField>
@@ -152,7 +152,7 @@ export const Register = () => {
 					<Label className="text-md font-medium text-default">
 						{t("Register.passwordLabel")}
 					</Label>
-					<InputGroup className="h-11 border border-input">
+					<InputGroup className="h-11 border border-default">
 						<InputGroup.Input
 							name="password"
 							type={showPassword ? "text" : "password"}
@@ -201,7 +201,7 @@ export const Register = () => {
 						onChange={(e) => {
 							setConfirmPassword(e.target.value);
 						}}
-						className="h-11 text-md border border-input"
+						className="h-11 text-md border border-default"
 					/>
 					<FieldError>{fieldErrors.confirmPassword}</FieldError>
 				</TextField>

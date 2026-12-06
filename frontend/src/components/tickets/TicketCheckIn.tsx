@@ -161,7 +161,7 @@ export const TicketCheckIn = ({ className, showHeading = true }: TicketCheckInPr
 								setFieldError(null);
 								setCode(event.target.value);
 							}}
-							className="h-11 w-full text-md border border-input"
+							className="h-11 w-full text-md border border-default"
 							spellCheck={false}
 							autoCapitalize="off"
 							autoCorrect="off"

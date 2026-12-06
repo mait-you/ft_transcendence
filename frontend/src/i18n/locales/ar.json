@@ -405,7 +405,6 @@
 	},
 	"EventSearchModal": {
 		"closeSearch": "إغلاق البحث",
-		"closeSearchWithEsc": "إغلاق البحث (Esc)",
 		"eventsEmpty": "لا توجد فعاليات متاحة.",
 		"eventsError": "فشل تحميل الفعاليات.",
 		"noResults": "لم يتم العثور على فعاليات.",
@@ -1147,15 +1146,5 @@
 		"title": "الفعاليات المنشورة",
 		"unlimited": "غير محدود",
 		"viewAll": "عرض الكل"
-	},
-	"A11y": {
-		"skipToContent": "انتقل إلى المحتوى الرئيسي",
-		"primaryNav": "التنقل الرئيسي",
-		"mobileNav": "تنقل الجوال",
-		"save": "حفظ",
-		"cancel": "إلغاء",
-		"editField": "تعديل {{field}}",
-		"saving": "جارٍ الحفظ…",
-		"saved": "تم الحفظ"
 	}
 }
