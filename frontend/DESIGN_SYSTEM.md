@@ -2,15 +2,9 @@
 
 Welcome to the **Eventra Design System**! This guide is for all frontend team members to ensure consistent, accessible, and maintainable UI across the application.
 
-> [!TIP]
-> **Interactive Catalog**: Explore live examples, visual swatches, and test all components in your browser at:
-> 🔗 **http://localhost:5173/design-system**
-
----
-
 ## Quick Start: The Golden Rules
 
-1. **Import from `@/components/ui`**: All 10 reusable UI primitives are exported from a single location:
+1. Import shared components from `@/components/ui`.
     ```tsx
     import {
     	Alert,
@@ -22,11 +16,10 @@ Welcome to the **Eventra Design System**! This guide is for all frontend team me
     	Pagination,
     	ResultsState,
     	SearchField,
-    	Tabs,
     } from "@/components/ui";
     ```
 2. **Never hardcode arbitrary colors**: Do **not** use `text-white`, `bg-[#123456]`, or raw Tailwind palette colors like `bg-blue-600`. Always use our semantic tokens (`bg-surface`, `bg-primary`, `text-default`, `text-secondary`, `border-default`, etc.).
-3. **Never build custom buttons or interactive tabs from scratch**: Use the shared components. They handle focus rings, active states, disabled logic, touch interactions, and accessibility attributes.
+3. Use the shared Button and import Tabs directly from `@heroui/react`.
 4. **Use `react-icons/lu` with standard size utilities**: Pair Lucide icons with standard size classes (`size-4` for 16px, `size-5` for 20px, `size-6` for 24px).
 
 ---
