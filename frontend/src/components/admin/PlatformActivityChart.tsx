@@ -19,7 +19,7 @@ export const PlatformActivityChart = ({ daily }: { daily: DailyActivity[] }) => 
 			<div
 				dir="ltr"
 				tabIndex={0}
-				className="overflow-x-auto rounded-sm focus-visible:outline-2 focus-visible:outline-primary"
+				className="overflow-x-auto rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ds-border-focused)"
 				role="region"
 				aria-label={t("AdminDashboard.activityTitle")}
 			>
