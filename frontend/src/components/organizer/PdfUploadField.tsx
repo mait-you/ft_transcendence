@@ -107,7 +107,12 @@ export const PdfUploadField = ({
 			/>
 
 			{file ? (
-				<PdfPreview file={file} onChangeFile={openFilePicker} onRemoveFile={onRemoveFile} />
+				<PdfPreview
+					file={file}
+					onChangeFile={openFilePicker}
+					onRemoveFile={onRemoveFile}
+					errorId={error ? "organizer-application-pdf-error" : undefined}
+				/>
 			) : (
 				<Button
 					type="button"

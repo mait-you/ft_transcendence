@@ -22,9 +22,9 @@ const Navbar = () => {
 
 	const userRole = user?.user_role ?? "GUEST";
 	const links = navigationLinks(t)[userRole];
+	const path = location.pathname.toLowerCase();
 	const isDashboard =
-		location.pathname.startsWith(ROUTES.ADMIN_DASHBOARD) ||
-		location.pathname.startsWith(ROUTES.DASHBOARD);
+		path.startsWith(ROUTES.ADMIN_DASHBOARD) || path.startsWith(ROUTES.DASHBOARD);
 
 	return (
 		<>
@@ -48,7 +48,6 @@ const Navbar = () => {
 						items={links}
 						variant="default"
 						selectedKey={location.pathname}
-						onSelectionChange={(key) => navigate(String(key))}
 						className="hidden md:flex"
 					/>
 
@@ -126,7 +125,6 @@ const Navbar = () => {
 					items={links}
 					variant="secondary"
 					selectedKey={location.pathname}
-					onSelectionChange={(key) => navigate(String(key))}
 					className="w-full"
 				/>
 			</nav>

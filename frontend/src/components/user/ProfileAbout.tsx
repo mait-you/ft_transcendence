@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Input, Label, Separator, TextArea, Form } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuCheck, LuPencil, LuX } from "react-icons/lu";
@@ -34,7 +34,22 @@ export const ProfileAbout = ({
 	const [draft, setDraft] = useState("");
 	const [fieldError, setFieldError] = useState<string | null>(null);
 	const [liveMessage, setLiveMessage] = useState("");
+	const [savingAbout, setSavingAbout] = useState(false);
 	const editButtons = useRef<Partial<Record<AboutField, HTMLButtonElement | null>>>({});
+	const editingRef = useRef(editingField);
+	const sessionRef = useRef(0);
+
+	useEffect(() => {
+		editingRef.current = editingField;
+	}, [editingField]);
+
+	useEffect(() => {
+		if (!liveMessage) {
+			return;
+		}
+		const timeout = setTimeout(() => setLiveMessage(""), 3000);
+		return () => clearTimeout(timeout);
+	}, [liveMessage]);
 
 	const isEditingAbout =
 		editingField === "displayName" || editingField === "bio" || editingField === "location";
@@ -69,6 +84,7 @@ export const ProfileAbout = ({
 	];
 
 	const handleEdit = (field: AboutField, currentValue: string | null) => {
+		sessionRef.current += 1;
 		setLiveMessage("");
 		clearError();
 		setFieldError(null);
@@ -77,6 +93,7 @@ export const ProfileAbout = ({
 	};
 
 	const closeAndRefocus = (field: AboutField | null) => {
+		sessionRef.current += 1;
 		setEditingField(null);
 		setDraft("");
 		setFieldError(null);
@@ -95,18 +112,25 @@ export const ProfileAbout = ({
 			return;
 		}
 
-		const parsed = getProfileSchema(t).safeParse({ [editingField]: draft });
+		const field = editingField as AboutField;
+		const session = sessionRef.current;
+		const parsed = getProfileSchema(t).safeParse({ [field]: draft });
 		if (!parsed.success) {
 			setFieldError(parsed.error.issues[0]?.message ?? null);
+			requestAnimationFrame(() => document.getElementById(field)?.focus());
 			return;
 		}
 
 		setFieldError(null);
 		setLiveMessage("");
+		setSavingAbout(true);
 		const saved = await saveProfile(parsed.data);
-		if (saved) {
+		setSavingAbout(false);
+		if (saved && editingRef.current === field && sessionRef.current === session) {
 			setLiveMessage(t("A11y.saved"));
-			closeAndRefocus(editingField as AboutField);
+			closeAndRefocus(field);
+		} else if (!saved) {
+			requestAnimationFrame(() => document.getElementById(field)?.focus());
 		}
 	};
 
@@ -114,7 +138,7 @@ export const ProfileAbout = ({
 		<section className="rounded-xl border-thin border-default bg-surface-raised p-4 shadow-raised sm:p-6 lg:flex-4">
 			<h2 className="text-xl font-semibold">{t("ProfileAbout.about")}</h2>
 			<p role="status" className="sr-only">
-				{isSaving ? t("A11y.saving") : liveMessage}
+				{savingAbout ? t("A11y.saving") : liveMessage}
 			</p>
 
 			<Form
@@ -152,6 +176,7 @@ export const ProfileAbout = ({
 												maxLength={maxLength}
 												fullWidth
 												autoFocus
+												readOnly={isSaving}
 												className={`${fieldText} h-7.75 min-h-7.75 max-h-35 scrollbar-hide`}
 											/>
 										) : (
@@ -167,12 +192,14 @@ export const ProfileAbout = ({
 												maxLength={maxLength}
 												fullWidth
 												autoFocus
+												readOnly={isSaving}
 												className={fieldText}
 											/>
 										)}
 										{fieldError && (
 											<p
 												id={`${field}-error`}
+												role="alert"
 												className="mt-1 px-2 text-xs text-danger"
 											>
 												{fieldError}
@@ -206,6 +233,7 @@ export const ProfileAbout = ({
 										isIconOnly
 										radius="full"
 										onClick={handleCancel}
+										isDisabled={isSaving}
 										aria-label={t("A11y.cancel")}
 									>
 										<LuX className="text-icon-danger" aria-hidden="true" />
@@ -218,6 +246,7 @@ export const ProfileAbout = ({
 									isIconOnly
 									radius="full"
 									onClick={() => handleEdit(field, value)}
+									isDisabled={isSaving}
 									aria-label={t("A11y.editField", { field: label })}
 									ref={(node) => {
 										editButtons.current[field] = node;
