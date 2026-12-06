@@ -39,13 +39,13 @@ export const DashboardSystemStatus = () => {
 	return (
 		<Card className="min-w-0 rounded-xl border-thin border-default bg-surface-raised p-5 shadow-raised">
 			<Card.Header className="flex-row flex-wrap items-center justify-between gap-3 p-0">
-				<Card.Title className="font-display text-lg font-bold">
+				<h2 className="font-display text-lg font-bold text-default">
 					{t("SystemStatus.title")}
-				</Card.Title>
+				</h2>
 				<Button
 					variant="ghost-soft"
 					size="sm"
-					isDisabled={isFetching}
+					isPending={isFetching}
 					onPress={() => void refetch()}
 				>
 					{t(isFetching ? "SystemStatus.refreshing" : "SystemStatus.refresh")}
@@ -56,9 +56,11 @@ export const DashboardSystemStatus = () => {
 					{t(isFetching ? "SystemStatus.checking" : summary)}
 				</p>
 				{isError && (
-					<Alert variant="danger" title={t("AdminDashboard.healthError")}>
-						{t("AdminDashboard.healthRetry")}
-					</Alert>
+					<div role="alert">
+						<Alert variant="danger" title={t("AdminDashboard.healthError")}>
+							{t("AdminDashboard.healthRetry")}
+						</Alert>
+					</div>
 				)}
 				<ul className="divide-y divide-default">
 					{services.map(({ id, color, label }) => (
@@ -81,7 +83,7 @@ export const DashboardSystemStatus = () => {
 				</ul>
 				<Link
 					to={ROUTES.SYSTEM_STATUS}
-					className="inline-block rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+					className="inline-block rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ds-border-focused)"
 				>
 					{t("AdminDashboard.viewSystemStatus")}
 				</Link>
