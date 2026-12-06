@@ -14,7 +14,8 @@ export const DeleteModal = ({ event, isDeleting, onClose, onConfirm }: DeleteMod
 	const { t } = useTranslation();
 
 	return (
-		<AlertDialog
+		<AlertDialog.Backdrop
+			variant="opaque"
 			isOpen={event !== null}
 			onOpenChange={(isOpen) => {
 				if (!isOpen) {
@@ -22,55 +23,53 @@ export const DeleteModal = ({ event, isDeleting, onClose, onConfirm }: DeleteMod
 				}
 			}}
 		>
-			<AlertDialog.Backdrop variant="opaque">
-				<AlertDialog.Container size="md" placement="center">
-					<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
-						<AlertDialog.CloseTrigger />
-						<AlertDialog.Header>
-							<AlertDialog.Icon />
-							<h3
-								id="delete-dialog-title"
-								className="font-display text-lg font-bold text-default"
-							>
-								{t("DeleteModal.modalDeleteTitle")}
-							</h3>
-						</AlertDialog.Header>
+			<AlertDialog.Container size="md" placement="center">
+				<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
+					<AlertDialog.CloseTrigger />
+					<AlertDialog.Header>
+						<AlertDialog.Icon />
+						<h3
+							id="delete-dialog-title"
+							className="font-display text-lg font-bold text-default"
+						>
+							{t("DeleteModal.modalDeleteTitle")}
+						</h3>
+					</AlertDialog.Header>
 
-						<AlertDialog.Body>
-							<p
-								id="delete-dialog-description"
-								className="text-sm text-secondary leading-relaxed"
-							>
-								{t("DeleteModal.modalDeleteMessage", {
-									title: event?.title,
-								})}
-							</p>
-						</AlertDialog.Body>
+					<AlertDialog.Body>
+						<p
+							id="delete-dialog-description"
+							className="text-sm text-secondary leading-relaxed"
+						>
+							{t("DeleteModal.modalDeleteMessage", {
+								title: event?.title,
+							})}
+						</p>
+					</AlertDialog.Body>
 
-						<AlertDialog.Footer className="flex justify-end gap-3">
-							<Button
-								variant="secondary"
-								size="sm"
-								isDisabled={isDeleting}
-								onClick={onClose}
-							>
-								{t("DeleteModal.modalCancel")}
-							</Button>
-							<Button
-								variant="danger"
-								size="sm"
-								isPending={isDeleting}
-								isDisabled={isDeleting}
-								onClick={() => event && onConfirm(event.id)}
-							>
-								{isDeleting
-									? t("DeleteModal.modalDeleting")
-									: t("DeleteModal.modalDelete")}
-							</Button>
-						</AlertDialog.Footer>
-					</AlertDialog.Dialog>
-				</AlertDialog.Container>
-			</AlertDialog.Backdrop>
-		</AlertDialog>
+					<AlertDialog.Footer className="flex justify-end gap-3">
+						<Button
+							variant="secondary"
+							size="sm"
+							isDisabled={isDeleting}
+							onClick={onClose}
+						>
+							{t("DeleteModal.modalCancel")}
+						</Button>
+						<Button
+							variant="danger"
+							size="sm"
+							isPending={isDeleting}
+							isDisabled={isDeleting}
+							onClick={() => event && onConfirm(event.id)}
+						>
+							{isDeleting
+								? t("DeleteModal.modalDeleting")
+								: t("DeleteModal.modalDelete")}
+						</Button>
+					</AlertDialog.Footer>
+				</AlertDialog.Dialog>
+			</AlertDialog.Container>
+		</AlertDialog.Backdrop>
 	);
 };

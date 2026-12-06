@@ -18,7 +18,8 @@ export const DeleteUserModal = ({ user, isDeleting, onClose, onConfirm }: Delete
 	}
 
 	return (
-		<AlertDialog
+		<AlertDialog.Backdrop
+			variant="opaque"
 			isOpen={user !== null}
 			onOpenChange={(isOpen) => {
 				if (!isOpen && !isDeleting) {
@@ -26,57 +27,55 @@ export const DeleteUserModal = ({ user, isDeleting, onClose, onConfirm }: Delete
 				}
 			}}
 		>
-			<AlertDialog.Backdrop variant="opaque">
-				<AlertDialog.Container size="md" placement="center">
-					<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
-						<AlertDialog.CloseTrigger />
-						<AlertDialog.Header>
-							<AlertDialog.Icon />
-							<h3
-								id="delete-user-dialog-title"
-								className="font-display text-lg font-bold text-default"
-							>
-								{t("AdminUsers.modals.deleteTitle")}
-							</h3>
-						</AlertDialog.Header>
+			<AlertDialog.Container size="md" placement="center">
+				<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
+					<AlertDialog.CloseTrigger />
+					<AlertDialog.Header>
+						<AlertDialog.Icon />
+						<h3
+							id="delete-user-dialog-title"
+							className="font-display text-lg font-bold text-default"
+						>
+							{t("AdminUsers.modals.deleteTitle")}
+						</h3>
+					</AlertDialog.Header>
 
-						<AlertDialog.Body>
-							<p
-								id="delete-user-dialog-description"
-								className="text-sm text-secondary leading-relaxed"
-							>
-								{t("AdminUsers.modals.deleteMessage", {
-									name: user.display_name,
-									email: user.email,
-								})}
-							</p>
-						</AlertDialog.Body>
+					<AlertDialog.Body>
+						<p
+							id="delete-user-dialog-description"
+							className="text-sm text-secondary leading-relaxed"
+						>
+							{t("AdminUsers.modals.deleteMessage", {
+								name: user.display_name,
+								email: user.email,
+							})}
+						</p>
+					</AlertDialog.Body>
 
-						<AlertDialog.Footer className="flex justify-end gap-3">
-							<Button
-								variant="secondary"
-								size="sm"
-								isDisabled={isDeleting}
-								onClick={onClose}
-							>
-								{t("AdminUsers.modals.cancel")}
-							</Button>
-							<Button
-								variant="danger"
-								size="sm"
-								isPending={isDeleting}
-								isDisabled={isDeleting}
-								onClick={() => onConfirm(user)}
-							>
-								{isDeleting
-									? t("AdminUsers.modals.deletingUser")
-									: t("AdminUsers.actions.delete")}
-							</Button>
-						</AlertDialog.Footer>
-					</AlertDialog.Dialog>
-				</AlertDialog.Container>
-			</AlertDialog.Backdrop>
-		</AlertDialog>
+					<AlertDialog.Footer className="flex justify-end gap-3">
+						<Button
+							variant="secondary"
+							size="sm"
+							isDisabled={isDeleting}
+							onClick={onClose}
+						>
+							{t("AdminUsers.modals.cancel")}
+						</Button>
+						<Button
+							variant="danger"
+							size="sm"
+							isPending={isDeleting}
+							isDisabled={isDeleting}
+							onClick={() => onConfirm(user)}
+						>
+							{isDeleting
+								? t("AdminUsers.modals.deletingUser")
+								: t("AdminUsers.actions.delete")}
+						</Button>
+					</AlertDialog.Footer>
+				</AlertDialog.Dialog>
+			</AlertDialog.Container>
+		</AlertDialog.Backdrop>
 	);
 };
 

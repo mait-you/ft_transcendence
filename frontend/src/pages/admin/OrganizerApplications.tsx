@@ -142,7 +142,7 @@ export const OrganizerApplications = () => {
 				<div className="hidden md:block">
 					<Table>
 						<Table.ScrollContainer>
-							<Table.Content>
+							<Table.Content aria-label={t("AdminApplications.tableApplicant")}>
 								<Table.Header className="bg-surface-raised">
 									<Table.Column isRowHeader>
 										{t("AdminApplications.tableApplicant")}
