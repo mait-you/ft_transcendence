@@ -6,10 +6,12 @@ import { useSearchParams } from "react-router-dom";
 import { EventDetailsModal } from "@/components/events/EventDetailsModal";
 import { EventModalMessage } from "@/components/events/EventModalMessage";
 import { Alert } from "@/components/ui";
+import { HomeAbout } from "@/components/home/HomeAbout";
 import { HomeBenefits } from "@/components/home/HomeBenefits";
 import { HomeCategories } from "@/components/home/HomeCategories";
 import { HomeEventTabs } from "@/components/home/HomeEventTabs";
 import { HomeHero } from "@/components/home/HomeHero";
+import { HomeHowItWorks } from "@/components/home/HomeHowItWorks";
 import { HomeOrganizerBanner } from "@/components/home/HomeOrganizerBanner";
 import { HomeSearch } from "@/components/home/HomeSearch";
 import { useEventDetails, useEventFilters, useEventPage } from "@/hooks";
@@ -42,7 +44,7 @@ export const Home = () => {
 
 	return (
 		<>
-			<div className="max-w-page mx-auto flex flex-col w-full gap-12 px-4 py-12">
+			<div className="max-w-page mx-auto flex w-full flex-col gap-16 px-4 py-12 md:gap-20 md:py-16">
 				<HomeHero
 					event={RandomEvent}
 					loading={loading}
@@ -54,12 +56,16 @@ export const Home = () => {
 						/>
 					}
 				/>
-				<HomeCategories selectedId={categoryId} onSelect={setCategoryId} />
-				<HomeEventTabs
-					categoryId={categoryId}
-					advancedFilters={filters.filters}
-					onClearDateRange={() => filters.setFilter("date", { kind: "any" })}
-				/>
+				<HomeAbout />
+				<div id="events" className="flex scroll-mt-24 flex-col gap-8">
+					<HomeCategories selectedId={categoryId} onSelect={setCategoryId} />
+					<HomeEventTabs
+						categoryId={categoryId}
+						advancedFilters={filters.filters}
+						onClearDateRange={() => filters.setFilter("date", { kind: "any" })}
+					/>
+				</div>
+				<HomeHowItWorks />
 				<HomeBenefits />
 				<HomeOrganizerBanner />
 			</div>

@@ -11,7 +11,7 @@ import { Button, Tabs } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useAuth } from "@/hooks";
 
-import { navigationLinks } from "./navbarConfig";
+import { mobileNavigationLinks, navigationLinks } from "./navbarConfig";
 import { ProfileMenu } from "./ProfileMenu";
 
 const Navbar = () => {
@@ -22,9 +22,27 @@ const Navbar = () => {
 
 	const userRole = user?.user_role ?? "GUEST";
 	const links = navigationLinks(t)[userRole];
+	const mobileLinks = mobileNavigationLinks(t)[userRole];
 	const isDashboard =
 		location.pathname.startsWith(ROUTES.ADMIN_DASHBOARD) ||
 		location.pathname.startsWith(ROUTES.DASHBOARD);
+
+	const selectedKey =
+		location.pathname === ROUTES.HOME && location.hash
+			? `${location.pathname}${location.hash}`
+			: location.pathname;
+
+	const handleNavigation = (key: string) => {
+		navigate(key);
+		const [, hash] = key.split("#");
+		if (hash) {
+			setTimeout(() => {
+				document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+			}, 50);
+		} else {
+			window.scrollTo({ top: 0, behavior: "smooth" });
+		}
+	};
 
 	return (
 		<>
@@ -32,7 +50,7 @@ const Navbar = () => {
 				<div
 					className={`mx-auto flex items-center justify-between ${isDashboard ? "p-3 md:px-12 md:py-3" : "max-w-page p-3"}`}
 				>
-					<Button variant="ghost" onClick={() => navigate(ROUTES.HOME)}>
+					<Button variant="ghost" onClick={() => handleNavigation(ROUTES.HOME)}>
 						<span className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-primary">
 							<img src={logo} alt="" className="size-8" />
 							{t("Navbar.brandName")}
@@ -43,8 +61,8 @@ const Navbar = () => {
 						fitContent
 						items={links}
 						variant="default"
-						selectedKey={location.pathname}
-						onSelectionChange={(key) => navigate(String(key))}
+						selectedKey={selectedKey}
+						onSelectionChange={(key) => handleNavigation(String(key))}
 						className="hidden md:flex"
 					/>
 
@@ -104,10 +122,10 @@ const Navbar = () => {
 			</nav>
 			<nav className="fixed inset-x-0 bottom-0 z-sticky flex h-14 items-center px-2 md:hidden">
 				<Tabs
-					items={links}
+					items={mobileLinks}
 					variant="secondary"
 					selectedKey={location.pathname}
-					onSelectionChange={(key) => navigate(String(key))}
+					onSelectionChange={(key) => handleNavigation(String(key))}
 					className="w-full"
 				/>
 			</nav>
