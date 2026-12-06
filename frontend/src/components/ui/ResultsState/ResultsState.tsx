@@ -52,7 +52,6 @@ export const ResultsState = ({
 				{Array.from({ length: count }, (_, index) => (
 					<Skeleton
 						key={index}
-						aria-hidden="true"
 						className={styles.skeleton({ className: skeletonClassName })}
 					/>
 				))}

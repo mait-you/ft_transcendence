@@ -105,7 +105,7 @@ export const HomeEventTabs = ({
 	const { events, meta: pagination, loading, error, refetch } = useEventPage(filters, page, 6);
 
 	const tabs = [
-		{ id: "all", label: t("HomeEventTabs.allUpcoming") },
+		{ id: "all", label: t("HomeEventTabs.all") },
 		{ id: "weekend", label: t("HomeEventTabs.thisWeekend") },
 		{ id: "today", label: t("HomeEventTabs.today") },
 		{ id: "week", label: t("HomeEventTabs.thisWeek") },

@@ -38,10 +38,7 @@ export const HomeHero = ({ event, loading, error, onRetry, search }: HomeHeroPro
 
 	return (
 		<section className="relative isolate rounded-lg border-thin border-default bg-surface-raised/20 shadow-raised backdrop-blur-xs">
-			<div
-				aria-hidden="true"
-				className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-lg"
-			>
+			<div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-lg">
 				<div className="absolute -inset-s-24 -top-24 size-80 rounded-full bg-primary/18 blur-3xl" />
 				<div className="absolute inset-e-1/3 -bottom-32 size-72 rounded-full bg-highlight/10 blur-3xl" />
 			</div>

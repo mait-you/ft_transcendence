@@ -460,7 +460,7 @@
 		"title": "Catégories"
 	},
 	"HomeEventTabs": {
-		"allUpcoming": "À venir",
+		"all": "Tous",
 		"label": "Filtrer les événements par date",
 		"thisMonth": "Ce mois-ci",
 		"thisWeek": "Cette semaine",

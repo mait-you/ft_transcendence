@@ -467,7 +467,7 @@
 		"title": "الفئات"
 	},
 	"HomeEventTabs": {
-		"allUpcoming": "القادمة",
+		"all": "الكل",
 		"label": "تصفية الفعاليات حسب التاريخ",
 		"thisMonth": "هذا الشهر",
 		"thisWeek": "هذا الأسبوع",
