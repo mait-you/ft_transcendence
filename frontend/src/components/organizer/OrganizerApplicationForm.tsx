@@ -1,7 +1,7 @@
 import { useState, type SyntheticEvent } from "react";
-import { FieldError, Form, Label, TextArea, TextField } from "@heroui/react";
+import { Accordion, FieldError, Form, Label, TextArea, TextField } from "@heroui/react";
 import { useTranslation } from "react-i18next";
-import { LuSend } from "react-icons/lu";
+import { LuInfo, LuSend } from "react-icons/lu";
 
 import { Alert, Button, ProgressBar } from "@/components/ui";
 import { useSubmitOrganizerApplication } from "@/hooks";
@@ -25,6 +25,12 @@ export const OrganizerApplicationForm = ({ onSubmitted }: OrganizerApplicationFo
 	const [fieldErrors, setFieldErrors] = useState<FormErrors>({});
 	const { isSubmitting, uploadProgress, submitError, clearSubmitError, submitApplication } =
 		useSubmitOrganizerApplication();
+
+	const pdfChecklist = [
+		t("BecomeOrganizer.pdfGuideItemIdentity"),
+		t("BecomeOrganizer.pdfGuideItemActivity"),
+		t("BecomeOrganizer.pdfGuideItemExperience"),
+	];
 
 	const handleSelectFile = (file: File) => {
 		setPdfFile(file);
@@ -106,13 +112,39 @@ export const OrganizerApplicationForm = ({ onSubmitted }: OrganizerApplicationFo
 				<FieldError>{fieldErrors.reason}</FieldError>
 			</TextField>
 
-			<PdfUploadField
-				file={pdfFile}
-				error={fieldErrors.document}
-				onSelectFile={handleSelectFile}
-				onRemoveFile={handleRemoveFile}
-				onValidationError={handleValidationError}
-			/>
+			<div className="flex w-full flex-col gap-3">
+				<Accordion className="rounded-xl border border-default bg-surface px-4">
+					<Accordion.Item id="pdf-requirements">
+						<Accordion.Heading>
+							<Accordion.Trigger className="flex w-full items-center justify-between gap-3 py-3 text-start text-sm font-medium text-default transition-colors hover:text-primary focus:outline-none">
+								<span className="flex items-center gap-2">
+									<LuInfo className="size-4 shrink-0 text-primary" />
+									{t("BecomeOrganizer.pdfGuideTitle")}
+								</span>
+								<Accordion.Indicator className="size-4 shrink-0 text-secondary transition-transform duration-200 group-data-expanded:rotate-180" />
+							</Accordion.Trigger>
+						</Accordion.Heading>
+						<Accordion.Panel>
+							<Accordion.Body className="pb-4 text-xs leading-relaxed text-secondary">
+								<p className="mb-2">{t("BecomeOrganizer.pdfGuideIntro")}</p>
+								<ul className="list-disc space-y-1 ps-5">
+									{pdfChecklist.map((item, index) => (
+										<li key={index}>{item}</li>
+									))}
+								</ul>
+							</Accordion.Body>
+						</Accordion.Panel>
+					</Accordion.Item>
+				</Accordion>
+
+				<PdfUploadField
+					file={pdfFile}
+					error={fieldErrors.document}
+					onSelectFile={handleSelectFile}
+					onRemoveFile={handleRemoveFile}
+					onValidationError={handleValidationError}
+				/>
+			</div>
 
 			<ProgressBar value={uploadProgress} label={t("BecomeOrganizer.uploading")} />
 

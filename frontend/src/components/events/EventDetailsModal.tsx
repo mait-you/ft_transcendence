@@ -1,5 +1,5 @@
-import { useContext, useState } from "react";
-import { Modal, OverlayTriggerStateContext, Spinner } from "@heroui/react";
+import { useState } from "react";
+import { Modal, Spinner } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuCalendar, LuClock, LuMapPin, LuTicket, LuUsers } from "react-icons/lu";
 import { Link, useLocation } from "react-router-dom";
@@ -45,7 +45,6 @@ export const EventDetailsModal = ({
 		error: checkoutError,
 		refetch: refetchCheckout,
 	} = useCheckoutTicket(checkoutSessionId, isAuthenticated);
-	const overlayState = useContext(OverlayTriggerStateContext);
 
 	const cover = event.cover_path;
 	const category = event.categories?.categorie_name ?? t("EventDetails.uncategorized");
@@ -72,9 +71,6 @@ export const EventDetailsModal = ({
 
 	const organizer = "users" in event ? event.users : undefined;
 	const organizerName = organizer?.display_name?.trim();
-	const organizerProfilePath = event.organizer_id
-		? ROUTES.PUBLIC_PROFILE.replace(":id", encodeURIComponent(event.organizer_id))
-		: null;
 	const organizerAvatar = organizerName ? (
 		<Avatar
 			name={organizerName}
@@ -274,35 +270,17 @@ export const EventDetailsModal = ({
 
 							{organizerName && (
 								<div className="flex items-center border-t-thin border-secondary pt-4">
-									{organizerProfilePath ? (
-										<Link
-											to={organizerProfilePath}
-											onClick={() => overlayState?.close()}
-											className="group flex min-w-0 items-center gap-3 rounded-lg"
-										>
-											{organizerAvatar}
-											<div className="flex min-w-0 items-baseline gap-2">
-												<span className="text-xs text-secondary">
-													{t("EventDetails.organizer")}:
-												</span>
-												<span className="truncate text-sm font-semibold text-default transition-colors group-hover:text-primary group-hover:underline">
-													<bdi>{organizerName}</bdi>
-												</span>
-											</div>
-										</Link>
-									) : (
-										<div className="flex min-w-0 items-center gap-3">
-											{organizerAvatar}
-											<div className="flex min-w-0 items-baseline gap-2">
-												<span className="text-xs text-secondary">
-													{t("EventDetails.organizer")}:
-												</span>
-												<span className="truncate text-sm font-semibold text-default">
-													<bdi>{organizerName}</bdi>
-												</span>
-											</div>
+									<div className="flex min-w-0 items-center gap-3">
+										{organizerAvatar}
+										<div className="flex min-w-0 items-baseline gap-2">
+											<span className="text-xs text-secondary">
+												{t("EventDetails.organizer")}:
+											</span>
+											<span className="truncate text-sm font-semibold text-default">
+												<bdi>{organizerName}</bdi>
+											</span>
 										</div>
-									)}
+									</div>
 								</div>
 							)}
 

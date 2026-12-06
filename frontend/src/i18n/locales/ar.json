@@ -132,14 +132,12 @@
 		"documentChange": "تغيير ملف PDF",
 		"documentChoose": "اضغط لاختيار ملف PDF",
 		"documentEmpty": "ملف PDF المحدد فارغ.",
-		"documentHidePreview": "إخفاء المعاينة",
 		"documentHint": "ملف PDF فقط (بحد أقصى {{maxSize}} ميجابايت)",
 		"documentInvalidType": "يُسمح بملفات PDF فقط.",
 		"documentLabel": "مستند داعم (PDF)",
 		"documentPreviewTitle": "معاينة ملف PDF المحدد",
 		"documentRemove": "إزالة",
 		"documentRequired": "يرجى إرفاق ملف PDF.",
-		"documentShowPreview": "معاينة",
 		"documentTooLarge": "يجب ألا يتجاوز حجم ملف PDF ‏{{maxSize}} ميجابايت.",
 		"formTitle": "طلبك",
 		"listHallsDescription": "أضف قاعاتك وصورك وأسعارك في مكان واحد.",
@@ -174,6 +172,9 @@
 		"title": "كن منظم فعاليات",
 		"uploading": "جاري رفع ملف PDF...",
 		"withdraw": "سحب الطلب",
+		"withdrawCancel": "إلغاء",
+		"withdrawConfirmDescription": "سيُسحب طلبك من المراجعة. يمكنك تقديم طلب جديد لاحقًا.",
+		"withdrawConfirmTitle": "هل تريد سحب طلبك؟",
 		"withdrawError": "تعذر سحب طلبك.",
 		"withdrawSuccess": "تم سحب الطلب."
 	},
@@ -605,10 +606,7 @@
 		"displayNameRequired": "لا يمكن أن يكون الاسم المعروض فارغاً",
 		"errorMessage": "تعذّر حفظ التغييرات. يرجى المحاولة مرة أخرى.",
 		"errorTitle": "لم يتم تحديث الملف الشخصي",
-		"loadError": "فشل تحميل الملف الشخصي.",
-		"loadErrorTitle": "تعذّر عرض الملف الشخصي",
-		"locationMax": "يجب ألا يتجاوز الموقع {{max}} حرفًا",
-		"notFound": "المستخدم غير موجود."
+		"locationMax": "يجب ألا يتجاوز الموقع {{max}} حرفًا"
 	},
 	"ProfileAbout": {
 		"about": "حول",
@@ -619,20 +617,23 @@
 		"noDisplayName": "لم يتم تعيين اسم معروض.",
 		"noLocation": "لم تتم إضافة موقع."
 	},
-	"ProfileCommunity": {
+	"ProfileAccountInfo": {
 		"accountInfo": "معلومات الحساب",
-		"community": "المجتمع",
 		"email": "البريد الإلكتروني",
-		"events": "الفعاليات",
-		"memberSince": "عضو منذ",
-		"tickets": "التذاكر"
+		"memberSince": "عضو منذ"
 	},
 	"ProfileHeader": {
+		"cancelRemoval": "إلغاء",
+		"confirmRemoval": "إزالة",
 		"imageEmpty": "ملف الصورة المحدد فارغ.",
 		"imageInvalidType": "يُسمح بصور JPEG وPNG وWebP فقط.",
 		"imageRemoveSuccess": "تمت إزالة الصورة.",
 		"imageTooLarge": "يجب ألا يتجاوز حجم الصورة {{maxSize}} ميجابايت.",
 		"imageUploadSuccess": "تم حفظ الصورة.",
+		"removeAvatarDescription": "سيعرض ملفك الشخصي الصورة الافتراضية.",
+		"removeAvatarTitle": "هل تريد إزالة صورة ملفك الشخصي؟",
+		"removeBannerDescription": "سيعرض ملفك الشخصي الغلاف الافتراضي.",
+		"removeBannerTitle": "هل تريد إزالة صورة الغلاف؟",
 		"uploading": "جاري رفع الصورة..."
 	},
 	"ProfileMenu": {

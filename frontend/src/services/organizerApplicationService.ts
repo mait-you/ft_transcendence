@@ -3,9 +3,12 @@ import { createUploadProgressHandler, type UploadProgressCallback } from "@/util
 
 import api from "./api";
 
-export const fetchMyOrganizerApplication = async (): Promise<OrganizerApplication | null> => {
+export const fetchMyOrganizerApplication = async (
+	signal?: AbortSignal,
+): Promise<OrganizerApplication | null> => {
 	const response = await api.get<ApiSuccessResponse<OrganizerApplication | null>>(
 		"/api/users/organizer-applications/me",
+		{ signal },
 	);
 	return response.data.data;
 };

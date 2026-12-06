@@ -1,7 +1,6 @@
 import {
 	fetchAllUsers,
 	searchUsers,
-	fetchUserById,
 	fetchMeById,
 	updateMe,
 	updatePreferences,
@@ -66,21 +65,6 @@ async function getUsers(req: Request, res: Response): Promise<void | Response> {
 				totalItems: totalCount,
 			},
 		});
-	} catch (err: unknown) {
-		return handleError(res, err);
-	}
-}
-
-async function getUser(req: Request, res: Response): Promise<void | Response> {
-	try {
-		const parsed = uuidSchema.safeParse(req.params.id);
-		if (!parsed.success) {
-			return res
-				.status(400)
-				.json({ status: "error", code: "INVALID_USER_ID", message: "Invalid user id" });
-		}
-		const user = await fetchUserById(parsed.data);
-		res.status(200).json({ status: "success", data: user });
 	} catch (err: unknown) {
 		return handleError(res, err);
 	}
@@ -218,7 +202,6 @@ async function deleteApplication(req: Request, res: Response): Promise<void | Re
 
 export {
 	getUsers,
-	getUser,
 	getMe,
 	putMe,
 	putPreferences,

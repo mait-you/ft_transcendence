@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Alert } from "@/components/ui";
 import { ProfileAbout } from "@/components/user/ProfileAbout";
 import { ProfileHeader } from "@/components/user/ProfileHeader";
-import { ProfileCommunity } from "@/components/user/ProfileCommunity";
+import { ProfileAccountInfo } from "@/components/user/ProfileAccountInfo";
 import { useProfile } from "@/hooks";
 
 export type ProfileField = "displayName" | "bio" | "location" | "avatar" | "banner";
@@ -52,17 +52,15 @@ export const Profile = () => {
 				removeBanner={removeBanner}
 			/>
 
-			<div className="flex flex-col gap-4 sm:gap-6 lg:flex-row">
-				<ProfileAbout
-					user={user}
-					editingField={editingField}
-					setEditingField={setEditingField}
-					isSaving={isSaving}
-					clearError={clearError}
-					saveProfile={saveProfile}
-				/>
-				<ProfileCommunity user={user} />
-			</div>
+			<ProfileAbout
+				user={user}
+				editingField={editingField}
+				setEditingField={setEditingField}
+				isSaving={isSaving}
+				clearError={clearError}
+				saveProfile={saveProfile}
+			/>
+			<ProfileAccountInfo user={user} />
 		</div>
 	);
 };

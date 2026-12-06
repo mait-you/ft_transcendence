@@ -132,14 +132,12 @@
 		"documentChange": "Change PDF",
 		"documentChoose": "Click to choose a PDF file",
 		"documentEmpty": "The selected PDF file is empty.",
-		"documentHidePreview": "Hide preview",
 		"documentHint": "PDF only (max {{maxSize}} MB)",
 		"documentInvalidType": "Only PDF files are allowed.",
 		"documentLabel": "Supporting document (PDF)",
 		"documentPreviewTitle": "Selected PDF preview",
 		"documentRemove": "Remove",
 		"documentRequired": "Please attach a PDF document.",
-		"documentShowPreview": "Preview",
 		"documentTooLarge": "PDF must be {{maxSize}} MB or smaller.",
 		"formTitle": "Your application",
 		"listHallsDescription": "Add your venues, photos and prices in one place.",
@@ -174,6 +172,9 @@
 		"title": "Become an Organizer",
 		"uploading": "Uploading PDF...",
 		"withdraw": "Withdraw application",
+		"withdrawCancel": "Cancel",
+		"withdrawConfirmDescription": "Your application will be removed from review. You can submit a new application later.",
+		"withdrawConfirmTitle": "Withdraw your application?",
 		"withdrawError": "Failed to withdraw your application.",
 		"withdrawSuccess": "Application withdrawn."
 	},
@@ -598,10 +599,7 @@
 		"displayNameRequired": "Display name cannot be empty",
 		"errorMessage": "We couldn't save your changes. Please try again.",
 		"errorTitle": "Profile not updated",
-		"loadError": "Failed to load profile.",
-		"loadErrorTitle": "Unable to display profile",
-		"locationMax": "Location must be less than {{max}} characters",
-		"notFound": "User not found."
+		"locationMax": "Location must be less than {{max}} characters"
 	},
 	"ProfileAbout": {
 		"about": "About",
@@ -612,20 +610,23 @@
 		"noDisplayName": "No display name set.",
 		"noLocation": "No location added."
 	},
-	"ProfileCommunity": {
+	"ProfileAccountInfo": {
 		"accountInfo": "Account information",
-		"community": "Community",
 		"email": "Email",
-		"events": "Events",
-		"memberSince": "Member since",
-		"tickets": "Tickets"
+		"memberSince": "Member since"
 	},
 	"ProfileHeader": {
+		"cancelRemoval": "Cancel",
+		"confirmRemoval": "Remove",
 		"imageEmpty": "The selected image file is empty.",
 		"imageInvalidType": "Only JPEG, PNG, and WebP images are allowed.",
 		"imageRemoveSuccess": "Image removed.",
 		"imageTooLarge": "Image must be {{maxSize}} MB or smaller.",
 		"imageUploadSuccess": "Image saved.",
+		"removeAvatarDescription": "Your profile will show the default avatar.",
+		"removeAvatarTitle": "Remove your profile photo?",
+		"removeBannerDescription": "Your profile will show the default banner.",
+		"removeBannerTitle": "Remove your banner image?",
 		"uploading": "Uploading image..."
 	},
 	"ProfileMenu": {

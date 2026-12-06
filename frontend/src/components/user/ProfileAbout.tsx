@@ -100,7 +100,7 @@ export const ProfileAbout = ({
 	};
 
 	return (
-		<section className="rounded-lg border-thin border-default bg-surface-raised p-4 shadow-raised sm:p-6 min-w-0 lg:flex-4">
+		<section className="min-w-0 rounded-lg border-thin border-default bg-surface-raised p-4 shadow-raised sm:p-6">
 			<h2 className="font-display text-xl font-semibold text-default">
 				{t("ProfileAbout.about")}
 			</h2>

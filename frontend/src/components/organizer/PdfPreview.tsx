@@ -35,6 +35,7 @@ export const PdfPreview = ({ file, onChangeFile, onRemoveFile }: PdfPreviewProps
 						type="button"
 						variant="secondary"
 						size="sm"
+						isIconOnly
 						onClick={() => setShowPreview((prev) => !prev)}
 					>
 						{showPreview ? (
@@ -42,9 +43,6 @@ export const PdfPreview = ({ file, onChangeFile, onRemoveFile }: PdfPreviewProps
 						) : (
 							<LuEye className="size-4" />
 						)}
-						{showPreview
-							? t("BecomeOrganizer.documentHidePreview")
-							: t("BecomeOrganizer.documentShowPreview")}
 					</Button>
 
 					<Button
@@ -53,7 +51,7 @@ export const PdfPreview = ({ file, onChangeFile, onRemoveFile }: PdfPreviewProps
 						size="sm"
 						isDisabled={!previewUrl}
 						onClick={() =>
-							previewUrl && window.open(previewUrl, "_blank", "noopener,noreferrer")
+							previewUrl && window.open(previewUrl, "_blank", "noreferrer")
 						}
 					>
 						<LuExternalLink className="size-4" />
