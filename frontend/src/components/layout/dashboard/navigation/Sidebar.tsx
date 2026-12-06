@@ -8,11 +8,9 @@ import { useTranslation } from "react-i18next";
 
 interface SidebarProps {
 	links: { to: string; label: string; icon?: ReactNode }[];
-
-	menuLabel: string;
 }
 
-const Sidebar = ({ links, menuLabel }: SidebarProps) => {
+const Sidebar = ({ links }: SidebarProps) => {
 	const { user } = useAuth();
 	const { t } = useTranslation();
 	const [isCollapsed, setIsCollapsed] = useState(false);
@@ -21,24 +19,19 @@ const Sidebar = ({ links, menuLabel }: SidebarProps) => {
 	};
 	return (
 		<aside
-			aria-label={t("Sidebar.workspace")}
 			className={`hidden md:flex md:flex-col transition-[width] duration-200 overflow-x-hidden ${
 				isCollapsed ? "w-20" : "w-64"
 			} border-e border-default bg-surface p-4 pb-0 sticky top-15 self-start h-[calc(100vh-60px)]`}
 		>
 			<Tooltip isDisabled={!isCollapsed} delay={0}>
-				<Tooltip.Trigger role="presentation" tabIndex={-1} className="w-full block">
+				<Tooltip.Trigger className="w-full block">
 					<Button
 						variant="tertiary"
 						size="sm"
-						aria-expanded={!isCollapsed}
-						aria-controls="dashboard-sidebar-nav"
-						aria-label={isCollapsed ? t("Sidebar.expand") : t("Sidebar.collapse")}
 						className={`text-secondary w-full ${isCollapsed ? "gap-0" : "justify-start gap-2"}`}
 						onClick={handleCollapse}
 					>
 						<LuArrowLeft
-							aria-hidden
 							className={`size-4 transition-transform duration-300 rtl:-scale-x-100 ${
 								isCollapsed ? "rotate-180" : "rotate-0"
 							}`}
@@ -88,19 +81,14 @@ const Sidebar = ({ links, menuLabel }: SidebarProps) => {
 				)}
 			</div>
 			<Separator />
-			<nav id="dashboard-sidebar-nav" aria-label={menuLabel} className="mt-4">
+			<nav className="mt-4">
 				<ul className="flex flex-col gap-1">
 					{links.map((link) => (
 						<li key={link.to}>
 							<Tooltip isDisabled={!isCollapsed} delay={0}>
-								<Tooltip.Trigger
-									role="presentation"
-									tabIndex={-1}
-									className="w-full block"
-								>
+								<Tooltip.Trigger className="w-full block">
 									<NavLink
 										to={link.to}
-										aria-label={link.label}
 										className={({ isActive }) =>
 											isActive
 												? `flex items-center ${isCollapsed ? "justify-center" : "gap-3"} rounded-lg px-3
@@ -116,7 +104,6 @@ const Sidebar = ({ links, menuLabel }: SidebarProps) => {
 										{({ isActive }) => (
 											<>
 												<span
-													aria-hidden="true"
 													className={`flex items-center justify-center rounded-md p-1.5
 												transition-colors ${isActive ? "bg-primary text-icon-on-bold shadow-xs" : "text-secondary"}`}
 												>
@@ -150,13 +137,12 @@ const Sidebar = ({ links, menuLabel }: SidebarProps) => {
 			<div className="mt-auto mb-0.5">
 				<Separator />
 				<Tooltip isDisabled={!isCollapsed} delay={0}>
-					<Tooltip.Trigger role="presentation" tabIndex={-1} className="w-full block">
+					<Tooltip.Trigger className="w-full block">
 						<Link
 							to="/"
-							aria-label={t("Sidebar.backToEventra")}
 							className={`flex items-center text-sm py-4 px-2 rounded-lg text-secondary w-full focus:outline-none focus:ring-2 focus:ring-(--border-color-primary) ${isCollapsed ? "justify-center gap-0" : "justify-start gap-2"}`}
 						>
-							<LuArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+							<LuArrowLeft className="size-4 rtl:-scale-x-100" />
 							<span
 								className={`overflow-hidden whitespace-nowrap transition-all
 							duration-200 ${isCollapsed ? "max-w-0 opacity-0" : "max-w-40 opacity-100"}`}

@@ -105,11 +105,9 @@ export const Register = () => {
 
 			<Form validationBehavior="aria" className="space-y-4" onSubmit={handleSubmit}>
 				{error && (
-					<div role="alert">
-						<Alert variant="danger" title={t("Register.failedTitle")}>
-							{error}
-						</Alert>
-					</div>
+					<Alert variant="danger" title={t("Register.failedTitle")}>
+						{error}
+					</Alert>
 				)}
 
 				<TextField isInvalid={!!fieldErrors.name} isRequired>
@@ -125,7 +123,7 @@ export const Register = () => {
 						onChange={(e) => {
 							setDisplayName(e.target.value);
 						}}
-						className="h-11 text-md border border-input"
+						className="h-11 text-md border border-default"
 					/>
 					<FieldError>{fieldErrors.name}</FieldError>
 				</TextField>
@@ -143,7 +141,7 @@ export const Register = () => {
 						onChange={(e) => {
 							setEmail(e.target.value);
 						}}
-						className="h-11 text-md border border-input"
+						className="h-11 text-md border border-default"
 					/>
 					<FieldError>{fieldErrors.email}</FieldError>
 				</TextField>
@@ -152,7 +150,7 @@ export const Register = () => {
 					<Label className="text-md font-medium text-default">
 						{t("Register.passwordLabel")}
 					</Label>
-					<InputGroup className="h-11 border border-input">
+					<InputGroup className="h-11 border border-default">
 						<InputGroup.Input
 							name="password"
 							type={showPassword ? "text" : "password"}
@@ -170,18 +168,9 @@ export const Register = () => {
 								size="sm"
 								isIconOnly
 								onClick={() => setShowPassword(!showPassword)}
-								aria-label={
-									showPassword
-										? t("Register.hidePassword")
-										: t("Register.showPassword")
-								}
 								className="max-w-max"
 							>
-								{showPassword ? (
-									<LuEyeOff aria-hidden="true" />
-								) : (
-									<LuEye aria-hidden="true" />
-								)}
+								{showPassword ? <LuEyeOff /> : <LuEye />}
 							</Button>
 						</InputGroup.Suffix>
 					</InputGroup>
@@ -201,7 +190,7 @@ export const Register = () => {
 						onChange={(e) => {
 							setConfirmPassword(e.target.value);
 						}}
-						className="h-11 text-md border border-input"
+						className="h-11 text-md border border-default"
 					/>
 					<FieldError>{fieldErrors.confirmPassword}</FieldError>
 				</TextField>
@@ -226,7 +215,7 @@ export const Register = () => {
 					className="w-full gap-3"
 					onClick={handleGoogleLogin}
 				>
-					<FcGoogle aria-hidden="true" />
+					<FcGoogle />
 					{t("Register.continueWithGoogle")}
 				</Button>
 				<p className="text-sm text-center text-secondary">

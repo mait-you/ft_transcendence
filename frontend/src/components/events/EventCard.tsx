@@ -62,9 +62,7 @@ const EventCardContainer = ({
 	const card = (
 		<Card
 			className={`group relative isolate overflow-hidden bg-surface-raised p-4 text-start shadow-raised ${
-				clickable
-					? "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focused"
-					: ""
+				clickable ? "cursor-pointer" : ""
 			} ${className}`}
 		>
 			{cover && cover !== failedImage ? (
@@ -96,12 +94,7 @@ const EventCardContainer = ({
 		>
 			{clickable ? (
 				<Modal>
-					<Modal.Trigger
-						aria-label={event.title}
-						className="block h-full w-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focused"
-					>
-						{card}
-					</Modal.Trigger>
+					<Modal.Trigger className="block h-full w-full rounded-lg">{card}</Modal.Trigger>
 					<EventDetailsModal event={event} />
 				</Modal>
 			) : (
@@ -133,7 +126,7 @@ const EventCardHeader = ({
 			{children ?? (
 				<>
 					{showCategory && (
-						<span className="rounded-full border-thin border-input bg-surface-raised px-3 py-1 text-xs font-medium text-default">
+						<span className="rounded-full border-thin border-inverse/20 bg-inverse/15 px-3 py-1 text-xs font-medium backdrop-blur-md">
 							{category}
 						</span>
 					)}

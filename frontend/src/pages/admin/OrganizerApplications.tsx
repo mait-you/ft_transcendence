@@ -142,7 +142,7 @@ export const OrganizerApplications = () => {
 				<div className="hidden md:block">
 					<Table>
 						<Table.ScrollContainer>
-							<Table.Content aria-label={t("AdminApplications.tableAria")}>
+							<Table.Content>
 								<Table.Header className="bg-surface-raised">
 									<Table.Column isRowHeader>
 										{t("AdminApplications.tableApplicant")}
@@ -220,20 +220,13 @@ export const OrganizerApplications = () => {
 													<Button
 														variant="secondary"
 														size="sm"
-														aria-label={`${t("AdminApplications.openPdf")}: ${application.users.display_name}`}
 														isPending={openingPdfId === application.id}
 														isDisabled={openingPdfId !== null}
 														onClick={() => handleOpenPdf(application)}
 													>
-														<LuFileText
-															className="size-3.5"
-															aria-hidden="true"
-														/>
+														<LuFileText className="size-3.5" />
 														{t("AdminApplications.openPdf")}
-														<LuExternalLink
-															className="size-3"
-															aria-hidden="true"
-														/>
+														<LuExternalLink className="size-3" />
 													</Button>
 												</Table.Cell>
 
@@ -243,7 +236,6 @@ export const OrganizerApplications = () => {
 															<Button
 																variant="primary"
 																size="sm"
-																aria-label={`${t("AdminApplications.actionApprove")}: ${application.users.display_name}`}
 																isPending={
 																	actionLoadingId ===
 																	application.id
@@ -262,7 +254,6 @@ export const OrganizerApplications = () => {
 															<Button
 																variant="danger"
 																size="sm"
-																aria-label={`${t("AdminApplications.actionReject")}: ${application.users.display_name}`}
 																isPending={
 																	actionLoadingId ===
 																	application.id
@@ -334,12 +325,11 @@ export const OrganizerApplications = () => {
 									<Button
 										variant="secondary"
 										size="sm"
-										aria-label={`${t("AdminApplications.openPdf")}: ${application.users.display_name}`}
 										isPending={openingPdfId === application.id}
 										isDisabled={openingPdfId !== null}
 										onClick={() => handleOpenPdf(application)}
 									>
-										<LuFileText className="size-3.5" aria-hidden="true" />
+										<LuFileText className="size-3.5" />
 										{t("AdminApplications.openPdf")}
 									</Button>
 								</div>
@@ -350,7 +340,6 @@ export const OrganizerApplications = () => {
 											variant="primary"
 											size="sm"
 											className="flex-1"
-											aria-label={`${t("AdminApplications.actionApprove")}: ${application.users.display_name}`}
 											isPending={actionLoadingId === application.id}
 											isDisabled={actionLoadingId !== null}
 											onClick={() => handleApprove(application.id)}
@@ -361,7 +350,6 @@ export const OrganizerApplications = () => {
 											variant="danger"
 											size="sm"
 											className="flex-1"
-											aria-label={`${t("AdminApplications.actionReject")}: ${application.users.display_name}`}
 											isPending={actionLoadingId === application.id}
 											isDisabled={actionLoadingId !== null}
 											onClick={() => handleReject(application.id)}

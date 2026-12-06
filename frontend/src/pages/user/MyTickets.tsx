@@ -125,7 +125,7 @@ export const MyTickets = () => {
 									{ticket.events.title}
 								</h2>
 								<p className="mt-2 flex min-w-0 items-center gap-2 text-sm text-secondary">
-									<LuMapPin className="size-4 shrink-0" aria-hidden />
+									<LuMapPin className="size-4 shrink-0" />
 									<span className="truncate">
 										{ticket.events.event_location ??
 											t("MyTickets.locationNotProvided")}
@@ -139,7 +139,6 @@ export const MyTickets = () => {
 											ticketId: ticket.id,
 										})
 									}
-									aria-label={`${t("MyTickets.viewEvent")}: ${ticket.events.title}`}
 									ref={(element) => {
 										eventTriggerRefs.current[ticket.id] = element;
 									}}
@@ -161,17 +160,15 @@ export const MyTickets = () => {
 										variant="secondary"
 										size="sm"
 										isIconOnly
-										aria-label={`${t("MyTickets.actions")}: ${ticket.events.title}`}
 										isDisabled={isCancelling}
 										ref={(element) => {
 											actionTriggerRefs.current[ticket.id] = element;
 										}}
 									>
-										<LuEllipsisVertical className="size-4" aria-hidden />
+										<LuEllipsisVertical className="size-4" />
 									</Button>
 									<Dropdown.Popover className="min-w-44 rounded-xl border-thin border-default bg-surface-overlay p-1 shadow-raised">
 										<Dropdown.Menu
-											aria-label={t("MyTickets.actions")}
 											className="flex flex-col gap-0.5"
 											onAction={(key) => {
 												if (key === "qr") {

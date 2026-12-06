@@ -3,7 +3,6 @@
 		"badge": "لوحة تحكم المشرف",
 		"description": "أدر المستخدمين والفعاليات ونشاط المنصة من مكان واحد.",
 		"title": "إدارة منصتك",
-		"overview": "نظرة عامة على المنصة",
 		"totalUsers": "إجمالي المستخدمين",
 		"totalEvents": "إجمالي الفعاليات",
 		"pendingReview": "بانتظار المراجعة",
@@ -11,7 +10,6 @@
 		"reviewPending": "مراجعة الفعاليات المعلقة",
 		"activityTitle": "نشاط المنصة",
 		"activityDescription": "عدد التذاكر المنشأة يوميًا بجميع حالاتها. التواريخ بالتوقيت العالمي المنسق (UTC).",
-		"activityRange": "فترة النشاط",
 		"range7d": "7 أيام",
 		"range30d": "30 يومًا",
 		"range90d": "90 يومًا",
@@ -34,13 +32,9 @@
 		"servicesUnknown": "بيانات حالة الخدمات غير مكتملة أو غير متاحة.",
 		"healthError": "تعذّر التحقق من حالة الخدمات",
 		"healthRetry": "حدّث الحالة للمحاولة مجددًا.",
-		"loading": "جارٍ تحميل لوحة التحكم…",
 		"loadError": "تعذّر تحميل لوحة التحكم",
 		"loadErrorDescription": "تعذّر جلب الإحصاءات. يُرجى المحاولة مجددًا.",
 		"retry": "إعادة المحاولة"
-	},
-	"Alert": {
-		"dismissAlert": "إغلاق التنبيه"
 	},
 	"ApiErrors": {
 		"ADMIN_PROTECTED": "حسابات المشرفين محمية من هذا الإجراء.",
@@ -142,7 +136,6 @@
 		"documentHint": "ملف PDF فقط (بحد أقصى {{maxSize}} ميجابايت)",
 		"documentInvalidType": "يُسمح بملفات PDF فقط.",
 		"documentLabel": "مستند داعم (PDF)",
-		"documentOpenInNewTab": "فتح في تبويب جديد",
 		"documentPreviewTitle": "معاينة ملف PDF المحدد",
 		"documentRemove": "إزالة",
 		"documentRequired": "يرجى إرفاق ملف PDF.",
@@ -221,7 +214,6 @@
 	"EventDetails": {
 		"about": "عن الفعالية",
 		"capacity": "السعة",
-		"close": "إغلاق",
 		"ends": "ينتهي",
 		"free": "مجاني",
 		"location": "الموقع",
@@ -406,8 +398,6 @@
 		"upcoming": "القادمة"
 	},
 	"EventSearchModal": {
-		"closeSearch": "إغلاق البحث",
-		"closeSearchWithEsc": "إغلاق البحث (Esc)",
 		"eventsEmpty": "لا توجد فعاليات متاحة.",
 		"eventsError": "فشل تحميل الفعاليات.",
 		"noResults": "لم يتم العثور على فعاليات.",
@@ -450,7 +440,6 @@
 		"eventUnavailable": "هذه الفعالية غير متاحة.",
 		"eventsEmpty": "لا توجد فعاليات متاحة.",
 		"eventsError": "فشل تحميل الفعاليات.",
-		"search": "ابحث",
 		"searchPlaceholder": "ابحث عن الفعاليات...",
 		"showingEvents_few": "عرض {{count}} فعاليات",
 		"showingEvents_many": "عرض {{count}} فعالية",
@@ -509,7 +498,6 @@
 		"emailPlaceholder": "you@example.com",
 		"failedTitle": "فشل تسجيل الدخول",
 		"googleFailedTitle": "فشل تسجيل الدخول بواسطة Google",
-		"hidePassword": "إخفاء كلمة المرور",
 		"invalidCredentials": "بيانات الاعتماد غير صالحة. يرجى المحاولة مرة أخرى.",
 		"noAccount": "ليس لديك حساب؟",
 		"oauthAccessDenied": "تم إلغاء تسجيل الدخول باستخدام Google. يرجى المحاولة مرة أخرى أو استخدام البريد الإلكتروني وكلمة المرور.",
@@ -524,7 +512,6 @@
 		"registeredMessage": "يرجى تسجيل الدخول باستخدام بريدك الإلكتروني وكلمة المرور.",
 		"registeredTitle": "تم إنشاء الحساب بنجاح!",
 		"rememberMe": "تذكرني",
-		"showPassword": "إظهار كلمة المرور",
 		"submitting": "جاري تسجيل الدخول...",
 		"title": "تسجيل الدخول",
 		"welcomeBack": "مرحباً بعودتك"
@@ -550,7 +537,6 @@
 	},
 	"MyTickets": {
 		"loadingEvent": "جارٍ تحميل الفعالية...",
-		"actions": "إجراءات التذكرة",
 		"badge": "تذاكري",
 		"cancelDialogCancelling": "جارٍ الإلغاء...",
 		"cancelDialogConfirm": "إلغاء التذكرة",
@@ -583,8 +569,6 @@
 		"discover": "استكشاف",
 		"login": "تسجيل الدخول",
 		"myTickets": "تذاكر الفعاليات",
-		"preferences": "التفضيلات",
-		"search": "بحث",
 		"signup": "إنشاء حساب"
 	},
 	"NotFound": {
@@ -644,25 +628,16 @@
 		"tickets": "التذاكر"
 	},
 	"ProfileHeader": {
-		"cancelImageEdit": "إلغاء تعديل الصورة",
-		"chooseAvatar": "اختيار الصورة الرمزية",
-		"chooseBanner": "اختيار صورة الغلاف",
-		"editAvatar": "تعديل الصورة الرمزية",
-		"editBanner": "تعديل صورة الغلاف",
 		"imageEmpty": "ملف الصورة المحدد فارغ.",
 		"imageInvalidType": "يُسمح بصور JPEG وPNG وWebP فقط.",
 		"imageRemoveSuccess": "تمت إزالة الصورة.",
 		"imageTooLarge": "يجب ألا يتجاوز حجم الصورة {{maxSize}} ميجابايت.",
 		"imageUploadSuccess": "تم حفظ الصورة.",
-		"removeAvatar": "إزالة الصورة الرمزية",
-		"removeBanner": "إزالة صورة الغلاف",
-		"saveImage": "حفظ الصورة",
 		"uploading": "جاري رفع الصورة..."
 	},
 	"ProfileMenu": {
 		"createEvent": "إنشاء فعالية",
-		"logout": "تسجيل الخروج",
-		"profile": "الملف الشخصي"
+		"logout": "تسجيل الخروج"
 	},
 	"ProtectedRoute": {
 		"loading": "جاري التحميل..."
@@ -679,7 +654,6 @@
 		"emailLabel": "البريد الإلكتروني",
 		"emailPlaceholder": "you@example.com",
 		"failedTitle": "فشل إنشاء الحساب",
-		"hidePassword": "إخفاء كلمة المرور",
 		"loginLink": "تسجيل الدخول",
 		"nameLabel": "الاسم",
 		"namePlaceholder": "اسمك",
@@ -688,7 +662,6 @@
 		"passwordLabel": "كلمة المرور",
 		"passwordPlaceholder": "6 أحرف على الأقل",
 		"privacyLink": "سياسة الخصوصية",
-		"showPassword": "إظهار كلمة المرور",
 		"submit": "إنشاء حساب",
 		"submitting": "جاري إنشاء الحساب...",
 		"termsAgreement": "بإنشاء حساب، فإنك توافق على",
@@ -699,9 +672,6 @@
 		"loading": "جارٍ التحميل…",
 		"noResults": "لم يتم العثور على نتائج.",
 		"tryAgain": "يرجى المحاولة مرة أخرى"
-	},
-	"SearchField": {
-		"clearSearch": "مسح البحث"
 	},
 	"Sidebar": {
 		"adminMenu": "قائمة الإدارة",
@@ -724,7 +694,6 @@
 		"badge": "إدارة المنصة",
 		"title": "طلبات المنظمين",
 		"subtitle": "راجع طلبات التنظيم وافحص ملفات PDF المرفقة واقبل الطلبات أو ارفضها.",
-		"tableAria": "جدول طلبات المنظمين",
 		"tableApplicant": "مقدم الطلب",
 		"tableReason": "السبب",
 		"tableDate": "تاريخ التقديم",
@@ -745,21 +714,17 @@
 		"headerSubtitle": "إدارة الأدوار والصلاحيات وصحة الحسابات عبر Eventra.",
 		"filters": {
 			"searchPlaceholder": "البحث عن المستخدمين بالاسم",
-			"searchAria": "البحث عن المستخدمين",
 			"roleLabel": "الدور",
-			"roleAria": "تصفية حسب الدور",
 			"allRoles": "جميع الأدوار",
 			"roleUser": "مستخدم",
 			"roleOrganizer": "منظم",
 			"roleAdmin": "مشرف",
 			"statusLabel": "الحالة",
-			"statusAria": "تصفية حسب الحالة",
 			"allStatuses": "جميع الحالات",
 			"statusActive": "نشط",
 			"statusInactive": "غير نشط"
 		},
 		"table": {
-			"ariaLabel": "جدول إدارة المستخدمين",
 			"colUser": "المستخدم",
 			"colRole": "الدور",
 			"colStatus": "الحالة",
@@ -816,7 +781,6 @@
 		"badge": "إدارة المنصة",
 		"title": "إدارة الفعاليات",
 		"subtitle": "مراجعة واعتماد ورفض وتعليق جميع فعاليات المنصة عبر المنظمين.",
-		"tableAria": "جدول إدارة الفعاليات",
 		"tableEvent": "الفعالية",
 		"tableOrganizer": "المنظم",
 		"tableStatus": "الحالة",
@@ -858,7 +822,6 @@
 	},
 	"SystemStatus": {
 		"card": {
-			"dailyHistoryAriaLabel": "سجل التشغيل اليومي لـ {{service}} خلال 30 يومًا",
 			"dailyHistoryTitle": "سجل 30 يومًا (UTC)",
 			"dayNoData": "لا توجد بيانات مراقبة",
 			"dayOperational": "يعمل",
@@ -893,7 +856,6 @@
 		"healthy": "جميع الأنظمة تعمل بشكل طبيعي",
 		"lastChecked": "آخر فحص",
 		"loadingServices": "جارٍ فحص حالة الخدمات...",
-		"monitoredServices": "الخدمات الخاضعة للمراقبة",
 		"notAvailable": "غير متاح",
 		"operations": "التشغيل",
 		"refresh": "تحديث",
@@ -911,9 +873,6 @@
 		"statusUnavailable": "حالة النظام غير متاحة",
 		"title": "حالة النظام",
 		"unhealthy": "عطل في النظام"
-	},
-	"Tabs": {
-		"options": "خيارات"
 	},
 	"Terms": {
 		"badge": "قانوني",
@@ -954,13 +913,10 @@
 		"createButton": "إنشاء فعالية"
 	},
 	"DataToolbar": {
-		"searchAria": "البحث في الفعاليات",
 		"searchPlaceholder": "البحث في الفعاليات بالاسم",
 		"sortBy": "ترتيب حسب:",
-		"sortAria": "ترتيب",
 		"sortNewest": "الأحدث إنشاءً",
-		"sortDate": "تاريخ الفعالية (الأقدم)",
-		"sortMenuAria": "خيارات الترتيب"
+		"sortDate": "تاريخ الفعالية (الأقدم)"
 	},
 	"DeleteModal": {
 		"modalDeleteTitle": "حذف الفعالية",
@@ -973,7 +929,6 @@
 		"actionEdit": "تعديل",
 		"actionSubmitting": "جارٍ الإرسال...",
 		"actionSubmit": "إرسال للمراجعة",
-		"actionDeleteEvent": "حذف الفعالية",
 		"actionView": "عرض",
 		"actionPublishing": "جارٍ النشر...",
 		"actionPublish": "نشر",
@@ -991,7 +946,6 @@
 		"tableUnlimited": "غير محدود",
 		"errorLoadFailed": "فشل تحميل قائمة الفعاليات.",
 		"emptyMessage": "لا توجد فعاليات تطابق معايير التصفية الحالية.",
-		"tableAria": "جدول فعالياتي",
 		"tableEvent": "الفعالية",
 		"tableStatus": "الحالة",
 		"tableDate": "التاريخ",
@@ -1046,7 +1000,6 @@
 		"empty": "لا توجد إشعارات حتى الآن",
 		"reconnecting": "جارٍ إعادة الاتصال…",
 		"generic": "لديك إشعار جديد",
-		"unread": "غير مقروء",
 		"viewAll": "عرض الكل",
 		"actions": {
 			"ticketBooked": "تم تأكيد تذكرتك لفعالية {{event}}",
@@ -1080,11 +1033,7 @@
 			"eventAwaitingNoEvent": "فعالية جديدة بانتظار المراجعة",
 			"eventReminderNoEvent": "تذكير بفعاليتك"
 		},
-		"bellLabel_zero": "الإشعارات، لا إشعارات غير مقروءة",
 		"bellLabel_one": "الإشعارات، إشعار واحد غير مقروء",
-		"bellLabel_two": "الإشعارات، إشعاران غير مقروءان",
-		"bellLabel_few": "الإشعارات، {{count}} إشعارات غير مقروءة",
-		"bellLabel_many": "الإشعارات، {{count}} إشعارًا غير مقروءًا",
 		"bellLabel_other": "الإشعارات، {{count}} إشعار غير مقروء",
 		"roles": {
 			"user": "مستخدم",
@@ -1121,8 +1070,7 @@
 		"statTicketsSoldDesc": "التذاكر النشطة والمستخدمة",
 		"statTicketsSoldError": "تعذر تحميل التذاكر",
 		"statTotal": "إجمالي الفعاليات",
-		"statTotalDesc": "جميع الفعاليات المنشأة",
-		"statsAria": "ملخص إحصائيات الفعاليات"
+		"statTotalDesc": "جميع الفعاليات المنشأة"
 	},
 	"NeedsAttentionSection": {
 		"actionEdit": "تعديل",
@@ -1151,15 +1099,5 @@
 		"title": "الفعاليات المنشورة",
 		"unlimited": "غير محدود",
 		"viewAll": "عرض الكل"
-	},
-	"A11y": {
-		"skipToContent": "انتقل إلى المحتوى الرئيسي",
-		"primaryNav": "التنقل الرئيسي",
-		"mobileNav": "تنقل الجوال",
-		"save": "حفظ",
-		"cancel": "إلغاء",
-		"editField": "تعديل {{field}}",
-		"saving": "جارٍ الحفظ…",
-		"saved": "تم الحفظ"
 	}
 }

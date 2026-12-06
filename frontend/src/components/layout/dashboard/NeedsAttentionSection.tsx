@@ -94,10 +94,7 @@ export const NeedsAttentionSection = ({
 											</span>
 										)}
 										<span className="inline-flex items-center gap-1.5">
-											<LuCalendar
-												className="size-4 text-tertiary"
-												aria-hidden="true"
-											/>
+											<LuCalendar className="size-4 text-tertiary" />
 											<span>
 												{startDate.day} {startDate.month} {startDate.year} —{" "}
 												{endDate.day} {endDate.month} {endDate.year}

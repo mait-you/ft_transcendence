@@ -73,10 +73,7 @@ export const DashboardStats = ({ events, resultsStatus }: DashboardStatsProps) =
 	];
 
 	return (
-		<section
-			aria-label={t("DashboardStats.statsAria")}
-			className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
-		>
+		<section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 			{kpiCards.map(({ id, ...card }) =>
 				id === "tickets-sold" && ticketsError && !ticketsLoading ? (
 					<ResultsState

@@ -69,10 +69,7 @@ export const NotificationPanel = ({ onNavigate }: NotificationPanelProps) => {
 			</div>
 
 			{!isConnected && !loading && (
-				<p
-					role="status"
-					className="border-t border-default px-4 py-2 text-xs text-tertiary"
-				>
+				<p className="border-t border-default px-4 py-2 text-xs text-tertiary">
 					{t("Notifications.reconnecting")}
 				</p>
 			)}
@@ -83,7 +80,7 @@ export const NotificationPanel = ({ onNavigate }: NotificationPanelProps) => {
 				className="flex items-center justify-center gap-1.5 border-t border-default px-4 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-surface-hovered"
 			>
 				{t("Notifications.viewAll")}
-				<LuArrowRight className="size-4 rtl:-scale-x-100" aria-hidden />
+				<LuArrowRight className="size-4 rtl:-scale-x-100" />
 			</Link>
 		</div>
 	);

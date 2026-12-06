@@ -30,24 +30,14 @@ const DashboardLayout = () => {
 
 	return (
 		<div id="dashboard-content" className="flex flex-1">
-			<Sidebar links={links} menuLabel={menuLabel} />
+			<Sidebar links={links} />
 			<div
-				id="dashboard-main"
-				tabIndex={-1}
 				className={`w-full min-w-0 flex-1 ${isAdmin ? "px-6 py-6 md:px-12 md:py-8" : "px-4 py-6 sm:px-6 sm:py-8 lg:px-8"}`}
 			>
 				<div className="max-w-page mx-auto">
 					<Drawer state={state}>
-						<Button
-							aria-haspopup="dialog"
-							aria-expanded={state.isOpen}
-							aria-controls={state.isOpen ? "mobile-dashboard-drawer" : undefined}
-							aria-label={menuLabel}
-							variant="tertiary"
-							size="sm"
-							className="mb-4 flex md:hidden"
-						>
-							<LuMenu className="size-5" aria-hidden="true" />
+						<Button variant="tertiary" size="sm" className="mb-4 flex md:hidden">
+							<LuMenu className="size-5" />
 							{menuLabel}
 						</Button>
 						<Drawer.Backdrop variant="blur">
@@ -55,11 +45,7 @@ const DashboardLayout = () => {
 								placement={isRtl ? "right" : "left"}
 								className="justify-start"
 							>
-								<Drawer.Dialog
-									id="mobile-dashboard-drawer"
-									aria-label={menuLabel}
-									className="flex w-72 max-w-[80vw] flex-col bg-surface p-3 pb-0 text-start"
-								>
+								<Drawer.Dialog className="flex w-72 max-w-[80vw] flex-col bg-surface p-3 pb-0 text-start">
 									<Drawer.Header className="pb-3">
 										<Drawer.Heading className="flex items-center gap-3 p-3">
 											<Avatar
@@ -90,13 +76,12 @@ const DashboardLayout = () => {
 									</Drawer.Header>
 									<Separator />
 									<Drawer.Body className="flex-1 py-3">
-										<nav aria-label={menuLabel} className="mt-3">
+										<nav className="mt-3">
 											<ul className="flex flex-col gap-1">
 												{links.map((link) => (
 													<li key={link.to}>
 														<NavLink
 															to={link.to}
-															aria-label={link.label}
 															className={({ isActive }) =>
 																isActive
 																	? `flex items-center gap-3 rounded-lg px-3
@@ -115,7 +100,6 @@ const DashboardLayout = () => {
 															{({ isActive }) => (
 																<>
 																	<span
-																		aria-hidden="true"
 																		className={`flex items-center justify-center rounded-md p-1.5
 															transition-colors ${isActive ? "bg-primary text-icon-on-bold shadow-xs" : "text-secondary"}`}
 																	>
@@ -138,13 +122,9 @@ const DashboardLayout = () => {
 									<Drawer.Footer>
 										<Link
 											to="/"
-											aria-label={t("Sidebar.backToEventra")}
 											className="flex items-center justify-start text-secondary w-full gap-2 text-sm py-4 px-2 mb-0.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-(--border-color-primary)"
 										>
-											<LuArrowLeft
-												className="size-4 rtl:-scale-x-100"
-												aria-hidden="true"
-											/>
+											<LuArrowLeft className="size-4 rtl:-scale-x-100" />
 											<span>{t("Sidebar.backToEventra")}</span>
 										</Link>
 									</Drawer.Footer>

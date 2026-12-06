@@ -17,7 +17,7 @@ export const HomeOrganizerBanner = () => {
 
 	return (
 		<section className="flex flex-col items-center gap-6 rounded-lg bg-inverse p-4 shadow-raised sm:p-6 text-center text-inverse md:flex-row md:gap-8 md:text-start">
-			<img src={eventTicket} alt="" aria-hidden="true" className="w-32 shrink-0 md:w-44" />
+			<img src={eventTicket} alt="" className="w-32 shrink-0 md:w-44" />
 
 			<div className="flex flex-1 flex-col gap-3">
 				<p className="text-xs font-semibold uppercase tracking-wide opacity-70">

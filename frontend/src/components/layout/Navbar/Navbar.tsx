@@ -22,16 +22,13 @@ const Navbar = () => {
 
 	const userRole = user?.user_role ?? "GUEST";
 	const links = navigationLinks(t)[userRole];
-	const path = location.pathname.toLowerCase();
 	const isDashboard =
-		path.startsWith(ROUTES.ADMIN_DASHBOARD) || path.startsWith(ROUTES.DASHBOARD);
+		location.pathname.startsWith(ROUTES.ADMIN_DASHBOARD) ||
+		location.pathname.startsWith(ROUTES.DASHBOARD);
 
 	return (
 		<>
-			<nav
-				aria-label={t("A11y.primaryNav")}
-				className="sticky top-0 z-sticky shadow-raised bg-surface-sunken backdrop-blur"
-			>
+			<nav className="sticky top-0 z-sticky shadow-raised bg-surface-sunken backdrop-blur">
 				<div
 					className={`mx-auto flex items-center justify-between ${isDashboard ? "p-3 md:px-12 md:py-3" : "max-w-page p-3"}`}
 				>
@@ -43,17 +40,17 @@ const Navbar = () => {
 					</Button>
 
 					<Tabs
-						isNavigation
 						fitContent
 						items={links}
 						variant="default"
 						selectedKey={location.pathname}
+						onSelectionChange={(key) => navigate(String(key))}
 						className="hidden md:flex"
 					/>
 
 					<div className="inline-flex items-center gap-2">
 						<Modal>
-							<Button variant="ghost-soft" isIconOnly aria-label={t("Navbar.search")}>
+							<Button variant="ghost-soft" isIconOnly>
 								<LuSearch className="size-5" />
 							</Button>
 
@@ -64,11 +61,7 @@ const Navbar = () => {
 							!isLoading && (
 								<>
 									<Popover>
-										<Button
-											variant="ghost-soft"
-											isIconOnly
-											aria-label={t("Navbar.preferences")}
-										>
+										<Button variant="ghost-soft" isIconOnly>
 											<LuSlidersHorizontal className="size-5" />
 										</Button>
 
@@ -76,10 +69,7 @@ const Navbar = () => {
 											placement="bottom end"
 											className="rounded-lg bg-surface-sunken"
 										>
-											<Popover.Dialog
-												aria-label={t("Navbar.preferences")}
-												className="grid w-48 gap-3 p-3"
-											>
+											<Popover.Dialog className="grid w-48 gap-3 p-3">
 												<PreferenceControls />
 											</Popover.Dialog>
 										</Popover.Content>
@@ -90,7 +80,7 @@ const Navbar = () => {
 										size="sm"
 										onClick={() => navigate(ROUTES.LOGIN)}
 									>
-										<LuLogIn className="size-4 rtl:-scale-x-100" aria-hidden />
+										<LuLogIn className="size-4 rtl:-scale-x-100" />
 										{t("Navbar.login")}
 									</Button>
 
@@ -99,7 +89,7 @@ const Navbar = () => {
 										size="sm"
 										onClick={() => navigate(ROUTES.SIGNUP)}
 									>
-										<LuUserPlus className="size-4" aria-hidden />
+										<LuUserPlus className="size-4" />
 										{t("Navbar.signup")}
 									</Button>
 								</>
@@ -112,15 +102,12 @@ const Navbar = () => {
 					</div>
 				</div>
 			</nav>
-			<nav
-				aria-label={t("A11y.mobileNav")}
-				className="fixed inset-x-0 bottom-0 z-sticky flex h-14 items-center px-2 md:hidden"
-			>
+			<nav className="fixed inset-x-0 bottom-0 z-sticky flex h-14 items-center px-2 md:hidden">
 				<Tabs
-					isNavigation
 					items={links}
 					variant="secondary"
 					selectedKey={location.pathname}
+					onSelectionChange={(key) => navigate(String(key))}
 					className="w-full"
 				/>
 			</nav>

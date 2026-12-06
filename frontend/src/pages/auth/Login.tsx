@@ -115,18 +115,14 @@ export const Login = () => {
 					</Alert>
 				)}
 				{error && (
-					<div role="alert">
-						<Alert variant="danger" title={t("Login.failedTitle")}>
-							{error}
-						</Alert>
-					</div>
+					<Alert variant="danger" title={t("Login.failedTitle")}>
+						{error}
+					</Alert>
 				)}
 				{errorFromUrl && (
-					<div role="alert">
-						<Alert variant="danger" title={t("Login.googleFailedTitle")}>
-							{getOAuthErrorMessage(errorFromUrl)}
-						</Alert>
-					</div>
+					<Alert variant="danger" title={t("Login.googleFailedTitle")}>
+						{getOAuthErrorMessage(errorFromUrl)}
+					</Alert>
 				)}
 				<TextField isInvalid={!!fieldErrors.email} isRequired>
 					<Label className="text-md font-medium text-default">
@@ -139,7 +135,7 @@ export const Login = () => {
 						placeholder={t("Login.emailPlaceholder")}
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
-						className="h-11 text-md border border-input"
+						className="h-11 text-md border border-default"
 					/>
 					<FieldError>{fieldErrors.email}</FieldError>
 				</TextField>
@@ -149,7 +145,7 @@ export const Login = () => {
 						{t("Login.passwordLabel")}
 					</Label>
 
-					<InputGroup className="h-11 border border-input">
+					<InputGroup className="h-11 border border-default">
 						<InputGroup.Input
 							name="password"
 							type={showPassword ? "text" : "password"}
@@ -165,16 +161,9 @@ export const Login = () => {
 								size="sm"
 								isIconOnly
 								onClick={() => setShowPassword(!showPassword)}
-								aria-label={
-									showPassword ? t("Login.hidePassword") : t("Login.showPassword")
-								}
 								className="max-w-max"
 							>
-								{showPassword ? (
-									<LuEyeOff aria-hidden="true" />
-								) : (
-									<LuEye aria-hidden="true" />
-								)}
+								{showPassword ? <LuEyeOff /> : <LuEye />}
 							</Button>
 						</InputGroup.Suffix>
 					</InputGroup>
@@ -185,7 +174,7 @@ export const Login = () => {
 				<div className="flex items-center text-md pt-1">
 					<Checkbox name="remember" isSelected={rememberMe} onChange={setRememberMe}>
 						<Checkbox.Content className="text-secondary text-md gap-2.5">
-							<Checkbox.Control className="border border-input rounded-sm before:rounded-sm">
+							<Checkbox.Control className="border border-default rounded-sm before:rounded-sm">
 								<Checkbox.Indicator />
 							</Checkbox.Control>
 							<span className="text-md">{t("Login.rememberMe")}</span>
@@ -214,7 +203,7 @@ export const Login = () => {
 					className="w-full gap-3"
 					onClick={handleGoogleLogin}
 				>
-					<FcGoogle aria-hidden="true" />
+					<FcGoogle />
 					{t("Login.continueWithGoogle")}
 				</Button>
 			</div>

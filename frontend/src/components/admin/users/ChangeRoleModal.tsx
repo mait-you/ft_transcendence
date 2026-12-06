@@ -36,12 +36,7 @@ export const ChangeRoleModal = ({ user, isUpdating, onClose, onConfirm }: Change
 		>
 			<AlertDialog.Backdrop variant="opaque">
 				<AlertDialog.Container size="md" placement="center">
-					<AlertDialog.Dialog
-						role="alertdialog"
-						aria-labelledby="change-role-title"
-						aria-describedby="change-role-description"
-						className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised"
-					>
+					<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
 						<AlertDialog.CloseTrigger />
 						<AlertDialog.Header>
 							<AlertDialog.Icon />
@@ -75,7 +70,7 @@ export const ChangeRoleModal = ({ user, isUpdating, onClose, onConfirm }: Change
 								<Label className="text-xs font-medium text-tertiary">
 									{t("AdminUsers.filters.roleLabel")}
 								</Label>
-								<Select.Trigger className="h-10 border border-input text-sm bg-surface">
+								<Select.Trigger className="h-10 border border-default text-sm bg-surface">
 									<Select.Value />
 									<Select.Indicator />
 								</Select.Trigger>

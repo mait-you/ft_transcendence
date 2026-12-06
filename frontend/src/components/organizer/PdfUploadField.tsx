@@ -72,10 +72,7 @@ export const PdfUploadField = ({
 					<Accordion.Heading>
 						<Accordion.Trigger className="flex w-full items-center justify-between gap-3 py-3 text-start text-sm font-medium text-default transition-colors hover:text-primary focus:outline-none">
 							<span className="flex items-center gap-2">
-								<LuInfo
-									className="size-4 shrink-0 text-primary"
-									aria-hidden="true"
-								/>
+								<LuInfo className="size-4 shrink-0 text-primary" />
 								{t("BecomeOrganizer.pdfGuideTitle")}
 							</span>
 							<Accordion.Indicator className="size-4 shrink-0 text-secondary transition-transform duration-200 group-data-expanded:rotate-180" />
@@ -98,8 +95,6 @@ export const PdfUploadField = ({
 				ref={fileInputRef}
 				id="organizer-application-pdf"
 				name="document"
-				aria-invalid={Boolean(error)}
-				aria-describedby={error ? "organizer-application-pdf-error" : undefined}
 				type="file"
 				accept="application/pdf,.pdf"
 				onChange={handleFileChange}
@@ -107,25 +102,18 @@ export const PdfUploadField = ({
 			/>
 
 			{file ? (
-				<PdfPreview
-					file={file}
-					onChangeFile={openFilePicker}
-					onRemoveFile={onRemoveFile}
-					errorId={error ? "organizer-application-pdf-error" : undefined}
-				/>
+				<PdfPreview file={file} onChangeFile={openFilePicker} onRemoveFile={onRemoveFile} />
 			) : (
 				<Button
 					type="button"
 					variant="ghost"
-					aria-invalid={Boolean(error)}
-					aria-describedby={error ? "organizer-application-pdf-error" : undefined}
 					onClick={openFilePicker}
 					className={`flex h-auto w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed bg-surface p-6 text-center transition-colors hover:border-primary/60 hover:bg-surface-raised ${
-						error ? "border-danger" : "border-input"
+						error ? "border-danger" : "border-default"
 					}`}
 				>
 					<div className="rounded-full border border-default bg-surface-raised p-3 text-primary shadow-xs">
-						<LuFileUp className="size-5" aria-hidden="true" />
+						<LuFileUp className="size-5" />
 					</div>
 					<p className="text-sm font-semibold text-default">
 						{t("BecomeOrganizer.documentChoose")}
@@ -136,15 +124,7 @@ export const PdfUploadField = ({
 				</Button>
 			)}
 
-			{error && (
-				<p
-					id="organizer-application-pdf-error"
-					role="alert"
-					className="text-xs text-danger"
-				>
-					{error}
-				</p>
-			)}
+			{error && <p className="text-xs text-danger">{error}</p>}
 		</div>
 	);
 };

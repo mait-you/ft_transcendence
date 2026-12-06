@@ -162,7 +162,7 @@ export const PurchaseForm = ({
 						</p>
 					)}
 					{ticketCode && (
-						<div role="status" aria-live="polite">
+						<div>
 							<Alert
 								className="mt-4"
 								variant="success"
@@ -238,7 +238,7 @@ export const PurchaseForm = ({
 											}
 											value={value}
 											onChange={(e) => change(e.target.value)}
-											className="h-11 border border-input"
+											className="h-11 border border-default"
 										/>
 										<FieldError>{fieldErrors[field]}</FieldError>
 										{field === "phoneNumber" && (

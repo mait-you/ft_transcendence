@@ -18,7 +18,6 @@ export const HomeSearch = ({ state, onChange, onClear }: HomeSearchProps) => {
 			<SearchField
 				variant="secondary"
 				size="lg"
-				aria-label={t("Home.search")}
 				value={state.q}
 				onChange={(query) => onChange("q", query)}
 				placeholder={t("Home.searchPlaceholder")}
