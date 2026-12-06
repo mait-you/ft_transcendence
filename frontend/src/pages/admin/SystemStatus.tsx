@@ -120,19 +120,23 @@ export const SystemStatus = () => {
 						<p>
 							{t("SystemStatus.lastChecked")}:{" "}
 							<strong>
-								{date
-									? `${date.day} ${date.month} ${date.year}, ${date.hour}:${date.minute}`
-									: t("SystemStatus.notAvailable")}
+								{report && date ? (
+									<time dateTime={report.timestamp}>
+										{`${date.day} ${date.month} ${date.year}, ${date.hour}:${date.minute}`}
+									</time>
+								) : (
+									t("SystemStatus.notAvailable")
+								)}
 							</strong>
 						</p>
 
 						<Button
 							variant="outline"
 							size="sm"
-							isDisabled={loading}
+							isPending={loading}
 							onPress={() => setRefreshCount((counter: number) => counter + 1)}
 						>
-							{loading ? t("SystemStatus.refreshing") : t("SystemStatus.refresh")}
+							{t("SystemStatus.refresh")}
 						</Button>
 					</div>
 				</header>
@@ -141,16 +145,16 @@ export const SystemStatus = () => {
 					<h2 id="services-heading" className="sr-only">
 						{t("SystemStatus.monitoredServices")}
 					</h2>
-					{loading && !report && (
-						<p role="status" className="text-secondary">
-							{t("SystemStatus.loadingServices")}
-						</p>
-					)}
+					<p role="status" className={loading && !report ? "text-secondary" : "sr-only"}>
+						{loading ? t("SystemStatus.loadingServices") : ""}
+					</p>
 
 					{error && (
-						<Alert variant="danger" title={t("SystemStatus.errors.title")}>
-							{getApiErrorMessage(error.cause, t(error.fallbackKey))}
-						</Alert>
+						<div role="alert">
+							<Alert variant="danger" title={t("SystemStatus.errors.title")}>
+								{getApiErrorMessage(error.cause, t(error.fallbackKey))}
+							</Alert>
+						</div>
 					)}
 
 					{report && (
@@ -170,8 +174,11 @@ export const SystemStatus = () => {
 					)}
 				</section>
 
-				<section className="rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised md:p-8">
-					<h2 className="font-display text-xl font-semibold">
+				<section
+					aria-labelledby="resources-heading"
+					className="rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised md:p-8"
+				>
+					<h2 id="resources-heading" className="font-display text-xl font-semibold">
 						{t("SystemStatus.resources.title")}
 					</h2>
 
@@ -181,6 +188,7 @@ export const SystemStatus = () => {
 								href="/grafana/"
 								target="_blank"
 								rel="noopener noreferrer"
+								aria-describedby="grafana-link-hint"
 								variant="primary"
 								showIcon
 								className="text-sm font-medium"
@@ -188,7 +196,7 @@ export const SystemStatus = () => {
 								{t("SystemStatus.resources.grafana")}
 							</Link>
 
-							<span className="text-xs text-secondary">
+							<span id="grafana-link-hint" className="text-xs text-secondary">
 								{t("SystemStatus.resources.grafanaHint")}
 							</span>
 						</div>
