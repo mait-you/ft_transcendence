@@ -1,4 +1,4 @@
-import { Modal, Popover } from "@heroui/react";
+import { Modal, Popover, Tabs } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuSlidersHorizontal, LuLogIn, LuSearch, LuUserPlus } from "react-icons/lu";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -7,7 +7,7 @@ import logo from "@/assets/logo.svg";
 import { EventSearchModal } from "@/components/events/EventSearchModal";
 import { NotificationBell } from "@/components/notifications";
 import { PreferenceControls } from "@/components/settings";
-import { Button, Tabs } from "@/components/ui";
+import { Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useAuth } from "@/hooks";
 
@@ -22,6 +22,12 @@ const Navbar = () => {
 
 	const userRole = user?.user_role ?? "GUEST";
 	const links = navigationLinks(t)[userRole];
+	const navigationTabs = links.map(({ id, label, ariaLabel }) => (
+		<Tabs.Tab key={id} id={id} aria-label={ariaLabel} className="px-3">
+			{label}
+			<Tabs.Indicator />
+		</Tabs.Tab>
+	));
 	const isDashboard =
 		location.pathname.startsWith(ROUTES.ADMIN_DASHBOARD) ||
 		location.pathname.startsWith(ROUTES.DASHBOARD);
@@ -40,13 +46,15 @@ const Navbar = () => {
 					</Button>
 
 					<Tabs
-						fitContent
-						items={links}
-						variant="default"
+						variant="secondary"
 						selectedKey={location.pathname}
 						onSelectionChange={(key) => navigate(String(key))}
 						className="hidden md:flex"
-					/>
+					>
+						<Tabs.ListContainer className="w-fit">
+							<Tabs.List>{navigationTabs}</Tabs.List>
+						</Tabs.ListContainer>
+					</Tabs>
 
 					<div className="inline-flex items-center gap-2">
 						<Modal>
@@ -108,12 +116,14 @@ const Navbar = () => {
 			</nav>
 			<nav className="fixed inset-x-0 bottom-0 z-sticky flex h-14 items-center px-2 md:hidden">
 				<Tabs
-					items={links}
-					variant="secondary"
 					selectedKey={location.pathname}
 					onSelectionChange={(key) => navigate(String(key))}
 					className="w-full"
-				/>
+				>
+					<Tabs.ListContainer>
+						<Tabs.List>{navigationTabs}</Tabs.List>
+					</Tabs.ListContainer>
+				</Tabs>
 			</nav>
 		</>
 	);

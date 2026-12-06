@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { Tabs } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 
 import { NotificationItem } from "@/components/notifications";
-import { Alert, Button, Chip, ResultsState, Tabs } from "@/components/ui";
+import { Alert, Button, Chip, ResultsState } from "@/components/ui";
 import { useNotifications } from "@/hooks";
 import { useNotificationList } from "@/hooks/notifications/useNotificationList";
 import { getApiErrorMessage } from "@/utils/apiError";
@@ -72,11 +73,21 @@ export const NotificationsPage = () => {
 			)}
 
 			<Tabs
-				items={tabs}
 				selectedKey={tab}
 				onSelectionChange={(key) => setTab(key as NotificationTab)}
 				className="mb-6"
-			/>
+			>
+				<Tabs.ListContainer>
+					<Tabs.List>
+						{tabs.map(({ id, label }) => (
+							<Tabs.Tab key={id} id={id}>
+								{label}
+								<Tabs.Indicator />
+							</Tabs.Tab>
+						))}
+					</Tabs.List>
+				</Tabs.ListContainer>
+			</Tabs>
 
 			<ResultsState
 				loading={list.loading}

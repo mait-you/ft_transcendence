@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { LuMonitor, LuMoon, LuSun } from "react-icons/lu";
 
-import { Tabs } from "@/components/ui";
+import { Tabs } from "@heroui/react";
 import type { Theme } from "@/contexts/ThemeContext";
 import { useTheme } from "@/hooks";
 
@@ -34,11 +34,6 @@ export const ThemeSwitcher = ({ isDisabled, onChange }: ThemeSwitcherProps) => {
 
 	return (
 		<Tabs
-			variant="secondary"
-			size="sm"
-			radius="full"
-			items={themes}
-			label={t("ThemeSwitcher.theme")}
 			selectedKey={theme}
 			isDisabled={isDisabled}
 			onSelectionChange={(key) => {
@@ -47,6 +42,22 @@ export const ThemeSwitcher = ({ isDisabled, onChange }: ThemeSwitcherProps) => {
 				}
 			}}
 			className="w-full"
-		/>
+		>
+			<Tabs.ListContainer>
+				<Tabs.List aria-label={t("ThemeSwitcher.theme")}>
+					{themes.map(({ id, label, ariaLabel }) => (
+						<Tabs.Tab
+							key={id}
+							id={id}
+							className="h-6 px-2 text-xs"
+							aria-label={ariaLabel}
+						>
+							{label}
+							<Tabs.Indicator />
+						</Tabs.Tab>
+					))}
+				</Tabs.List>
+			</Tabs.ListContainer>
+		</Tabs>
 	);
 };

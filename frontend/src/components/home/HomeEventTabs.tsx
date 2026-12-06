@@ -1,3 +1,4 @@
+import { Tabs } from "@heroui/react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -6,7 +7,7 @@ import isoWeek from "dayjs/plugin/isoWeek";
 dayjs.extend(isoWeek);
 
 import { EventCard } from "@/components/events/EventCard";
-import { Pagination, ResultsState, Tabs, type TabItem } from "@/components/ui";
+import { Pagination, ResultsState } from "@/components/ui";
 import { useEventPage } from "@/hooks";
 import type { EventFilters } from "@/types";
 
@@ -103,7 +104,7 @@ export const HomeEventTabs = ({
 	}, [tabFilters, advancedFilters, categoryId]);
 	const { events, meta: pagination, loading, error, refetch } = useEventPage(filters, page, 6);
 
-	const tabs: TabItem[] = [
+	const tabs = [
 		{ id: "all", label: t("HomeEventTabs.allUpcoming") },
 		{ id: "weekend", label: t("HomeEventTabs.thisWeekend") },
 		{ id: "today", label: t("HomeEventTabs.today") },
@@ -123,18 +124,28 @@ export const HomeEventTabs = ({
 				</div>
 				<div className="flex w-full min-w-0 justify-center lg:w-auto lg:max-w-full">
 					<Tabs
-						label={t("HomeEventTabs.label")}
-						variant="default"
-						size="md"
-						fitContent
-						items={tabs}
+						variant="secondary"
 						selectedKey={activeTab}
 						onSelectionChange={(key) => {
 							setActiveTab(String(key) as EventTab);
 							onClearDateRange?.();
 						}}
-						className="max-w-full"
-					/>
+						className="min-w-0 max-w-full"
+					>
+						<Tabs.ListContainer>
+							<Tabs.List
+								aria-label={t("HomeEventTabs.label")}
+								className="max-sm:w-full max-sm:flex-wrap max-sm:justify-center"
+							>
+								{tabs.map(({ id, label }) => (
+									<Tabs.Tab key={id} id={id} className="w-fit px-3">
+										{label}
+										<Tabs.Indicator />
+									</Tabs.Tab>
+								))}
+							</Tabs.List>
+						</Tabs.ListContainer>
+					</Tabs>
 				</div>
 				<div className="hidden lg:block lg:flex-1" />
 			</div>

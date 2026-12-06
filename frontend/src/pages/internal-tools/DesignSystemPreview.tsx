@@ -7,6 +7,7 @@ import {
 	Label,
 	Modal,
 	Separator,
+	Tabs,
 	TextArea,
 	TextField,
 } from "@heroui/react";
@@ -37,7 +38,6 @@ import {
 	Pagination,
 	ResultsState,
 	SearchField,
-	Tabs,
 } from "@/components/ui";
 
 export const DesignSystemPreview = () => {
@@ -861,7 +861,7 @@ export const DesignSystemPreview = () => {
 					</div>
 				</section>
 
-				{/* 11. Tabs Component (Shared UI) */}
+				{/* 11. HeroUI Tabs */}
 				<section className="space-y-6 rounded-xl border-thin border-default bg-surface-raised p-4 sm:p-6 shadow-raised">
 					<div>
 						<div className="flex items-center gap-2">
@@ -869,7 +869,7 @@ export const DesignSystemPreview = () => {
 								11. Tabs Component
 							</h2>
 							<Chip variant="soft" color="primary" size="sm">
-								@/components/ui
+								@heroui/react
 							</Chip>
 						</div>
 						<p className="text-sm text-secondary">
@@ -884,66 +884,89 @@ export const DesignSystemPreview = () => {
 								Primary Variant
 							</span>
 							<Tabs
-								items={[
-									{ id: "all", label: "All Events" },
-									{ id: "tech", label: "Technology" },
-									{ id: "music", label: "Music" },
-								]}
-								selectedKey={activeTab}
-								onSelectionChange={(key) => setActiveTab(String(key))}
 								variant="primary"
-								className="mt-2"
-							/>
-						</div>
-
-						<div>
-							<span className="text-xs font-semibold text-tertiary">
-								Default Variant (Navbar Style)
-							</span>
-							<Tabs
-								items={[
-									{ id: "all", label: "Discover" },
-									{ id: "tech", label: "My Tickets" },
-									{ id: "music", label: "Dashboard" },
-								]}
 								selectedKey={activeTab}
 								onSelectionChange={(key) => setActiveTab(String(key))}
-								variant="default"
-								fitContent
 								className="mt-2"
-							/>
+							>
+								<Tabs.ListContainer>
+									<Tabs.List>
+										<Tabs.Tab id="all" className="px-3">
+											All Events
+											<Tabs.Indicator />
+										</Tabs.Tab>
+										<Tabs.Tab id="tech" className="px-3">
+											Technology
+											<Tabs.Indicator />
+										</Tabs.Tab>
+										<Tabs.Tab id="music" className="px-3">
+											Music
+											<Tabs.Indicator />
+										</Tabs.Tab>
+									</Tabs.List>
+								</Tabs.ListContainer>
+							</Tabs>
 						</div>
 
 						<div>
 							<span className="text-xs font-semibold text-tertiary">
-								Icon Only (Secondary Variant)
+								Secondary Variant (Navbar Style)
 							</span>
 							<Tabs
-								size="sm"
-								radius="full"
-								fitContent
-								iconOnly
-								items={[
-									{
-										id: "light",
-										label: <LuSun size={16} />,
-										ariaLabel: "Light mode",
-									},
-									{
-										id: "dark",
-										label: <LuMoon size={16} />,
-										ariaLabel: "Dark mode",
-									},
-									{
-										id: "system",
-										label: <LuMonitor size={16} />,
-										ariaLabel: "System theme",
-									},
-								]}
-								defaultSelectedKey="system"
 								variant="secondary"
+								selectedKey={activeTab}
+								onSelectionChange={(key) => setActiveTab(String(key))}
 								className="mt-2"
-							/>
+							>
+								<Tabs.ListContainer>
+									<Tabs.List>
+										<Tabs.Tab id="all" className="px-3">
+											Discover
+											<Tabs.Indicator />
+										</Tabs.Tab>
+										<Tabs.Tab id="tech" className="px-3">
+											My Tickets
+											<Tabs.Indicator />
+										</Tabs.Tab>
+										<Tabs.Tab id="music" className="px-3">
+											Dashboard
+											<Tabs.Indicator />
+										</Tabs.Tab>
+									</Tabs.List>
+								</Tabs.ListContainer>
+							</Tabs>
+						</div>
+
+						<div>
+							<span className="text-xs font-semibold text-tertiary">
+								Icon Only (Primary Variant)
+							</span>
+							<Tabs defaultSelectedKey="system" className="mt-2 w-fit">
+								<Tabs.ListContainer>
+									<Tabs.List>
+										<Tabs.Tab
+											id="light"
+											aria-label="Light mode"
+											className="px-3"
+										>
+											<LuSun size={16} />
+											<Tabs.Indicator />
+										</Tabs.Tab>
+										<Tabs.Tab id="dark" aria-label="Dark mode" className="px-3">
+											<LuMoon size={16} />
+											<Tabs.Indicator />
+										</Tabs.Tab>
+										<Tabs.Tab
+											id="system"
+											aria-label="System theme"
+											className="px-3"
+										>
+											<LuMonitor size={16} />
+											<Tabs.Indicator />
+										</Tabs.Tab>
+									</Tabs.List>
+								</Tabs.ListContainer>
+							</Tabs>
 						</div>
 					</div>
 				</section>

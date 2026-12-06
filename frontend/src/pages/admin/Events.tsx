@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Table } from "@heroui/react";
+import { Table, Tabs } from "@heroui/react";
 import { EventCoverImage } from "@/components/events/EventCoverImage";
-import { Avatar, Chip, Alert, Button, Pagination, ResultsState, Tabs } from "@/components/ui";
+import { Avatar, Chip, Alert, Button, Pagination, ResultsState } from "@/components/ui";
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { statusMap } from "@/components/layout/dashboard/constants";
 import { formatDate } from "@/utils/formatDate";
@@ -168,15 +168,25 @@ export const Events = () => {
 			)}
 
 			<Tabs
-				items={statusTabs}
 				selectedKey={activeTab}
 				onSelectionChange={(key) => {
 					setActiveTab(String(key));
 					setCurrentPage(1);
 				}}
-				variant="default"
+				variant="secondary"
 				className="mb-8 md:max-w-160"
-			/>
+			>
+				<Tabs.ListContainer>
+					<Tabs.List>
+						{statusTabs.map(({ id, label }) => (
+							<Tabs.Tab key={id} id={id}>
+								{label}
+								<Tabs.Indicator />
+							</Tabs.Tab>
+						))}
+					</Tabs.List>
+				</Tabs.ListContainer>
+			</Tabs>
 
 			<ResultsState
 				loading={resultsStatus === "loading"}

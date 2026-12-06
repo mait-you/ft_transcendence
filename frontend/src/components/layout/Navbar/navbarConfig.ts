@@ -1,8 +1,7 @@
-import type { TabItem } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import type { UserRole } from "@/types";
 
-const navigationLinks = (t: (key: string) => string): Record<UserRole, TabItem[]> => {
+const navigationLinks = (t: (key: string) => string) => {
 	const discover = {
 		id: ROUTES.HOME,
 		label: t("Navbar.discover"),
@@ -29,7 +28,7 @@ const navigationLinks = (t: (key: string) => string): Record<UserRole, TabItem[]
 		USER: [discover, myTickets],
 		ORGANIZER: [discover, dashboard],
 		ADMIN: [discover, adminDashboard],
-	};
+	} satisfies Record<UserRole, { id: string; label: string; ariaLabel: string }[]>;
 };
 
 export { navigationLinks };

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { Tabs } from "@/components/ui";
+import { Tabs } from "@heroui/react";
 import { useLanguage } from "@/hooks";
 import type { Language } from "@/contexts/LanguageContext";
 
@@ -21,11 +21,6 @@ export const LanguageSwitcher = ({ isDisabled, onChange }: LanguageSwitcherProps
 
 	return (
 		<Tabs
-			variant="secondary"
-			size="sm"
-			radius="full"
-			items={languages}
-			label={t("LanguageSwitcher.language")}
 			selectedKey={language}
 			isDisabled={isDisabled}
 			onSelectionChange={(key) => {
@@ -34,6 +29,22 @@ export const LanguageSwitcher = ({ isDisabled, onChange }: LanguageSwitcherProps
 				}
 			}}
 			className="w-full"
-		/>
+		>
+			<Tabs.ListContainer>
+				<Tabs.List aria-label={t("LanguageSwitcher.language")}>
+					{languages.map(({ id, label, ariaLabel }) => (
+						<Tabs.Tab
+							key={id}
+							id={id}
+							className="h-6 px-2 text-xs"
+							aria-label={ariaLabel}
+						>
+							{label}
+							<Tabs.Indicator />
+						</Tabs.Tab>
+					))}
+				</Tabs.List>
+			</Tabs.ListContainer>
+		</Tabs>
 	);
 };

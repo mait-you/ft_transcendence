@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Modal } from "@heroui/react";
+import { Modal, Tabs } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuPlus } from "react-icons/lu";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { EventDetailsModal } from "@/components/events/EventDetailsModal";
-import { Tabs, Pagination, Alert, Button } from "@/components/ui";
+import { Pagination, Alert, Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useOrganizerEvents } from "@/hooks/events/useOrganizerEvents";
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
@@ -120,15 +120,25 @@ export const MyEvents = () => {
 			)}
 
 			<Tabs
-				items={statusTabs}
 				selectedKey={activeTab}
 				onSelectionChange={(key) => {
 					setActiveTab(String(key));
 					setCurrentPage(1);
 				}}
-				variant="default"
+				variant="secondary"
 				className="mb-8 md:max-w-160"
-			/>
+			>
+				<Tabs.ListContainer>
+					<Tabs.List>
+						{statusTabs.map(({ id, label }) => (
+							<Tabs.Tab key={id} id={id}>
+								{label}
+								<Tabs.Indicator />
+							</Tabs.Tab>
+						))}
+					</Tabs.List>
+				</Tabs.ListContainer>
+			</Tabs>
 
 			<DataTable
 				events={paginatedEvents}
