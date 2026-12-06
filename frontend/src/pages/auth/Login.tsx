@@ -139,7 +139,7 @@ export const Login = () => {
 						placeholder={t("Login.emailPlaceholder")}
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
-						className="h-11 text-md border border-input"
+						className="h-11 text-md border border-default"
 					/>
 					<FieldError>{fieldErrors.email}</FieldError>
 				</TextField>
@@ -149,7 +149,7 @@ export const Login = () => {
 						{t("Login.passwordLabel")}
 					</Label>
 
-					<InputGroup className="h-11 border border-input">
+					<InputGroup className="h-11 border border-default">
 						<InputGroup.Input
 							name="password"
 							type={showPassword ? "text" : "password"}
@@ -185,7 +185,7 @@ export const Login = () => {
 				<div className="flex items-center text-md pt-1">
 					<Checkbox name="remember" isSelected={rememberMe} onChange={setRememberMe}>
 						<Checkbox.Content className="text-secondary text-md gap-2.5">
-							<Checkbox.Control className="border border-input rounded-sm before:rounded-sm">
+							<Checkbox.Control className="border border-default rounded-sm before:rounded-sm">
 								<Checkbox.Indicator />
 							</Checkbox.Control>
 							<span className="text-md">{t("Login.rememberMe")}</span>

@@ -402,7 +402,6 @@
 	},
 	"EventSearchModal": {
 		"closeSearch": "Fermer la recherche",
-		"closeSearchWithEsc": "Fermer la recherche (Esc)",
 		"eventsEmpty": "Aucun événement disponible.",
 		"eventsError": "Échec du chargement des événements.",
 		"noResults": "Aucun événement trouvé.",
@@ -1136,15 +1135,5 @@
 		"title": "Événements publiés",
 		"unlimited": "Illimité",
 		"viewAll": "Voir tout"
-	},
-	"A11y": {
-		"skipToContent": "Aller au contenu principal",
-		"primaryNav": "Navigation principale",
-		"mobileNav": "Navigation mobile",
-		"save": "Enregistrer",
-		"cancel": "Annuler",
-		"editField": "Modifier {{field}}",
-		"saving": "Enregistrement…",
-		"saved": "Enregistré"
 	}
 }

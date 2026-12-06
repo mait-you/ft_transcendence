@@ -126,7 +126,7 @@ const EventCardHeader = ({
 			{children ?? (
 				<>
 					{showCategory && (
-						<span className="rounded-full border-thin border-input bg-surface-raised px-3 py-1 text-xs font-medium text-default">
+						<span className="rounded-full border-thin border-inverse/20 bg-inverse/15 px-3 py-1 text-xs font-medium backdrop-blur-md">
 							{category}
 						</span>
 					)}

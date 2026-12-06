@@ -59,7 +59,7 @@ const Footer = () => {
 				<Separator variant="secondary" />
 
 				<div className="flex flex-col-reverse items-center justify-between gap-4 px-4 py-2 sm:flex-row">
-					<p className="text-xs text-secondary">{t("Footer.copyright")}</p>
+					<p className="text-xs text-disabled">{t("Footer.copyright")}</p>
 
 					<div className="flex items-center gap-1">
 						{socials.map((social) => (

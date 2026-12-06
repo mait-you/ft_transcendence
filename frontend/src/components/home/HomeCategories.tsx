@@ -56,7 +56,7 @@ export const HomeCategories = ({ selectedId, onSelect }: HomeCategoriesProps) =>
 								className={`flex h-auto w-full items-center justify-start gap-2 whitespace-normal rounded-2xl border p-2 text-start transition-all md:h-auto ${
 									selected
 										? "border-primary bg-primary-secondary shadow-raised"
-										: "border-input bg-surface-raised hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-raised"
+										: "border-secondary bg-surface-raised hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-raised"
 								}`}
 							>
 								<span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-primary-secondary text-primary">
