@@ -8,6 +8,7 @@ import { statusMap } from "@/components/layout/dashboard/constants";
 import { formatDate } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
 import { getApiErrorMessage } from "@/utils/apiError";
+import { getCategoryName } from "@/utils/categoryText";
 import { useLanguage } from "@/hooks/language/useLanguage";
 import {
 	fetchAdminEvents,
@@ -233,10 +234,11 @@ export const Events = () => {
 															</span>
 															{event.categories?.categorie_name && (
 																<span className="text-xs text-secondary truncate">
-																	{
+																	{getCategoryName(
 																		event.categories
-																			.categorie_name
-																	}
+																			.categorie_name,
+																		t,
+																	)}
 																</span>
 															)}
 															{event.event_status === "rejected" &&

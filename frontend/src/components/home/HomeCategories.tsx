@@ -3,6 +3,7 @@ import { LuLayoutGrid, LuTag } from "react-icons/lu";
 
 import { Button, ResultsState } from "@/components/ui";
 import { useCategories } from "@/hooks";
+import { getCategoryDescription, getCategoryName } from "@/utils/categoryText";
 
 export interface HomeCategoriesProps {
 	selectedId?: string;
@@ -21,8 +22,8 @@ export const HomeCategories = ({ selectedId, onSelect }: HomeCategoriesProps) =>
 		},
 		...categories.map((category) => ({
 			id: category.id,
-			name: category.categorie_name,
-			desc: category.categorie_desc,
+			name: getCategoryName(category.categorie_name, t),
+			desc: getCategoryDescription(category.categorie_name, category.categorie_desc, t),
 		})),
 	];
 

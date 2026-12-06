@@ -3,6 +3,7 @@ import { Chip, ResultsState } from "@/components/ui";
 import { Table } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { formatDate } from "@/utils/formatDate";
+import { getCategoryName } from "@/utils/categoryText";
 import { useLanguage } from "@/hooks/language/useLanguage";
 import type { OrganizerEvent, EventStatus } from "@/types";
 import { statusMap } from "@/components/layout/dashboard/constants";
@@ -116,10 +117,11 @@ export const DataTable = ({
 														</span>
 														{eventInfo.categories?.categorie_name && (
 															<span className="text-xs text-secondary truncate">
-																{
+																{getCategoryName(
 																	eventInfo.categories
-																		.categorie_name
-																}
+																		.categorie_name,
+																	t,
+																)}
 															</span>
 														)}
 														{eventInfo.event_status === "rejected" &&
