@@ -64,17 +64,21 @@ LEFT JOIN events e ON e.id = t.event_id
 WHERE u.id IS NULL OR e.id IS NULL;'
 ```
 
-Check that constraints were restored:
+Check that constraints and unique indexes were restored:
 
 ```sh
 docker compose exec db_maintenance psql -d recovery_test -c "
 SELECT conname, contype FROM pg_constraint
 WHERE conrelid = 'tickets'::regclass;"
+docker compose exec db_maintenance psql -d recovery_test -c "
+SELECT indexname, indexdef FROM pg_indexes
+WHERE tablename = 'tickets';"
 ```
 
 Compare record counts with the backup source. To prove ticket recovery,
-the backup must contain at least one ticket; also check foreign-key (`f`)
-and unique (`u`) constraints.
+the backup must contain at least one ticket; also check primary-key (`p`)
+and foreign-key (`f`) constraints in `pg_constraint`, and unique indexes
+(`tickets_ticket_code_key`, `tickets_stripe_session_id_key`) in `pg_indexes`.
 
 ## Backend Connectivity
 
