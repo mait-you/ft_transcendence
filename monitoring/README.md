@@ -92,7 +92,7 @@ Security notes:
 | `PostgreSQLDown`    | PostgreSQL monitoring reports a failure              |
 | `HighHTTPErrorRate` | HTTP 5xx error rate exceeds the configured threshold |
 
-View alert states under **Grafana → Alerting → Alert rules** (evaluated in Grafana only; no external notification contact point is configured).
+View alert states under **Grafana → Alerting → Alert rules**. Provisioned alerts route through the default notification policy (`monitoring/grafana/provisioning/alerting/policies.yml`) to the `Eventra Alerts` webhook contact point (`monitoring/grafana/provisioning/alerting/contact_points.yml`), which defaults to the internal Nginx sink (`http://nginx:8085/grafana-alerts`) or uses `GRAFANA_ALERT_WEBHOOK_URL` if configured in `.env`. Both `BackendDown` and `PostgreSQLDown` evaluate with `noDataState: Alerting`.
 
 ## Testing Service Downtime & Recovery
 

@@ -54,32 +54,6 @@ async function authenticateUser(
 	}
 }
 
-function authAccessToken(req: Request, res: Response, next: NextFunction): void {
-	const authHeader = req.headers["authorization"];
-	if (!authHeader?.startsWith("Bearer ")) {
-		res.status(401).json({
-			status: "error",
-			code: "TOKEN_MISSING",
-			message: "access token required",
-		});
-		return;
-	}
-	const token = authHeader.slice(7);
-	try {
-		const payload = verifyAccessToken(token);
-		req.user = payload;
-	} catch (err: unknown) {
-		res.status(401).json({
-			status: "error",
-			code: err instanceof jwt.TokenExpiredError ? "TOKEN_EXPIRED" : "TOKEN_INVALID",
-			message: "invalid or expired token",
-		});
-		return;
-	}
-
-	next();
-}
-
 async function optionalAuthenticateUser(
 	req: Request,
 	res: Response,
@@ -136,4 +110,4 @@ async function authenticateSocketUser(
 	}
 }
 
-export { authenticateUser, optionalAuthenticateUser, authAccessToken, authenticateSocketUser };
+export { authenticateUser, optionalAuthenticateUser, authenticateSocketUser };
