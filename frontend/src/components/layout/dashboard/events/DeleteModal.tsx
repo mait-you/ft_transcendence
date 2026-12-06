@@ -28,12 +28,12 @@ export const DeleteModal = ({ event, isDeleting, onClose, onConfirm }: DeleteMod
 					<AlertDialog.CloseTrigger />
 					<AlertDialog.Header>
 						<AlertDialog.Icon />
-						<h3
+						<AlertDialog.Heading
 							id="delete-dialog-title"
 							className="font-display text-lg font-bold text-default"
 						>
 							{t("DeleteModal.modalDeleteTitle")}
-						</h3>
+						</AlertDialog.Heading>
 					</AlertDialog.Header>
 
 					<AlertDialog.Body>

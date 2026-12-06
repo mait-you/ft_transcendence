@@ -32,12 +32,12 @@ export const DeleteUserModal = ({ user, isDeleting, onClose, onConfirm }: Delete
 					<AlertDialog.CloseTrigger />
 					<AlertDialog.Header>
 						<AlertDialog.Icon />
-						<h3
+						<AlertDialog.Heading
 							id="delete-user-dialog-title"
 							className="font-display text-lg font-bold text-default"
 						>
 							{t("AdminUsers.modals.deleteTitle")}
-						</h3>
+						</AlertDialog.Heading>
 					</AlertDialog.Header>
 
 					<AlertDialog.Body>

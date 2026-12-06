@@ -2,7 +2,7 @@ _This project has been created as part of the 42 curriculum by ariyad, mait-you,
 
 ## Features List (Auth, Events & Admin — `mofouzi`)
 
-- **Authentication & Sessions:** Email/password registration and login (`bcrypt`), JWT access tokens (15m) + rotating `httpOnly` refresh tokens (7d/30d), `is_active` enforcement on login, refresh, and every authenticated request, plus Google OAuth 2.0 sign-in with CSRF `oauth_state` verification.
+- **Authentication & Sessions:** Email/password registration and login (`bcrypt`), JWT access tokens (15m) + rotating `httpOnly` refresh tokens (`24h`, or `30d` with remember-me), `is_active` enforcement on login, refresh, and every authenticated request, plus Google OAuth 2.0 sign-in with CSRF `oauth_state` verification.
 - **Role-Based Access Control (RBAC):** Three user roles (`USER`, `ORGANIZER`, `ADMIN`) enforced via `authenticateUser` + `authorizeRoles(...)` on the backend and `GuestRoute` / `ProtectedRoute` on the frontend.
 - **Events & Categories:** Full event CRUD and lifecycle workflow (`draft` → `pending` → `approved` → `published` → `completed`, plus `rejected` / `suspended` / `unpublish`), category listing (`GET /api/categories`), and organizer dashboard views (`Dashboard`, `MyEvents`, `CreateEvent`, `EditEvent`).
 - **Admin Dashboard & Moderation:** User management (`GET /api/admin/users`, role updates, ban/unban status toggle, hard deletion with `ADMIN_PROTECTED` and self-action guards), event moderation (`approve`, `reject` with reason, `suspend`, `restore`, `delete`), and organizer application review (`approve` promotes applicant to `ORGANIZER`, `reject`, private PDF document viewing).

@@ -37,12 +37,12 @@ export const SuspendEventModal = ({
 					<AlertDialog.CloseTrigger />
 					<AlertDialog.Header>
 						<AlertDialog.Icon />
-						<h3
+						<AlertDialog.Heading
 							id="suspend-dialog-title"
 							className="font-display text-lg font-bold text-default"
 						>
 							{t("AdminEvents.suspendModalTitle")}
-						</h3>
+						</AlertDialog.Heading>
 					</AlertDialog.Header>
 
 					<AlertDialog.Body>

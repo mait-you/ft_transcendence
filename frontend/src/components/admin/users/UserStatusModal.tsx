@@ -34,14 +34,14 @@ export const UserStatusModal = ({ user, isUpdating, onClose, onConfirm }: UserSt
 					<AlertDialog.CloseTrigger />
 					<AlertDialog.Header>
 						<AlertDialog.Icon />
-						<h3
+						<AlertDialog.Heading
 							id="status-dialog-title"
 							className="font-display text-lg font-bold text-default"
 						>
 							{isDeactivating
 								? t("AdminUsers.modals.deactivateTitle")
 								: t("AdminUsers.modals.activateTitle")}
-						</h3>
+						</AlertDialog.Heading>
 					</AlertDialog.Header>
 
 					<AlertDialog.Body>

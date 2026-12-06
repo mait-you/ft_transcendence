@@ -176,9 +176,11 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 				</Modal.Container>
 			</Modal.Backdrop>
 			{selectedEvent && (
-				<Modal isOpen={isDetailsOpen} onOpenChange={setIsDetailsOpen}>
-					<EventDetailsModal event={selectedEvent} />
-				</Modal>
+				<EventDetailsModal
+					event={selectedEvent}
+					isOpen={isDetailsOpen}
+					onOpenChange={setIsDetailsOpen}
+				/>
 			)}
 		</>
 	);
