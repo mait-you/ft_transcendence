@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Card } from "@heroui/react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -26,7 +26,6 @@ export const AdminDashboard = () => {
 	const { t, i18n } = useTranslation();
 	const { user } = useAuth();
 	const [range, setRange] = useState<DashboardRange>("7d");
-	const wasError = useRef(false);
 	const { data, error, isFetching, isError, refetch } = useQuery({
 		queryKey: ["admin-dashboard", user?.id, range],
 		queryFn: ({ signal }) => fetchAdminDashboard(range, signal),
@@ -35,13 +34,6 @@ export const AdminDashboard = () => {
 	});
 	const dashboard = isError ? undefined : data;
 	const number = new Intl.NumberFormat(i18n.language);
-
-	useEffect(() => {
-		if (wasError.current && !isError && !isFetching) {
-			document.getElementById("overview-heading")?.focus();
-		}
-		wasError.current = isError;
-	}, [isError, isFetching]);
 	const dailyActivity = dashboard?.platformActivity?.daily ?? [];
 	const recentEvents = dashboard?.recentEvents ?? [];
 	const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: "medium" });
@@ -94,39 +86,31 @@ export const AdminDashboard = () => {
 			</PageHeader>
 
 			{isError && (
-				<div role="alert">
-					<Alert variant="danger" title={t("AdminDashboard.loadError")}>
-						<div className="flex flex-wrap items-center gap-3">
-							<p>
-								{getApiErrorMessage(
-									error,
-									t("AdminDashboard.loadErrorDescription"),
-								)}
-							</p>
-							<Button
-								variant="secondary"
-								size="sm"
-								isPending={isFetching}
-								onPress={() => void refetch()}
-							>
-								{t("AdminDashboard.retry")}
-							</Button>
-						</div>
-					</Alert>
-				</div>
+				<Alert variant="danger" title={t("AdminDashboard.loadError")}>
+					<div className="flex flex-wrap items-center gap-3">
+						<p>{getApiErrorMessage(error, t("AdminDashboard.loadErrorDescription"))}</p>
+						<Button
+							variant="secondary"
+							size="sm"
+							isDisabled={isFetching}
+							onPress={() => void refetch()}
+						>
+							{t("AdminDashboard.retry")}
+						</Button>
+					</div>
+				</Alert>
 			)}
-			<p role="status" className="sr-only">
-				{isFetching ? t("AdminDashboard.loading") : ""}
-			</p>
+			{isFetching && (
+				<p role="status" className="sr-only">
+					{t("AdminDashboard.loading")}
+				</p>
+			)}
 
 			<section
-				aria-labelledby="overview-heading"
+				aria-label={t("AdminDashboard.overview")}
 				aria-busy={isFetching}
 				className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
 			>
-				<h2 id="overview-heading" tabIndex={-1} className="sr-only">
-					{t("AdminDashboard.overview")}
-				</h2>
 				{cards.map(({ label, value, icon, color }) => (
 					<DashboardStatCard
 						key={label}
@@ -148,9 +132,9 @@ export const AdminDashboard = () => {
 					<Card className={panelClass}>
 						<Card.Header className="flex-row flex-wrap items-start justify-between gap-4 p-0">
 							<div>
-								<h2 className="font-display text-lg font-bold text-default">
+								<Card.Title className="font-display text-lg font-bold">
 									{t("AdminDashboard.activityTitle")}
-								</h2>
+								</Card.Title>
 								<Card.Description className="mt-1 text-sm text-secondary">
 									{t("AdminDashboard.activityDescription")}
 								</Card.Description>
@@ -188,9 +172,9 @@ export const AdminDashboard = () => {
 					<Card className={panelClass}>
 						<Card.Header className="flex-row flex-wrap items-center justify-between gap-3 p-0">
 							<div>
-								<h2 className="font-display text-lg font-bold text-default">
+								<Card.Title className="font-display text-lg font-bold">
 									{t("AdminDashboard.recentEvents")}
-								</h2>
+								</Card.Title>
 								<Card.Description className="mt-1 text-sm text-secondary">
 									{t("AdminDashboard.recentEventsDescription")}
 								</Card.Description>
@@ -285,9 +269,9 @@ export const AdminDashboard = () => {
 				<div className="flex min-w-0 flex-col gap-6">
 					<Card className={panelClass}>
 						<Card.Header className="p-0">
-							<h2 className="font-display text-lg font-bold text-default">
+							<Card.Title className="font-display text-lg font-bold">
 								{t("AdminDashboard.quickActions")}
-							</h2>
+							</Card.Title>
 						</Card.Header>
 						<Card.Content className="flex flex-col gap-2 p-0 pt-4">
 							{actions.map(({ label, to }) => (

@@ -146,7 +146,7 @@ export const ServiceStatusCard = ({
 							<Tooltip key={day.date} delay={0}>
 								<Tooltip.Trigger
 									aria-label={[fullDate, summary, ...extraNotes].join(" — ")}
-									className={`h-7 flex-1 cursor-pointer rounded-xs transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--ds-border-focused) ${color}`}
+									className={`h-7 flex-1 cursor-pointer rounded-xs transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary ${color}`}
 								/>
 								<Tooltip.Content
 									offset={6}
