@@ -177,6 +177,32 @@
 		"withdrawError": "Impossible de retirer votre candidature.",
 		"withdrawSuccess": "Candidature retirée."
 	},
+	"Categories": {
+		"artCulture": {
+			"description": "Arts, culture, expositions et rencontres créatives.",
+			"name": "Art & Culture"
+		},
+		"businessStartups": {
+			"description": "Entrepreneuriat, start-ups et réseautage professionnel.",
+			"name": "Affaires & Start-ups"
+		},
+		"gamingEsports": {
+			"description": "Tournois compétitifs, rétro-gaming et soirées LAN.",
+			"name": "Jeux vidéo & E-sport"
+		},
+		"musicConcerts": {
+			"description": "Spectacles live, concerts et ateliers musicaux.",
+			"name": "Musique & Concerts"
+		},
+		"sportsFitness": {
+			"description": "Compétitions sportives, fitness et événements actifs.",
+			"name": "Sport & Bien-être"
+		},
+		"techCoding": {
+			"description": "Ateliers, hackathons et rencontres d’ingénierie logicielle.",
+			"name": "Tech & Programmation"
+		}
+	},
 	"CheckIn": {
 		"alreadyUsed": "Ce billet a déjà été utilisé ou annulé.",
 		"codeLabel": "Code du billet",
@@ -298,6 +324,7 @@
 		"media": {
 			"change": "Modifier l’image",
 			"remove": "Supprimer",
+			"uploading": "Téléversement de l’image de couverture...",
 			"uploadTitle": "Cliquez pour ajouter une image de couverture",
 			"uploadHint": "PNG, JPG ou WebP (3 Mo max.)",
 			"previewError": "Échec du chargement de l’aperçu",

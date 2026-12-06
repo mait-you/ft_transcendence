@@ -177,6 +177,32 @@
 		"withdrawError": "Failed to withdraw your application.",
 		"withdrawSuccess": "Application withdrawn."
 	},
+	"Categories": {
+		"artCulture": {
+			"description": "Arts, culture, exhibitions, and creative gatherings.",
+			"name": "Art & Culture"
+		},
+		"businessStartups": {
+			"description": "Entrepreneurship, startups, and business networking.",
+			"name": "Business & Startups"
+		},
+		"gamingEsports": {
+			"description": "Competitive tournaments, retro gaming, and casual LAN parties.",
+			"name": "Gaming & Esports"
+		},
+		"musicConcerts": {
+			"description": "Live performances, concerts, and music workshops.",
+			"name": "Music & Concerts"
+		},
+		"sportsFitness": {
+			"description": "Sports competitions, fitness, and active community events.",
+			"name": "Sports & Fitness"
+		},
+		"techCoding": {
+			"description": "Workshops, hackathons, and software engineering meetups.",
+			"name": "Tech & Coding"
+		}
+	},
 	"CheckIn": {
 		"alreadyUsed": "This ticket has already been used or cancelled.",
 		"codeLabel": "Ticket code",
@@ -298,6 +324,7 @@
 		"media": {
 			"change": "Change Image",
 			"remove": "Remove",
+			"uploading": "Uploading cover image...",
 			"uploadTitle": "Click to upload cover image",
 			"uploadHint": "PNG, JPG, or WebP (max 3 MB)",
 			"previewError": "Failed to load preview",

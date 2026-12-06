@@ -28,6 +28,7 @@ import { getCreateEventSchema, getUpdateEventSchema } from "@/validations/eventV
 import { validateImageFile } from "@/validations/fileValidation";
 import { toDateTimeLocal } from "@/utils/formatDate";
 import { getApiErrorMessage } from "@/utils/apiError";
+import { getCategoryName } from "@/utils/categoryText";
 import type { Category, Event } from "@/types";
 
 type FieldErrors = {
@@ -295,16 +296,19 @@ export const EventForm = ({ event }: EventFormProps) => {
 					<FieldError>{fieldErrors.categoryId}</FieldError>
 					<Select.Popover className="border-thin border-default bg-surface-overlay shadow-raised rounded-xl p-1">
 						<ListBox>
-							{categories.map((cat) => (
-								<ListBox.Item
-									key={cat.id}
-									id={cat.id}
-									textValue={cat.categorie_name}
-								>
-									{cat.categorie_name}
-									<ListBox.ItemIndicator />
-								</ListBox.Item>
-							))}
+							{categories.map((cat) => {
+								const localizedName = getCategoryName(cat.categorie_name, t);
+								return (
+									<ListBox.Item
+										key={cat.id}
+										id={cat.id}
+										textValue={localizedName}
+									>
+										{localizedName}
+										<ListBox.ItemIndicator />
+									</ListBox.Item>
+								);
+							})}
 						</ListBox>
 					</Select.Popover>
 				</Select>
@@ -577,7 +581,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 
 				<ProgressBar
 					value={coverUploadProgress}
-					label="Uploading cover image..."
+					label={t("EventForm.media.uploading")}
 					className="max-w-lg"
 				/>
 			</div>

@@ -3,6 +3,7 @@ import { EventCoverImage } from "@/components/events/EventCoverImage";
 import { Chip } from "@/components/ui";
 import { useTranslation } from "react-i18next";
 import { formatDate } from "@/utils/formatDate";
+import { getCategoryName } from "@/utils/categoryText";
 import { useLanguage } from "@/hooks/language/useLanguage";
 import { LuCalendar, LuTicket } from "react-icons/lu";
 import type { OrganizerEvent, EventStatus } from "@/types";
@@ -80,7 +81,7 @@ export const DataCard = ({
 						</Card.Title>
 						{event.categories?.categorie_name && (
 							<Card.Description className="text-xs text-secondary truncate">
-								{event.categories.categorie_name}
+								{getCategoryName(event.categories.categorie_name, t)}
 							</Card.Description>
 						)}
 					</div>

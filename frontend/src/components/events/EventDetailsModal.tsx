@@ -12,6 +12,7 @@ import { useAuth, useCheckoutTicket, useLanguage } from "@/hooks";
 import type { Event, OrganizerEvent } from "@/types";
 import { formatDate } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
+import { getCategoryName } from "@/utils/categoryText";
 
 const formatFullDateTime = (
 	dateValue: string,
@@ -45,7 +46,9 @@ export const EventDetailsModal = ({
 	const overlayState = useContext(OverlayTriggerStateContext);
 
 	const cover = event.cover_path;
-	const category = event.categories?.categorie_name ?? t("EventDetails.uncategorized");
+	const category = event.categories?.categorie_name
+		? getCategoryName(event.categories.categorie_name, t)
+		: t("EventDetails.uncategorized");
 	const formattedPrice =
 		Number(event.price) === 0 ? t("EventDetails.free") : formatPrice(event.price, language);
 	const location = event.event_location?.trim() || t("EventDetails.locationNotProvided");

@@ -11,6 +11,7 @@ import { ROUTES } from "@/constants";
 import { useLanguage } from "@/hooks/language/useLanguage";
 import type { EventStatus, OrganizerEvent } from "@/types";
 import { formatDate } from "@/utils/formatDate";
+import { getCategoryName } from "@/utils/categoryText";
 
 export interface NeedsAttentionSectionProps {
 	events: OrganizerEvent[];
@@ -93,7 +94,10 @@ export const NeedsAttentionSection = ({
 									<div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-secondary">
 										{event.categories?.categorie_name && (
 											<span className="truncate">
-												{event.categories.categorie_name}
+												{getCategoryName(
+													event.categories.categorie_name,
+													t,
+												)}
 											</span>
 										)}
 										<span className="inline-flex items-center gap-1.5">
