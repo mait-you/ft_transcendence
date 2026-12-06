@@ -138,7 +138,11 @@ export const HomeEventTabs = ({
 								className="max-sm:w-full max-sm:flex-wrap max-sm:justify-center"
 							>
 								{tabs.map(({ id, label }) => (
-									<Tabs.Tab key={id} id={id} className="w-fit px-3">
+									<Tabs.Tab
+										key={id}
+										id={id}
+										className="min-w-max whitespace-nowrap w-fit px-3"
+									>
 										{label}
 										<Tabs.Indicator />
 									</Tabs.Tab>

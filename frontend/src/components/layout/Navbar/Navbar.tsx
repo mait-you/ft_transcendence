@@ -23,7 +23,12 @@ const Navbar = () => {
 	const userRole = user?.user_role ?? "GUEST";
 	const links = navigationLinks(t)[userRole];
 	const navigationTabs = links.map(({ id, label, ariaLabel }) => (
-		<Tabs.Tab key={id} id={id} aria-label={ariaLabel} className="px-3">
+		<Tabs.Tab
+			key={id}
+			id={id}
+			aria-label={ariaLabel}
+			className="min-w-max px-3 whitespace-nowrap md:w-auto"
+		>
 			{label}
 			<Tabs.Indicator />
 		</Tabs.Tab>

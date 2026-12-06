@@ -36,7 +36,7 @@ export const LanguageSwitcher = ({ isDisabled, onChange }: LanguageSwitcherProps
 						<Tabs.Tab
 							key={id}
 							id={id}
-							className="h-6 px-2 text-xs"
+							className="min-w-max whitespace-nowrap h-6 px-2 text-xs"
 							aria-label={ariaLabel}
 						>
 							{label}

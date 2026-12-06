@@ -80,7 +80,7 @@ export const NotificationsPage = () => {
 				<Tabs.ListContainer>
 					<Tabs.List>
 						{tabs.map(({ id, label }) => (
-							<Tabs.Tab key={id} id={id}>
+							<Tabs.Tab key={id} id={id} className="min-w-max whitespace-nowrap">
 								{label}
 								<Tabs.Indicator />
 							</Tabs.Tab>

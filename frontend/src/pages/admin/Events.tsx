@@ -174,12 +174,12 @@ export const Events = () => {
 					setCurrentPage(1);
 				}}
 				variant="secondary"
-				className="mb-8 md:max-w-160"
+				className="mb-8 min-w-0 max-w-full md:max-w-160"
 			>
 				<Tabs.ListContainer>
 					<Tabs.List>
 						{statusTabs.map(({ id, label }) => (
-							<Tabs.Tab key={id} id={id}>
+							<Tabs.Tab key={id} id={id} className="min-w-max whitespace-nowrap">
 								{label}
 								<Tabs.Indicator />
 							</Tabs.Tab>
