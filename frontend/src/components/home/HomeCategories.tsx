@@ -4,6 +4,8 @@ import { LuLayoutGrid, LuTag } from "react-icons/lu";
 import { Button, ResultsState } from "@/components/ui";
 import { useCategories } from "@/hooks";
 
+const CATEGORY_GRID = "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5";
+
 export interface HomeCategoriesProps {
 	selectedId?: string;
 	onSelect: (categoryId?: string) => void;
@@ -38,11 +40,12 @@ export const HomeCategories = ({ selectedId, onSelect }: HomeCategoriesProps) =>
 				isEmpty={categories.length === 0}
 				emptyMessage={t("HomeCategories.empty")}
 				layout="grid"
-				skeletonClassName="h-24 rounded-2xl"
-				skeletonCount={3}
+				skeletonClassName="h-24 rounded-lg"
+				loadingClassName={`${CATEGORY_GRID} sm:gap-4`}
+				skeletonCount={5}
 				onRetry={refetch}
 			>
-				<div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+				<div className={CATEGORY_GRID}>
 					{items.map((item) => {
 						const selected = item.id === selectedId;
 						const Icon = item.id ? LuTag : LuLayoutGrid;
@@ -53,13 +56,13 @@ export const HomeCategories = ({ selectedId, onSelect }: HomeCategoriesProps) =>
 								variant="ghost-soft"
 								aria-pressed={selected}
 								onClick={() => onSelect(item.id)}
-								className={`flex h-auto w-full items-center justify-start gap-2 whitespace-normal rounded-2xl border p-2 text-start transition-all md:h-auto ${
+								className={`flex h-auto w-full items-center justify-start gap-2 whitespace-normal rounded-lg border-thin border-solid p-3 text-start transition-all md:h-auto ${
 									selected
 										? "border-primary bg-primary-secondary shadow-raised"
-										: "border-input bg-surface-raised hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-raised"
+										: "border-default bg-surface-raised hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-raised"
 								}`}
 							>
-								<span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-primary-secondary text-primary">
+								<span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary-secondary text-primary">
 									<Icon className="m-0 size-4" />
 								</span>
 

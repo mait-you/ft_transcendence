@@ -3,7 +3,7 @@ import Sidebar from "@/components/layout/dashboard/navigation/Sidebar";
 import { Outlet } from "react-router-dom";
 import { Drawer, Separator, useOverlayState } from "@heroui/react";
 import { Button, Avatar } from "@/components/ui";
-import { LuMenu, LuArrowLeft, LuArrowRight } from "react-icons/lu";
+import { LuMenu, LuArrowLeft } from "react-icons/lu";
 import { NavLink, Link } from "react-router-dom";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useTranslation } from "react-i18next";
@@ -34,7 +34,7 @@ const DashboardLayout = () => {
 			<div
 				id="dashboard-main"
 				tabIndex={-1}
-				className="flex-1 w-full px-6 py-6 md:px-12 md:py-8"
+				className={`w-full min-w-0 flex-1 ${isAdmin ? "px-6 py-6 md:px-12 md:py-8" : "px-4 py-6 sm:px-6 sm:py-8 lg:px-8"}`}
 			>
 				<div className="max-w-page mx-auto">
 					<Drawer state={state}>
@@ -47,18 +47,18 @@ const DashboardLayout = () => {
 							size="sm"
 							className="mb-4 flex md:hidden"
 						>
-							<LuMenu size={20} aria-hidden="true" />
+							<LuMenu className="size-5" aria-hidden="true" />
 							{menuLabel}
 						</Button>
 						<Drawer.Backdrop variant="blur">
 							<Drawer.Content
 								placement={isRtl ? "right" : "left"}
-								className="w-72 max-w-[80vw]"
+								className="justify-start"
 							>
 								<Drawer.Dialog
 									id="mobile-dashboard-drawer"
 									aria-label={menuLabel}
-									className="flex flex-col bg-surface p-3 pb-0"
+									className="flex w-72 max-w-[80vw] flex-col bg-surface p-3 pb-0 text-start"
 								>
 									<Drawer.Header className="pb-3">
 										<Drawer.Heading className="flex items-center gap-3 p-3">
@@ -141,11 +141,10 @@ const DashboardLayout = () => {
 											aria-label={t("Sidebar.backToEventra")}
 											className="flex items-center justify-start text-secondary w-full gap-2 text-sm py-4 px-2 mb-0.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-(--border-color-primary)"
 										>
-											{isRtl ? (
-												<LuArrowRight size={16} aria-hidden="true" />
-											) : (
-												<LuArrowLeft size={16} aria-hidden="true" />
-											)}
+											<LuArrowLeft
+												className="size-4 rtl:-scale-x-100"
+												aria-hidden="true"
+											/>
 											<span>{t("Sidebar.backToEventra")}</span>
 										</Link>
 									</Drawer.Footer>

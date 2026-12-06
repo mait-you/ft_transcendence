@@ -9,7 +9,9 @@ export const usePublicProfile = (id: string | undefined) => {
 	const { t } = useTranslation();
 	const {
 		data: user,
-		isPending: loading,
+		isPending,
+		isFetching,
+		refetch,
 		error,
 	} = useQuery({
 		queryKey: ["user", id],
@@ -22,7 +24,8 @@ export const usePublicProfile = (id: string | undefined) => {
 
 	return {
 		user,
-		loading,
+		loading: isPending || (isFetching && !user),
+		refetch,
 		notFound,
 		error: errorMessage,
 	};

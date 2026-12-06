@@ -17,17 +17,17 @@ export const ThemeSwitcher = ({ isDisabled, onChange }: ThemeSwitcherProps) => {
 	const themes = [
 		{
 			id: "light",
-			label: <LuSun size={16} />,
+			label: <LuSun className="size-4" />,
 			ariaLabel: t("ThemeSwitcher.light"),
 		},
 		{
 			id: "dark",
-			label: <LuMoon size={16} />,
+			label: <LuMoon className="size-4" />,
 			ariaLabel: t("ThemeSwitcher.dark"),
 		},
 		{
 			id: "system",
-			label: <LuMonitor size={16} />,
+			label: <LuMonitor className="size-4" />,
 			ariaLabel: t("ThemeSwitcher.system"),
 		},
 	];

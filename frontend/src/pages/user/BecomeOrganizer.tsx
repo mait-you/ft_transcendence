@@ -66,11 +66,11 @@ export const BecomeOrganizer = () => {
 	const canSubmitNew = !application || application.status === "rejected";
 
 	return (
-		<section className="flex flex-1 items-center justify-center px-4 py-10 md:px-8 md:py-16 lg:py-24">
-			<div className="mx-auto grid w-full max-w-5xl gap-10 lg:grid-cols-5 lg:gap-16">
+		<section className="mx-auto w-full max-w-page px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+			<div className="grid gap-6 lg:grid-cols-5 lg:gap-8">
 				<OrganizerIntro />
 
-				<div className="flex flex-col gap-6 lg:col-span-3">
+				<div className="flex min-w-0 flex-col gap-4 sm:gap-6 lg:col-span-3">
 					{error && (
 						<Alert variant="danger" onClose={() => setError(null)}>
 							{error}
@@ -78,7 +78,7 @@ export const BecomeOrganizer = () => {
 					)}
 
 					{loading ? (
-						<div className="flex min-h-60 items-center justify-center rounded-xl border-thin border-default bg-surface-raised p-8 shadow-raised">
+						<div className="flex min-h-60 items-center justify-center rounded-lg border-thin border-default bg-surface-raised p-4 shadow-raised sm:p-6">
 							<Spinner size="lg" />
 						</div>
 					) : (

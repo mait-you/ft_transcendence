@@ -5,8 +5,10 @@ import { fetchOrganizerTickets } from "@/services/ticketService";
 export const useOrganizerTickets = () => {
 	const {
 		data: tickets = [],
+		isFetching,
 		isPending,
 		isError,
+		refetch,
 	} = useQuery({
 		queryKey: ["organizer-tickets"],
 		queryFn: fetchOrganizerTickets,
@@ -14,7 +16,7 @@ export const useOrganizerTickets = () => {
 
 	const ticketsSold = tickets.filter((ticket) => ticket.status !== "cancelled").length;
 
-	return { ticketsSold, loading: isPending, error: isError };
+	return { ticketsSold, loading: isPending || (isFetching && isError), error: isError, refetch };
 };
 
 export default useOrganizerTickets;

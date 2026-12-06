@@ -1,11 +1,11 @@
 import { useContext, useState } from "react";
-import { Modal, OverlayTriggerStateContext } from "@heroui/react";
+import { Modal, OverlayTriggerStateContext, Spinner } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuCalendar, LuClock, LuMapPin, LuTicket, LuUsers } from "react-icons/lu";
 import { Link, useLocation } from "react-router-dom";
 
 import { EventCoverImage } from "@/components/events/EventCoverImage";
-import { Alert, Avatar, Chip } from "@/components/ui";
+import { Alert, Avatar, Button, Chip, ResultsState } from "@/components/ui";
 import { PurchaseForm } from "@/components/events/PurchaseForm";
 import { ROUTES } from "@/constants";
 import { useAuth, useCheckoutTicket, useLanguage } from "@/hooks";
@@ -40,7 +40,9 @@ export const EventDetailsModal = ({
 	const {
 		ticket,
 		pending,
+		loading: checkoutLoading,
 		error: checkoutError,
+		refetch: refetchCheckout,
 	} = useCheckoutTicket(checkoutSessionId, isAuthenticated);
 	const overlayState = useContext(OverlayTriggerStateContext);
 
@@ -49,7 +51,7 @@ export const EventDetailsModal = ({
 	const formattedPrice =
 		Number(event.price) === 0 ? t("EventDetails.free") : formatPrice(event.price, language);
 	const location = event.event_location?.trim() || t("EventDetails.locationNotProvided");
-	const description = event.event_desc?.trim() || t("EventDetails.noDescription");
+	const description = event.event_desc?.trim();
 
 	const capacityText =
 		event.event_capacity === null
@@ -136,7 +138,7 @@ export const EventDetailsModal = ({
 							/>
 						) : (
 							<div className="flex h-44 w-full flex-col items-center justify-center gap-2 bg-surface-sunken text-tertiary sm:h-56">
-								<LuCalendar size={36} className="opacity-60" aria-hidden="true" />
+								<LuCalendar className="size-6 opacity-60" aria-hidden="true" />
 								<span className="text-sm font-medium">{category}</span>
 							</div>
 						)}
@@ -169,25 +171,47 @@ export const EventDetailsModal = ({
 									</Alert>
 								</div>
 							)}
+							{checkoutLoading && (
+								<div
+									role="status"
+									className="flex items-center gap-2 text-sm text-secondary"
+								>
+									<Spinner size="sm" aria-hidden="true" />
+									{t("EventDetails.purchase.checkingTicket")}
+								</div>
+							)}
 							{pending && (
 								<div role="status" aria-live="polite">
 									<Alert
 										variant="primary"
 										title={t("EventDetails.purchase.pendingTitle")}
 									>
-										{t("EventDetails.purchase.pendingBody")}
+										<span className="block">
+											{t("EventDetails.purchase.pendingBody")}
+										</span>
+										<Button
+											size="sm"
+											variant="secondary"
+											onPress={refetchCheckout}
+											className="mt-3"
+										>
+											{t("EventDetails.purchase.checkAgain")}
+										</Button>
 									</Alert>
 								</div>
 							)}
 							{checkoutError && (
-								<div role="status" aria-live="polite">
-									<Alert
-										variant="danger"
-										title={t("EventDetails.purchase.errorTitle")}
-									>
-										{checkoutError}
-									</Alert>
-								</div>
+								<ResultsState
+									loading={false}
+									error={{
+										title: t("EventDetails.purchase.errorTitle"),
+										message: checkoutError,
+									}}
+									isEmpty={false}
+									onRetry={refetchCheckout}
+								>
+									{null}
+								</ResultsState>
 							)}
 							{cancelledCheckout && (
 								<Alert
@@ -199,7 +223,7 @@ export const EventDetailsModal = ({
 							)}
 							<Modal.Header className="flex flex-col gap-3 p-0 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
 								<Modal.Heading className="font-display text-2xl font-bold leading-tight text-default">
-									{event.title}
+									<bdi>{event.title}</bdi>
 								</Modal.Heading>
 
 								<div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -221,7 +245,7 @@ export const EventDetailsModal = ({
 									.map(({ key, icon: Icon, label, value }) => (
 										<div key={key} className="flex items-start gap-3">
 											<span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-raised text-secondary">
-												<Icon size={16} aria-hidden="true" />
+												<Icon className="size-4" aria-hidden="true" />
 											</span>
 											<div className="flex min-w-0 flex-col gap-0.5">
 												<dt className="text-xs font-medium text-secondary">
@@ -239,9 +263,15 @@ export const EventDetailsModal = ({
 								<h3 className="font-display text-md font-semibold text-default">
 									{t("EventDetails.about")}
 								</h3>
-								<p className="whitespace-pre-line text-sm leading-relaxed text-secondary">
-									{description}
-								</p>
+								<ResultsState
+									loading={false}
+									isEmpty={!description}
+									emptyMessage={t("EventDetails.noDescription")}
+								>
+									<p className="whitespace-pre-line text-sm leading-relaxed text-secondary">
+										{description}
+									</p>
+								</ResultsState>
 							</section>
 
 							{organizerName && (
@@ -258,7 +288,7 @@ export const EventDetailsModal = ({
 													{t("EventDetails.organizer")}:
 												</span>
 												<span className="truncate text-sm font-semibold text-default transition-colors group-hover:text-primary group-hover:underline">
-													{organizerName}
+													<bdi>{organizerName}</bdi>
 												</span>
 											</div>
 										</Link>
@@ -270,7 +300,7 @@ export const EventDetailsModal = ({
 													{t("EventDetails.organizer")}:
 												</span>
 												<span className="truncate text-sm font-semibold text-default">
-													{organizerName}
+													<bdi>{organizerName}</bdi>
 												</span>
 											</div>
 										</div>

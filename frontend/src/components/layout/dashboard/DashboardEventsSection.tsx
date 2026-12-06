@@ -11,7 +11,6 @@ export interface DashboardEventsSectionProps {
 	viewAllLabel: string;
 	onViewAll: () => void;
 	resultsStatus: ResultTypes;
-	errorMessage: string;
 	isEmpty: boolean;
 	emptyMessage: string;
 	children: ReactNode;
@@ -23,26 +22,25 @@ export const DashboardEventsSection = ({
 	viewAllLabel,
 	onViewAll,
 	resultsStatus,
-	errorMessage,
 	isEmpty,
 	emptyMessage,
 	children,
 }: DashboardEventsSectionProps) => {
 	return (
-		<Card className="rounded-xl border-thin border-default bg-surface-raised p-5 shadow-sm">
-			<Card.Header className="flex items-center justify-between gap-3 p-0">
+		<Card className="rounded-lg border-thin border-solid border-default bg-surface-raised p-4 shadow-raised sm:p-6">
+			<Card.Header className="flex flex-wrap items-start justify-between gap-3 p-0">
 				<div>
-					<Card.Title className="font-display text-lg font-bold text-default">
+					<Card.Title className="font-display text-xl font-semibold text-default">
 						{title}
 					</Card.Title>
-					<Card.Description className="mt-0.5 text-xs text-secondary">
+					<Card.Description className="mt-1 text-sm text-secondary">
 						{subtitle}
 					</Card.Description>
 				</div>
 
 				<Button variant="ghost-soft" size="sm" className="text-primary" onClick={onViewAll}>
 					<span>{viewAllLabel}</span>
-					<LuArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
+					<LuArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
 				</Button>
 			</Card.Header>
 
@@ -51,7 +49,6 @@ export const DashboardEventsSection = ({
 			<Card.Content className="p-0">
 				<ResultsState
 					loading={resultsStatus === "loading"}
-					error={resultsStatus === "error" ? { message: errorMessage } : null}
 					isEmpty={isEmpty}
 					emptyMessage={emptyMessage}
 					layout="list"

@@ -259,6 +259,8 @@
 			"alreadyStarted": "This event has already started.",
 			"successTitle": "Ticket confirmed",
 			"successBody": "Your ticket code is {{code}}.",
+			"checkingTicket": "Checking your ticket…",
+			"checkAgain": "Check again",
 			"pendingTitle": "Payment pending",
 			"pendingBody": "Your payment is still being confirmed. Check your tickets again shortly.",
 			"cancelledTitle": "Checkout cancelled",
@@ -442,6 +444,7 @@
 		"badge": "Home",
 		"loadingEvent": "Loading event...",
 		"description": "Search for what you need, or start exploring the platform.",
+		"eventUnavailable": "This event is unavailable.",
 		"eventsEmpty": "No events available.",
 		"eventsError": "Failed to load events.",
 		"search": "Search",
@@ -686,6 +689,7 @@
 		"title": "Create your account"
 	},
 	"ResultsState": {
+		"loading": "Loading…",
 		"noResults": "No results found.",
 		"tryAgain": "Please try again"
 	},

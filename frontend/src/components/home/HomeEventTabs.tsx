@@ -148,14 +148,14 @@ export const HomeEventTabs = ({
 				skeletonCount={6}
 				onRetry={refetch}
 			>
-				<div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
 					{events.map((event) => (
 						<EventCard key={event.id} event={event} clickable />
 					))}
 				</div>
 			</ResultsState>
 
-			<div className="mt-4 flex min-h-9 items-center justify-center md:min-h-8">
+			<div className="flex min-h-9 items-center justify-center md:min-h-8">
 				{pagination.totalPages > 1 && (
 					<Pagination
 						page={page}

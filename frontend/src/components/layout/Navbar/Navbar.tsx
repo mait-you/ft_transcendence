@@ -54,7 +54,7 @@ const Navbar = () => {
 					<div className="inline-flex items-center gap-2">
 						<Modal>
 							<Button variant="ghost-soft" isIconOnly aria-label={t("Navbar.search")}>
-								<LuSearch size={18} />
+								<LuSearch className="size-5" />
 							</Button>
 
 							<EventSearchModal />
@@ -69,7 +69,7 @@ const Navbar = () => {
 											isIconOnly
 											aria-label={t("Navbar.preferences")}
 										>
-											<LuSlidersHorizontal size={18} />
+											<LuSlidersHorizontal className="size-5" />
 										</Button>
 
 										<Popover.Content
@@ -90,11 +90,7 @@ const Navbar = () => {
 										size="sm"
 										onClick={() => navigate(ROUTES.LOGIN)}
 									>
-										<LuLogIn
-											size={16}
-											className="rtl:-scale-x-100"
-											aria-hidden
-										/>
+										<LuLogIn className="size-4 rtl:-scale-x-100" aria-hidden />
 										{t("Navbar.login")}
 									</Button>
 
@@ -103,7 +99,7 @@ const Navbar = () => {
 										size="sm"
 										onClick={() => navigate(ROUTES.SIGNUP)}
 									>
-										<LuUserPlus size={16} aria-hidden />
+										<LuUserPlus className="size-4" aria-hidden />
 										{t("Navbar.signup")}
 									</Button>
 								</>

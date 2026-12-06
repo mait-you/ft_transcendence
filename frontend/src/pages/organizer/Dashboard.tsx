@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { LuPlus } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
 
-import { Alert, Button } from "@/components/ui";
+import { Alert, Button, ResultsState } from "@/components/ui";
 import { DashboardStats } from "@/components/layout/dashboard/DashboardStats";
 import { NeedsAttentionSection } from "@/components/layout/dashboard/NeedsAttentionSection";
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
@@ -18,6 +18,7 @@ export const Dashboard = () => {
 		resultsStatus,
 		loading,
 		error,
+		refetch,
 		actionError,
 		clearActionError,
 		handleSubmit,
@@ -25,8 +26,12 @@ export const Dashboard = () => {
 	} = useOrganizerEvents();
 
 	return (
-		<div className="flex flex-col gap-4">
-			<PageHeader title={t("Dashboard.title")} subtitle={t("Dashboard.subtitle")}>
+		<div className="flex flex-col gap-4 sm:gap-6">
+			<PageHeader
+				title={t("Dashboard.title")}
+				subtitle={t("Dashboard.subtitle")}
+				className="mb-0! gap-4!"
+			>
 				<Button
 					variant="secondary"
 					size="md"
@@ -49,34 +54,35 @@ export const Dashboard = () => {
 					variant="danger"
 					title={t("Dashboard.errorActionFailed")}
 					onClose={clearActionError}
-					className="mb-6"
 				>
 					{actionError}
 				</Alert>
 			)}
 
-			<DashboardStats events={events} resultsStatus={resultsStatus} />
+			<ResultsState
+				loading={false}
+				error={error ? { message: error } : null}
+				isEmpty={false}
+				onRetry={refetch}
+			>
+				<DashboardStats events={events} resultsStatus={resultsStatus} />
 
-			<div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-				<div className="lg:col-span-7">
-					<NeedsAttentionSection
-						events={events}
-						resultsStatus={resultsStatus}
-						errorMessage={error}
-						loadingId={loading}
-						onSubmit={handleSubmit}
-						onPublish={handlePublish}
-					/>
-				</div>
+				<div className="grid grid-cols-1 gap-4 sm:gap-6 xl:grid-cols-12">
+					<div className="xl:col-span-7">
+						<NeedsAttentionSection
+							events={events}
+							resultsStatus={resultsStatus}
+							loadingId={loading}
+							onSubmit={handleSubmit}
+							onPublish={handlePublish}
+						/>
+					</div>
 
-				<div className="lg:col-span-5">
-					<PublishedEventsSection
-						events={events}
-						resultsStatus={resultsStatus}
-						errorMessage={error}
-					/>
+					<div className="xl:col-span-5">
+						<PublishedEventsSection events={events} resultsStatus={resultsStatus} />
+					</div>
 				</div>
-			</div>
+			</ResultsState>
 		</div>
 	);
 };

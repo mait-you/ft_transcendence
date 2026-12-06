@@ -39,9 +39,9 @@ export const PdfPreview = ({ file, onChangeFile, onRemoveFile, errorId }: PdfPre
 						onClick={() => setShowPreview((prev) => !prev)}
 					>
 						{showPreview ? (
-							<LuEyeOff className="size-3.5" aria-hidden="true" />
+							<LuEyeOff className="size-4" aria-hidden="true" />
 						) : (
-							<LuEye className="size-3.5" aria-hidden="true" />
+							<LuEye className="size-4" aria-hidden="true" />
 						)}
 						{showPreview
 							? t("BecomeOrganizer.documentHidePreview")
@@ -58,7 +58,7 @@ export const PdfPreview = ({ file, onChangeFile, onRemoveFile, errorId }: PdfPre
 						}
 						aria-label={t("BecomeOrganizer.documentOpenInNewTab")}
 					>
-						<LuExternalLink className="size-3.5" aria-hidden="true" />
+						<LuExternalLink className="size-4" aria-hidden="true" />
 					</Button>
 
 					<Button
@@ -69,7 +69,7 @@ export const PdfPreview = ({ file, onChangeFile, onRemoveFile, errorId }: PdfPre
 						aria-describedby={errorId}
 						onClick={onChangeFile}
 					>
-						<LuUpload className="size-3.5" aria-hidden="true" />
+						<LuUpload className="size-4" aria-hidden="true" />
 						{t("BecomeOrganizer.documentChange")}
 					</Button>
 
@@ -80,7 +80,7 @@ export const PdfPreview = ({ file, onChangeFile, onRemoveFile, errorId }: PdfPre
 						onClick={onRemoveFile}
 						className="text-xs text-danger hover:bg-danger-soft"
 					>
-						<LuTrash2 className="size-3.5" aria-hidden="true" />
+						<LuTrash2 className="size-4" aria-hidden="true" />
 						{t("BecomeOrganizer.documentRemove")}
 					</Button>
 				</div>

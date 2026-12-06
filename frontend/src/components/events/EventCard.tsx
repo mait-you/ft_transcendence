@@ -60,7 +60,7 @@ const EventCardContainer = ({
 
 	const card = (
 		<Card
-			className={`group relative isolate overflow-hidden bg-surface-raised p-4 shadow-raised ${
+			className={`group relative isolate overflow-hidden bg-surface-raised p-4 text-start shadow-raised ${
 				clickable
 					? "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focused"
 					: ""
@@ -160,7 +160,7 @@ const EventCardContent = ({ compact = false, className = "", children }: EventCa
 			<Card.Title
 				className={`line-clamp-2 font-display font-semibold ${isLarge ? "text-2xl leading-tight lg:text-3xl" : "text-xl"}`}
 			>
-				{event.title}
+				<bdi>{event.title}</bdi>
 			</Card.Title>
 
 			{children ??
@@ -169,7 +169,9 @@ const EventCardContent = ({ compact = false, className = "", children }: EventCa
 						<Card.Description
 							className={`flex items-center gap-2 text-secondary ${isLarge ? "text-md leading-normal" : "text-sm"}`}
 						>
-							<LuCalendar size={isLarge ? 18 : 16} className="shrink-0" />
+							<LuCalendar
+								className={isLarge ? "size-5 shrink-0" : "size-4 shrink-0"}
+							/>
 							{startDate.day} {startDate.month} | {startDate.time}
 						</Card.Description>
 					)
@@ -193,13 +195,13 @@ const EventCardContent = ({ compact = false, className = "", children }: EventCa
 						<div className="flex min-w-0 flex-col gap-2">
 							{startDate && (
 								<Card.Description className="flex items-center gap-2">
-									<LuClock size={16} />
+									<LuClock className="size-4" />
 									<span>{startDate.time}</span>
 								</Card.Description>
 							)}
 
 							<Card.Description className="flex items-center gap-2">
-								<LuMapPin size={16} />
+								<LuMapPin className="size-4" />
 								<span className="truncate">{location}</span>
 							</Card.Description>
 						</div>
@@ -233,7 +235,7 @@ const EventCardFooter = ({
 			<Card.Footer
 				className={`min-w-0 gap-2 p-0 text-secondary ${isLarge ? "text-md" : "text-sm"} ${className}`}
 			>
-				<LuMapPin size={isLarge ? 18 : 16} className="shrink-0" />
+				<LuMapPin className={isLarge ? "size-5 shrink-0" : "size-4 shrink-0"} />
 				<span className="truncate">{location}</span>
 			</Card.Footer>
 		);
@@ -242,10 +244,7 @@ const EventCardFooter = ({
 	const actionLabel = (
 		<>
 			{t("EventCard.viewEvent")}
-			<LuArrowRight
-				size={20}
-				className="transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
-			/>
+			<LuArrowRight className="size-5 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
 		</>
 	);
 

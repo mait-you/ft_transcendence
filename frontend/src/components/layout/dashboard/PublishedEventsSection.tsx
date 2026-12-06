@@ -16,14 +16,9 @@ import { formatDate } from "@/utils/formatDate";
 export interface PublishedEventsSectionProps {
 	events: OrganizerEvent[];
 	resultsStatus: ResultTypes;
-	errorMessage: string | null;
 }
 
-export const PublishedEventsSection = ({
-	events,
-	resultsStatus,
-	errorMessage,
-}: PublishedEventsSectionProps) => {
+export const PublishedEventsSection = ({ events, resultsStatus }: PublishedEventsSectionProps) => {
 	const { t } = useTranslation();
 	const { language } = useLanguage();
 	const navigate = useNavigate();
@@ -49,7 +44,6 @@ export const PublishedEventsSection = ({
 				viewAllLabel={t("PublishedEventsSection.viewAll")}
 				onViewAll={() => navigate(`${ROUTES.DASHBOARD_MY_EVENTS}?status=published`)}
 				resultsStatus={resultsStatus}
-				errorMessage={errorMessage ?? t("PublishedEventsSection.errorLoadFailed")}
 				isEmpty={publishedEvents.length === 0}
 				emptyMessage={t("PublishedEventsSection.emptyDescription")}
 			>
@@ -79,7 +73,7 @@ export const PublishedEventsSection = ({
 									<div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-secondary">
 										<span className="inline-flex items-center gap-1.5">
 											<LuCalendar
-												className="size-3.5 text-tertiary"
+												className="size-4 text-tertiary"
 												aria-hidden="true"
 											/>
 											<span>
@@ -90,7 +84,7 @@ export const PublishedEventsSection = ({
 
 										<span className="inline-flex items-center gap-1.5">
 											<LuTicket
-												className="size-3.5 text-tertiary"
+												className="size-4 text-tertiary"
 												aria-hidden="true"
 											/>
 											<span>

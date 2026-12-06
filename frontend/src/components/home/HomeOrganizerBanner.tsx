@@ -16,7 +16,7 @@ export const HomeOrganizerBanner = () => {
 		user?.user_role === "ORGANIZER" ? ROUTES.DASHBOARD_CREATE_EVENT : ROUTES.BECOME_ORGANIZER;
 
 	return (
-		<section className="flex flex-col items-center gap-6 rounded-2xl bg-inverse p-6 text-center text-inverse md:flex-row md:gap-10 md:p-10 md:text-start">
+		<section className="flex flex-col items-center gap-6 rounded-lg bg-inverse p-4 shadow-raised sm:p-6 text-center text-inverse md:flex-row md:gap-8 md:text-start">
 			<img src={eventTicket} alt="" aria-hidden="true" className="w-32 shrink-0 md:w-44" />
 
 			<div className="flex flex-1 flex-col gap-3">
@@ -26,7 +26,7 @@ export const HomeOrganizerBanner = () => {
 				<h2 className="font-display text-2xl font-bold md:text-3xl">
 					{t("HomeOrganizerBanner.title")}
 				</h2>
-				<p className="max-w-xl text-sm opacity-80 md:text-md">
+				<p className="max-w-content text-sm opacity-80 md:text-md">
 					{t("HomeOrganizerBanner.description")}
 				</p>
 			</div>

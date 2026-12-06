@@ -51,10 +51,10 @@ export const OrganizerApplicationStatus = ({
 	};
 
 	return (
-		<div className="flex flex-col gap-5 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised md:p-8">
+		<div className="flex flex-col gap-4 rounded-lg border-thin border-default bg-surface-raised p-4 shadow-raised sm:gap-6 sm:p-6">
 			<div className="flex flex-wrap items-center justify-between gap-3 border-b-thin border-secondary pb-4">
 				<div>
-					<h2 className="font-display text-lg font-semibold text-default">
+					<h2 className="font-display text-xl font-semibold text-default">
 						{t("BecomeOrganizer.statusCardTitle")}
 					</h2>
 					<p className="text-xs text-secondary">
@@ -77,7 +77,7 @@ export const OrganizerApplicationStatus = ({
 				<p className="text-xs font-medium uppercase tracking-wide text-secondary">
 					{t("BecomeOrganizer.reasonLabel")}
 				</p>
-				<p className="whitespace-pre-wrap rounded-lg border border-default bg-surface p-3 text-sm text-default">
+				<p className="wrap-anywhere whitespace-pre-wrap rounded-lg border-thin border-default bg-surface p-3 text-sm text-default">
 					{application.reason}
 				</p>
 			</div>
@@ -93,7 +93,7 @@ export const OrganizerApplicationStatus = ({
 				>
 					<LuFileText className="size-4" aria-hidden="true" />
 					{t("BecomeOrganizer.openSubmittedPdf")}
-					<LuExternalLink className="size-3.5" aria-hidden="true" />
+					<LuExternalLink className="size-4" aria-hidden="true" />
 				</Button>
 
 				{application.status === "pending" && (

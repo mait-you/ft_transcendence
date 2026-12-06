@@ -38,10 +38,9 @@ const Sidebar = ({ links, menuLabel }: SidebarProps) => {
 						onClick={handleCollapse}
 					>
 						<LuArrowLeft
-							size={16}
 							aria-hidden
-							className={`transition-transform duration-300 ${
-								isCollapsed ? "rotate-180 rtl:rotate-0" : "rotate-0 rtl:rotate-180"
+							className={`size-4 transition-transform duration-300 rtl:-scale-x-100 ${
+								isCollapsed ? "rotate-180" : "rotate-0"
 							}`}
 						/>
 
@@ -157,7 +156,7 @@ const Sidebar = ({ links, menuLabel }: SidebarProps) => {
 							aria-label={t("Sidebar.backToEventra")}
 							className={`flex items-center text-sm py-4 px-2 rounded-lg text-secondary w-full focus:outline-none focus:ring-2 focus:ring-(--border-color-primary) ${isCollapsed ? "justify-center gap-0" : "justify-start gap-2"}`}
 						>
-							<LuArrowLeft className="rtl:rotate-180" size={16} aria-hidden="true" />
+							<LuArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden="true" />
 							<span
 								className={`overflow-hidden whitespace-nowrap transition-all
 							duration-200 ${isCollapsed ? "max-w-0 opacity-0" : "max-w-40 opacity-100"}`}

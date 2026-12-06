@@ -9,7 +9,7 @@ import type { MeUser } from "@/types";
 import { getProfileSchema, type ProfileInput } from "@/validations/userValidation";
 
 const fieldText =
-	"p-2 text-sm font-normal text-secondary bg-transparent rounded-none shadow-none border-b border-primary focus:outline-none focus:ring-0 focus:border-highlight";
+	"p-2 text-sm font-normal text-secondary bg-transparent rounded-none shadow-none border-b-thin border-primary focus:outline-none focus:ring-0 focus:border-highlight";
 
 type AboutField = Extract<ProfileField, "displayName" | "bio" | "location">;
 
@@ -135,8 +135,10 @@ export const ProfileAbout = ({
 	};
 
 	return (
-		<section className="rounded-xl border-thin border-default bg-surface-raised p-4 shadow-raised sm:p-6 lg:flex-4">
-			<h2 className="text-xl font-semibold">{t("ProfileAbout.about")}</h2>
+		<section className="rounded-lg border-thin border-default bg-surface-raised p-4 shadow-raised sm:p-6 min-w-0 lg:flex-4">
+			<h2 className="font-display text-xl font-semibold text-default">
+				{t("ProfileAbout.about")}
+			</h2>
 			<p role="status" className="sr-only">
 				{savingAbout ? t("A11y.saving") : liveMessage}
 			</p>
@@ -207,7 +209,7 @@ export const ProfileAbout = ({
 										)}
 									</>
 								) : (
-									<p className="p-2 text-sm font-normal text-secondary bg-transparent border-b border-transparent wrap-anywhere">
+									<p className="p-2 text-sm font-normal text-secondary bg-transparent border-b-thin border-transparent wrap-anywhere">
 										{value || fallback}
 									</p>
 								)}
@@ -224,7 +226,10 @@ export const ProfileAbout = ({
 										type="submit"
 										aria-label={t("A11y.save")}
 									>
-										<LuCheck className="text-icon-success" aria-hidden="true" />
+										<LuCheck
+											className="size-4 text-icon-success"
+											aria-hidden="true"
+										/>
 									</Button>
 
 									<Button
@@ -236,7 +241,10 @@ export const ProfileAbout = ({
 										isDisabled={isSaving}
 										aria-label={t("A11y.cancel")}
 									>
-										<LuX className="text-icon-danger" aria-hidden="true" />
+										<LuX
+											className="size-4 text-icon-danger"
+											aria-hidden="true"
+										/>
 									</Button>
 								</div>
 							) : (
@@ -252,7 +260,7 @@ export const ProfileAbout = ({
 										editButtons.current[field] = node;
 									}}
 								>
-									<LuPencil aria-hidden="true" />
+									<LuPencil className="size-4" aria-hidden="true" />
 								</Button>
 							)}
 						</div>

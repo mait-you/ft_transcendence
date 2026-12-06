@@ -41,10 +41,10 @@ export const HomeBenefits = () => {
 				{benefits.map(({ icon: Icon, tint, title, description }) => (
 					<Card
 						key={title}
-						className="flex-row items-start gap-4 rounded-2xl border-thin border-secondary bg-surface-raised p-5"
+						className="flex-row items-start gap-4 rounded-lg border-thin border-solid border-default bg-surface-raised p-4 shadow-raised sm:p-6"
 					>
 						<span
-							className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${tint}`}
+							className={`flex size-10 shrink-0 items-center justify-center rounded-md ${tint}`}
 						>
 							<Icon className="size-5" aria-hidden="true" />
 						</span>

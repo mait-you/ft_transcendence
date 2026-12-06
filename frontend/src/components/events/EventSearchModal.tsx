@@ -86,13 +86,13 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 				<Modal.Container placement="top" size="md" className="pt-14">
 					<Modal.Dialog
 						aria-label={t("EventSearchModal.searchPlaceholder")}
-						className="p-2 rounded-lg"
+						className="rounded-lg p-2 text-start"
 					>
 						{({ close }) => (
 							<>
 								<Modal.Header
 									ref={handleSearchDialogRef}
-									className="flex flex-row items-center  gap-1"
+									className="flex flex-row items-center gap-1"
 								>
 									<SearchField
 										variant="ghost"
@@ -100,7 +100,7 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 										onChange={setSearchTxt}
 										aria-label={t("EventSearchModal.searchPlaceholder")}
 										placeholder={t("EventSearchModal.searchPlaceholder")}
-										className="flex-1"
+										className="min-w-0 flex-1"
 										autoFocus
 									/>
 									<Button
@@ -145,34 +145,42 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 													}
 													className="w-full px-4"
 												>
-													{filteredEvents.map((event) => (
-														<ListBox.Item
-															key={event.id}
-															id={event.id}
-															textValue={event.title}
-															className="rounded-lg"
-														>
-															<div className="flex flex-col">
-																<Label className="font-medium text-default">
-																	{event.title}
-																</Label>
-																<Description className="text-sm text-secondary">
-																	{[
-																		event.start_date,
-																		event.end_date,
-																	]
-																		.map((date) => {
-																			const d = formatDate(
-																				date,
-																				language,
-																			);
-																			return `${d.day} ${d.month}, ${d.hour}:${d.minute}`;
-																		})
-																		.join(" to ")}
-																</Description>
-															</div>
-														</ListBox.Item>
-													))}
+													{filteredEvents.map((event) => {
+														const start = formatDate(
+															event.start_date,
+															language,
+														);
+														const end = formatDate(
+															event.end_date,
+															language,
+														);
+														return (
+															<ListBox.Item
+																key={event.id}
+																id={event.id}
+																textValue={event.title}
+																className="rounded-lg"
+															>
+																<div className="flex flex-col">
+																	<Label className="font-medium text-default">
+																		<bdi>{event.title}</bdi>
+																	</Label>
+																	<Description className="text-sm text-secondary">
+																		<bdi>
+																			{start.day}{" "}
+																			{start.month},{" "}
+																			{start.time}
+																		</bdi>
+																		{" – "}
+																		<bdi>
+																			{end.day} {end.month},{" "}
+																			{end.time}
+																		</bdi>
+																	</Description>
+																</div>
+															</ListBox.Item>
+														);
+													})}
 												</ListBox>
 											</OverlayScrollbarsComponent>
 										</ResultsState>

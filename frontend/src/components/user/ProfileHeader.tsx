@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Badge, Description, Form, Input, toast } from "@heroui/react";
+import { Description, Form, Input, toast } from "@heroui/react";
 import { useObjectUrl } from "@reactuses/core";
 import { useTranslation } from "react-i18next";
 import { LuImageUp, LuCheck, LuSquarePen, LuTrash2, LuX } from "react-icons/lu";
 
 import { Avatar, Button, Chip, ProgressBar } from "@/components/ui";
-import { useLanguage } from "@/hooks";
 import type { ProfileField } from "@/pages/user/Profile";
 import type { MeUser, PublicUser } from "@/types";
 import { MAX_IMAGE_SIZE_MB, validateImageFile } from "@/validations/fileValidation";
@@ -54,7 +53,6 @@ export const ProfileHeader = ({
 	removeBanner,
 }: ProfileHeaderProps) => {
 	const { t, i18n } = useTranslation();
-	const { language } = useLanguage();
 	const [selectedImage, setSelectedImage] = useState<{ field: ImageField; file: File } | null>(
 		null,
 	);
@@ -223,7 +221,7 @@ export const ProfileHeader = ({
 						aria-label={t("ProfileHeader.saveImage")}
 						className={buttonClassName}
 					>
-						<LuCheck />
+						<LuCheck className="size-4" aria-hidden="true" />
 					</Button>
 
 					<Button
@@ -237,7 +235,7 @@ export const ProfileHeader = ({
 						className={`${buttonClassName} text-icon-danger`}
 						onClick={handleCancel}
 					>
-						<LuX />
+						<LuX className="size-4" aria-hidden="true" />
 					</Button>
 				</div>
 			);
@@ -261,7 +259,7 @@ export const ProfileHeader = ({
 					}}
 					onClick={() => handleEdit(field)}
 				>
-					<LuSquarePen />
+					<LuSquarePen className="size-4" aria-hidden="true" />
 				</Button>
 			);
 		}
@@ -284,7 +282,7 @@ export const ProfileHeader = ({
 					}}
 					onClick={() => openPicker(field)}
 				>
-					<LuImageUp />
+					<LuImageUp className="size-4" aria-hidden="true" />
 				</Button>
 
 				{savedUrl && (
@@ -303,7 +301,7 @@ export const ProfileHeader = ({
 						}
 						onClick={() => void handleRemove(remove, field)}
 					>
-						<LuTrash2 />
+						<LuTrash2 className="size-4" aria-hidden="true" />
 					</Button>
 				)}
 			</div>
@@ -311,7 +309,7 @@ export const ProfileHeader = ({
 	};
 
 	return (
-		<header className="flex flex-col overflow-hidden rounded-xl border-thin border-default bg-surface-raised shadow-raised">
+		<header className="flex flex-col overflow-hidden rounded-lg border-thin border-default bg-surface-raised shadow-raised">
 			<Form
 				onSubmit={(event) => {
 					event.preventDefault();
@@ -354,8 +352,8 @@ export const ProfileHeader = ({
 					)}
 				</div>
 
-				<div className="relative -mt-10 flex items-center gap-4 px-4 flex-col sm:flex-row sm:gap-6 sm:px-6">
-					<Badge.Anchor>
+				<div className="relative -mt-10 flex flex-col items-center gap-4 px-4 text-center sm:flex-row sm:gap-6 sm:px-6 sm:text-start">
+					<div className="relative inline-flex shrink-0">
 						<Avatar
 							variant="tertiary"
 							name={user.username || user.id}
@@ -367,23 +365,24 @@ export const ProfileHeader = ({
 						/>
 
 						{isEditable && (
-							<Badge
-								placement={language === "ar" ? "bottom-left" : "bottom-right"}
-								className="h-8 min-w-8 rounded-full bg-transparent p-0"
-							>
+							<div className="absolute end-0 bottom-0 flex h-8 min-w-8 translate-x-1/4 translate-y-1/4 items-center justify-center rounded-full rtl:-translate-x-1/4">
 								{editButtons("avatar")}
-							</Badge>
+							</div>
 						)}
-					</Badge.Anchor>
+					</div>
 
-					<div className="flex items-center flex-col sm:flex-row justify-center gap-x-3 gap-y-1 ">
-						<div className="flex flex-col gap-1">
-							<h1 className="max-w-content truncate text-2xl font-bold">
-								{user.display_name}
+					<div className="flex min-w-0 flex-col items-center gap-2 sm:items-start">
+						<div className="flex min-w-0 flex-col gap-1">
+							<h1 className="max-w-content wrap-anywhere font-display text-2xl font-bold tracking-tight text-default sm:text-3xl">
+								<bdi>{user.display_name}</bdi>
 							</h1>
 
-							<div className="flex items-center justify-center sm:justify-start gap-x-2">
-								{user.username && <Description>@{user.username}</Description>}
+							<div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:justify-start">
+								{user.username && (
+									<Description className="wrap-anywhere">
+										<bdi dir="ltr">@{user.username}</bdi>
+									</Description>
+								)}
 								<Chip variant="soft" size="sm">
 									{user.user_role}
 								</Chip>
@@ -391,7 +390,7 @@ export const ProfileHeader = ({
 						</div>
 
 						{"location" in user && user.location && (
-							<Description className="wrap-anywhere ">{user.location}</Description>
+							<Description className="wrap-anywhere">{user.location}</Description>
 						)}
 					</div>
 				</div>
@@ -403,7 +402,9 @@ export const ProfileHeader = ({
 				className="px-4 pt-3 sm:px-6"
 			/>
 
-			<Description className="p-5 text-center sm:text-start sm:ps-10">{user.bio}</Description>
+			<Description className="wrap-anywhere p-4 text-center text-sm text-secondary sm:p-6 sm:text-start">
+				{user.bio}
+			</Description>
 		</header>
 	);
 };

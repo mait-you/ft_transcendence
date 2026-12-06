@@ -83,7 +83,7 @@ export const NotificationPanel = ({ onNavigate }: NotificationPanelProps) => {
 				className="flex items-center justify-center gap-1.5 border-t border-default px-4 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-surface-hovered"
 			>
 				{t("Notifications.viewAll")}
-				<LuArrowRight size={14} aria-hidden className="rtl:rotate-180" />
+				<LuArrowRight className="size-4 rtl:-scale-x-100" aria-hidden />
 			</Link>
 		</div>
 	);

@@ -69,9 +69,9 @@ export const OrganizerApplicationForm = ({ onSubmitted }: OrganizerApplicationFo
 		<Form
 			validationBehavior="aria"
 			onSubmit={(event) => void handleSubmit(event)}
-			className="flex flex-col gap-5 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised md:p-8"
+			className="flex flex-col gap-4 rounded-lg border-thin border-default bg-surface-raised p-4 shadow-raised sm:gap-6 sm:p-6"
 		>
-			<h2 className="w-full border-b-thin border-secondary pb-5 font-display text-lg font-semibold text-default">
+			<h2 className="w-full border-b-thin border-secondary pb-4 font-display text-xl font-semibold text-default">
 				{t("BecomeOrganizer.formTitle")}
 			</h2>
 
@@ -101,7 +101,7 @@ export const OrganizerApplicationForm = ({ onSubmitted }: OrganizerApplicationFo
 					}}
 					variant="secondary"
 					placeholder={t("BecomeOrganizer.reasonPlaceholder")}
-					className="max-h-40 overflow-y-auto border border-default"
+					className="max-h-40 overflow-y-auto border-thin border-default"
 				/>
 				<FieldError>{fieldErrors.reason}</FieldError>
 			</TextField>
@@ -116,12 +116,12 @@ export const OrganizerApplicationForm = ({ onSubmitted }: OrganizerApplicationFo
 
 			<ProgressBar value={uploadProgress} label={t("BecomeOrganizer.uploading")} />
 
-			<div className="flex w-full flex-col gap-3 border-t-thin border-secondary pt-5 sm:flex-row sm:items-center sm:justify-between">
+			<div className="flex w-full flex-col gap-3 border-t-thin border-secondary pt-4 sm:flex-row sm:items-center sm:justify-between">
 				<p className="text-xs text-tertiary">{t("BecomeOrganizer.privacyNote")}</p>
 
 				<Button type="submit" isPending={isSubmitting} isDisabled={isSubmitting}>
 					{t("BecomeOrganizer.submit")}
-					<LuSend className="rtl:-scale-x-100" />
+					<LuSend className="size-4 rtl:-scale-x-100" aria-hidden="true" />
 				</Button>
 			</div>
 		</Form>

@@ -259,6 +259,8 @@
 			"alreadyStarted": "Cet événement a déjà commencé.",
 			"successTitle": "Billet confirmé",
 			"successBody": "Le code de votre billet est {{code}}.",
+			"checkingTicket": "Vérification de votre billet…",
+			"checkAgain": "Vérifier à nouveau",
 			"pendingTitle": "Paiement en attente",
 			"pendingBody": "La confirmation de votre paiement est en cours. Consultez à nouveau vos billets dans quelques instants.",
 			"cancelledTitle": "Paiement annulé",
@@ -442,6 +444,7 @@
 		"loadingEvent": "Chargement de l’événement...",
 		"badge": "Accueil",
 		"description": "Recherchez ce dont vous avez besoin ou commencez à explorer la plateforme.",
+		"eventUnavailable": "Cet événement est indisponible.",
 		"eventsEmpty": "Aucun événement disponible.",
 		"eventsError": "Échec du chargement des événements.",
 		"search": "Rechercher",
@@ -686,6 +689,7 @@
 		"title": "Créez votre compte"
 	},
 	"ResultsState": {
+		"loading": "Chargement…",
 		"noResults": "Aucun résultat trouvé.",
 		"tryAgain": "Veuillez réessayer"
 	},

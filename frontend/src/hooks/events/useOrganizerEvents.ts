@@ -15,6 +15,7 @@ export const useOrganizerEvents = () => {
 	const { t } = useTranslation();
 	const [events, setEvents] = useState<OrganizerEvent[]>([]);
 	const [resultsStatus, setResultsStatus] = useState<ResultTypes>("loading");
+	const [loadAttempt, setLoadAttempt] = useState(0);
 	const [loading, setLoading] = useState<string | null>(null);
 	const [loadFailure, setLoadFailure] = useState<{ cause: unknown } | null>(null);
 	const [actionFailure, setActionFailure] = useState<{
@@ -26,19 +27,34 @@ export const useOrganizerEvents = () => {
 	const [isDeleting, setIsDeleting] = useState(false);
 
 	useEffect(() => {
+		let ignore = false;
+
 		const loadEvents = async () => {
 			try {
-				setResultsStatus("loading");
 				const data = await fetchOrganizerEvents();
-				setEvents(data);
-				setResultsStatus(data.length === 0 ? "empty" : "results");
+				if (!ignore) {
+					setEvents(data);
+					setResultsStatus(data.length === 0 ? "empty" : "results");
+				}
 			} catch (error) {
-				setLoadFailure({ cause: error });
-				setResultsStatus("error");
+				if (!ignore) {
+					setLoadFailure({ cause: error });
+					setResultsStatus("error");
+				}
 			}
 		};
-		loadEvents();
-	}, []);
+		void loadEvents();
+
+		return () => {
+			ignore = true;
+		};
+	}, [loadAttempt]);
+
+	const refetch = () => {
+		setLoadFailure(null);
+		setResultsStatus("loading");
+		setLoadAttempt((previous) => previous + 1);
+	};
 
 	const handleSubmit = async (eventId: string) => {
 		try {
@@ -114,6 +130,7 @@ export const useOrganizerEvents = () => {
 	return {
 		events,
 		setEvents,
+		refetch,
 		resultsStatus,
 		loading,
 		error: loadFailure

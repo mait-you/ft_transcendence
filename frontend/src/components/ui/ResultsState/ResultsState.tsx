@@ -8,10 +8,11 @@ import { type ResultsStateStyleProps, resultsStateStyles } from "./resultsStateS
 
 export interface ResultsStateProps extends ResultsStateStyleProps {
 	loading: boolean;
-	error?: { message: string } | null;
+	error?: { message: string; title?: string } | null;
 	isEmpty: boolean;
 	emptyMessage?: string;
 	skeletonClassName?: string;
+	loadingClassName?: string;
 	skeletonCount?: number;
 	loadingFallback?: ReactNode;
 	onRetry?: () => void;
@@ -25,6 +26,7 @@ export const ResultsState = ({
 	emptyMessage,
 	layout,
 	skeletonClassName,
+	loadingClassName,
 	skeletonCount = 3,
 	loadingFallback,
 	onRetry,
@@ -35,28 +37,33 @@ export const ResultsState = ({
 	const resolvedEmptyMessage = emptyMessage ?? t("ResultsState.noResults");
 
 	if (loading) {
-		const renderSkeleton = (key?: number) => (
-			<Skeleton key={key} className={styles.skeleton({ className: skeletonClassName })} />
-		);
-
 		if (loadingFallback) {
 			return <>{loadingFallback}</>;
 		}
 
-		if (layout === "list" || layout === "grid") {
-			return (
-				<div className={styles.loading()}>
-					{Array.from({ length: skeletonCount }, (_, i) => renderSkeleton(i))}
-				</div>
-			);
-		}
+		const count = layout === "list" || layout === "grid" ? skeletonCount : 1;
 
-		return renderSkeleton();
+		return (
+			<div
+				role="status"
+				aria-label={t("ResultsState.loading")}
+				className={styles.loading({ className: loadingClassName })}
+			>
+				{Array.from({ length: count }, (_, index) => (
+					<Skeleton
+						key={index}
+						aria-hidden="true"
+						className={styles.skeleton({ className: skeletonClassName })}
+					/>
+				))}
+			</div>
+		);
 	}
 
 	if (error) {
 		return (
-			<Alert variant="danger" title={error.message} className={styles.error()}>
+			<Alert variant="danger" title={error.title ?? error.message} className={styles.error()}>
+				{error.title && <span className="block">{error.message}</span>}
 				{onRetry && (
 					<Button size="sm" variant="primary" onPress={onRetry} className="mt-3">
 						{t("ResultsState.tryAgain")}

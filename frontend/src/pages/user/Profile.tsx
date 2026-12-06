@@ -31,7 +31,7 @@ export const Profile = () => {
 	}
 
 	return (
-		<div className="max-w-page mx-auto flex w-full flex-col gap-4 px-4 py-4 sm:gap-6 sm:px-6 sm:py-8 lg:px-8">
+		<div className="max-w-page mx-auto flex w-full flex-col gap-4 sm:gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
 			{error && (
 				<div role="alert">
 					<Alert variant="danger" title={t("Profile.errorTitle")} onClose={clearError}>
