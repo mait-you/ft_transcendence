@@ -6,6 +6,7 @@ import { Avatar, Chip, Alert, Button, Pagination, ResultsState } from "@/compone
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { formatDate } from "@/utils/formatDate";
 import { useLanguage } from "@/hooks/language/useLanguage";
+import { useAdminRefresh } from "@/hooks/useAdminRefresh";
 import {
 	fetchAdminOrganizerApplications,
 	approveOrganizerApplication,
@@ -30,6 +31,7 @@ export const OrganizerApplications = () => {
 	const limit = 10;
 
 	const [currentPage, setCurrentPage] = useState(1);
+	const [refreshKey, setRefreshKey] = useState(0);
 
 	const [applications, setApplications] = useState<AdminOrganizerApplication[]>([]);
 	const [resultsStatus, setResultsStatus] = useState<ResultTypes>("loading");
@@ -51,7 +53,9 @@ export const OrganizerApplications = () => {
 		};
 
 		loadApplications();
-	}, []);
+	}, [refreshKey]);
+
+	useAdminRefresh("applications", () => setRefreshKey((prev) => prev + 1));
 
 	const paginatedApplications = applications.slice(
 		(currentPage - 1) * limit,

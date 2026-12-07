@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import type { ResultTypes } from "@/components/layout/dashboard/events/DataTable";
+import { useAuth } from "@/hooks/auth/useAuth";
 import {
 	deleteEvent,
 	fetchOrganizerEvents,
@@ -13,11 +15,46 @@ import { getApiErrorMessage } from "@/utils/apiError";
 
 export const useOrganizerEvents = () => {
 	const { t } = useTranslation();
-	const [events, setEvents] = useState<OrganizerEvent[]>([]);
-	const [resultsStatus, setResultsStatus] = useState<ResultTypes>("loading");
-	const [loadAttempt, setLoadAttempt] = useState(0);
+	const { user } = useAuth();
+	const userId = user?.id ?? null;
+	// Scope the cache by user so a logout or account switch can never leak one
+	// organizer's private events to another.
+	const queryKey = ["events", "organizer", userId] as const;
+	const queryClient = useQueryClient();
+	const {
+		data,
+		isPending,
+		isError,
+		error: loadFailure,
+		refetch: refetchEvents,
+	} = useQuery<OrganizerEvent[]>({
+		queryKey,
+		queryFn: fetchOrganizerEvents,
+		enabled: Boolean(userId),
+	});
+	const refetch = () => {
+		if (!userId) {
+			return;
+		}
+		void refetchEvents();
+	};
+	const events = data ?? [];
+	// Inventory pushes patch this same query, so the list and any open details
+	// modal stay in sync without a separate local overlay.
+	const setEvents = (update: (previous: OrganizerEvent[]) => OrganizerEvent[]) => {
+		if (!userId) {
+			return;
+		}
+		queryClient.setQueryData<OrganizerEvent[]>(queryKey, (previous) => update(previous ?? []));
+	};
+	const resultsStatus: ResultTypes = isPending
+		? "loading"
+		: isError && !data
+			? "error"
+			: events.length === 0
+				? "empty"
+				: "results";
 	const [loading, setLoading] = useState<string | null>(null);
-	const [loadFailure, setLoadFailure] = useState<{ cause: unknown } | null>(null);
 	const [actionFailure, setActionFailure] = useState<{
 		cause: unknown;
 		fallbackKey: string;
@@ -25,36 +62,6 @@ export const useOrganizerEvents = () => {
 	const clearActionError = () => setActionFailure(null);
 	const [eventToDelete, setEventToDelete] = useState<OrganizerEvent | null>(null);
 	const [isDeleting, setIsDeleting] = useState(false);
-
-	useEffect(() => {
-		let ignore = false;
-
-		const loadEvents = async () => {
-			try {
-				const data = await fetchOrganizerEvents();
-				if (!ignore) {
-					setEvents(data);
-					setResultsStatus(data.length === 0 ? "empty" : "results");
-				}
-			} catch (error) {
-				if (!ignore) {
-					setLoadFailure({ cause: error });
-					setResultsStatus("error");
-				}
-			}
-		};
-		void loadEvents();
-
-		return () => {
-			ignore = true;
-		};
-	}, [loadAttempt]);
-
-	const refetch = () => {
-		setLoadFailure(null);
-		setResultsStatus("loading");
-		setLoadAttempt((previous) => previous + 1);
-	};
 
 	const handleSubmit = async (eventId: string) => {
 		try {
@@ -133,9 +140,10 @@ export const useOrganizerEvents = () => {
 		refetch,
 		resultsStatus,
 		loading,
-		error: loadFailure
-			? getApiErrorMessage(loadFailure.cause, t("DataTable.errorLoadFailed"))
-			: null,
+		error:
+			resultsStatus === "error" && loadFailure
+				? getApiErrorMessage(loadFailure, t("DataTable.errorLoadFailed"))
+				: null,
 		actionError: actionFailure
 			? getApiErrorMessage(actionFailure.cause, t(actionFailure.fallbackKey))
 			: null,

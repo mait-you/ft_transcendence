@@ -1,4 +1,4 @@
-import { useQueryClient } from "@tanstack/react-query";
+import { useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { toast } from "@heroui/react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -15,11 +15,14 @@ import {
 import { useAuth } from "@/hooks/auth/useAuth";
 import { ROUTES } from "@/constants";
 import { useNotificationList } from "@/hooks/notifications/useNotificationList";
+import { refreshSession } from "@/services/authService";
 import { markAllNotificationsRead, markNotificationRead } from "@/services/notificationsService";
+import { fetchMyProfile } from "@/services/userService";
 import {
 	connectSocket,
 	disconnectSocket,
 	getSocketState,
+	onAdminRefresh,
 	subscribeToNotificationEvents,
 	subscribeToSocketState,
 } from "@/services/socket";
@@ -45,12 +48,54 @@ const SILENT_ACTIONS = new Set<NotificationAction>([
 	"event_completed",
 ]);
 
+const ADMIN_ACTIONS = new Set<NotificationAction>([
+	"event_awaiting",
+	"application_submitted",
+	"application_withdrawn",
+]);
+
+// A new role is baked into the JWT, so the session has to be renewed: the
+// token is refreshed first, then the authoritative user is read back.
+const ROLE_REFRESH_ACTIONS = new Set<NotificationAction>(["role_changed", "application_approved"]);
+
+const invalidateForAction = (
+	queryClient: QueryClient,
+	action: NotificationAction,
+	eventId: string | null,
+) => {
+	const isTicket = action.startsWith("ticket_");
+	const touchesEvents =
+		action.startsWith("event_") ||
+		action === "attendee_removed" ||
+		action === "checkout_expired";
+
+	if (isTicket) {
+		void queryClient.invalidateQueries({ queryKey: ["my-tickets"] });
+		void queryClient.invalidateQueries({ queryKey: ["organizer-tickets"] });
+	}
+	if (touchesEvents) {
+		void queryClient.invalidateQueries({ queryKey: ["events"] });
+	}
+	if (action === "attendee_removed") {
+		void queryClient.invalidateQueries({ queryKey: ["organizer-tickets"] });
+	}
+	if (action === "checkout_expired") {
+		void queryClient.invalidateQueries({ queryKey: ["my-tickets"] });
+	}
+	if (ADMIN_ACTIONS.has(action)) {
+		void queryClient.invalidateQueries({ queryKey: ["admin-dashboard"] });
+	}
+	if (eventId && (isTicket || touchesEvents)) {
+		void queryClient.invalidateQueries({ queryKey: ["event", eventId] });
+	}
+};
+
 const subscribeToSocketStore = (onChange: () => void) => subscribeToSocketState(() => onChange());
 
 export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 	const location = useLocation();
 	const { t } = useTranslation();
-	const { accessToken, updateAccessToken } = useAuth();
+	const { accessToken, updateAccessToken, updateUser } = useAuth();
 	const queryClient = useQueryClient();
 	const [actionError, setActionError] = useState<string | null>(null);
 	const hasConnectedRef = useRef(false);
@@ -104,6 +149,21 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 
 	const clearActionError = useCallback(() => setActionError(null), []);
 
+	const refreshSessionAndProfile = useCallback(async () => {
+		try {
+			const { accessToken: token } = await refreshSession();
+			if (!updateAccessToken(token)) {
+				return;
+			}
+			const user = await fetchMyProfile();
+			updateUser({ user_role: user.user_role });
+		} catch (error) {
+			if (import.meta.env.DEV) {
+				console.warn("[notifications] session refresh after a role change failed:", error);
+			}
+		}
+	}, [updateAccessToken, updateUser]);
+
 	useEffect(() => {
 		toastRef.current = (notification) => {
 			if (location.pathname === ROUTES.NOTIFICATIONS) {
@@ -115,6 +175,7 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 
 	useEffect(() => {
 		if (!accessToken) {
+			disconnectSocket();
 			return;
 		}
 		connectSocket(accessToken, { onTokenRefreshed: updateAccessToken });
@@ -124,6 +185,11 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 				if (!parsedPayload.success) {
 					refresh();
 					return;
+				}
+				const eventId = notification.event_id ?? notification.event?.id ?? null;
+				invalidateForAction(queryClient, parsedPayload.data.action, eventId);
+				if (ROLE_REFRESH_ACTIONS.has(parsedPayload.data.action)) {
+					void refreshSessionAndProfile();
 				}
 				if (!SILENT_ACTIONS.has(parsedPayload.data.action)) {
 					toastRef.current(notification);
@@ -150,17 +216,31 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 			"notification:read-all": () =>
 				updateCaches((data) => setAllNotificationsRead(data, new Date().toISOString())),
 		});
-		return () => {
-			unsubscribe();
-			disconnectSocket();
-		};
-	}, [accessToken, updateAccessToken, updateCaches, snapshotCaches, refresh]);
+		return unsubscribe;
+	}, [
+		accessToken,
+		updateAccessToken,
+		refreshSessionAndProfile,
+		updateCaches,
+		snapshotCaches,
+		refresh,
+		queryClient,
+	]);
+
+	useEffect(
+		() =>
+			onAdminRefresh(() => {
+				void queryClient.invalidateQueries({ queryKey: ["admin-dashboard"] });
+			}),
+		[queryClient],
+	);
 
 	useEffect(() => {
 		if (accessToken) {
 			return;
 		}
 		queryClient.removeQueries({ queryKey: notificationsKeys.all });
+		queryClient.removeQueries({ queryKey: ["events", "organizer"] });
 		// eslint-disable-next-line react-hooks/set-state-in-effect
 		setActionError(null);
 		hasConnectedRef.current = false;
@@ -191,10 +271,10 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 				updateCaches((data) => setNotificationRead(data, id, result.read_at));
 			} catch (error) {
 				restoreCaches(snapshot);
-				setActionError(getApiErrorMessage(error, "Failed to mark notification as read"));
+				setActionError(getApiErrorMessage(error, t("Notifications.markReadError")));
 			}
 		},
-		[findCachedNotification, snapshotCaches, updateCaches, restoreCaches],
+		[findCachedNotification, snapshotCaches, updateCaches, restoreCaches, t],
 	);
 
 	const markAllRead = useCallback(async () => {
@@ -208,14 +288,14 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 			await markAllNotificationsRead();
 		} catch (error) {
 			restoreCaches(snapshot);
-			setActionError(getApiErrorMessage(error, "Failed to mark notifications as read"));
+			setActionError(getApiErrorMessage(error, t("Notifications.markAllReadError")));
 		}
-	}, [snapshotCaches, updateCaches, restoreCaches]);
+	}, [snapshotCaches, updateCaches, restoreCaches, t]);
 
 	const notifications = accessToken ? list.notifications : undefined;
 	const unreadCount = accessToken ? list.unreadCount : 0;
 	const error = list.error
-		? getApiErrorMessage(list.error, "Failed to load notifications")
+		? getApiErrorMessage(list.error, t("Notifications.loadError"))
 		: actionError;
 
 	const value = useMemo(

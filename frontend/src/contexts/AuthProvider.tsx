@@ -1,4 +1,5 @@
 import { type ReactNode, useCallback, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 
 import { useSessionRestore } from "@/hooks/auth/useSessionRestore";
 import { logoutUser } from "@/services/authService";
@@ -8,12 +9,18 @@ import { AuthContext } from "./AuthContext";
 import { setApiToken } from "@/services/api";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+	const queryClient = useQueryClient();
 	const [user, setUser] = useState<MeUser | null>(null);
 	const [accessToken, setAccessToken] = useState<string | null>(null);
 	const [isLoading, setIsLoading] = useState(true);
 	const [sessionId, setSessionId] = useState<number | null>(null);
 	const sessionCounterRef = useRef(0);
 	const activeSessionIdRef = useRef<number | null>(null);
+	const previousUserIdRef = useRef<string | null>(null);
+
+	const dropOrganizerEvents = () => {
+		queryClient.removeQueries({ queryKey: ["events", "organizer"] });
+	};
 
 	const updateAccessToken = useCallback((token: string) => {
 		if (activeSessionIdRef.current === null) {
@@ -25,6 +32,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 	}, []);
 
 	const login = (u: MeUser, token: string) => {
+		// A direct account switch must not leave the previous organizer's
+		// private events in the cache.
+		if (previousUserIdRef.current && previousUserIdRef.current !== u.id) {
+			dropOrganizerEvents();
+		}
+		previousUserIdRef.current = u.id;
 		const nextSessionId = ++sessionCounterRef.current;
 		activeSessionIdRef.current = nextSessionId;
 		setSessionId(nextSessionId);
@@ -42,10 +55,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 			// Ignore backend failure
 		} finally {
 			activeSessionIdRef.current = null;
+			previousUserIdRef.current = null;
 			setSessionId(null);
 			setUser(null);
 			setAccessToken(null);
 			setApiToken(null);
+			dropOrganizerEvents();
 			localStorage.removeItem("eventra_has_session");
 		}
 	};

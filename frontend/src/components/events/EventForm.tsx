@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
 	Description,
 	FieldError,
@@ -76,6 +76,16 @@ export const EventForm = ({ event }: EventFormProps) => {
 	const [submittingAction, setSubmittingAction] = useState<"draft" | "review" | null>(null);
 	const [error, setError] = useState<string | null>(null);
 	const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+	// Set only once a save in this form succeeds, so a failed "submit for review"
+	// turns the form into an edit instead of creating the event a second time on
+	// retry. It also holds the dates the server actually persisted, which may be
+	// newer than a stale `event` prop that has not refetched yet.
+	const [savedEvent, setSavedEvent] = useState<{
+		id: string;
+		startDate: string;
+		endDate: string;
+	} | null>(null);
+	const isSubmittingRef = useRef(false);
 
 	useEffect(() => {
 		const loadCategories = async () => {
@@ -122,15 +132,22 @@ export const EventForm = ({ event }: EventFormProps) => {
 		setError(null);
 	};
 
+	// A save in this form is the freshest source of truth: after a successful
+	// create/update the parent `event` prop may still hold the pre-save values
+	// (e.g. a paused refetch), so savedEvent wins over it.
+	const originalStartDate = savedEvent?.startDate ?? event?.start_date;
+	const originalEndDate = savedEvent?.endDate ?? event?.end_date;
+	const isEditing = Boolean(event || savedEvent);
+
 	const schema = useMemo(
 		() =>
-			event
+			isEditing
 				? getUpdateEventSchema(t, {
-						startDate: event.start_date,
-						endDate: event.end_date,
+						startDate: originalStartDate ?? "",
+						endDate: originalEndDate ?? "",
 					})
 				: getCreateEventSchema(t),
-		[t, event],
+		[t, isEditing, originalStartDate, originalEndDate],
 	);
 
 	const toIso = (value: string, original?: string | null) => {
@@ -142,14 +159,18 @@ export const EventForm = ({ event }: EventFormProps) => {
 	};
 
 	const handleSave = async (submitForReview: boolean) => {
+		if (isSubmittingRef.current) {
+			return;
+		}
+
 		setError(null);
 
 		const validationRes = schema.safeParse({
 			title,
 			categoryId,
 			eventDesc: eventDesc || undefined,
-			startDate: toIso(startDate, event?.start_date),
-			endDate: toIso(endDate, event?.end_date),
+			startDate: toIso(startDate, originalStartDate),
+			endDate: toIso(endDate, originalEndDate),
 			eventLocation,
 			eventCapacity: eventCapacity ? Number(eventCapacity) : undefined,
 			price: isFree ? 0 : price,
@@ -170,7 +191,12 @@ export const EventForm = ({ event }: EventFormProps) => {
 			return;
 		}
 
+		isSubmittingRef.current = true;
 		setSubmittingAction(submitForReview ? "review" : "draft");
+
+		// A create that already succeeded on a previous attempt is an update now:
+		// retrying must never create a duplicate event.
+		const targetId = event?.id ?? savedEvent?.id;
 
 		try {
 			let uploadedCoverUrl = coverPath;
@@ -192,37 +218,56 @@ export const EventForm = ({ event }: EventFormProps) => {
 				categoryId: validationRes.data.categoryId || null,
 			};
 
-			const savedEvent = event
-				? await updateEvent(event.id, payload)
+			const savedEventResult = targetId
+				? await updateEvent(targetId, payload)
 				: await createEvent(payload);
+			// The payload dates are what the server persisted, so they become the
+			// reference for update-mode validation on a retry.
+			setSavedEvent({
+				id: savedEventResult.id,
+				startDate: payload.startDate,
+				endDate: payload.endDate,
+			});
 			setCoverPath(uploadedCoverUrl);
 			setCoverFile(null);
 
-			if (event) {
-				await queryClient.invalidateQueries({ queryKey: ["event", event.id] });
-			}
-
+			let submitFailed = false;
 			if (submitForReview) {
 				try {
-					await submitEvent(savedEvent.id);
+					await submitEvent(savedEventResult.id);
 				} catch {
+					// The event itself is persisted, so the caches must still refresh.
 					toast.danger(t("EventForm.errors.submitFailed"));
+					submitFailed = true;
 				}
-			} else {
+			}
+
+			// Invalidate only once the save resolved: a rejected create/update
+			// must not refetch lists whose contents did not change. A rejected
+			// submit still leaves a committed write behind.
+			await queryClient.invalidateQueries({ queryKey: ["events", "organizer"] });
+			await queryClient.invalidateQueries({ queryKey: ["event", savedEventResult.id] });
+
+			if (!submitFailed && !submitForReview) {
 				toast.success(
-					event ? t("EventForm.toasts.updated") : t("EventForm.toasts.draftSaved"),
+					targetId ? t("EventForm.toasts.updated") : t("EventForm.toasts.draftSaved"),
 				);
 			}
 
-			navigate(ROUTES.DASHBOARD_MY_EVENTS);
+			if (!submitFailed) {
+				navigate(ROUTES.DASHBOARD_MY_EVENTS);
+			}
 		} catch (err) {
 			setError(
 				getApiErrorMessage(
 					err,
-					event ? t("EventForm.errors.updateFailed") : t("EventForm.errors.createFailed"),
+					targetId
+						? t("EventForm.errors.updateFailed")
+						: t("EventForm.errors.createFailed"),
 				),
 			);
 		} finally {
+			isSubmittingRef.current = false;
 			setCoverUploadProgress(null);
 			setSubmittingAction(null);
 		}
@@ -609,7 +654,9 @@ export const EventForm = ({ event }: EventFormProps) => {
 					isDisabled={submittingAction !== null}
 					onClick={() => handleSave(false)}
 				>
-					{event ? t("EventForm.actions.saveChanges") : t("EventForm.actions.saveDraft")}
+					{isEditing
+						? t("EventForm.actions.saveChanges")
+						: t("EventForm.actions.saveDraft")}
 				</Button>
 
 				<Button

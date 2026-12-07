@@ -1,17 +1,17 @@
 import { useState } from "react";
-import { Tabs } from "@heroui/react";
+import { Modal, Tabs } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuPlus } from "react-icons/lu";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { EventDetailsModal } from "@/components/events/EventDetailsModal";
 import { Pagination, Alert, Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
+import { useEventSelection } from "@/hooks/events/useEventSelection";
 import { useOrganizerEvents } from "@/hooks/events/useOrganizerEvents";
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { DataToolbar, type SortOption } from "@/components/layout/dashboard/events/DataToolbar";
 import { DeleteModal } from "@/components/layout/dashboard/events/DeleteModal";
 import { DataTable } from "@/components/layout/dashboard/events/DataTable";
-import type { OrganizerEvent } from "@/types";
 
 const VALID_STATUS_TABS = new Set([
 	"all",
@@ -50,8 +50,12 @@ export const MyEvents = () => {
 	});
 	const [currentPage, setCurrentPage] = useState(1);
 	const [sortBy, setSortBy] = useState<SortOption>("newest");
-	const [eventToView, setEventToView] = useState<OrganizerEvent | null>(null);
-	const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+	const {
+		selectedEvent: eventToView,
+		isOpen: isDetailsOpen,
+		openEvent,
+		onOpenChange: handleDetailsOpenChange,
+	} = useEventSelection(events);
 
 	const filteredEvents = events.filter((event) => {
 		const matchTab = activeTab === "all" || event.event_status === activeTab;
@@ -148,8 +152,7 @@ export const MyEvents = () => {
 				loading={loading}
 				isDeleting={isDeleting}
 				onView={(event) => {
-					setEventToView(event);
-					setIsDetailsOpen(true);
+					openEvent(event.id);
 				}}
 				onSubmit={handleSubmit}
 				onPublish={handlePublish}
@@ -177,13 +180,12 @@ export const MyEvents = () => {
 				}}
 			/>
 
-			{eventToView && (
-				<EventDetailsModal
-					event={eventToView}
-					isOpen={isDetailsOpen}
-					onOpenChange={setIsDetailsOpen}
-				/>
-			)}
+			<Modal
+				isOpen={isDetailsOpen && eventToView !== null}
+				onOpenChange={handleDetailsOpenChange}
+			>
+				{eventToView && <EventDetailsModal event={eventToView} />}
+			</Modal>
 		</>
 	);
 };

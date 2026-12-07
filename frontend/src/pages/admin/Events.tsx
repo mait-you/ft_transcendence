@@ -10,6 +10,7 @@ import formatPrice from "@/utils/formatPrice";
 import { getApiErrorMessage } from "@/utils/apiError";
 import { getCategoryName } from "@/utils/categoryText";
 import { useLanguage } from "@/hooks/language/useLanguage";
+import { useAdminRefresh } from "@/hooks/useAdminRefresh";
 import {
 	fetchAdminEvents,
 	approveAdminEvent,
@@ -83,6 +84,8 @@ export const Events = () => {
 			cancelled = true;
 		};
 	}, [currentPage, activeTab, refreshKey]);
+
+	useAdminRefresh("events", () => setRefreshKey((prev) => prev + 1));
 
 	const handleApprove = async (id: string) => {
 		try {
