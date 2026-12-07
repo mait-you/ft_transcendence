@@ -32,7 +32,6 @@ services:
             __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS: frontend
         volumes:
             - ./frontend:/app
-            - frontend_node_modules:/app/node_modules
         command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
         restart: unless-stopped
         networks:
@@ -78,8 +77,6 @@ services:
             STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}
         volumes:
             - ./backend:/app
-            - backend_node_modules:/app/node_modules
-            - profile_uploads:/app/uploads
         command: sh -c "npm install --include=dev && npx prisma db push --accept-data-loss && npx prisma generate && npm run seed && npm run dev"
         depends_on:
             postgres:
@@ -181,10 +178,11 @@ services:
         image: grafana/grafana:13.3.2
         container_name: grafana
         environment:
-            GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER}
+            GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:?Grafana user is required}
             GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Grafana password is required}
             GF_AUTH_ANONYMOUS_ENABLED: "false"
             GF_USERS_ALLOW_SIGN_UP: "false"
+            GF_METRICS_ENABLED: "false"
             GF_SERVER_ROOT_URL: ${GF_SERVER_ROOT_URL:-https://localhost:8443/grafana/}
             GF_SERVER_SERVE_FROM_SUB_PATH: "true"
             GRAFANA_ALERT_WEBHOOK_URL: ${GRAFANA_ALERT_WEBHOOK_URL:-http://nginx:8085/grafana-alerts}
@@ -192,6 +190,9 @@ services:
             - grafana_data:/var/lib/grafana
             - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
             - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+        depends_on:
+            prometheus:
+                condition: service_started
         networks:
             - app-network
         restart: unless-stopped
@@ -254,12 +255,6 @@ services:
 volumes:
     stripe_cli_config:
         name: stripe_cli_config
-    frontend_node_modules:
-        name: frontend_node_modules
-    backend_node_modules:
-        name: backend_node_modules
-    profile_uploads:
-        name: profile_uploads
     postgres_data:
         name: postgres_data
     prometheus_data:
