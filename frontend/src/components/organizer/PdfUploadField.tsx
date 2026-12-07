@@ -1,7 +1,7 @@
 import { useRef, type ChangeEvent } from "react";
-import { Accordion, Input, Label } from "@heroui/react";
+import { Input, Label } from "@heroui/react";
 import { useTranslation } from "react-i18next";
-import { LuFileUp, LuInfo } from "react-icons/lu";
+import { LuFileUp } from "react-icons/lu";
 
 import { Button } from "@/components/ui";
 import { MAX_PDF_SIZE_MB, validatePdfFile } from "@/validations/fileValidation";
@@ -25,12 +25,6 @@ export const PdfUploadField = ({
 }: PdfUploadFieldProps) => {
 	const { t } = useTranslation();
 	const fileInputRef = useRef<HTMLInputElement>(null);
-
-	const pdfChecklist = [
-		t("BecomeOrganizer.pdfGuideItemIdentity"),
-		t("BecomeOrganizer.pdfGuideItemActivity"),
-		t("BecomeOrganizer.pdfGuideItemExperience"),
-	];
 
 	const openFilePicker = () => {
 		if (!fileInputRef.current) {
@@ -66,30 +60,6 @@ export const PdfUploadField = ({
 			<Label htmlFor="organizer-application-pdf" isRequired isInvalid={Boolean(error)}>
 				{t("BecomeOrganizer.documentLabel")}
 			</Label>
-
-			<Accordion className="rounded-xl border border-default bg-surface px-4">
-				<Accordion.Item id="pdf-requirements">
-					<Accordion.Heading>
-						<Accordion.Trigger className="flex w-full items-center justify-between gap-3 py-3 text-start text-sm font-medium text-default transition-colors hover:text-primary focus:outline-none">
-							<span className="flex items-center gap-2">
-								<LuInfo className="size-4 shrink-0 text-primary" />
-								{t("BecomeOrganizer.pdfGuideTitle")}
-							</span>
-							<Accordion.Indicator className="size-4 shrink-0 text-secondary transition-transform duration-200 group-data-expanded:rotate-180" />
-						</Accordion.Trigger>
-					</Accordion.Heading>
-					<Accordion.Panel>
-						<Accordion.Body className="pb-4 text-xs leading-relaxed text-secondary">
-							<p className="mb-2">{t("BecomeOrganizer.pdfGuideIntro")}</p>
-							<ul className="list-disc space-y-1 ps-5">
-								{pdfChecklist.map((item, index) => (
-									<li key={index}>{item}</li>
-								))}
-							</ul>
-						</Accordion.Body>
-					</Accordion.Panel>
-				</Accordion.Item>
-			</Accordion>
 
 			<Input
 				ref={fileInputRef}

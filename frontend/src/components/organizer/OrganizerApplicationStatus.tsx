@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AlertDialog } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuExternalLink, LuFileText, LuTrash2 } from "react-icons/lu";
 
@@ -11,8 +12,7 @@ import { formatDate } from "@/utils/formatDate";
 
 type OrganizerApplicationStatusProps = {
 	application: OrganizerApplication;
-	isWithdrawing: boolean;
-	onWithdraw: () => void;
+	onWithdraw: () => Promise<void>;
 };
 
 const STATUS_CHIP_COLOR: Record<OrganizerApplicationStatusType, "warning" | "success" | "danger"> =
@@ -24,13 +24,14 @@ const STATUS_CHIP_COLOR: Record<OrganizerApplicationStatusType, "warning" | "suc
 
 export const OrganizerApplicationStatus = ({
 	application,
-	isWithdrawing,
 	onWithdraw,
 }: OrganizerApplicationStatusProps) => {
 	const { t } = useTranslation();
 	const { language } = useLanguage();
 	const [isOpeningPdf, setIsOpeningPdf] = useState(false);
 	const [pdfError, setPdfError] = useState<string | null>(null);
+	const [showWithdrawConfirmation, setShowWithdrawConfirmation] = useState(false);
+	const [isWithdrawing, setIsWithdrawing] = useState(false);
 
 	const submittedDate = formatDate(application.submitted_at, language);
 	const formattedDate = `${submittedDate.day} ${submittedDate.month} ${submittedDate.year}, ${submittedDate.time}`;
@@ -50,11 +51,25 @@ export const OrganizerApplicationStatus = ({
 		}
 	};
 
+	const handleWithdraw = async () => {
+		if (isWithdrawing) {
+			return;
+		}
+
+		setIsWithdrawing(true);
+		try {
+			await onWithdraw();
+		} finally {
+			setIsWithdrawing(false);
+			setShowWithdrawConfirmation(false);
+		}
+	};
+
 	return (
-		<div className="flex flex-col gap-5 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised md:p-8">
+		<div className="flex flex-col gap-4 rounded-lg border-thin border-default bg-surface-raised p-4 shadow-raised sm:gap-6 sm:p-6">
 			<div className="flex flex-wrap items-center justify-between gap-3 border-b-thin border-secondary pb-4">
 				<div>
-					<h2 className="font-display text-lg font-semibold text-default">
+					<h2 className="font-display text-xl font-semibold text-default">
 						{t("BecomeOrganizer.statusCardTitle")}
 					</h2>
 					<p className="text-xs text-secondary">
@@ -77,7 +92,7 @@ export const OrganizerApplicationStatus = ({
 				<p className="text-xs font-medium uppercase tracking-wide text-secondary">
 					{t("BecomeOrganizer.reasonLabel")}
 				</p>
-				<p className="whitespace-pre-wrap rounded-lg border border-default bg-surface p-3 text-sm text-default">
+				<p className="wrap-anywhere whitespace-pre-wrap rounded-lg border-thin border-default bg-surface p-3 text-sm text-default">
 					{application.reason}
 				</p>
 			</div>
@@ -93,21 +108,64 @@ export const OrganizerApplicationStatus = ({
 				>
 					<LuFileText className="size-4" />
 					{t("BecomeOrganizer.openSubmittedPdf")}
-					<LuExternalLink className="size-3.5" />
+					<LuExternalLink className="size-4" />
 				</Button>
 
 				{application.status === "pending" && (
-					<Button
-						type="button"
-						variant="danger-soft"
-						size="sm"
-						isPending={isWithdrawing}
-						isDisabled={isWithdrawing || isOpeningPdf}
-						onClick={onWithdraw}
+					<AlertDialog
+						isOpen={showWithdrawConfirmation}
+						onOpenChange={(isOpen) => {
+							if (!isWithdrawing) {
+								setShowWithdrawConfirmation(isOpen);
+							}
+						}}
 					>
-						<LuTrash2 className="size-4" />
-						{t("BecomeOrganizer.withdraw")}
-					</Button>
+						<Button
+							type="button"
+							variant="danger-soft"
+							size="sm"
+							isPending={isWithdrawing}
+							isDisabled={isWithdrawing || isOpeningPdf}
+						>
+							<LuTrash2 className="size-4" />
+							{t("BecomeOrganizer.withdraw")}
+						</Button>
+						<AlertDialog.Backdrop>
+							<AlertDialog.Container size="sm" placement="center">
+								<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
+									<AlertDialog.Header>
+										<AlertDialog.Icon status="danger" />
+										<AlertDialog.Heading className="font-display text-lg font-bold text-default">
+											{t("BecomeOrganizer.withdrawConfirmTitle")}
+										</AlertDialog.Heading>
+									</AlertDialog.Header>
+									<AlertDialog.Body>
+										<p className="text-sm text-secondary">
+											{t("BecomeOrganizer.withdrawConfirmDescription")}
+										</p>
+									</AlertDialog.Body>
+									<AlertDialog.Footer className="flex flex-wrap justify-end gap-3">
+										<Button
+											variant="secondary"
+											size="sm"
+											isDisabled={isWithdrawing}
+											onPress={() => setShowWithdrawConfirmation(false)}
+										>
+											{t("BecomeOrganizer.withdrawCancel")}
+										</Button>
+										<Button
+											variant="danger"
+											size="sm"
+											isPending={isWithdrawing}
+											onPress={() => void handleWithdraw()}
+										>
+											{t("BecomeOrganizer.withdraw")}
+										</Button>
+									</AlertDialog.Footer>
+								</AlertDialog.Dialog>
+							</AlertDialog.Container>
+						</AlertDialog.Backdrop>
+					</AlertDialog>
 				)}
 			</div>
 		</div>

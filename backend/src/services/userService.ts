@@ -116,20 +116,6 @@ async function searchUsers({
 	};
 }
 
-async function fetchUserById(id: string): Promise<PublicUser> {
-	const user = await prisma.users.findFirst({
-		where: {
-			id,
-			is_active: true,
-		},
-		select: PUBLIC_USER_SELECT,
-	});
-	if (!user) {
-		throw new AppError(404, "User not found", "USER_NOT_FOUND");
-	}
-	return user;
-}
-
 async function fetchMeById(id: string): Promise<MeUser> {
 	const userMe = await prisma.users.findUnique({
 		where: { id },
@@ -424,7 +410,6 @@ async function withdrawOrganizerApplication(
 export {
 	fetchAllUsers,
 	searchUsers,
-	fetchUserById,
 	fetchMeById,
 	checkUserById,
 	updateMe,

@@ -3,7 +3,7 @@ import Sidebar from "@/components/layout/dashboard/navigation/Sidebar";
 import { Outlet } from "react-router-dom";
 import { Drawer, Separator, useOverlayState } from "@heroui/react";
 import { Button, Avatar } from "@/components/ui";
-import { LuMenu, LuArrowLeft, LuArrowRight } from "react-icons/lu";
+import { LuMenu, LuArrowLeft } from "react-icons/lu";
 import { NavLink, Link } from "react-router-dom";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { useTranslation } from "react-i18next";
@@ -31,19 +31,21 @@ const DashboardLayout = () => {
 	return (
 		<div id="dashboard-content" className="flex flex-1">
 			<Sidebar links={links} />
-			<div className="flex-1 w-full px-6 py-6 md:px-12 md:py-8">
+			<div
+				className={`w-full min-w-0 flex-1 ${isAdmin ? "px-6 py-6 md:px-12 md:py-8" : "px-4 py-6 sm:px-6 sm:py-8 lg:px-8"}`}
+			>
 				<div className="max-w-page mx-auto">
 					<Drawer state={state}>
 						<Button variant="tertiary" size="sm" className="mb-4 flex md:hidden">
-							<LuMenu size={20} />
+							<LuMenu className="size-5" />
 							{menuLabel}
 						</Button>
 						<Drawer.Backdrop variant="blur">
 							<Drawer.Content
 								placement={isRtl ? "right" : "left"}
-								className="w-72 max-w-[80vw]"
+								className="justify-start"
 							>
-								<Drawer.Dialog className="flex flex-col bg-surface p-3 pb-0">
+								<Drawer.Dialog className="flex w-72 max-w-[80vw] flex-col bg-surface p-3 pb-0 text-start">
 									<Drawer.Header className="pb-3">
 										<Drawer.Heading className="flex items-center gap-3 p-3">
 											<Avatar
@@ -51,7 +53,8 @@ const DashboardLayout = () => {
 													user?.avatar_path ||
 													`https://ui-avatars.com/api/?name=${encodeURIComponent(user?.display_name ?? "User")}`
 												}
-												name={user?.display_name}
+												name={user?.id}
+												alt={user?.display_name}
 												size="md"
 												radius="md"
 											/>
@@ -122,11 +125,7 @@ const DashboardLayout = () => {
 											to="/"
 											className="flex items-center justify-start text-secondary w-full gap-2 text-sm py-4 px-2 mb-0.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-(--border-color-primary)"
 										>
-											{isRtl ? (
-												<LuArrowRight size={16} />
-											) : (
-												<LuArrowLeft size={16} />
-											)}
+											<LuArrowLeft className="size-4 rtl:-scale-x-100" />
 											<span>{t("Sidebar.backToEventra")}</span>
 										</Link>
 									</Drawer.Footer>

@@ -1,7 +1,7 @@
 import { useState, type SyntheticEvent } from "react";
-import { FieldError, Form, Label, TextArea, TextField } from "@heroui/react";
+import { Accordion, FieldError, Form, Label, TextArea, TextField } from "@heroui/react";
 import { useTranslation } from "react-i18next";
-import { LuSend } from "react-icons/lu";
+import { LuInfo, LuSend } from "react-icons/lu";
 import { z } from "zod";
 
 import { Alert, Button, ProgressBar } from "@/components/ui";
@@ -27,6 +27,12 @@ export const OrganizerApplicationForm = ({ onSubmitted }: OrganizerApplicationFo
 	const [fieldErrors, setFieldErrors] = useState<FormErrors>({});
 	const { isSubmitting, uploadProgress, submitError, clearSubmitError, submitApplication } =
 		useSubmitOrganizerApplication();
+
+	const pdfChecklist = [
+		t("BecomeOrganizer.pdfGuideItemIdentity"),
+		t("BecomeOrganizer.pdfGuideItemActivity"),
+		t("BecomeOrganizer.pdfGuideItemExperience"),
+	];
 
 	const handleSelectFile = (file: File) => {
 		setPdfFile(file);
@@ -72,9 +78,9 @@ export const OrganizerApplicationForm = ({ onSubmitted }: OrganizerApplicationFo
 		<Form
 			validationBehavior="aria"
 			onSubmit={(event) => void handleSubmit(event)}
-			className="flex flex-col gap-5 rounded-xl border-thin border-default bg-surface-raised p-6 shadow-raised md:p-8"
+			className="flex flex-col gap-4 rounded-lg border-thin border-default bg-surface-raised p-4 shadow-raised sm:gap-6 sm:p-6"
 		>
-			<h2 className="w-full border-b-thin border-secondary pb-5 font-display text-lg font-semibold text-default">
+			<h2 className="w-full border-b-thin border-secondary pb-4 font-display text-xl font-semibold text-default">
 				{t("BecomeOrganizer.formTitle")}
 			</h2>
 
@@ -104,27 +110,53 @@ export const OrganizerApplicationForm = ({ onSubmitted }: OrganizerApplicationFo
 					}}
 					variant="secondary"
 					placeholder={t("BecomeOrganizer.reasonPlaceholder")}
-					className="max-h-40 overflow-y-auto border border-default"
+					className="max-h-40 overflow-y-auto border-thin border-default"
 				/>
 				<FieldError>{fieldErrors.reason}</FieldError>
 			</TextField>
 
-			<PdfUploadField
-				file={pdfFile}
-				error={fieldErrors.document}
-				onSelectFile={handleSelectFile}
-				onRemoveFile={handleRemoveFile}
-				onValidationError={handleValidationError}
-			/>
+			<div className="flex w-full flex-col gap-3">
+				<Accordion className="rounded-xl border border-default bg-surface px-4">
+					<Accordion.Item id="pdf-requirements">
+						<Accordion.Heading>
+							<Accordion.Trigger className="flex w-full items-center justify-between gap-3 py-3 text-start text-sm font-medium text-default transition-colors hover:text-primary focus:outline-none">
+								<span className="flex items-center gap-2">
+									<LuInfo className="size-4 shrink-0 text-primary" />
+									{t("BecomeOrganizer.pdfGuideTitle")}
+								</span>
+								<Accordion.Indicator className="size-4 shrink-0 text-secondary transition-transform duration-200 group-data-expanded:rotate-180" />
+							</Accordion.Trigger>
+						</Accordion.Heading>
+						<Accordion.Panel>
+							<Accordion.Body className="pb-4 text-xs leading-relaxed text-secondary">
+								<p className="mb-2">{t("BecomeOrganizer.pdfGuideIntro")}</p>
+								<ul className="list-disc space-y-1 ps-5">
+									{pdfChecklist.map((item, index) => (
+										<li key={index}>{item}</li>
+									))}
+								</ul>
+							</Accordion.Body>
+						</Accordion.Panel>
+					</Accordion.Item>
+				</Accordion>
+
+				<PdfUploadField
+					file={pdfFile}
+					error={fieldErrors.document}
+					onSelectFile={handleSelectFile}
+					onRemoveFile={handleRemoveFile}
+					onValidationError={handleValidationError}
+				/>
+			</div>
 
 			<ProgressBar value={uploadProgress} label={t("BecomeOrganizer.uploading")} />
 
-			<div className="flex w-full flex-col gap-3 border-t-thin border-secondary pt-5 sm:flex-row sm:items-center sm:justify-between">
+			<div className="flex w-full flex-col gap-3 border-t-thin border-secondary pt-4 sm:flex-row sm:items-center sm:justify-between">
 				<p className="text-xs text-tertiary">{t("BecomeOrganizer.privacyNote")}</p>
 
 				<Button type="submit" isPending={isSubmitting} isDisabled={isSubmitting}>
 					{t("BecomeOrganizer.submit")}
-					<LuSend className="rtl:-scale-x-100" />
+					<LuSend className="size-4 rtl:-scale-x-100" aria-hidden="true" />
 				</Button>
 			</div>
 		</Form>

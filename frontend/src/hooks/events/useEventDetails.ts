@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { isAxiosError } from "axios";
 
 import { useTranslation } from "react-i18next";
 import { fetchEventById } from "@/services/eventService";
@@ -8,7 +9,8 @@ export const useEventDetails = (id: string | undefined) => {
 	const { t } = useTranslation();
 	const {
 		data: event = null,
-		isPending: loading,
+		isPending,
+		isFetching,
 		error,
 		refetch,
 	} = useQuery({
@@ -18,12 +20,24 @@ export const useEventDetails = (id: string | undefined) => {
 	});
 
 	if (!id) {
-		return { event: null, loading: false, error: t("UseEventDetails.missingId"), refetch };
+		return {
+			event: null,
+			loading: false,
+			error: t("UseEventDetails.missingId"),
+			notFound: false,
+			refetch,
+		};
 	}
 
 	const errorMessage = error ? getApiErrorMessage(error, t("UseEventDetails.loadError")) : null;
 
-	return { event, loading, error: errorMessage, refetch };
+	return {
+		event,
+		loading: isPending || (isFetching && !event),
+		error: errorMessage,
+		notFound: isAxiosError(error) && error.response?.status === 404,
+		refetch,
+	};
 };
 
 export default useEventDetails;

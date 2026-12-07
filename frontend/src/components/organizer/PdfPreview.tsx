@@ -35,16 +35,14 @@ export const PdfPreview = ({ file, onChangeFile, onRemoveFile }: PdfPreviewProps
 						type="button"
 						variant="secondary"
 						size="sm"
+						isIconOnly
 						onClick={() => setShowPreview((prev) => !prev)}
 					>
 						{showPreview ? (
-							<LuEyeOff className="size-3.5" />
+							<LuEyeOff className="size-4" />
 						) : (
-							<LuEye className="size-3.5" />
+							<LuEye className="size-4" />
 						)}
-						{showPreview
-							? t("BecomeOrganizer.documentHidePreview")
-							: t("BecomeOrganizer.documentShowPreview")}
 					</Button>
 
 					<Button
@@ -53,14 +51,14 @@ export const PdfPreview = ({ file, onChangeFile, onRemoveFile }: PdfPreviewProps
 						size="sm"
 						isDisabled={!previewUrl}
 						onClick={() =>
-							previewUrl && window.open(previewUrl, "_blank", "noopener,noreferrer")
+							previewUrl && window.open(previewUrl, "_blank", "noreferrer")
 						}
 					>
-						<LuExternalLink className="size-3.5" />
+						<LuExternalLink className="size-4" />
 					</Button>
 
 					<Button type="button" variant="secondary" size="sm" onClick={onChangeFile}>
-						<LuUpload className="size-3.5" />
+						<LuUpload className="size-4" />
 						{t("BecomeOrganizer.documentChange")}
 					</Button>
 
@@ -71,7 +69,7 @@ export const PdfPreview = ({ file, onChangeFile, onRemoveFile }: PdfPreviewProps
 						onClick={onRemoveFile}
 						className="text-xs text-danger hover:bg-danger-soft"
 					>
-						<LuTrash2 className="size-3.5" />
+						<LuTrash2 className="size-4" />
 						{t("BecomeOrganizer.documentRemove")}
 					</Button>
 				</div>

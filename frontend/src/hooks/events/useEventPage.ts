@@ -7,7 +7,7 @@ import { getApiErrorMessage } from "@/utils/apiError";
 
 export const useEventPage = (filters: EventFilters, page: number, limit = 12) => {
 	const { t } = useTranslation();
-	const { data, error, isPending, refetch } = useQuery({
+	const { data, error, isPending, isFetching, refetch } = useQuery({
 		queryKey: ["events", "page", filters, page, limit],
 		queryFn: () => fetchEventPage({ ...filters, page, limit }),
 	});
@@ -22,7 +22,7 @@ export const useEventPage = (filters: EventFilters, page: number, limit = 12) =>
 	return {
 		events: data?.events ?? [],
 		meta,
-		loading: isPending,
+		loading: isPending || (isFetching && !data),
 		error: error ? getApiErrorMessage(error, t("Home.eventsError")) : null,
 		refetch,
 	};

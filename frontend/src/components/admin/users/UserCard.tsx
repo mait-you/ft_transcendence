@@ -39,7 +39,8 @@ export const UserCard = ({
 			<Card.Header className="flex items-start justify-between gap-3 p-0">
 				<div className="flex items-center gap-3 min-w-0">
 					<Avatar
-						name={user.display_name}
+						name={user.id}
+						alt={user.display_name}
 						src={user.avatar_path ?? undefined}
 						size="md"
 					/>

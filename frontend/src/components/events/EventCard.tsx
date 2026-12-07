@@ -3,6 +3,7 @@ import { Card, Separator, Modal } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuArrowRight, LuCalendar, LuClock, LuMapPin } from "react-icons/lu";
 
+import { EventCoverFallback } from "@/components/events/EventCoverFallback";
 import { Button, Chip } from "@/components/ui";
 import { buttonStyles } from "@/components/ui/Button/buttonStyles";
 import { EventDetailsModal } from "@/components/events/EventDetailsModal";
@@ -63,22 +64,25 @@ const EventCardContainer = ({
 
 	const card = (
 		<Card
-			className={`group relative isolate overflow-hidden bg-surface-raised p-4 shadow-raised ${
+			className={`group relative isolate overflow-hidden bg-surface-raised p-4 text-start shadow-raised ${
 				clickable ? "cursor-pointer" : ""
 			} ${className}`}
 		>
-			{cover && cover !== failedImage && (
-				<img
-					src={cover}
-					alt={clickable ? "" : event.title}
-					loading="lazy"
-					decoding="async"
-					onError={() => setFailedImage(cover)}
-					className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover:scale-101"
-				/>
+			{cover && cover !== failedImage ? (
+				<>
+					<img
+						src={cover}
+						alt={clickable ? "" : event.title}
+						loading="lazy"
+						decoding="async"
+						onError={() => setFailedImage(cover)}
+						className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover:scale-101"
+					/>
+					<div className="absolute inset-0 -z-10 bg-linear-to-t from-surface-raised via-surface-raised/92 via-35% to-surface-raised/10 to-50%" />
+				</>
+			) : (
+				<EventCoverFallback category={category} className="absolute inset-0 -z-20" />
 			)}
-
-			<div className="absolute inset-0 -z-10 bg-linear-to-t from-surface-raised via-surface-raised/92 via-35% to-surface-raised/10 to-50%" />
 
 			{children}
 		</Card>
@@ -156,7 +160,7 @@ const EventCardContent = ({ compact = false, className = "", children }: EventCa
 			<Card.Title
 				className={`line-clamp-2 font-display font-semibold ${isLarge ? "text-2xl leading-tight lg:text-3xl" : "text-xl"}`}
 			>
-				{event.title}
+				<bdi>{event.title}</bdi>
 			</Card.Title>
 
 			{children ??
@@ -165,7 +169,9 @@ const EventCardContent = ({ compact = false, className = "", children }: EventCa
 						<Card.Description
 							className={`flex items-center gap-2 text-secondary ${isLarge ? "text-md leading-normal" : "text-sm"}`}
 						>
-							<LuCalendar size={isLarge ? 18 : 16} className="shrink-0" />
+							<LuCalendar
+								className={isLarge ? "size-5 shrink-0" : "size-4 shrink-0"}
+							/>
 							{startDate.day} {startDate.month} | {startDate.time}
 						</Card.Description>
 					)
@@ -189,13 +195,13 @@ const EventCardContent = ({ compact = false, className = "", children }: EventCa
 						<div className="flex min-w-0 flex-col gap-2">
 							{startDate && (
 								<Card.Description className="flex items-center gap-2">
-									<LuClock size={16} />
+									<LuClock className="size-4" />
 									<span>{startDate.time}</span>
 								</Card.Description>
 							)}
 
 							<Card.Description className="flex items-center gap-2">
-								<LuMapPin size={16} />
+								<LuMapPin className="size-4" />
 								<span className="truncate">{location}</span>
 							</Card.Description>
 						</div>
@@ -229,7 +235,7 @@ const EventCardFooter = ({
 			<Card.Footer
 				className={`min-w-0 gap-2 p-0 text-secondary ${isLarge ? "text-md" : "text-sm"} ${className}`}
 			>
-				<LuMapPin size={isLarge ? 18 : 16} className="shrink-0" />
+				<LuMapPin className={isLarge ? "size-5 shrink-0" : "size-4 shrink-0"} />
 				<span className="truncate">{location}</span>
 			</Card.Footer>
 		);
@@ -238,10 +244,7 @@ const EventCardFooter = ({
 	const actionLabel = (
 		<>
 			{t("EventCard.viewEvent")}
-			<LuArrowRight
-				size={20}
-				className="transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
-			/>
+			<LuArrowRight className="size-5 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
 		</>
 	);
 

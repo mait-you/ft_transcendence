@@ -9,7 +9,7 @@ import type { MeUser } from "@/types";
 import { getProfileSchema, type ProfileInput } from "@/validations/userValidation";
 
 const fieldText =
-	"p-2 text-sm font-normal text-secondary bg-transparent rounded-none shadow-none border-b border-primary focus:outline-none focus:ring-0 focus:border-highlight";
+	"p-2 text-sm font-normal text-secondary bg-transparent rounded-none shadow-none border-b-thin border-primary focus:outline-none focus:ring-0 focus:border-highlight";
 
 type AboutField = Extract<ProfileField, "displayName" | "bio" | "location">;
 
@@ -100,8 +100,10 @@ export const ProfileAbout = ({
 	};
 
 	return (
-		<section className="rounded-xl border-thin border-default bg-surface-raised p-4 shadow-raised sm:p-6 lg:flex-4">
-			<h2 className="text-xl font-semibold">{t("ProfileAbout.about")}</h2>
+		<section className="min-w-0 rounded-lg border-thin border-default bg-surface-raised p-4 shadow-raised sm:p-6">
+			<h2 className="font-display text-xl font-semibold text-default">
+				{t("ProfileAbout.about")}
+			</h2>
 
 			<Form
 				className="mt-4 flex flex-col gap-3"
@@ -152,7 +154,7 @@ export const ProfileAbout = ({
 										)}
 									</>
 								) : (
-									<p className="p-2 text-sm font-normal text-secondary bg-transparent border-b border-transparent wrap-anywhere">
+									<p className="p-2 text-sm font-normal text-secondary bg-transparent border-b-thin border-transparent wrap-anywhere">
 										{value || fallback}
 									</p>
 								)}
@@ -168,7 +170,7 @@ export const ProfileAbout = ({
 										isDisabled={isSaving}
 										type="submit"
 									>
-										<LuCheck className="text-icon-success" />
+										<LuCheck className="size-4 text-icon-success" />
 									</Button>
 
 									<Button
@@ -178,7 +180,7 @@ export const ProfileAbout = ({
 										radius="full"
 										onClick={handleCancel}
 									>
-										<LuX className="text-icon-danger" />
+										<LuX className="size-4 text-icon-danger" />
 									</Button>
 								</div>
 							) : (
@@ -189,7 +191,7 @@ export const ProfileAbout = ({
 									radius="full"
 									onClick={() => handleEdit(field, value)}
 								>
-									<LuPencil />
+									<LuPencil className="size-4" />
 								</Button>
 							)}
 						</div>

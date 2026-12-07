@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
+import { Spinner } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useSearchParams } from "react-router-dom";
 
 import { EventDetailsModal } from "@/components/events/EventDetailsModal";
 import { EventModalMessage } from "@/components/events/EventModalMessage";
-import { Alert } from "@/components/ui";
+import { ResultsState } from "@/components/ui";
 import { HomeAbout } from "@/components/home/HomeAbout";
 import { HomeBenefits } from "@/components/home/HomeBenefits";
 import { HomeCategories } from "@/components/home/HomeCategories";
@@ -20,7 +21,7 @@ const UPCOMING_EVENTS_FILTERS: EventFilters = { upcoming: true };
 
 export const Home = () => {
 	const { t } = useTranslation();
-	const { events, loading, error } = useEventPage(UPCOMING_EVENTS_FILTERS, 1, 10);
+	const { events, loading, error, refetch } = useEventPage(UPCOMING_EVENTS_FILTERS, 1, 10);
 	const [randomValue] = useState(() => Math.random());
 	const [categoryId, setCategoryId] = useState<string>();
 	const { hash } = useLocation();
@@ -36,7 +37,13 @@ export const Home = () => {
 	const eventId = searchParams.get("event") ?? undefined;
 	const checkout = searchParams.get("checkout");
 	const checkoutSessionId = searchParams.get("session_id") ?? undefined;
-	const { event, loading: eventLoading, error: eventError } = useEventDetails(eventId);
+	const {
+		event,
+		loading: eventLoading,
+		error: eventError,
+		notFound: eventNotFound,
+		refetch: refetchEvent,
+	} = useEventDetails(eventId);
 	const filters = useEventFilters();
 
 	const clearEventParams = useCallback(() => {
@@ -47,15 +54,17 @@ export const Home = () => {
 		setSearchParams(nextParams, { replace: true });
 	}, [searchParams, setSearchParams]);
 
-	const RandomEvent =
+	const featuredEvent =
 		!error && events.length > 0 ? events[Math.floor(randomValue * events.length)] : null;
 
 	return (
 		<>
 			<div className="max-w-page mx-auto flex w-full flex-col gap-16 px-4 py-12 md:gap-20 md:py-16">
 				<HomeHero
-					event={RandomEvent}
+					event={featuredEvent}
 					loading={loading}
+					error={error}
+					onRetry={refetch}
 					search={
 						<HomeSearch
 							state={filters.state}
@@ -78,23 +87,28 @@ export const Home = () => {
 				<HomeOrganizerBanner />
 			</div>
 			{eventId &&
-				(eventLoading ? (
+				(eventLoading || eventError || !event ? (
 					<EventModalMessage
 						isOpen
 						onOpenChange={(isOpen) => !isOpen && clearEventParams()}
-						label={eventError ?? t("Home.loadingEvent")}
+						label={eventLoading ? t("Home.loadingEvent") : t("Home.eventUnavailable")}
 					>
-						<p className="text-secondary">{t("Home.loadingEvent")}</p>
+						<ResultsState
+							loading={eventLoading}
+							loadingFallback={
+								<div className="flex min-h-24 items-center justify-center">
+									<Spinner size="lg" aria-label={t("Home.loadingEvent")} />
+								</div>
+							}
+							error={eventError && !eventNotFound ? { message: eventError } : null}
+							isEmpty={!event}
+							emptyMessage={t("Home.eventUnavailable")}
+							onRetry={refetchEvent}
+						>
+							{null}
+						</ResultsState>
 					</EventModalMessage>
-				) : eventError ? (
-					<EventModalMessage
-						isOpen
-						onOpenChange={(isOpen) => !isOpen && clearEventParams()}
-						label={eventError ?? t("Home.loadingEvent")}
-					>
-						<Alert variant="danger">{eventError}</Alert>
-					</EventModalMessage>
-				) : event ? (
+				) : (
 					<EventDetailsModal
 						isOpen
 						onOpenChange={(isOpen) => !isOpen && clearEventParams()}
@@ -102,7 +116,7 @@ export const Home = () => {
 						cancelledCheckout={checkout === "cancelled"}
 						checkoutSessionId={checkout === "success" ? checkoutSessionId : undefined}
 					/>
-				) : null)}
+				))}
 		</>
 	);
 };

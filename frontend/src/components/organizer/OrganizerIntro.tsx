@@ -19,18 +19,18 @@ export const OrganizerIntro = () => {
 	];
 
 	return (
-		<div className="flex flex-col gap-8 lg:col-span-2 lg:pt-4">
+		<div className="flex flex-col gap-6 lg:col-span-2">
 			<div className="flex flex-col gap-3">
 				<h1 className="font-display text-3xl font-bold tracking-tight text-default md:text-4xl">
 					{t("BecomeOrganizer.title")}
 				</h1>
 
-				<p className="max-w-sm text-sm text-secondary md:text-md">
+				<p className="max-w-compact text-md text-secondary">
 					{t("BecomeOrganizer.description")}
 				</p>
 			</div>
 
-			<ul className="flex flex-col gap-5">
+			<ul className="flex flex-col gap-4">
 				{benefits.map((benefit, index) => (
 					<li
 						key={index}

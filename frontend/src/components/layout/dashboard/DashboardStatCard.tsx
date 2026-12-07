@@ -25,7 +25,7 @@ export const DashboardStatCard = ({
 }: DashboardStatCardProps) => {
 	const card = (
 		<Card
-			className={`h-full min-w-0 rounded-xl border-thin border-default bg-surface-raised p-5 text-start shadow-raised ${to ? "transition-colors hover:bg-surface-raised-hovered" : ""}`}
+			className={`h-full min-w-0 rounded-lg border-thin border-solid border-default bg-surface-raised p-4 text-start shadow-raised sm:p-6 ${to ? "transition-colors hover:bg-surface-raised-hovered" : ""}`}
 		>
 			<Card.Header className="flex-row items-center justify-between gap-3 p-0">
 				<Card.Title className="min-w-0 wrap-break-word text-sm font-medium text-secondary">
@@ -55,7 +55,7 @@ export const DashboardStatCard = ({
 	);
 
 	return to ? (
-		<Link to={to} className="block h-full min-w-0 rounded-xl">
+		<Link to={to} className="block h-full min-w-0 rounded-lg">
 			{card}
 		</Link>
 	) : (

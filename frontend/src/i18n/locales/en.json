@@ -95,7 +95,8 @@
 		"confirmReject": "Reject Event",
 		"suspendModalTitle": "Suspend Event",
 		"suspendModalMessage": "Are you sure you want to suspend \"{{title}}\"? Ticket sales will stop immediately and if restored later, it will return to Approved status so the organizer must republish it.",
-		"confirmSuspend": "Suspend Event"
+		"confirmSuspend": "Suspend Event",
+		"statusFilter": "Filter events by status"
 	},
 	"AdminUsers": {
 		"headerBadge": "Platform management",
@@ -273,14 +274,12 @@
 		"documentChange": "Change PDF",
 		"documentChoose": "Click to choose a PDF file",
 		"documentEmpty": "The selected PDF file is empty.",
-		"documentHidePreview": "Hide preview",
 		"documentHint": "PDF only (max {{maxSize}} MB)",
 		"documentInvalidType": "Only PDF files are allowed.",
 		"documentLabel": "Supporting document (PDF)",
 		"documentPreviewTitle": "Selected PDF preview",
 		"documentRemove": "Remove",
 		"documentRequired": "Please attach a PDF document.",
-		"documentShowPreview": "Preview",
 		"documentTooLarge": "PDF must be {{maxSize}} MB or smaller.",
 		"formTitle": "Your application",
 		"listHallsDescription": "Add your venues, photos and prices in one place.",
@@ -317,7 +316,10 @@
 		"uploading": "Uploading PDF...",
 		"withdraw": "Withdraw application",
 		"withdrawError": "Failed to withdraw your application.",
-		"withdrawSuccess": "Application withdrawn."
+		"withdrawSuccess": "Application withdrawn.",
+		"withdrawCancel": "Cancel",
+		"withdrawConfirmDescription": "Your application will be removed from review. You can submit a new application later.",
+		"withdrawConfirmTitle": "Withdraw your application?"
 	},
 	"Categories": {
 		"artCulture": {
@@ -478,6 +480,7 @@
 		"locationNotProvided": "Location not provided",
 		"noDescription": "No description provided.",
 		"organizer": "Organizer",
+		"organizerEmail": "Organizer email",
 		"remainingTickets": "Remaining tickets",
 		"soldOut": "Sold out",
 		"starts": "Starts",
@@ -519,7 +522,9 @@
 			"nameMax": "Must be {{max}} characters or fewer.",
 			"emailMax": "Email must be {{max}} characters or fewer.",
 			"invalidEmail": "Enter a valid email address.",
-			"invalidPhone": "Enter a Moroccan mobile number, for example 0612345678."
+			"invalidPhone": "Enter a Moroccan mobile number, for example 0612345678.",
+			"checkingTicket": "Checking your ticket…",
+			"checkAgain": "Check again"
 		}
 	},
 	"EventFilters": {
@@ -674,7 +679,8 @@
 		"searchPlaceholder": "Search events...",
 		"showingEvents_one": "Showing {{count}} event",
 		"showingEvents_other": "Showing {{count}} events",
-		"welcomeBack": "Welcome back"
+		"welcomeBack": "Welcome back",
+		"eventUnavailable": "This event is unavailable."
 	},
 	"HomeAbout": {
 		"label": "About Eventra",
@@ -704,15 +710,12 @@
 		"title": "Categories"
 	},
 	"HomeEventTabs": {
-		"allUpcoming": "All",
 		"label": "Filter events by date",
 		"thisMonth": "This Month",
 		"thisWeek": "This Week",
 		"thisWeekend": "This Weekend",
-		"today": "Today"
-	},
-	"HomeHero": {
-		"title": "Find your next unforgettable experience."
+		"today": "Today",
+		"all": "All"
 	},
 	"HomeHowItWorks": {
 		"label": "How It Works",
@@ -781,7 +784,8 @@
 		"tabPending": "Pending",
 		"tabPublished": "Published",
 		"tabRejected": "Rejected",
-		"tabSuspended": "Suspended"
+		"tabSuspended": "Suspended",
+		"statusFilter": "Filter events by status"
 	},
 	"MyTickets": {
 		"loadingEvent": "Loading event...",
@@ -820,7 +824,9 @@
 		"howItWorks": "How It Works",
 		"login": "Log in",
 		"myTickets": "Event Tickets",
-		"signup": "Sign up"
+		"signup": "Sign up",
+		"primaryNavigation": "Primary navigation",
+		"mobileNavigation": "Mobile navigation"
 	},
 	"NeedsAttentionSection": {
 		"actionEdit": "Edit",
@@ -831,7 +837,6 @@
 		"coverAlt": "Cover image",
 		"emptyDescription": "You have no draft, approved, or rejected events waiting for your action.",
 		"emptyTitle": "All caught up!",
-		"errorLoadFailed": "Failed to load events list.",
 		"reason": "Reason:",
 		"statusApproved": "Approved",
 		"statusDraft": "Draft",
@@ -912,7 +917,8 @@
 		"emptyUnreadFiltered": "No unread notifications on this page",
 		"loadMore": "Load more",
 		"errorLoad": "Failed to load notifications",
-		"actionFailed": "Could not update notifications"
+		"actionFailed": "Could not update notifications",
+		"filter": "Filter notifications"
 	},
 	"OAuthCallback": {
 		"completingGoogle": "Completing Google login..."
@@ -976,10 +982,7 @@
 		"displayNameRequired": "Display name cannot be empty",
 		"errorMessage": "We couldn't save your changes. Please try again.",
 		"errorTitle": "Profile not updated",
-		"loadError": "Failed to load profile.",
-		"loadErrorTitle": "Unable to display profile",
-		"locationMax": "Location must be less than {{max}} characters",
-		"notFound": "User not found."
+		"locationMax": "Location must be less than {{max}} characters"
 	},
 	"ProfileAbout": {
 		"about": "About",
@@ -990,24 +993,21 @@
 		"noDisplayName": "No display name set.",
 		"noLocation": "No location added."
 	},
-	"ProfileCommunity": {
-		"accountInfo": "Account information",
-		"community": "Community",
-		"email": "Email",
-		"events": "Events",
-		"memberSince": "Member since",
-		"tickets": "Tickets"
-	},
 	"ProfileHeader": {
 		"imageEmpty": "The selected image file is empty.",
 		"imageInvalidType": "Only JPEG, PNG, and WebP images are allowed.",
 		"imageRemoveSuccess": "Image removed.",
 		"imageTooLarge": "Image must be {{maxSize}} MB or smaller.",
 		"imageUploadSuccess": "Image saved.",
-		"uploading": "Uploading image..."
+		"uploading": "Uploading image...",
+		"cancelRemoval": "Cancel",
+		"confirmRemoval": "Remove",
+		"removeAvatarDescription": "Your profile will show the default avatar.",
+		"removeAvatarTitle": "Remove your profile photo?",
+		"removeBannerDescription": "Your profile will show the default banner.",
+		"removeBannerTitle": "Remove your banner image?"
 	},
 	"ProfileMenu": {
-		"createEvent": "Create event",
 		"logout": "Log out"
 	},
 	"ProtectedRoute": {
@@ -1017,7 +1017,6 @@
 		"actionView": "View",
 		"coverAlt": "Cover image",
 		"emptyDescription": "No published events yet.",
-		"errorLoadFailed": "Failed to load published events.",
 		"subtitle": "Your live events and remaining ticket availability.",
 		"title": "Published Events",
 		"unlimited": "Unlimited",
@@ -1051,7 +1050,8 @@
 	},
 	"ResultsState": {
 		"noResults": "No results found.",
-		"tryAgain": "Please try again"
+		"tryAgain": "Please try again",
+		"loading": "Loading…"
 	},
 	"Sidebar": {
 		"adminMenu": "Admin menu",
@@ -1155,5 +1155,15 @@
 	},
 	"UseEvents": {
 		"error": "Failed to load events."
+	},
+	"HomeHero": {
+		"titleStart": "Find your next",
+		"titleEmphasis": "unforgettable",
+		"titleEnd": "experience."
+	},
+	"ProfileAccountInfo": {
+		"accountInfo": "Account information",
+		"email": "Email",
+		"memberSince": "Member since"
 	}
 }

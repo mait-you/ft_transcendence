@@ -86,7 +86,8 @@ export const UsersTable = ({
 											<Table.Cell className="font-medium">
 												<div className="flex items-center gap-3">
 													<Avatar
-														name={user.display_name}
+														name={user.id}
+														alt={user.display_name}
 														src={user.avatar_path ?? undefined}
 														size="md"
 													/>

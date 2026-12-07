@@ -14,9 +14,9 @@ export const NotificationBell = () => {
 	return (
 		<Popover isOpen={isOpen} onOpenChange={setIsOpen}>
 			<Button variant="ghost-soft" isIconOnly className="relative">
-				<LuBell size={18} />
+				<LuBell className="size-5" />
 				{unreadCount > 0 && (
-					<span className="absolute -right-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] leading-4 text-on-bold rtl:-left-1 rtl:right-auto">
+					<span className="absolute -end-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] leading-4 text-on-bold">
 						{unreadCount > 99 ? "99+" : unreadCount}
 					</span>
 				)}

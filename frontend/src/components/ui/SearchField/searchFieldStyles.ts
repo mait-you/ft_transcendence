@@ -22,7 +22,7 @@ export const searchFieldStyles = tv({
 			sm: {
 				group: "h-8",
 				input: "px-2.5 py-1 text-xs",
-				searchIcon: "size-3.5 ms-2.5",
+				searchIcon: "size-4 ms-2.5",
 				clearButton: "size-6",
 			},
 			md: {

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Popover, Separator } from "@heroui/react";
 import { useTranslation } from "react-i18next";
-import { LuLogOut, LuPlus } from "react-icons/lu";
+import { LuLogOut } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
 
 import { PreferenceControls } from "@/components/settings";
@@ -20,17 +20,16 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 	const navigate = useNavigate();
 	const { logout } = useAuth();
 
-	const canCreateEvent = user.user_role === "ADMIN" || user.user_role === "ORGANIZER";
-
 	const avatar = (
 		<Avatar
 			animate="always"
 			followCursor
 			variant="tertiary"
 			size="sm"
-			name={user.display_name || user.id}
+			name={user.id}
 			alt={user.display_name}
 			src={user.avatar_path ?? undefined}
+			className="shrink-0"
 		/>
 	);
 
@@ -51,24 +50,28 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 				{avatar}
 			</Button>
 
-			<Popover.Content placement="bottom end" className="rounded-lg bg-surface-sunken">
-				<Popover.Dialog className="grid gap-3 p-3">
-					<Button variant="ghost-soft" onClick={handleProfileClick} className="py-7">
+			<Popover.Content
+				placement="bottom end"
+				className="w-72 max-w-dvw rounded-lg bg-surface-sunken"
+			>
+				<Popover.Dialog className="grid grid-cols-1 gap-3 p-3">
+					<Button
+						variant="ghost-soft"
+						onClick={handleProfileClick}
+						className="h-auto min-h-11 min-w-0 w-full justify-start gap-3 py-2 text-start whitespace-normal"
+					>
 						{avatar}
-						<span className="flex flex-col text-start p-2 max-w-3xs">
-							<span className="truncate">{user.display_name}</span>
-							<span className="text-sm text-secondary">{user.email}</span>
+						<span className="flex min-w-0 flex-1 flex-col gap-1 wrap-anywhere">
+							<span className="truncate">
+								<bdi>{user.display_name}</bdi>
+							</span>
+							<span className="text-sm text-secondary truncate">
+								<bdi dir="ltr">{user.email}</bdi>
+							</span>
 						</span>
 					</Button>
 
 					<Separator variant="secondary" />
-
-					{canCreateEvent && (
-						<Button variant="ghost-soft" className="w-full justify-between" isDisabled>
-							{t("ProfileMenu.createEvent")}
-							<LuPlus className="size-3.5" />
-						</Button>
-					)}
 
 					<PreferenceControls />
 
@@ -78,7 +81,7 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 						onClick={() => void handleLogout()}
 					>
 						{t("ProfileMenu.logout")}
-						<LuLogOut className="size-3.5 rtl:-scale-x-100" />
+						<LuLogOut className="size-4 rtl:-scale-x-100" />
 					</Button>
 				</Popover.Dialog>
 			</Popover.Content>

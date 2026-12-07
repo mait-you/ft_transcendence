@@ -1,7 +1,7 @@
-import { Input, TextField } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 
 import { EventFilterBar } from "@/components/events/EventFilterBar";
+import { SearchField } from "@/components/ui";
 import type { EventFilterState } from "@/hooks";
 
 export interface HomeSearchProps {
@@ -15,16 +15,14 @@ export const HomeSearch = ({ state, onChange, onClear }: HomeSearchProps) => {
 
 	return (
 		<div className="flex w-full flex-col gap-3">
-			<TextField aria-label={t("Home.searchPlaceholder")}>
-				<Input
-					type="search"
-					maxLength={255}
-					value={state.q}
-					onChange={(event) => onChange("q", event.target.value)}
-					placeholder={t("Home.searchPlaceholder")}
-					className="h-11 border border-secondary bg-surface-raised"
-				/>
-			</TextField>
+			<SearchField
+				variant="secondary"
+				size="lg"
+				maxLength={255}
+				value={state.q}
+				onChange={(query) => onChange("q", query)}
+				placeholder={t("Home.searchPlaceholder")}
+			/>
 			<EventFilterBar state={state} onChange={onChange} onClear={onClear} />
 		</div>
 	);

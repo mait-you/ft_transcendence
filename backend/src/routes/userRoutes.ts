@@ -1,7 +1,6 @@
 import express from "express";
 import {
 	getUsers,
-	getUser,
 	getMe,
 	putMe,
 	putPreferences,
@@ -29,6 +28,5 @@ router.put("/preferences", authenticateUser, putPreferences);
 router.get("/organizer-applications/me", authenticateUser, getMyApplication);
 router.post("/organizer-applications", authenticateUser, uploadPdf, postApplication);
 router.delete("/organizer-applications/:id", authenticateUser, deleteApplication);
-router.get("/:id", getUser);
 
 export default router;

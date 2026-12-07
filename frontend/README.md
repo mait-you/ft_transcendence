@@ -91,11 +91,7 @@ docker compose exec frontend npm run lint
 
 The frontend uses shared UI components with light and dark themes.
 
-**Components:** Alert, Avatar, Breadcrumbs, Button, Chip, Link, Pagination, ResultsState, SearchField, Tabs.
-
-Preview components at:
-
-`http://localhost:5173/design-system`
+**Components:** Alert, Avatar, Breadcrumbs, Button, Chip, Link, Pagination, ResultsState, SearchField.
 
 For more details, see [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md).
 

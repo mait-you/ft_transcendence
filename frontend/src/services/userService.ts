@@ -35,11 +35,6 @@ export const fetchUsers = async (query: UsersQuery = {}): Promise<UsersResponse>
 	};
 };
 
-export const fetchUserById = async (id: string): Promise<PublicUser> => {
-	const response = await api.get<ApiSuccessResponse<PublicUser>>(`/api/users/${id}`);
-	return response.data.data;
-};
-
 export const fetchMyProfile = async (): Promise<MeUser> => {
 	const response = await api.get<ApiSuccessResponse<MeUser>>("/api/users/me");
 	return response.data.data;

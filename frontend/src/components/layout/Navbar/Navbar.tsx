@@ -1,4 +1,4 @@
-import { Modal, Popover } from "@heroui/react";
+import { Modal, Popover, Tabs } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuSlidersHorizontal, LuLogIn, LuSearch, LuUserPlus } from "react-icons/lu";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -7,12 +7,25 @@ import logo from "@/assets/logo.svg";
 import { EventSearchModal } from "@/components/events/EventSearchModal";
 import { NotificationBell } from "@/components/notifications";
 import { PreferenceControls } from "@/components/settings";
-import { Button, Tabs } from "@/components/ui";
+import { Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useAuth } from "@/hooks";
 
-import { mobileNavigationLinks, navigationLinks } from "./navbarConfig";
+import { mobileNavigationLinks, navigationLinks, type NavLink } from "./navbarConfig";
 import { ProfileMenu } from "./ProfileMenu";
+
+const renderTabs = (items: NavLink[]) =>
+	items.map(({ id, label, ariaLabel }) => (
+		<Tabs.Tab
+			key={id}
+			id={id}
+			aria-label={ariaLabel}
+			className="min-w-max px-3 whitespace-nowrap md:w-auto"
+		>
+			{label}
+			<Tabs.Indicator />
+		</Tabs.Tab>
+	));
 
 const Navbar = () => {
 	const { user, isLoading } = useAuth();
@@ -58,18 +71,26 @@ const Navbar = () => {
 					</Button>
 
 					<Tabs
-						fitContent
-						items={links}
-						variant="default"
+						variant="secondary"
 						selectedKey={selectedKey}
 						onSelectionChange={(key) => handleNavigation(String(key))}
 						className="hidden md:flex"
-					/>
+					>
+						<Tabs.ListContainer className="w-fit">
+							<Tabs.List aria-label={t("Navbar.primaryNavigation")}>
+								{renderTabs(links)}
+							</Tabs.List>
+						</Tabs.ListContainer>
+					</Tabs>
 
 					<div className="inline-flex items-center gap-2">
 						<Modal>
-							<Button variant="ghost-soft" isIconOnly>
-								<LuSearch size={18} />
+							<Button
+								variant="ghost-soft"
+								isIconOnly
+								className="hidden sm:inline-flex"
+							>
+								<LuSearch className="size-5" />
 							</Button>
 
 							<EventSearchModal />
@@ -80,7 +101,7 @@ const Navbar = () => {
 								<>
 									<Popover>
 										<Button variant="ghost-soft" isIconOnly>
-											<LuSlidersHorizontal size={18} />
+											<LuSlidersHorizontal className="size-5" />
 										</Button>
 
 										<Popover.Content
@@ -98,8 +119,10 @@ const Navbar = () => {
 										size="sm"
 										onClick={() => navigate(ROUTES.LOGIN)}
 									>
-										<LuLogIn size={16} className="rtl:-scale-x-100" />
-										{t("Navbar.login")}
+										<LuLogIn className="size-4 rtl:-scale-x-100" />
+										<span className="hidden md:inline">
+											{t("Navbar.login")}
+										</span>
 									</Button>
 
 									<Button
@@ -107,8 +130,10 @@ const Navbar = () => {
 										size="sm"
 										onClick={() => navigate(ROUTES.SIGNUP)}
 									>
-										<LuUserPlus size={16} />
-										{t("Navbar.signup")}
+										<LuUserPlus className="size-4" />
+										<span className="hidden md:inline">
+											{t("Navbar.signup")}
+										</span>
 									</Button>
 								</>
 							)
@@ -122,12 +147,16 @@ const Navbar = () => {
 			</nav>
 			<nav className="fixed inset-x-0 bottom-0 z-sticky flex h-14 items-center px-2 md:hidden">
 				<Tabs
-					items={mobileLinks}
-					variant="secondary"
 					selectedKey={location.pathname}
 					onSelectionChange={(key) => handleNavigation(String(key))}
 					className="w-full"
-				/>
+				>
+					<Tabs.ListContainer>
+						<Tabs.List aria-label={t("Navbar.mobileNavigation")}>
+							{renderTabs(mobileLinks)}
+						</Tabs.List>
+					</Tabs.ListContainer>
+				</Tabs>
 			</nav>
 		</>
 	);

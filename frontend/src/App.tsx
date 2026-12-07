@@ -13,7 +13,6 @@ import { CreateEvent } from "./pages/organizer/CreateEvent";
 
 const Home = lazy(() => import("@/pages/Home"));
 const Profile = lazy(() => import("@/pages/user/Profile"));
-const PublicProfile = lazy(() => import("@/pages/user/PublicProfile"));
 const MyTickets = lazy(() => import("@/pages/user/MyTickets"));
 const Notifications = lazy(() => import("@/pages/notifications/NotificationsPage"));
 const BecomeOrganizer = lazy(() => import("@/pages/user/BecomeOrganizer"));
@@ -23,7 +22,6 @@ const Users = lazy(() => import("@/pages/admin/Users"));
 const AdminEvents = lazy(() => import("@/pages/admin/Events"));
 const AdminOrganizerApplications = lazy(() => import("@/pages/admin/OrganizerApplications"));
 const SystemStatus = lazy(() => import("@/pages/admin/SystemStatus"));
-const DesignSystemPreview = lazy(() => import("@/pages/internal-tools/DesignSystemPreview"));
 const Login = lazy(() => import("@/pages/auth/Login"));
 const Register = lazy(() => import("@/pages/auth/Register"));
 const OAuthCallback = lazy(() => import("@/pages/auth/OAuthCallback"));
@@ -72,7 +70,6 @@ const App = () => {
 								</ProtectedRoute>
 							}
 						/>
-						<Route path={ROUTES.PUBLIC_PROFILE} element={<PublicProfile />} />
 						<Route
 							path={ROUTES.MY_TICKETS}
 							element={
@@ -126,7 +123,6 @@ const App = () => {
 							/>
 							<Route path={ROUTES.SYSTEM_STATUS} element={<SystemStatus />} />
 						</Route>
-						<Route path={ROUTES.DESIGN_SYSTEM} element={<DesignSystemPreview />} />
 						<Route path={ROUTES.EVENT_DETAILS} element={<EventRedirect />} />
 						<Route
 							path={ROUTES.LOGIN}

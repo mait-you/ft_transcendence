@@ -16,7 +16,6 @@ import { getCategoryName } from "@/utils/categoryText";
 export interface NeedsAttentionSectionProps {
 	events: OrganizerEvent[];
 	resultsStatus: ResultTypes;
-	errorMessage: string | null;
 	loadingId: string | null;
 	onSubmit: (eventId: string) => void;
 	onPublish: (eventId: string) => void;
@@ -25,7 +24,6 @@ export interface NeedsAttentionSectionProps {
 export const NeedsAttentionSection = ({
 	events,
 	resultsStatus,
-	errorMessage,
 	loadingId,
 	onSubmit,
 	onPublish,
@@ -51,7 +49,6 @@ export const NeedsAttentionSection = ({
 			viewAllLabel={t("NeedsAttentionSection.viewAll")}
 			onViewAll={() => navigate(ROUTES.DASHBOARD_MY_EVENTS)}
 			resultsStatus={resultsStatus}
-			errorMessage={errorMessage ?? t("NeedsAttentionSection.errorLoadFailed")}
 			isEmpty={actionableEvents.length === 0}
 			emptyMessage={t("NeedsAttentionSection.emptyDescription")}
 		>
@@ -101,7 +98,7 @@ export const NeedsAttentionSection = ({
 											</span>
 										)}
 										<span className="inline-flex items-center gap-1.5">
-											<LuCalendar className="size-3.5 text-tertiary" />
+											<LuCalendar className="size-4 text-tertiary" />
 											<span>
 												{startDate.day} {startDate.month} {startDate.year} —{" "}
 												{endDate.day} {endDate.month} {endDate.year}

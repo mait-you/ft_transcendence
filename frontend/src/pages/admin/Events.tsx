@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Table } from "@heroui/react";
+import { Table, Tabs } from "@heroui/react";
 import { EventCoverImage } from "@/components/events/EventCoverImage";
-import { Avatar, Chip, Alert, Button, Pagination, ResultsState, Tabs } from "@/components/ui";
+import { Avatar, Chip, Alert, Button, Pagination, ResultsState } from "@/components/ui";
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { statusMap } from "@/components/layout/dashboard/constants";
 import { formatDate } from "@/utils/formatDate";
@@ -169,15 +169,25 @@ export const Events = () => {
 			)}
 
 			<Tabs
-				items={statusTabs}
 				selectedKey={activeTab}
 				onSelectionChange={(key) => {
 					setActiveTab(String(key));
 					setCurrentPage(1);
 				}}
-				variant="default"
-				className="mb-8 md:max-w-160"
-			/>
+				variant="secondary"
+				className="mb-8 min-w-0 max-w-full md:max-w-160"
+			>
+				<Tabs.ListContainer>
+					<Tabs.List aria-label={t("AdminEvents.statusFilter")}>
+						{statusTabs.map(({ id, label }) => (
+							<Tabs.Tab key={id} id={id} className="min-w-max whitespace-nowrap">
+								{label}
+								<Tabs.Indicator />
+							</Tabs.Tab>
+						))}
+					</Tabs.List>
+				</Tabs.ListContainer>
+			</Tabs>
 
 			<ResultsState
 				loading={resultsStatus === "loading"}
@@ -255,7 +265,8 @@ export const Events = () => {
 												<Table.Cell>
 													<div className="flex items-center gap-2">
 														<Avatar
-															name={event.users.display_name}
+															name={event.users.id}
+															alt={event.users.display_name}
 															src={
 																event.users.avatar_path ?? undefined
 															}

@@ -1,44 +1,29 @@
 import { useState } from "react";
-import { Badge, Description, Form, Input, toast } from "@heroui/react";
+import { AlertDialog, Description, Form, Input, toast } from "@heroui/react";
 import { useObjectUrl } from "@reactuses/core";
 import { useTranslation } from "react-i18next";
 import { LuImageUp, LuCheck, LuSquarePen, LuTrash2, LuX } from "react-icons/lu";
 
 import { Avatar, Button, Chip, ProgressBar } from "@/components/ui";
-import { useLanguage } from "@/hooks";
 import type { ProfileField } from "@/pages/user/Profile";
-import type { MeUser, PublicUser } from "@/types";
+import type { MeUser } from "@/types";
 import { MAX_IMAGE_SIZE_MB, validateImageFile } from "@/validations/fileValidation";
 
 type ImageField = Extract<ProfileField, "avatar" | "banner">;
 
-type ProfileHeaderProps =
-	| {
-			user: MeUser;
-			editingField: ProfileField | null;
-			setEditingField: (field: ProfileField | null) => void;
-			isSaving: boolean;
-			uploadProgress: number | null;
-			setError: (message: string | null) => void;
-			clearError: () => void;
-			saveAvatar: (file: File) => Promise<boolean>;
-			removeAvatar: () => Promise<boolean>;
-			saveBanner: (file: File) => Promise<boolean>;
-			removeBanner: () => Promise<boolean>;
-	  }
-	| {
-			user: PublicUser;
-			editingField?: undefined;
-			setEditingField?: undefined;
-			isSaving?: undefined;
-			uploadProgress?: undefined;
-			setError?: undefined;
-			clearError?: undefined;
-			saveAvatar?: undefined;
-			removeAvatar?: undefined;
-			saveBanner?: undefined;
-			removeBanner?: undefined;
-	  };
+interface ProfileHeaderProps {
+	user: MeUser;
+	editingField: ProfileField | null;
+	setEditingField: (field: ProfileField | null) => void;
+	isSaving: boolean;
+	uploadProgress: number | null;
+	setError: (message: string | null) => void;
+	clearError: () => void;
+	saveAvatar: (file: File) => Promise<boolean>;
+	removeAvatar: () => Promise<boolean>;
+	saveBanner: (file: File) => Promise<boolean>;
+	removeBanner: () => Promise<boolean>;
+}
 
 export const ProfileHeader = ({
 	user,
@@ -54,11 +39,10 @@ export const ProfileHeader = ({
 	removeBanner,
 }: ProfileHeaderProps) => {
 	const { t, i18n } = useTranslation();
-	const { language } = useLanguage();
+	const [imageToRemove, setImageToRemove] = useState<ImageField | null>(null);
 	const [selectedImage, setSelectedImage] = useState<{ field: ImageField; file: File } | null>(
 		null,
 	);
-	const isEditable = Boolean(setEditingField);
 
 	const activeImage =
 		selectedImage && selectedImage.field === editingField ? selectedImage : null;
@@ -74,9 +58,6 @@ export const ProfileHeader = ({
 		activeImage?.field === "banner" ? (previewUrl ?? user.banner_path) : user.banner_path;
 
 	const handleEdit = (field: ImageField) => {
-		if (!clearError || !setEditingField) {
-			return;
-		}
 		clearError();
 		setSelectedImage(null);
 		setEditingField(field);
@@ -106,7 +87,7 @@ export const ProfileHeader = ({
 	};
 
 	const handleSelect = (field: ImageField, file: File | undefined) => {
-		if (!file || !setError || !clearError || !setEditingField) {
+		if (!file) {
 			return;
 		}
 
@@ -126,9 +107,6 @@ export const ProfileHeader = ({
 	};
 
 	const handleCancel = () => {
-		if (!clearError || !setEditingField) {
-			return;
-		}
 		if (selectedImage) {
 			const input = document.getElementById(`${selectedImage.field}-file`);
 			if (input instanceof HTMLInputElement) {
@@ -142,25 +120,18 @@ export const ProfileHeader = ({
 	};
 
 	const handleSave = async () => {
-		if (
-			!selectedImage ||
-			selectedImage.field !== editingField ||
-			isSaving ||
-			!setError ||
-			!saveAvatar ||
-			!saveBanner
-		) {
+		if (!activeImage || isSaving) {
 			return;
 		}
 
-		const validationMessage = getImageValidationMessage(selectedImage.file);
+		const validationMessage = getImageValidationMessage(activeImage.file);
 		if (validationMessage) {
 			setError(validationMessage);
 			return;
 		}
 
-		const save = selectedImage.field === "avatar" ? saveAvatar : saveBanner;
-		const saved = await save(selectedImage.file);
+		const save = activeImage.field === "avatar" ? saveAvatar : saveBanner;
+		const saved = await save(activeImage.file);
 
 		if (saved) {
 			toast.success(i18n.t("ProfileHeader.imageUploadSuccess"));
@@ -168,11 +139,13 @@ export const ProfileHeader = ({
 		}
 	};
 
-	const handleRemove = async (remove: (() => Promise<boolean>) | undefined) => {
-		if (!remove || !setEditingField) {
+	const handleRemove = async () => {
+		const remove = imageToRemove === "avatar" ? removeAvatar : removeBanner;
+		if (!imageToRemove || isSaving) {
 			return;
 		}
 		const removed = await remove();
+		setImageToRemove(null);
 		if (removed) {
 			toast.success(i18n.t("ProfileHeader.imageRemoveSuccess"));
 			setEditingField(null);
@@ -180,12 +153,8 @@ export const ProfileHeader = ({
 	};
 
 	const editButtons = (field: ImageField) => {
-		if (!isEditable) {
-			return null;
-		}
 		const isAvatar = field === "avatar";
 		const savedUrl = isAvatar ? user.avatar_path : user.banner_path;
-		const remove = isAvatar ? removeAvatar : removeBanner;
 		const size = isAvatar ? "sm" : "md";
 		const buttonClassName = isAvatar ? "size-8" : undefined;
 
@@ -201,7 +170,7 @@ export const ProfileHeader = ({
 						isDisabled={isSaving}
 						className={buttonClassName}
 					>
-						<LuCheck />
+						<LuCheck className="size-4" />
 					</Button>
 
 					<Button
@@ -214,7 +183,7 @@ export const ProfileHeader = ({
 						className={`${buttonClassName} text-icon-danger`}
 						onClick={handleCancel}
 					>
-						<LuX />
+						<LuX className="size-4" />
 					</Button>
 				</div>
 			);
@@ -232,7 +201,7 @@ export const ProfileHeader = ({
 					className={buttonClassName}
 					onClick={() => handleEdit(field)}
 				>
-					<LuSquarePen />
+					<LuSquarePen className="size-4" />
 				</Button>
 			);
 		}
@@ -249,76 +218,117 @@ export const ProfileHeader = ({
 					className={buttonClassName}
 					onClick={() => openPicker(field)}
 				>
-					<LuImageUp />
+					<LuImageUp className="size-4" />
 				</Button>
 
 				{savedUrl && (
-					<Button
-						variant="danger-soft"
-						size={size}
-						isIconOnly
-						radius="full"
-						type="button"
-						isDisabled={isSaving}
-						className={buttonClassName}
-						onClick={() => void handleRemove(remove)}
+					<AlertDialog
+						isOpen={imageToRemove === field}
+						onOpenChange={(isOpen) => {
+							if (!isSaving) {
+								setImageToRemove(isOpen ? field : null);
+							}
+						}}
 					>
-						<LuTrash2 />
-					</Button>
+						<Button
+							variant="danger-soft"
+							size={size}
+							isIconOnly
+							radius="full"
+							type="button"
+							isDisabled={isSaving}
+							className={buttonClassName}
+						>
+							<LuTrash2 className="size-4" />
+						</Button>
+						<AlertDialog.Backdrop isKeyboardDismissDisabled={isSaving}>
+							<AlertDialog.Container size="sm" placement="center">
+								<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
+									<AlertDialog.Header>
+										<AlertDialog.Icon status="danger" />
+										<AlertDialog.Heading className="font-display text-lg font-bold text-default">
+											{t(
+												isAvatar
+													? "ProfileHeader.removeAvatarTitle"
+													: "ProfileHeader.removeBannerTitle",
+											)}
+										</AlertDialog.Heading>
+									</AlertDialog.Header>
+									<AlertDialog.Body>
+										<p className="text-sm text-secondary">
+											{t(
+												isAvatar
+													? "ProfileHeader.removeAvatarDescription"
+													: "ProfileHeader.removeBannerDescription",
+											)}
+										</p>
+									</AlertDialog.Body>
+									<AlertDialog.Footer className="flex justify-end gap-3">
+										<Button
+											variant="secondary"
+											size="sm"
+											isDisabled={isSaving}
+											onPress={() => setImageToRemove(null)}
+										>
+											{t("ProfileHeader.cancelRemoval")}
+										</Button>
+										<Button
+											variant="danger"
+											size="sm"
+											isPending={isSaving}
+											onPress={() => void handleRemove()}
+										>
+											{t("ProfileHeader.confirmRemoval")}
+										</Button>
+									</AlertDialog.Footer>
+								</AlertDialog.Dialog>
+							</AlertDialog.Container>
+						</AlertDialog.Backdrop>
+					</AlertDialog>
 				)}
 			</div>
 		);
 	};
 
 	return (
-		<header className="flex flex-col overflow-hidden rounded-xl border-thin border-default bg-surface-raised shadow-raised">
+		<header className="flex flex-col overflow-hidden rounded-lg border-thin border-default bg-surface-raised shadow-raised">
 			<Form
 				onSubmit={(event) => {
 					event.preventDefault();
 					void handleSave();
 				}}
 			>
-				{isEditable && (
-					<>
-						<Input
-							id="avatar-file"
-							name="avatar"
-							type="file"
-							accept="image/jpeg,image/png,image/webp"
-							className="hidden"
-							onChange={(event) =>
-								handleSelect("avatar", event.currentTarget.files?.[0])
-							}
-						/>
+				<Input
+					id="avatar-file"
+					name="avatar"
+					type="file"
+					accept="image/jpeg,image/png,image/webp"
+					className="hidden"
+					onChange={(event) => handleSelect("avatar", event.currentTarget.files?.[0])}
+				/>
 
-						<Input
-							id="banner-file"
-							name="banner"
-							type="file"
-							accept="image/jpeg,image/png,image/webp"
-							className="hidden"
-							onChange={(event) =>
-								handleSelect("banner", event.currentTarget.files?.[0])
-							}
-						/>
-					</>
-				)}
+				<Input
+					id="banner-file"
+					name="banner"
+					type="file"
+					accept="image/jpeg,image/png,image/webp"
+					className="hidden"
+					onChange={(event) => handleSelect("banner", event.currentTarget.files?.[0])}
+				/>
 
 				<div className="relative h-32 bg-primary sm:h-40">
 					{bannerSrc && <img src={bannerSrc} alt="" className="size-full object-cover" />}
 
 					<div className="absolute inset-0 bg-linear-to-t from-surface-raised via-transparent via-90% to-transparent" />
 
-					{isEditable && (
-						<div className="absolute inset-e-3 top-3">{editButtons("banner")}</div>
-					)}
+					<div className="absolute inset-e-3 top-3">{editButtons("banner")}</div>
 				</div>
 
-				<div className="relative -mt-10 flex items-center gap-4 px-4 flex-col sm:flex-row sm:gap-6 sm:px-6">
-					<Badge.Anchor>
+				<div className="relative -mt-10 flex flex-col items-center gap-4 px-4 text-center sm:flex-row sm:gap-6 sm:px-6 sm:text-start">
+					<div className="relative inline-flex shrink-0">
 						<Avatar
 							variant="tertiary"
-							name={user.display_name || user.id}
+							name={user.id}
 							alt={user.display_name}
 							src={avatarSrc ?? undefined}
 							className="size-20"
@@ -326,31 +336,26 @@ export const ProfileHeader = ({
 							outline={Boolean(avatarSrc)}
 						/>
 
-						{isEditable && (
-							<Badge
-								placement={language === "ar" ? "bottom-left" : "bottom-right"}
-								className="h-8 min-w-8 rounded-full bg-transparent p-0"
-							>
-								{editButtons("avatar")}
-							</Badge>
-						)}
-					</Badge.Anchor>
+						<div className="absolute inset-e-0 bottom-0 flex h-8 min-w-8 translate-x-1/4 translate-y-1/4 items-center justify-center rounded-full rtl:-translate-x-1/4">
+							{editButtons("avatar")}
+						</div>
+					</div>
 
-					<div className="flex items-center flex-col sm:flex-row justify-center gap-x-3 gap-y-1 ">
-						<div className="flex flex-col gap-1">
-							<h1 className="max-w-content truncate text-2xl font-bold">
-								{user.display_name}
+					<div className="flex w-full min-w-0 flex-col items-center gap-2 sm:flex-1 sm:items-start">
+						<div className="flex w-full min-w-0 flex-col gap-1">
+							<h1 className="min-w-0 truncate font-display text-2xl font-bold tracking-tight text-default sm:text-3xl">
+								<span>{user.display_name}</span>
 							</h1>
 
-							<div className="flex items-center justify-center sm:justify-start gap-x-2">
+							<div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:justify-start">
 								<Chip variant="soft" size="sm">
 									{user.user_role}
 								</Chip>
 							</div>
 						</div>
 
-						{"location" in user && user.location && (
-							<Description className="wrap-anywhere ">{user.location}</Description>
+						{user.location && (
+							<Description className="wrap-anywhere">{user.location}</Description>
 						)}
 					</div>
 				</div>
@@ -362,7 +367,9 @@ export const ProfileHeader = ({
 				className="px-4 pt-3 sm:px-6"
 			/>
 
-			<Description className="p-5 text-center sm:text-start sm:ps-10">{user.bio}</Description>
+			<Description className="wrap-anywhere p-4 text-center text-sm text-secondary sm:p-6 sm:text-start">
+				{user.bio}
+			</Description>
 		</header>
 	);
 };

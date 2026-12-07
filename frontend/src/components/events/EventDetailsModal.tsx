@@ -1,11 +1,12 @@
-import { useContext, useState } from "react";
-import { Modal, OverlayTriggerStateContext } from "@heroui/react";
+import { useState } from "react";
+import { Modal, Spinner } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuCalendar, LuClock, LuMapPin, LuTicket, LuUsers } from "react-icons/lu";
 import { Link, useLocation } from "react-router-dom";
 
+import { EventCoverFallback } from "@/components/events/EventCoverFallback";
 import { EventCoverImage } from "@/components/events/EventCoverImage";
-import { Alert, Avatar, Chip } from "@/components/ui";
+import { Alert, Avatar, Button, Chip, ResultsState } from "@/components/ui";
 import { PurchaseForm } from "@/components/events/PurchaseForm";
 import { ROUTES } from "@/constants";
 import { useAuth, useCheckoutTicket, useLanguage } from "@/hooks";
@@ -45,9 +46,10 @@ export const EventDetailsModal = ({
 	const {
 		ticket,
 		pending,
+		loading: checkoutLoading,
 		error: checkoutError,
+		refetch: refetchCheckout,
 	} = useCheckoutTicket(checkoutSessionId, isAuthenticated);
-	const overlayState = useContext(OverlayTriggerStateContext);
 
 	const cover = event.cover_path;
 	const category = event.categories?.categorie_name
@@ -56,7 +58,7 @@ export const EventDetailsModal = ({
 	const formattedPrice =
 		Number(event.price) === 0 ? t("EventDetails.free") : formatPrice(event.price, language);
 	const location = event.event_location?.trim() || t("EventDetails.locationNotProvided");
-	const description = event.event_desc?.trim() || t("EventDetails.noDescription");
+	const description = event.event_desc?.trim();
 
 	const capacityText =
 		event.event_capacity === null
@@ -76,12 +78,11 @@ export const EventDetailsModal = ({
 
 	const organizer = "users" in event ? event.users : undefined;
 	const organizerName = organizer?.display_name?.trim();
-	const organizerProfilePath = event.organizer_id
-		? ROUTES.PUBLIC_PROFILE.replace(":id", encodeURIComponent(event.organizer_id))
-		: null;
+	const organizerEmail = organizer?.email?.trim();
 	const organizerAvatar = organizerName ? (
 		<Avatar
-			name={organizerName}
+			name={event.organizer_id}
+			alt={organizerName}
 			src={organizer?.avatar_path ?? undefined}
 			size="sm"
 			variant="secondary"
@@ -142,10 +143,10 @@ export const EventDetailsModal = ({
 								className="h-56 w-full object-cover sm:h-72"
 							/>
 						) : (
-							<div className="flex h-44 w-full flex-col items-center justify-center gap-2 bg-surface-sunken text-tertiary sm:h-56">
-								<LuCalendar size={36} className="opacity-60" />
-								<span className="text-sm font-medium">{category}</span>
-							</div>
+							<EventCoverFallback
+								category={category}
+								className="h-44 w-full sm:h-56"
+							/>
 						)}
 
 						<div className="flex flex-col gap-5 p-5 sm:p-6">
@@ -176,25 +177,47 @@ export const EventDetailsModal = ({
 									</Alert>
 								</div>
 							)}
+							{checkoutLoading && (
+								<div
+									role="status"
+									className="flex items-center gap-2 text-sm text-secondary"
+								>
+									<Spinner size="sm" />
+									{t("EventDetails.purchase.checkingTicket")}
+								</div>
+							)}
 							{pending && (
 								<div>
 									<Alert
 										variant="primary"
 										title={t("EventDetails.purchase.pendingTitle")}
 									>
-										{t("EventDetails.purchase.pendingBody")}
+										<span className="block">
+											{t("EventDetails.purchase.pendingBody")}
+										</span>
+										<Button
+											size="sm"
+											variant="secondary"
+											onPress={refetchCheckout}
+											className="mt-3"
+										>
+											{t("EventDetails.purchase.checkAgain")}
+										</Button>
 									</Alert>
 								</div>
 							)}
 							{checkoutError && (
-								<div>
-									<Alert
-										variant="danger"
-										title={t("EventDetails.purchase.errorTitle")}
-									>
-										{checkoutError}
-									</Alert>
-								</div>
+								<ResultsState
+									loading={false}
+									error={{
+										title: t("EventDetails.purchase.errorTitle"),
+										message: checkoutError,
+									}}
+									isEmpty={false}
+									onRetry={refetchCheckout}
+								>
+									{null}
+								</ResultsState>
 							)}
 							{cancelledCheckout && (
 								<Alert
@@ -205,8 +228,8 @@ export const EventDetailsModal = ({
 								</Alert>
 							)}
 							<Modal.Header className="flex flex-col gap-3 p-0 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-								<Modal.Heading className="font-display text-2xl font-bold leading-tight text-default">
-									{event.title}
+								<Modal.Heading className="min-w-0 wrap-anywhere font-display text-2xl font-bold leading-tight text-default">
+									<bdi>{event.title}</bdi>
 								</Modal.Heading>
 
 								<div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -228,13 +251,13 @@ export const EventDetailsModal = ({
 									.map(({ key, icon: Icon, label, value }) => (
 										<div key={key} className="flex items-start gap-3">
 											<span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-raised text-secondary">
-												<Icon size={16} />
+												<Icon className="size-4" />
 											</span>
 											<div className="flex min-w-0 flex-col gap-0.5">
 												<dt className="text-xs font-medium text-secondary">
 													{label}
 												</dt>
-												<dd className="text-sm font-semibold text-default">
+												<dd className="wrap-anywhere text-sm font-semibold text-default">
 													{value}
 												</dd>
 											</div>
@@ -246,42 +269,44 @@ export const EventDetailsModal = ({
 								<h3 className="font-display text-md font-semibold text-default">
 									{t("EventDetails.about")}
 								</h3>
-								<p className="whitespace-pre-line text-sm leading-relaxed text-secondary">
-									{description}
-								</p>
+								<ResultsState
+									loading={false}
+									isEmpty={!description}
+									emptyMessage={t("EventDetails.noDescription")}
+								>
+									<p className="wrap-anywhere whitespace-pre-line text-sm leading-relaxed text-secondary">
+										{description}
+									</p>
+								</ResultsState>
 							</section>
 
-							{organizerName && (
+							{(organizerName || organizerEmail) && (
 								<div className="flex items-center border-t-thin border-secondary pt-4">
-									{organizerProfilePath ? (
-										<Link
-											to={organizerProfilePath}
-											onClick={() => overlayState?.close()}
-											className="group flex min-w-0 items-center gap-3 rounded-lg"
-										>
-											{organizerAvatar}
-											<div className="flex min-w-0 items-baseline gap-2">
-												<span className="text-xs text-secondary">
-													{t("EventDetails.organizer")}:
-												</span>
-												<span className="truncate text-sm font-semibold text-default transition-colors group-hover:text-primary group-hover:underline">
-													{organizerName}
-												</span>
-											</div>
-										</Link>
-									) : (
-										<div className="flex min-w-0 items-center gap-3">
-											{organizerAvatar}
-											<div className="flex min-w-0 items-baseline gap-2">
-												<span className="text-xs text-secondary">
-													{t("EventDetails.organizer")}:
-												</span>
-												<span className="truncate text-sm font-semibold text-default">
-													{organizerName}
-												</span>
-											</div>
+									<div className="flex min-w-0 items-center gap-3">
+										{organizerAvatar}
+										<div className="flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-1">
+											{organizerName && (
+												<div className="flex min-w-0 items-baseline gap-2">
+													<span className="text-xs text-secondary">
+														{t("EventDetails.organizer")}:
+													</span>
+													<span className="truncate text-sm font-semibold text-default">
+														<bdi>{organizerName}</bdi>
+													</span>
+												</div>
+											)}
+											{organizerEmail && (
+												<div className="min-w-0 wrap-anywhere text-sm">
+													<span className="me-2 text-xs text-secondary">
+														{t("EventDetails.organizerEmail")}:
+													</span>
+													<bdi className="font-semibold text-default">
+														{organizerEmail}
+													</bdi>
+												</div>
+											)}
 										</div>
-									)}
+									</div>
 								</div>
 							)}
 

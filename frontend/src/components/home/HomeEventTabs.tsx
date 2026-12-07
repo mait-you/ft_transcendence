@@ -1,3 +1,4 @@
+import { Tabs } from "@heroui/react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -6,7 +7,7 @@ import isoWeek from "dayjs/plugin/isoWeek";
 dayjs.extend(isoWeek);
 
 import { EventCard } from "@/components/events/EventCard";
-import { Pagination, ResultsState, Tabs, type TabItem } from "@/components/ui";
+import { Pagination, ResultsState } from "@/components/ui";
 import { useEventPage } from "@/hooks";
 import type { EventFilters } from "@/types";
 
@@ -103,8 +104,8 @@ export const HomeEventTabs = ({
 	}, [tabFilters, advancedFilters, categoryId]);
 	const { events, meta: pagination, loading, error, refetch } = useEventPage(filters, page, 6);
 
-	const tabs: TabItem[] = [
-		{ id: "all", label: t("HomeEventTabs.allUpcoming") },
+	const tabs = [
+		{ id: "all", label: t("HomeEventTabs.all") },
 		{ id: "weekend", label: t("HomeEventTabs.thisWeekend") },
 		{ id: "today", label: t("HomeEventTabs.today") },
 		{ id: "week", label: t("HomeEventTabs.thisWeek") },
@@ -123,18 +124,32 @@ export const HomeEventTabs = ({
 				</div>
 				<div className="flex w-full min-w-0 justify-center lg:w-auto lg:max-w-full">
 					<Tabs
-						label={t("HomeEventTabs.label")}
-						variant="default"
-						size="lg"
-						fitContent
-						items={tabs}
+						variant="secondary"
 						selectedKey={activeTab}
 						onSelectionChange={(key) => {
 							setActiveTab(String(key) as EventTab);
 							onClearDateRange?.();
 						}}
-						className="max-w-full"
-					/>
+						className="min-w-0 max-w-full"
+					>
+						<Tabs.ListContainer>
+							<Tabs.List
+								aria-label={t("HomeEventTabs.label")}
+								className="max-sm:w-full max-sm:flex-wrap max-sm:justify-center"
+							>
+								{tabs.map(({ id, label }) => (
+									<Tabs.Tab
+										key={id}
+										id={id}
+										className="min-w-max whitespace-nowrap w-fit px-3"
+									>
+										{label}
+										<Tabs.Indicator />
+									</Tabs.Tab>
+								))}
+							</Tabs.List>
+						</Tabs.ListContainer>
+					</Tabs>
 				</div>
 				<div className="hidden lg:block lg:flex-1" />
 			</div>
@@ -148,19 +163,20 @@ export const HomeEventTabs = ({
 				skeletonCount={6}
 				onRetry={refetch}
 			>
-				<div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
 					{events.map((event) => (
 						<EventCard key={event.id} event={event} clickable />
 					))}
 				</div>
 			</ResultsState>
 
-			<div className="mt-4 flex min-h-9 items-center justify-center md:min-h-8">
+			<div className="flex min-h-9 items-center justify-center md:min-h-8">
 				{pagination.totalPages > 1 && (
 					<Pagination
 						page={page}
 						totalPages={pagination.totalPages}
 						onPageChange={setPage}
+						className="max-w-full max-sm:[&_[data-slot=pagination-content]]:flex-wrap max-sm:[&_[data-slot=pagination-content]]:justify-center"
 					/>
 				)}
 			</div>

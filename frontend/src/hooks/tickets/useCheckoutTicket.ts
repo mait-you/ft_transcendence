@@ -11,6 +11,7 @@ export const useCheckoutTicket = (
 	isAuthenticated: boolean,
 ) => {
 	const { t } = useTranslation();
+	const [attempt, setAttempt] = useState(0);
 	const [result, setResult] = useState<{
 		sessionId: string;
 		ticket?: PurchasedTicket;
@@ -46,12 +47,17 @@ export const useCheckoutTicket = (
 		return () => {
 			ignore = true;
 		};
-	}, [checkoutSessionId, isAuthenticated]);
+	}, [checkoutSessionId, isAuthenticated, attempt]);
 
 	const activeResult = isAuthenticated && result?.sessionId === checkoutSessionId ? result : null;
 
 	return {
 		ticket: activeResult?.ticket ?? null,
+		loading: Boolean(checkoutSessionId && isAuthenticated && !activeResult),
+		refetch: () => {
+			setResult(null);
+			setAttempt((previous) => previous + 1);
+		},
 		pending: activeResult?.pending ?? false,
 		error: activeResult?.failure
 			? getApiErrorMessage(activeResult.failure.cause, t("EventDetails.purchase.errorTitle"))

@@ -1,7 +1,6 @@
 export const ROUTES = {
 	HOME: "/",
 	PROFILE: "/profile",
-	PUBLIC_PROFILE: "/profile/:id",
 	MY_TICKETS: "/my-tickets",
 	NOTIFICATIONS: "/notifications",
 	DASHBOARD: "/dashboard",
@@ -22,7 +21,6 @@ export const ROUTES = {
 	CONTACT: "/contact",
 	BECOME_ORGANIZER: "/become-organizer",
 	EVENT_DETAILS: "/events/:id",
-	DESIGN_SYSTEM: "/design-system",
 	TERMS: "/terms",
 	PRIVACY: "/privacy",
 	ERROR: "*",
