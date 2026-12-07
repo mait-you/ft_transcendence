@@ -560,13 +560,12 @@ async function adminDeleteEvent(req: Request, res: Response) {
 
 async function adminGetStatus(req: Request, res: Response): Promise<void> {
 	const now = new Date();
-	const [frontendStatus, postgreStatus, monitoring] = await Promise.all([
+	const [backendStatus, frontendStatus, postgreStatus, monitoring] = await Promise.all([
+		checkBackend(),
 		checkFrontend(),
 		checkPostgres(),
 		fetchAllServicesMonitoring(now),
 	]);
-
-	const backendStatus = checkBackend();
 
 	let overallStatus: SystemStatus;
 	if (postgreStatus.status === "down") {
