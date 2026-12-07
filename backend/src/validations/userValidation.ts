@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { paginationQuerySchema } from "./globalValidation.js";
+import { paginationQuerySchema, VALIDATION_LIMITS } from "./globalValidation.js";
 
 export const usersQuerySchema = paginationQuerySchema.extend({
 	q: z.string().trim().max(255).optional(),
@@ -11,8 +11,14 @@ export const updateMeSchema = z
 			.string()
 			.trim()
 			.min(1, "Display name cannot be empty")
-			.min(2, "Display name must be at least 2 characters")
-			.max(30, "Display name must be at most 30 characters")
+			.min(
+				VALIDATION_LIMITS.DISPLAY_NAME_MIN,
+				`Display name must be at least ${VALIDATION_LIMITS.DISPLAY_NAME_MIN} characters`,
+			)
+			.max(
+				VALIDATION_LIMITS.DISPLAY_NAME_MAX,
+				`Display name must be at most ${VALIDATION_LIMITS.DISPLAY_NAME_MAX} characters`,
+			)
 			.optional(),
 		bio: z.string().trim().max(400, "Bio must be less than 400 characters").optional(),
 		location: z

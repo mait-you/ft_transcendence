@@ -94,7 +94,7 @@ export const Register = () => {
 	};
 
 	return (
-		<AuthLayout>
+		<AuthLayout currentPage={t("Register.title")}>
 			<div className="mb-6">
 				<span className="text-sm uppercase tracking-wider font-semibold text-primary">
 					{t("Register.badge")}

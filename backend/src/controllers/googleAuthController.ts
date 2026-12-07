@@ -9,6 +9,7 @@ import { generateRefreshToken } from "../utils/jwt.js";
 import crypto from "crypto";
 import type { Request, Response } from "express";
 import type { User, AuthUserResponse } from "../types/user.types.js";
+import { VALIDATION_LIMITS } from "../validations/globalValidation.js";
 
 interface GoogleTokenResponse {
 	access_token: string;
@@ -111,7 +112,11 @@ async function findOrCreateGoogleUser(
 		user = await findUserByEmail(email);
 	}
 	if (!user) {
-		const displayName = (name?.trim() || email.split("@")[0]).slice(0, 30);
+		const raw = name?.trim() || email.split("@")[0].trim();
+		let displayName = [...raw].slice(0, VALIDATION_LIMITS.DISPLAY_NAME_MAX).join("").trim();
+		if (displayName.length < VALIDATION_LIMITS.DISPLAY_NAME_MIN) {
+			displayName = "Eventra User";
+		}
 		const newUser = await createUser(email, null, displayName, sub);
 		if (picture) {
 			user = await updateAvatar(picture, newUser.id);

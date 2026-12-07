@@ -1,4 +1,3 @@
-import { Modal } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuCalendar, LuTicket } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
@@ -114,9 +113,11 @@ export const PublishedEventsSection = ({ events, resultsStatus }: PublishedEvent
 			</DashboardEventsSection>
 
 			{eventToView && (
-				<Modal isOpen={isDetailsOpen} onOpenChange={handleDetailsOpenChange}>
-					<EventDetailsModal event={eventToView} />
-				</Modal>
+				<EventDetailsModal
+					event={eventToView}
+					isOpen={isDetailsOpen}
+					onOpenChange={handleDetailsOpenChange}
+				/>
 			)}
 		</>
 	);

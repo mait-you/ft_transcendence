@@ -157,6 +157,7 @@ describe("event moderation notifies the right people", () => {
 	});
 
 	it("delete notifies the organizer and holders, not the acting admin", async () => {
+		prisma.events.findUnique.mockResolvedValue(eventRow({ event_status: "suspended" }));
 		prisma.tickets.findMany.mockResolvedValue(holderRows(ids.holderA, ids.admin));
 		prisma.events.delete.mockResolvedValue({ id: ids.event, cover_path: null });
 
@@ -203,7 +204,15 @@ describe("no notification when the main write fails", () => {
 		expect(allRecipients()).toEqual([]);
 	});
 
+	it("delete: non-deletable status returns INVALID_STATUS and sends nothing", async () => {
+		await expect(adminDeleteById(ids.event, ids.admin)).resolves.toBe("INVALID_STATUS");
+
+		expect(prisma.events.delete).not.toHaveBeenCalled();
+		expect(allRecipients()).toEqual([]);
+	});
+
 	it("delete: a failing delete throws and sends nothing", async () => {
+		prisma.events.findUnique.mockResolvedValue(eventRow({ event_status: "suspended" }));
 		prisma.events.delete.mockRejectedValue(new Error("db down"));
 
 		await expect(adminDeleteById(ids.event, ids.admin)).rejects.toThrow("db down");

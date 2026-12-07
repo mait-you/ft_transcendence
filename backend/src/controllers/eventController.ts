@@ -252,6 +252,19 @@ async function deleteEvent(req: Request, res: Response) {
 			});
 		}
 		const deletedEvent = await deleteEventRecord(parsedId.data, req.user!.id);
+		if (!deletedEvent) {
+			return res
+				.status(404)
+				.json({ status: "error", code: "EVENT_NOT_FOUND", message: "Event not found" });
+		}
+		if (deletedEvent === "INVALID_STATUS") {
+			return res.status(400).json({
+				status: "error",
+				code: "INVALID_EVENT_STATUS",
+				message:
+					"Only draft, rejected, suspended, or completed events can be deleted. Unpublish or suspend live events first.",
+			});
+		}
 		res.status(200).json({
 			status: "success",
 			message: "Event deleted successfully",

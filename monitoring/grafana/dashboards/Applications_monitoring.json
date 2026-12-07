@@ -219,7 +219,7 @@
 											},
 											"spec": {
 												"editorMode": "code",
-												"expr": "100 * (\n  sum(rate(http_requests_total{job=\"express\",status_code=~\"5..\"}[5m]))\n  or vector(0)\n) / clamp_min(\n  sum(rate(http_requests_total{job=\"express\"}[5m]))\n  or vector(0),\n  0.000001\n)",
+												"expr": "(\n  100 * (\n    sum(rate(http_requests_total{job=\"express\",status_code=~\"5..\"}[5m]))\n    or vector(0)\n  ) / clamp_min(\n    sum(rate(http_requests_total{job=\"express\"}[5m]))\n    or vector(0),\n    0.000001\n  )\n) and on() (up{job=\"express\"} == 1)",
 												"legendFormat": "Error Rate (%)",
 												"range": true
 											}
@@ -1087,7 +1087,7 @@
 		"timeSettings": {
 			"timezone": "browser",
 			"from": "now/d",
-			"to": "now/d",
+			"to": "now",
 			"autoRefresh": "10s",
 			"autoRefreshIntervals": [
 				"5s",

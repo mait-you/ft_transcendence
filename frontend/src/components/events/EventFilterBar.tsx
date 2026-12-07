@@ -5,6 +5,7 @@ import { LuChevronDown } from "react-icons/lu";
 import { Button } from "@/components/ui";
 import type { EventFilterState } from "@/hooks";
 import type { EventSort } from "@/types";
+import { VALIDATION_LIMITS } from "@/validations/limits";
 
 interface FilterOption {
 	id: string;
@@ -76,7 +77,10 @@ export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps
 	const dateRange = state.date.kind === "range" ? state.date : null;
 
 	const updatePrice = (key: "min" | "max", value: string) => {
-		const parsed = value === "" ? undefined : Math.max(0, Number(value));
+		const parsed =
+			value === ""
+				? undefined
+				: Math.min(VALIDATION_LIMITS.MAX_PRICE, Math.max(0, Number(value)));
 		const amount = Number.isNaN(parsed) ? undefined : parsed;
 
 		onChange("price", {
@@ -144,7 +148,7 @@ export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps
 					<Input
 						type="number"
 						min={0}
-						max={priceRange.max ?? 999999}
+						max={priceRange.max ?? VALIDATION_LIMITS.MAX_PRICE}
 						placeholder={t("EventFilters.minPrice")}
 						value={priceRange.min ?? ""}
 						onChange={(event) => updatePrice("min", event.target.value)}
@@ -154,7 +158,7 @@ export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps
 					<Input
 						type="number"
 						min={priceRange.min ?? 0}
-						max={999999}
+						max={VALIDATION_LIMITS.MAX_PRICE}
 						placeholder={t("EventFilters.maxPrice")}
 						value={priceRange.max ?? ""}
 						onChange={(event) => updatePrice("max", event.target.value)}

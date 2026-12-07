@@ -151,6 +151,7 @@ describe("existing event notifications", () => {
 	});
 
 	it("delete notifies holders and the organizer, not the actor", async () => {
+		prisma.events.findUnique.mockResolvedValue(eventRow({ event_status: "draft" }));
 		prisma.tickets.findMany.mockResolvedValue(holderRows(ids.holderA, ids.organizer));
 		prisma.events.delete.mockResolvedValue({ id: ids.event, cover_path: null });
 
@@ -159,7 +160,19 @@ describe("existing event notifications", () => {
 		expect(recipientsOf("event_deleted")).toEqual([ids.holderA]);
 	});
 
+	it("delete refuses non-deletable status and sends nothing", async () => {
+		prisma.events.findUnique.mockResolvedValue(eventRow({ event_status: "published" }));
+
+		await expect(deleteEventRecord(ids.event, ids.organizer)).resolves.toBe("INVALID_STATUS");
+
+		expect(prisma.events.delete).not.toHaveBeenCalled();
+		expect(sentNotifications()).toEqual([]);
+	});
+
 	it("a failed delete sends nothing", async () => {
+		prisma.events.findUnique
+			.mockResolvedValueOnce(eventRow({ event_status: "draft" }))
+			.mockResolvedValueOnce(null);
 		prisma.events.delete.mockRejectedValue(p2025());
 
 		await expect(deleteEventRecord(ids.event, ids.organizer)).resolves.toBeNull();

@@ -8,7 +8,11 @@ import { useLanguage, useProfile, useTheme } from "@/hooks";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 
-export const PreferenceControls = () => {
+interface PreferenceControlsProps {
+	onSelect?: () => void;
+}
+
+export const PreferenceControls = ({ onSelect }: PreferenceControlsProps) => {
 	const { user, isSaving, error, clearError, savePreferences } = useProfile();
 	const { language, setLanguage } = useLanguage();
 	const { theme, setTheme } = useTheme();
@@ -26,17 +30,32 @@ export const PreferenceControls = () => {
 			return;
 		}
 
+		if (!user) {
+			setLanguage(userLang);
+			onSelect?.();
+			return;
+		}
+
 		const previousLanguage = language;
 		setLanguage(userLang);
 
 		const saved = await savePreferences({ userLang });
 		if (!saved) {
 			setLanguage(previousLanguage);
+			return;
 		}
+
+		onSelect?.();
 	};
 
 	const handleThemeChange = async (userTheme: Theme) => {
 		if (isSaving) {
+			return;
+		}
+
+		if (!user) {
+			setTheme(userTheme);
+			onSelect?.();
 			return;
 		}
 
@@ -46,19 +65,22 @@ export const PreferenceControls = () => {
 		const saved = await savePreferences({ userTheme });
 		if (!saved) {
 			setTheme(previousTheme);
+			return;
 		}
+
+		onSelect?.();
 	};
 
 	return (
 		<div className="flex flex-col gap-3">
 			<LanguageSwitcher
 				isDisabled={isSaving}
-				onChange={user ? (userLang) => void handleLanguageChange(userLang) : undefined}
+				onChange={(userLang) => void handleLanguageChange(userLang)}
 			/>
 
 			<ThemeSwitcher
 				isDisabled={isSaving}
-				onChange={user ? (userTheme) => void handleThemeChange(userTheme) : undefined}
+				onChange={(userTheme) => void handleThemeChange(userTheme)}
 			/>
 		</div>
 	);

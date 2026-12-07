@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import axios from "axios";
 import { useTranslation } from "react-i18next";
 import { Table, Tabs } from "@heroui/react";
 import { EventCoverImage } from "@/components/events/EventCoverImage";
@@ -17,11 +18,15 @@ import {
 	rejectAdminEvent,
 	suspendAdminEvent,
 	restoreAdminEvent,
+	deleteAdminEvent,
 } from "@/services/adminEventService";
 import { RejectEventModal } from "@/components/admin/events/RejectEventModal";
 import { SuspendEventModal } from "@/components/admin/events/SuspendEventModal";
+import { DeleteEventModal } from "@/components/admin/events/DeleteEventModal";
 import { EventDetailsModal } from "@/components/admin/events/EventDetailsModal";
 import type { AdminEventDetail, EventStatus } from "@/types";
+
+const DELETABLE_STATUSES: EventStatus[] = ["draft", "rejected", "suspended", "completed"];
 
 export type ResultTypes = "results" | "loading" | "error" | "empty";
 
@@ -44,8 +49,10 @@ export const Events = () => {
 	const [eventForView, setEventForView] = useState<AdminEventDetail | null>(null);
 	const [eventForReject, setEventForReject] = useState<AdminEventDetail | null>(null);
 	const [eventForSuspend, setEventForSuspend] = useState<AdminEventDetail | null>(null);
+	const [eventForDelete, setEventForDelete] = useState<AdminEventDetail | null>(null);
 	const [isSubmittingReject, setIsSubmittingReject] = useState(false);
 	const [isSubmittingSuspend, setIsSubmittingSuspend] = useState(false);
+	const [isSubmittingDelete, setIsSubmittingDelete] = useState(false);
 
 	useEffect(() => {
 		let cancelled = false;
@@ -141,6 +148,24 @@ export const Events = () => {
 		}
 	};
 
+	const handleConfirmDelete = async (id: string) => {
+		try {
+			setIsSubmittingDelete(true);
+			setActionError(null);
+			await deleteAdminEvent(id);
+			setEventForDelete(null);
+			setRefreshKey((prev) => prev + 1);
+		} catch (err) {
+			setEventForDelete(null);
+			setActionError(getApiErrorMessage(err, t("AdminEvents.errorActionFailed")));
+			if (axios.isAxiosError(err) && err.response?.status === 404) {
+				setRefreshKey((prev) => prev + 1);
+			}
+		} finally {
+			setIsSubmittingDelete(false);
+		}
+	};
+
 	const statusTabs = [
 		{ id: "all", label: t("MyEvents.tabAll") },
 		{ id: "pending", label: t("MyEvents.tabPending") },
@@ -178,7 +203,7 @@ export const Events = () => {
 					setCurrentPage(1);
 				}}
 				variant="secondary"
-				className="mb-8 min-w-0 max-w-full md:max-w-160"
+				className="mb-8 w-fit min-w-0 max-w-full"
 			>
 				<Tabs.ListContainer>
 					<Tabs.List aria-label={t("AdminEvents.statusFilter")}>
@@ -398,6 +423,23 @@ export const Events = () => {
 																{t("AdminEvents.actionRestore")}
 															</Button>
 														)}
+
+														{DELETABLE_STATUSES.includes(
+															event.event_status,
+														) && (
+															<Button
+																variant="danger"
+																size="sm"
+																isDisabled={
+																	actionLoadingId !== null
+																}
+																onClick={() =>
+																	setEventForDelete(event)
+																}
+															>
+																{t("AdminEvents.actionDelete")}
+															</Button>
+														)}
 													</div>
 												</Table.Cell>
 											</Table.Row>
@@ -512,6 +554,18 @@ export const Events = () => {
 											{t("AdminEvents.actionRestore")}
 										</Button>
 									)}
+
+									{DELETABLE_STATUSES.includes(event.event_status) && (
+										<Button
+											variant="danger"
+											size="sm"
+											className="flex-1"
+											isDisabled={actionLoadingId !== null}
+											onClick={() => setEventForDelete(event)}
+										>
+											{t("AdminEvents.actionDelete")}
+										</Button>
+									)}
 								</div>
 							</div>
 						);
@@ -546,6 +600,13 @@ export const Events = () => {
 				isSubmitting={isSubmittingSuspend}
 				onClose={() => setEventForSuspend(null)}
 				onConfirm={handleConfirmSuspend}
+			/>
+
+			<DeleteEventModal
+				event={eventForDelete}
+				isSubmitting={isSubmittingDelete}
+				onClose={() => setEventForDelete(null)}
+				onConfirm={handleConfirmDelete}
 			/>
 		</>
 	);
