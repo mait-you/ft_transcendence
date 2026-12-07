@@ -15,13 +15,25 @@ interface FilterOption {
 interface FilterDropdownProps {
 	label: string;
 	ariaLabel: string;
+	selectedId: string;
 	options: FilterOption[];
 	onSelect: (id: string) => void;
 }
 
-const FilterDropdown = ({ label, options, onSelect }: FilterDropdownProps) => (
+const FilterDropdown = ({
+	label,
+	ariaLabel,
+	selectedId,
+	options,
+	onSelect,
+}: FilterDropdownProps) => (
 	<Dropdown>
-		<Button variant="secondary" size="sm" className="inline-flex items-center gap-1">
+		<Button
+			variant="secondary"
+			size="sm"
+			aria-label={`${ariaLabel}: ${label}`}
+			className="inline-flex items-center gap-1"
+		>
 			{label}
 			<LuChevronDown className="size-4" />
 		</Button>
@@ -30,6 +42,9 @@ const FilterDropdown = ({ label, options, onSelect }: FilterDropdownProps) => (
 			className="m-1 rounded-xl bg-surface-sunken p-1 shadow-raised"
 		>
 			<Dropdown.Menu
+				aria-label={ariaLabel}
+				selectionMode="single"
+				selectedKeys={[selectedId]}
 				onAction={(key) => onSelect(String(key))}
 				className="bg-surface-sunken p-2"
 			>
@@ -132,6 +147,7 @@ export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps
 			<FilterDropdown
 				label={priceOptions.find((option) => option.id === state.price.kind)?.label ?? ""}
 				ariaLabel={t("EventFilters.price")}
+				selectedId={state.price.kind}
 				options={priceOptions}
 				onSelect={(id) =>
 					onChange(
@@ -149,6 +165,7 @@ export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps
 						type="number"
 						min={0}
 						max={priceRange.max ?? VALIDATION_LIMITS.MAX_PRICE}
+						aria-label={t("EventFilters.minPrice")}
 						placeholder={t("EventFilters.minPrice")}
 						value={priceRange.min ?? ""}
 						onChange={(event) => updatePrice("min", event.target.value)}
@@ -159,6 +176,7 @@ export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps
 						type="number"
 						min={priceRange.min ?? 0}
 						max={VALIDATION_LIMITS.MAX_PRICE}
+						aria-label={t("EventFilters.maxPrice")}
 						placeholder={t("EventFilters.maxPrice")}
 						value={priceRange.max ?? ""}
 						onChange={(event) => updatePrice("max", event.target.value)}
@@ -171,6 +189,7 @@ export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps
 			<FilterDropdown
 				label={dateOptions.find((option) => option.id === state.date.kind)?.label ?? ""}
 				ariaLabel={t("EventFilters.date")}
+				selectedId={state.date.kind}
 				options={dateOptions}
 				onSelect={(id) =>
 					onChange(
@@ -206,6 +225,7 @@ export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps
 			)}
 
 			<Input
+				aria-label={t("EventFilters.location")}
 				placeholder={t("EventFilters.location")}
 				value={state.location}
 				maxLength={255}
@@ -216,6 +236,7 @@ export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps
 			<FilterDropdown
 				label={sortOptions.find((option) => option.id === state.sort)?.label ?? ""}
 				ariaLabel={t("EventFilters.sort")}
+				selectedId={state.sort}
 				options={sortOptions}
 				onSelect={(id) => onChange("sort", id as EventSort)}
 			/>

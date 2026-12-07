@@ -1,6 +1,16 @@
 import { z } from "zod";
 import { uuidSchema, VALIDATION_LIMITS } from "./globalValidation.js";
 
+export const EVENT_STATUS = [
+	"draft",
+	"pending",
+	"approved",
+	"published",
+	"rejected",
+	"suspended",
+	"completed",
+] as const;
+
 const EVENT_SORTS = [
 	"start_date:asc",
 	"start_date:desc",
@@ -9,6 +19,8 @@ const EVENT_SORTS = [
 	"created_at:desc",
 ] as const;
 export type EventSort = (typeof EVENT_SORTS)[number];
+
+const ORGANIZER_EVENT_SORTS = ["created_at:desc", "start_date:asc", "start_date:desc"] as const;
 
 export const eventQuerySchema = z
 	.object({
@@ -39,6 +51,7 @@ export const eventQuerySchema = z
 		page: z.coerce.number().int().min(1).max(1000).default(1),
 		limit: z.coerce.number().int().min(1).max(50).default(12),
 	})
+	.strict()
 	.refine(
 		(data) =>
 			data.isFree ||
@@ -54,6 +67,16 @@ export const eventQuerySchema = z
 			new Date(data.from) <= new Date(data.to),
 		{ message: "[from] cannot be after [to]" },
 	);
+
+export const organizerEventsQuerySchema = z
+	.object({
+		page: z.coerce.number().int().min(1).max(1000).optional(),
+		limit: z.coerce.number().int().min(1).max(100).optional(),
+		status: z.string().trim().toLowerCase().pipe(z.enum(EVENT_STATUS)).optional(),
+		search: z.string().trim().max(255).optional(),
+		sort: z.enum(ORGANIZER_EVENT_SORTS).default("created_at:desc"),
+	})
+	.strict();
 
 const baseEventSchema = z.object({
 	title: z

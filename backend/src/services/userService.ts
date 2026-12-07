@@ -68,7 +68,7 @@ async function fetchAllUsers({
 				is_active: true,
 				...(excludeUserId ? { id: { not: excludeUserId } } : {}),
 			},
-			orderBy: { created_at: "desc" },
+			orderBy: [{ created_at: "desc" }, { id: "asc" }],
 			select: PUBLIC_USER_SELECT,
 		})
 		.withPages({
@@ -101,7 +101,7 @@ async function searchUsers({
 				...(excludeUserId ? { id: { not: excludeUserId } } : {}),
 				OR: [{ display_name: { contains: q, mode: "insensitive" } }],
 			},
-			orderBy: { created_at: "desc" },
+			orderBy: [{ created_at: "desc" }, { id: "asc" }],
 			select: PUBLIC_USER_SELECT,
 		})
 		.withPages({
@@ -310,7 +310,7 @@ async function fetchMyOrganizerApplication(
 ): Promise<OrganizerApplicationResponse | null> {
 	return prisma.organizer_applications.findFirst({
 		where: { user_id: userId },
-		orderBy: { submitted_at: "desc" },
+		orderBy: [{ submitted_at: "desc" }, { id: "desc" }],
 		select: APPLICATION_SELECT,
 	});
 }

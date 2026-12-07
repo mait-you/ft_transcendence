@@ -1,6 +1,6 @@
 import { type Response, type Request } from "express";
 import { STATUS_CODES } from "http";
-import { uuidSchema } from "../validations/globalValidation.js";
+import { stripBlankQueryParams, uuidSchema } from "../validations/globalValidation.js";
 import {
 	canCancelTicket,
 	fetchUserTickets,
@@ -23,12 +23,9 @@ import { ticket_status } from "@prisma/client";
 
 const getUserTickets = async (req: Request, res: Response) => {
 	try {
-		const query = Object.fromEntries(
-			Object.entries(req.query).filter(
-				([, value]) => typeof value !== "string" || value.trim() !== "",
-			),
+		const parsed = ticketQuerySchema.safeParse(
+			stripBlankQueryParams(req.query as Record<string, unknown>),
 		);
-		const parsed = ticketQuerySchema.safeParse(query);
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
@@ -184,12 +181,9 @@ const cancelUserTicket = async (req: Request, res: Response) => {
 
 const getOrgAllTickets = async (req: Request, res: Response) => {
 	try {
-		const query = Object.fromEntries(
-			Object.entries(req.query).filter(
-				([, value]) => typeof value !== "string" || value.trim() !== "",
-			),
+		const parsed = ticketQuerySchema.safeParse(
+			stripBlankQueryParams(req.query as Record<string, unknown>),
 		);
-		const parsed = ticketQuerySchema.safeParse(query);
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
@@ -198,7 +192,10 @@ const getOrgAllTickets = async (req: Request, res: Response) => {
 			});
 		}
 		const userId = req.user!.id;
-		const { tickets, pageCount, totalCount } = await fetchOrganizerTickets(userId, parsed.data);
+		const { tickets, pageCount, totalCount, soldItems } = await fetchOrganizerTickets(
+			userId,
+			parsed.data,
+		);
 		res.status(200).json({
 			status: "success",
 			message: STATUS_CODES[200],
@@ -208,6 +205,7 @@ const getOrgAllTickets = async (req: Request, res: Response) => {
 				limit: parsed.data.limit,
 				totalPages: pageCount,
 				totalItems: totalCount,
+				soldItems,
 			},
 		});
 	} catch (err) {
@@ -320,12 +318,9 @@ const checkinTicket = async (req: Request, res: Response) => {
 
 const getAllTickets = async (req: Request, res: Response) => {
 	try {
-		const query = Object.fromEntries(
-			Object.entries(req.query).filter(
-				([, value]) => typeof value !== "string" || value.trim() !== "",
-			),
+		const parsed = ticketQuerySchema.safeParse(
+			stripBlankQueryParams(req.query as Record<string, unknown>),
 		);
-		const parsed = ticketQuerySchema.safeParse(query);
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",

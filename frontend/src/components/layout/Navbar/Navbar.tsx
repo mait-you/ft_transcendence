@@ -87,6 +87,7 @@ const Navbar = () => {
 						<Modal>
 							<Button
 								variant="ghost-soft"
+								aria-label={t("Navbar.search")}
 								isIconOnly
 								className="hidden sm:inline-flex"
 							>

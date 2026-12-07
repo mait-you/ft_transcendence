@@ -55,6 +55,7 @@ export const HomeCategories = ({ selectedId, onSelect }: HomeCategoriesProps) =>
 							<Button
 								key={item.id ?? "all"}
 								variant="ghost-soft"
+								aria-pressed={selected}
 								onClick={() => onSelect(item.id)}
 								className={`flex h-auto w-full items-center justify-start gap-2 whitespace-normal rounded-lg border-thin border-solid p-3 text-start transition-all md:h-auto ${
 									selected

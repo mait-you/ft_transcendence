@@ -14,20 +14,19 @@ import {
 	createEventSchema,
 	updateEventSchema,
 	eventQuerySchema,
+	organizerEventsQuerySchema,
 } from "../validations/eventValidation.js";
-import { uuidSchema } from "../validations/globalValidation.js";
+import { stripBlankQueryParams, uuidSchema } from "../validations/globalValidation.js";
 import type { Request, Response } from "express";
 import { AppError } from "../utils/errors.js";
 import { prepareImage, saveImage } from "../utils/image.js";
+import { optionalPaginationMeta } from "../utils/pagination.js";
 
 async function getEvents(req: Request, res: Response) {
 	try {
-		const query = Object.fromEntries(
-			Object.entries(req.query).filter(
-				([, value]) => typeof value !== "string" || value.trim() !== "",
-			),
+		const parsed = eventQuerySchema.safeParse(
+			stripBlankQueryParams(req.query as Record<string, unknown>),
 		);
-		const parsed = eventQuerySchema.safeParse(query);
 		if (!parsed.success) {
 			throw new AppError(400, parsed.error.issues[0].message, "VALIDATION_ERROR");
 		}
@@ -65,9 +64,26 @@ async function getEvents(req: Request, res: Response) {
 
 async function getOrganizerEvents(req: Request, res: Response) {
 	try {
-		const events = await fetchEventsByOrganizer(req.user!.id);
-		res.status(200).json({ status: "success", data: events });
+		const parsed = organizerEventsQuerySchema.safeParse(
+			stripBlankQueryParams(req.query as Record<string, unknown>),
+		);
+		if (!parsed.success) {
+			throw new AppError(400, parsed.error.issues[0].message, "VALIDATION_ERROR");
+		}
+		const { events, totalCount } = await fetchEventsByOrganizer(req.user!.id, parsed.data);
+		res.status(200).json({
+			status: "success",
+			data: events,
+			...optionalPaginationMeta(parsed.data, totalCount),
+		});
 	} catch (err: unknown) {
+		if (err instanceof AppError) {
+			return res.status(err.statusCode).json({
+				status: "error",
+				...(err.code && { code: err.code }),
+				message: err.message,
+			});
+		}
 		if (err instanceof Error) {
 			console.error(err.message);
 		}

@@ -113,6 +113,7 @@
 			"roleUser": "مستخدم",
 			"roleOrganizer": "منظم",
 			"roleAdmin": "مشرف",
+			"roleGuest": "زائر",
 			"statusLabel": "الحالة",
 			"allStatuses": "جميع الحالات",
 			"statusActive": "نشط",
@@ -642,9 +643,13 @@
 		}
 	},
 	"EventSearchModal": {
-		"eventsEmpty": "لا توجد فعاليات متاحة.",
+		"closeLabel": "إغلاق البحث",
+		"dateRange": "من {{start}} إلى {{end}}",
+		"dialogLabel": "البحث عن الفعاليات",
 		"eventsError": "فشل تحميل الفعاليات.",
+		"idleHint": "ابدأ الكتابة للبحث عن الفعاليات.",
 		"noResults": "لم يتم العثور على فعاليات.",
+		"resultsLabel": "نتائج البحث",
 		"searchPlaceholder": "ابحث عن الفعاليات..."
 	},
 	"Footer": {
@@ -682,6 +687,7 @@
 		"badge": "الرئيسية",
 		"description": "ابحث عما تحتاجه، أو ابدأ في استكشاف المنصة.",
 		"eventsEmpty": "لا توجد فعاليات متاحة.",
+		"eventsNoResults": "لا توجد فعاليات تطابق عوامل التصفية.",
 		"eventsError": "فشل تحميل الفعاليات.",
 		"searchPlaceholder": "ابحث عن الفعاليات...",
 		"showingEvents_few": "عرض {{count}} فعاليات",
@@ -721,12 +727,12 @@
 		"title": "الفئات"
 	},
 	"HomeEventTabs": {
+		"allUpcoming": "الكل",
 		"label": "تصفية الفعاليات حسب التاريخ",
 		"thisMonth": "هذا الشهر",
 		"thisWeek": "هذا الأسبوع",
 		"thisWeekend": "عطلة نهاية الأسبوع",
-		"today": "اليوم",
-		"all": "الكل"
+		"today": "اليوم"
 	},
 	"HomeHowItWorks": {
 		"label": "كيف يعمل",
@@ -822,6 +828,7 @@
 		"statusActive": "نشطة",
 		"statusCancelled": "ملغاة",
 		"statusUsed": "مستخدمة",
+		"ticketActions": "إجراءات التذكرة",
 		"title": "تذاكرك، كلها في مكان واحد",
 		"viewEvent": "عرض تفاصيل الفعالية"
 	},
@@ -835,9 +842,10 @@
 		"howItWorks": "كيف يعمل",
 		"login": "تسجيل الدخول",
 		"myTickets": "تذاكر الفعاليات",
-		"signup": "إنشاء حساب",
+		"mobileNavigation": "التنقل على الجوال",
 		"primaryNavigation": "التنقل الرئيسي",
-		"mobileNavigation": "التنقل على الجوال"
+		"search": "بحث",
+		"signup": "إنشاء حساب"
 	},
 	"NeedsAttentionSection": {
 		"actionEdit": "تعديل",
@@ -971,6 +979,7 @@
 		"createButton": "إنشاء فعالية"
 	},
 	"Pagination": {
+		"label": "التنقل بين الصفحات",
 		"next": "التالي",
 		"previous": "السابق"
 	},
@@ -1167,9 +1176,6 @@
 	"UseEventDetails": {
 		"loadError": "فشل تحميل الفعالية.",
 		"missingId": "معرّف الفعالية مفقود."
-	},
-	"UseEvents": {
-		"error": "فشل تحميل الفعاليات."
 	},
 	"HomeHero": {
 		"titleStart": "اكتشف تجربتك القادمة",

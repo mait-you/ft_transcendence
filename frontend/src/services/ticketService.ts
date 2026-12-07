@@ -1,6 +1,7 @@
 import type {
 	ApiSuccessResponse,
 	OrganizerTicket,
+	OrganizerTicketsPage,
 	TicketPageMeta,
 	UserTicket,
 	UserTicketsPage,
@@ -8,12 +9,14 @@ import type {
 
 import api from "./api";
 
-type OrganizerTicketsResponse = ApiSuccessResponse<OrganizerTicket[]>;
+type OrganizerTicketsResponse = ApiSuccessResponse<OrganizerTicket[]> & {
+	meta?: TicketPageMeta;
+};
 type UserTicketsResponse = ApiSuccessResponse<UserTicket[]> & { meta: TicketPageMeta };
 
-const fetchOrganizerTickets = async (): Promise<OrganizerTicket[]> => {
+const fetchOrganizerTickets = async (): Promise<OrganizerTicketsPage> => {
 	const response = await api.get<OrganizerTicketsResponse>("/api/tickets/organizer");
-	return response.data.data;
+	return { tickets: response.data.data, meta: response.data.meta };
 };
 
 const fetchMyTickets = async (query?: {

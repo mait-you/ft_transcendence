@@ -113,6 +113,7 @@
 			"roleUser": "User",
 			"roleOrganizer": "Organizer",
 			"roleAdmin": "Admin",
+			"roleGuest": "Guest",
 			"statusLabel": "Status",
 			"allStatuses": "All statuses",
 			"statusActive": "Active",
@@ -639,9 +640,13 @@
 		}
 	},
 	"EventSearchModal": {
-		"eventsEmpty": "No events available.",
+		"closeLabel": "Close search",
+		"dateRange": "{{start}} – {{end}}",
+		"dialogLabel": "Search events",
 		"eventsError": "Failed to load events.",
+		"idleHint": "Start typing to search events.",
 		"noResults": "No events found.",
+		"resultsLabel": "Search results",
 		"searchPlaceholder": "Search events..."
 	},
 	"Footer": {
@@ -679,6 +684,7 @@
 		"loadingEvent": "Loading event...",
 		"description": "Search for what you need, or start exploring the platform.",
 		"eventsEmpty": "No events available.",
+		"eventsNoResults": "No events match your filters.",
 		"eventsError": "Failed to load events.",
 		"searchPlaceholder": "Search events...",
 		"showingEvents_one": "Showing {{count}} event",
@@ -714,12 +720,12 @@
 		"title": "Categories"
 	},
 	"HomeEventTabs": {
+		"allUpcoming": "All",
 		"label": "Filter events by date",
 		"thisMonth": "This Month",
 		"thisWeek": "This Week",
 		"thisWeekend": "This Weekend",
-		"today": "Today",
-		"all": "All"
+		"today": "Today"
 	},
 	"HomeHowItWorks": {
 		"label": "How It Works",
@@ -815,6 +821,7 @@
 		"statusActive": "Active",
 		"statusCancelled": "Cancelled",
 		"statusUsed": "Used",
+		"ticketActions": "Ticket actions",
 		"title": "Your tickets, all in one place",
 		"viewEvent": "View event details"
 	},
@@ -828,9 +835,10 @@
 		"howItWorks": "How It Works",
 		"login": "Log in",
 		"myTickets": "Event Tickets",
-		"signup": "Sign up",
+		"mobileNavigation": "Mobile navigation",
 		"primaryNavigation": "Primary navigation",
-		"mobileNavigation": "Mobile navigation"
+		"search": "Search",
+		"signup": "Sign up"
 	},
 	"NeedsAttentionSection": {
 		"actionEdit": "Edit",
@@ -964,6 +972,7 @@
 		"createButton": "Create Event"
 	},
 	"Pagination": {
+		"label": "Page navigation",
 		"next": "Next",
 		"previous": "Previous"
 	},
@@ -1160,9 +1169,6 @@
 	"UseEventDetails": {
 		"loadError": "Failed to load event.",
 		"missingId": "Missing event ID."
-	},
-	"UseEvents": {
-		"error": "Failed to load events."
 	},
 	"HomeHero": {
 		"titleStart": "Find your next",

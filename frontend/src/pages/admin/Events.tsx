@@ -43,6 +43,7 @@ export const Events = () => {
 
 	const [events, setEvents] = useState<AdminEventDetail[]>([]);
 	const [resultsStatus, setResultsStatus] = useState<ResultTypes>("loading");
+	const [loadError, setLoadError] = useState<string | null>(null);
 	const [actionError, setActionError] = useState<string | null>(null);
 	const [actionLoadingId, setActionLoadingId] = useState<string | null>(null);
 
@@ -60,6 +61,7 @@ export const Events = () => {
 		const loadEvents = async () => {
 			setResultsStatus("loading");
 			setActionError(null);
+			setLoadError(null);
 			try {
 				const data = await fetchAdminEvents({
 					page: currentPage,
@@ -77,10 +79,11 @@ export const Events = () => {
 				setTotalPages(data.totalPages);
 				setTotalEvents(data.totalEvents);
 				setResultsStatus(data.events.length === 0 ? "empty" : "results");
-			} catch {
+			} catch (err) {
 				if (cancelled) {
 					return;
 				}
+				setLoadError(getApiErrorMessage(err, t("AdminEvents.errorLoadFailed")));
 				setResultsStatus("error");
 			}
 		};
@@ -90,7 +93,7 @@ export const Events = () => {
 		return () => {
 			cancelled = true;
 		};
-	}, [currentPage, activeTab, refreshKey]);
+	}, [currentPage, activeTab, refreshKey, t]);
 
 	useAdminRefresh("events", () => setRefreshKey((prev) => prev + 1));
 
@@ -220,7 +223,11 @@ export const Events = () => {
 			<ResultsState
 				loading={resultsStatus === "loading"}
 				error={
-					resultsStatus === "error" ? { message: t("AdminEvents.errorLoadFailed") } : null
+					resultsStatus === "error"
+						? {
+								message: loadError ?? t("AdminEvents.errorLoadFailed"),
+							}
+						: null
 				}
 				isEmpty={
 					resultsStatus === "empty" || (resultsStatus === "results" && totalEvents === 0)
@@ -229,6 +236,7 @@ export const Events = () => {
 				layout="list"
 				skeletonCount={limit}
 				skeletonClassName="h-16 min-w-full bg-surface-raised"
+				onRetry={() => setRefreshKey((prev) => prev + 1)}
 			>
 				<div className="hidden md:block">
 					<Table>
