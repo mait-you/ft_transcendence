@@ -7,10 +7,7 @@ import {
 	fetchUserTicketById,
 	createTicketRecord,
 	fetchOrganizerTickets,
-	fetchOrganizerTicketById,
 	fetchOrganizerTicketByCode,
-	fetchAllTickets,
-	fetchTicketById,
 	updateTicketById,
 } from "../services/ticketService.js";
 import {
@@ -51,38 +48,6 @@ const getUserTickets = async (req: Request, res: Response) => {
 		});
 	} catch (err) {
 		console.error(`Error getting user tickets: ${err}`);
-		res.status(500).json({
-			status: "error",
-			code: "INTERNAL_SERVER_ERROR",
-			message: STATUS_CODES[500],
-		});
-	}
-};
-
-const getUserTicketById = async (req: Request, res: Response) => {
-	try {
-		const userId = req.user!.id;
-		const parsed = uuidSchema.safeParse(req.params.id);
-
-		if (!parsed.success) {
-			return res.status(400).json({
-				status: "error",
-				code: "VALIDATION_ERROR",
-				message: STATUS_CODES[400],
-			});
-		}
-
-		const ticket = await fetchUserTicketById(parsed.data, userId);
-		if (!ticket) {
-			return res.status(404).json({
-				status: "error",
-				code: "NOT_FOUND",
-				message: STATUS_CODES[404],
-			});
-		}
-		res.status(200).json({ status: "success", message: STATUS_CODES[200], data: ticket });
-	} catch (err) {
-		console.error(`Error getting user ticket by id: ${err}`);
 		res.status(500).json({
 			status: "error",
 			code: "INTERNAL_SERVER_ERROR",
@@ -220,38 +185,6 @@ const getOrgAllTickets = async (req: Request, res: Response) => {
 	}
 };
 
-const getOrgTicketById = async (req: Request, res: Response) => {
-	try {
-		const userId = req.user!.id;
-		const parsed = uuidSchema.safeParse(req.params.id);
-
-		if (!parsed.success) {
-			return res.status(400).json({
-				status: "error",
-				code: "VALIDATION_ERROR",
-				message: STATUS_CODES[400],
-			});
-		}
-
-		const ticket = await fetchOrganizerTicketById(parsed.data, userId);
-		if (!ticket) {
-			return res.status(404).json({
-				status: "error",
-				code: "NOT_FOUND",
-				message: STATUS_CODES[404],
-			});
-		}
-		res.status(200).json({ status: "success", message: STATUS_CODES[200], data: ticket });
-	} catch (err) {
-		console.error(`Error getting organization ticket by id: ${err}`);
-		res.status(500).json({
-			status: "error",
-			code: "INTERNAL_SERVER_ERROR",
-			message: STATUS_CODES[500],
-		});
-	}
-};
-
 const checkinTicket = async (req: Request, res: Response) => {
 	const parsed = ticketCheckInFormSchema.safeParse(req.body);
 	if (!parsed.success) {
@@ -318,81 +251,4 @@ const checkinTicket = async (req: Request, res: Response) => {
 	}
 };
 
-const getAllTickets = async (req: Request, res: Response) => {
-	try {
-		const query = Object.fromEntries(
-			Object.entries(req.query).filter(
-				([, value]) => typeof value !== "string" || value.trim() !== "",
-			),
-		);
-		const parsed = ticketQuerySchema.safeParse(query);
-		if (!parsed.success) {
-			return res.status(400).json({
-				status: "error",
-				code: "VALIDATION_ERROR",
-				message: parsed.error.issues[0].message,
-			});
-		}
-		const { tickets, pageCount, totalCount } = await fetchAllTickets(parsed.data);
-		res.status(200).json({
-			status: "success",
-			message: STATUS_CODES[200],
-			data: tickets,
-			meta: {
-				page: parsed.data.page,
-				limit: parsed.data.limit,
-				totalPages: pageCount,
-				totalItems: totalCount,
-			},
-		});
-	} catch (err) {
-		console.error(`Error getting tickets: ${err}`);
-		res.status(500).json({
-			status: "error",
-			code: "INTERNAL_SERVER_ERROR",
-			message: STATUS_CODES[500],
-		});
-	}
-};
-
-const getTicketById = async (req: Request, res: Response) => {
-	try {
-		const parsed = uuidSchema.safeParse(req.params.id);
-		if (!parsed.success) {
-			return res.status(400).json({
-				status: "error",
-				code: "VALIDATION_ERROR",
-				message: STATUS_CODES[400],
-			});
-		}
-
-		const ticket = await fetchTicketById(parsed.data);
-		if (!ticket) {
-			return res.status(404).json({
-				status: "error",
-				code: "NOT_FOUND",
-				message: STATUS_CODES[404],
-			});
-		}
-		res.status(200).json({ status: "success", message: STATUS_CODES[200], data: ticket });
-	} catch (err) {
-		console.error(`Error getting ticket by id: ${err}`);
-		res.status(500).json({
-			status: "error",
-			code: "INTERNAL_SERVER_ERROR",
-			message: STATUS_CODES[500],
-		});
-	}
-};
-
-export {
-	getUserTickets,
-	getUserTicketById,
-	createUserTicket,
-	getOrgAllTickets,
-	getOrgTicketById,
-	getAllTickets,
-	getTicketById,
-	cancelUserTicket,
-	checkinTicket,
-};
+export { getUserTickets, createUserTicket, getOrgAllTickets, cancelUserTicket, checkinTicket };

@@ -1,6 +1,5 @@
 import express from "express";
 import {
-	getUsers,
 	getMe,
 	putMe,
 	putPreferences,
@@ -12,12 +11,11 @@ import {
 	postApplication,
 	deleteApplication,
 } from "../controllers/userController.js";
-import { authenticateUser, optionalAuthenticateUser } from "../middleware/authMiddleware.js";
+import { authenticateUser } from "../middleware/authMiddleware.js";
 import { uploadImage, uploadPdf } from "../middleware/uploadMiddleware.js";
 
 const router = express.Router();
 
-router.get("/", optionalAuthenticateUser, getUsers);
 router.get("/me", authenticateUser, getMe);
 router.put("/me", authenticateUser, putMe);
 router.put("/avatar", authenticateUser, uploadImage, putAvatar);

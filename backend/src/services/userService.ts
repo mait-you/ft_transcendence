@@ -2,7 +2,6 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "../config/prisma.js";
 import type {
 	User,
-	PublicUser,
 	MeUser,
 	UpdatedProfile,
 	UpdatedPreferences,
@@ -14,18 +13,7 @@ import { AppError } from "../utils/errors.js";
 import { notifyAdmins } from "./notificationsService.js";
 import { prepareImage, removeImage, saveImage } from "../utils/image.js";
 import { removePdf, savePdf, validatePdf } from "../utils/pdf.js";
-import type { PaginationQueryInput } from "../validations/globalValidation.js";
 import type { UpdateMeInput, UpdatePreferencesInput } from "../validations/userValidation.js";
-
-const PUBLIC_USER_SELECT = {
-	id: true,
-	display_name: true,
-	avatar_path: true,
-	banner_path: true,
-	bio: true,
-	user_role: true,
-	created_at: true,
-} as const;
 
 const ME_USER_SELECT = {
 	id: true,
@@ -51,70 +39,6 @@ const APPLICATION_SELECT = {
 	submitted_at: true,
 	updated_at: true,
 } as const;
-
-async function fetchAllUsers({
-	page,
-	limit,
-	excludeUserId,
-}: PaginationQueryInput & { excludeUserId?: string }): Promise<{
-	users: PublicUser[];
-	pageCount: number;
-	totalCount: number;
-}> {
-	const [users, meta] = await prisma.users
-		.paginate({
-			where: {
-				is_active: true,
-				...(excludeUserId ? { id: { not: excludeUserId } } : {}),
-			},
-			orderBy: { created_at: "desc" },
-			select: PUBLIC_USER_SELECT,
-		})
-		.withPages({
-			page,
-			limit,
-			includePageCount: true,
-		});
-
-	return {
-		users,
-		pageCount: meta.pageCount,
-		totalCount: meta.totalCount,
-	};
-}
-
-async function searchUsers({
-	page,
-	limit,
-	q,
-	excludeUserId,
-}: PaginationQueryInput & { q: string; excludeUserId?: string }): Promise<{
-	users: PublicUser[];
-	pageCount: number;
-	totalCount: number;
-}> {
-	const [users, meta] = await prisma.users
-		.paginate({
-			where: {
-				is_active: true,
-				...(excludeUserId ? { id: { not: excludeUserId } } : {}),
-				OR: [{ display_name: { contains: q, mode: "insensitive" } }],
-			},
-			orderBy: { created_at: "desc" },
-			select: PUBLIC_USER_SELECT,
-		})
-		.withPages({
-			page,
-			limit,
-			includePageCount: true,
-		});
-
-	return {
-		users,
-		pageCount: meta.pageCount,
-		totalCount: meta.totalCount,
-	};
-}
 
 async function fetchMeById(id: string): Promise<MeUser> {
 	const userMe = await prisma.users.findUnique({
@@ -408,8 +332,6 @@ async function withdrawOrganizerApplication(
 }
 
 export {
-	fetchAllUsers,
-	searchUsers,
 	fetchMeById,
 	checkUserById,
 	updateMe,

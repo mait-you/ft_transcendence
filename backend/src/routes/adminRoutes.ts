@@ -8,7 +8,6 @@ import {
 	changeUserStatus,
 	adminDeleteUser,
 	adminGetEvents,
-	adminGetEvent,
 	adminApproveEvent,
 	adminRejectEvent,
 	adminSuspendEvent,
@@ -31,7 +30,6 @@ router.patch("/users/:id/status", authenticateUser, authorizeRoles("ADMIN"), cha
 router.delete("/users/:id", authenticateUser, authorizeRoles("ADMIN"), adminDeleteUser);
 
 router.get("/events", authenticateUser, authorizeRoles("ADMIN"), adminGetEvents);
-router.get("/events/:id", authenticateUser, authorizeRoles("ADMIN"), adminGetEvent);
 router.patch("/events/:id/approve", authenticateUser, authorizeRoles("ADMIN"), adminApproveEvent);
 router.patch("/events/:id/reject", authenticateUser, authorizeRoles("ADMIN"), adminRejectEvent);
 router.patch("/events/:id/suspend", authenticateUser, authorizeRoles("ADMIN"), adminSuspendEvent);

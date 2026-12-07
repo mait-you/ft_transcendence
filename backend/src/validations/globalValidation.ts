@@ -8,5 +8,3 @@ export const paginationQuerySchema = z
 		limit: z.coerce.number().int().min(1).max(100).default(10),
 	})
 	.strict();
-
-export type PaginationQueryInput = z.infer<typeof paginationQuerySchema>;

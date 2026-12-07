@@ -15,14 +15,6 @@ async function main() {
 	// 1. Seed Users
 	const users: Prisma.usersCreateInput[] = [
 		{
-			email: "user@email.com",
-			hashed_password: hashedPassword,
-			display_name: "Demo User",
-			bio: "lorm epsum.",
-			user_lang: "en" as const,
-			user_role: "USER" as const,
-		},
-		{
 			email: "admin@email.com",
 			hashed_password: hashedPassword,
 			display_name: "admin_name",
@@ -933,7 +925,6 @@ async function main() {
 			event_status: true,
 		},
 	});
-	await prisma.tickets.deleteMany({ where: { ticket_code: { startsWith: "DEMO-" } } });
 	await prisma.notifications.deleteMany({ where: { id: { in: demoIds } } });
 	const publishedEvents = seededEvents.filter((event) => event.event_status === "published");
 	const pendingEvents = seededEvents.filter((event) => event.event_status === "pending");

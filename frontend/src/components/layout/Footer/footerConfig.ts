@@ -33,7 +33,7 @@ const footerColumns = (t: (key: string) => string): Record<UserRole, FooterColum
 		title: t("Footer.organizer"),
 		links: [
 			{ label: t("Footer.dashboard"), to: ROUTES.DASHBOARD },
-			{ label: t("Footer.createEvent"), to: ROUTES.CREATE_EVENT },
+			{ label: t("Footer.createEvent"), to: ROUTES.DASHBOARD_CREATE_EVENT },
 		],
 	};
 

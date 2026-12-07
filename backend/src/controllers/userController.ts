@@ -1,6 +1,4 @@
 import {
-	fetchAllUsers,
-	searchUsers,
 	fetchMeById,
 	updateMe,
 	updatePreferences,
@@ -14,11 +12,7 @@ import {
 } from "../services/userService.js";
 import { uuidSchema } from "../validations/globalValidation.js";
 import { createOrganizerApplicationSchema } from "../validations/organizerApplicationValidation.js";
-import {
-	usersQuerySchema,
-	updateMeSchema,
-	updatePreferencesSchema,
-} from "../validations/userValidation.js";
+import { updateMeSchema, updatePreferencesSchema } from "../validations/userValidation.js";
 import { AppError } from "../utils/errors.js";
 import type { Request, Response } from "express";
 
@@ -38,36 +32,6 @@ function handleError(res: Response, err: unknown): Response {
 	return res
 		.status(500)
 		.json({ status: "error", code: "INTERNAL_SERVER_ERROR", message: "internal server error" });
-}
-
-async function getUsers(req: Request, res: Response): Promise<void | Response> {
-	try {
-		const parsed = usersQuerySchema.safeParse(req.query);
-		if (!parsed.success) {
-			return res.status(400).json({
-				status: "error",
-				code: "INVALID_QUERY",
-				message: parsed.error.issues.map((issue) => issue.message),
-			});
-		}
-		const { page, limit, q } = parsed.data;
-		const excludeUserId = req.user?.id;
-		const { users, pageCount, totalCount } = q
-			? await searchUsers({ page, limit, q, excludeUserId })
-			: await fetchAllUsers({ page, limit, excludeUserId });
-		res.status(200).json({
-			status: "success",
-			data: users,
-			meta: {
-				page,
-				limit,
-				totalPages: pageCount,
-				totalItems: totalCount,
-			},
-		});
-	} catch (err: unknown) {
-		return handleError(res, err);
-	}
 }
 
 async function getMe(req: Request, res: Response): Promise<void | Response> {
@@ -201,7 +165,6 @@ async function deleteApplication(req: Request, res: Response): Promise<void | Re
 }
 
 export {
-	getUsers,
 	getMe,
 	putMe,
 	putPreferences,

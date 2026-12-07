@@ -267,19 +267,6 @@ async function fetchOrganizerTickets(organizerId: string, query: TicketQuery) {
 	return { tickets, pageCount: meta.pageCount, totalCount: meta.totalCount };
 }
 
-async function fetchOrganizerTicketById(ticketId: string, organizerId: string) {
-	return prisma.tickets.findFirst({
-		where: {
-			id: ticketId,
-			status: { not: "pending" },
-			events: {
-				organizer_id: organizerId,
-			},
-		},
-		omit: { stripe_session_id: true },
-	});
-}
-
 async function fetchOrganizerTicketByCode(ticketCode: string, organizerId: string) {
 	return prisma.tickets.findFirst({
 		where: {
@@ -294,30 +281,12 @@ async function fetchOrganizerTicketByCode(ticketCode: string, organizerId: strin
 	});
 }
 
-async function fetchAllTickets(query: TicketQuery) {
-	const [tickets, meta] = await prisma.tickets
-		.paginate({ orderBy: { created_at: "desc" } })
-		.withPages({ page: query.page, limit: query.limit, includePageCount: true });
-	return { tickets, pageCount: meta.pageCount, totalCount: meta.totalCount };
-}
-
-async function fetchTicketById(ticketId: string) {
-	return prisma.tickets.findFirst({
-		where: {
-			id: ticketId,
-		},
-	});
-}
-
 export {
 	canCancelTicket,
 	fetchUserTickets,
 	fetchUserTicketById,
 	createTicketRecord,
 	fetchOrganizerTickets,
-	fetchOrganizerTicketById,
 	fetchOrganizerTicketByCode,
-	fetchAllTickets,
-	fetchTicketById,
 	updateTicketById,
 };

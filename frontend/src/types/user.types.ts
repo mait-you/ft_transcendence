@@ -1,5 +1,3 @@
-import type { Pagination, PaginationQuery } from "./api.types";
-
 export type UserLang = "en" | "ar" | "fr";
 export type UserTheme = "light" | "dark" | "system";
 
@@ -23,11 +21,6 @@ export interface User {
 	created_at: Date;
 	updated_at: Date;
 }
-
-export type PublicUser = Pick<
-	User,
-	"id" | "display_name" | "avatar_path" | "banner_path" | "bio" | "user_role" | "created_at"
->;
 
 export type MeUser = Pick<
 	User,
@@ -66,12 +59,3 @@ export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
 export type AdminUserDetail = AdminUserView & {
 	total_events_created: number | string;
 };
-
-export interface UsersQuery extends PaginationQuery {
-	q?: string;
-}
-
-export interface UsersResponse {
-	users: PublicUser[];
-	meta: Pagination;
-}

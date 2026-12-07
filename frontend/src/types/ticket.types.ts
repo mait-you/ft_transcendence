@@ -10,7 +10,6 @@ export interface OrganizerTicket {
 	phone_number: string | null;
 	amount_paid: string | null;
 	ticket_code: string;
-	qr_code_url: string | null;
 	status: TicketStatus;
 	checked_in_at: string | null;
 	cancelled_at: string | null;

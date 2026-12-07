@@ -3,16 +3,6 @@ export interface ApiSuccessResponse<T> {
 	data: T;
 }
 
-export interface ApiErrorResponse {
-	status: "error" | "fail";
-	message: string;
-}
-
-export interface PaginationQuery {
-	page?: number;
-	limit?: number;
-}
-
 export interface Pagination {
 	page: number;
 	limit: number;

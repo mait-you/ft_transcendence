@@ -148,7 +148,6 @@ export function actionsFor(userId: string): string[] {
 /** Mocked replacement for src/config/socket.ts. */
 export const socketModule = {
 	initSocket: vi.fn(),
-	getIo: vi.fn(),
 	emitToUser: vi.fn(() => true),
 	emitNotification: vi.fn(() => true),
 	disconnectUser: vi.fn(),

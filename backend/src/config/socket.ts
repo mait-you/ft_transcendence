@@ -47,10 +47,6 @@ export function initSocket(server: Server) {
 	return io;
 }
 
-export function getIo() {
-	return io;
-}
-
 export function emitToUser(userId: string, event: string, payload?: unknown) {
 	if (!io) {
 		console.error("io is not initialized");

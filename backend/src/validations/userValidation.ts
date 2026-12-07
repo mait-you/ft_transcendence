@@ -1,9 +1,4 @@
 import { z } from "zod";
-import { paginationQuerySchema } from "./globalValidation.js";
-
-export const usersQuerySchema = paginationQuerySchema.extend({
-	q: z.string().trim().max(255).optional(),
-});
 
 export const updateMeSchema = z
 	.object({
@@ -44,6 +39,5 @@ export const updatePreferencesSchema = z
 		message: "Provide at least one field to update",
 	});
 
-export type UsersQueryInput = z.infer<typeof usersQuerySchema>;
 export type UpdateMeInput = z.infer<typeof updateMeSchema>;
 export type UpdatePreferencesInput = z.infer<typeof updatePreferencesSchema>;

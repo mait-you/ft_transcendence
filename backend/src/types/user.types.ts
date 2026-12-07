@@ -22,11 +22,6 @@ export interface User {
 	updated_at: Date;
 }
 
-export type PublicUser = Pick<
-	User,
-	"id" | "display_name" | "avatar_path" | "banner_path" | "bio" | "user_role" | "created_at"
->;
-
 export type MeUser = Pick<
 	User,
 	| "id"
