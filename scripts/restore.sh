@@ -14,7 +14,7 @@ fi
 
 BACKUP_FILE="/backups/$1"
 
-if [ ! -f "$BACKUP_FILE" ] ||
+if [ -L "$BACKUP_FILE" ] || [ ! -f "$BACKUP_FILE" ] ||
    ! pg_restore --list "$BACKUP_FILE" > /dev/null; then
     echo "Error: Invalid backup" >&2
     exit 1
@@ -25,7 +25,7 @@ RESTORE_OK=0
 
 cleanup() {
     if [ "$DB_CREATED" -eq 1 ] && [ "$RESTORE_OK" -eq 0 ]; then
-        dropdb -w --if-exists recovery_test || true
+        dropdb -w -f --if-exists recovery_test || true
         DB_CREATED=0
     fi
 }
