@@ -10,7 +10,7 @@ import { type BreadcrumbsStyleProps, breadcrumbsStyles } from "./breadcrumbsStyl
 export interface BreadcrumbItem {
 	id: string;
 	label: ReactNode;
-	href?: string;
+	onPress?: () => void;
 }
 
 export interface BreadcrumbsProps
@@ -40,7 +40,7 @@ export const Breadcrumbs = ({
 			separator={
 				<span>
 					<span className={styles.separator()}>
-						{separator ?? <LuChevronRight className="size-full" />}
+						{separator ?? <LuChevronRight className="size-full rtl:rotate-180" />}
 					</span>
 				</span>
 			}
@@ -48,7 +48,7 @@ export const Breadcrumbs = ({
 			{items.map((item, index) => (
 				<HeroBreadcrumbs.Item
 					key={item.id}
-					href={index === items.length - 1 ? undefined : item.href}
+					onPress={index === items.length - 1 ? undefined : item.onPress}
 					className={styles.item()}
 				>
 					{item.label}
