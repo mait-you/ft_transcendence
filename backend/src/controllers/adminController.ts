@@ -349,7 +349,7 @@ async function adminApproveEvent(req: Request, res: Response) {
 				data: event,
 			});
 		}
-		const updated_event = await adminApproveEventById(parsedId.data);
+		const updated_event = await adminApproveEventById(parsedId.data, req.user!.id);
 		if (!updated_event) {
 			return res.status(409).json({
 				status: "error",
@@ -404,7 +404,11 @@ async function adminRejectEvent(req: Request, res: Response) {
 				message: parsedBody.error.issues[0].message,
 			});
 		}
-		const updated_event = await adminRejectEventById(parsedId.data, parsedBody.data.reason);
+		const updated_event = await adminRejectEventById(
+			parsedId.data,
+			parsedBody.data.reason,
+			req.user!.id,
+		);
 		if (!updated_event) {
 			return res.status(409).json({
 				status: "error",

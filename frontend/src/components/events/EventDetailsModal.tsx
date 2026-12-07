@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Modal, Spinner } from "@heroui/react";
+import { useContext, useState } from "react";
+import { Modal, OverlayTriggerStateContext, Spinner } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuCalendar, LuClock, LuMapPin, LuTicket, LuUsers } from "react-icons/lu";
 import { Link, useLocation } from "react-router-dom";
@@ -10,6 +10,7 @@ import { Alert, Avatar, Button, Chip, ResultsState } from "@/components/ui";
 import { PurchaseForm } from "@/components/events/PurchaseForm";
 import { ROUTES } from "@/constants";
 import { useAuth, useCheckoutTicket, useLanguage } from "@/hooks";
+import { useEventInventory } from "@/hooks/useEventInventory";
 import type { Event, OrganizerEvent } from "@/types";
 import { formatDate } from "@/utils/formatDate";
 import formatPrice from "@/utils/formatPrice";
@@ -39,6 +40,11 @@ export const EventDetailsModal = ({
 	onOpenChange,
 }: EventDetailsModalProps) => {
 	const { t } = useTranslation();
+	const overlayState = useContext(OverlayTriggerStateContext);
+	useEventInventory(
+		event.id,
+		(isOpen ?? overlayState?.isOpen ?? true) && event.event_status === "published",
+	);
 	const routeLocation = useLocation();
 	const { language } = useLanguage();
 	const { user, isAuthenticated } = useAuth();

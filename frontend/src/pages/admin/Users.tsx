@@ -13,6 +13,7 @@ import { Alert, Pagination } from "@/components/ui";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/hooks/auth/useAuth";
+import { useAdminRefresh } from "@/hooks/useAdminRefresh";
 import { getApiErrorMessage } from "@/utils/apiError";
 import {
 	fetchAdminUsers,
@@ -49,6 +50,8 @@ export const Users = () => {
 	const [refreshKey, setRefreshKey] = useState(0);
 
 	useEffect(() => {
+		let cancelled = false;
+
 		const loadUsers = async () => {
 			setResultsStatus("loading");
 			setActionError(null);
@@ -60,18 +63,35 @@ export const Users = () => {
 					status: statusFilter === "all" ? undefined : statusFilter,
 					search: searchQuery.trim() || undefined,
 				});
+				if (cancelled) {
+					return;
+				}
+				// A live refresh can leave this page past the last one: move back.
+				if (data.users.length === 0 && currentPage > 1 && data.totalPages > 0) {
+					setCurrentPage(data.totalPages);
+					return;
+				}
 
 				setUsers(data.users);
 				setTotalPages(data.totalPages);
 				setTotalUsers(data.totalUsers);
 				setResultsStatus(data.users.length === 0 ? "empty" : "results");
 			} catch {
+				if (cancelled) {
+					return;
+				}
 				setResultsStatus("error");
 			}
 		};
 
 		loadUsers();
+
+		return () => {
+			cancelled = true;
+		};
 	}, [currentPage, searchQuery, roleFilter, statusFilter, refreshKey]);
+
+	useAdminRefresh("users", () => setRefreshKey((prev) => prev + 1));
 
 	const handleConfirmStatus = async (targetUser: AdminUserView) => {
 		try {
@@ -82,7 +102,9 @@ export const Users = () => {
 			setRefreshKey((prev) => prev + 1);
 			setUserForStatus(null);
 		} catch (error) {
-			console.error("Failed to update user status:", error);
+			if (import.meta.env.DEV) {
+				console.error("Failed to update user status:", error);
+			}
 			setActionError(getApiErrorMessage(error, t("AdminUsers.table.errorLoadFailed")));
 		} finally {
 			setIsUpdatingStatus(false);
@@ -97,7 +119,9 @@ export const Users = () => {
 			setRefreshKey((prev) => prev + 1);
 			setUserForRole(null);
 		} catch (error) {
-			console.error("Failed to update user role:", error);
+			if (import.meta.env.DEV) {
+				console.error("Failed to update user role:", error);
+			}
 			setActionError(getApiErrorMessage(error, t("AdminUsers.table.errorLoadFailed")));
 		} finally {
 			setIsUpdatingRole(false);
@@ -115,7 +139,9 @@ export const Users = () => {
 				setRefreshKey((prev) => prev + 1);
 			}
 		} catch (error) {
-			console.error("Failed to delete user:", error);
+			if (import.meta.env.DEV) {
+				console.error("Failed to delete user:", error);
+			}
 			setActionError(getApiErrorMessage(error, t("AdminUsers.table.errorDeleteFailed")));
 		} finally {
 			setUserForDelete(null);

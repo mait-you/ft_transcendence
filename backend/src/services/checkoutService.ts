@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import Stripe from "stripe";
 
 import { prisma } from "../config/prisma.js";
+import { emitEventInventory } from "../config/socket.js";
 import { getStripe, toMinorUnits } from "../config/stripe.js";
 import type { ticketPurchaseForm } from "../types/ticket.types.js";
 import { AppError } from "../utils/errors.js";
@@ -137,10 +138,11 @@ async function createCheckoutSession(
 		throw new AppError(409, "Too many checkouts in progress", "TOO_MANY_CHECKOUTS");
 	}
 
-	const ticket = await prisma.$transaction(async (tx) => {
+	const reservation = await prisma.$transaction(async (tx) => {
 		// Serialize per user so the cap and the "already starting" check cannot be
-		// passed twice by concurrent requests.
-		await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${userId}))::text AS lock`;
+		// passed twice by concurrent requests. The key is lowercased so every
+		// booking path and user deletion agree on the same lock.
+		await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${userId.toLowerCase()}))::text AS lock`;
 		const pending = await tx.tickets.findMany({
 			where: { user_id: userId, status: "pending" },
 			select: { event_id: true },
@@ -165,7 +167,7 @@ async function createCheckoutSession(
 			}
 		}
 
-		return tx.tickets.create({
+		const ticket = await tx.tickets.create({
 			data: {
 				first_name: data.firstName,
 				last_name: data.lastName,
@@ -179,7 +181,23 @@ async function createCheckoutSession(
 				currency: "mad",
 			},
 		});
+
+		const updated = await tx.events.findUnique({
+			where: { id: event.id },
+			select: { remaining_tickets: true, event_status: true },
+		});
+		return {
+			ticket,
+			reserved: event.remaining_tickets !== null && event.event_capacity !== null,
+			remaining: updated?.remaining_tickets ?? null,
+			eventStatus: updated?.event_status ?? event.event_status,
+		};
 	});
+
+	const { ticket, reserved, remaining, eventStatus } = reservation;
+	if (reserved && eventStatus === "published" && remaining !== null) {
+		emitEventInventory(event.id, remaining);
+	}
 
 	const sessionParams = {
 		mode: "payment",

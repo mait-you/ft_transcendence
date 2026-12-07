@@ -49,7 +49,9 @@ export type UpdatedProfile = Partial<Pick<MeUser, "display_name" | "bio" | "loca
 export type UpdatedPreferences = Partial<Pick<MeUser, "user_lang" | "user_theme">>;
 export type UpdatedAvatar = Pick<MeUser, "avatar_path">;
 export type UpdatedBanner = Pick<MeUser, "banner_path">;
-export type UpdatedUserFields = UpdatedProfile | UpdatedPreferences | UpdatedAvatar | UpdatedBanner;
+export type UpdatedUserRole = Pick<MeUser, "user_role">;
+export type UpdatedUserFields =
+	UpdatedProfile | UpdatedPreferences | UpdatedAvatar | UpdatedBanner | UpdatedUserRole;
 
 export interface PreferencesInput {
 	userLang?: UserLang;

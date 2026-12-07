@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LuCalendar, LuTicket } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
@@ -8,6 +7,7 @@ import { Button } from "@/components/ui";
 import { DashboardEventsSection } from "@/components/layout/dashboard/DashboardEventsSection";
 import type { ResultTypes } from "@/components/layout/dashboard/events/DataTable";
 import { ROUTES } from "@/constants";
+import { useEventSelection } from "@/hooks/events/useEventSelection";
 import { useLanguage } from "@/hooks/language/useLanguage";
 import type { OrganizerEvent } from "@/types";
 import { formatDate } from "@/utils/formatDate";
@@ -21,8 +21,12 @@ export const PublishedEventsSection = ({ events, resultsStatus }: PublishedEvent
 	const { t } = useTranslation();
 	const { language } = useLanguage();
 	const navigate = useNavigate();
-	const [eventToView, setEventToView] = useState<OrganizerEvent | null>(null);
-	const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+	const {
+		selectedEvent: eventToView,
+		isOpen: isDetailsOpen,
+		openEvent,
+		onOpenChange: handleDetailsOpenChange,
+	} = useEventSelection(events);
 
 	const publishedEvents = events
 		.filter((event) => event.event_status === "published")
@@ -97,8 +101,7 @@ export const PublishedEventsSection = ({ events, resultsStatus }: PublishedEvent
 									className="text-primary"
 									size="sm"
 									onClick={() => {
-										setEventToView(event);
-										setIsDetailsOpen(true);
+										openEvent(event.id);
 									}}
 								>
 									{t("PublishedEventsSection.actionView")}
@@ -113,7 +116,7 @@ export const PublishedEventsSection = ({ events, resultsStatus }: PublishedEvent
 				<EventDetailsModal
 					event={eventToView}
 					isOpen={isDetailsOpen}
-					onOpenChange={setIsDetailsOpen}
+					onOpenChange={handleDetailsOpenChange}
 				/>
 			)}
 		</>

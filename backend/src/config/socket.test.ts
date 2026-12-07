@@ -21,6 +21,7 @@ const fakeSocket = (auth: Record<string, unknown> = {}) =>
 		handshake: { auth },
 		data: {} as { userId?: string },
 		join: vi.fn(),
+		leave: vi.fn(),
 		emit: vi.fn(),
 		on: vi.fn(),
 	}) as unknown as Socket & { join: ReturnType<typeof vi.fn> };

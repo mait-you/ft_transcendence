@@ -1,4 +1,5 @@
 import { prisma } from "../config/prisma.js";
+import { emitAdminRefresh } from "../config/socket.js";
 import type { User, AuthUserResponse } from "../types/user.types.js";
 
 const AUTH_USER_SELECT = {
@@ -46,6 +47,7 @@ async function createUser(
 		},
 		select: AUTH_USER_SELECT,
 	});
+	emitAdminRefresh("users");
 	return newUser;
 }
 
