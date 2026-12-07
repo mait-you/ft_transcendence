@@ -113,12 +113,11 @@ export const PublishedEventsSection = ({ events, resultsStatus }: PublishedEvent
 				})}
 			</DashboardEventsSection>
 
-			<Modal
-				isOpen={isDetailsOpen && eventToView !== null}
-				onOpenChange={handleDetailsOpenChange}
-			>
-				{eventToView && <EventDetailsModal event={eventToView} />}
-			</Modal>
+			{eventToView && (
+				<Modal isOpen={isDetailsOpen} onOpenChange={handleDetailsOpenChange}>
+					<EventDetailsModal event={eventToView} />
+				</Modal>
+			)}
 		</>
 	);
 };

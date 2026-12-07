@@ -215,12 +215,11 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 					</Modal.Dialog>
 				</Modal.Container>
 			</Modal.Backdrop>
-			<Modal
-				isOpen={isDetailsOpen && selectedEvent !== null}
-				onOpenChange={handleDetailsOpenChange}
-			>
-				{selectedEvent && <EventDetailsModal event={selectedEvent} />}
-			</Modal>
+			{selectedEvent && (
+				<Modal isOpen={isDetailsOpen} onOpenChange={handleDetailsOpenChange}>
+					<EventDetailsModal event={selectedEvent} />
+				</Modal>
+			)}
 		</>
 	);
 };
