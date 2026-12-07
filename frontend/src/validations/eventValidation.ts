@@ -1,8 +1,7 @@
+import type { TFunction } from "i18next";
 import { z } from "zod";
 
-type Translator = (key: string) => string;
-
-const getEventFormSchema = (t: Translator) =>
+const getEventFormSchema = (t: TFunction) =>
 	z
 		.object({
 			title: z
@@ -56,12 +55,14 @@ const getEventFormSchema = (t: Translator) =>
 				.number()
 				.int(t("EventForm.validation.capacityInteger"))
 				.positive(t("EventForm.validation.capacityPositive"))
+				.max(1000000, t("EventForm.validation.capacityMax"))
 				.optional()
 				.nullable(),
 
 			price: z
 				.number(t("EventForm.validation.priceNumber"))
 				.min(0, t("EventForm.validation.priceNegative"))
+				.max(999999, t("EventForm.validation.priceMax"))
 				.default(0),
 		})
 		.refine(
@@ -82,7 +83,7 @@ const getEventFormSchema = (t: Translator) =>
 			},
 		);
 
-export const getCreateEventSchema = (t: Translator) =>
+export const getCreateEventSchema = (t: TFunction) =>
 	getEventFormSchema(t)
 		.refine((data) => !data.startDate || new Date(data.startDate) > new Date(), {
 			message: t("EventForm.validation.startInFuture"),
@@ -96,7 +97,7 @@ export const getCreateEventSchema = (t: Translator) =>
 const toMinutes = (value: string) => Math.floor(new Date(value).getTime() / 60000);
 
 export const getUpdateEventSchema = (
-	t: Translator,
+	t: TFunction,
 	original: { startDate: string; endDate: string },
 ) =>
 	getEventFormSchema(t)

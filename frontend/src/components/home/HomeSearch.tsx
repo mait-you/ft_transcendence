@@ -18,6 +18,7 @@ export const HomeSearch = ({ state, onChange, onClear }: HomeSearchProps) => {
 			<TextField aria-label={t("Home.searchPlaceholder")}>
 				<Input
 					type="search"
+					maxLength={255}
 					value={state.q}
 					onChange={(event) => onChange("q", event.target.value)}
 					placeholder={t("Home.searchPlaceholder")}

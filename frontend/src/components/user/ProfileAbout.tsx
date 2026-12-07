@@ -48,7 +48,7 @@ export const ProfileAbout = ({
 			label: t("ProfileAbout.displayName"),
 			value: user.display_name,
 			fallback: t("ProfileAbout.noDisplayName"),
-			maxLength: 80,
+			maxLength: 30,
 		},
 		{
 			field: "bio" as AboutField,

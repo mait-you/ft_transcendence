@@ -1,12 +1,14 @@
+import type { TFunction } from "i18next";
 import { z } from "zod";
 
-export const getLoginSchema = (t: (key: string) => string) =>
+export const getLoginSchema = (t: TFunction) =>
 	z.object({
 		email: z
 			.string()
 			.trim()
 			.toLowerCase()
 			.min(1, t("AuthValidation.emailRequired"))
+			.max(255, t("AuthValidation.emailMax"))
 			.pipe(z.email(t("AuthValidation.emailInvalid"))),
 		password: z
 			.string()
@@ -15,7 +17,7 @@ export const getLoginSchema = (t: (key: string) => string) =>
 			.max(100, t("AuthValidation.passwordInvalid")),
 	});
 
-export const getRegisterSchema = (t: (key: string) => string) =>
+export const getRegisterSchema = (t: TFunction) =>
 	z
 		.object({
 			displayName: z
@@ -29,6 +31,7 @@ export const getRegisterSchema = (t: (key: string) => string) =>
 				.trim()
 				.toLowerCase()
 				.min(1, t("AuthValidation.emailRequired"))
+				.max(255, t("AuthValidation.emailMax"))
 				.pipe(z.email(t("AuthValidation.emailInvalid"))),
 			password: z
 				.string()

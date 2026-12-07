@@ -254,6 +254,7 @@
 	"AuthValidation": {
 		"confirmPasswordRequired": "Please confirm your password",
 		"emailInvalid": "Invalid email format",
+		"emailMax": "Email is too long (max 255 characters)",
 		"emailRequired": "Email is required",
 		"nameMax": "Name is too long (max 30 characters)",
 		"nameMin": "Name must be at least 2 characters",
@@ -298,6 +299,7 @@
 		"reachClientsDescription": "Families and companies find your events on the platform.",
 		"reachClientsTitle": "Reach more clients",
 		"reasonLabel": "Why do you want to become an organizer?",
+		"reasonMax": "Reason must be 1000 characters or fewer.",
 		"reasonPlaceholder": "Tell us why...",
 		"reasonRequired": "Please tell us why you want to become an organizer.",
 		"status": {
@@ -514,6 +516,8 @@
 			"errorTitle": "Unable to complete booking",
 			"viewTickets": "View my tickets",
 			"required": "This field is required.",
+			"nameMax": "Must be {{max}} characters or fewer.",
+			"emailMax": "Email must be {{max}} characters or fewer.",
 			"invalidEmail": "Enter a valid email address.",
 			"invalidPhone": "Enter a Moroccan mobile number, for example 0612345678."
 		}
@@ -616,8 +620,10 @@
 			"locationMax": "Location must be less than 255 characters",
 			"capacityInteger": "Capacity must be an integer",
 			"capacityPositive": "Capacity must be greater than 0",
+			"capacityMax": "Capacity must be at most 1,000,000",
 			"priceNumber": "Price must be a number",
 			"priceNegative": "Price cannot be negative",
+			"priceMax": "Price must be at most 999,999",
 			"endBeforeStart": "End date must be after start date",
 			"startInFuture": "Event start date must be in the future",
 			"endInFuture": "Event end date must be in the future"
@@ -966,6 +972,7 @@
 	"Profile": {
 		"bioMax": "Bio must be less than {{max}} characters",
 		"displayNameMax": "Display name must be {{max}} characters or fewer",
+		"displayNameMin": "Display name must be at least {{min}} characters",
 		"displayNameRequired": "Display name cannot be empty",
 		"errorMessage": "We couldn't save your changes. Please try again.",
 		"errorTitle": "Profile not updated",
