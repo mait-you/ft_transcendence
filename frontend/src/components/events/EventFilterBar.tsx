@@ -31,7 +31,7 @@ const FilterDropdown = ({
 		<Button
 			variant="secondary"
 			size="sm"
-			aria-label={ariaLabel}
+			aria-label={`${ariaLabel}: ${label}`}
 			className="inline-flex items-center gap-1"
 		>
 			{label}

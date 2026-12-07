@@ -639,8 +639,8 @@
 		"closeLabel": "Fermer la recherche",
 		"dateRange": "Du {{start}} au {{end}}",
 		"dialogLabel": "Rechercher des événements",
-		"eventsEmpty": "Aucun événement disponible.",
 		"eventsError": "Échec du chargement des événements.",
+		"idleHint": "Commencez à saisir pour rechercher des événements.",
 		"noResults": "Aucun événement trouvé.",
 		"resultsLabel": "Résultats de recherche",
 		"searchPlaceholder": "Rechercher des événements..."
@@ -680,6 +680,7 @@
 		"badge": "Accueil",
 		"description": "Recherchez ce dont vous avez besoin ou commencez à explorer la plateforme.",
 		"eventsEmpty": "Aucun événement disponible.",
+		"eventsNoResults": "Aucun événement ne correspond à vos filtres.",
 		"eventsError": "Échec du chargement des événements.",
 		"searchPlaceholder": "Rechercher des événements...",
 		"showingEvents_one": "{{count}} événement affiché",

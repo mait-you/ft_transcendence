@@ -49,12 +49,6 @@ const fetchEventPage = async (query: EventQuery = {}, signal?: AbortSignal): Pro
 	};
 };
 
-const fetchEvents = async (): Promise<Event[]> => {
-	const { events } = await fetchEventPage({ limit: 50, sort: "created_at:desc" });
-
-	return events;
-};
-
 type organizerEventsResponse = ApiSuccessResponse<OrganizerEvent[]>;
 
 const fetchOrganizerEvents = async (): Promise<OrganizerEvent[]> => {
@@ -102,7 +96,6 @@ export {
 	createEvent,
 	fetchEventById,
 	fetchEventPage,
-	fetchEvents,
 	fetchOrganizerEvents,
 	submitEvent,
 	PublishEvent,

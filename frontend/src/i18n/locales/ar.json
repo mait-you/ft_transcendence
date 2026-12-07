@@ -642,8 +642,8 @@
 		"closeLabel": "إغلاق البحث",
 		"dateRange": "من {{start}} إلى {{end}}",
 		"dialogLabel": "البحث عن الفعاليات",
-		"eventsEmpty": "لا توجد فعاليات متاحة.",
 		"eventsError": "فشل تحميل الفعاليات.",
+		"idleHint": "ابدأ الكتابة للبحث عن الفعاليات.",
 		"noResults": "لم يتم العثور على فعاليات.",
 		"resultsLabel": "نتائج البحث",
 		"searchPlaceholder": "ابحث عن الفعاليات..."
@@ -683,6 +683,7 @@
 		"badge": "الرئيسية",
 		"description": "ابحث عما تحتاجه، أو ابدأ في استكشاف المنصة.",
 		"eventsEmpty": "لا توجد فعاليات متاحة.",
+		"eventsNoResults": "لا توجد فعاليات تطابق عوامل التصفية.",
 		"eventsError": "فشل تحميل الفعاليات.",
 		"searchPlaceholder": "ابحث عن الفعاليات...",
 		"showingEvents_few": "عرض {{count}} فعاليات",

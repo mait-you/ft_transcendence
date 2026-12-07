@@ -51,6 +51,9 @@ const publicEventSelect = {
 	},
 } as const satisfies Prisma.eventsSelect;
 
+type PublicEventRecord = Prisma.eventsGetPayload<{ select: typeof publicEventSelect }>;
+export type PublicEvent = Omit<PublicEventRecord, "price"> & { price: string };
+
 const eventWithDetailsSelect = {
 	...publicEventSelect,
 	rejection_reason: true,
@@ -139,7 +142,7 @@ function buildEventWhere(query: EventQueryInput): Prisma.eventsWhereInput {
 
 async function fetchAllEvents(
 	query: EventQueryInput,
-): Promise<{ events: EventWithDetails[]; pageCount: number; totalCount: number }> {
+): Promise<{ events: PublicEvent[]; pageCount: number; totalCount: number }> {
 	const [events, meta] = await prisma.events
 		.paginate({
 			where: buildEventWhere(query),

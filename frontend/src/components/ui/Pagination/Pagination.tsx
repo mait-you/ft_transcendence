@@ -72,8 +72,8 @@ export const Pagination = ({
 
 	return (
 		<HeroPagination
-			aria-label={props["aria-label"] ?? t("Pagination.label")}
 			{...props}
+			aria-label={props["aria-label"] ?? t("Pagination.label")}
 			className={styles.base({ className })}
 		>
 			<HeroPagination.Content className={styles.content()}>

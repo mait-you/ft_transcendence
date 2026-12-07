@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
 import { fetchEventPage } from "@/services/eventService";
@@ -7,6 +7,7 @@ import { getApiErrorMessage } from "@/utils/apiError";
 
 export interface UseEventPageOptions {
 	enabled?: boolean;
+	keepPreviousData?: boolean;
 }
 
 export const useEventPage = (
@@ -20,6 +21,7 @@ export const useEventPage = (
 		queryKey: ["events", "page", filters, page, limit],
 		queryFn: ({ signal }) => fetchEventPage({ ...filters, page, limit }, signal),
 		enabled: options.enabled ?? true,
+		placeholderData: options.keepPreviousData ? keepPreviousData : undefined,
 	});
 
 	const meta: EventPageMeta = data?.meta ?? {

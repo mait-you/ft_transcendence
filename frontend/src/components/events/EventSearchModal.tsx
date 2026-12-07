@@ -33,7 +33,7 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 		hasQuery ? { q: debouncedQuery } : {},
 		1,
 		20,
-		{ enabled: isOpen && hasQuery },
+		{ enabled: isOpen && hasQuery, keepPreviousData: true },
 	);
 
 	useEffect(() => {
@@ -67,7 +67,7 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 
 	const formatRangeDate = (date: string) => {
 		const formatted = formatDate(date, language);
-		return `${formatted.day} ${formatted.month}, ${formatted.hour}:${formatted.minute}`;
+		return `${formatted.day} ${formatted.month}, ${formatted.time}`;
 	};
 
 	const openEvent = (id: string, close?: () => void) => {
@@ -104,7 +104,6 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 										variant="ghost"
 										value={searchTxt}
 										onChange={setSearchTxt}
-										maxLength={255}
 										placeholder={t("EventSearchModal.searchPlaceholder")}
 										className="min-w-0 flex-1"
 										autoFocus
@@ -126,8 +125,8 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 									</Button>
 								</Modal.Header>
 
-								{hasQuery && (
-									<Modal.Body>
+								<Modal.Body>
+									{hasQuery ? (
 										<ResultsState
 											loading={loading}
 											error={error ? { message: error } : null}
@@ -178,8 +177,12 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 												</ListBox>
 											</OverlayScrollbarsComponent>
 										</ResultsState>
-									</Modal.Body>
-								)}
+									) : (
+										<p className="px-4 py-8 text-sm text-secondary">
+											{t("EventSearchModal.idleHint")}
+										</p>
+									)}
+								</Modal.Body>
 							</>
 						)}
 					</Modal.Dialog>

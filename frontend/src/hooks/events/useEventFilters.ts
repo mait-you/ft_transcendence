@@ -58,9 +58,14 @@ const clampPrice = (value: number | undefined) => {
 
 const sliceFilterText = (value: string | null) => (value ?? "").slice(0, MAX_FILTER_TEXT_LENGTH);
 
+const LOCAL_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
 const toLocalDateInput = (value: string | null) => {
 	if (!value) {
 		return undefined;
+	}
+	if (LOCAL_DATE_PATTERN.test(value)) {
+		return value;
 	}
 	const parsed = new Date(value);
 	if (Number.isNaN(parsed.getTime())) {
@@ -290,8 +295,19 @@ export const useEventFilters = () => {
 		);
 		setOrDeleteParam(next, "minPrice", filters.minPrice);
 		setOrDeleteParam(next, "maxPrice", filters.maxPrice);
-		setOrDeleteParam(next, "from", filters.from);
-		setOrDeleteParam(next, "to", filters.to);
+		const dateRange = state.date.kind === "range" ? state.date : null;
+		const hasValidDateRange =
+			dateRange !== null &&
+			!(dateRange.from && dateRange.to && dateRange.from > dateRange.to);
+		if (dateRange === null) {
+			setOrDeleteParam(next, "from", undefined);
+			setOrDeleteParam(next, "to", undefined);
+		} else if (dateExplicit) {
+			const from = hasValidDateRange ? dateRange.from : "";
+			const to = hasValidDateRange ? dateRange.to : "";
+			setOrDeleteParam(next, "from", from || undefined);
+			setOrDeleteParam(next, "to", to || undefined);
+		}
 		setOrDeleteParam(next, "upcoming", filters.upcoming ? "true" : undefined);
 		setOrDeleteParam(next, "sort", filters.sort === DEFAULT_SORT ? undefined : filters.sort);
 
@@ -302,7 +318,7 @@ export const useEventFilters = () => {
 			pendingParamsRef.current = next;
 			setSearchParams(next, { replace: true });
 		}
-	}, [filters, search, searchParams, setSearchParams]);
+	}, [filters, state.date, dateExplicit, search, searchParams, setSearchParams]);
 
 	const setFilter = <K extends keyof EventFilterState>(key: K, value: EventFilterState[K]) => {
 		if (key === "date") {

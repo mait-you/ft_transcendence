@@ -24,12 +24,9 @@ import { optionalPaginationMeta } from "../utils/pagination.js";
 
 async function getEvents(req: Request, res: Response) {
 	try {
-		const query = Object.fromEntries(
-			Object.entries(req.query).filter(
-				([, value]) => typeof value !== "string" || value.trim() !== "",
-			),
+		const parsed = eventQuerySchema.safeParse(
+			stripBlankQueryParams(req.query as Record<string, unknown>),
 		);
-		const parsed = eventQuerySchema.safeParse(query);
 		if (!parsed.success) {
 			throw new AppError(400, parsed.error.issues[0].message, "VALIDATION_ERROR");
 		}

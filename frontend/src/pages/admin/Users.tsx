@@ -54,6 +54,7 @@ export const Users = () => {
 	const search = searchParams.toString();
 	const syncedSearchRef = useRef(search);
 	const skipUrlWriteRef = useRef(false);
+	const pendingClampRef = useRef<{ search: string; page: number } | null>(null);
 	const setSearchParamsRef = useRef(setSearchParams);
 
 	useEffect(() => {
@@ -102,7 +103,7 @@ export const Users = () => {
 				setTotalPages(data.totalPages);
 				setTotalUsers(data.totalUsers);
 				if (data.totalPages > 0 && currentPage > data.totalPages) {
-					// Let the URL drive the clamped page so the link stays in sync.
+					// Clamp through the synced page state instead of a full rehydrate.
 					setSearchParamsRef.current(
 						(current) => {
 							const next = new URLSearchParams(current);
@@ -111,6 +112,10 @@ export const Users = () => {
 							} else {
 								next.delete("page");
 							}
+							pendingClampRef.current = {
+								search: next.toString(),
+								page: data.totalPages,
+							};
 							return next;
 						},
 						{ replace: true },
@@ -141,6 +146,13 @@ export const Users = () => {
 		}
 
 		syncedSearchRef.current = search;
+		const pendingClamp = pendingClampRef.current;
+		if (pendingClamp && pendingClamp.search === search) {
+			pendingClampRef.current = null;
+			skipUrlWriteRef.current = true;
+			setCurrentPage(pendingClamp.page);
+			return;
+		}
 		const nextSearch = readSearchParam(searchParams);
 
 		skipUrlWriteRef.current = true;

@@ -639,8 +639,8 @@
 		"closeLabel": "Close search",
 		"dateRange": "{{start}} – {{end}}",
 		"dialogLabel": "Search events",
-		"eventsEmpty": "No events available.",
 		"eventsError": "Failed to load events.",
+		"idleHint": "Start typing to search events.",
 		"noResults": "No events found.",
 		"resultsLabel": "Search results",
 		"searchPlaceholder": "Search events..."
@@ -680,6 +680,7 @@
 		"loadingEvent": "Loading event...",
 		"description": "Search for what you need, or start exploring the platform.",
 		"eventsEmpty": "No events available.",
+		"eventsNoResults": "No events match your filters.",
 		"eventsError": "Failed to load events.",
 		"searchPlaceholder": "Search events...",
 		"showingEvents_one": "Showing {{count}} event",

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Tabs } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 
@@ -47,8 +47,8 @@ export interface HomeEventTabsProps {
 	advancedFilters?: EventFilters;
 	allDatesSelected?: boolean;
 	onClearDateRange?: () => void;
-	page?: number;
-	onPageChange?: (page: number) => void;
+	page: number;
+	onPageChange: (page: number) => void;
 }
 
 export const HomeEventTabs = ({
@@ -61,33 +61,6 @@ export const HomeEventTabs = ({
 }: HomeEventTabsProps) => {
 	const { t } = useTranslation();
 	const [activeTab, setActiveTab] = useState<EventTab>("all");
-	const filterKey = JSON.stringify({
-		activeTab,
-		categoryId,
-		advancedFilters: advancedFilters ?? {},
-	});
-
-	const [paginationState, setPaginationState] = useState({
-		key: filterKey,
-		page: 1,
-	});
-
-	// Filters and tabs invalidate the current page, so fall back to page 1.
-	const isPageControlled = page !== undefined;
-	const currentPage = isPageControlled
-		? page
-		: paginationState.key === filterKey
-			? paginationState.page
-			: 1;
-	const setPage = useCallback(
-		(nextPage: number) => {
-			if (!isPageControlled) {
-				setPaginationState({ key: filterKey, page: nextPage });
-			}
-			onPageChange?.(nextPage);
-		},
-		[filterKey, isPageControlled, onPageChange],
-	);
 
 	const tabFilters = useMemo(() => getTabFilters(activeTab, categoryId), [activeTab, categoryId]);
 	const filters = useMemo<EventFilters>(() => {
@@ -100,31 +73,31 @@ export const HomeEventTabs = ({
 				? undefined
 				: tabFilters.upcoming;
 
+		const fromDate = hasCustomRange ? defined.from : tabFilters.from;
+		const toDate = hasCustomRange ? defined.to : tabFilters.to;
+
 		return {
 			...tabFilters,
 			...defined,
 			upcoming,
-			from: hasCustomRange ? defined.from : (defined.from ?? tabFilters.from),
-			to: hasCustomRange ? defined.to : (defined.to ?? tabFilters.to),
+			from: fromDate,
+			to: toDate,
 			categoryId: defined.categoryId ?? categoryId,
 			sort: defined.sort ?? tabFilters.sort,
 		};
 	}, [tabFilters, advancedFilters, allDatesSelected, activeTab, categoryId]);
-	const {
-		events,
-		meta: pagination,
-		loading,
-		error,
-		refetch,
-	} = useEventPage(filters, currentPage, 6);
+	const { events, meta: pagination, loading, error, refetch } = useEventPage(filters, page, 6);
 
 	// Out-of-range pages (e.g. a shared ?page=5 link) must fall back to the last page.
 	useEffect(() => {
-		if (pagination.totalPages > 0 && currentPage > pagination.totalPages) {
-			// eslint-disable-next-line react-hooks/set-state-in-effect -- recover a stale page after the server reports fewer pages
-			setPage(pagination.totalPages);
+		if (pagination.totalPages > 0 && page > pagination.totalPages) {
+			onPageChange(pagination.totalPages);
 		}
-	}, [currentPage, pagination.totalPages, setPage]);
+	}, [page, pagination.totalPages, onPageChange]);
+
+	const hasAdvancedFilters = Object.entries(advancedFilters ?? {}).some(
+		([key, value]) => key !== "sort" && key !== "categoryId" && value !== undefined,
+	);
 
 	const tabs = [
 		{ id: "all", label: t("HomeEventTabs.allUpcoming") },
@@ -151,7 +124,7 @@ export const HomeEventTabs = ({
 						onSelectionChange={(key) => {
 							setActiveTab(String(key) as EventTab);
 							onClearDateRange?.();
-							setPage(1);
+							onPageChange(1);
 						}}
 						className="min-w-0 max-w-full"
 					>
@@ -180,7 +153,7 @@ export const HomeEventTabs = ({
 				loading={loading}
 				error={error ? { message: error } : null}
 				isEmpty={events.length === 0}
-				emptyMessage={t("Home.eventsEmpty")}
+				emptyMessage={t(hasAdvancedFilters ? "Home.eventsNoResults" : "Home.eventsEmpty")}
 				layout="grid"
 				skeletonClassName="h-100 rounded-2xl sm:h-125"
 				skeletonCount={6}
@@ -196,9 +169,9 @@ export const HomeEventTabs = ({
 			<div className="flex min-h-9 items-center justify-center md:min-h-8">
 				{pagination.totalPages > 1 && (
 					<Pagination
-						page={currentPage}
+						page={page}
 						totalPages={pagination.totalPages}
-						onPageChange={setPage}
+						onPageChange={onPageChange}
 						className="max-w-full max-sm:[&_[data-slot=pagination-content]]:flex-wrap max-sm:[&_[data-slot=pagination-content]]:justify-center"
 					/>
 				)}
