@@ -7,13 +7,13 @@ const ticketQuerySchema = z.object({
 
 const ticketPurchaseForm = z.object({
 	eventId: z.uuid().trim(),
-	firstName: z.string().min(1).max(50).toLowerCase().trim(),
-	lastName: z.string().min(1).max(50).toLowerCase().trim(),
-	email: z.email().trim(),
+	firstName: z.string().trim().min(1).max(50).toLowerCase(),
+	lastName: z.string().trim().min(1).max(50).toLowerCase(),
+	email: z.string().trim().max(255).pipe(z.email()),
 	phoneNumber: z
 		.string()
-		.regex(/^(06|07)[\d]{8}$/)
 		.trim()
+		.regex(/^(06|07)[\d]{8}$/)
 		.optional(),
 });
 

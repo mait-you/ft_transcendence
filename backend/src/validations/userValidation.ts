@@ -11,7 +11,8 @@ export const updateMeSchema = z
 			.string()
 			.trim()
 			.min(1, "Display name cannot be empty")
-			.max(80, "Display name must be less than 80 characters")
+			.min(2, "Display name must be at least 2 characters")
+			.max(30, "Display name must be at most 30 characters")
 			.optional(),
 		bio: z.string().trim().max(400, "Bio must be less than 400 characters").optional(),
 		location: z

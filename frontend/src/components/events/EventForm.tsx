@@ -257,6 +257,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 					</Label>
 					<Input
 						name="title"
+						maxLength={255}
 						placeholder={t("EventForm.fields.titlePlaceholder")}
 						value={title}
 						onChange={(e) => {
@@ -331,7 +332,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 						}}
 						rows={4}
 						maxLength={1000}
-						className="border border-default text-sm"
+						className="border border-default text-sm max-h-90"
 					/>
 					<FieldError>{fieldErrors.eventDesc}</FieldError>
 				</TextField>
@@ -393,6 +394,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 					</Label>
 					<Input
 						name="eventLocation"
+						maxLength={255}
 						placeholder={t("EventForm.fields.locationPlaceholder")}
 						value={eventLocation}
 						onChange={(e) => {
@@ -449,6 +451,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 						<Input
 							type="number"
 							min="0"
+							max="999999"
 							step="0.5"
 							placeholder="0.00"
 							value={isFree ? 0 : price}
@@ -474,6 +477,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 						<Input
 							type="number"
 							min="1"
+							max="1000000"
 							placeholder={t("EventForm.fields.capacityPlaceholder")}
 							value={eventCapacity}
 							onChange={(e) => {

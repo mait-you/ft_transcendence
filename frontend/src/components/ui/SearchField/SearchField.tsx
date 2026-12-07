@@ -20,6 +20,7 @@ export interface SearchFieldProps
 	startIcon?: ReactNode;
 	clearIcon?: ReactNode;
 	clearAriaLabel?: string;
+	maxLength?: number;
 	className?: string;
 }
 
@@ -33,6 +34,7 @@ export const SearchField = ({
 	startIcon = true,
 	clearIcon = true,
 	size,
+	maxLength = 255,
 	className,
 	...props
 }: SearchFieldProps) => {
@@ -53,7 +55,11 @@ export const SearchField = ({
 					</HeroSearchField.SearchIcon>
 				)}
 
-				<HeroSearchField.Input placeholder={placeholder} className={styles.input()} />
+				<HeroSearchField.Input
+					placeholder={placeholder}
+					maxLength={maxLength}
+					className={styles.input()}
+				/>
 
 				{clearIcon && (
 					<HeroSearchField.ClearButton className={styles.clearButton()}>

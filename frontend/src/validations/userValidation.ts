@@ -1,12 +1,14 @@
+import type { TFunction } from "i18next";
 import { z } from "zod";
 
-export const getProfileSchema = (t: (key: string, options?: { max: number }) => string) =>
+export const getProfileSchema = (t: TFunction) =>
 	z.object({
 		displayName: z
 			.string()
 			.trim()
 			.min(1, t("Profile.displayNameRequired"))
-			.max(80, t("Profile.displayNameMax", { max: 80 }))
+			.min(2, t("Profile.displayNameMin", { min: 2 }))
+			.max(30, t("Profile.displayNameMax", { max: 30 }))
 			.optional(),
 		bio: z
 			.string()

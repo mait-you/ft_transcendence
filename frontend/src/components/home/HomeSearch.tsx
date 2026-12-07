@@ -18,6 +18,7 @@ export const HomeSearch = ({ state, onChange, onClear }: HomeSearchProps) => {
 			<SearchField
 				variant="secondary"
 				size="lg"
+				maxLength={255}
 				value={state.q}
 				onChange={(query) => onChange("q", query)}
 				placeholder={t("Home.searchPlaceholder")}

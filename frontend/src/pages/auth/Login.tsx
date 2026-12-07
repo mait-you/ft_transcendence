@@ -132,6 +132,7 @@ export const Login = () => {
 						name="email"
 						type="email"
 						autoComplete="email"
+						maxLength={255}
 						placeholder={t("Login.emailPlaceholder")}
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
@@ -150,6 +151,7 @@ export const Login = () => {
 							name="password"
 							type={showPassword ? "text" : "password"}
 							autoComplete="current-password"
+							maxLength={100}
 							placeholder={t("Login.passwordPlaceholder")}
 							value={password}
 							onChange={(e) => setPassword(e.target.value)}

@@ -255,6 +255,7 @@
 	"AuthValidation": {
 		"confirmPasswordRequired": "Veuillez confirmer votre mot de passe",
 		"emailInvalid": "Format d'e-mail invalide",
+		"emailMax": "L'e-mail est trop long (255 caractères max)",
 		"emailRequired": "L'e-mail est requis",
 		"nameMax": "Le nom est trop long (30 caractères max)",
 		"nameMin": "Le nom doit comporter au moins 2 caractères",
@@ -297,6 +298,7 @@
 		"reachClientsDescription": "Les familles et les entreprises trouvent vos événements sur la plateforme.",
 		"reachClientsTitle": "Touchez plus de clients",
 		"reasonLabel": "Pourquoi souhaitez-vous devenir organisateur ?",
+		"reasonMax": "Le motif doit comporter 1 000 caractères ou moins.",
 		"reasonPlaceholder": "Dites-nous pourquoi...",
 		"reasonRequired": "Veuillez indiquer pourquoi vous souhaitez devenir organisateur.",
 		"status": {
@@ -517,6 +519,8 @@
 			"errorTitle": "Impossible de finaliser la réservation",
 			"viewTickets": "Voir mes billets",
 			"required": "Ce champ est obligatoire.",
+			"nameMax": "Doit comporter {{max}} caractères ou moins.",
+			"emailMax": "L'e-mail doit comporter {{max}} caractères ou moins.",
 			"invalidEmail": "Saisissez une adresse e-mail valide.",
 			"invalidPhone": "Saisissez un numéro de mobile marocain, par exemple 0612345678.",
 			"checkingTicket": "Vérification de votre billet…",
@@ -621,8 +625,10 @@
 			"locationMax": "Le lieu doit comporter moins de 255 caractères",
 			"capacityInteger": "La capacité doit être un nombre entier",
 			"capacityPositive": "La capacité doit être supérieure à 0",
+			"capacityMax": "La capacité doit être d’au maximum 1 000 000",
 			"priceNumber": "Le prix doit être un nombre",
 			"priceNegative": "Le prix ne peut pas être négatif",
+			"priceMax": "Le prix doit être d’au maximum 999 999",
 			"endBeforeStart": "La date de fin doit être postérieure à la date de début",
 			"startInFuture": "La date de début doit être dans le futur",
 			"endInFuture": "La date de fin doit être dans le futur"
@@ -971,7 +977,8 @@
 	},
 	"Profile": {
 		"bioMax": "La bio doit comporter moins de {{max}} caractères",
-		"displayNameMax": "Le nom d'affichage doit comporter moins de {{max}} caractères",
+		"displayNameMax": "Le nom d'affichage doit comporter {{max}} caractères ou moins",
+		"displayNameMin": "Le nom d'affichage doit comporter au moins {{min}} caractères",
 		"displayNameRequired": "Le nom d'affichage ne peut pas être vide",
 		"errorMessage": "Impossible d'enregistrer vos modifications. Veuillez réessayer.",
 		"errorTitle": "Profil non mis à jour",

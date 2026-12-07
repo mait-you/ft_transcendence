@@ -1,6 +1,7 @@
+import type { TFunction } from "i18next";
 import { z } from "zod";
 
-export const getCheckInSchema = (t: (key: string) => string) =>
+export const getCheckInSchema = (t: TFunction) =>
 	z.object({
 		ticketCode: z
 			.string()

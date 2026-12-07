@@ -2,10 +2,12 @@ import { useState, type SyntheticEvent } from "react";
 import { Accordion, FieldError, Form, Label, TextArea, TextField } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuInfo, LuSend } from "react-icons/lu";
+import { z } from "zod";
 
 import { Alert, Button, ProgressBar } from "@/components/ui";
 import { useSubmitOrganizerApplication } from "@/hooks";
 import type { OrganizerApplication } from "@/types";
+import { getOrganizerApplicationSchema } from "@/validations/organizerApplicationValidation";
 
 import { PdfUploadField } from "./PdfUploadField";
 
@@ -49,21 +51,22 @@ export const OrganizerApplicationForm = ({ onSubmitted }: OrganizerApplicationFo
 		event.preventDefault();
 		clearSubmitError();
 
+		const validation = getOrganizerApplicationSchema(t).safeParse({ reason });
 		const errors: FormErrors = {};
-		if (!reason.trim()) {
-			errors.reason = t("BecomeOrganizer.reasonRequired");
+		if (!validation.success) {
+			errors.reason = z.flattenError(validation.error).fieldErrors.reason?.[0];
 		}
 		if (!pdfFile) {
 			errors.document = t("BecomeOrganizer.documentRequired");
 		}
 
-		if (errors.reason || errors.document || !pdfFile) {
+		if (!validation.success || !pdfFile) {
 			setFieldErrors(errors);
 			return;
 		}
 
 		setFieldErrors({});
-		const application = await submitApplication(reason.trim(), pdfFile);
+		const application = await submitApplication(validation.data.reason, pdfFile);
 		if (application) {
 			setReason("");
 			setPdfFile(null);
