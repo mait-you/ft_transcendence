@@ -5,25 +5,22 @@ import sharp from "sharp";
 import { uploadedImageUrlSchema } from "../validations/imageValidation.js";
 import { AppError } from "./errors.js";
 
-type ImageType = "avatar" | "banner" | "cover";
+type ImageType = "avatar" | "cover";
 
 const ALLOWED_FORMATS = ["jpeg", "png", "webp"];
 const MAX_INPUT_PIXELS = 4096 * 4096;
 const PUBLIC_UPLOADS_ROOT = path.resolve("uploads", "public");
 
 const AVATAR_DIR = path.join(PUBLIC_UPLOADS_ROOT, "avatars");
-const BANNER_DIR = path.join(PUBLIC_UPLOADS_ROOT, "banners");
 const EVENT_DIR = path.join(PUBLIC_UPLOADS_ROOT, "events");
 
 const IMAGE_DIMENSIONS = {
 	avatar: { width: 512, height: 512 },
-	banner: { width: 1200, height: 360 },
 	cover: { width: 1200, height: 675 },
 };
 
 const IMAGE_FOLDERS: Record<ImageType, string> = {
 	avatar: AVATAR_DIR,
-	banner: BANNER_DIR,
 	cover: EVENT_DIR,
 };
 
@@ -76,13 +73,5 @@ async function removeImage(url: string | null, type: ImageType): Promise<void> {
 	});
 }
 
-export {
-	prepareImage,
-	saveImage,
-	removeImage,
-	PUBLIC_UPLOADS_ROOT,
-	AVATAR_DIR,
-	BANNER_DIR,
-	EVENT_DIR,
-};
+export { prepareImage, saveImage, removeImage, PUBLIC_UPLOADS_ROOT, AVATAR_DIR, EVENT_DIR };
 export type { ImageType };

@@ -7,27 +7,9 @@ export const updateMeSchema = z
 			.trim()
 			.min(1, "Display name cannot be empty")
 			.min(2, "Display name must be at least 2 characters")
-			.max(30, "Display name must be at most 30 characters")
-			.optional(),
-		bio: z.string().trim().max(400, "Bio must be less than 400 characters").optional(),
-		location: z
-			.string()
-			.trim()
-			.max(100, "Location must be less than 100 characters")
-			.optional(),
+			.max(30, "Display name must be at most 30 characters"),
 	})
-	.strict()
-	.refine(
-		(data) =>
-			!(
-				data.displayName === undefined &&
-				data.bio === undefined &&
-				data.location === undefined
-			),
-		{
-			message: "Provide at least one field to update",
-		},
-	);
+	.strict();
 
 export const updatePreferencesSchema = z
 	.object({

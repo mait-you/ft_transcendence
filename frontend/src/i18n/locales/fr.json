@@ -138,10 +138,6 @@
 			"viewTitle": "Détails de l'utilisateur",
 			"viewSubtitle": "Aperçu du compte et activité sur la plateforme",
 			"totalEvents": "Événements créés",
-			"bio": "Biographie",
-			"location": "Emplacement",
-			"noBio": "Aucune biographie fournie.",
-			"notSpecified": "Non précisé",
 			"joinedDate": "Date d'inscription",
 			"lastUpdated": "Dernière mise à jour",
 			"deactivateTitle": "Désactiver le compte utilisateur",
@@ -925,7 +921,7 @@
 		"title": "Politique de confidentialité",
 		"intro": "Eventra respecte votre vie privée et s'engage à protéger les données personnelles que vous partagez lors de la découverte d'événements, de la réservation de billets ou de la gestion d'événements.",
 		"section1Title": "1. Données collectées",
-		"section1Body": "Nous collectons les informations fournies lors de l'inscription ou de la mise à jour de votre profil (nom affiché, adresse e-mail, mot de passe chiffré ou profil Google OAuth), vos préférences (langue, thème, biographie, localisation, avatar et bannière), vos candidatures d'organisateur (motif et document PDF), les événements publiés ainsi que vos réservations et validations de billets. Les données bancaires sont traitées directement par Stripe et ne sont jamais stockées sur Eventra.",
+		"section1Body": "Nous collectons les informations fournies lors de l'inscription ou de la mise à jour de votre profil (nom affiché, adresse e-mail, mot de passe chiffré ou profil Google OAuth), vos préférences (langue, thème et avatar), vos candidatures d'organisateur (motif et document PDF), les événements publiés ainsi que vos réservations et validations de billets. Les données bancaires sont traitées directement par Stripe et ne sont jamais stockées sur Eventra.",
 		"section2Title": "2. Utilisation des données",
 		"section2Body": "Vos données servent à sécuriser l'authentification (jetons JWT et cookies de rafraîchissement HTTP-only), gérer les réservations et le contrôle d'accès par QR code, examiner les candidatures d'organisateur, modérer les événements, envoyer des notifications en temps réel et assurer la sécurité de la plateforme.",
 		"section3Title": "3. Services tiers et partage",
@@ -936,22 +932,16 @@
 		"section5Body": "Vous pouvez à tout moment consulter ou modifier votre profil et vos préférences, retirer une candidature en attente, annuler un billet éligible avant le début de l'événement ou contacter l'administration pour toute demande liée à votre compte."
 	},
 	"Profile": {
-		"bioMax": "La bio doit comporter moins de {{max}} caractères",
 		"displayNameMax": "Le nom d'affichage doit comporter {{max}} caractères ou moins",
 		"displayNameMin": "Le nom d'affichage doit comporter au moins {{min}} caractères",
 		"displayNameRequired": "Le nom d'affichage ne peut pas être vide",
 		"errorMessage": "Impossible d'enregistrer vos modifications. Veuillez réessayer.",
-		"errorTitle": "Profil non mis à jour",
-		"locationMax": "La localisation doit comporter moins de {{max}} caractères"
+		"errorTitle": "Profil non mis à jour"
 	},
 	"ProfileAbout": {
 		"about": "À propos",
-		"bio": "Bio",
 		"displayName": "Nom d'affichage",
-		"location": "Localisation",
-		"noBio": "Aucune bio pour le moment.",
-		"noDisplayName": "Aucun nom d'affichage défini.",
-		"noLocation": "Aucune localisation ajoutée."
+		"noDisplayName": "Aucun nom d'affichage défini."
 	},
 	"ProfileHeader": {
 		"imageEmpty": "Le fichier image sélectionné est vide.",
@@ -963,9 +953,7 @@
 		"cancelRemoval": "Annuler",
 		"confirmRemoval": "Supprimer",
 		"removeAvatarDescription": "Votre profil affichera l’avatar par défaut.",
-		"removeAvatarTitle": "Supprimer votre photo de profil ?",
-		"removeBannerDescription": "Votre profil affichera la bannière par défaut.",
-		"removeBannerTitle": "Supprimer votre image de bannière ?"
+		"removeAvatarTitle": "Supprimer votre photo de profil ?"
 	},
 	"ProfileMenu": {
 		"logout": "Se déconnecter"

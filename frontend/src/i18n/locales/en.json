@@ -138,10 +138,6 @@
 			"viewTitle": "User Details",
 			"viewSubtitle": "Account overview and platform activity",
 			"totalEvents": "Events Created",
-			"bio": "Bio",
-			"location": "Location",
-			"noBio": "No bio provided.",
-			"notSpecified": "Not specified",
 			"joinedDate": "Joined Date",
 			"lastUpdated": "Last Profile Update",
 			"deactivateTitle": "Deactivate User Account",
@@ -925,7 +921,7 @@
 		"title": "Privacy Policy",
 		"intro": "Eventra respects your privacy and is committed to protecting the personal data you share when discovering events, booking tickets, or managing events on our platform.",
 		"section1Title": "1. Information We Collect",
-		"section1Body": "We collect information you provide when registering or updating your account (display name, email address, hashed password, or Google OAuth profile details), optional profile settings (language, theme, bio, location, avatar, and banner), organizer verification applications (reason and uploaded PDF document), event details you publish, and ticket booking or check-in records. Payment card details are processed directly by Stripe and are never stored on Eventra servers.",
+		"section1Body": "We collect information you provide when registering or updating your account (display name, email address, hashed password, or Google OAuth profile details), optional profile settings (language, theme, and avatar), organizer verification applications (reason and uploaded PDF document), event details you publish, and ticket booking or check-in records. Payment card details are processed directly by Stripe and are never stored on Eventra servers.",
 		"section2Title": "2. How We Use Your Information",
 		"section2Body": "Your data is used to authenticate sessions securely (JWT access tokens and HTTP-only refresh cookies), process ticket bookings and QR check-ins, review organizer applications, moderate published events, send real-time booking and moderation notifications, and maintain platform reliability and security.",
 		"section3Title": "3. Third-Party Services & Sharing",
@@ -936,22 +932,16 @@
 		"section5Body": "You may view or update your profile details and preferences at any time, withdraw a pending organizer application, cancel eligible active tickets before an event begins, or contact platform administrators for account removal inquiries."
 	},
 	"Profile": {
-		"bioMax": "Bio must be less than {{max}} characters",
 		"displayNameMax": "Display name must be {{max}} characters or fewer",
 		"displayNameMin": "Display name must be at least {{min}} characters",
 		"displayNameRequired": "Display name cannot be empty",
 		"errorMessage": "We couldn't save your changes. Please try again.",
-		"errorTitle": "Profile not updated",
-		"locationMax": "Location must be less than {{max}} characters"
+		"errorTitle": "Profile not updated"
 	},
 	"ProfileAbout": {
 		"about": "About",
-		"bio": "Bio",
 		"displayName": "Display name",
-		"location": "Location",
-		"noBio": "No bio yet.",
-		"noDisplayName": "No display name set.",
-		"noLocation": "No location added."
+		"noDisplayName": "No display name set."
 	},
 	"ProfileHeader": {
 		"imageEmpty": "The selected image file is empty.",
@@ -963,9 +953,7 @@
 		"cancelRemoval": "Cancel",
 		"confirmRemoval": "Remove",
 		"removeAvatarDescription": "Your profile will show the default avatar.",
-		"removeAvatarTitle": "Remove your profile photo?",
-		"removeBannerDescription": "Your profile will show the default banner.",
-		"removeBannerTitle": "Remove your banner image?"
+		"removeAvatarTitle": "Remove your profile photo?"
 	},
 	"ProfileMenu": {
 		"logout": "Log out"

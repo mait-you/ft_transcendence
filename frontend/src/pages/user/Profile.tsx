@@ -7,7 +7,7 @@ import { ProfileHeader } from "@/components/user/ProfileHeader";
 import { ProfileAccountInfo } from "@/components/user/ProfileAccountInfo";
 import { useProfile } from "@/hooks";
 
-export type ProfileField = "displayName" | "bio" | "location" | "avatar" | "banner";
+export type ProfileField = "displayName" | "avatar";
 
 export const Profile = () => {
 	const { t } = useTranslation();
@@ -22,8 +22,6 @@ export const Profile = () => {
 		saveProfile,
 		saveAvatar,
 		removeAvatar,
-		saveBanner,
-		removeBanner,
 	} = useProfile();
 
 	if (!user) {
@@ -48,8 +46,6 @@ export const Profile = () => {
 				clearError={clearError}
 				saveAvatar={saveAvatar}
 				removeAvatar={removeAvatar}
-				saveBanner={saveBanner}
-				removeBanner={removeBanner}
 			/>
 
 			<ProfileAbout

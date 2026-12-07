@@ -5,8 +5,6 @@ import {
 	putPreferences,
 	putAvatar,
 	deleteAvatar,
-	putBanner,
-	deleteBanner,
 	getMyApplication,
 	postApplication,
 	deleteApplication,
@@ -20,8 +18,6 @@ router.get("/me", authenticateUser, getMe);
 router.put("/me", authenticateUser, putMe);
 router.put("/avatar", authenticateUser, uploadImage, putAvatar);
 router.delete("/avatar", authenticateUser, deleteAvatar);
-router.put("/banner", authenticateUser, uploadImage, putBanner);
-router.delete("/banner", authenticateUser, deleteBanner);
 router.put("/preferences", authenticateUser, putPreferences);
 router.get("/organizer-applications/me", authenticateUser, getMyApplication);
 router.post("/organizer-applications", authenticateUser, uploadPdf, postApplication);

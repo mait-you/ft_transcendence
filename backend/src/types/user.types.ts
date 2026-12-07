@@ -10,9 +10,6 @@ export interface User {
 	hashed_password: string | null;
 	display_name: string;
 	avatar_path: string | null;
-	banner_path: string | null;
-	bio: string | null;
-	location: string | null;
 	user_lang: UserLang;
 	user_theme: UserTheme;
 	user_role: UserRole;
@@ -28,9 +25,6 @@ export type MeUser = Pick<
 	| "email"
 	| "display_name"
 	| "avatar_path"
-	| "banner_path"
-	| "bio"
-	| "location"
 	| "user_lang"
 	| "user_theme"
 	| "user_role"
@@ -38,10 +32,9 @@ export type MeUser = Pick<
 	| "updated_at"
 >;
 
-export type UpdatedProfile = Partial<Pick<MeUser, "display_name" | "bio" | "location">>;
+export type UpdatedProfile = Pick<MeUser, "display_name">;
 export type UpdatedPreferences = Partial<Pick<MeUser, "user_lang" | "user_theme">>;
 export type UpdatedAvatar = Pick<MeUser, "avatar_path">;
-export type UpdatedBanner = Pick<MeUser, "banner_path">;
 
 export interface AuthUserResponse {
 	id: string;

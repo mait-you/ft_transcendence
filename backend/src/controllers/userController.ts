@@ -4,8 +4,6 @@ import {
 	updatePreferences,
 	updateUserAvatar,
 	removeUserAvatar,
-	updateUserBanner,
-	removeUserBanner,
 	fetchMyOrganizerApplication,
 	submitOrganizerApplication,
 	withdrawOrganizerApplication,
@@ -95,24 +93,6 @@ async function deleteAvatar(req: Request, res: Response): Promise<void | Respons
 	}
 }
 
-async function putBanner(req: Request, res: Response): Promise<void | Response> {
-	try {
-		const user = await updateUserBanner(req.user!.id, req.file!.buffer);
-		res.status(200).json({ status: "success", data: user });
-	} catch (err: unknown) {
-		return handleError(res, err);
-	}
-}
-
-async function deleteBanner(req: Request, res: Response): Promise<void | Response> {
-	try {
-		const user = await removeUserBanner(req.user!.id);
-		res.status(200).json({ status: "success", data: user });
-	} catch (err: unknown) {
-		return handleError(res, err);
-	}
-}
-
 async function getMyApplication(req: Request, res: Response): Promise<void | Response> {
 	try {
 		const application = await fetchMyOrganizerApplication(req.user!.id);
@@ -170,8 +150,6 @@ export {
 	putPreferences,
 	putAvatar,
 	deleteAvatar,
-	putBanner,
-	deleteBanner,
 	getMyApplication,
 	postApplication,
 	deleteApplication,

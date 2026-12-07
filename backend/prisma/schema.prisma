@@ -83,9 +83,6 @@ model users {
   hashed_password String?         @db.VarChar(255)
   display_name    String          @db.VarChar(255)
   avatar_path     String?         @db.VarChar(255)
-  banner_path     String?         @db.VarChar(255)
-  bio             String?
-  location        String?         @db.VarChar(100)
   user_lang       user_lang_enum  @default(en)
   user_theme      user_theme_enum @default(system)
   user_role       roles_enum      @default(USER)

@@ -35,9 +35,6 @@ const adminUserSelect = {
 	email: true,
 	display_name: true,
 	avatar_path: true,
-	banner_path: true,
-	bio: true,
-	location: true,
 	user_lang: true,
 	user_theme: true,
 	user_role: true,
@@ -183,7 +180,6 @@ async function adminDeleteUserById(
 			id: true,
 			user_role: true,
 			avatar_path: true,
-			banner_path: true,
 			events: { select: { id: true, title: true, cover_path: true } },
 			organizer_applications: { select: { document_path: true } },
 			tickets: {
@@ -248,7 +244,6 @@ async function adminDeleteUserById(
 		}
 
 		await removeImage(existingUser.avatar_path, "avatar");
-		await removeImage(existingUser.banner_path, "banner");
 		for (const event of existingUser.events) {
 			await removeImage(event.cover_path, "cover");
 		}

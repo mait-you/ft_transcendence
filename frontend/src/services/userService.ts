@@ -3,7 +3,6 @@ import type {
 	MeUser,
 	PreferencesInput,
 	UpdatedAvatar,
-	UpdatedBanner,
 	UpdatedPreferences,
 	UpdatedProfile,
 } from "@/types";
@@ -48,26 +47,5 @@ export const updateMyAvatar = async (
 
 export const removeMyAvatar = async (): Promise<UpdatedAvatar> => {
 	const response = await api.delete<ApiSuccessResponse<UpdatedAvatar>>("/api/users/avatar");
-	return response.data.data;
-};
-
-export const updateMyBanner = async (
-	file: File,
-	onProgress?: UploadProgressCallback,
-): Promise<UpdatedBanner> => {
-	const formData = new FormData();
-	formData.append("image", file);
-	const response = await api.put<ApiSuccessResponse<UpdatedBanner>>(
-		"/api/users/banner",
-		formData,
-		{
-			onUploadProgress: createUploadProgressHandler(onProgress),
-		},
-	);
-	return response.data.data;
-};
-
-export const removeMyBanner = async (): Promise<UpdatedBanner> => {
-	const response = await api.delete<ApiSuccessResponse<UpdatedBanner>>("/api/users/banner");
 	return response.data.data;
 };
