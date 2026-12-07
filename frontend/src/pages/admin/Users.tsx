@@ -66,6 +66,11 @@ export const Users = () => {
 				if (cancelled) {
 					return;
 				}
+				// A live refresh can leave this page past the last one: move back.
+				if (data.users.length === 0 && currentPage > 1 && data.totalPages > 0) {
+					setCurrentPage(data.totalPages);
+					return;
+				}
 
 				setUsers(data.users);
 				setTotalPages(data.totalPages);
