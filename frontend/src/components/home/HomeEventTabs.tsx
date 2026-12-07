@@ -129,7 +129,7 @@ export const HomeEventTabs = ({
 							onClearDateRange?.();
 							onPageChange(1);
 						}}
-						className="min-w-0 max-w-full"
+						className="min-w-0 max-w-full w-fit"
 					>
 						<Tabs.ListContainer>
 							<Tabs.List

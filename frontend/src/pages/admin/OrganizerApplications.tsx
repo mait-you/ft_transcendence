@@ -6,6 +6,7 @@ import { Avatar, Chip, Alert, Button, Pagination, ResultsState } from "@/compone
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { formatDate } from "@/utils/formatDate";
 import { useLanguage } from "@/hooks/language/useLanguage";
+import { useAdminRefresh } from "@/hooks/useAdminRefresh";
 import {
 	fetchAdminOrganizerApplications,
 	approveOrganizerApplication,
@@ -52,10 +53,10 @@ export const OrganizerApplications = () => {
 					return;
 				}
 				setApplications(data);
-				setCurrentPage((page) => {
-					const totalPages = Math.ceil(data.length / limit);
-					return totalPages > 0 && page > totalPages ? totalPages : page;
-				});
+				// A live refresh can shrink the list below the current page.
+				setCurrentPage((page) =>
+					Math.min(page, Math.max(Math.ceil(data.length / limit), 1)),
+				);
 				setResultsStatus(data.length === 0 ? "empty" : "results");
 			} catch (err) {
 				if (cancelled) {
@@ -72,6 +73,8 @@ export const OrganizerApplications = () => {
 			cancelled = true;
 		};
 	}, [refreshKey, t]);
+
+	useAdminRefresh("applications", () => setRefreshKey((prev) => prev + 1));
 
 	const paginatedApplications = applications.slice(
 		(currentPage - 1) * limit,

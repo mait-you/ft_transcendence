@@ -7,6 +7,10 @@ import { refreshSession } from "./authService";
 
 export type SocketState = "idle" | "connecting" | "connected" | "failed" | "reconnecting";
 
+export interface AdminRefreshPayload {
+	scope: "events" | "applications" | "users";
+}
+
 type SocketStateListener = (state: SocketState) => void;
 
 export interface NotificationEventHandlers {
@@ -16,12 +20,42 @@ export interface NotificationEventHandlers {
 	"notification:read-all": () => void;
 }
 
+export interface EventInventoryPayload {
+	eventId: string;
+	remaining: number | null;
+}
+
+interface SubscribeAck {
+	ok: boolean;
+	error?: string;
+}
+
+type RoomActiveHandler = () => void;
+
+interface EventRoom {
+	/** Number of components watching the room. */
+	count: number;
+	/** Reference count per active callback, so the same handler can subscribe twice. */
+	activeHandlers: Map<RoomActiveHandler, number>;
+	/** Incremented on every subscribe (including re-joins) to identify acks. */
+	generation: number;
+	active: boolean;
+}
+
+/** Only these rejections are permanent; everything else is worth a reconnect retry. */
+const PERMANENT_SUBSCRIBE_ERRORS = new Set(["Event is not available", "Invalid event id"]);
+
 const listeners = new Set<SocketStateListener>();
 let sockState: SocketState = "idle";
 let hasRefreshed = false;
 let sessionGeneration = 0;
 let refreshPromise: Promise<string | null> | null = null;
 let onTokenRefreshed: ((token: string) => boolean) | null = null;
+let latestToken: string | null = null;
+// Event rooms the client wants to be in. Rooms live on the server per
+// connection, so they are re-joined after every (re)connect. Ids are
+// lowercased: that is the key the server uses.
+const activeEventRooms = new Map<string, EventRoom>();
 
 const setSocketState = (next: SocketState) => {
 	if (next === sockState) {
@@ -31,10 +65,113 @@ const setSocketState = (next: SocketState) => {
 	listeners.forEach((listener) => listener(sockState));
 };
 
+const roomKey = (eventId: string) => eventId.toLowerCase();
+
+/** A disconnect invalidates every room's active state until the re-join acks. */
+const resetActiveEventRooms = () => {
+	activeEventRooms.forEach((room) => {
+		room.active = false;
+	});
+};
+
+const subscribe = (eventId: string) => {
+	const room = activeEventRooms.get(eventId);
+	if (!room) {
+		return;
+	}
+	const generation = ++room.generation;
+	socket.emit("event:subscribe", { eventId }, (response: SubscribeAck) => {
+		// An ack from an earlier subscribe must never affect a newer room.
+		if (!response || activeEventRooms.get(eventId) !== room || room.generation !== generation) {
+			return;
+		}
+		if (response.ok !== true) {
+			// Transient failures keep the room so the next reconnect re-joins it.
+			if (response.error && PERMANENT_SUBSCRIBE_ERRORS.has(response.error)) {
+				activeEventRooms.delete(eventId);
+			}
+			return;
+		}
+		room.active = true;
+		room.activeHandlers.forEach((_refs, handler) => handler());
+	});
+};
+
+const subscribeToEvent = (eventId: string, onActive?: RoomActiveHandler) => {
+	const key = roomKey(eventId);
+	let room = activeEventRooms.get(key);
+	if (!room) {
+		room = { count: 0, activeHandlers: new Map(), generation: 0, active: false };
+		activeEventRooms.set(key, room);
+		if (socket.connected) {
+			subscribe(key);
+		}
+	}
+	room.count += 1;
+	if (onActive) {
+		const refs = room.activeHandlers.get(onActive) ?? 0;
+		room.activeHandlers.set(onActive, refs + 1);
+		// A subscriber joining an already active room gets the same refresh a
+		// successful subscribe ack would give it, without a new emit.
+		if (refs === 0 && room.active) {
+			onActive();
+		}
+	}
+};
+
+const unsubscribeFromEvent = (eventId: string, onActive?: RoomActiveHandler) => {
+	const key = roomKey(eventId);
+	const room = activeEventRooms.get(key);
+	if (!room) {
+		return;
+	}
+	// A caller without a handler still owns one subscription (older API).
+	if (!onActive) {
+		room.count -= 1;
+	} else {
+		const refs = room.activeHandlers.get(onActive) ?? 0;
+		if (refs > 0) {
+			if (refs === 1) {
+				room.activeHandlers.delete(onActive);
+			} else {
+				room.activeHandlers.set(onActive, refs - 1);
+			}
+			room.count -= 1;
+		}
+	}
+	if (room.count > 0) {
+		return;
+	}
+	activeEventRooms.delete(key);
+	if (socket.connected) {
+		socket.emit("event:unsubscribe", { eventId: key });
+	}
+};
+
+const onEventInventory = (handler: (payload: EventInventoryPayload) => void) => {
+	socket.on("event:inventory", handler);
+	return () => {
+		socket.off("event:inventory", handler);
+	};
+};
+
+const onAdminRefresh = (handler: (payload: AdminRefreshPayload) => void) => {
+	socket.on("admin:refresh", handler);
+	return () => {
+		socket.off("admin:refresh", handler);
+	};
+};
+
 const socket = io(import.meta.env.VITE_API_URL, {
 	withCredentials: true,
 	autoConnect: false,
 });
+
+// socket.io resolves this callback on every (re)connection handshake, so the
+// current access token is used without having to rebuild the socket.
+socket.auth = (callback: (data: object) => void) => {
+	callback({ token: latestToken });
+};
 
 const refreshAndReconnect = async (): Promise<string | null> => {
 	if (refreshPromise) {
@@ -50,7 +187,9 @@ const refreshAndReconnect = async (): Promise<string | null> => {
 	const request = refreshSession()
 		.then(({ accessToken }) => accessToken)
 		.catch((err: unknown) => {
-			console.error("[socket] token refresh failed:", err);
+			if (import.meta.env.DEV) {
+				console.error("[socket] token refresh failed:", err);
+			}
 			return null;
 		});
 	refreshPromise = request;
@@ -71,7 +210,7 @@ const refreshAndReconnect = async (): Promise<string | null> => {
 		return null;
 	}
 	setApiToken(token);
-	socket.auth = { token };
+	latestToken = token;
 	setSocketState("connecting");
 	socket.connect();
 	return token;
@@ -81,6 +220,7 @@ const connectSocket = (
 	token: string,
 	options?: { onTokenRefreshed?: (token: string) => boolean },
 ) => {
+	latestToken = token;
 	if (sockState === "connected" || sockState === "connecting" || sockState === "reconnecting") {
 		return;
 	}
@@ -89,7 +229,6 @@ const connectSocket = (
 	onTokenRefreshed = options?.onTokenRefreshed ?? null;
 	socket.io.reconnection(true);
 	hasRefreshed = false;
-	socket.auth = { token };
 	setSocketState("connecting");
 	socket.connect();
 };
@@ -98,8 +237,9 @@ const disconnectSocket = () => {
 	sessionGeneration += 1;
 	hasRefreshed = false;
 	onTokenRefreshed = null;
+	latestToken = null;
+	resetActiveEventRooms();
 	socket.disconnect();
-	socket.auth = {};
 	setSocketState("idle");
 };
 
@@ -129,6 +269,9 @@ const subscribeToNotificationEvents = (handlers: NotificationEventHandlers) => {
 socket.on("connect", () => {
 	hasRefreshed = false;
 	setSocketState("connected");
+	activeEventRooms.forEach((_room, eventId) => {
+		subscribe(eventId);
+	});
 });
 
 socket.on("connect_error", (err) => {
@@ -147,6 +290,7 @@ socket.on("connect_error", (err) => {
 });
 
 socket.on("disconnect", (reason) => {
+	resetActiveEventRooms();
 	if (reason === "io server disconnect") {
 		setSocketState("failed");
 		return;
@@ -172,6 +316,10 @@ export {
 	connectSocket,
 	disconnectSocket,
 	getSocketState,
+	onAdminRefresh,
+	onEventInventory,
+	subscribeToEvent,
 	subscribeToNotificationEvents,
 	subscribeToSocketState,
+	unsubscribeFromEvent,
 };

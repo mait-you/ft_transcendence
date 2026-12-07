@@ -67,9 +67,6 @@ export const NotificationPayloadSchema = z.discriminatedUnion("action", [
 	z.object({
 		action: z.literal("event_awaiting"),
 	}),
-	z.object({
-		action: z.literal("event_reminder"),
-	}),
 	z.object({ action: z.literal("event_suspended"), eventTitle: z.string() }),
 	z.object({ action: z.literal("event_restored"), eventTitle: z.string() }),
 	z.object({ action: z.literal("event_deleted"), eventTitle: z.string() }),
@@ -84,4 +81,6 @@ export const NotificationPayloadSchema = z.discriminatedUnion("action", [
 	z.object({ action: z.literal("application_submitted") }),
 	z.object({ action: z.literal("application_approved") }),
 	z.object({ action: z.literal("application_rejected") }),
+	z.object({ action: z.literal("application_withdrawn") }),
+	z.object({ action: z.literal("attendee_removed"), eventTitle: z.string() }),
 ]);

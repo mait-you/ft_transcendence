@@ -77,7 +77,11 @@ afterEach(() => {
 
 describe("services/socket state machine", () => {
 	it("connects with the given token", () => {
-		expect(socket.auth).toEqual({ token: "old-token" });
+		let auth: unknown;
+		(socket.auth as unknown as (callback: (value: unknown) => void) => void)((value) => {
+			auth = value;
+		});
+		expect(auth).toEqual({ token: "old-token" });
 		expect(socket.connect).toHaveBeenCalledTimes(1);
 		expect(mod.getSocketState()).toBe("connecting");
 
@@ -93,7 +97,11 @@ describe("services/socket state machine", () => {
 		await vi.waitFor(() => expect(socket.connect).toHaveBeenCalledTimes(2));
 		expect(mocks.refreshSession).toHaveBeenCalledTimes(1);
 		expect(mocks.setApiToken).toHaveBeenCalledWith("fresh-token");
-		expect(socket.auth).toEqual({ token: "fresh-token" });
+		let auth: unknown;
+		(socket.auth as unknown as (callback: (value: unknown) => void) => void)((value) => {
+			auth = value;
+		});
+		expect(auth).toEqual({ token: "fresh-token" });
 		expect(mod.getSocketState()).toBe("connecting");
 	});
 

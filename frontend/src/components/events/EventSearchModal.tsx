@@ -22,6 +22,14 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 	const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
 	const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 	const [hasSettledQuery, setHasSettledQuery] = useState(false);
+	const selectedEventId = selectedEvent?.id ?? null;
+	const handleDetailsOpenChange = (open: boolean) => {
+		setIsDetailsOpen(open);
+		if (!open) {
+			setSelectedEvent(null);
+		}
+	};
+	const selectedEventIdRef = useRef<string | null>(null);
 	const pendingDetailsOpenRef = useRef(false);
 	const openDetailsFrameRef = useRef<number | null>(null);
 	const { language } = useLanguage();
@@ -58,6 +66,19 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 		}
 	}, [isOpen, setDebouncedQuery]);
 
+	// A pending "open details" frame must not fire once there is no selection
+	// left, or the next selection would skip the close-before-open choreography.
+	useEffect(() => {
+		selectedEventIdRef.current = selectedEventId;
+		if (selectedEventId === null) {
+			pendingDetailsOpenRef.current = false;
+			if (openDetailsFrameRef.current !== null) {
+				window.cancelAnimationFrame(openDetailsFrameRef.current);
+				openDetailsFrameRef.current = null;
+			}
+		}
+	}, [selectedEventId]);
+
 	useEffect(() => {
 		return () => {
 			if (openDetailsFrameRef.current !== null) {
@@ -72,9 +93,15 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 			if (openDetailsFrameRef.current !== null) {
 				window.cancelAnimationFrame(openDetailsFrameRef.current);
 			}
+			// Pin the id this frame was scheduled for: the selection may change
+			// before the frame runs, and a stale frame must not open details for
+			// whatever is selected by then.
+			const scheduledId = selectedEventIdRef.current;
 			openDetailsFrameRef.current = window.requestAnimationFrame(() => {
 				openDetailsFrameRef.current = null;
-				setIsDetailsOpen(true);
+				if (scheduledId !== null && selectedEventIdRef.current === scheduledId) {
+					setIsDetailsOpen(true);
+				}
 			});
 		}
 	}, []);
@@ -98,7 +125,13 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 		if (!event) {
 			return;
 		}
+		// The scheduled frame below runs after the effect sync, so seed the ref
+		// here to keep the guard correct even if the frame fires first.
+		selectedEventIdRef.current = event.id;
 		setSelectedEvent(event);
+		// The query has served its purpose; drop it so the closing dialog no
+		// longer lists results once the details modal takes over.
+		setSearchTxt("");
 		if (overlayState?.isOpen) {
 			pendingDetailsOpenRef.current = true;
 		} else {
@@ -215,7 +248,7 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 				<EventDetailsModal
 					event={selectedEvent}
 					isOpen={isDetailsOpen}
-					onOpenChange={setIsDetailsOpen}
+					onOpenChange={handleDetailsOpenChange}
 				/>
 			)}
 		</>

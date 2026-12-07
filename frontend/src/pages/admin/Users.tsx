@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import { useDebounceValue } from "usehooks-ts";
 import { useAuth } from "@/hooks/auth/useAuth";
+import { useAdminRefresh } from "@/hooks/useAdminRefresh";
 import { getApiErrorMessage } from "@/utils/apiError";
 import { readEnumParam, readPageParam, setOrDeleteParam } from "@/utils/searchParams";
 import {
@@ -196,6 +197,8 @@ export const Users = () => {
 		setRefreshKey((prev) => prev + 1);
 	}, []);
 
+	useAdminRefresh("users", () => setRefreshKey((prev) => prev + 1));
+
 	const handleConfirmStatus = async (targetUser: AdminUserView) => {
 		try {
 			setIsUpdatingStatus(true);
@@ -205,7 +208,9 @@ export const Users = () => {
 			setRefreshKey((prev) => prev + 1);
 			setUserForStatus(null);
 		} catch (error) {
-			console.error("Failed to update user status:", error);
+			if (import.meta.env.DEV) {
+				console.error("Failed to update user status:", error);
+			}
 			setActionError(getApiErrorMessage(error, t("AdminUsers.table.errorLoadFailed")));
 		} finally {
 			setIsUpdatingStatus(false);
@@ -220,7 +225,9 @@ export const Users = () => {
 			setRefreshKey((prev) => prev + 1);
 			setUserForRole(null);
 		} catch (error) {
-			console.error("Failed to update user role:", error);
+			if (import.meta.env.DEV) {
+				console.error("Failed to update user role:", error);
+			}
 			setActionError(getApiErrorMessage(error, t("AdminUsers.table.errorLoadFailed")));
 		} finally {
 			setIsUpdatingRole(false);
@@ -238,7 +245,9 @@ export const Users = () => {
 				setRefreshKey((prev) => prev + 1);
 			}
 		} catch (error) {
-			console.error("Failed to delete user:", error);
+			if (import.meta.env.DEV) {
+				console.error("Failed to delete user:", error);
+			}
 			setActionError(getApiErrorMessage(error, t("AdminUsers.table.errorDeleteFailed")));
 		} finally {
 			setUserForDelete(null);

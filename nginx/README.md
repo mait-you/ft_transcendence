@@ -31,6 +31,7 @@ Nginx is the public entry point for the application.
 - **HTTP:** `http://localhost:8080` → redirects to HTTPS
 - **Frontend:** `https://localhost:8443`
 - **Backend API:** `https://localhost:8443/api/`
+- **Grafana:** `https://localhost:8443/grafana/`
 
 > **NOTE:** Frontend, backend, and PostgreSQL ports are not published directly to the host, and `GET /api/health` returns `404` through Nginx by design (used internally by Docker health checks only).
 
@@ -41,15 +42,15 @@ Nginx is the public entry point for the application.
 | Command             | Action                                                                                |
 | ------------------- | ------------------------------------------------------------------------------------- |
 | `make` / `make all` | Generates development TLS certificates if needed and starts all services              |
-| `make up`           | Starts the Docker Compose services                                                    |
+| `make up`           | Generates TLS certificates if needed and starts the Docker Compose services           |
 | `make down`         | Stops and removes the project containers                                              |
 | `make restart`      | Restarts the application                                                              |
 | `make logs`         | Follows logs from all Docker Compose services                                         |
-| `make clean`        | Stops and cleans the project's temporary Docker resources                             |
+| `make clean`        | Stops and removes project containers and volumes (`docker compose down -v`)           |
 | `make fclean`       | Removes the project environment, persistent database data, and local TLS certificates |
 | `make re`           | Recreates the local environment from scratch                                          |
 
-> **Warning:** `make fclean` removes persistent local database data.
+> **Warning:** Both `make clean` and `make fclean` remove persistent volumes (including local database data).
 
 ---
 

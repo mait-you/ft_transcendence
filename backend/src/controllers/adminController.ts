@@ -355,7 +355,7 @@ async function adminApproveEvent(req: Request, res: Response) {
 				data: event,
 			});
 		}
-		const updated_event = await adminApproveEventById(parsedId.data);
+		const updated_event = await adminApproveEventById(parsedId.data, req.user!.id);
 		if (!updated_event) {
 			return res.status(409).json({
 				status: "error",
@@ -410,7 +410,11 @@ async function adminRejectEvent(req: Request, res: Response) {
 				message: parsedBody.error.issues[0].message,
 			});
 		}
-		const updated_event = await adminRejectEventById(parsedId.data, parsedBody.data.reason);
+		const updated_event = await adminRejectEventById(
+			parsedId.data,
+			parsedBody.data.reason,
+			req.user!.id,
+		);
 		if (!updated_event) {
 			return res.status(409).json({
 				status: "error",
@@ -541,6 +545,14 @@ async function adminDeleteEvent(req: Request, res: Response) {
 				status: "error",
 				code: "EVENT_NOT_FOUND",
 				message: "event not found",
+			});
+		}
+		if (event === "INVALID_STATUS") {
+			return res.status(400).json({
+				status: "error",
+				code: "INVALID_EVENT_STATUS",
+				message:
+					"Only draft, rejected, suspended, or completed events can be deleted. Suspend live events first.",
 			});
 		}
 		res.status(200).json({ status: "success", message: "Event deleted successfully by admin" });

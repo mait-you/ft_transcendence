@@ -3,10 +3,11 @@ import { useSearchParams } from "react-router-dom";
 
 import { readEnumParam, setOrDeleteParam } from "@/utils/searchParams";
 import type { EventFilters, EventSort } from "@/types";
+import { VALIDATION_LIMITS } from "@/validations/limits";
 
 const DEFAULT_SORT: EventSort = "start_date:asc";
 const MAX_FILTER_TEXT_LENGTH = 255;
-export const MAX_PRICE = 999999;
+export const MAX_PRICE = VALIDATION_LIMITS.MAX_PRICE;
 
 const EVENT_SORTS: EventSort[] = [
 	"start_date:asc",

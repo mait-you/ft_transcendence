@@ -30,8 +30,9 @@ cleanup() {
     fi
 }
 
-trap 'cleanup; exit 130' INT TERM
 trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 createdb -w -T template0 recovery_test
 DB_CREATED=1

@@ -1,16 +1,16 @@
 import { type ReactNode } from "react";
-import { Avatar, Button, Chip } from "@/components/ui";
+import { Avatar, Breadcrumbs, Button, Chip } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useNavigate } from "react-router-dom";
 import logo from "@/assets/logo.svg";
 import { useTranslation } from "react-i18next";
-import { LuArrowLeft } from "react-icons/lu";
 
 interface AuthLayoutProps {
 	children: ReactNode;
+	currentPage: string;
 }
 
-export const AuthLayout = ({ children }: AuthLayoutProps) => {
+export const AuthLayout = ({ children, currentPage }: AuthLayoutProps) => {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 
@@ -65,14 +65,19 @@ export const AuthLayout = ({ children }: AuthLayoutProps) => {
 			</div>
 			<div className="w-full h-screen lg:w-[55%] bg-surface-raised px-6 py-8 md:px-12 md:py-10 flex flex-col min-h-full z-10">
 				<div>
-					<Button
-						variant="ghost"
-						onPress={() => navigate(ROUTES.HOME)}
-						className="inline-flex items-center gap-2 text-secondary hover:text-default -ml-2"
-					>
-						<LuArrowLeft className="rtl:rotate-180" />
-						{t("AuthLayout.backToEventra")}
-					</Button>
+					<Breadcrumbs
+						items={[
+							{
+								id: "home",
+								label: t("AuthLayout.brandName"),
+								onPress: () => navigate(ROUTES.HOME),
+							},
+							{
+								id: "current",
+								label: currentPage,
+							},
+						]}
+					/>
 				</div>
 				<div className="max-w-xl w-full mx-auto my-auto py-8">{children}</div>
 			</div>

@@ -1,5 +1,11 @@
 import { z } from "zod";
 
+export const VALIDATION_LIMITS = {
+	DISPLAY_NAME_MIN: 2,
+	DISPLAY_NAME_MAX: 30,
+	MAX_PRICE: 999999,
+} as const;
+
 export const uuidSchema = z.uuid();
 
 export const paginationQuerySchema = z

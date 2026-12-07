@@ -80,7 +80,9 @@ export const Register = () => {
 			login(user, accessToken);
 			navigate(ROUTES.HOME, { replace: true });
 		} catch (err) {
-			console.error("Auto-login failed after registration:", err);
+			if (import.meta.env.DEV) {
+				console.error("Auto-login failed after registration:", err);
+			}
 			navigate(`${ROUTES.LOGIN}?registered=true`, { replace: true });
 		} finally {
 			setLoading(false);
@@ -92,7 +94,7 @@ export const Register = () => {
 	};
 
 	return (
-		<AuthLayout>
+		<AuthLayout currentPage={t("Register.title")}>
 			<div className="mb-6">
 				<span className="text-sm uppercase tracking-wider font-semibold text-primary">
 					{t("Register.badge")}
