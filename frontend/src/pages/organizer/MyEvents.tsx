@@ -129,7 +129,7 @@ export const MyEvents = () => {
 				className="mb-8 min-w-0 max-w-full"
 			>
 				<Tabs.ListContainer>
-					<Tabs.List>
+					<Tabs.List aria-label={t("MyEvents.statusFilter")}>
 						{statusTabs.map(({ id, label }) => (
 							<Tabs.Tab key={id} id={id} className="min-w-max whitespace-nowrap">
 								{label}

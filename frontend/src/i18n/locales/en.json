@@ -95,7 +95,8 @@
 		"confirmReject": "Reject Event",
 		"suspendModalTitle": "Suspend Event",
 		"suspendModalMessage": "Are you sure you want to suspend \"{{title}}\"? Ticket sales will stop immediately and if restored later, it will return to Approved status so the organizer must republish it.",
-		"confirmSuspend": "Suspend Event"
+		"confirmSuspend": "Suspend Event",
+		"statusFilter": "Filter events by status"
 	},
 	"AdminUsers": {
 		"headerBadge": "Platform management",
@@ -776,7 +777,8 @@
 		"tabPending": "Pending",
 		"tabPublished": "Published",
 		"tabRejected": "Rejected",
-		"tabSuspended": "Suspended"
+		"tabSuspended": "Suspended",
+		"statusFilter": "Filter events by status"
 	},
 	"MyTickets": {
 		"loadingEvent": "Loading event...",
@@ -908,7 +910,8 @@
 		"emptyUnreadFiltered": "No unread notifications on this page",
 		"loadMore": "Load more",
 		"errorLoad": "Failed to load notifications",
-		"actionFailed": "Could not update notifications"
+		"actionFailed": "Could not update notifications",
+		"filter": "Filter notifications"
 	},
 	"OAuthCallback": {
 		"completingGoogle": "Completing Google login..."

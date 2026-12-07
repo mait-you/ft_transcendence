@@ -95,7 +95,8 @@
 		"confirmReject": "Refuser l'événement",
 		"suspendModalTitle": "Suspendre l'événement",
 		"suspendModalMessage": "Êtes-vous sûr de vouloir suspendre « {{title}} » ? La vente de billets s'arrêtera immédiatement et s'il est restauré plus tard, il repassera au statut Approuvé et l'organisateur devra le republier.",
-		"confirmSuspend": "Suspendre l'événement"
+		"confirmSuspend": "Suspendre l'événement",
+		"statusFilter": "Filtrer les événements par statut"
 	},
 	"AdminUsers": {
 		"headerBadge": "Gestion de la plateforme",
@@ -776,7 +777,8 @@
 		"tabPending": "En attente",
 		"tabPublished": "Publié",
 		"tabRejected": "Refusé",
-		"tabSuspended": "Suspendu"
+		"tabSuspended": "Suspendu",
+		"statusFilter": "Filtrer les événements par statut"
 	},
 	"MyTickets": {
 		"loadingEvent": "Chargement de l’événement...",
@@ -908,7 +910,8 @@
 		"emptyUnreadFiltered": "Aucune notification non lue sur cette page",
 		"loadMore": "Charger plus",
 		"errorLoad": "Impossible de charger les notifications",
-		"actionFailed": "Impossible de mettre à jour les notifications"
+		"actionFailed": "Impossible de mettre à jour les notifications",
+		"filter": "Filtrer les notifications"
 	},
 	"OAuthCallback": {
 		"completingGoogle": "Connexion avec Google en cours..."

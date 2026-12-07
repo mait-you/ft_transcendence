@@ -78,7 +78,7 @@ export const NotificationsPage = () => {
 				className="mb-6"
 			>
 				<Tabs.ListContainer>
-					<Tabs.List>
+					<Tabs.List aria-label={t("NotificationsPage.filter")}>
 						{tabs.map(({ id, label }) => (
 							<Tabs.Tab key={id} id={id} className="min-w-max whitespace-nowrap">
 								{label}

@@ -178,7 +178,7 @@ export const Events = () => {
 				className="mb-8 min-w-0 max-w-full md:max-w-160"
 			>
 				<Tabs.ListContainer>
-					<Tabs.List>
+					<Tabs.List aria-label={t("AdminEvents.statusFilter")}>
 						{statusTabs.map(({ id, label }) => (
 							<Tabs.Tab key={id} id={id} className="min-w-max whitespace-nowrap">
 								{label}

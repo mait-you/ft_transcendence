@@ -95,7 +95,8 @@
 		"confirmReject": "تأكيد الرفض",
 		"suspendModalTitle": "تعليق الفعالية",
 		"suspendModalMessage": "هل أنت متأكد من رغبتك في تعليق فعالية \"{{title}}\"؟ ستتوقف مبيعات التذاكر فوراً وعند استعادتها لاحقاً ستعود إلى حالة معتمدة وسيحتاج المنظم لإعادة نشرها.",
-		"confirmSuspend": "تأكيد التعليق"
+		"confirmSuspend": "تأكيد التعليق",
+		"statusFilter": "تصفية الفعاليات حسب الحالة"
 	},
 	"AdminUsers": {
 		"headerBadge": "إدارة المنصة",
@@ -783,7 +784,8 @@
 		"tabPending": "قيد المراجعة",
 		"tabPublished": "منشورة",
 		"tabRejected": "مرفوضة",
-		"tabSuspended": "معلقة"
+		"tabSuspended": "معلقة",
+		"statusFilter": "تصفية الفعاليات حسب الحالة"
 	},
 	"MyTickets": {
 		"loadingEvent": "جارٍ تحميل الفعالية...",
@@ -915,7 +917,8 @@
 		"emptyUnreadFiltered": "لا توجد إشعارات غير مقروءة في هذه الصفحة",
 		"loadMore": "تحميل المزيد",
 		"errorLoad": "تعذّر تحميل الإشعارات",
-		"actionFailed": "تعذّر تحديث الإشعارات"
+		"actionFailed": "تعذّر تحديث الإشعارات",
+		"filter": "تصفية الإشعارات"
 	},
 	"OAuthCallback": {
 		"completingGoogle": "جاري إكمال تسجيل الدخول بواسطة Google..."
