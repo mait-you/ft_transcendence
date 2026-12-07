@@ -85,7 +85,11 @@ const Navbar = () => {
 
 					<div className="inline-flex items-center gap-2">
 						<Modal>
-							<Button variant="ghost-soft" isIconOnly>
+							<Button
+								variant="ghost-soft"
+								isIconOnly
+								className="hidden sm:inline-flex"
+							>
 								<LuSearch className="size-5" />
 							</Button>
 
