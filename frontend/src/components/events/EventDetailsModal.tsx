@@ -78,6 +78,7 @@ export const EventDetailsModal = ({
 
 	const organizer = "users" in event ? event.users : undefined;
 	const organizerName = organizer?.display_name?.trim();
+	const organizerEmail = organizer?.email?.trim();
 	const organizerAvatar = organizerName ? (
 		<Avatar
 			name={event.organizer_id}
@@ -279,17 +280,31 @@ export const EventDetailsModal = ({
 								</ResultsState>
 							</section>
 
-							{organizerName && (
+							{(organizerName || organizerEmail) && (
 								<div className="flex items-center border-t-thin border-secondary pt-4">
 									<div className="flex min-w-0 items-center gap-3">
 										{organizerAvatar}
-										<div className="flex min-w-0 items-baseline gap-2">
-											<span className="text-xs text-secondary">
-												{t("EventDetails.organizer")}:
-											</span>
-											<span className="truncate text-sm font-semibold text-default">
-												<bdi>{organizerName}</bdi>
-											</span>
+										<div className="flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-1">
+											{organizerName && (
+												<div className="flex min-w-0 items-baseline gap-2">
+													<span className="text-xs text-secondary">
+														{t("EventDetails.organizer")}:
+													</span>
+													<span className="truncate text-sm font-semibold text-default">
+														<bdi>{organizerName}</bdi>
+													</span>
+												</div>
+											)}
+											{organizerEmail && (
+												<div className="min-w-0 wrap-anywhere text-sm">
+													<span className="me-2 text-xs text-secondary">
+														{t("EventDetails.organizerEmail")}:
+													</span>
+													<bdi className="font-semibold text-default">
+														{organizerEmail}
+													</bdi>
+												</div>
+											)}
 										</div>
 									</div>
 								</div>

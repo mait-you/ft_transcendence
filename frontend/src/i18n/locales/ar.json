@@ -478,6 +478,7 @@
 		"locationNotProvided": "الموقع غير محدد",
 		"noDescription": "لا يوجد وصف متاح.",
 		"organizer": "المنظم",
+		"organizerEmail": "البريد الإلكتروني للمنظم",
 		"remainingTickets": "التذاكر المتبقية",
 		"soldOut": "نفدت التذاكر",
 		"starts": "يبدأ",

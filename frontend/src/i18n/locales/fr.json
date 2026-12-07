@@ -478,6 +478,7 @@
 		"locationNotProvided": "Lieu non renseigné",
 		"noDescription": "Aucune description fournie.",
 		"organizer": "Organisateur",
+		"organizerEmail": "E-mail de l’organisateur",
 		"remainingTickets": "Billets restants",
 		"soldOut": "Complet",
 		"starts": "Début",
