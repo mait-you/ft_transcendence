@@ -130,13 +130,10 @@ export const HomeEventTabs = ({
 							setActiveTab(String(key) as EventTab);
 							onClearDateRange?.();
 						}}
-						className="min-w-0 max-w-full"
+						className="min-w-0 w-fit"
 					>
 						<Tabs.ListContainer>
-							<Tabs.List
-								aria-label={t("HomeEventTabs.label")}
-								className="max-sm:w-full max-sm:flex-wrap max-sm:justify-center"
-							>
+							<Tabs.List aria-label={t("HomeEventTabs.label")}>
 								{tabs.map(({ id, label }) => (
 									<Tabs.Tab
 										key={id}

@@ -195,7 +195,7 @@ export const Events = () => {
 					setCurrentPage(1);
 				}}
 				variant="secondary"
-				className="mb-8 min-w-0 max-w-full md:max-w-160"
+				className="mb-8 w-fit min-w-0 max-w-full"
 			>
 				<Tabs.ListContainer>
 					<Tabs.List aria-label={t("AdminEvents.statusFilter")}>
