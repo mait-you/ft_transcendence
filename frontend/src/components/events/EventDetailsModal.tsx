@@ -43,7 +43,7 @@ export const EventDetailsModal = ({
 	const overlayState = useContext(OverlayTriggerStateContext);
 	useEventInventory(
 		event.id,
-		(overlayState?.isOpen ?? true) && event.event_status === "published",
+		(isOpen ?? overlayState?.isOpen ?? true) && event.event_status === "published",
 	);
 	const routeLocation = useLocation();
 	const { language } = useLanguage();
