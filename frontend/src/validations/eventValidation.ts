@@ -1,5 +1,6 @@
 import type { TFunction } from "i18next";
 import { z } from "zod";
+import { VALIDATION_LIMITS } from "./limits";
 
 const getEventFormSchema = (t: TFunction) =>
 	z
@@ -62,7 +63,7 @@ const getEventFormSchema = (t: TFunction) =>
 			price: z
 				.number(t("EventForm.validation.priceNumber"))
 				.min(0, t("EventForm.validation.priceNegative"))
-				.max(999999, t("EventForm.validation.priceMax"))
+				.max(VALIDATION_LIMITS.MAX_PRICE, t("EventForm.validation.priceMax"))
 				.default(0),
 		})
 		.refine(

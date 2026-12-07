@@ -1,12 +1,19 @@
 import { z } from "zod";
+import { VALIDATION_LIMITS } from "./globalValidation.js";
 
 export const registerSchema = z.object({
 	displayName: z
 		.string()
 		.trim()
 		.min(1, "Name is required")
-		.min(2, "Name must be at least 2 characters")
-		.max(30, "Name is too long (max 30 characters)"),
+		.min(
+			VALIDATION_LIMITS.DISPLAY_NAME_MIN,
+			`Name must be at least ${VALIDATION_LIMITS.DISPLAY_NAME_MIN} characters`,
+		)
+		.max(
+			VALIDATION_LIMITS.DISPLAY_NAME_MAX,
+			`Name is too long (max ${VALIDATION_LIMITS.DISPLAY_NAME_MAX} characters)`,
+		),
 	email: z
 		.string()
 		.trim()

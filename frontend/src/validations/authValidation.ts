@@ -1,5 +1,6 @@
 import type { TFunction } from "i18next";
 import { z } from "zod";
+import { VALIDATION_LIMITS } from "./limits";
 
 export const getLoginSchema = (t: TFunction) =>
 	z.object({
@@ -24,8 +25,8 @@ export const getRegisterSchema = (t: TFunction) =>
 				.string()
 				.trim()
 				.min(1, t("AuthValidation.nameRequired"))
-				.min(2, t("AuthValidation.nameMin"))
-				.max(30, t("AuthValidation.nameMax")),
+				.min(VALIDATION_LIMITS.DISPLAY_NAME_MIN, t("AuthValidation.nameMin"))
+				.max(VALIDATION_LIMITS.DISPLAY_NAME_MAX, t("AuthValidation.nameMax")),
 			email: z
 				.string()
 				.trim()

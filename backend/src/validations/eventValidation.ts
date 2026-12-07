@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { uuidSchema } from "./globalValidation.js";
+import { uuidSchema, VALIDATION_LIMITS } from "./globalValidation.js";
 
 const EVENT_SORTS = [
 	"start_date:asc",
@@ -19,8 +19,16 @@ export const eventQuerySchema = z
 			.enum(["true", "false"])
 			.transform((value) => value === "true")
 			.optional(),
-		minPrice: z.coerce.number().min(0).max(999999).optional(),
-		maxPrice: z.coerce.number().min(0).max(999999).optional(),
+		minPrice: z.coerce
+			.number()
+			.min(0)
+			.max(VALIDATION_LIMITS.MAX_PRICE, `Price cannot exceed ${VALIDATION_LIMITS.MAX_PRICE}`)
+			.optional(),
+		maxPrice: z.coerce
+			.number()
+			.min(0)
+			.max(VALIDATION_LIMITS.MAX_PRICE, `Price cannot exceed ${VALIDATION_LIMITS.MAX_PRICE}`)
+			.optional(),
 		from: z.iso.datetime("Invalid date format").optional(),
 		to: z.iso.datetime("Invalid date format").optional(),
 		upcoming: z
@@ -89,14 +97,21 @@ const baseEventSchema = z.object({
 		.optional()
 		.nullable(),
 
-	price: z.number().min(0, "Price cannot be negative").max(999999),
+	price: z
+		.number()
+		.min(0, "Price cannot be negative")
+		.max(VALIDATION_LIMITS.MAX_PRICE, `Price cannot exceed ${VALIDATION_LIMITS.MAX_PRICE}`),
 
 	categoryId: z.uuid("Invalid category ID format").optional().nullable(),
 });
 
 export const createEventSchema = baseEventSchema
 	.extend({
-		price: z.number().min(0, "Price cannot be negative").max(999999).default(0),
+		price: z
+			.number()
+			.min(0, "Price cannot be negative")
+			.max(VALIDATION_LIMITS.MAX_PRICE, `Price cannot exceed ${VALIDATION_LIMITS.MAX_PRICE}`)
+			.default(0),
 	})
 	.refine((data) => new Date(data.startDate) > new Date(), {
 		message: "Event start date must be in the future",
