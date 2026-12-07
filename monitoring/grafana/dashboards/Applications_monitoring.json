@@ -551,7 +551,7 @@
 											},
 											"spec": {
 												"editorMode": "code",
-												"expr": "histogram_quantile(\n  0.95,\n  sum by (le) (\n    rate(http_request_duration_seconds_bucket{job=\"express\"}[5m])\n  )\n)",
+												"expr": "histogram_quantile(\n  0.95,\n  sum by (le) (\n    rate(http_request_duration_seconds_bucket{job=\"express\"}[5m])\n  )\n)\nand on() (sum(rate(http_request_duration_seconds_count{job=\"express\"}[5m])) > 0)",
 												"legendFormat": "P95 Latency",
 												"range": true
 											}
@@ -572,7 +572,7 @@
 											},
 											"spec": {
 												"editorMode": "code",
-												"expr": "histogram_quantile(0.95, sum by (le, method, route) (rate(http_request_duration_seconds_bucket{job=\"express\"}[5m])))",
+												"expr": "histogram_quantile(\n  0.95,\n  sum by (le, method, route) (\n    rate(http_request_duration_seconds_bucket{job=\"express\"}[5m])\n  )\n)\nand (sum by (method, route) (rate(http_request_duration_seconds_count{job=\"express\"}[5m])) > 0)",
 												"instant": false,
 												"legendFormat": "{{method}} {{route}}",
 												"range": true
