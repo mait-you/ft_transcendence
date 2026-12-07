@@ -33,25 +33,45 @@ export const OrganizerApplications = () => {
 
 	const [applications, setApplications] = useState<AdminOrganizerApplication[]>([]);
 	const [resultsStatus, setResultsStatus] = useState<ResultTypes>("loading");
+	const [loadError, setLoadError] = useState<string | null>(null);
 	const [actionError, setActionError] = useState<string | null>(null);
 	const [actionLoadingId, setActionLoadingId] = useState<string | null>(null);
 	const [openingPdfId, setOpeningPdfId] = useState<string | null>(null);
+	const [refreshKey, setRefreshKey] = useState(0);
 
 	useEffect(() => {
+		let cancelled = false;
+
 		const loadApplications = async () => {
 			setResultsStatus("loading");
 			setActionError(null);
+			setLoadError(null);
 			try {
 				const data = await fetchAdminOrganizerApplications();
+				if (cancelled) {
+					return;
+				}
 				setApplications(data);
+				setCurrentPage((page) => {
+					const totalPages = Math.ceil(data.length / limit);
+					return totalPages > 0 && page > totalPages ? totalPages : page;
+				});
 				setResultsStatus(data.length === 0 ? "empty" : "results");
-			} catch {
+			} catch (err) {
+				if (cancelled) {
+					return;
+				}
+				setLoadError(getApiErrorMessage(err, t("AdminApplications.errorLoadFailed")));
 				setResultsStatus("error");
 			}
 		};
 
 		loadApplications();
-	}, []);
+
+		return () => {
+			cancelled = true;
+		};
+	}, [refreshKey, t]);
 
 	const paginatedApplications = applications.slice(
 		(currentPage - 1) * limit,
@@ -127,7 +147,9 @@ export const OrganizerApplications = () => {
 				loading={resultsStatus === "loading"}
 				error={
 					resultsStatus === "error"
-						? { message: t("AdminApplications.errorLoadFailed") }
+						? {
+								message: loadError ?? t("AdminApplications.errorLoadFailed"),
+							}
 						: null
 				}
 				isEmpty={
@@ -138,6 +160,7 @@ export const OrganizerApplications = () => {
 				layout="list"
 				skeletonCount={limit}
 				skeletonClassName="h-16 min-w-full bg-surface-raised"
+				onRetry={() => setRefreshKey((prev) => prev + 1)}
 			>
 				<div className="hidden md:block">
 					<Table>

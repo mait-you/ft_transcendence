@@ -1,11 +1,12 @@
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import { useDebounceValue } from "usehooks-ts";
 import { Description, Kbd, Label, ListBox, Modal, OverlayTriggerStateContext } from "@heroui/react";
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 import { useTranslation } from "react-i18next";
 
 import { Button, ResultsState, SearchField } from "@/components/ui";
 import { EventDetailsModal } from "@/components/events/EventDetailsModal";
-import { useEvents, useLanguage } from "@/hooks";
+import { useEventPage, useLanguage } from "@/hooks";
 import type { Event } from "@/types";
 import { formatDate } from "@/utils/formatDate";
 
@@ -15,8 +16,8 @@ export interface EventSearchModalProps {
 
 export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 	const { t } = useTranslation();
-	const { events, loading, error } = useEvents();
 	const [searchTxt, setSearchTxt] = useState("");
+	const [debouncedQuery] = useDebounceValue(searchTxt.trim(), 300);
 	const [prevOpen, setPrevOpen] = useState(false);
 	const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
 	const [isDetailsOpen, setIsDetailsOpen] = useState(false);
@@ -26,6 +27,14 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 
 	const overlayState = useContext(OverlayTriggerStateContext);
 	const isOpen = overlayState?.isOpen ?? false;
+	const hasQuery = debouncedQuery.length > 0;
+
+	const { events, loading, error, refetch } = useEventPage(
+		hasQuery ? { q: debouncedQuery } : {},
+		1,
+		20,
+		{ enabled: isOpen && hasQuery },
+	);
 
 	useEffect(() => {
 		return () => {
@@ -56,13 +65,10 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 		}
 	}
 
-	const query = searchTxt.trim().toLowerCase();
-	const hasQuery = query.length > 0;
-
-	const filteredEvents = useMemo(
-		() => (query ? events.filter((event) => event.title.toLowerCase().includes(query)) : []),
-		[events, query],
-	);
+	const formatRangeDate = (date: string) => {
+		const formatted = formatDate(date, language);
+		return `${formatted.day} ${formatted.month}, ${formatted.hour}:${formatted.minute}`;
+	};
 
 	const openEvent = (id: string, close?: () => void) => {
 		const event = events.find((item) => item.id === id) ?? null;
@@ -84,7 +90,10 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 		<>
 			<Modal.Backdrop variant="blur">
 				<Modal.Container placement="top" size="md" className="pt-14">
-					<Modal.Dialog className="rounded-lg p-2 text-start">
+					<Modal.Dialog
+						aria-label={t("EventSearchModal.dialogLabel")}
+						className="rounded-lg p-2 text-start"
+					>
 						{({ close }) => (
 							<>
 								<Modal.Header
@@ -95,6 +104,7 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 										variant="ghost"
 										value={searchTxt}
 										onChange={setSearchTxt}
+										maxLength={255}
 										placeholder={t("EventSearchModal.searchPlaceholder")}
 										className="min-w-0 flex-1"
 										autoFocus
@@ -103,6 +113,7 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 										type="button"
 										size="sm"
 										variant="ghost"
+										aria-label={t("EventSearchModal.closeLabel")}
 										onClick={() => {
 											close();
 											overlayState?.close();
@@ -120,59 +131,50 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 										<ResultsState
 											loading={loading}
 											error={error ? { message: error } : null}
-											isEmpty={filteredEvents.length === 0}
-											emptyMessage={
-												events.length === 0
-													? t("EventSearchModal.eventsEmpty")
-													: t("EventSearchModal.noResults")
-											}
+											isEmpty={events.length === 0}
+											emptyMessage={t("EventSearchModal.noResults")}
 											layout="list"
 											skeletonClassName="h-12 w-full"
+											onRetry={refetch}
 										>
 											<OverlayScrollbarsComponent className="max-h-84 w-full">
 												<ListBox
+													aria-label={t("EventSearchModal.resultsLabel")}
 													selectionMode="none"
 													onAction={(key) =>
 														openEvent(String(key), close)
 													}
 													className="w-full px-4"
 												>
-													{filteredEvents.map((event) => {
-														const start = formatDate(
-															event.start_date,
-															language,
-														);
-														const end = formatDate(
-															event.end_date,
-															language,
-														);
-														return (
-															<ListBox.Item
-																key={event.id}
-																id={event.id}
-																textValue={event.title}
-																className="rounded-lg"
-															>
-																<div className="flex flex-col">
-																	<Label className="font-medium text-default">
-																		<bdi>{event.title}</bdi>
-																	</Label>
-																	<Description className="text-sm text-secondary">
-																		<bdi>
-																			{start.day}{" "}
-																			{start.month},{" "}
-																			{start.time}
-																		</bdi>
-																		{" – "}
-																		<bdi>
-																			{end.day} {end.month},{" "}
-																			{end.time}
-																		</bdi>
-																	</Description>
-																</div>
-															</ListBox.Item>
-														);
-													})}
+													{events.map((event) => (
+														<ListBox.Item
+															key={event.id}
+															id={event.id}
+															textValue={event.title}
+															className="rounded-lg"
+														>
+															<div className="flex flex-col">
+																<Label className="font-medium text-default">
+																	<bdi>{event.title}</bdi>
+																</Label>
+																<Description className="text-sm text-secondary">
+																	<bdi>
+																		{t(
+																			"EventSearchModal.dateRange",
+																			{
+																				start: formatRangeDate(
+																					event.start_date,
+																				),
+																				end: formatRangeDate(
+																					event.end_date,
+																				),
+																			},
+																		)}
+																	</bdi>
+																</Description>
+															</div>
+														</ListBox.Item>
+													))}
 												</ListBox>
 											</OverlayScrollbarsComponent>
 										</ResultsState>

@@ -13,13 +13,16 @@ interface TicketQrModalProps {
 
 export const TicketQrModal = ({ ticket, onClose }: TicketQrModalProps) => {
 	const { t } = useTranslation();
-	const checkInUrl = ticket
-		? `${window.location.origin}${ROUTES.DASHBOARD_MY_TICKETS}?code=${encodeURIComponent(ticket.ticket_code)}`
-		: "";
+
+	if (!ticket) {
+		return null;
+	}
+
+	const checkInUrl = `${window.location.origin}${ROUTES.DASHBOARD_MY_TICKETS}?code=${encodeURIComponent(ticket.ticket_code)}`;
 
 	return (
 		<Modal
-			isOpen={Boolean(ticket)}
+			isOpen
 			onOpenChange={(open) => {
 				if (!open) {
 					onClose();
@@ -36,33 +39,27 @@ export const TicketQrModal = ({ ticket, onClose }: TicketQrModalProps) => {
 							>
 								{t("MyTickets.qrTitle")}
 							</h2>
-							{ticket && (
-								<p className="text-sm text-secondary">{ticket.events.title}</p>
-							)}
+							<p className="text-sm text-secondary">{ticket.events.title}</p>
 						</Modal.Header>
 						<Modal.Body className="flex flex-col items-center gap-4">
-							{ticket && (
-								<>
-									{/* Keep a light background for scanning in every theme. */}
-									<QRCodeSVG
-										className="rounded-md"
-										value={checkInUrl}
-										size={220}
-										level="M"
-										marginSize={4}
-										title={t("MyTickets.qrTitle")}
-										fgColor="#17162e"
-									/>
-									<div className="flex w-full flex-col gap-2 text-center">
-										<p className="break-all font-mono text-xs text-secondary">
-											{ticket.ticket_code}
-										</p>
-									</div>
-									<p className="text-center text-sm text-secondary">
-										{t("MyTickets.qrHint")}
-									</p>
-								</>
-							)}
+							{/* Keep a light background for scanning in every theme. */}
+							<QRCodeSVG
+								className="rounded-md"
+								value={checkInUrl}
+								size={220}
+								level="M"
+								marginSize={4}
+								title={t("MyTickets.qrTitle")}
+								fgColor="#17162e"
+							/>
+							<div className="flex w-full flex-col gap-2 text-center">
+								<p className="break-all font-mono text-xs text-secondary">
+									{ticket.ticket_code}
+								</p>
+							</div>
+							<p className="text-center text-sm text-secondary">
+								{t("MyTickets.qrHint")}
+							</p>
 						</Modal.Body>
 						<Modal.Footer>
 							<Button variant="secondary" onClick={onClose}>

@@ -109,6 +109,7 @@
 			"roleUser": "Utilisateur",
 			"roleOrganizer": "Organisateur",
 			"roleAdmin": "Administrateur",
+			"roleGuest": "Invité",
 			"statusLabel": "Statut",
 			"allStatuses": "Tous les statuts",
 			"statusActive": "Actif",
@@ -635,9 +636,13 @@
 		}
 	},
 	"EventSearchModal": {
+		"closeLabel": "Fermer la recherche",
+		"dateRange": "Du {{start}} au {{end}}",
+		"dialogLabel": "Rechercher des événements",
 		"eventsEmpty": "Aucun événement disponible.",
 		"eventsError": "Échec du chargement des événements.",
 		"noResults": "Aucun événement trouvé.",
+		"resultsLabel": "Résultats de recherche",
 		"searchPlaceholder": "Rechercher des événements..."
 	},
 	"Footer": {
@@ -710,12 +715,12 @@
 		"title": "Catégories"
 	},
 	"HomeEventTabs": {
+		"allUpcoming": "Tous",
 		"label": "Filtrer les événements par date",
 		"thisMonth": "Ce mois-ci",
 		"thisWeek": "Cette semaine",
 		"thisWeekend": "Ce week-end",
-		"today": "Aujourd'hui",
-		"all": "Tous"
+		"today": "Aujourd'hui"
 	},
 	"HomeHowItWorks": {
 		"label": "Comment ça marche",
@@ -811,6 +816,7 @@
 		"statusActive": "Actif",
 		"statusCancelled": "Annulé",
 		"statusUsed": "Utilisé",
+		"ticketActions": "Actions du billet",
 		"title": "Vos billets, réunis au même endroit",
 		"viewEvent": "Voir les détails de l'événement"
 	},
@@ -824,9 +830,10 @@
 		"howItWorks": "Comment ça marche",
 		"login": "Se connecter",
 		"myTickets": "Billets des événements",
-		"signup": "S'inscrire",
+		"mobileNavigation": "Navigation mobile",
 		"primaryNavigation": "Navigation principale",
-		"mobileNavigation": "Navigation mobile"
+		"search": "Rechercher",
+		"signup": "S'inscrire"
 	},
 	"NeedsAttentionSection": {
 		"actionEdit": "Modifier",
@@ -956,6 +963,7 @@
 		"createButton": "Créer un événement"
 	},
 	"Pagination": {
+		"label": "Navigation des pages",
 		"next": "Suivant",
 		"previous": "Précédent"
 	},

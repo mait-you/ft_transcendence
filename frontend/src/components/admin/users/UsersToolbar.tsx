@@ -47,9 +47,10 @@ export const UsersToolbar = ({
 				variant="primary"
 				fullWidth
 				size="lg"
+				maxLength={255}
 			/>
 
-			<div className="flex items-center gap-3">
+			<div className="flex flex-wrap items-center gap-3">
 				{/* Role Filter Dropdown */}
 				<div className="flex items-center gap-2">
 					<span className="text-sm font-medium text-tertiary hidden sm:inline-block whitespace-nowrap">
@@ -59,6 +60,7 @@ export const UsersToolbar = ({
 						<Button
 							variant="secondary"
 							size="lg"
+							aria-label={t("AdminUsers.filters.roleLabel")}
 							className="inline-flex items-center justify-between gap-2 text-sm font-medium"
 						>
 							<span>{roleLabels[roleFilter]}</span>
@@ -108,6 +110,7 @@ export const UsersToolbar = ({
 						<Button
 							variant="secondary"
 							size="lg"
+							aria-label={t("AdminUsers.filters.statusLabel")}
 							className="inline-flex items-center justify-between gap-2 text-sm font-medium"
 						>
 							<span>{statusLabels[statusFilter]}</span>

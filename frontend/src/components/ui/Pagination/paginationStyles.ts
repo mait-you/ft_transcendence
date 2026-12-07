@@ -10,8 +10,8 @@ export const paginationStyles = tv({
 	},
 
 	slots: {
-		base: `${paginationVariants.slots.base} w-fit`, // <HeroPagination>
-		content: paginationVariants.slots.content, // <HeroPagination.Content>
+		base: `${paginationVariants.slots.base} w-fit max-w-full`, // <HeroPagination>
+		content: `${paginationVariants.slots.content} flex-wrap justify-center`, // <HeroPagination.Content>
 		ellipsis: paginationVariants.slots.ellipsis, // <HeroPagination.Ellipsis>
 		item: paginationVariants.slots.item, // <HeroPagination.Item>
 		link: paginationVariants.slots.link, // <HeroPagination.Link>, .Previous, and .Next

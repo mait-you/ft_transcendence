@@ -2,6 +2,7 @@ import { Card, Separator } from "@heroui/react";
 import { Avatar, Chip } from "@/components/ui";
 import { useTranslation } from "react-i18next";
 import { formatDate } from "@/utils/formatDate";
+import { getRoleLabel } from "@/utils/roleText";
 import { useLanguage } from "@/hooks/language/useLanguage";
 import type { AdminUserView } from "@/types";
 import { UserActionButtons } from "./UserActionButtons";
@@ -82,7 +83,7 @@ export const UserCard = ({
 							variant="secondary"
 							size="sm"
 						>
-							{user.user_role}
+							{getRoleLabel(user.user_role, t)}
 						</Chip>
 					</button>
 					<Chip

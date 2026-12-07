@@ -5,11 +5,21 @@ import { fetchEventPage } from "@/services/eventService";
 import type { EventFilters, EventPageMeta } from "@/types";
 import { getApiErrorMessage } from "@/utils/apiError";
 
-export const useEventPage = (filters: EventFilters, page: number, limit = 12) => {
+export interface UseEventPageOptions {
+	enabled?: boolean;
+}
+
+export const useEventPage = (
+	filters: EventFilters,
+	page: number,
+	limit = 12,
+	options: UseEventPageOptions = {},
+) => {
 	const { t } = useTranslation();
 	const { data, error, isPending, isFetching, refetch } = useQuery({
 		queryKey: ["events", "page", filters, page, limit],
-		queryFn: () => fetchEventPage({ ...filters, page, limit }),
+		queryFn: ({ signal }) => fetchEventPage({ ...filters, page, limit }, signal),
+		enabled: options.enabled ?? true,
 	});
 
 	const meta: EventPageMeta = data?.meta ?? {

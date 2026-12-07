@@ -18,6 +18,7 @@ export interface PaginationProps
 	previous?: ReactNode;
 	next?: ReactNode;
 	className?: string;
+	"aria-label"?: string;
 }
 
 const getPageItems = (page: number, totalPages: number) => {
@@ -70,16 +71,20 @@ export const Pagination = ({
 	const pageItems = getPageItems(page, totalPages);
 
 	return (
-		<HeroPagination {...props} className={styles.base({ className })}>
+		<HeroPagination
+			aria-label={props["aria-label"] ?? t("Pagination.label")}
+			{...props}
+			className={styles.base({ className })}
+		>
 			<HeroPagination.Content className={styles.content()}>
 				<HeroPagination.Item className={styles.item()}>
 					<HeroPagination.Previous
 						className={styles.link()}
-						isDisabled={page === 1}
-						onPress={() => onPageChange(page - 1)}
+						isDisabled={page <= 1}
+						onPress={() => onPageChange(Math.max(1, Math.min(totalPages, page - 1)))}
 					>
 						{icons && <HeroPagination.PreviousIcon />}
-						<span>{previousLabel}</span>
+						<span className="sr-only sm:not-sr-only">{previousLabel}</span>
 					</HeroPagination.Previous>
 				</HeroPagination.Item>
 
@@ -102,10 +107,10 @@ export const Pagination = ({
 				<HeroPagination.Item className={styles.item()}>
 					<HeroPagination.Next
 						className={styles.link()}
-						isDisabled={page === totalPages}
-						onPress={() => onPageChange(page + 1)}
+						isDisabled={page >= totalPages}
+						onPress={() => onPageChange(Math.min(totalPages, page + 1))}
 					>
-						<span>{nextLabel}</span>
+						<span className="sr-only sm:not-sr-only">{nextLabel}</span>
 						{icons && <HeroPagination.NextIcon />}
 					</HeroPagination.Next>
 				</HeroPagination.Item>

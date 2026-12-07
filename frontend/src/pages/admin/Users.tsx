@@ -10,10 +10,13 @@ import { UserStatusModal } from "@/components/admin/users/UserStatusModal";
 import { ChangeRoleModal } from "@/components/admin/users/ChangeRoleModal";
 import { DeleteUserModal } from "@/components/admin/users/DeleteUserModal";
 import { Alert, Pagination } from "@/components/ui";
-import { useState, useEffect } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router-dom";
+import { useDebounceValue } from "usehooks-ts";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { getApiErrorMessage } from "@/utils/apiError";
+import { readEnumParam, readPageParam, setOrDeleteParam } from "@/utils/searchParams";
 import {
 	fetchAdminUsers,
 	updateAdminUserRole,
@@ -22,21 +25,44 @@ import {
 } from "@/services/adminUserService";
 import type { AdminUserView, UserRole } from "@/types";
 
+const ROLES: RoleFilter[] = ["all", "USER", "ORGANIZER", "ADMIN"];
+const STATUSES: StatusFilter[] = ["all", "active", "inactive"];
+const MAX_SEARCH_LENGTH = 255;
+
+const readSearchParam = (params: URLSearchParams) =>
+	(params.get("search") ?? "").slice(0, MAX_SEARCH_LENGTH);
+
 export const Users = () => {
 	const { t } = useTranslation();
 	const { user: currentUser } = useAuth();
+	const [searchParams, setSearchParams] = useSearchParams();
 	const limit = 10;
 
-	const [currentPage, setCurrentPage] = useState(1);
+	const [currentPage, setCurrentPage] = useState(() => readPageParam(searchParams));
 	const [totalPages, setTotalPages] = useState(1);
 	const [totalUsers, setTotalUsers] = useState(0);
 
-	const [searchQuery, setSearchQuery] = useState("");
-	const [roleFilter, setRoleFilter] = useState<RoleFilter>("all");
-	const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+	const [searchQuery, setSearchQuery] = useState(() => readSearchParam(searchParams));
+	const [roleFilter, setRoleFilter] = useState<RoleFilter>(() =>
+		readEnumParam(searchParams.get("role"), ROLES, "all"),
+	);
+	const [statusFilter, setStatusFilter] = useState<StatusFilter>(() =>
+		readEnumParam(searchParams.get("status"), STATUSES, "all"),
+	);
+	const [debouncedSearch, setDebouncedSearch] = useDebounceValue(searchQuery, 300);
+
+	const search = searchParams.toString();
+	const syncedSearchRef = useRef(search);
+	const skipUrlWriteRef = useRef(false);
+	const setSearchParamsRef = useRef(setSearchParams);
+
+	useEffect(() => {
+		setSearchParamsRef.current = setSearchParams;
+	}, [setSearchParams]);
 
 	const [users, setUsers] = useState<AdminUserView[]>([]);
 	const [resultsStatus, setResultsStatus] = useState<ResultTypes>("loading");
+	const [loadError, setLoadError] = useState<string | null>(null);
 	const [actionError, setActionError] = useState<string | null>(null);
 
 	const [userForView, setUserForView] = useState<AdminUserView | null>(null);
@@ -49,29 +75,114 @@ export const Users = () => {
 	const [refreshKey, setRefreshKey] = useState(0);
 
 	useEffect(() => {
+		const controller = new AbortController();
+		let cancelled = false;
+
 		const loadUsers = async () => {
 			setResultsStatus("loading");
 			setActionError(null);
+			setLoadError(null);
 			try {
-				const data = await fetchAdminUsers({
-					page: currentPage,
-					limit,
-					role: roleFilter === "all" ? undefined : roleFilter,
-					status: statusFilter === "all" ? undefined : statusFilter,
-					search: searchQuery.trim() || undefined,
-				});
+				const data = await fetchAdminUsers(
+					{
+						page: currentPage,
+						limit,
+						role: roleFilter === "all" ? undefined : roleFilter,
+						status: statusFilter === "all" ? undefined : statusFilter,
+						search: debouncedSearch.trim() || undefined,
+					},
+					controller.signal,
+				);
+
+				if (cancelled) {
+					return;
+				}
 
 				setUsers(data.users);
 				setTotalPages(data.totalPages);
 				setTotalUsers(data.totalUsers);
+				if (data.totalPages > 0 && currentPage > data.totalPages) {
+					// Let the URL drive the clamped page so the link stays in sync.
+					setSearchParamsRef.current(
+						(current) => {
+							const next = new URLSearchParams(current);
+							if (data.totalPages > 1) {
+								next.set("page", String(data.totalPages));
+							} else {
+								next.delete("page");
+							}
+							return next;
+						},
+						{ replace: true },
+					);
+					return;
+				}
 				setResultsStatus(data.users.length === 0 ? "empty" : "results");
-			} catch {
+			} catch (error) {
+				if (cancelled || controller.signal.aborted) {
+					return;
+				}
+				setLoadError(getApiErrorMessage(error, t("AdminUsers.table.errorLoadFailed")));
 				setResultsStatus("error");
 			}
 		};
 
 		loadUsers();
-	}, [currentPage, searchQuery, roleFilter, statusFilter, refreshKey]);
+
+		return () => {
+			cancelled = true;
+			controller.abort();
+		};
+	}, [currentPage, debouncedSearch, roleFilter, statusFilter, refreshKey, t]);
+
+	useEffect(() => {
+		if (search === syncedSearchRef.current) {
+			return;
+		}
+
+		syncedSearchRef.current = search;
+		const nextSearch = readSearchParam(searchParams);
+
+		skipUrlWriteRef.current = true;
+		setSearchQuery(nextSearch);
+		setDebouncedSearch(nextSearch);
+		setDebouncedSearch.flush();
+		setRoleFilter(readEnumParam(searchParams.get("role"), ROLES, "all"));
+		setStatusFilter(readEnumParam(searchParams.get("status"), STATUSES, "all"));
+		setCurrentPage(readPageParam(searchParams));
+	}, [search, searchParams, setDebouncedSearch]);
+
+	useEffect(() => {
+		if (skipUrlWriteRef.current) {
+			skipUrlWriteRef.current = false;
+			return;
+		}
+
+		const next = new URLSearchParams(searchParams);
+
+		setOrDeleteParam(next, "search", debouncedSearch.trim());
+		setOrDeleteParam(next, "role", roleFilter === "all" ? undefined : roleFilter);
+		setOrDeleteParam(next, "status", statusFilter === "all" ? undefined : statusFilter);
+		setOrDeleteParam(next, "page", currentPage > 1 ? String(currentPage) : undefined);
+
+		const nextSearch = next.toString();
+		if (nextSearch !== search) {
+			syncedSearchRef.current = nextSearch;
+			setSearchParams(next, { replace: true });
+		}
+	}, [
+		currentPage,
+		debouncedSearch,
+		roleFilter,
+		statusFilter,
+		search,
+		searchParams,
+		setSearchParams,
+	]);
+
+	const handleRetry = useCallback(() => {
+		setRefreshKey((prev) => prev + 1);
+	}, []);
 
 	const handleConfirmStatus = async (targetUser: AdminUserView) => {
 		try {
@@ -164,6 +275,8 @@ export const Users = () => {
 				onChangeRole={(user) => setUserForRole(user)}
 				onToggleStatus={(user) => setUserForStatus(user)}
 				onDeleteUser={(user) => setUserForDelete(user)}
+				errorMessage={loadError}
+				onRetry={handleRetry}
 			/>
 
 			{totalPages > 1 && (

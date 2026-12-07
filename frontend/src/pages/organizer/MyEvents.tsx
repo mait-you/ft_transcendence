@@ -68,8 +68,11 @@ export const MyEvents = () => {
 		return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
 	});
 
-	const paginatedEvents = sortedEvents.slice((currentPage - 1) * limit, currentPage * limit);
 	const totalPages = Math.ceil(filteredEvents.length / limit);
+	// Clamp after status actions shrink the filtered list so the last page is never stranded.
+	const effectivePage = totalPages > 0 ? Math.min(currentPage, totalPages) : 1;
+
+	const paginatedEvents = sortedEvents.slice((effectivePage - 1) * limit, effectivePage * limit);
 
 	const statusTabs = [
 		{ id: "all", label: t("MyEvents.tabAll") },
@@ -158,7 +161,7 @@ export const MyEvents = () => {
 			/>
 
 			<Pagination
-				page={currentPage}
+				page={effectivePage}
 				totalPages={totalPages}
 				onPageChange={setCurrentPage}
 				size="md"

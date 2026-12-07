@@ -15,17 +15,30 @@ import { HomeHowItWorks } from "@/components/home/HomeHowItWorks";
 import { HomeOrganizerBanner } from "@/components/home/HomeOrganizerBanner";
 import { HomeSearch } from "@/components/home/HomeSearch";
 import { useEventDetails, useEventFilters, useEventPage } from "@/hooks";
+import type { EventFilterState } from "@/hooks";
 import type { EventFilters } from "@/types";
+import { readPageParam, setOrDeleteParam } from "@/utils/searchParams";
 
 const UPCOMING_EVENTS_FILTERS: EventFilters = { upcoming: true };
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+const readCategoryIdParam = (params: URLSearchParams) => {
+	const categoryId = params.get("categoryId");
+	return categoryId && UUID_PATTERN.test(categoryId) ? categoryId : undefined;
+};
 
 export const Home = () => {
 	const { t } = useTranslation();
 	const { events, loading, error, refetch } = useEventPage(UPCOMING_EVENTS_FILTERS, 1, 10);
 	const [randomValue] = useState(() => Math.random());
-	const [categoryId, setCategoryId] = useState<string>();
 	const { hash } = useLocation();
-	const [searchParams, setSearchParams] = useSearchParams();
+	const [searchParams] = useSearchParams();
+	const categoryId = readCategoryIdParam(searchParams);
+	const page = readPageParam(searchParams);
+	const [tabsResetKey, setTabsResetKey] = useState(0);
+	const filters = useEventFilters();
+	const commitParams = filters.commitParams;
 
 	useEffect(() => {
 		if (!hash) {
@@ -44,15 +57,50 @@ export const Home = () => {
 		notFound: eventNotFound,
 		refetch: refetchEvent,
 	} = useEventDetails(eventId);
-	const filters = useEventFilters();
 
 	const clearEventParams = useCallback(() => {
-		const nextParams = new URLSearchParams(searchParams);
-		nextParams.delete("event");
-		nextParams.delete("checkout");
-		nextParams.delete("session_id");
-		setSearchParams(nextParams, { replace: true });
-	}, [searchParams, setSearchParams]);
+		commitParams((params) => {
+			params.delete("event");
+			params.delete("checkout");
+			params.delete("session_id");
+		});
+	}, [commitParams]);
+
+	const handlePageChange = useCallback(
+		(nextPage: number) => {
+			commitParams((params) => {
+				setOrDeleteParam(params, "page", nextPage > 1 ? nextPage : undefined);
+			});
+		},
+		[commitParams],
+	);
+
+	const handleFilterChange = useCallback(
+		<K extends keyof EventFilterState>(key: K, value: EventFilterState[K]) => {
+			filters.setFilter(key, value);
+			handlePageChange(1);
+		},
+		[filters, handlePageChange],
+	);
+
+	const handleCategorySelect = useCallback(
+		(nextCategoryId?: string) => {
+			commitParams((params) => {
+				setOrDeleteParam(params, "categoryId", nextCategoryId);
+				params.delete("page");
+			});
+		},
+		[commitParams],
+	);
+
+	const handleClearAll = useCallback(() => {
+		filters.reset();
+		setTabsResetKey((key) => key + 1);
+		commitParams((params) => {
+			params.delete("categoryId");
+			params.delete("page");
+		});
+	}, [commitParams, filters]);
 
 	const featuredEvent =
 		!error && events.length > 0 ? events[Math.floor(randomValue * events.length)] : null;
@@ -68,18 +116,22 @@ export const Home = () => {
 					search={
 						<HomeSearch
 							state={filters.state}
-							onChange={filters.setFilter}
-							onClear={filters.reset}
+							onChange={handleFilterChange}
+							onClear={handleClearAll}
 						/>
 					}
 				/>
 				<HomeAbout />
 				<div id="events" className="flex scroll-mt-24 flex-col gap-8">
-					<HomeCategories selectedId={categoryId} onSelect={setCategoryId} />
+					<HomeCategories selectedId={categoryId} onSelect={handleCategorySelect} />
 					<HomeEventTabs
+						key={tabsResetKey}
 						categoryId={categoryId}
 						advancedFilters={filters.filters}
-						onClearDateRange={() => filters.setFilter("date", { kind: "any" })}
+						allDatesSelected={filters.dateExplicit && filters.state.date.kind === "any"}
+						onClearDateRange={filters.clearDateFilter}
+						page={page}
+						onPageChange={handlePageChange}
 					/>
 				</div>
 				<HomeHowItWorks />

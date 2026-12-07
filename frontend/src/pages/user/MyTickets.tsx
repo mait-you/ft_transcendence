@@ -34,6 +34,13 @@ export const MyTickets = () => {
 		error: eventError,
 	} = useEventDetails(selectedEvent?.eventId);
 
+	useEffect(() => {
+		if (meta.totalPages > 0 && page > meta.totalPages) {
+			// eslint-disable-next-line react-hooks/set-state-in-effect -- recover a stale page after the server reports fewer pages
+			setPage(meta.totalPages);
+		}
+	}, [meta.totalPages, page]);
+
 	const closeEventModal = () => {
 		const ticketId = selectedEvent?.ticketId;
 		setSelectedEvent(null);
@@ -161,6 +168,7 @@ export const MyTickets = () => {
 										size="sm"
 										isIconOnly
 										isDisabled={isCancelling}
+										aria-label={t("MyTickets.ticketActions")}
 										ref={(element) => {
 											actionTriggerRefs.current[ticket.id] = element;
 										}}
@@ -169,6 +177,7 @@ export const MyTickets = () => {
 									</Button>
 									<Dropdown.Popover className="min-w-44 rounded-xl border-thin border-default bg-surface-overlay p-1 shadow-raised">
 										<Dropdown.Menu
+											aria-label={t("MyTickets.ticketActions")}
 											className="flex flex-col gap-0.5"
 											onAction={(key) => {
 												if (key === "qr") {

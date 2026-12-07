@@ -1,5 +1,5 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Tabs } from "@heroui/react";
-import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import dayjs from "dayjs";
@@ -45,13 +45,19 @@ const getTabFilters = (tab: EventTab, categoryId?: string): EventFilters => {
 export interface HomeEventTabsProps {
 	categoryId?: string;
 	advancedFilters?: EventFilters;
+	allDatesSelected?: boolean;
 	onClearDateRange?: () => void;
+	page?: number;
+	onPageChange?: (page: number) => void;
 }
 
 export const HomeEventTabs = ({
 	categoryId,
 	advancedFilters,
+	allDatesSelected = false,
 	onClearDateRange,
+	page,
+	onPageChange,
 }: HomeEventTabsProps) => {
 	const { t } = useTranslation();
 	const [activeTab, setActiveTab] = useState<EventTab>("all");
@@ -66,15 +72,22 @@ export const HomeEventTabs = ({
 		page: 1,
 	});
 
-	// reset to page 1 if the filters differ.
-	const page = paginationState.key === filterKey ? paginationState.page : 1;
-	const setPage = (page: number) => {
-		setPaginationState({ key: filterKey, page });
-	};
-	useEffect(() => {
-		// eslint-disable-next-line react-hooks/set-state-in-effect
-		setPaginationState({ key: filterKey, page: 1 });
-	}, [filterKey]);
+	// Filters and tabs invalidate the current page, so fall back to page 1.
+	const isPageControlled = page !== undefined;
+	const currentPage = isPageControlled
+		? page
+		: paginationState.key === filterKey
+			? paginationState.page
+			: 1;
+	const setPage = useCallback(
+		(nextPage: number) => {
+			if (!isPageControlled) {
+				setPaginationState({ key: filterKey, page: nextPage });
+			}
+			onPageChange?.(nextPage);
+		},
+		[filterKey, isPageControlled, onPageChange],
+	);
 
 	const tabFilters = useMemo(() => getTabFilters(activeTab, categoryId), [activeTab, categoryId]);
 	const filters = useMemo<EventFilters>(() => {
@@ -82,30 +95,39 @@ export const HomeEventTabs = ({
 			Object.entries(advancedFilters ?? {}).filter(([, value]) => value !== undefined),
 		) as EventFilters;
 		const hasCustomRange = Boolean(defined.from || defined.to);
-		if (hasCustomRange) {
-			return {
-				...tabFilters,
-				...defined,
-				upcoming: undefined,
-				from: defined.from,
-				to: defined.to,
-				categoryId: defined.categoryId ?? categoryId,
-				sort: defined.sort ?? tabFilters.sort,
-			};
-		}
+		const upcoming =
+			hasCustomRange || (activeTab === "all" && allDatesSelected)
+				? undefined
+				: tabFilters.upcoming;
+
 		return {
 			...tabFilters,
 			...defined,
-			from: defined.from ?? tabFilters.from,
-			to: defined.to ?? tabFilters.to,
+			upcoming,
+			from: hasCustomRange ? defined.from : (defined.from ?? tabFilters.from),
+			to: hasCustomRange ? defined.to : (defined.to ?? tabFilters.to),
 			categoryId: defined.categoryId ?? categoryId,
 			sort: defined.sort ?? tabFilters.sort,
 		};
-	}, [tabFilters, advancedFilters, categoryId]);
-	const { events, meta: pagination, loading, error, refetch } = useEventPage(filters, page, 6);
+	}, [tabFilters, advancedFilters, allDatesSelected, activeTab, categoryId]);
+	const {
+		events,
+		meta: pagination,
+		loading,
+		error,
+		refetch,
+	} = useEventPage(filters, currentPage, 6);
+
+	// Out-of-range pages (e.g. a shared ?page=5 link) must fall back to the last page.
+	useEffect(() => {
+		if (pagination.totalPages > 0 && currentPage > pagination.totalPages) {
+			// eslint-disable-next-line react-hooks/set-state-in-effect -- recover a stale page after the server reports fewer pages
+			setPage(pagination.totalPages);
+		}
+	}, [currentPage, pagination.totalPages, setPage]);
 
 	const tabs = [
-		{ id: "all", label: t("HomeEventTabs.all") },
+		{ id: "all", label: t("HomeEventTabs.allUpcoming") },
 		{ id: "weekend", label: t("HomeEventTabs.thisWeekend") },
 		{ id: "today", label: t("HomeEventTabs.today") },
 		{ id: "week", label: t("HomeEventTabs.thisWeek") },
@@ -129,6 +151,7 @@ export const HomeEventTabs = ({
 						onSelectionChange={(key) => {
 							setActiveTab(String(key) as EventTab);
 							onClearDateRange?.();
+							setPage(1);
 						}}
 						className="min-w-0 max-w-full"
 					>
@@ -173,7 +196,7 @@ export const HomeEventTabs = ({
 			<div className="flex min-h-9 items-center justify-center md:min-h-8">
 				{pagination.totalPages > 1 && (
 					<Pagination
-						page={page}
+						page={currentPage}
 						totalPages={pagination.totalPages}
 						onPageChange={setPage}
 						className="max-w-full max-sm:[&_[data-slot=pagination-content]]:flex-wrap max-sm:[&_[data-slot=pagination-content]]:justify-center"
