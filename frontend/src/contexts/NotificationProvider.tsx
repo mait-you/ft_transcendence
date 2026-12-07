@@ -67,7 +67,8 @@ const invalidateForAction = (
 	const touchesEvents =
 		action.startsWith("event_") ||
 		action === "attendee_removed" ||
-		action === "checkout_expired";
+		action === "checkout_expired" ||
+		(isTicket && action !== "ticket_used");
 
 	if (isTicket) {
 		void queryClient.invalidateQueries({ queryKey: ["my-tickets"] });

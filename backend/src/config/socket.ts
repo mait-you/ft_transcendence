@@ -76,9 +76,13 @@ export function initSocket(server: Server) {
 		if (socket.recovered) {
 			for (const room of [...socket.rooms]) {
 				if (room.startsWith("event:")) {
-					void Promise.resolve(socket.leave(room)).catch((error) =>
-						logSocketError("failed to leave restored event room", error),
-					);
+					try {
+						void Promise.resolve(socket.leave(room)).catch((error) =>
+							logSocketError("failed to leave restored event room", error),
+						);
+					} catch (error) {
+						logSocketError("failed to leave restored event room", error);
+					}
 				}
 			}
 		}

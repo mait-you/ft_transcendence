@@ -50,6 +50,8 @@ export const Users = () => {
 	const [refreshKey, setRefreshKey] = useState(0);
 
 	useEffect(() => {
+		let cancelled = false;
+
 		const loadUsers = async () => {
 			setResultsStatus("loading");
 			setActionError(null);
@@ -61,17 +63,27 @@ export const Users = () => {
 					status: statusFilter === "all" ? undefined : statusFilter,
 					search: searchQuery.trim() || undefined,
 				});
+				if (cancelled) {
+					return;
+				}
 
 				setUsers(data.users);
 				setTotalPages(data.totalPages);
 				setTotalUsers(data.totalUsers);
 				setResultsStatus(data.users.length === 0 ? "empty" : "results");
 			} catch {
+				if (cancelled) {
+					return;
+				}
 				setResultsStatus("error");
 			}
 		};
 
 		loadUsers();
+
+		return () => {
+			cancelled = true;
+		};
 	}, [currentPage, searchQuery, roleFilter, statusFilter, refreshKey]);
 
 	useAdminRefresh("users", () => setRefreshKey((prev) => prev + 1));

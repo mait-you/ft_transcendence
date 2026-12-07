@@ -125,7 +125,7 @@ async function releasePendingTicket(
 		});
 		const event = await tx.events.findUniqueOrThrow({
 			where: { id: ticket.event_id },
-			select: { remaining_tickets: true, event_status: true },
+			select: { remaining_tickets: true },
 		});
 		let inventory: {
 			eventId: string;
@@ -136,12 +136,12 @@ async function releasePendingTicket(
 			const updatedEvent = await tx.events.update({
 				where: { id: ticket.event_id },
 				data: { remaining_tickets: { increment: 1 } },
-				select: { remaining_tickets: true },
+				select: { remaining_tickets: true, event_status: true },
 			});
 			inventory = {
 				eventId: ticket.event_id,
 				remaining: updatedEvent.remaining_tickets,
-				published: event.event_status === "published",
+				published: updatedEvent.event_status === "published",
 			};
 		}
 		return {

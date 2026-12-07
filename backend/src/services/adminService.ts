@@ -567,7 +567,11 @@ async function adminApproveEventById(
 	}
 }
 
-async function adminRejectEventById(id: string, reason: string): Promise<AdminEventDetail | null> {
+async function adminRejectEventById(
+	id: string,
+	reason: string,
+	actorId?: string,
+): Promise<AdminEventDetail | null> {
 	try {
 		const event = await prisma.events.update({
 			where: {
@@ -580,17 +584,19 @@ async function adminRejectEventById(id: string, reason: string): Promise<AdminEv
 			},
 			select: adminEventSelect,
 		});
-		const notification = await createNotification(
-			event.organizer_id,
-			"announcement",
-			{
-				action: "event_rejected",
-				rejectionReason: reason,
-			},
-			event.id,
-		);
-		if (notification) {
-			emitNotification(event.organizer_id, toNotificationDTO(notification));
+		if (event.organizer_id !== actorId) {
+			const notification = await createNotification(
+				event.organizer_id,
+				"announcement",
+				{
+					action: "event_rejected",
+					rejectionReason: reason,
+				},
+				event.id,
+			);
+			if (notification) {
+				emitNotification(event.organizer_id, toNotificationDTO(notification));
+			}
 		}
 		emitAdminRefresh("events");
 		return { ...event, price: event.price.toString() };
