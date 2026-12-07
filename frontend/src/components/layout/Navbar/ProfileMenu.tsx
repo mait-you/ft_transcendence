@@ -73,7 +73,7 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 
 					<Separator variant="secondary" />
 
-					<PreferenceControls />
+					<PreferenceControls onSelect={() => setIsOpen(false)} />
 
 					<Button
 						variant="danger-soft"
