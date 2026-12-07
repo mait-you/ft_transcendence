@@ -1,15 +1,17 @@
 import z from "zod";
 import { uuidSchema } from "./globalValidation.js";
 
-export const NotificationQuerySchema = z.object({
-	cursor: uuidSchema.optional(),
-	limit: z.coerce.number().int().min(1).max(100).default(20),
-	unreadOnly: z
-		.enum(["true", "false"])
-		.transform((value) => value === "true")
-		.optional(),
-	since: z.iso.datetime().optional(),
-});
+export const NotificationQuerySchema = z
+	.object({
+		cursor: uuidSchema.optional(),
+		limit: z.coerce.number().int().min(1).max(100).default(20),
+		unreadOnly: z
+			.enum(["true", "false"])
+			.transform((value) => value === "true")
+			.optional(),
+		since: z.iso.datetime().optional(),
+	})
+	.strict();
 
 export const NotificationPayloadSchema = z.discriminatedUnion("action", [
 	z.object({

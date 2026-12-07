@@ -14,6 +14,7 @@ import { disconnectUser, emitNotification } from "../config/socket.js";
 import { removeImage } from "../utils/image.js";
 import { removePdf } from "../utils/pdf.js";
 import { toNotificationDTO } from "../utils/notificationUtils.js";
+import { resolveOptionalPagination } from "../utils/pagination.js";
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
 
@@ -66,14 +67,16 @@ async function adminFetchAllUsers({
 			mode: "insensitive",
 		};
 	}
-	const users = await prisma.users.findMany({
-		where,
-		skip: (page - 1) * limit,
-		take: limit,
-		orderBy: { created_at: "desc" },
-		select: adminUserSelect,
-	});
-	const totalUsers = await prisma.users.count({ where });
+	const [users, totalUsers] = await prisma.$transaction([
+		prisma.users.findMany({
+			where,
+			skip: (page - 1) * limit,
+			take: limit,
+			orderBy: [{ created_at: "desc" }, { id: "asc" }],
+			select: adminUserSelect,
+		}),
+		prisma.users.count({ where }),
+	]);
 	return { users, totalUsers };
 }
 
@@ -342,7 +345,7 @@ async function adminFetchAllEvents({
 			where,
 			skip: (page - 1) * limit,
 			take: limit,
-			orderBy: { created_at: "desc" },
+			orderBy: [{ created_at: "desc" }, { id: "asc" }],
 			select: adminEventSelect,
 		}),
 		prisma.events.count({ where }),
@@ -680,9 +683,7 @@ async function fetchActivity(
 
 async function fetchEvents(): Promise<NonNullable<DashboardData["recentEvents"]>> {
 	const recentEvents = await prisma.events.findMany({
-		orderBy: {
-			created_at: "desc",
-		},
+		orderBy: [{ created_at: "desc" }, { id: "asc" }],
 		select: {
 			id: true,
 			title: true,
@@ -745,11 +746,56 @@ type AdminApplicationRow = Prisma.organizer_applicationsGetPayload<{
 	select: typeof adminApplicationSelect;
 }>;
 
-async function adminFetchOrganizerApplications() {
-	return prisma.organizer_applications.findMany({
-		orderBy: { submitted_at: "desc" },
-		select: adminApplicationSelect,
-	});
+export interface AdminOrganizerApplicationQueryParams {
+	page?: number;
+	limit?: number;
+	status?: "pending" | "approved" | "rejected";
+	search?: string;
+}
+
+async function adminFetchOrganizerApplications(
+	query: AdminOrganizerApplicationQueryParams = {},
+): Promise<{ applications: AdminApplicationRow[]; totalCount: number }> {
+	const where: Prisma.organizer_applicationsWhereInput = {};
+	if (query.status) {
+		where.status = query.status;
+	}
+	if (query.search) {
+		where.users = {
+			display_name: {
+				contains: query.search,
+				mode: "insensitive",
+			},
+		};
+	}
+	const { paginated, page, limit } = resolveOptionalPagination(query);
+	const orderBy: Prisma.organizer_applicationsOrderByWithRelationInput[] = [
+		{ submitted_at: "desc" },
+		{ id: "asc" },
+	];
+
+	let applications: AdminApplicationRow[];
+	let totalCount: number;
+	if (paginated) {
+		[applications, totalCount] = await prisma.$transaction([
+			prisma.organizer_applications.findMany({
+				where,
+				skip: (page - 1) * limit,
+				take: limit,
+				orderBy,
+				select: adminApplicationSelect,
+			}),
+			prisma.organizer_applications.count({ where }),
+		]);
+	} else {
+		applications = await prisma.organizer_applications.findMany({
+			where,
+			orderBy,
+			select: adminApplicationSelect,
+		});
+		totalCount = applications.length;
+	}
+	return { applications, totalCount };
 }
 
 async function adminApproveOrganizerApplication(id: string) {

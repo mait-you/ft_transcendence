@@ -8,14 +8,16 @@ import type {
 	EventQueryInput,
 	OrganizerEvent,
 } from "../types/event.types.js";
-import type { EventSort } from "../validations/eventValidation.js";
+import type { EventSort, organizerEventsQuerySchema } from "../validations/eventValidation.js";
+import type { z } from "zod";
 import { createNotification, notifyEventChange } from "./notificationsService.js";
 import { emitNotification } from "../config/socket.js";
 import { toNotificationDTO } from "../utils/notificationUtils.js";
 import { removeImage } from "../utils/image.js";
 import { AppError } from "../utils/errors.js";
+import { resolveOptionalPagination } from "../utils/pagination.js";
 
-const eventWithDetailsSelect = {
+const eventFieldsSelect = {
 	id: true,
 	title: true,
 	event_desc: true,
@@ -27,7 +29,6 @@ const eventWithDetailsSelect = {
 	remaining_tickets: true,
 	price: true,
 	event_status: true,
-	rejection_reason: true,
 	organizer_id: true,
 	category_id: true,
 	created_at: true,
@@ -37,13 +38,22 @@ const eventWithDetailsSelect = {
 			categorie_name: true,
 		},
 	},
+} as const satisfies Prisma.eventsSelect;
+
+const publicEventSelect = {
+	...eventFieldsSelect,
 	users: {
 		select: {
 			display_name: true,
-			avatar_path: true,
 			email: true,
+			avatar_path: true,
 		},
 	},
+} as const satisfies Prisma.eventsSelect;
+
+const eventWithDetailsSelect = {
+	...publicEventSelect,
+	rejection_reason: true,
 } as const satisfies Prisma.eventsSelect;
 
 const eventSortOptions: Record<EventSort, Prisma.eventsOrderByWithRelationInput[]> = {
@@ -52,6 +62,15 @@ const eventSortOptions: Record<EventSort, Prisma.eventsOrderByWithRelationInput[
 	"price:asc": [{ price: "asc" }, { id: "asc" }],
 	"price:desc": [{ price: "desc" }, { id: "asc" }],
 	"created_at:desc": [{ created_at: "desc" }, { id: "asc" }],
+};
+
+const organizerEventSortOptions: Record<
+	"created_at:desc" | "start_date:asc" | "start_date:desc",
+	Prisma.eventsOrderByWithRelationInput[]
+> = {
+	"created_at:desc": [{ created_at: "desc" }, { id: "asc" }],
+	"start_date:asc": [{ start_date: "asc" }, { id: "asc" }],
+	"start_date:desc": [{ start_date: "desc" }, { id: "asc" }],
 };
 
 function buildEventWhere(query: EventQueryInput): Prisma.eventsWhereInput {
@@ -125,7 +144,7 @@ async function fetchAllEvents(
 		.paginate({
 			where: buildEventWhere(query),
 			orderBy: eventSortOptions[query.sort],
-			select: eventWithDetailsSelect,
+			select: publicEventSelect,
 		})
 		.withPages({
 			page: query.page,
@@ -143,41 +162,69 @@ async function fetchAllEvents(
 	};
 }
 
-async function fetchEventsByOrganizer(organizerId: string): Promise<OrganizerEvent[]> {
-	const events = await prisma.events.findMany({
-		where: {
-			organizer_id: organizerId,
-		},
-		orderBy: { created_at: "desc" },
-		select: {
-			id: true,
-			title: true,
-			event_desc: true,
-			cover_path: true,
-			start_date: true,
-			end_date: true,
-			event_location: true,
-			event_capacity: true,
-			remaining_tickets: true,
-			price: true,
-			event_status: true,
-			rejection_reason: true,
-			organizer_id: true,
-			category_id: true,
-			created_at: true,
-			updated_at: true,
-			categories: {
-				select: {
-					categorie_name: true,
-				},
-			},
-		},
-	});
+type OrganizerEventQuery = z.infer<typeof organizerEventsQuerySchema>;
 
-	return events.map((e) => ({
-		...e,
-		price: e.price.toString(),
-	}));
+const organizerEventSelect = {
+	...eventFieldsSelect,
+	rejection_reason: true,
+	updated_at: true,
+	categories: {
+		select: {
+			categorie_name: true,
+		},
+	},
+} as const satisfies Prisma.eventsSelect;
+
+async function fetchEventsByOrganizer(
+	organizerId: string,
+	query: OrganizerEventQuery,
+): Promise<{ events: OrganizerEvent[]; totalCount: number }> {
+	const filters: Prisma.eventsWhereInput[] = [];
+
+	if (query.status) {
+		filters.push({ event_status: query.status });
+	}
+	if (query.search) {
+		filters.push({
+			OR: [
+				{ title: { contains: query.search, mode: "insensitive" } },
+				{ event_desc: { contains: query.search, mode: "insensitive" } },
+			],
+		});
+	}
+
+	const where: Prisma.eventsWhereInput = {
+		organizer_id: organizerId,
+		...(filters.length > 0 ? { AND: filters } : {}),
+	};
+	const { paginated, page, limit } = resolveOptionalPagination(query);
+	const orderBy = organizerEventSortOptions[query.sort];
+
+	let events: Prisma.eventsGetPayload<{ select: typeof organizerEventSelect }>[];
+	let totalCount: number;
+	if (paginated) {
+		[events, totalCount] = await prisma.$transaction([
+			prisma.events.findMany({
+				where,
+				skip: (page - 1) * limit,
+				take: limit,
+				orderBy,
+				select: organizerEventSelect,
+			}),
+			prisma.events.count({ where }),
+		]);
+	} else {
+		events = await prisma.events.findMany({ where, orderBy, select: organizerEventSelect });
+		totalCount = events.length;
+	}
+
+	return {
+		events: events.map((e) => ({
+			...e,
+			price: e.price.toString(),
+		})),
+		totalCount,
+	};
 }
 
 async function fetchEventById(id: string): Promise<EventWithDetails | null> {

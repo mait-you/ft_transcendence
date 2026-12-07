@@ -15,7 +15,7 @@ export function initCheckoutSweepJob(): void {
 		const cutoff = new Date(Date.now() - 15 * 60 * 1000);
 		const tickets = await prisma.tickets.findMany({
 			where: { status: "pending", created_at: { lt: cutoff } },
-			orderBy: { created_at: "asc" },
+			orderBy: [{ created_at: "asc" }, { id: "asc" }],
 			take: 50,
 			select: { id: true, stripe_session_id: true },
 		});

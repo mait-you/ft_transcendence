@@ -19,7 +19,7 @@ interface CheckoutSession {
 async function findPendingTicket(userId: string, eventId: string) {
 	return prisma.tickets.findFirst({
 		where: { user_id: userId, event_id: eventId, status: "pending" },
-		orderBy: { created_at: "desc" },
+		orderBy: [{ created_at: "desc" }, { id: "desc" }],
 		select: { id: true, stripe_session_id: true, created_at: true },
 	});
 }

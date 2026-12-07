@@ -6,7 +6,7 @@ import {
 } from "../services/notificationsService.js";
 import { emitToUser } from "../config/socket.js";
 import { STATUS_CODES } from "node:http";
-import { uuidSchema } from "../validations/globalValidation.js";
+import { uuidSchema, stripBlankQueryParams } from "../validations/globalValidation.js";
 import { AppError } from "../utils/errors.js";
 import { NotificationQuerySchema } from "../validations/notificationValidation.js";
 import type { NotificationQuery } from "../types/notification.types.js";
@@ -14,7 +14,9 @@ import type { NotificationQuery } from "../types/notification.types.js";
 const getNotifications: RequestHandler = async (req: Request, res: Response) => {
 	try {
 		const userId = req.user!.id;
-		const parsedQuery = NotificationQuerySchema.safeParse(req.query);
+		const parsedQuery = NotificationQuerySchema.safeParse(
+			stripBlankQueryParams(req.query as Record<string, unknown>),
+		);
 		if (!parsedQuery.success) {
 			throw new AppError(400, "Invalid query parameters", "VALIDATION_ERROR");
 		}

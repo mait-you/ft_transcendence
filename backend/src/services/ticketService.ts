@@ -21,7 +21,7 @@ async function fetchUserTickets(userId: string, query: TicketQuery) {
 	const [tickets, meta] = await prisma.tickets
 		.paginate({
 			where: { user_id: userId, status: { not: "pending" } },
-			orderBy: { created_at: "desc" },
+			orderBy: [{ created_at: "desc" }, { id: "asc" }],
 			omit: { stripe_session_id: true },
 			include: {
 				events: {
@@ -260,11 +260,17 @@ async function fetchOrganizerTickets(organizerId: string, query: TicketQuery) {
 	const [tickets, meta] = await prisma.tickets
 		.paginate({
 			where: { events: { organizer_id: organizerId }, status: { not: "pending" } },
-			orderBy: { created_at: "desc" },
+			orderBy: [{ created_at: "desc" }, { id: "asc" }],
 			omit: { stripe_session_id: true },
 		})
 		.withPages({ page: query.page, limit: query.limit, includePageCount: true });
-	return { tickets, pageCount: meta.pageCount, totalCount: meta.totalCount };
+	const soldItems = await prisma.tickets.count({
+		where: {
+			events: { organizer_id: organizerId },
+			status: { notIn: ["pending", "cancelled"] },
+		},
+	});
+	return { tickets, pageCount: meta.pageCount, totalCount: meta.totalCount, soldItems };
 }
 
 async function fetchOrganizerTicketById(ticketId: string, organizerId: string) {
@@ -296,7 +302,7 @@ async function fetchOrganizerTicketByCode(ticketCode: string, organizerId: strin
 
 async function fetchAllTickets(query: TicketQuery) {
 	const [tickets, meta] = await prisma.tickets
-		.paginate({ orderBy: { created_at: "desc" } })
+		.paginate({ orderBy: [{ created_at: "desc" }, { id: "asc" }] })
 		.withPages({ page: query.page, limit: query.limit, includePageCount: true });
 	return { tickets, pageCount: meta.pageCount, totalCount: meta.totalCount };
 }

@@ -4,9 +4,21 @@ export const uuidSchema = z.uuid();
 
 export const paginationQuerySchema = z
 	.object({
-		page: z.coerce.number().int().min(1).default(1),
+		page: z.coerce.number().int().min(1).max(1000).default(1),
 		limit: z.coerce.number().int().min(1).max(100).default(10),
 	})
 	.strict();
 
 export type PaginationQueryInput = z.infer<typeof paginationQuerySchema>;
+
+/**
+ * Drops query parameters that are blank or whitespace-only so they fall back to
+ * their schema defaults instead of failing validation.
+ */
+export function stripBlankQueryParams(query: Record<string, unknown>): Record<string, unknown> {
+	return Object.fromEntries(
+		Object.entries(query).filter(
+			([, value]) => typeof value !== "string" || value.trim() !== "",
+		),
+	);
+}

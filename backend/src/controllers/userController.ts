@@ -12,7 +12,7 @@ import {
 	submitOrganizerApplication,
 	withdrawOrganizerApplication,
 } from "../services/userService.js";
-import { uuidSchema } from "../validations/globalValidation.js";
+import { stripBlankQueryParams, uuidSchema } from "../validations/globalValidation.js";
 import { createOrganizerApplicationSchema } from "../validations/organizerApplicationValidation.js";
 import {
 	usersQuerySchema,
@@ -42,12 +42,14 @@ function handleError(res: Response, err: unknown): Response {
 
 async function getUsers(req: Request, res: Response): Promise<void | Response> {
 	try {
-		const parsed = usersQuerySchema.safeParse(req.query);
+		const parsed = usersQuerySchema.safeParse(
+			stripBlankQueryParams(req.query as Record<string, unknown>),
+		);
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
-				code: "INVALID_QUERY",
-				message: parsed.error.issues.map((issue) => issue.message),
+				code: "VALIDATION_ERROR",
+				message: parsed.error.issues[0].message,
 			});
 		}
 		const { page, limit, q } = parsed.data;

@@ -1,17 +1,10 @@
 import { z } from "zod";
+import { EVENT_STATUS } from "./eventValidation.js";
 import { paginationQuerySchema } from "./globalValidation.js";
 
 const ROLES = ["ADMIN", "ORGANIZER", "USER"] as const;
 
-const EVENT_STATUS = [
-	"draft",
-	"pending",
-	"approved",
-	"published",
-	"rejected",
-	"suspended",
-	"completed",
-] as const;
+const APPLICATION_STATUS = ["pending", "approved", "rejected"] as const;
 
 export const UserQuerySchema = paginationQuerySchema.extend({
 	role: z.string().trim().toUpperCase().pipe(z.enum(ROLES)).optional(),
@@ -36,6 +29,15 @@ export const EventQuerySchema = paginationQuerySchema.extend({
 	status: z.string().trim().toLowerCase().pipe(z.enum(EVENT_STATUS)).optional(),
 	search: z.string().trim().max(255).optional(),
 });
+
+export const OrganizerApplicationQuerySchema = z
+	.object({
+		page: z.coerce.number().int().min(1).max(1000).optional(),
+		limit: z.coerce.number().int().min(1).max(100).optional(),
+		status: z.string().trim().toLowerCase().pipe(z.enum(APPLICATION_STATUS)).optional(),
+		search: z.string().trim().max(255).optional(),
+	})
+	.strict();
 
 export const rejectEventSchema = z.object({
 	reason: z

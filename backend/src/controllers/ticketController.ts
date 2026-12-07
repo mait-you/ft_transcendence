@@ -198,7 +198,10 @@ const getOrgAllTickets = async (req: Request, res: Response) => {
 			});
 		}
 		const userId = req.user!.id;
-		const { tickets, pageCount, totalCount } = await fetchOrganizerTickets(userId, parsed.data);
+		const { tickets, pageCount, totalCount, soldItems } = await fetchOrganizerTickets(
+			userId,
+			parsed.data,
+		);
 		res.status(200).json({
 			status: "success",
 			message: STATUS_CODES[200],
@@ -208,6 +211,7 @@ const getOrgAllTickets = async (req: Request, res: Response) => {
 				limit: parsed.data.limit,
 				totalPages: pageCount,
 				totalItems: totalCount,
+				soldItems,
 			},
 		});
 	} catch (err) {
