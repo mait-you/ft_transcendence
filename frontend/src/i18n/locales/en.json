@@ -72,7 +72,7 @@
 		"actionDelete": "Delete",
 		"emptyMessage": "No events found.",
 		"errorLoadFailed": "Failed to load events.",
-		"errorActionFailed": "Failed to update event status.",
+		"errorActionFailed": "Failed to complete event action.",
 		"reason": "Reason",
 		"noLocation": "Location not specified",
 		"free": "Free",

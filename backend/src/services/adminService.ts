@@ -10,6 +10,7 @@ import type {
 	ranges,
 } from "../types/adminDashboard.types.js";
 import { createNotification, notifyEventChange } from "./notificationsService.js";
+import { deleteEventRecord } from "./eventService.js";
 import { disconnectUser, emitNotification } from "../config/socket.js";
 import { removeImage } from "../utils/image.js";
 import { removePdf } from "../utils/pdf.js";
@@ -530,56 +531,11 @@ async function adminRestoreEventById(
 	}
 }
 
-const DELETABLE_ADMIN_EVENT_STATUSES: EventStatus[] = [
-	"draft",
-	"rejected",
-	"suspended",
-	"completed",
-];
-
 async function adminDeleteById(
 	id: string,
 	actorId?: string,
 ): Promise<{ id: string } | "INVALID_STATUS" | null> {
-	try {
-		const current = await prisma.events.findUnique({
-			where: { id },
-			select: { title: true, organizer_id: true, event_status: true },
-		});
-		if (!current) {
-			return null;
-		}
-		if (!DELETABLE_ADMIN_EVENT_STATUSES.includes(current.event_status)) {
-			return "INVALID_STATUS";
-		}
-		const holders = await prisma.tickets.findMany({
-			where: { event_id: id, status: { in: ["active", "used"] } },
-			distinct: ["user_id"],
-			select: { user_id: true },
-		});
-		const event = await prisma.events.delete({
-			where: { id, event_status: { in: DELETABLE_ADMIN_EVENT_STATUSES } },
-			select: { id: true, cover_path: true },
-		});
-		await notifyEventChange(
-			[current.organizer_id, ...holders.map(({ user_id }) => user_id)].filter(
-				(userId) => userId !== actorId,
-			),
-			{ action: "event_deleted", eventTitle: current.title },
-			null,
-		);
-		await removeImage(event.cover_path, "cover");
-		return { id: event.id };
-	} catch (err: unknown) {
-		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			const existing = await prisma.events.findUnique({
-				where: { id },
-				select: { id: true },
-			});
-			return existing ? "INVALID_STATUS" : null;
-		}
-		throw err;
-	}
+	return deleteEventRecord(id, actorId);
 }
 
 async function getTicketStats(): Promise<TicketStats> {

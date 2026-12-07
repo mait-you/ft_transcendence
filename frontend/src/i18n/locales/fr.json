@@ -72,7 +72,7 @@
 		"actionDelete": "Supprimer",
 		"emptyMessage": "Aucun événement trouvé.",
 		"errorLoadFailed": "Échec du chargement des événements.",
-		"errorActionFailed": "Échec de la mise à jour du statut de l'événement.",
+		"errorActionFailed": "Échec de l'action sur l'événement.",
 		"reason": "Motif",
 		"noLocation": "Lieu non précisé",
 		"free": "Gratuit",

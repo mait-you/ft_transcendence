@@ -72,7 +72,7 @@
 		"actionDelete": "حذف",
 		"emptyMessage": "لم يتم العثور على أي فعاليات.",
 		"errorLoadFailed": "فشل تحميل الفعاليات.",
-		"errorActionFailed": "فشل تحديث حالة الفعالية.",
+		"errorActionFailed": "فشل تنفيذ الإجراء على الفعالية.",
 		"reason": "السبب",
 		"noLocation": "الموقع غير محدد",
 		"free": "مجاني",

@@ -3,6 +3,7 @@ import { prisma } from "../config/prisma.js";
 import { calculateRemainingTickets } from "../utils/ticketInventory.js";
 import type {
 	Event,
+	EventStatus,
 	EventWithDetails,
 	CreateEventParams,
 	EventQueryInput,
@@ -380,42 +381,51 @@ async function updateEventRecord(
 	}
 }
 
-async function deleteEventRecord(id: string, actorId: string): Promise<{ id: string } | null> {
-	const event = await prisma.events.findUnique({
+const DELETABLE_EVENT_STATUSES: EventStatus[] = ["draft", "rejected", "suspended", "completed"];
+
+async function deleteEventRecord(
+	id: string,
+	actorId?: string,
+): Promise<{ id: string } | "INVALID_STATUS" | null> {
+	const current = await prisma.events.findUnique({
 		where: { id },
-		select: { title: true, organizer_id: true },
+		select: { title: true, organizer_id: true, event_status: true },
 	});
-	const holders = event
-		? await prisma.tickets.findMany({
-				where: {
-					event_id: id,
-					status: { in: [ticket_status.active, ticket_status.used] },
-				},
-				distinct: ["user_id"],
-				select: { user_id: true },
-			})
-		: [];
+	if (!current) {
+		return null;
+	}
+	if (!DELETABLE_EVENT_STATUSES.includes(current.event_status)) {
+		return "INVALID_STATUS";
+	}
+	const holders = await prisma.tickets.findMany({
+		where: {
+			event_id: id,
+			status: { in: [ticket_status.active, ticket_status.used] },
+		},
+		distinct: ["user_id"],
+		select: { user_id: true },
+	});
 	try {
 		const deleted = await prisma.events.delete({
-			where: { id },
+			where: { id, event_status: { in: DELETABLE_EVENT_STATUSES } },
 			select: { id: true, cover_path: true },
 		});
+		await notifyEventChange(
+			[current.organizer_id, ...holders.map(({ user_id }) => user_id)].filter(
+				(userId) => userId !== actorId,
+			),
+			{ action: "event_deleted", eventTitle: current.title },
+			null,
+		);
 		await removeImage(deleted.cover_path, "cover");
-		if (event) {
-			const recipients = [
-				...holders.map(({ user_id }) => user_id),
-				event.organizer_id,
-			].filter((userId) => userId !== actorId);
-			await notifyEventChange(
-				recipients,
-				{ action: "event_deleted", eventTitle: event.title },
-				null,
-			);
-		}
 		return { id: deleted.id };
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {
-			return null;
+			const existing = await prisma.events.findUnique({
+				where: { id },
+				select: { id: true },
+			});
+			return existing ? "INVALID_STATUS" : null;
 		}
 		throw err;
 	}

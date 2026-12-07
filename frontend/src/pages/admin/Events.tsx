@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import axios from "axios";
 import { useTranslation } from "react-i18next";
 import { Table, Tabs } from "@heroui/react";
 import { EventCoverImage } from "@/components/events/EventCoverImage";
@@ -152,7 +153,11 @@ export const Events = () => {
 			setEventForDelete(null);
 			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
+			setEventForDelete(null);
 			setActionError(getApiErrorMessage(err, t("AdminEvents.errorActionFailed")));
+			if (axios.isAxiosError(err) && err.response?.status === 404) {
+				setRefreshKey((prev) => prev + 1);
+			}
 		} finally {
 			setIsSubmittingDelete(false);
 		}
