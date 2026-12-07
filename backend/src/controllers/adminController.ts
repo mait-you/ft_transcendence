@@ -537,6 +537,14 @@ async function adminDeleteEvent(req: Request, res: Response) {
 				message: "event not found",
 			});
 		}
+		if (event === "INVALID_STATUS") {
+			return res.status(400).json({
+				status: "error",
+				code: "INVALID_EVENT_STATUS",
+				message:
+					"Only draft, rejected, suspended, or completed events can be deleted. Suspend live events first.",
+			});
+		}
 		res.status(200).json({ status: "success", message: "Event deleted successfully by admin" });
 	} catch (err: unknown) {
 		if (err instanceof Error) {

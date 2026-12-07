@@ -69,6 +69,7 @@
 		"actionReject": "Reject",
 		"actionSuspend": "Suspend",
 		"actionRestore": "Restore",
+		"actionDelete": "Delete",
 		"emptyMessage": "No events found.",
 		"errorLoadFailed": "Failed to load events.",
 		"errorActionFailed": "Failed to update event status.",
@@ -96,6 +97,9 @@
 		"suspendModalTitle": "Suspend Event",
 		"suspendModalMessage": "Are you sure you want to suspend \"{{title}}\"? Ticket sales will stop immediately and if restored later, it will return to Approved status so the organizer must republish it.",
 		"confirmSuspend": "Suspend Event",
+		"deleteModalTitle": "Delete Event",
+		"deleteModalMessage": "Are you sure you want to permanently delete \"{{title}}\"? This action cannot be undone and will remove all associated tickets and media.",
+		"confirmDelete": "Delete Event",
 		"statusFilter": "Filter events by status"
 	},
 	"AdminUsers": {
