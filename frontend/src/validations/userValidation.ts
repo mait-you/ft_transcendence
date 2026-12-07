@@ -1,5 +1,6 @@
 import type { TFunction } from "i18next";
 import { z } from "zod";
+import { VALIDATION_LIMITS } from "./limits";
 
 export const getProfileSchema = (t: TFunction) =>
 	z.object({
@@ -7,8 +8,14 @@ export const getProfileSchema = (t: TFunction) =>
 			.string()
 			.trim()
 			.min(1, t("Profile.displayNameRequired"))
-			.min(2, t("Profile.displayNameMin", { min: 2 }))
-			.max(30, t("Profile.displayNameMax", { max: 30 }))
+			.min(
+				VALIDATION_LIMITS.DISPLAY_NAME_MIN,
+				t("Profile.displayNameMin", { min: VALIDATION_LIMITS.DISPLAY_NAME_MIN }),
+			)
+			.max(
+				VALIDATION_LIMITS.DISPLAY_NAME_MAX,
+				t("Profile.displayNameMax", { max: VALIDATION_LIMITS.DISPLAY_NAME_MAX }),
+			)
 			.optional(),
 		bio: z
 			.string()

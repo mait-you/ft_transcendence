@@ -21,6 +21,7 @@ import { LuTrash2, LuUpload } from "react-icons/lu";
 
 import { Alert, Button, ProgressBar } from "@/components/ui";
 import { ROUTES } from "@/constants";
+import { VALIDATION_LIMITS } from "@/validations/limits";
 import { usePrivateFilePreview } from "@/hooks";
 import { fetchCategories } from "@/services/categoryService";
 import { createEvent, submitEvent, updateEvent, uploadEventCover } from "@/services/eventService";
@@ -451,7 +452,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 						<Input
 							type="number"
 							min="0"
-							max="999999"
+							max={VALIDATION_LIMITS.MAX_PRICE}
 							step="0.5"
 							placeholder="0.00"
 							value={isFree ? 0 : price}
