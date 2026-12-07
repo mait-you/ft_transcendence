@@ -21,7 +21,7 @@ export const UserQuerySchema = paginationQuerySchema.extend({
 		.toLowerCase()
 		.pipe(z.enum(["active", "inactive"]))
 		.optional(),
-	search: z.string().trim().optional(),
+	search: z.string().trim().max(255).optional(),
 });
 
 export const roleSchema = z.object({
@@ -34,7 +34,7 @@ export const statusSchema = z.object({
 
 export const EventQuerySchema = paginationQuerySchema.extend({
 	status: z.string().trim().toLowerCase().pipe(z.enum(EVENT_STATUS)).optional(),
-	search: z.string().trim().optional(),
+	search: z.string().trim().max(255).optional(),
 });
 
 export const rejectEventSchema = z.object({

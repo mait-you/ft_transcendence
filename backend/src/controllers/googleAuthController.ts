@@ -111,7 +111,7 @@ async function findOrCreateGoogleUser(
 		user = await findUserByEmail(email);
 	}
 	if (!user) {
-		const displayName = name?.trim() || email.split("@")[0];
+		const displayName = (name?.trim() || email.split("@")[0]).slice(0, 30);
 		const newUser = await createUser(email, null, displayName, sub);
 		if (picture) {
 			user = await updateAvatar(picture, newUser.id);

@@ -19,8 +19,8 @@ export const eventQuerySchema = z
 			.enum(["true", "false"])
 			.transform((value) => value === "true")
 			.optional(),
-		minPrice: z.coerce.number().min(0).optional(),
-		maxPrice: z.coerce.number().min(0).optional(),
+		minPrice: z.coerce.number().min(0).max(999999).optional(),
+		maxPrice: z.coerce.number().min(0).max(999999).optional(),
 		from: z.iso.datetime("Invalid date format").optional(),
 		to: z.iso.datetime("Invalid date format").optional(),
 		upcoming: z
@@ -85,6 +85,7 @@ const baseEventSchema = z.object({
 		.number()
 		.int("Capacity must be an integer")
 		.positive("Capacity must be greater than 0")
+		.max(1000000, "Capacity must be at most 1,000,000")
 		.optional()
 		.nullable(),
 

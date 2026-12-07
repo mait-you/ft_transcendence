@@ -118,6 +118,7 @@ export const Register = () => {
 						name="displayName"
 						type="text"
 						autoComplete="name"
+						maxLength={30}
 						placeholder={t("Register.namePlaceholder")}
 						value={displayName}
 						onChange={(e) => {
@@ -136,6 +137,7 @@ export const Register = () => {
 						name="email"
 						type="email"
 						autoComplete="email"
+						maxLength={255}
 						placeholder={t("Register.emailPlaceholder")}
 						value={email}
 						onChange={(e) => {
@@ -155,6 +157,7 @@ export const Register = () => {
 							name="password"
 							type={showPassword ? "text" : "password"}
 							autoComplete="new-password"
+							maxLength={100}
 							placeholder={t("Register.passwordPlaceholder")}
 							value={password}
 							onChange={(e) => {
@@ -185,6 +188,7 @@ export const Register = () => {
 						name="confirmPassword"
 						type="password"
 						autoComplete="new-password"
+						maxLength={100}
 						placeholder={t("Register.confirmPasswordPlaceholder")}
 						value={confirmPassword}
 						onChange={(e) => {

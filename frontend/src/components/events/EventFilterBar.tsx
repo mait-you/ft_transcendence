@@ -144,7 +144,7 @@ export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps
 					<Input
 						type="number"
 						min={0}
-						max={priceRange.max}
+						max={priceRange.max ?? 999999}
 						placeholder={t("EventFilters.minPrice")}
 						value={priceRange.min ?? ""}
 						onChange={(event) => updatePrice("min", event.target.value)}
@@ -154,6 +154,7 @@ export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps
 					<Input
 						type="number"
 						min={priceRange.min ?? 0}
+						max={999999}
 						placeholder={t("EventFilters.maxPrice")}
 						value={priceRange.max ?? ""}
 						onChange={(event) => updatePrice("max", event.target.value)}

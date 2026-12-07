@@ -11,8 +11,7 @@ import type { Event } from "@/types";
 import { getApiErrorMessage } from "@/utils/apiError";
 import formatPrice from "@/utils/formatPrice";
 import { bookFreeTicket, createCheckoutSession } from "@/services/checkoutService";
-import { checkoutFormSchema } from "@/validations/checkoutValidation";
-import type { CheckoutForm } from "@/validations/checkoutValidation";
+import { getCheckoutFormSchema, type CheckoutForm } from "@/validations/checkoutValidation";
 import { z } from "zod";
 
 export type PurchasableEvent = Pick<
@@ -70,30 +69,20 @@ export const PurchaseForm = ({
 		e.preventDefault();
 		setApiError(null);
 		setFieldErrors({});
-		const errors: FieldErrors = {};
-		if (!firstName.trim()) {
-			errors.firstName = t("EventDetails.purchase.required");
-		}
-		if (!lastName.trim()) {
-			errors.lastName = t("EventDetails.purchase.required");
-		}
-		if (!z.email().safeParse(email.trim()).success) {
-			errors.email = t("EventDetails.purchase.invalidEmail");
-		}
-		if (phoneNumber && !/^(06|07)\d{8}$/.test(phoneNumber.trim())) {
-			errors.phoneNumber = t("EventDetails.purchase.invalidPhone");
-		}
-		if (Object.keys(errors).length > 0) {
-			setFieldErrors(errors);
-			return;
-		}
-		const validation = checkoutFormSchema.safeParse({
+		const validation = getCheckoutFormSchema(t).safeParse({
 			firstName,
 			lastName,
 			email,
 			phoneNumber,
 		});
 		if (!validation.success) {
+			const errors = z.flattenError(validation.error).fieldErrors;
+			setFieldErrors({
+				firstName: errors.firstName?.[0],
+				lastName: errors.lastName?.[0],
+				email: errors.email?.[0],
+				phoneNumber: errors.phoneNumber?.[0],
+			});
 			return;
 		}
 		setIsSubmitting(true);
@@ -220,6 +209,13 @@ export const PurchaseForm = ({
 										</Label>
 										<Input
 											name={field}
+											maxLength={
+												field === "email"
+													? 255
+													: field === "phoneNumber"
+														? 10
+														: 50
+											}
 											autoComplete={
 												field === "firstName"
 													? "given-name"

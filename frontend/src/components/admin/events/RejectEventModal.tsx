@@ -91,6 +91,7 @@ export const RejectEventModal = ({
 							<textarea
 								id="rejection-reason"
 								rows={3}
+								maxLength={500}
 								value={reason}
 								onChange={(e) => {
 									setReason(e.target.value);
