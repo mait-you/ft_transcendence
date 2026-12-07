@@ -265,7 +265,8 @@ export const Events = () => {
 												<Table.Cell>
 													<div className="flex items-center gap-2">
 														<Avatar
-															name={event.users.display_name}
+															name={event.users.id}
+															alt={event.users.display_name}
 															src={
 																event.users.avatar_path ?? undefined
 															}

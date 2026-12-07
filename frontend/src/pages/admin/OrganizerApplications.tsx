@@ -174,7 +174,8 @@ export const OrganizerApplications = () => {
 												<Table.Cell>
 													<div className="flex items-center gap-2.5">
 														<Avatar
-															name={application.users.display_name}
+															name={application.users.id}
+															alt={application.users.display_name}
 															src={
 																application.users.avatar_path ??
 																undefined
@@ -293,7 +294,8 @@ export const OrganizerApplications = () => {
 								<div className="flex items-start justify-between gap-3">
 									<div className="flex min-w-0 items-center gap-2.5">
 										<Avatar
-											name={application.users.display_name}
+											name={application.users.id}
+											alt={application.users.display_name}
 											src={application.users.avatar_path ?? undefined}
 											size="sm"
 										/>

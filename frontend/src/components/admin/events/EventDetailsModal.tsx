@@ -45,7 +45,7 @@ export const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) =>
 									</span>
 								)}
 							</div>
-							<h3 className="font-display text-xl font-bold text-default mt-1">
+							<h3 className="mt-1 wrap-anywhere font-display text-xl font-bold text-default">
 								{event.title}
 							</h3>
 						</Modal.Header>
@@ -62,7 +62,8 @@ export const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) =>
 
 							<div className="flex items-center gap-3 rounded-xl bg-surface-raised p-4 border-thin border-default">
 								<Avatar
-									name={event.users.display_name}
+									name={event.users.id}
+									alt={event.users.display_name}
 									src={event.users.avatar_path ?? undefined}
 									size="md"
 								/>
@@ -82,7 +83,7 @@ export const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) =>
 							<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
 								<div className="flex items-start gap-2.5 rounded-lg bg-surface-raised p-3 border-thin border-default">
 									<LuCalendar className="size-4 text-primary shrink-0 mt-0.5" />
-									<div className="flex flex-col">
+									<div className="flex min-w-0 flex-col wrap-anywhere">
 										<span className="text-xs text-secondary">
 											{t("AdminEvents.dateTime")}
 										</span>
@@ -99,7 +100,7 @@ export const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) =>
 
 								<div className="flex items-start gap-2.5 rounded-lg bg-surface-raised p-3 border-thin border-default">
 									<LuMapPin className="size-4 text-primary shrink-0 mt-0.5" />
-									<div className="flex flex-col">
+									<div className="flex min-w-0 flex-col wrap-anywhere">
 										<span className="text-xs text-secondary">
 											{t("AdminEvents.location")}
 										</span>
@@ -111,7 +112,7 @@ export const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) =>
 
 								<div className="flex items-start gap-2.5 rounded-lg bg-surface-raised p-3 border-thin border-default">
 									<LuTag className="size-4 text-primary shrink-0 mt-0.5" />
-									<div className="flex flex-col">
+									<div className="flex min-w-0 flex-col wrap-anywhere">
 										<span className="text-xs text-secondary">
 											{t("AdminEvents.price")}
 										</span>
@@ -123,7 +124,7 @@ export const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) =>
 
 								<div className="flex items-start gap-2.5 rounded-lg bg-surface-raised p-3 border-thin border-default">
 									<LuTicket className="size-4 text-primary shrink-0 mt-0.5" />
-									<div className="flex flex-col">
+									<div className="flex min-w-0 flex-col wrap-anywhere">
 										<span className="text-xs text-secondary">
 											{t("AdminEvents.capacity")}
 										</span>
@@ -141,7 +142,7 @@ export const EventDetailsModal = ({ event, onClose }: EventDetailsModalProps) =>
 									<span className="text-xs font-semibold text-secondary uppercase tracking-wider">
 										{t("AdminEvents.description")}
 									</span>
-									<p className="text-sm text-default leading-relaxed whitespace-pre-wrap bg-surface-raised p-3 rounded-lg border-thin border-default">
+									<p className="text-sm text-default leading-relaxed wrap-anywhere whitespace-pre-wrap bg-surface-raised p-3 rounded-lg border-thin border-default">
 										{event.event_desc}
 									</p>
 								</div>

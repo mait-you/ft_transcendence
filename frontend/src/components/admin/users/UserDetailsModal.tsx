@@ -74,7 +74,8 @@ export const UserDetailsModal = ({ user, onClose, isCurrent }: UserDetailsModalP
 						<Modal.Body className="flex min-w-0 flex-col gap-5 p-0 py-2">
 							<div className="flex min-w-0 items-center gap-4 rounded-xl bg-surface-raised p-4 border-thin border-default">
 								<Avatar
-									name={displayData.display_name}
+									name={displayData.id}
+									alt={displayData.display_name}
 									src={displayData.avatar_path ?? undefined}
 									size="lg"
 									className="shrink-0"

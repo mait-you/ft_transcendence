@@ -80,7 +80,8 @@ export const EventDetailsModal = ({
 	const organizerName = organizer?.display_name?.trim();
 	const organizerAvatar = organizerName ? (
 		<Avatar
-			name={organizerName}
+			name={event.organizer_id}
+			alt={organizerName}
 			src={organizer?.avatar_path ?? undefined}
 			size="sm"
 			variant="secondary"
@@ -226,7 +227,7 @@ export const EventDetailsModal = ({
 								</Alert>
 							)}
 							<Modal.Header className="flex flex-col gap-3 p-0 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-								<Modal.Heading className="font-display text-2xl font-bold leading-tight text-default">
+								<Modal.Heading className="min-w-0 wrap-anywhere font-display text-2xl font-bold leading-tight text-default">
 									<bdi>{event.title}</bdi>
 								</Modal.Heading>
 
@@ -255,7 +256,7 @@ export const EventDetailsModal = ({
 												<dt className="text-xs font-medium text-secondary">
 													{label}
 												</dt>
-												<dd className="text-sm font-semibold text-default">
+												<dd className="wrap-anywhere text-sm font-semibold text-default">
 													{value}
 												</dd>
 											</div>
@@ -272,7 +273,7 @@ export const EventDetailsModal = ({
 									isEmpty={!description}
 									emptyMessage={t("EventDetails.noDescription")}
 								>
-									<p className="whitespace-pre-line text-sm leading-relaxed text-secondary">
+									<p className="wrap-anywhere whitespace-pre-line text-sm leading-relaxed text-secondary">
 										{description}
 									</p>
 								</ResultsState>

@@ -328,7 +328,7 @@ export const ProfileHeader = ({
 					<div className="relative inline-flex shrink-0">
 						<Avatar
 							variant="tertiary"
-							name={user.display_name || user.id}
+							name={user.id}
 							alt={user.display_name}
 							src={avatarSrc ?? undefined}
 							className="size-20"
@@ -336,15 +336,15 @@ export const ProfileHeader = ({
 							outline={Boolean(avatarSrc)}
 						/>
 
-						<div className="absolute end-0 bottom-0 flex h-8 min-w-8 translate-x-1/4 translate-y-1/4 items-center justify-center rounded-full rtl:-translate-x-1/4">
+						<div className="absolute inset-e-0 bottom-0 flex h-8 min-w-8 translate-x-1/4 translate-y-1/4 items-center justify-center rounded-full rtl:-translate-x-1/4">
 							{editButtons("avatar")}
 						</div>
 					</div>
 
-					<div className="flex min-w-0 flex-col items-center gap-2 sm:items-start">
-						<div className="flex min-w-0 flex-col gap-1">
-							<h1 className="max-w-content wrap-anywhere font-display text-2xl font-bold tracking-tight text-default sm:text-3xl">
-								<bdi>{user.display_name}</bdi>
+					<div className="flex w-full min-w-0 flex-col items-center gap-2 sm:flex-1 sm:items-start">
+						<div className="flex w-full min-w-0 flex-col gap-1">
+							<h1 className="min-w-0 truncate font-display text-2xl font-bold tracking-tight text-default sm:text-3xl">
+								<span>{user.display_name}</span>
 							</h1>
 
 							<div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:justify-start">

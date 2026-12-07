@@ -59,7 +59,8 @@ const Sidebar = ({ links }: SidebarProps) => {
 						user?.avatar_path ||
 						`https://ui-avatars.com/api/?name=${encodeURIComponent(user?.display_name ?? "User")}`
 					}
-					name={user?.display_name}
+					name={user?.id}
+					alt={user?.display_name}
 					size="md"
 					radius="md"
 				/>
