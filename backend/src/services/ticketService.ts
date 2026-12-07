@@ -6,7 +6,7 @@ import { AppError } from "../utils/errors.js";
 import { calculateRemainingTickets } from "../utils/ticketInventory.js";
 import { ticket_status } from "@prisma/client";
 import { createNotification } from "./notificationsService.js";
-import { emitNotification } from "../config/socket.js";
+import { emitEventInventory, emitNotification } from "../config/socket.js";
 import { toNotificationDTO } from "../utils/notificationUtils.js";
 
 function canCancelTicket(status: ticket_status, event: { event_status: string; start_date: Date }) {
@@ -70,7 +70,7 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 	const cancelledAt = new_status === ticket_status.cancelled ? updatedAt : undefined;
 	const checkedInAt = new_status === ticket_status.used ? updatedAt : undefined;
 
-	const { ticket, organizerId } = await prisma.$transaction(async (db) => {
+	const { ticket, organizerId, inventory } = await prisma.$transaction(async (db) => {
 		const update = await db.tickets.updateMany({
 			where: {
 				id: ticketId,
@@ -96,18 +96,23 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 		});
 
 		let organizerId: string | null = null;
+		let inventory: { eventId: string; remaining: number | null; published: boolean } | null =
+			null;
 
 		if (new_status === ticket_status.cancelled) {
+			// Lock the event before counting (tickets were locked first by the
+			// conditional update above), so no booking can slip between the
+			// count and the write.
+			await db.$queryRaw`SELECT id FROM "events" WHERE id = ${ticket.event_id} FOR UPDATE`;
 			const event = await db.events.findUniqueOrThrow({
 				where: { id: ticket.event_id },
 				select: {
 					event_capacity: true,
 					organizer_id: true,
+					event_status: true,
 				},
 			});
-
 			organizerId = event.organizer_id;
-
 			if (event.event_capacity !== null) {
 				const soldTickets = await db.tickets.count({
 					where: {
@@ -115,21 +120,25 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 						status: { not: ticket_status.cancelled },
 					},
 				});
-
+				const remaining = calculateRemainingTickets(event.event_capacity, soldTickets);
 				await db.events.update({
 					where: { id: ticket.event_id },
-					data: {
-						remaining_tickets: calculateRemainingTickets(
-							event.event_capacity,
-							soldTickets,
-						),
-					},
+					data: { remaining_tickets: remaining },
 				});
+				inventory = {
+					eventId: ticket.event_id,
+					remaining,
+					published: event.event_status === "published",
+				};
 			}
 		}
 
-		return { ticket, organizerId };
+		return { ticket, organizerId, inventory };
 	});
+
+	if (inventory?.published && inventory.remaining !== null) {
+		emitEventInventory(inventory.eventId, inventory.remaining);
+	}
 
 	if (new_status === ticket_status.cancelled) {
 		const notif = await createNotification(
@@ -175,57 +184,90 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 }
 
 async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string) {
-	const { ticket, eventId, organizerId } = await prisma.$transaction(async (tx) => {
-		const event = await tx.events.findUnique({ where: { id: ticketData.eventId } });
-		if (!event) {
-			throw new AppError(404, `${STATUS_CODES[404]}`, "NOT_FOUND");
-		}
-		if (event.event_status !== "published") {
-			throw new AppError(400, "Event is not available for booking", "EVENT_NOT_BOOKABLE");
-		}
-		if (event.start_date <= new Date()) {
-			throw new AppError(400, "Event has already started", "EVENT_ALREADY_STARTED");
-		}
-		if (event.price.gt(0)) {
-			throw new AppError(
-				400,
-				"Paid events must be purchased through checkout",
-				"PAID_EVENT_REQUIRES_CHECKOUT",
-			);
-		}
-		if (event.remaining_tickets !== null && event.remaining_tickets <= 0) {
-			throw new AppError(409, "No tickets remaining for this event", "NO_TICKETS_LEFT");
-		}
-
-		if (event.remaining_tickets !== null && event.event_capacity !== null) {
-			const reservation = await tx.events.updateMany({
-				where: {
-					id: ticketData.eventId,
-					remaining_tickets: { gt: 0 },
-				},
-				data: {
-					remaining_tickets: { decrement: 1 },
-				},
-			});
-			if (reservation.count !== 1) {
+	const { ticket, eventId, organizerId, remaining, eventStatus } = await prisma.$transaction(
+		async (tx) => {
+			// Same per-user advisory lock as checkout and user deletion, taken
+			// before any events/users row lock so the lock order never inverts.
+			await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${userId.toLowerCase()}))::text AS lock`;
+			const event = await tx.events.findUnique({ where: { id: ticketData.eventId } });
+			if (!event) {
+				throw new AppError(404, `${STATUS_CODES[404]}`, "NOT_FOUND");
+			}
+			if (event.event_status !== "published") {
+				throw new AppError(400, "Event is not available for booking", "EVENT_NOT_BOOKABLE");
+			}
+			if (event.start_date <= new Date()) {
+				throw new AppError(400, "Event has already started", "EVENT_ALREADY_STARTED");
+			}
+			if (event.price.gt(0)) {
+				throw new AppError(
+					400,
+					"Paid events must be purchased through checkout",
+					"PAID_EVENT_REQUIRES_CHECKOUT",
+				);
+			}
+			if (event.remaining_tickets !== null && event.remaining_tickets <= 0) {
 				throw new AppError(409, "No tickets remaining for this event", "NO_TICKETS_LEFT");
 			}
-		}
 
-		const ticket = await tx.tickets.create({
-			data: {
-				first_name: ticketData.firstName,
-				last_name: ticketData.lastName,
-				email: ticketData.email,
-				phone_number: ticketData.phoneNumber,
-				user_id: userId,
-				event_id: ticketData.eventId,
-				ticket_code: `tck_${randomUUID()}`,
-			},
-		});
+			if (event.remaining_tickets !== null && event.event_capacity !== null) {
+				const reservation = await tx.events.updateMany({
+					where: {
+						id: ticketData.eventId,
+						remaining_tickets: { gt: 0 },
+					},
+					data: {
+						remaining_tickets: { decrement: 1 },
+					},
+				});
+				if (reservation.count !== 1) {
+					throw new AppError(
+						409,
+						"No tickets remaining for this event",
+						"NO_TICKETS_LEFT",
+					);
+				}
+			}
 
-		return { ticket, eventId: event.id, organizerId: event.organizer_id };
-	});
+			const ticket = await tx.tickets.create({
+				data: {
+					first_name: ticketData.firstName,
+					last_name: ticketData.lastName,
+					email: ticketData.email,
+					phone_number: ticketData.phoneNumber,
+					user_id: userId,
+					event_id: ticketData.eventId,
+					ticket_code: `tck_${randomUUID()}`,
+				},
+			});
+
+			let currentRemaining = event.remaining_tickets;
+			let currentStatus: string = event.event_status;
+			if (event.remaining_tickets !== null) {
+				const updatedEvent = await tx.events.findUnique({
+					where: { id: event.id },
+					select: { remaining_tickets: true, event_status: true },
+				});
+				if (updatedEvent) {
+					currentRemaining = updatedEvent.remaining_tickets;
+					currentStatus = updatedEvent.event_status;
+				}
+			}
+
+			return {
+				ticket,
+				eventId: event.id,
+				organizerId: event.organizer_id,
+				remaining: currentRemaining,
+				eventStatus: currentStatus,
+			};
+		},
+	);
+
+	if (eventStatus === "published" && remaining !== null) {
+		emitEventInventory(eventId, remaining);
+	}
+
 	const attendeeNotif = await createNotification(
 		userId,
 		prisma,

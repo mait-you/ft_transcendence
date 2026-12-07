@@ -97,6 +97,7 @@ async function authenticateSocketUser(
 			return next(socketAuthError("USER_INACTIVE", "User is inactive"));
 		}
 		socket.data.userId = user.id;
+		socket.data.role = user.user_role;
 		next();
 	} catch (e) {
 		if (e instanceof jwt.TokenExpiredError) {

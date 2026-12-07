@@ -2,7 +2,7 @@ import Stripe from "stripe";
 import { prisma } from "../config/prisma.js";
 import { getStripe, toMinorUnits } from "../config/stripe.js";
 import { createNotification } from "./notificationsService.js";
-import { emitNotification } from "../config/socket.js";
+import { emitEventInventory, emitNotification } from "../config/socket.js";
 import { toNotificationDTO } from "../utils/notificationUtils.js";
 import { AppError } from "../utils/errors.js";
 
@@ -106,7 +106,7 @@ async function releasePendingTicket(
 	ticketId: string,
 	guard: ReleaseGuard = {},
 ): Promise<{ userId: string; eventId: string } | false> {
-	return prisma.$transaction(async (tx) => {
+	const { released, inventory } = await prisma.$transaction(async (tx) => {
 		const now = new Date();
 		const update = await tx.tickets.updateMany({
 			where: {
@@ -118,7 +118,7 @@ async function releasePendingTicket(
 			data: { status: "cancelled", cancelled_at: now, updated_at: now },
 		});
 		if (update.count !== 1) {
-			return false;
+			return { released: false as const, inventory: null };
 		}
 
 		const ticket = await tx.tickets.findUniqueOrThrow({
@@ -127,16 +127,36 @@ async function releasePendingTicket(
 		});
 		const event = await tx.events.findUniqueOrThrow({
 			where: { id: ticket.event_id },
-			select: { remaining_tickets: true },
+			select: { remaining_tickets: true, event_status: true },
 		});
+		let inventory: {
+			eventId: string;
+			remaining: number | null;
+			published: boolean;
+		} | null = null;
 		if (event.remaining_tickets !== null) {
-			await tx.events.update({
+			const updatedEvent = await tx.events.update({
 				where: { id: ticket.event_id },
 				data: { remaining_tickets: { increment: 1 } },
+				select: { remaining_tickets: true },
 			});
+			inventory = {
+				eventId: ticket.event_id,
+				remaining: updatedEvent.remaining_tickets,
+				published: event.event_status === "published",
+			};
 		}
-		return { userId: ticket.user_id, eventId: ticket.event_id };
+		return {
+			released: { userId: ticket.user_id, eventId: ticket.event_id },
+			inventory,
+		};
 	});
+
+	if (released && inventory?.published && inventory.remaining !== null) {
+		emitEventInventory(inventory.eventId, inventory.remaining);
+	}
+
+	return released;
 }
 
 export { activateTicketForSession, releasePendingTicket };

@@ -349,7 +349,7 @@ async function adminApproveEvent(req: Request, res: Response) {
 				data: event,
 			});
 		}
-		const updated_event = await adminApproveEventById(parsedId.data);
+		const updated_event = await adminApproveEventById(parsedId.data, req.user!.id);
 		if (!updated_event) {
 			return res.status(409).json({
 				status: "error",

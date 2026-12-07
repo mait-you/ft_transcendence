@@ -29,6 +29,10 @@ const createNotification = async (
 			include: notificationInclude,
 		});
 	} catch (err) {
+		// A caller's transaction must roll back when one of its writes fails.
+		if (tx !== (prisma as unknown as Prisma.TransactionClient)) {
+			throw err;
+		}
 		console.error("Failed to create notification:", err);
 	}
 };
@@ -38,16 +42,39 @@ async function notifyEventChange(
 	payload: NotificationPayload,
 	eventId: string | null,
 ): Promise<void> {
-	for (const userId of new Set(userIds)) {
-		const notification = await createNotification(
-			userId,
-			prisma,
-			"announcement",
-			payload,
-			eventId,
-		);
-		if (notification) {
-			emitNotification(userId, toNotificationDTO(notification));
+	const recipients = [...new Set(userIds)];
+	if (recipients.length === 0) {
+		return;
+	}
+
+	const validatedPayload = NotificationPayloadSchema.safeParse(payload);
+	if (!validatedPayload.success) {
+		console.error("Failed to create notification:", validatedPayload.error);
+		return;
+	}
+
+	let rows;
+	try {
+		rows = await prisma.notifications.createManyAndReturn({
+			data: recipients.map((userId) => ({
+				user_id: userId,
+				event_id: eventId,
+				type: "announcement" as const,
+				payload: validatedPayload.data,
+				created_at: new Date(),
+			})),
+			include: notificationInclude,
+		});
+	} catch (err) {
+		console.error("Failed to create notifications:", err);
+		return;
+	}
+
+	for (const row of rows) {
+		try {
+			emitNotification(row.user_id, toNotificationDTO(row));
+		} catch (err) {
+			console.error(`Failed to emit notification to ${row.user_id}:`, err);
 		}
 	}
 }

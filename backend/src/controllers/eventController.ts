@@ -298,7 +298,7 @@ async function submitEvent(req: Request, res: Response) {
 				data: event,
 			});
 		}
-		const updatedEvent = await submitEventRecord(parsedId.data);
+		const updatedEvent = await submitEventRecord(parsedId.data, req.user!.id);
 		if (!updatedEvent) {
 			return res.status(409).json({
 				status: "error",

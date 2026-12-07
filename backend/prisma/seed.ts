@@ -909,7 +909,7 @@ async function main() {
 	console.log("Recomputed remaining tickets from sold tickets");
 
 	const demoIds = [
-		"user@email.com:event_reminder",
+		"user@email.com:event_published",
 		"organizer@email.com:event_submitted",
 		"admin@email.com:event_awaiting",
 	].map((key) => {
@@ -966,7 +966,7 @@ async function main() {
 			user_id: user.id,
 			event_id: publishedEvents[0].id,
 			type: "reminder",
-			payload: { action: "event_reminder" },
+			payload: { action: "event_published", eventTitle: publishedEvents[0].title },
 			created_at: minutesAgo(5),
 			updated_at: minutesAgo(5),
 			is_read: false,
