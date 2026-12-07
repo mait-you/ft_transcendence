@@ -46,7 +46,7 @@ export const DashboardSystemStatus = () => {
 					variant="ghost-soft"
 					size="sm"
 					isDisabled={isFetching}
-					onPress={() => void refetch()}
+					onClick={() => void refetch()}
 				>
 					{t(isFetching ? "SystemStatus.refreshing" : "SystemStatus.refresh")}
 				</Button>

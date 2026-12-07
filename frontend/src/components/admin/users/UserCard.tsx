@@ -70,7 +70,7 @@ export const UserCard = ({
 								: "cursor-pointer hover:scale-105"
 						}`}
 						isDisabled={isProtected}
-						onPress={() => !isProtected && onChangeRole?.(user)}
+						onClick={() => !isProtected && onChangeRole?.(user)}
 						aria-label={
 							isCurrent
 								? t("AdminUsers.actions.cannotChangeSelfRole")

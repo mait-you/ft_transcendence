@@ -9,7 +9,7 @@ import { Breadcrumbs } from "@/components/ui";
 
 <Breadcrumbs
 	items={[
-		{ id: "discover", label: "Discover", onPress: () => navigate("/") },
+		{ id: "discover", label: "Discover", onClick: () => navigate("/") },
 		{ id: "event", label: "Jazz Night" },
 	]}
 />;
@@ -19,7 +19,7 @@ import { Breadcrumbs } from "@/components/ui";
 
 | Prop         | Options or purpose                                                                | Default   |
 | ------------ | --------------------------------------------------------------------------------- | --------- |
-| `items`      | Breadcrumb items with `id`, `label`, and optional `onPress`                       | Required  |
+| `items`      | Breadcrumb items with `id`, `label`, and optional `onClick`                       | Required  |
 | `variant`    | `primary` colors the separator, `secondary` uses HeroUI’s default separator color | `primary` |
 | `separator`  | Custom content between items, such as `"/"` or an icon                            | Chevron   |
 | `className`  | Adds CSS classes to the root                                                      | —         |

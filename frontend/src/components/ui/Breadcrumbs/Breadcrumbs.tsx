@@ -10,7 +10,7 @@ import { type BreadcrumbsStyleProps, breadcrumbsStyles } from "./breadcrumbsStyl
 export interface BreadcrumbItem {
 	id: string;
 	label: ReactNode;
-	onPress?: () => void;
+	onClick?: () => void;
 }
 
 export interface BreadcrumbsProps
@@ -48,7 +48,7 @@ export const Breadcrumbs = ({
 			{items.map((item, index) => (
 				<HeroBreadcrumbs.Item
 					key={item.id}
-					onPress={index === items.length - 1 ? undefined : item.onPress}
+					onClick={index === items.length - 1 ? undefined : item.onClick}
 					className={styles.item()}
 				>
 					{item.label}

@@ -81,7 +81,7 @@ export const Pagination = ({
 					<HeroPagination.Previous
 						className={styles.link()}
 						isDisabled={page <= 1}
-						onPress={() => onPageChange(Math.max(1, Math.min(totalPages, page - 1)))}
+						onClick={() => onPageChange(Math.max(1, Math.min(totalPages, page - 1)))}
 					>
 						{icons && <HeroPagination.PreviousIcon />}
 						<span className="sr-only sm:not-sr-only">{previousLabel}</span>
@@ -94,7 +94,7 @@ export const Pagination = ({
 							<HeroPagination.Link
 								className={styles.link()}
 								isActive={item === page}
-								onPress={() => onPageChange(item)}
+								onClick={() => onPageChange(item)}
 							>
 								{item}
 							</HeroPagination.Link>
@@ -108,7 +108,7 @@ export const Pagination = ({
 					<HeroPagination.Next
 						className={styles.link()}
 						isDisabled={page >= totalPages}
-						onPress={() => onPageChange(Math.min(totalPages, page + 1))}
+						onClick={() => onPageChange(Math.min(totalPages, page + 1))}
 					>
 						<span className="sr-only sm:not-sr-only">{nextLabel}</span>
 						{icons && <HeroPagination.NextIcon />}

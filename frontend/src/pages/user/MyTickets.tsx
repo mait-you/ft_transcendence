@@ -141,7 +141,7 @@ export const MyTickets = () => {
 								<Button
 									variant="ghost"
 									size="sm"
-									onPress={() =>
+									onClick={() =>
 										setSelectedEvent({
 											eventId: ticket.event_id,
 											ticketId: ticket.id,

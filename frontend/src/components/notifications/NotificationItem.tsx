@@ -58,7 +58,7 @@ export const NotificationItem = ({ notification, onRead }: NotificationItemProps
 				<Button
 					variant="ghost"
 					className={className}
-					onPress={() => onRead(notification.id)}
+					onClick={() => onRead(notification.id)}
 				>
 					{content}
 				</Button>

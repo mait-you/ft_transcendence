@@ -53,7 +53,7 @@ export const NotificationsPage = () => {
 				<Button
 					variant="secondary"
 					size="sm"
-					onPress={() => void markAllRead()}
+					onClick={() => void markAllRead()}
 					isDisabled={unreadCount === 0 || list.loading}
 					className="self-start sm:self-auto"
 				>
@@ -123,7 +123,7 @@ export const NotificationsPage = () => {
 					<Button
 						variant="secondary"
 						size="md"
-						onPress={() => void list.loadMore()}
+						onClick={() => void list.loadMore()}
 						isPending={list.loadingMore}
 					>
 						{t("NotificationsPage.loadMore")}

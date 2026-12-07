@@ -268,7 +268,7 @@ export const ProfileHeader = ({
 											variant="secondary"
 											size="sm"
 											isDisabled={isSaving}
-											onPress={() => setImageToRemove(null)}
+											onClick={() => setImageToRemove(null)}
 										>
 											{t("ProfileHeader.cancelRemoval")}
 										</Button>
@@ -276,7 +276,7 @@ export const ProfileHeader = ({
 											variant="danger"
 											size="sm"
 											isPending={isSaving}
-											onPress={() => void handleRemove()}
+											onClick={() => void handleRemove()}
 										>
 											{t("ProfileHeader.confirmRemoval")}
 										</Button>

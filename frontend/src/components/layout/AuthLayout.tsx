@@ -23,7 +23,7 @@ export const AuthLayout = ({ children, currentPage }: AuthLayoutProps) => {
 				<div className="relative z-10">
 					<Button
 						variant="ghost"
-						onPress={() => navigate(ROUTES.HOME)}
+						onClick={() => navigate(ROUTES.HOME)}
 						className="p-0 h-auto hover:bg-transparent -ml-1 inline-flex"
 					>
 						<span className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-on-bold">
@@ -73,7 +73,7 @@ export const AuthLayout = ({ children, currentPage }: AuthLayoutProps) => {
 							{
 								id: "home",
 								label: t("AuthLayout.brandName"),
-								onPress: () => navigate(ROUTES.HOME),
+								onClick: () => navigate(ROUTES.HOME),
 							},
 							{
 								id: "current",

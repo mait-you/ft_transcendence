@@ -93,7 +93,7 @@ export const AdminDashboard = () => {
 							variant="secondary"
 							size="sm"
 							isDisabled={isFetching}
-							onPress={() => void refetch()}
+							onClick={() => void refetch()}
 						>
 							{t("AdminDashboard.retry")}
 						</Button>
@@ -135,7 +135,7 @@ export const AdminDashboard = () => {
 										key={option}
 										size="sm"
 										variant={range === option ? "primary" : "tertiary"}
-										onPress={() => setRange(option)}
+										onClick={() => setRange(option)}
 									>
 										{t(`AdminDashboard.range${option}`)}
 									</Button>
