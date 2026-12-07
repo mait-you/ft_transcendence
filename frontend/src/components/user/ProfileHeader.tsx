@@ -328,7 +328,7 @@ export const ProfileHeader = ({
 					<div className="relative inline-flex shrink-0">
 						<Avatar
 							variant="tertiary"
-							name={user.username || user.id}
+							name={user.display_name || user.id}
 							alt={user.display_name}
 							src={avatarSrc ?? undefined}
 							className="size-20"
@@ -348,11 +348,6 @@ export const ProfileHeader = ({
 							</h1>
 
 							<div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:justify-start">
-								{user.username && (
-									<Description className="wrap-anywhere">
-										<bdi dir="ltr">@{user.username}</bdi>
-									</Description>
-								)}
 								<Chip variant="soft" size="sm">
 									{user.user_role}
 								</Chip>

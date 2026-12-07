@@ -43,10 +43,10 @@ services:
                     "fetch('http://127.0.0.1:5173/',{ signal: AbortSignal.timeout(3000) }).then(res => process.exit(res.ok ? 0 : 1)).catch(() => process.exit(1))",
                 ]
             interval: 10s
-            start_interval: 2s
+            start_interval: 3s
             timeout: 8s
-            retries: 3
-            start_period: 30s
+            retries: 10
+            start_period: 180s
 
     backend:
         image: node:24-alpine
@@ -92,10 +92,10 @@ services:
                     "fetch('http://127.0.0.1:3000/api/health',{ signal: AbortSignal.timeout(7000) }).then(res => process.exit(res.ok ? 0 : 1)).catch(() => process.exit(1))",
                 ]
             interval: 10s
-            start_interval: 2s
+            start_interval: 3s
             timeout: 8s
-            retries: 3
-            start_period: 30s
+            retries: 10
+            start_period: 180s
 
     postgres:
         image: postgres:16-alpine
@@ -156,6 +156,15 @@ services:
             - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
             - prometheus_data:/prometheus
         command: "--config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus"
+        depends_on:
+            backend:
+                condition: service_healthy
+            frontend:
+                condition: service_healthy
+            postgres-exporter:
+                condition: service_healthy
+            blackbox-exporter:
+                condition: service_healthy
         networks:
             - app-network
         restart: unless-stopped
@@ -175,6 +184,7 @@ services:
             GF_USERS_ALLOW_SIGN_UP: "false"
             GF_SERVER_ROOT_URL: ${GF_SERVER_ROOT_URL:-https://localhost:8443/grafana/}
             GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+            GRAFANA_ALERT_WEBHOOK_URL: ${GRAFANA_ALERT_WEBHOOK_URL:-http://nginx:8085/grafana-alerts}
         volumes:
             - grafana_data:/var/lib/grafana
             - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
@@ -253,8 +263,6 @@ volumes:
         name: prometheus_data
     grafana_data:
         name: grafana_data
-    redis_data:
-        name: redis_data
 
 networks:
     app-network:

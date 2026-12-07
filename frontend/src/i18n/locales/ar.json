@@ -1,4 +1,22 @@
 {
+	"AdminApplications": {
+		"badge": "إدارة المنصة",
+		"title": "طلبات المنظمين",
+		"subtitle": "راجع طلبات التنظيم وافحص ملفات PDF المرفقة واقبل الطلبات أو ارفضها.",
+		"tableApplicant": "مقدم الطلب",
+		"tableReason": "السبب",
+		"tableDate": "تاريخ التقديم",
+		"tableStatus": "الحالة",
+		"tableDocument": "المستند",
+		"tableActions": "الإجراءات",
+		"openPdf": "فتح PDF",
+		"openPdfError": "تعذر فتح ملف PDF الخاص بالطلب.",
+		"actionApprove": "قبول",
+		"actionReject": "رفض",
+		"emptyMessage": "لا توجد طلبات منظمين.",
+		"errorLoadFailed": "فشل تحميل طلبات المنظمين.",
+		"errorActionFailed": "فشل تحديث حالة الطلب."
+	},
 	"AdminDashboard": {
 		"badge": "لوحة تحكم المشرف",
 		"description": "أدر المستخدمين والفعاليات ونشاط المنصة من مكان واحد.",
@@ -35,6 +53,118 @@
 		"loadError": "تعذّر تحميل لوحة التحكم",
 		"loadErrorDescription": "تعذّر جلب الإحصاءات. يُرجى المحاولة مجددًا.",
 		"retry": "إعادة المحاولة"
+	},
+	"AdminEvents": {
+		"badge": "إدارة المنصة",
+		"title": "إدارة الفعاليات",
+		"subtitle": "مراجعة واعتماد ورفض وتعليق جميع فعاليات المنصة عبر المنظمين.",
+		"tableEvent": "الفعالية",
+		"tableOrganizer": "المنظم",
+		"tableStatus": "الحالة",
+		"tableDate": "التاريخ والموقع",
+		"tablePriceTickets": "السعر والتذاكر",
+		"tableActions": "الإجراءات",
+		"actionView": "عرض",
+		"actionApprove": "قبول",
+		"actionReject": "رفض",
+		"actionSuspend": "تعليق",
+		"actionRestore": "استعادة",
+		"emptyMessage": "لم يتم العثور على أي فعاليات.",
+		"errorLoadFailed": "فشل تحميل الفعاليات.",
+		"errorActionFailed": "فشل تحديث حالة الفعالية.",
+		"reason": "السبب",
+		"noLocation": "الموقع غير محدد",
+		"free": "مجاني",
+		"unlimited": "غير محدود",
+		"organizer": "المنظم",
+		"dateTime": "التاريخ والوقت",
+		"location": "الموقع",
+		"price": "السعر",
+		"capacity": "السعة",
+		"description": "الوصف",
+		"rejectionReason": "سبب الرفض",
+		"close": "إغلاق",
+		"rejectModalTitle": "رفض الفعالية",
+		"rejectModalMessage": "يرجى تقديم سبب لرفض فعالية \"{{title}}\". سيتمكن المنظم من رؤية هذا التعليق.",
+		"reasonLabel": "سبب الرفض",
+		"reasonPlaceholder": "اشرح سبب عدم إمكانية اعتماد هذه الفعالية...",
+		"reasonRequired": "سبب الرفض مطلوب.",
+		"reasonMinLength": "يجب أن لا يقل سبب الرفض عن 5 أحرف.",
+		"reasonMaxLength": "يجب أن لا يتجاوز سبب الرفض 500 حرف.",
+		"cancel": "إلغاء",
+		"confirmReject": "تأكيد الرفض",
+		"suspendModalTitle": "تعليق الفعالية",
+		"suspendModalMessage": "هل أنت متأكد من رغبتك في تعليق فعالية \"{{title}}\"؟ ستتوقف مبيعات التذاكر فوراً وعند استعادتها لاحقاً ستعود إلى حالة معتمدة وسيحتاج المنظم لإعادة نشرها.",
+		"confirmSuspend": "تأكيد التعليق"
+	},
+	"AdminUsers": {
+		"headerBadge": "إدارة المنصة",
+		"headerTitle": "المستخدمون",
+		"headerSubtitle": "إدارة الأدوار والصلاحيات وصحة الحسابات عبر Eventra.",
+		"filters": {
+			"searchPlaceholder": "البحث عن المستخدمين بالاسم",
+			"roleLabel": "الدور",
+			"allRoles": "جميع الأدوار",
+			"roleUser": "مستخدم",
+			"roleOrganizer": "منظم",
+			"roleAdmin": "مشرف",
+			"statusLabel": "الحالة",
+			"allStatuses": "جميع الحالات",
+			"statusActive": "نشط",
+			"statusInactive": "غير نشط"
+		},
+		"table": {
+			"colUser": "المستخدم",
+			"colRole": "الدور",
+			"colStatus": "الحالة",
+			"colEmail": "البريد الإلكتروني",
+			"colActions": "الإجراءات",
+			"joined": "انضم في {{month}} {{year}}",
+			"currentAccount": "الحساب الحالي · محمي من التعطيل الذاتي",
+			"emptyMessage": "لم يتم العثور على مستخدمين يطابقون معايير البحث.",
+			"errorLoadFailed": "فشل تحميل المستخدمين.",
+			"errorDeleteFailed": "فشل حذف المستخدم."
+		},
+		"actions": {
+			"view": "عرض",
+			"deactivate": "تعطيل / حظر",
+			"activate": "تفعيل",
+			"delete": "حذف",
+			"protected": "محمي",
+			"changeRole": "تغيير الدور",
+			"cannotChangeSelfRole": "لا يمكنك تغيير دور حسابك الحالي"
+		},
+		"modals": {
+			"viewTitle": "تفاصيل المستخدم",
+			"viewSubtitle": "نظرة عامة على الحساب والنشاط عبر المنصة",
+			"personalInfo": "معلومات الحساب",
+			"activityStats": "نشاط المنصة",
+			"totalEvents": "الفعاليات المنشأة",
+			"bio": "السيرة الذاتية",
+			"location": "الموقع",
+			"noBio": "لم يتم تقديم سيرة ذاتية.",
+			"notSpecified": "غير محدد",
+			"language": "اللغة المفضلة",
+			"theme": "المظهر",
+			"joinedDate": "تاريخ الانضمام",
+			"lastUpdated": "آخر تحديث للملف",
+			"deactivateTitle": "تعطيل حساب المستخدم",
+			"deactivateMessage": "هل أنت متأكد من رغبتك في تعطيل حساب \"{{name}}\"؟ سيتم منع المستخدم فوراً من تسجيل الدخول إلى المنصة.",
+			"activateTitle": "تفعيل حساب المستخدم",
+			"activateMessage": "هل أنت متأكد من رغبتك في إعادة تفعيل حساب \"{{name}}\"؟ سيستعيد المستخدم إمكانية تسجيل الدخول.",
+			"changeRoleTitle": "تغيير دور المستخدم",
+			"changeRoleMessage": "حدد مستوى الصلاحية الجديد للمستخدم \"{{name}}\":",
+			"roleUserDesc": "مشارك عادي. يمكنه استعراض الفعاليات وحجز التذاكر وإدارة الملف الشخصي.",
+			"roleOrganizerDesc": "منظم فعاليات. يمكنه إنشاء الفعاليات وإدارتها ومتابعة مبيعات التذاكر.",
+			"roleAdminDesc": "مشرف المنصة. وصول إداري كامل للمنصة والتحكم في الإشراف والإعدادات.",
+			"saveRole": "حفظ الدور",
+			"savingRole": "جاري الحفظ...",
+			"deleteTitle": "حذف حساب المستخدم",
+			"deleteMessage": "هل أنت متأكد من رغبتك في حذف حساب \"{{name}}\" ({{email}}) نهائياً؟ سيتم حذف جميع فعالياته وتذاكره وبياناته. لا يمكن التراجع عن هذا الإجراء.",
+			"deletingUser": "جاري الحذف...",
+			"cancel": "إلغاء",
+			"close": "إغلاق"
+		}
 	},
 	"ApiErrors": {
 		"ADMIN_PROTECTED": "حسابات المشرفين محمية من هذا الإجراء.",
@@ -78,7 +208,6 @@
 		"INVALID_REFRESH_TOKEN": "جلستك غير صالحة أو منتهية الصلاحية. يُرجى تسجيل الدخول مجددًا.",
 		"REFRESH_TOKEN_MISSING": "لا توجد جلسة نشطة. يُرجى تسجيل الدخول مجددًا.",
 		"SELF_ACTION_FORBIDDEN": "لا يمكنك تنفيذ هذا الإجراء على حسابك الشخصي.",
-		"USERNAME_TAKEN": "اسم المستخدم هذا مستخدم بالفعل.",
 		"INVALID_IMAGE": "ملف الصورة غير صالح أو تالف.",
 		"INVALID_MULTIPART": "تعذّرت قراءة الملف المرفوع. اختر الملف وحاول مرة أخرى.",
 		"INVALID_NOTIFICATION_ID": "معرّف الإشعار غير صالح.",
@@ -110,6 +239,17 @@
 		"USER_INACTIVE": "تم تعطيل حسابك. يرجى التواصل مع الدعم.",
 		"USER_NOT_FOUND": "المستخدم غير موجود.",
 		"VALIDATION_ERROR": "تحقّق من المعلومات التي أدخلتها وحاول مرة أخرى."
+	},
+	"AuthLayout": {
+		"brandName": "إيفنترا",
+		"badge": "صُنِع للحظات لا تُنسى",
+		"titlePart1": "كل شيء يبدأ",
+		"titlePart2": "بالحضور.",
+		"description": "اكتشف وأنشئ وأدر فعاليات تجمع الناس معاً.",
+		"testimonialQuote": "« جعل إيفنترا تنظيم قمتنا المجتمعية يبدو سهلاً وبلا جهد. »",
+		"testimonialAuthor": "منير ف.",
+		"testimonialRole": "منظم مجتمعي",
+		"backToEventra": "العودة إلى إيفنترا"
 	},
 	"AuthValidation": {
 		"confirmPasswordRequired": "يرجى تأكيد كلمة المرور",
@@ -172,11 +312,11 @@
 		"title": "كن منظم فعاليات",
 		"uploading": "جاري رفع ملف PDF...",
 		"withdraw": "سحب الطلب",
+		"withdrawError": "تعذر سحب طلبك.",
+		"withdrawSuccess": "تم سحب الطلب.",
 		"withdrawCancel": "إلغاء",
 		"withdrawConfirmDescription": "سيُسحب طلبك من المراجعة. يمكنك تقديم طلب جديد لاحقًا.",
-		"withdrawConfirmTitle": "هل تريد سحب طلبك؟",
-		"withdrawError": "تعذر سحب طلبك.",
-		"withdrawSuccess": "تم سحب الطلب."
+		"withdrawConfirmTitle": "هل تريد سحب طلبك؟"
 	},
 	"Categories": {
 		"artCulture": {
@@ -232,6 +372,96 @@
 		"successTitle": "تم التحقق من التذكرة",
 		"title": "التحقق من تذكرة"
 	},
+	"CreateEvent": {
+		"badge": "إنشاء فعالية",
+		"workspaceBadge": "إنشاء فعالية",
+		"title": "إنشاء فعالية جديدة",
+		"subtitle": "املأ التفاصيل أدناه لتنظيم ونشر فعاليتك.",
+		"backToEvents": "العودة إلى الفعاليات"
+	},
+	"Dashboard": {
+		"errorActionFailed": "فشل الإجراء",
+		"errorPublish": "فشل نشر الفعالية",
+		"errorSubmit": "فشل إرسال الفعالية",
+		"subtitle": "تتبع فعالياتك، وأنجز الإجراءات المعلقة، وتحقق من جدولك القادم.",
+		"title": "نظرة عامة على لوحة التحكم",
+		"viewMyEvents": "فعالياتي"
+	},
+	"DashboardStats": {
+		"statPending": "قيد المراجعة",
+		"statPendingDesc": "بانتظار موافقة الإدارة",
+		"statPublished": "منشورة",
+		"statPublishedDesc": "مباشرة ومتاحة للحجز",
+		"statTicketsSold": "التذاكر المباعة",
+		"statTicketsSoldDesc": "التذاكر النشطة والمستخدمة",
+		"statTicketsSoldError": "تعذر تحميل التذاكر",
+		"statTotal": "إجمالي الفعاليات",
+		"statTotalDesc": "جميع الفعاليات المنشأة"
+	},
+	"DataCard": {
+		"statusDraft": "مسودة",
+		"statusPending": "قيد المراجعة",
+		"statusApproved": "مقبولة",
+		"statusPublished": "منشورة",
+		"statusRejected": "مرفوضة",
+		"statusSuspended": "معلقة",
+		"statusCompleted": "مكتملة",
+		"unlimited": "غير محدود",
+		"coverAlt": "صورة الغلاف",
+		"reason": "السبب:"
+	},
+	"DataTable": {
+		"statusDraft": "مسودة",
+		"statusPending": "قيد المراجعة",
+		"statusApproved": "مقبولة",
+		"statusPublished": "منشورة",
+		"statusRejected": "مرفوضة",
+		"statusSuspended": "معلقة",
+		"statusCompleted": "مكتملة",
+		"tableUnlimited": "غير محدود",
+		"errorLoadFailed": "فشل تحميل قائمة الفعاليات.",
+		"emptyMessage": "لا توجد فعاليات تطابق معايير التصفية الحالية.",
+		"tableEvent": "الفعالية",
+		"tableStatus": "الحالة",
+		"tableDate": "التاريخ",
+		"tableTickets": "التذاكر",
+		"tableActions": "الإجراءات",
+		"coverAlt": "صورة الغلاف",
+		"tableReason": "السبب:"
+	},
+	"DataToolbar": {
+		"searchPlaceholder": "البحث في الفعاليات بالاسم",
+		"sortBy": "ترتيب حسب:",
+		"sortNewest": "الأحدث إنشاءً",
+		"sortDate": "تاريخ الفعالية (الأقدم)"
+	},
+	"DeleteModal": {
+		"modalDeleteTitle": "حذف الفعالية",
+		"modalDeleteMessage": "هل أنت متأكد من رغبتك في حذف فعالية \"{{title}}\"؟ هذا الإجراء نهائي ولا يمكن التراجع عنه.",
+		"modalCancel": "إلغاء",
+		"modalDeleting": "جارٍ الحذف...",
+		"modalDelete": "حذف"
+	},
+	"EditEvent": {
+		"badge": "تحرير الفعالية",
+		"title": "تعديل الفعالية",
+		"backToEvents": "العودة إلى الفعاليات",
+		"loading": "جارٍ تحميل الفعالية…",
+		"loadError": "تعذر تحميل هذه الفعالية.",
+		"rejectionTitle": "مرفوضة من قبل المسؤول",
+		"ineligibleTitle": "لا يمكن تعديل هذه الفعالية",
+		"ineligibleBody": "يمكن تعديل الفعاليات المسودة أو المرفوضة فقط. الفعاليات المنشورة أو المكتملة للقراءة فقط."
+	},
+	"EventActionButtons": {
+		"actionEdit": "تعديل",
+		"actionSubmitting": "جارٍ الإرسال...",
+		"actionSubmit": "إرسال للمراجعة",
+		"actionView": "عرض",
+		"actionPublishing": "جارٍ النشر...",
+		"actionPublish": "نشر",
+		"actionUnpublishing": "جارٍ الإلغاء...",
+		"actionUnpublish": "إلغاء النشر"
+	},
 	"EventCard": {
 		"free": "مجاني",
 		"locationNotProvided": "الموقع غير محدد",
@@ -281,8 +511,6 @@
 			"alreadyStarted": "لقد بدأ هذا الحدث بالفعل.",
 			"successTitle": "تم تأكيد التذكرة",
 			"successBody": "رمز تذكرتك هو {{code}}.",
-			"checkingTicket": "جارٍ التحقق من تذكرتك…",
-			"checkAgain": "تحقّق مرة أخرى",
 			"pendingTitle": "الدفع قيد الانتظار",
 			"pendingBody": "لا يزال تأكيد الدفع جاريًا. تحقق من تذاكرك مرة أخرى بعد قليل.",
 			"cancelledTitle": "تم إلغاء الدفع",
@@ -291,8 +519,33 @@
 			"viewTickets": "عرض تذاكري",
 			"required": "هذا الحقل مطلوب.",
 			"invalidEmail": "أدخل بريدًا إلكترونيًا صالحًا.",
-			"invalidPhone": "أدخل رقم هاتف محمول مغربي، مثل 0612345678."
+			"invalidPhone": "أدخل رقم هاتف محمول مغربي، مثل 0612345678.",
+			"checkingTicket": "جارٍ التحقق من تذكرتك…",
+			"checkAgain": "تحقّق مرة أخرى"
 		}
+	},
+	"EventFilters": {
+		"anyDate": "أي تاريخ",
+		"anyPrice": "أي سعر",
+		"clearAll": "مسح الكل",
+		"customRange": "نطاق مخصص",
+		"date": "التاريخ",
+		"free": "مجاني",
+		"from": "من",
+		"location": "الموقع",
+		"maxPrice": "أقصى سعر",
+		"minPrice": "أدنى سعر",
+		"paid": "مدفوع",
+		"price": "السعر",
+		"priceRange": "نطاق السعر",
+		"sort": "ترتيب حسب",
+		"sortCreatedAtDesc": "الأحدث",
+		"sortDateAsc": "التاريخ: الأقرب",
+		"sortDateDesc": "التاريخ: الأبعد",
+		"sortPriceAsc": "السعر: من الأقل",
+		"sortPriceDesc": "السعر: من الأعلى",
+		"to": "إلى",
+		"upcoming": "القادمة"
 	},
 	"EventForm": {
 		"sections": {
@@ -376,55 +629,6 @@
 			"endInFuture": "يجب أن يكون تاريخ انتهاء الفعالية في المستقبل"
 		}
 	},
-	"OrganizerTips": {
-		"title": "نصائح للمنظّمين",
-		"description": "أفضل الممارسات لإعداد إعلان مميز عن الفعالية",
-		"items": {
-			"image": {
-				"title": "استخدم صورة غلاف عالية الجودة",
-				"body": "اختر صورة أفقية بنسبة 16:9 وبأبعاد لا تقل عن 1280×720 بكسل. تجذب الصور الواضحة والحيوية حضورًا أكبر بكثير من الصور الضبابية أو اللافتات المزدحمة بالنصوص."
-			},
-			"title": {
-				"title": "اكتب عنوانًا جذابًا",
-				"body": "اجعل العنوان أقل من 60 حرفًا. ابدأ بالكلمة الأبرز — اسم الفعالية أو الفنان أو الموضوع — لتظهر بوضوح في نتائج البحث والقوائم."
-			},
-			"description": {
-				"title": "وضّح ما سيستفيده الحضور",
-				"body": "أجب عن الأسئلة الخمسة: من، ماذا، متى، أين، ولماذا. اعرض أبرز النقاط أولًا في قائمة، ثم أضف التفاصيل. تجنّب الفقرات الطويلة، فمعظم القراء يتصفحون النص سريعًا."
-			},
-			"location": {
-				"title": "حدّد موقع الفعالية بدقة",
-				"body": "أدرج العنوان كاملًا أو معلمًا معروفًا يسهل تمييزه. للفعاليات عبر الإنترنت، اكتب «عبر الإنترنت» وأضف اسم المنصة (Zoom أو Google Meet…) في الوصف."
-			},
-			"pricing": {
-				"title": "حدّد أسعارًا عادلة للتذاكر",
-				"body": "تجذب الفعاليات المجانية جمهورًا أوسع، لكن قد ترتفع فيها نسبة عدم الحضور. إذا كانت الفعالية مدفوعة، فوضّح قيمة التذكرة في الوصف للحد من التراجع عن إتمام الحجز."
-			}
-		}
-	},
-	"EventFilters": {
-		"anyDate": "أي تاريخ",
-		"anyPrice": "أي سعر",
-		"clearAll": "مسح الكل",
-		"customRange": "نطاق مخصص",
-		"date": "التاريخ",
-		"free": "مجاني",
-		"from": "من",
-		"location": "الموقع",
-		"maxPrice": "أقصى سعر",
-		"minPrice": "أدنى سعر",
-		"paid": "مدفوع",
-		"price": "السعر",
-		"priceRange": "نطاق السعر",
-		"sort": "ترتيب حسب",
-		"sortCreatedAtDesc": "الأحدث",
-		"sortDateAsc": "التاريخ: الأقرب",
-		"sortDateDesc": "التاريخ: الأبعد",
-		"sortPriceAsc": "السعر: من الأقل",
-		"sortPriceDesc": "السعر: من الأعلى",
-		"to": "إلى",
-		"upcoming": "القادمة"
-	},
 	"EventSearchModal": {
 		"eventsEmpty": "لا توجد فعاليات متاحة.",
 		"eventsError": "فشل تحميل الفعاليات.",
@@ -465,7 +669,6 @@
 		"loadingEvent": "جارٍ تحميل الفعالية...",
 		"badge": "الرئيسية",
 		"description": "ابحث عما تحتاجه، أو ابدأ في استكشاف المنصة.",
-		"eventUnavailable": "هذه الفعالية غير متاحة.",
 		"eventsEmpty": "لا توجد فعاليات متاحة.",
 		"eventsError": "فشل تحميل الفعاليات.",
 		"searchPlaceholder": "ابحث عن الفعاليات...",
@@ -475,13 +678,25 @@
 		"showingEvents_other": "عرض {{count}} فعالية",
 		"showingEvents_two": "عرض فعاليتين",
 		"showingEvents_zero": "لا توجد فعاليات",
-		"welcomeBack": "مرحباً بعودتك"
+		"welcomeBack": "مرحباً بعودتك",
+		"eventUnavailable": "هذه الفعالية غير متاحة."
+	},
+	"HomeAbout": {
+		"label": "عن Eventra",
+		"title": "مصمّم للمنظّمين والحاضرين",
+		"description": "يجمع Eventra المجتمعات من خلال استكشاف سهل للفعاليات، وتذاكر QR فورية، وتحديثات مباشرة على جميع الأجهزة.",
+		"languagesTitle": "العربية والفرنسية والإنجليزية",
+		"languagesDescription": "بدّل بسلاسة بين واجهات RTL وLTR.",
+		"ticketsTitle": "تسجيل دخول فوري عبر QR",
+		"ticketsDescription": "احجز فعاليات مجانية أو مدفوعة وامسح التذاكر عند الدخول.",
+		"updatesTitle": "إشعارات مباشرة",
+		"updatesDescription": "ابقَ على اطلاع بالموافقات والحجوزات وتحديثات الفعاليات."
 	},
 	"HomeBenefits": {
 		"bookingDescription": "احجز ببضع نقرات واحتفظ بكل تذاكرك في مكان واحد.",
 		"bookingTitle": "حجز بسيط وآمن",
-		"communityDescription": "تابع المنظمين واكتشف تجارب مع أشخاص يشبهونك.",
-		"communityTitle": "صُمّم للمجتمع",
+		"communityDescription": "احصل على إشعارات فورية عند تأكيد الحجز أو تحديث تفاصيل الفعالية.",
+		"communityTitle": "تحديثات فورية للفعاليات",
 		"curatedDescription": "اكتشف تجارب مختارة بعناية من منظمين موثوقين.",
 		"curatedTitle": "فعاليات تستحق وقتك",
 		"label": "لماذا Eventra؟",
@@ -494,17 +709,22 @@
 		"title": "الفئات"
 	},
 	"HomeEventTabs": {
-		"all": "الكل",
 		"label": "تصفية الفعاليات حسب التاريخ",
 		"thisMonth": "هذا الشهر",
 		"thisWeek": "هذا الأسبوع",
 		"thisWeekend": "عطلة نهاية الأسبوع",
-		"today": "اليوم"
+		"today": "اليوم",
+		"all": "الكل"
 	},
-	"HomeHero": {
-		"titleStart": "اكتشف تجربتك القادمة",
-		"titleEmphasis": "التي لا تُنسى.",
-		"titleEnd": ""
+	"HomeHowItWorks": {
+		"label": "كيف يعمل",
+		"title": "من الاكتشاف إلى الحضور في 3 خطوات",
+		"step1Title": "استكشف الفعاليات",
+		"step1Description": "صفِّ فعاليات التقنية والألعاب والموسيقى والرياضة حسب الفئة أو التاريخ أو السعر.",
+		"step2Title": "احجز مقعدك",
+		"step2Description": "احصل على تذكرة مجانية بنقرة واحدة أو ادفع بأمان عبر Stripe.",
+		"step3Title": "احضر برمز QR",
+		"step3Description": "اعرض تذكرة QR في أي وقت وسجّل دخولك بسهولة في موقع الفعالية."
 	},
 	"HomeOrganizerBanner": {
 		"description": "أنشئ صفحات فعالياتك، وبِع التذاكر، ونمِّ مجتمعك بأدوات تجعل كل خطوة بسيطة.",
@@ -593,21 +813,144 @@
 		"viewEvent": "عرض تفاصيل الفعالية"
 	},
 	"Navbar": {
+		"about": "من نحن",
 		"adminDashboard": "لوحة تحكم المشرف",
 		"brandName": "Eventra",
 		"dashboard": "لوحة التحكم",
-		"discover": "استكشاف",
+		"discover": "الرئيسية",
+		"events": "الفعاليات",
+		"howItWorks": "كيف يعمل",
 		"login": "تسجيل الدخول",
 		"myTickets": "تذاكر الفعاليات",
-		"signup": "إنشاء حساب"
+		"signup": "إنشاء حساب",
+		"primaryNavigation": "التنقل الرئيسي",
+		"mobileNavigation": "التنقل على الجوال"
+	},
+	"NeedsAttentionSection": {
+		"actionEdit": "تعديل",
+		"actionPublish": "نشر",
+		"actionPublishing": "جارٍ النشر...",
+		"actionSubmit": "إرسال للمراجعة",
+		"actionSubmitting": "جارٍ الإرسال...",
+		"coverAlt": "صورة الغلاف",
+		"emptyDescription": "لا توجد فعاليات مسودة أو مقبولة أو مرفوضة بانتظار إجرائك.",
+		"emptyTitle": "كل شيء محدّث!",
+		"reason": "السبب:",
+		"statusApproved": "مقبولة",
+		"statusDraft": "مسودة",
+		"statusRejected": "مرفوضة",
+		"subtitle": "فعاليات جاهزة للنشر، أو مسودات للإرسال، أو فعاليات مرفوضة للتعديل.",
+		"title": "تتطلب انتباهاً",
+		"viewAll": "عرض الكل"
 	},
 	"NotFound": {
 		"badge": "خطأ 404",
 		"description": "الصفحة التي تبحث عنها غير موجودة أو ربما تم نقلها.",
 		"title": "الصفحة غير موجودة"
 	},
+	"Notifications": {
+		"title": "الإشعارات",
+		"markAllRead": "تحديد الكل كمقروء",
+		"empty": "لا توجد إشعارات حتى الآن",
+		"reconnecting": "جارٍ إعادة الاتصال…",
+		"generic": "لديك إشعار جديد",
+		"viewAll": "عرض الكل",
+		"actions": {
+			"ticketBooked": "تم تأكيد تذكرتك لفعالية {{event}}",
+			"ticketCancelled": "تم إلغاء تذكرتك لفعالية {{event}}",
+			"ticketUsed": "تم التحقق من تذكرتك لفعالية {{event}}",
+			"eventApproved": "تمت الموافقة على فعاليتك {{event}}",
+			"eventRejected": "تم رفض فعاليتك {{event}}",
+			"eventRejectedReason": "تم رفض فعاليتك {{event}}: {{reason}}",
+			"eventSubmitted": "تم إرسال فعاليتك {{event}} للمراجعة",
+			"eventAwaiting": "فعالية جديدة بانتظار المراجعة: {{event}}",
+			"eventReminder": "تذكير بفعالية {{event}}",
+			"eventSuspended": "تم تعليق فعالية {{event}}",
+			"eventRestored": "تمت استعادة فعالية {{event}}",
+			"eventDeleted": "تم حذف فعالية {{event}}",
+			"eventUpdated": "تغيرت تفاصيل فعالية {{event}}",
+			"eventUnpublished": "لم تعد فعالية {{event}} منشورة",
+			"eventCompleted": "انتهت فعالية {{event}}",
+			"roleChanged": "أصبح دور حسابك الآن {{role}}",
+			"applicationSubmitted": "طلب منظّم جديد بانتظار المراجعة",
+			"applicationApproved": "تمت الموافقة على طلبك لتصبح منظّمًا. يمكنك الآن إنشاء الفعاليات.",
+			"applicationRejected": "تم رفض طلبك لتصبح منظّمًا",
+			"ticketBookedNoEvent": "تم تأكيد تذكرتك",
+			"ticketSold": "تم بيع تذكرة لفعالية {{event}}",
+			"ticketSoldNoEvent": "تم بيع تذكرة",
+			"ticketCancelledNoEvent": "تم إلغاء تذكرتك",
+			"ticketUsedNoEvent": "تم التحقق من تذكرتك",
+			"eventApprovedNoEvent": "تمت الموافقة على فعاليتك",
+			"eventRejectedNoEvent": "تم رفض فعاليتك",
+			"eventRejectedReasonNoEvent": "تم رفض فعاليتك: {{reason}}",
+			"eventSubmittedNoEvent": "تم إرسال فعاليتك للمراجعة",
+			"eventAwaitingNoEvent": "فعالية جديدة بانتظار المراجعة",
+			"eventReminderNoEvent": "تذكير بفعاليتك",
+			"ticketCancelledByAttendee": "تم إلغاء تذكرة لفعالية {{event}}",
+			"ticketCancelledByAttendeeNoEvent": "تم إلغاء تذكرة",
+			"eventCreated": "تم إنشاء فعاليتك {{event}}",
+			"eventCreatedNoEvent": "تم إنشاء فعاليتك",
+			"eventPublished": "تم نشر فعاليتك {{event}} الآن",
+			"eventPublishedNoEvent": "تم نشر فعاليتك الآن",
+			"checkoutExpired": "انتهت جلسة الدفع الخاصة بك وتم تحرير المقعد",
+			"paymentNeedsRefund": "تم استلام دفعة دون إصدار تذكرة وهي بحاجة إلى استرداد",
+			"accountDeactivated": "تم تعطيل حسابك",
+			"accountReactivated": "تمت إعادة تفعيل حسابك"
+		},
+		"bellLabel_one": "الإشعارات، إشعار واحد غير مقروء",
+		"bellLabel_other": "الإشعارات، {{count}} إشعار غير مقروء",
+		"roles": {
+			"user": "مستخدم",
+			"organizer": "منظّم",
+			"admin": "مسؤول"
+		}
+	},
+	"NotificationsPage": {
+		"title": "الإشعارات",
+		"subtitle": "تحديثات حول تذاكرك وفعالياتك.",
+		"tabAll": "الكل",
+		"tabUnread": "غير المقروءة",
+		"emptyAll": "لا توجد إشعارات حتى الآن",
+		"emptyUnread": "لا شيء غير مقروء، أنت على اطلاع",
+		"emptyUnreadFiltered": "لا توجد إشعارات غير مقروءة في هذه الصفحة",
+		"loadMore": "تحميل المزيد",
+		"errorLoad": "تعذّر تحميل الإشعارات",
+		"actionFailed": "تعذّر تحديث الإشعارات"
+	},
 	"OAuthCallback": {
 		"completingGoogle": "جاري إكمال تسجيل الدخول بواسطة Google..."
+	},
+	"OrganizerTips": {
+		"title": "نصائح للمنظّمين",
+		"description": "أفضل الممارسات لإعداد إعلان مميز عن الفعالية",
+		"items": {
+			"image": {
+				"title": "استخدم صورة غلاف عالية الجودة",
+				"body": "اختر صورة أفقية بنسبة 16:9 وبأبعاد لا تقل عن 1280×720 بكسل. تجذب الصور الواضحة والحيوية حضورًا أكبر بكثير من الصور الضبابية أو اللافتات المزدحمة بالنصوص."
+			},
+			"title": {
+				"title": "اكتب عنوانًا جذابًا",
+				"body": "اجعل العنوان أقل من 60 حرفًا. ابدأ بالكلمة الأبرز — اسم الفعالية أو الفنان أو الموضوع — لتظهر بوضوح في نتائج البحث والقوائم."
+			},
+			"description": {
+				"title": "وضّح ما سيستفيده الحضور",
+				"body": "أجب عن الأسئلة الخمسة: من، ماذا، متى، أين، ولماذا. اعرض أبرز النقاط أولًا في قائمة، ثم أضف التفاصيل. تجنّب الفقرات الطويلة، فمعظم القراء يتصفحون النص سريعًا."
+			},
+			"location": {
+				"title": "حدّد موقع الفعالية بدقة",
+				"body": "أدرج العنوان كاملًا أو معلمًا معروفًا يسهل تمييزه. للفعاليات عبر الإنترنت، اكتب «عبر الإنترنت» وأضف اسم المنصة (Zoom أو Google Meet…) في الوصف."
+			},
+			"pricing": {
+				"title": "حدّد أسعارًا عادلة للتذاكر",
+				"body": "تجذب الفعاليات المجانية جمهورًا أوسع، لكن قد ترتفع فيها نسبة عدم الحضور. إذا كانت الفعالية مدفوعة، فوضّح قيمة التذكرة في الوصف للحد من التراجع عن إتمام الحجز."
+			}
+		}
+	},
+	"PageHeader": {
+		"workspaceBadge": "مساحة المنظم",
+		"title": "فعالياتي",
+		"subtitle": "أنشئ وراجع وأدر كل مرحلة من مراحل فعالياتك.",
+		"createButton": "إنشاء فعالية"
 	},
 	"Pagination": {
 		"next": "التالي",
@@ -646,30 +989,34 @@
 		"noDisplayName": "لم يتم تعيين اسم معروض.",
 		"noLocation": "لم تتم إضافة موقع."
 	},
-	"ProfileAccountInfo": {
-		"accountInfo": "معلومات الحساب",
-		"email": "البريد الإلكتروني",
-		"memberSince": "عضو منذ"
-	},
 	"ProfileHeader": {
-		"cancelRemoval": "إلغاء",
-		"confirmRemoval": "إزالة",
 		"imageEmpty": "ملف الصورة المحدد فارغ.",
 		"imageInvalidType": "يُسمح بصور JPEG وPNG وWebP فقط.",
 		"imageRemoveSuccess": "تمت إزالة الصورة.",
 		"imageTooLarge": "يجب ألا يتجاوز حجم الصورة {{maxSize}} ميجابايت.",
 		"imageUploadSuccess": "تم حفظ الصورة.",
+		"uploading": "جاري رفع الصورة...",
+		"cancelRemoval": "إلغاء",
+		"confirmRemoval": "إزالة",
 		"removeAvatarDescription": "سيعرض ملفك الشخصي الصورة الافتراضية.",
 		"removeAvatarTitle": "هل تريد إزالة صورة ملفك الشخصي؟",
 		"removeBannerDescription": "سيعرض ملفك الشخصي الغلاف الافتراضي.",
-		"removeBannerTitle": "هل تريد إزالة صورة الغلاف؟",
-		"uploading": "جاري رفع الصورة..."
+		"removeBannerTitle": "هل تريد إزالة صورة الغلاف؟"
 	},
 	"ProfileMenu": {
 		"logout": "تسجيل الخروج"
 	},
 	"ProtectedRoute": {
 		"loading": "جاري التحميل..."
+	},
+	"PublishedEventsSection": {
+		"actionView": "عرض",
+		"coverAlt": "صورة الغلاف",
+		"emptyDescription": "لا توجد فعاليات منشورة حتى الآن.",
+		"subtitle": "فعالياتك المباشرة وتوفر التذاكر المتبقية.",
+		"title": "الفعاليات المنشورة",
+		"unlimited": "غير محدود",
+		"viewAll": "عرض الكل"
 	},
 	"Register": {
 		"alreadyHaveAccount": "هل لديك حساب بالفعل؟",
@@ -698,9 +1045,9 @@
 		"title": "إنشاء حسابك"
 	},
 	"ResultsState": {
-		"loading": "جارٍ التحميل…",
 		"noResults": "لم يتم العثور على نتائج.",
-		"tryAgain": "يرجى المحاولة مرة أخرى"
+		"tryAgain": "يرجى المحاولة مرة أخرى",
+		"loading": "جارٍ التحميل…"
 	},
 	"Sidebar": {
 		"adminMenu": "قائمة الإدارة",
@@ -718,136 +1065,6 @@
 		"events": "الفعاليات",
 		"organizerApplications": "طلبات المنظمين",
 		"workspace": "مساحة العمل"
-	},
-	"AdminApplications": {
-		"badge": "إدارة المنصة",
-		"title": "طلبات المنظمين",
-		"subtitle": "راجع طلبات التنظيم وافحص ملفات PDF المرفقة واقبل الطلبات أو ارفضها.",
-		"tableApplicant": "مقدم الطلب",
-		"tableReason": "السبب",
-		"tableDate": "تاريخ التقديم",
-		"tableStatus": "الحالة",
-		"tableDocument": "المستند",
-		"tableActions": "الإجراءات",
-		"openPdf": "فتح PDF",
-		"openPdfError": "تعذر فتح ملف PDF الخاص بالطلب.",
-		"actionApprove": "قبول",
-		"actionReject": "رفض",
-		"emptyMessage": "لا توجد طلبات منظمين.",
-		"errorLoadFailed": "فشل تحميل طلبات المنظمين.",
-		"errorActionFailed": "فشل تحديث حالة الطلب."
-	},
-	"AdminUsers": {
-		"headerBadge": "إدارة المنصة",
-		"headerTitle": "المستخدمون",
-		"headerSubtitle": "إدارة الأدوار والصلاحيات وصحة الحسابات عبر Eventra.",
-		"filters": {
-			"searchPlaceholder": "البحث عن المستخدمين بالاسم",
-			"roleLabel": "الدور",
-			"allRoles": "جميع الأدوار",
-			"roleUser": "مستخدم",
-			"roleOrganizer": "منظم",
-			"roleAdmin": "مشرف",
-			"statusLabel": "الحالة",
-			"allStatuses": "جميع الحالات",
-			"statusActive": "نشط",
-			"statusInactive": "غير نشط"
-		},
-		"table": {
-			"colUser": "المستخدم",
-			"colRole": "الدور",
-			"colStatus": "الحالة",
-			"colEmail": "البريد الإلكتروني",
-			"colActions": "الإجراءات",
-			"joined": "انضم في {{month}} {{year}}",
-			"currentAccount": "الحساب الحالي · محمي من التعطيل الذاتي",
-			"emptyMessage": "لم يتم العثور على مستخدمين يطابقون معايير البحث.",
-			"errorLoadFailed": "فشل تحميل المستخدمين.",
-			"errorDeleteFailed": "فشل حذف المستخدم."
-		},
-		"actions": {
-			"view": "عرض",
-			"deactivate": "تعطيل / حظر",
-			"activate": "تفعيل",
-			"delete": "حذف",
-			"protected": "محمي",
-			"changeRole": "تغيير الدور",
-			"cannotChangeSelfRole": "لا يمكنك تغيير دور حسابك الحالي"
-		},
-		"modals": {
-			"viewTitle": "تفاصيل المستخدم",
-			"viewSubtitle": "نظرة عامة على الحساب والنشاط عبر المنصة",
-			"personalInfo": "معلومات الحساب",
-			"activityStats": "نشاط المنصة",
-			"totalEvents": "الفعاليات المنشأة",
-			"bio": "السيرة الذاتية",
-			"location": "الموقع",
-			"noBio": "لم يتم تقديم سيرة ذاتية.",
-			"notSpecified": "غير محدد",
-			"language": "اللغة المفضلة",
-			"theme": "المظهر",
-			"joinedDate": "تاريخ الانضمام",
-			"lastUpdated": "آخر تحديث للملف",
-			"deactivateTitle": "تعطيل حساب المستخدم",
-			"deactivateMessage": "هل أنت متأكد من رغبتك في تعطيل حساب \"{{name}}\"؟ سيتم منع المستخدم فوراً من تسجيل الدخول إلى المنصة.",
-			"activateTitle": "تفعيل حساب المستخدم",
-			"activateMessage": "هل أنت متأكد من رغبتك في إعادة تفعيل حساب \"{{name}}\"؟ سيستعيد المستخدم إمكانية تسجيل الدخول.",
-			"changeRoleTitle": "تغيير دور المستخدم",
-			"changeRoleMessage": "حدد مستوى الصلاحية الجديد للمستخدم \"{{name}}\":",
-			"roleUserDesc": "مشارك عادي. يمكنه استعراض الفعاليات وحجز التذاكر وإدارة الملف الشخصي.",
-			"roleOrganizerDesc": "منظم فعاليات. يمكنه إنشاء الفعاليات وإدارتها ومتابعة مبيعات التذاكر.",
-			"roleAdminDesc": "مشرف المنصة. وصول إداري كامل للمنصة والتحكم في الإشراف والإعدادات.",
-			"saveRole": "حفظ الدور",
-			"savingRole": "جاري الحفظ...",
-			"deleteTitle": "حذف حساب المستخدم",
-			"deleteMessage": "هل أنت متأكد من رغبتك في حذف حساب \"{{name}}\" ({{email}}) نهائياً؟ سيتم حذف جميع فعالياته وتذاكره وبياناته. لا يمكن التراجع عن هذا الإجراء.",
-			"deletingUser": "جاري الحذف...",
-			"cancel": "إلغاء",
-			"close": "إغلاق"
-		}
-	},
-	"AdminEvents": {
-		"badge": "إدارة المنصة",
-		"title": "إدارة الفعاليات",
-		"subtitle": "مراجعة واعتماد ورفض وتعليق جميع فعاليات المنصة عبر المنظمين.",
-		"tableEvent": "الفعالية",
-		"tableOrganizer": "المنظم",
-		"tableStatus": "الحالة",
-		"tableDate": "التاريخ والموقع",
-		"tablePriceTickets": "السعر والتذاكر",
-		"tableActions": "الإجراءات",
-		"actionView": "عرض",
-		"actionApprove": "قبول",
-		"actionReject": "رفض",
-		"actionSuspend": "تعليق",
-		"actionRestore": "استعادة",
-		"emptyMessage": "لم يتم العثور على أي فعاليات.",
-		"errorLoadFailed": "فشل تحميل الفعاليات.",
-		"errorActionFailed": "فشل تحديث حالة الفعالية.",
-		"reason": "السبب",
-		"noLocation": "الموقع غير محدد",
-		"free": "مجاني",
-		"unlimited": "غير محدود",
-		"organizer": "المنظم",
-		"dateTime": "التاريخ والوقت",
-		"location": "الموقع",
-		"price": "السعر",
-		"capacity": "السعة",
-		"description": "الوصف",
-		"rejectionReason": "سبب الرفض",
-		"close": "إغلاق",
-		"rejectModalTitle": "رفض الفعالية",
-		"rejectModalMessage": "يرجى تقديم سبب لرفض فعالية \"{{title}}\". سيتمكن المنظم من رؤية هذا التعليق.",
-		"reasonLabel": "سبب الرفض",
-		"reasonPlaceholder": "اشرح سبب عدم إمكانية اعتماد هذه الفعالية...",
-		"reasonRequired": "سبب الرفض مطلوب.",
-		"reasonMinLength": "يجب أن لا يقل سبب الرفض عن 5 أحرف.",
-		"reasonMaxLength": "يجب أن لا يتجاوز سبب الرفض 500 حرف.",
-		"cancel": "إلغاء",
-		"confirmReject": "تأكيد الرفض",
-		"suspendModalTitle": "تعليق الفعالية",
-		"suspendModalMessage": "هل أنت متأكد من رغبتك في تعليق فعالية \"{{title}}\"؟ ستتوقف مبيعات التذاكر فوراً وعند استعادتها لاحقاً ستعود إلى حالة معتمدة وسيحتاج المنظم لإعادة نشرها.",
-		"confirmSuspend": "تأكيد التعليق"
 	},
 	"SystemStatus": {
 		"card": {
@@ -935,206 +1152,14 @@
 	"UseEvents": {
 		"error": "فشل تحميل الفعاليات."
 	},
-	"PageHeader": {
-		"workspaceBadge": "مساحة المنظم",
-		"title": "فعالياتي",
-		"subtitle": "أنشئ وراجع وأدر كل مرحلة من مراحل فعالياتك.",
-		"createButton": "إنشاء فعالية"
+	"HomeHero": {
+		"titleStart": "اكتشف تجربتك القادمة",
+		"titleEmphasis": "التي لا تُنسى.",
+		"titleEnd": ""
 	},
-	"DataToolbar": {
-		"searchPlaceholder": "البحث في الفعاليات بالاسم",
-		"sortBy": "ترتيب حسب:",
-		"sortNewest": "الأحدث إنشاءً",
-		"sortDate": "تاريخ الفعالية (الأقدم)"
-	},
-	"DeleteModal": {
-		"modalDeleteTitle": "حذف الفعالية",
-		"modalDeleteMessage": "هل أنت متأكد من رغبتك في حذف فعالية \"{{title}}\"؟ هذا الإجراء نهائي ولا يمكن التراجع عنه.",
-		"modalCancel": "إلغاء",
-		"modalDeleting": "جارٍ الحذف...",
-		"modalDelete": "حذف"
-	},
-	"EventActionButtons": {
-		"actionEdit": "تعديل",
-		"actionSubmitting": "جارٍ الإرسال...",
-		"actionSubmit": "إرسال للمراجعة",
-		"actionView": "عرض",
-		"actionPublishing": "جارٍ النشر...",
-		"actionPublish": "نشر",
-		"actionUnpublishing": "جارٍ الإلغاء...",
-		"actionUnpublish": "إلغاء النشر"
-	},
-	"DataTable": {
-		"statusDraft": "مسودة",
-		"statusPending": "قيد المراجعة",
-		"statusApproved": "مقبولة",
-		"statusPublished": "منشورة",
-		"statusRejected": "مرفوضة",
-		"statusSuspended": "معلقة",
-		"statusCompleted": "مكتملة",
-		"tableUnlimited": "غير محدود",
-		"errorLoadFailed": "فشل تحميل قائمة الفعاليات.",
-		"emptyMessage": "لا توجد فعاليات تطابق معايير التصفية الحالية.",
-		"tableEvent": "الفعالية",
-		"tableStatus": "الحالة",
-		"tableDate": "التاريخ",
-		"tableTickets": "التذاكر",
-		"tableActions": "الإجراءات",
-		"coverAlt": "صورة الغلاف",
-		"tableReason": "السبب:"
-	},
-	"DataCard": {
-		"statusDraft": "مسودة",
-		"statusPending": "قيد المراجعة",
-		"statusApproved": "مقبولة",
-		"statusPublished": "منشورة",
-		"statusRejected": "مرفوضة",
-		"statusSuspended": "معلقة",
-		"statusCompleted": "مكتملة",
-		"unlimited": "غير محدود",
-		"coverAlt": "صورة الغلاف",
-		"reason": "السبب:"
-	},
-	"AuthLayout": {
-		"brandName": "إيفنترا",
-		"badge": "صُنِع للحظات لا تُنسى",
-		"titlePart1": "كل شيء يبدأ",
-		"titlePart2": "بالحضور.",
-		"description": "اكتشف وأنشئ وأدر فعاليات تجمع الناس معاً.",
-		"testimonialQuote": "« جعل إيفنترا تنظيم قمتنا المجتمعية يبدو سهلاً وبلا جهد. »",
-		"testimonialAuthor": "منير ف.",
-		"testimonialRole": "منظم مجتمعي",
-		"backToEventra": "العودة إلى إيفنترا"
-	},
-	"CreateEvent": {
-		"badge": "إنشاء فعالية",
-		"workspaceBadge": "إنشاء فعالية",
-		"title": "إنشاء فعالية جديدة",
-		"subtitle": "املأ التفاصيل أدناه لتنظيم ونشر فعاليتك.",
-		"backToEvents": "العودة إلى الفعاليات"
-	},
-	"EditEvent": {
-		"badge": "تحرير الفعالية",
-		"title": "تعديل الفعالية",
-		"backToEvents": "العودة إلى الفعاليات",
-		"loading": "جارٍ تحميل الفعالية…",
-		"loadError": "تعذر تحميل هذه الفعالية.",
-		"rejectionTitle": "مرفوضة من قبل المسؤول",
-		"ineligibleTitle": "لا يمكن تعديل هذه الفعالية",
-		"ineligibleBody": "يمكن تعديل الفعاليات المسودة أو المرفوضة فقط. الفعاليات المنشورة أو المكتملة للقراءة فقط."
-	},
-	"Notifications": {
-		"title": "الإشعارات",
-		"markAllRead": "تحديد الكل كمقروء",
-		"empty": "لا توجد إشعارات حتى الآن",
-		"reconnecting": "جارٍ إعادة الاتصال…",
-		"generic": "لديك إشعار جديد",
-		"viewAll": "عرض الكل",
-		"actions": {
-			"ticketBooked": "تم تأكيد تذكرتك لفعالية {{event}}",
-			"ticketCancelled": "تم إلغاء تذكرتك لفعالية {{event}}",
-			"ticketUsed": "تم التحقق من تذكرتك لفعالية {{event}}",
-			"eventApproved": "تمت الموافقة على فعاليتك {{event}}",
-			"eventRejected": "تم رفض فعاليتك {{event}}",
-			"eventRejectedReason": "تم رفض فعاليتك {{event}}: {{reason}}",
-			"eventSubmitted": "تم إرسال فعاليتك {{event}} للمراجعة",
-			"eventAwaiting": "فعالية جديدة بانتظار المراجعة: {{event}}",
-			"eventReminder": "تذكير بفعالية {{event}}",
-			"eventSuspended": "تم تعليق فعالية {{event}}",
-			"eventRestored": "تمت استعادة فعالية {{event}}",
-			"eventDeleted": "تم حذف فعالية {{event}}",
-			"eventUpdated": "تغيرت تفاصيل فعالية {{event}}",
-			"eventUnpublished": "لم تعد فعالية {{event}} منشورة",
-			"eventCompleted": "انتهت فعالية {{event}}",
-			"roleChanged": "أصبح دور حسابك الآن {{role}}",
-			"applicationSubmitted": "طلب منظّم جديد بانتظار المراجعة",
-			"applicationApproved": "تمت الموافقة على طلبك لتصبح منظّمًا. يمكنك الآن إنشاء الفعاليات.",
-			"applicationRejected": "تم رفض طلبك لتصبح منظّمًا",
-			"ticketBookedNoEvent": "تم تأكيد تذكرتك",
-			"ticketSold": "تم بيع تذكرة لفعالية {{event}}",
-			"ticketSoldNoEvent": "تم بيع تذكرة",
-			"ticketCancelledNoEvent": "تم إلغاء تذكرتك",
-			"ticketUsedNoEvent": "تم التحقق من تذكرتك",
-			"eventApprovedNoEvent": "تمت الموافقة على فعاليتك",
-			"eventRejectedNoEvent": "تم رفض فعاليتك",
-			"eventRejectedReasonNoEvent": "تم رفض فعاليتك: {{reason}}",
-			"eventSubmittedNoEvent": "تم إرسال فعاليتك للمراجعة",
-			"eventAwaitingNoEvent": "فعالية جديدة بانتظار المراجعة",
-			"eventReminderNoEvent": "تذكير بفعاليتك",
-			"ticketCancelledByAttendee": "تم إلغاء تذكرة لفعالية {{event}}",
-			"ticketCancelledByAttendeeNoEvent": "تم إلغاء تذكرة",
-			"eventCreated": "تم إنشاء فعاليتك {{event}}",
-			"eventCreatedNoEvent": "تم إنشاء فعاليتك",
-			"eventPublished": "تم نشر فعاليتك {{event}} الآن",
-			"eventPublishedNoEvent": "تم نشر فعاليتك الآن",
-			"checkoutExpired": "انتهت جلسة الدفع الخاصة بك وتم تحرير المقعد",
-			"paymentNeedsRefund": "تم استلام دفعة دون إصدار تذكرة وهي بحاجة إلى استرداد",
-			"accountDeactivated": "تم تعطيل حسابك",
-			"accountReactivated": "تمت إعادة تفعيل حسابك"
-		},
-		"bellLabel_one": "الإشعارات، إشعار واحد غير مقروء",
-		"bellLabel_other": "الإشعارات، {{count}} إشعار غير مقروء",
-		"roles": {
-			"user": "مستخدم",
-			"organizer": "منظّم",
-			"admin": "مسؤول"
-		}
-	},
-	"NotificationsPage": {
-		"title": "الإشعارات",
-		"subtitle": "تحديثات حول تذاكرك وفعالياتك.",
-		"tabAll": "الكل",
-		"tabUnread": "غير المقروءة",
-		"emptyAll": "لا توجد إشعارات حتى الآن",
-		"emptyUnread": "لا شيء غير مقروء، أنت على اطلاع",
-		"emptyUnreadFiltered": "لا توجد إشعارات غير مقروءة في هذه الصفحة",
-		"loadMore": "تحميل المزيد",
-		"errorLoad": "تعذّر تحميل الإشعارات",
-		"actionFailed": "تعذّر تحديث الإشعارات"
-	},
-	"Dashboard": {
-		"errorActionFailed": "فشل الإجراء",
-		"errorPublish": "فشل نشر الفعالية",
-		"errorSubmit": "فشل إرسال الفعالية",
-		"subtitle": "تتبع فعالياتك، وأنجز الإجراءات المعلقة، وتحقق من جدولك القادم.",
-		"title": "نظرة عامة على لوحة التحكم",
-		"viewMyEvents": "فعالياتي"
-	},
-	"DashboardStats": {
-		"statPending": "قيد المراجعة",
-		"statPendingDesc": "بانتظار موافقة الإدارة",
-		"statPublished": "منشورة",
-		"statPublishedDesc": "مباشرة ومتاحة للحجز",
-		"statTicketsSold": "التذاكر المباعة",
-		"statTicketsSoldDesc": "التذاكر النشطة والمستخدمة",
-		"statTicketsSoldError": "تعذر تحميل التذاكر",
-		"statTotal": "إجمالي الفعاليات",
-		"statTotalDesc": "جميع الفعاليات المنشأة"
-	},
-	"NeedsAttentionSection": {
-		"actionEdit": "تعديل",
-		"actionPublish": "نشر",
-		"actionPublishing": "جارٍ النشر...",
-		"actionSubmit": "إرسال للمراجعة",
-		"actionSubmitting": "جارٍ الإرسال...",
-		"coverAlt": "صورة الغلاف",
-		"emptyDescription": "لا توجد فعاليات مسودة أو مقبولة أو مرفوضة بانتظار إجرائك.",
-		"emptyTitle": "كل شيء محدّث!",
-		"reason": "السبب:",
-		"statusApproved": "مقبولة",
-		"statusDraft": "مسودة",
-		"statusRejected": "مرفوضة",
-		"subtitle": "فعاليات جاهزة للنشر، أو مسودات للإرسال، أو فعاليات مرفوضة للتعديل.",
-		"title": "تتطلب انتباهاً",
-		"viewAll": "عرض الكل"
-	},
-	"PublishedEventsSection": {
-		"actionView": "عرض",
-		"coverAlt": "صورة الغلاف",
-		"emptyDescription": "لا توجد فعاليات منشورة حتى الآن.",
-		"subtitle": "فعالياتك المباشرة وتوفر التذاكر المتبقية.",
-		"title": "الفعاليات المنشورة",
-		"unlimited": "غير محدود",
-		"viewAll": "عرض الكل"
+	"ProfileAccountInfo": {
+		"accountInfo": "معلومات الحساب",
+		"email": "البريد الإلكتروني",
+		"memberSince": "عضو منذ"
 	}
 }

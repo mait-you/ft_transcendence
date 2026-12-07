@@ -90,11 +90,6 @@ export const UserDetailsModal = ({ user, onClose, isCurrent }: UserDetailsModalP
 											</span>
 										)}
 									</div>
-									{displayData.username && (
-										<span className="text-xs text-secondary truncate">
-											@{displayData.username}
-										</span>
-									)}
 									<span className="text-xs text-tertiary truncate">
 										{displayData.email}
 									</span>

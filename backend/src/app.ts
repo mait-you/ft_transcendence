@@ -17,6 +17,7 @@ import { registry } from "./config/metrics.js";
 import { metricsMiddleware } from "./middleware/metricsMiddleware.js";
 
 const app: Application = express();
+app.disable("x-powered-by");
 
 app.post(
 	"/api/webhooks/stripe",

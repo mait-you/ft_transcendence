@@ -39,7 +39,11 @@ export const SearchField = ({
 	const styles = searchFieldStyles({ variant, radius, size });
 
 	return (
-		<HeroSearchField {...props} className={styles.base({ className })}>
+		<HeroSearchField
+			aria-label={props["aria-label"] ?? (!label ? placeholder : undefined)}
+			{...props}
+			className={styles.base({ className })}
+		>
 			{label && <Label>{label}</Label>}
 
 			<HeroSearchField.Group className={styles.group()}>

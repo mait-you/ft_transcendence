@@ -11,18 +11,11 @@ import { Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useAuth } from "@/hooks";
 
-import { navigationLinks } from "./navbarConfig";
+import { mobileNavigationLinks, navigationLinks, type NavLink } from "./navbarConfig";
 import { ProfileMenu } from "./ProfileMenu";
 
-const Navbar = () => {
-	const { user, isLoading } = useAuth();
-	const { t } = useTranslation();
-	const navigate = useNavigate();
-	const location = useLocation();
-
-	const userRole = user?.user_role ?? "GUEST";
-	const links = navigationLinks(t)[userRole];
-	const navigationTabs = links.map(({ id, label, ariaLabel }) => (
+const renderTabs = (items: NavLink[]) =>
+	items.map(({ id, label, ariaLabel }) => (
 		<Tabs.Tab
 			key={id}
 			id={id}
@@ -33,9 +26,36 @@ const Navbar = () => {
 			<Tabs.Indicator />
 		</Tabs.Tab>
 	));
+
+const Navbar = () => {
+	const { user, isLoading } = useAuth();
+	const { t } = useTranslation();
+	const navigate = useNavigate();
+	const location = useLocation();
+
+	const userRole = user?.user_role ?? "GUEST";
+	const links = navigationLinks(t)[userRole];
+	const mobileLinks = mobileNavigationLinks(t)[userRole];
 	const isDashboard =
 		location.pathname.startsWith(ROUTES.ADMIN_DASHBOARD) ||
 		location.pathname.startsWith(ROUTES.DASHBOARD);
+
+	const selectedKey =
+		location.pathname === ROUTES.HOME && location.hash
+			? `${location.pathname}${location.hash}`
+			: location.pathname;
+
+	const handleNavigation = (key: string) => {
+		navigate(key);
+		const [, hash] = key.split("#");
+		if (hash) {
+			setTimeout(() => {
+				document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+			}, 50);
+		} else {
+			window.scrollTo({ top: 0, behavior: "smooth" });
+		}
+	};
 
 	return (
 		<>
@@ -43,7 +63,7 @@ const Navbar = () => {
 				<div
 					className={`mx-auto flex items-center justify-between ${isDashboard ? "p-3 md:px-12 md:py-3" : "max-w-page p-3"}`}
 				>
-					<Button variant="ghost" onClick={() => navigate(ROUTES.HOME)}>
+					<Button variant="ghost" onClick={() => handleNavigation(ROUTES.HOME)}>
 						<span className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-primary">
 							<img src={logo} alt="" className="size-8" />
 							{t("Navbar.brandName")}
@@ -52,12 +72,14 @@ const Navbar = () => {
 
 					<Tabs
 						variant="secondary"
-						selectedKey={location.pathname}
-						onSelectionChange={(key) => navigate(String(key))}
+						selectedKey={selectedKey}
+						onSelectionChange={(key) => handleNavigation(String(key))}
 						className="hidden md:flex"
 					>
 						<Tabs.ListContainer className="w-fit">
-							<Tabs.List>{navigationTabs}</Tabs.List>
+							<Tabs.List aria-label={t("Navbar.primaryNavigation")}>
+								{renderTabs(links)}
+							</Tabs.List>
 						</Tabs.ListContainer>
 					</Tabs>
 
@@ -94,9 +116,7 @@ const Navbar = () => {
 										onClick={() => navigate(ROUTES.LOGIN)}
 									>
 										<LuLogIn className="size-4 rtl:-scale-x-100" />
-										<span className="hidden md:inline">
-											{t("Navbar.login")}
-										</span>
+										<span className="hidden md:inline">{t("Navbar.login")}</span>
 									</Button>
 
 									<Button
@@ -105,9 +125,7 @@ const Navbar = () => {
 										onClick={() => navigate(ROUTES.SIGNUP)}
 									>
 										<LuUserPlus className="size-4" />
-										<span className="hidden md:inline">
-											{t("Navbar.signup")}
-										</span>
+										<span className="hidden md:inline">{t("Navbar.signup")}</span>
 									</Button>
 								</>
 							)
@@ -122,11 +140,13 @@ const Navbar = () => {
 			<nav className="fixed inset-x-0 bottom-0 z-sticky flex h-14 items-center px-2 md:hidden">
 				<Tabs
 					selectedKey={location.pathname}
-					onSelectionChange={(key) => navigate(String(key))}
+					onSelectionChange={(key) => handleNavigation(String(key))}
 					className="w-full"
 				>
 					<Tabs.ListContainer>
-						<Tabs.List>{navigationTabs}</Tabs.List>
+						<Tabs.List aria-label={t("Navbar.mobileNavigation")}>
+							{renderTabs(mobileLinks)}
+						</Tabs.List>
 					</Tabs.ListContainer>
 				</Tabs>
 			</nav>

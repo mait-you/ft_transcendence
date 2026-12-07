@@ -27,12 +27,16 @@ export interface EventDetailsModalProps {
 	event: Event | OrganizerEvent;
 	cancelledCheckout?: boolean;
 	checkoutSessionId?: string;
+	isOpen?: boolean;
+	onOpenChange?: (isOpen: boolean) => void;
 }
 
 export const EventDetailsModal = ({
 	event,
 	cancelledCheckout = false,
 	checkoutSessionId,
+	isOpen,
+	onOpenChange,
 }: EventDetailsModalProps) => {
 	const { t } = useTranslation();
 	const routeLocation = useLocation();
@@ -117,9 +121,12 @@ export const EventDetailsModal = ({
 	];
 
 	return (
-		<Modal.Backdrop variant="opaque">
+		<Modal.Backdrop variant="opaque" isOpen={isOpen} onOpenChange={onOpenChange}>
 			<Modal.Container scroll="inside">
-				<Modal.Dialog className="w-2xl max-w-full rounded-2xl border-thin border-default bg-surface-overlay p-0 text-start text-default shadow-overlay">
+				<Modal.Dialog
+					aria-label={event.title}
+					className="w-2xl max-w-full rounded-2xl border-thin border-default bg-surface-overlay p-0 text-start text-default shadow-overlay"
+				>
 					<Modal.CloseTrigger className="z-10 bg-surface-overlay/85 text-default shadow-raised backdrop-blur-sm hover:bg-surface-overlay" />
 
 					<Modal.Body className="flex flex-col p-0">

@@ -23,7 +23,8 @@ export const SuspendEventModal = ({
 	}
 
 	return (
-		<AlertDialog
+		<AlertDialog.Backdrop
+			variant="opaque"
 			isOpen={event !== null}
 			onOpenChange={(isOpen) => {
 				if (!isOpen && !isSubmitting) {
@@ -31,51 +32,49 @@ export const SuspendEventModal = ({
 				}
 			}}
 		>
-			<AlertDialog.Backdrop variant="opaque">
-				<AlertDialog.Container size="md" placement="center">
-					<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
-						<AlertDialog.CloseTrigger />
-						<AlertDialog.Header>
-							<AlertDialog.Icon />
-							<h3
-								id="suspend-dialog-title"
-								className="font-display text-lg font-bold text-default"
-							>
-								{t("AdminEvents.suspendModalTitle")}
-							</h3>
-						</AlertDialog.Header>
+			<AlertDialog.Container size="md" placement="center">
+				<AlertDialog.Dialog className="rounded-xl border-thin border-default bg-surface-overlay p-6 shadow-raised">
+					<AlertDialog.CloseTrigger />
+					<AlertDialog.Header>
+						<AlertDialog.Icon />
+						<AlertDialog.Heading
+							id="suspend-dialog-title"
+							className="font-display text-lg font-bold text-default"
+						>
+							{t("AdminEvents.suspendModalTitle")}
+						</AlertDialog.Heading>
+					</AlertDialog.Header>
 
-						<AlertDialog.Body>
-							<p
-								id="suspend-dialog-description"
-								className="text-sm text-secondary leading-relaxed"
-							>
-								{t("AdminEvents.suspendModalMessage", { title: event.title })}
-							</p>
-						</AlertDialog.Body>
+					<AlertDialog.Body>
+						<p
+							id="suspend-dialog-description"
+							className="text-sm text-secondary leading-relaxed"
+						>
+							{t("AdminEvents.suspendModalMessage", { title: event.title })}
+						</p>
+					</AlertDialog.Body>
 
-						<AlertDialog.Footer className="flex justify-end gap-3 pt-4">
-							<Button
-								variant="secondary"
-								size="sm"
-								isDisabled={isSubmitting}
-								onClick={onClose}
-							>
-								{t("AdminEvents.cancel")}
-							</Button>
-							<Button
-								variant="danger"
-								size="sm"
-								isPending={isSubmitting}
-								isDisabled={isSubmitting}
-								onClick={() => onConfirm(event.id)}
-							>
-								{t("AdminEvents.confirmSuspend")}
-							</Button>
-						</AlertDialog.Footer>
-					</AlertDialog.Dialog>
-				</AlertDialog.Container>
-			</AlertDialog.Backdrop>
-		</AlertDialog>
+					<AlertDialog.Footer className="flex justify-end gap-3 pt-4">
+						<Button
+							variant="secondary"
+							size="sm"
+							isDisabled={isSubmitting}
+							onClick={onClose}
+						>
+							{t("AdminEvents.cancel")}
+						</Button>
+						<Button
+							variant="danger"
+							size="sm"
+							isPending={isSubmitting}
+							isDisabled={isSubmitting}
+							onClick={() => onConfirm(event.id)}
+						>
+							{t("AdminEvents.confirmSuspend")}
+						</Button>
+					</AlertDialog.Footer>
+				</AlertDialog.Dialog>
+			</AlertDialog.Container>
+		</AlertDialog.Backdrop>
 	);
 };

@@ -26,7 +26,7 @@ export const ProfileMenu = ({ user }: ProfileMenuProps) => {
 			followCursor
 			variant="tertiary"
 			size="sm"
-			name={user.username || user.id}
+			name={user.display_name || user.id}
 			alt={user.display_name}
 			src={user.avatar_path ?? undefined}
 			className="shrink-0"

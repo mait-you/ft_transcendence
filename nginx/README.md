@@ -32,7 +32,7 @@ Nginx is the public entry point for the application.
 - **Frontend:** `https://localhost:8443`
 - **Backend API:** `https://localhost:8443/api/`
 
-> **NOTE:** Frontend, backend, and PostgreSQL ports are not published directly to the host.
+> **NOTE:** Frontend, backend, and PostgreSQL ports are not published directly to the host, and `GET /api/health` returns `404` through Nginx by design (used internally by Docker health checks only).
 
 ---
 
