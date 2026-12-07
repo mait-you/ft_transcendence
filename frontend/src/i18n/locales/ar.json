@@ -1100,6 +1100,7 @@
 			"partialHistoryBadge": "سجل جزئي",
 			"partialHistorySummary": "{{observed}}/{{total}} يومًا (تغطية {{percent}}%)",
 			"responseTime": "زمن الاستجابة",
+			"responseTimeValue": "{{value}} مللي ثانية",
 			"todayLabel": "{{date}} (اليوم)",
 			"todayPartialNote": "اليوم (قيد التسجيل)",
 			"unavailable": "غير متاح",

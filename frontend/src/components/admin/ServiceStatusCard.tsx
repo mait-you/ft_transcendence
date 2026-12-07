@@ -41,12 +41,16 @@ function getBarInfo(uptime: number | null) {
 }
 
 function formatUtcDay(date: string, lang: string, withYear = false) {
+	const parsed = new Date(`${date}T00:00:00Z`);
+	if (Number.isNaN(parsed.getTime())) {
+		return date;
+	}
 	return new Intl.DateTimeFormat(lang, {
 		day: "numeric",
 		month: "short",
 		...(withYear ? { year: "numeric" } : {}),
 		timeZone: "UTC",
-	}).format(new Date(`${date}T00:00:00Z`));
+	}).format(parsed);
 }
 
 export const ServiceStatusCard = ({
@@ -58,6 +62,11 @@ export const ServiceStatusCard = ({
 	coverage,
 }: ServiceStatusCardProps) => {
 	const { t, i18n } = useTranslation();
+	const number = new Intl.NumberFormat(i18n.language);
+	const percent = new Intl.NumberFormat(i18n.language, {
+		style: "percent",
+		maximumFractionDigits: 2,
+	});
 	const isUp = status === "up";
 	const safeDailyHistory = Array.isArray(dailyHistory) ? dailyHistory : [];
 	const safeCoverage = coverage ?? DEFAULT_COVERAGE;
@@ -68,9 +77,9 @@ export const ServiceStatusCard = ({
 			? t("SystemStatus.card.noDataYet")
 			: !safeCoverage.isComplete
 				? t("SystemStatus.card.partialHistorySummary", {
-						observed: safeCoverage.observedDays,
-						total: safeCoverage.totalDays,
-						percent: safeCoverage.coveragePercent,
+						observed: number.format(safeCoverage.observedDays),
+						total: number.format(safeCoverage.totalDays),
+						percent: number.format(safeCoverage.coveragePercent),
 					})
 				: null;
 
@@ -98,7 +107,9 @@ export const ServiceStatusCard = ({
 				<div>
 					<p className="text-secondary">{t("SystemStatus.card.uptime")}</p>
 					<p className="mt-1 font-semibold">
-						{uptime30d !== null ? `${uptime30d}%` : t("SystemStatus.notAvailable")}
+						{uptime30d !== null
+							? percent.format(uptime30d / 100)
+							: t("SystemStatus.notAvailable")}
 					</p>
 					{uptime30d !== null && !safeCoverage.isComplete && (
 						<p className="mt-0.5 text-xs text-secondary">
@@ -111,7 +122,9 @@ export const ServiceStatusCard = ({
 					<p className="text-secondary">{t("SystemStatus.card.responseTime")}</p>
 					<p className="mt-1 font-semibold">
 						{responseTimeMs !== null
-							? `${responseTimeMs} ms`
+							? t("SystemStatus.card.responseTimeValue", {
+									value: number.format(responseTimeMs),
+								})
 							: t("SystemStatus.card.notMeasured")}
 					</p>
 				</div>
@@ -131,7 +144,9 @@ export const ServiceStatusCard = ({
 						const statusText = t(statusKey);
 						const fullDate = formatUtcDay(day.date, i18n.language, true);
 						const summary =
-							day.uptime !== null ? `${day.uptime}% · ${statusText}` : statusText;
+							day.uptime !== null
+								? `${percent.format(day.uptime / 100)} · ${statusText}`
+								: statusText;
 						const extraNotes = [
 							day.isPartial && t("SystemStatus.card.todayPartialNote"),
 							day.hasDataGap && t("SystemStatus.card.incompleteDayNote"),
