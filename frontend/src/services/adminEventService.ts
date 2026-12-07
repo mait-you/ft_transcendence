@@ -60,3 +60,7 @@ export const restoreAdminEvent = async (id: string): Promise<AdminEventDetail> =
 	);
 	return response.data.data;
 };
+
+export const deleteAdminEvent = async (id: string): Promise<void> => {
+	await api.delete(`/api/admin/events/${id}`);
+};

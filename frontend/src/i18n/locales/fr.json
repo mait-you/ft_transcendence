@@ -69,9 +69,10 @@
 		"actionReject": "Refuser",
 		"actionSuspend": "Suspendre",
 		"actionRestore": "Rétablir",
+		"actionDelete": "Supprimer",
 		"emptyMessage": "Aucun événement trouvé.",
 		"errorLoadFailed": "Échec du chargement des événements.",
-		"errorActionFailed": "Échec de la mise à jour du statut de l'événement.",
+		"errorActionFailed": "Échec de l'action sur l'événement.",
 		"reason": "Motif",
 		"noLocation": "Lieu non précisé",
 		"unlimited": "Illimité",
@@ -95,6 +96,9 @@
 		"suspendModalTitle": "Suspendre l'événement",
 		"suspendModalMessage": "Êtes-vous sûr de vouloir suspendre « {{title}} » ? La vente de billets s'arrêtera immédiatement et s'il est restauré plus tard, il repassera au statut Approuvé et l'organisateur devra le republier.",
 		"confirmSuspend": "Suspendre l'événement",
+		"deleteModalTitle": "Supprimer l'événement",
+		"deleteModalMessage": "Êtes-vous sûr de vouloir supprimer définitivement « {{title}} » ? Cette action est irréversible et supprimera tous les billets et médias associés.",
+		"confirmDelete": "Supprimer l'événement",
 		"statusFilter": "Filtrer les événements par statut"
 	},
 	"AdminUsers": {

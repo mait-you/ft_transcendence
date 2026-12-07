@@ -69,9 +69,10 @@
 		"actionReject": "رفض",
 		"actionSuspend": "تعليق",
 		"actionRestore": "استعادة",
+		"actionDelete": "حذف",
 		"emptyMessage": "لم يتم العثور على أي فعاليات.",
 		"errorLoadFailed": "فشل تحميل الفعاليات.",
-		"errorActionFailed": "فشل تحديث حالة الفعالية.",
+		"errorActionFailed": "فشل تنفيذ الإجراء على الفعالية.",
 		"reason": "السبب",
 		"noLocation": "الموقع غير محدد",
 		"unlimited": "غير محدود",
@@ -95,6 +96,9 @@
 		"suspendModalTitle": "تعليق الفعالية",
 		"suspendModalMessage": "هل أنت متأكد من رغبتك في تعليق فعالية \"{{title}}\"؟ ستتوقف مبيعات التذاكر فوراً وعند استعادتها لاحقاً ستعود إلى حالة معتمدة وسيحتاج المنظم لإعادة نشرها.",
 		"confirmSuspend": "تأكيد التعليق",
+		"deleteModalTitle": "حذف الفعالية",
+		"deleteModalMessage": "هل أنت متأكد من رغبتك في حذف فعالية \"{{title}}\" نهائياً؟ لا يمكن التراجع عن هذا الإجراء وسيتم حذف جميع التذاكر والملفات المرتبطة بها.",
+		"confirmDelete": "حذف الفعالية",
 		"statusFilter": "تصفية الفعاليات حسب الحالة"
 	},
 	"AdminUsers": {

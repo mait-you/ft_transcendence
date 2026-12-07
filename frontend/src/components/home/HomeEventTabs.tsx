@@ -130,7 +130,7 @@ export const HomeEventTabs = ({
 							setActiveTab(String(key) as EventTab);
 							onClearDateRange?.();
 						}}
-						className="min-w-0 max-w-full"
+						className="min-w-0 max-w-full w-fit"
 					>
 						<Tabs.ListContainer>
 							<Tabs.List

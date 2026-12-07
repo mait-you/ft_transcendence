@@ -147,7 +147,8 @@ export const QrScannerModal = ({
 	const errorMessage = error ? t(`CheckIn.${error}`) : externalError;
 
 	return (
-		<Modal
+		<Modal.Backdrop
+			variant="blur"
 			isOpen={isOpen}
 			onOpenChange={(open) => {
 				if (!open) {
@@ -156,62 +157,58 @@ export const QrScannerModal = ({
 				}
 			}}
 		>
-			<Modal.Backdrop variant="blur">
-				<Modal.Container placement="center" size="sm">
-					<Modal.Dialog>
-						<Modal.Header className="flex flex-col items-start gap-1">
-							<h2
-								id="check-in-scanner-title"
-								className="text-lg font-semibold text-default"
-							>
-								{t("CheckIn.scannerTitle")}
-							</h2>
-							<p className="text-sm text-secondary">{t("CheckIn.scannerHint")}</p>
-						</Modal.Header>
-						<Modal.Body className="flex flex-col items-center gap-4">
-							<div className="relative aspect-square w-full max-w-sm overflow-hidden rounded-lg bg-black">
-								<video
-									ref={videoRef}
-									className="h-full w-full object-cover"
-									playsInline
-									muted
-									autoPlay
-								/>
-								<div className="pointer-events-none absolute inset-[15%] rounded-xl border-2 border-white shadow-[0_0_0_999px_rgba(0,0,0,0.35)]" />
-							</div>
-							{errorMessage && (
-								<div className="text-center text-sm text-danger">
-									{errorMessage}
-								</div>
-							)}
-							{error && (
-								<Button
-									variant="secondary"
-									onClick={() => {
-										setError(null);
-										onRetry?.();
-										setRetryToken((token) => token + 1);
-									}}
-								>
-									{t("CheckIn.retry")}
-								</Button>
-							)}
-						</Modal.Body>
-						<Modal.Footer>
+			<Modal.Container placement="center" size="sm">
+				<Modal.Dialog>
+					<Modal.Header className="flex flex-col items-start gap-1">
+						<h2
+							id="check-in-scanner-title"
+							className="text-lg font-semibold text-default"
+						>
+							{t("CheckIn.scannerTitle")}
+						</h2>
+						<p className="text-sm text-secondary">{t("CheckIn.scannerHint")}</p>
+					</Modal.Header>
+					<Modal.Body className="flex flex-col items-center gap-4">
+						<div className="relative aspect-square w-full max-w-sm overflow-hidden rounded-lg bg-black">
+							<video
+								ref={videoRef}
+								className="h-full w-full object-cover"
+								playsInline
+								muted
+								autoPlay
+							/>
+							<div className="pointer-events-none absolute inset-[15%] rounded-xl border-2 border-white shadow-[0_0_0_999px_rgba(0,0,0,0.35)]" />
+						</div>
+						{errorMessage && (
+							<div className="text-center text-sm text-danger">{errorMessage}</div>
+						)}
+						{error && (
 							<Button
 								variant="secondary"
 								onClick={() => {
-									stopCamera();
-									onClose();
+									setError(null);
+									onRetry?.();
+									setRetryToken((token) => token + 1);
 								}}
 							>
-								{t("CheckIn.closeScanner")}
+								{t("CheckIn.retry")}
 							</Button>
-						</Modal.Footer>
-					</Modal.Dialog>
-				</Modal.Container>
-			</Modal.Backdrop>
-		</Modal>
+						)}
+					</Modal.Body>
+					<Modal.Footer>
+						<Button
+							variant="secondary"
+							onClick={() => {
+								stopCamera();
+								onClose();
+							}}
+						>
+							{t("CheckIn.closeScanner")}
+						</Button>
+					</Modal.Footer>
+				</Modal.Dialog>
+			</Modal.Container>
+		</Modal.Backdrop>
 	);
 };
 

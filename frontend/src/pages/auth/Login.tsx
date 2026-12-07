@@ -97,7 +97,7 @@ export const Login = () => {
 	};
 
 	return (
-		<AuthLayout>
+		<AuthLayout currentPage={t("Login.title")}>
 			<div className="mb-6">
 				<span className="text-sm uppercase tracking-wider font-semibold ">
 					{t("Login.welcomeBack")}
