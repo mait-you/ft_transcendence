@@ -256,6 +256,12 @@ export const EventForm = ({ event }: EventFormProps) => {
 
 			if (!submitFailed) {
 				navigate(ROUTES.DASHBOARD_MY_EVENTS);
+			} else if (!targetId) {
+				// The create already persisted: leave the create route so a reload
+				// edits this event instead of creating a duplicate.
+				navigate(ROUTES.DASHBOARD_EDIT_EVENT.replace(":id", savedEventResult.id), {
+					replace: true,
+				});
 			}
 		} catch (err) {
 			setError(

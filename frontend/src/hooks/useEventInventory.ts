@@ -224,7 +224,7 @@ export const useEventInventory = (eventId: string | undefined | null, enabled = 
 			return;
 		}
 		// The pending list window and its socket listener are per client: only the
-		// first enabled hook attaches them, and only the last one clears them.
+		// first enabled hook attaches them, and only the last one flushes them.
 		const inventoryWindow = getInventoryWindow(queryClient);
 		inventoryWindow.activeCount += 1;
 		if (inventoryWindow.activeCount === 1) {
@@ -246,7 +246,9 @@ export const useEventInventory = (eventId: string | undefined | null, enabled = 
 			unsubscribeFromEvent(key, onActive);
 			inventoryWindow.activeCount -= 1;
 			if (inventoryWindow.activeCount === 0) {
-				cancelEventListInvalidation(queryClient);
+				// The window belongs to this client, not to a hook: flushing it
+				// keeps the list fresh instead of dropping the last activation.
+				flushPendingEventLists(queryClient);
 				detachSocketStateListener(inventoryWindow);
 			}
 		};

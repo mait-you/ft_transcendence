@@ -143,7 +143,6 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 	if (new_status === ticket_status.cancelled) {
 		const notif = await createNotification(
 			userId,
-			prisma,
 			"booking",
 			{ action: "ticket_cancelled", ticketId: ticket.id },
 			ticket.event_id,
@@ -156,7 +155,6 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 		if (organizerId) {
 			const organizerNotif = await createNotification(
 				organizerId,
-				prisma,
 				"booking",
 				{ action: "ticket_cancelled_by_attendee", ticketId: ticket.id },
 				ticket.event_id,
@@ -169,7 +167,6 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 	} else if (new_status === ticket_status.used) {
 		const notif = await createNotification(
 			userId,
-			prisma,
 			"booking",
 			{ action: "ticket_used", ticketId: ticket.id },
 			ticket.event_id,
@@ -270,7 +267,6 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 
 	const attendeeNotif = await createNotification(
 		userId,
-		prisma,
 		"booking",
 		{
 			action: "ticket_booked",
@@ -284,7 +280,6 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 
 	const organizerNotif = await createNotification(
 		organizerId,
-		prisma,
 		"booking",
 		{
 			action: "ticket_sold",

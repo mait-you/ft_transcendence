@@ -196,11 +196,7 @@ async function createCheckoutSession(
 
 	const { ticket, reserved, remaining, eventStatus } = reservation;
 	if (reserved && eventStatus === "published" && remaining !== null) {
-		try {
-			emitEventInventory(event.id, remaining);
-		} catch (error) {
-			console.error(`[checkout] inventory broadcast failed: ${error}`);
-		}
+		emitEventInventory(event.id, remaining);
 	}
 
 	const sessionParams = {

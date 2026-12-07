@@ -85,18 +85,6 @@ export function initSocket(server: Server) {
 		let generation = 0;
 		const subscriptions = new Map<string, number>();
 
-		try {
-			const unreadCount = await prisma.notifications.count({
-				where: {
-					user_id: socket.data.userId,
-					is_read: false,
-				},
-			});
-			socket.emit("notification:sync", { unreadCount });
-		} catch (error) {
-			console.error(`[socket] failed to sync notifications: ${error}`);
-		}
-
 		const releaseIfOwned = async (key: string, current: number) => {
 			const owned = subscriptions.get(key) === current;
 			if (owned) {
@@ -181,6 +169,20 @@ export function initSocket(server: Server) {
 			subscriptions.clear();
 			console.log(`${socket.id} disconnected because: ${reason}`);
 		});
+
+		// Attached last: every listener is registered before this first DB await,
+		// so a subscribe packet arriving during the count is not dropped.
+		try {
+			const unreadCount = await prisma.notifications.count({
+				where: {
+					user_id: socket.data.userId,
+					is_read: false,
+				},
+			});
+			socket.emit("notification:sync", { unreadCount });
+		} catch (error) {
+			console.error(`[socket] failed to sync notifications: ${error}`);
+		}
 	});
 	return io;
 }

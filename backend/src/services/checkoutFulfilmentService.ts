@@ -75,7 +75,6 @@ async function activateTicketForSession(sessionId: string, userId?: string) {
 	});
 	const attendeeNotif = await createNotification(
 		ticket.user_id,
-		prisma,
 		"booking",
 		{ action: "ticket_booked", ticketId: ticket.id },
 		ticket.event_id,
@@ -86,7 +85,6 @@ async function activateTicketForSession(sessionId: string, userId?: string) {
 
 	const organizerNotif = await createNotification(
 		event.organizer_id,
-		prisma,
 		"booking",
 		{ action: "ticket_sold", ticketId: ticket.id },
 		ticket.event_id,

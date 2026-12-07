@@ -457,7 +457,6 @@ async function submitEventRecord(id: string, actorId?: string): Promise<Event | 
 		emitAdminRefresh("events");
 		const organizerNotif = await createNotification(
 			event.organizer_id,
-			prisma,
 			"announcement",
 			{
 				action: "event_submitted",
@@ -478,7 +477,6 @@ async function submitEventRecord(id: string, actorId?: string): Promise<Event | 
 				}
 				const adminNotif = await createNotification(
 					admin.id,
-					prisma,
 					"announcement",
 					{
 						action: "event_awaiting",

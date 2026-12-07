@@ -547,7 +547,6 @@ async function adminApproveEventById(
 		if (event.organizer_id !== actorId) {
 			const notification = await createNotification(
 				event.organizer_id,
-				prisma,
 				"announcement",
 				{
 					action: "event_approved",
@@ -583,7 +582,6 @@ async function adminRejectEventById(id: string, reason: string): Promise<AdminEv
 		});
 		const notification = await createNotification(
 			event.organizer_id,
-			prisma,
 			"announcement",
 			{
 				action: "event_rejected",

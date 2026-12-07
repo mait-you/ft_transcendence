@@ -209,7 +209,6 @@
 		"INVALID_REFRESH_TOKEN": "Votre session est invalide ou expirée. Veuillez vous reconnecter.",
 		"REFRESH_TOKEN_MISSING": "Aucune session active trouvée. Veuillez vous reconnecter.",
 		"SELF_ACTION_FORBIDDEN": "Vous ne pouvez pas effectuer cette action sur votre propre compte.",
-		"USERNAME_TAKEN": "Ce nom d’utilisateur est déjà pris.",
 		"INVALID_IMAGE": "Le fichier image est invalide ou endommagé.",
 		"INVALID_MULTIPART": "Impossible de lire le fichier envoyé. Sélectionnez le fichier et réessayez.",
 		"INVALID_NOTIFICATION_ID": "Identifiant de notification invalide.",

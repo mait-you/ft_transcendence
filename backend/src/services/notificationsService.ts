@@ -11,14 +11,13 @@ import { notificationInclude, toNotificationDTO } from "../utils/notificationUti
 
 const createNotification = async (
 	userId: string,
-	tx: Prisma.TransactionClient,
 	type: notification_type,
 	payload: NotificationPayload,
 	eventId: string | null,
 ) => {
 	try {
 		const validatedPayload = NotificationPayloadSchema.parse(payload);
-		return await tx.notifications.create({
+		return await prisma.notifications.create({
 			data: {
 				user_id: userId,
 				event_id: eventId,
@@ -29,10 +28,8 @@ const createNotification = async (
 			include: notificationInclude,
 		});
 	} catch (err) {
-		// A caller's transaction must roll back when one of its writes fails.
-		if (tx !== (prisma as unknown as Prisma.TransactionClient)) {
-			throw err;
-		}
+		// A notification is a side effect: a failed write must not fail the
+		// request that already committed its main write.
 		console.error("Failed to create notification:", err);
 	}
 };
