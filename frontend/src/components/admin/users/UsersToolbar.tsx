@@ -39,7 +39,7 @@ export const UsersToolbar = ({
 	};
 
 	return (
-		<div className="mb-8 flex flex-col lg:flex-row lg:items-center gap-6 rounded-xl border-thin border-default bg-surface-raised p-4">
+		<div className="mb-8 flex flex-col xl:flex-row xl:items-center gap-6 rounded-xl border-thin border-default bg-surface-raised p-4">
 			<SearchField
 				placeholder={t("AdminUsers.filters.searchPlaceholder")}
 				value={searchQuery}
