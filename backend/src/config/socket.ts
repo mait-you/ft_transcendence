@@ -71,14 +71,17 @@ export function initSocket(server: Server) {
 	io.use(authenticateSocketUser);
 
 	io.on("connection", async (socket) => {
-		if (socket.data.role === "ADMIN") {
-			await socket.join("role:admin");
-		} else {
-			// Connection-state recovery can restore rooms from an older session.
-			// Drop the privileged room before awaiting the user room join.
-			await socket.leave("role:admin");
+		// The client re-subscribes every wanted room on each connect, so drop
+		// event rooms restored by connection-state recovery.
+		if (socket.recovered) {
+			for (const room of [...socket.rooms]) {
+				if (room.startsWith("event:")) {
+					void Promise.resolve(socket.leave(room)).catch((error) =>
+						logSocketError("failed to leave restored event room", error),
+					);
+				}
+			}
 		}
-		await socket.join(`user:${socket.data.userId}`);
 
 		// A subscribe that is still awaiting its lookup must not join after a
 		// later unsubscribe (or a disconnect) for the same event.
@@ -170,8 +173,25 @@ export function initSocket(server: Server) {
 			console.log(`${socket.id} disconnected because: ${reason}`);
 		});
 
-		// Attached last: every listener is registered before this first DB await,
-		// so a subscribe packet arriving during the count is not dropped.
+		// Room membership is attached after the listeners so an early subscribe
+		// is never dropped. A non-admin must never keep the privileged room, so
+		// that leave happens first among the awaited steps.
+		try {
+			if (socket.data.role === "ADMIN") {
+				await socket.join("role:admin");
+			} else {
+				await socket.leave("role:admin");
+			}
+		} catch (error) {
+			logSocketError("failed to sync admin room", error);
+		}
+
+		try {
+			await socket.join(`user:${socket.data.userId}`);
+		} catch (error) {
+			logSocketError("failed to join user room", error);
+		}
+
 		try {
 			const unreadCount = await prisma.notifications.count({
 				where: {
@@ -181,7 +201,7 @@ export function initSocket(server: Server) {
 			});
 			socket.emit("notification:sync", { unreadCount });
 		} catch (error) {
-			console.error(`[socket] failed to sync notifications: ${error}`);
+			logSocketError("failed to sync notifications", error);
 		}
 	});
 	return io;

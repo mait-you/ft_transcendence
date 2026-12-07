@@ -11,7 +11,13 @@ interface NotificationItemProps {
 	onRead: (id: string) => void;
 }
 
-const ticketActions = ["ticket_booked", "ticket_sold", "ticket_cancelled", "ticket_used"];
+const ticketActions = [
+	"ticket_booked",
+	"ticket_sold",
+	"ticket_cancelled",
+	"ticket_cancelled_by_attendee",
+	"ticket_used",
+];
 
 export const NotificationItem = ({ notification, onRead }: NotificationItemProps) => {
 	const { t } = useTranslation();

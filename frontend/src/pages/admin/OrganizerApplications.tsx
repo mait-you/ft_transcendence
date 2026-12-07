@@ -40,19 +40,31 @@ export const OrganizerApplications = () => {
 	const [openingPdfId, setOpeningPdfId] = useState<string | null>(null);
 
 	useEffect(() => {
+		let cancelled = false;
+
 		const loadApplications = async () => {
 			setResultsStatus("loading");
 			setActionError(null);
 			try {
 				const data = await fetchAdminOrganizerApplications();
+				if (cancelled) {
+					return;
+				}
 				setApplications(data);
 				setResultsStatus(data.length === 0 ? "empty" : "results");
 			} catch {
+				if (cancelled) {
+					return;
+				}
 				setResultsStatus("error");
 			}
 		};
 
 		loadApplications();
+
+		return () => {
+			cancelled = true;
+		};
 	}, [refreshKey]);
 
 	useAdminRefresh("applications", () => setRefreshKey((prev) => prev + 1));

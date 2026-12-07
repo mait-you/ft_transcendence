@@ -85,6 +85,9 @@ const invalidateForAction = (
 	if (ADMIN_ACTIONS.has(action)) {
 		void queryClient.invalidateQueries({ queryKey: ["admin-dashboard"] });
 	}
+	if (action === "application_approved" || action === "application_rejected") {
+		void queryClient.invalidateQueries({ queryKey: ["my-organizer-application"] });
+	}
 	if (eventId && (isTicket || touchesEvents)) {
 		void queryClient.invalidateQueries({ queryKey: ["event", eventId] });
 	}

@@ -45,9 +45,6 @@ interface EventRoom {
 /** Only these rejections are permanent; everything else is worth a reconnect retry. */
 const PERMANENT_SUBSCRIBE_ERRORS = new Set(["Event is not available", "Invalid event id"]);
 
-/** Re-send a subscribe once when its ack is lost on a still-connected socket. */
-const SUBSCRIBE_ACK_TIMEOUT_MS = 5000;
-
 const listeners = new Set<SocketStateListener>();
 let sockState: SocketState = "idle";
 let hasRefreshed = false;
@@ -83,24 +80,11 @@ const subscribe = (eventId: string) => {
 		return;
 	}
 	const generation = ++room.generation;
-	let settled = false;
-	let timer: number | null = null;
-
-	const onAck = (response: SubscribeAck) => {
-		if (timer !== null) {
-			window.clearTimeout(timer);
-			timer = null;
-		}
+	socket.emit("event:subscribe", { eventId }, (response: SubscribeAck) => {
 		// An ack from an earlier subscribe must never affect a newer room.
-		if (
-			settled ||
-			!response ||
-			activeEventRooms.get(eventId) !== room ||
-			room.generation !== generation
-		) {
+		if (!response || activeEventRooms.get(eventId) !== room || room.generation !== generation) {
 			return;
 		}
-		settled = true;
 		if (response.ok !== true) {
 			// Transient failures keep the room so the next reconnect re-joins it.
 			if (response.error && PERMANENT_SUBSCRIBE_ERRORS.has(response.error)) {
@@ -110,28 +94,7 @@ const subscribe = (eventId: string) => {
 		}
 		room.active = true;
 		room.activeHandlers.forEach((_refs, handler) => handler());
-	};
-
-	const send = (retried: boolean) => {
-		socket.emit("event:subscribe", { eventId }, onAck);
-		timer = window.setTimeout(() => {
-			timer = null;
-			if (
-				settled ||
-				!socket.connected ||
-				activeEventRooms.get(eventId) !== room ||
-				room.generation !== generation
-			) {
-				return;
-			}
-			// One retry only: a second timeout leaves the next reconnect to re-join.
-			if (!retried) {
-				send(true);
-			}
-		}, SUBSCRIBE_ACK_TIMEOUT_MS);
-	};
-
-	send(false);
+	});
 };
 
 const subscribeToEvent = (eventId: string, onActive?: RoomActiveHandler) => {

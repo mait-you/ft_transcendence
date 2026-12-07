@@ -306,7 +306,7 @@ async function adminDeleteUserById(
 					avatar_path: true,
 					banner_path: true,
 					events: {
-						select: { id: true, title: true, cover_path: true, event_status: true },
+						select: { id: true, title: true, cover_path: true },
 					},
 					organizer_applications: { select: { document_path: true } },
 					tickets: {
