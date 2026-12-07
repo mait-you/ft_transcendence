@@ -95,9 +95,12 @@ export const HomeEventTabs = ({
 		}
 	}, [page, pagination.totalPages, onPageChange]);
 
-	const hasAdvancedFilters = Object.entries(advancedFilters ?? {}).some(
-		([key, value]) => key !== "sort" && key !== "categoryId" && value !== undefined,
-	);
+	const hasActiveFilters =
+		Boolean(categoryId) ||
+		activeTab !== "all" ||
+		Object.entries(advancedFilters ?? {}).some(
+			([key, value]) => key !== "sort" && value !== undefined,
+		);
 
 	const tabs = [
 		{ id: "all", label: t("HomeEventTabs.allUpcoming") },
@@ -153,7 +156,7 @@ export const HomeEventTabs = ({
 				loading={loading}
 				error={error ? { message: error } : null}
 				isEmpty={events.length === 0}
-				emptyMessage={t(hasAdvancedFilters ? "Home.eventsNoResults" : "Home.eventsEmpty")}
+				emptyMessage={t(hasActiveFilters ? "Home.eventsNoResults" : "Home.eventsEmpty")}
 				layout="grid"
 				skeletonClassName="h-100 rounded-2xl sm:h-125"
 				skeletonCount={6}

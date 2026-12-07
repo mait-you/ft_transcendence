@@ -1162,9 +1162,6 @@
 		"loadError": "Échec du chargement de l'événement.",
 		"missingId": "Identifiant de l'événement manquant."
 	},
-	"UseEvents": {
-		"error": "Échec du chargement des événements."
-	},
 	"HomeHero": {
 		"titleStart": "Trouvez votre prochaine expérience",
 		"titleEmphasis": "inoubliable.",

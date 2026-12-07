@@ -1162,9 +1162,6 @@
 		"loadError": "Failed to load event.",
 		"missingId": "Missing event ID."
 	},
-	"UseEvents": {
-		"error": "Failed to load events."
-	},
 	"HomeHero": {
 		"titleStart": "Find your next",
 		"titleEmphasis": "unforgettable",

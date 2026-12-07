@@ -17,10 +17,11 @@ export interface EventSearchModalProps {
 export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 	const { t } = useTranslation();
 	const [searchTxt, setSearchTxt] = useState("");
-	const [debouncedQuery] = useDebounceValue(searchTxt.trim(), 300);
+	const [debouncedQuery, setDebouncedQuery] = useDebounceValue(searchTxt.trim(), 300);
 	const [prevOpen, setPrevOpen] = useState(false);
 	const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
 	const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+	const [hasSettledQuery, setHasSettledQuery] = useState(false);
 	const pendingDetailsOpenRef = useRef(false);
 	const openDetailsFrameRef = useRef<number | null>(null);
 	const { language } = useLanguage();
@@ -28,13 +29,34 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 	const overlayState = useContext(OverlayTriggerStateContext);
 	const isOpen = overlayState?.isOpen ?? false;
 	const hasQuery = debouncedQuery.length > 0;
+	// Keep previous results only while refining a non-empty search in the same open
+	// session, never for the first query after opening or returning from idle.
+	const keepPreviousResults = isOpen && hasQuery && hasSettledQuery;
 
 	const { events, loading, error, refetch } = useEventPage(
 		hasQuery ? { q: debouncedQuery } : {},
 		1,
 		20,
-		{ enabled: isOpen && hasQuery, keepPreviousData: true },
+		{ enabled: isOpen && hasQuery, keepPreviousData: keepPreviousResults },
 	);
+
+	// Arm keep-previous only once the current query settles, so its first fetch always
+	// renders the skeleton. Disarm when the modal closes or the query returns to idle.
+	if (isOpen && hasQuery) {
+		if (!loading && !error && !hasSettledQuery) {
+			setHasSettledQuery(true);
+		}
+	} else if (hasSettledQuery) {
+		setHasSettledQuery(false);
+	}
+
+	// Flush the debounced query when the modal closes so the next session starts clean.
+	useEffect(() => {
+		if (!isOpen) {
+			setDebouncedQuery("");
+			setDebouncedQuery.flush();
+		}
+	}, [isOpen, setDebouncedQuery]);
 
 	useEffect(() => {
 		return () => {
@@ -62,6 +84,7 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 		setPrevOpen(isOpen);
 		if (!isOpen) {
 			setSearchTxt("");
+			setHasSettledQuery(false);
 		}
 	}
 

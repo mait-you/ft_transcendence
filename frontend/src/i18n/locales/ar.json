@@ -1169,9 +1169,6 @@
 		"loadError": "فشل تحميل الفعالية.",
 		"missingId": "معرّف الفعالية مفقود."
 	},
-	"UseEvents": {
-		"error": "فشل تحميل الفعاليات."
-	},
 	"HomeHero": {
 		"titleStart": "اكتشف تجربتك القادمة",
 		"titleEmphasis": "التي لا تُنسى.",

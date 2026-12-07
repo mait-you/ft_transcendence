@@ -40,7 +40,7 @@ export interface EventWithDetails {
 	remaining_tickets: number | null;
 	price: string;
 	event_status?: EventStatus;
-	rejection_reason?: string | null;
+	rejection_reason: string | null;
 	organizer_id?: string;
 	category_id?: string | null;
 	created_at: Date;
@@ -48,7 +48,7 @@ export interface EventWithDetails {
 	users: {
 		display_name: string;
 		avatar_path: string | null;
-		email?: string;
+		email: string;
 	};
 }
 
