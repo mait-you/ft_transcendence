@@ -4,8 +4,7 @@ import { useTranslation } from "react-i18next";
 import { LuArrowRight, LuCalendar, LuClock, LuMapPin } from "react-icons/lu";
 
 import { EventCoverFallback } from "@/components/events/EventCoverFallback";
-import { Button, Chip } from "@/components/ui";
-import { buttonStyles } from "@/components/ui/Button/buttonStyles";
+import { Button, buttonStyles, Chip } from "@/components/ui";
 import { EventDetailsModal } from "@/components/events/EventDetailsModal";
 import { useLanguage } from "@/hooks";
 import type { Event } from "@/types";

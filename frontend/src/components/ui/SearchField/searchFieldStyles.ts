@@ -33,7 +33,7 @@ export const searchFieldStyles = tv({
 			},
 			lg: {
 				group: "h-10",
-				input: "px-4 py-2.5 text-base",
+				input: "px-4 py-2.5 text-md",
 				searchIcon: "size-5 ms-3.5",
 				clearButton: "size-8",
 			},

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { LuCalendarCheck, LuTicket } from "react-icons/lu";
 
+import { Button } from "@/components/ui";
 import { useLanguage } from "@/hooks";
 import type { NotificationDTO } from "@/types";
 import { formatDate } from "@/utils/formatDate";
@@ -33,7 +34,7 @@ export const NotificationItem = ({ notification, onRead }: NotificationItemProps
 	const content = (
 		<>
 			<span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-raised text-secondary">
-				<Icon size={17} />
+				<Icon className="size-4" />
 			</span>
 			<span className="min-w-0 flex-1">
 				<span className="block text-sm">{message}</span>
@@ -49,14 +50,18 @@ export const NotificationItem = ({ notification, onRead }: NotificationItemProps
 			{isUnread && <span className="mt-2 size-2 shrink-0 rounded-full bg-primary" />}
 		</>
 	);
-	const className = `flex w-full items-start gap-3 rounded-md p-3 text-start transition-colors hover:bg-surface-hovered ${isUnread ? "bg-primary-secondary font-semibold text-default" : "text-secondary"}`;
+	const className = `flex h-auto w-full items-start justify-start gap-3 rounded-md p-3 text-start whitespace-normal transition-colors hover:bg-surface-hovered ${isUnread ? "bg-primary-secondary font-semibold text-default" : "text-secondary"}`;
 
 	return (
 		<li>
 			{isUnread ? (
-				<button type="button" className={className} onClick={() => onRead(notification.id)}>
+				<Button
+					variant="ghost"
+					className={className}
+					onPress={() => onRead(notification.id)}
+				>
 					{content}
-				</button>
+				</Button>
 			) : (
 				<div className={className}>{content}</div>
 			)}

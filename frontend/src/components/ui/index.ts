@@ -1,4 +1,5 @@
 export * from "./Button/Button";
+export { buttonStyles, type ButtonStyleProps } from "./Button/buttonStyles";
 export * from "./Chip/Chip";
 export * from "./Alert/Alert";
 export * from "./Avatar/Avatar";

@@ -169,7 +169,10 @@ export const QrScannerModal = ({
 						<p className="text-sm text-secondary">{t("CheckIn.scannerHint")}</p>
 					</Modal.Header>
 					<Modal.Body className="flex flex-col items-center gap-4">
-						<div className="relative aspect-square w-full max-w-sm overflow-hidden rounded-lg bg-black">
+						<div
+							data-theme="dark"
+							className="relative aspect-square w-full max-w-compact overflow-hidden rounded-lg bg-surface-sunken"
+						>
 							<video
 								ref={videoRef}
 								className="h-full w-full object-cover"
@@ -177,7 +180,7 @@ export const QrScannerModal = ({
 								muted
 								autoPlay
 							/>
-							<div className="pointer-events-none absolute inset-[15%] rounded-xl border-2 border-white shadow-[0_0_0_999px_rgba(0,0,0,0.35)]" />
+							<div className="pointer-events-none absolute inset-[15%] rounded-xl border-thick border-inverse shadow-[0_0_0_999px_var(--ds-blanket)]" />
 						</div>
 						{errorMessage && (
 							<div className="text-center text-sm text-danger">{errorMessage}</div>
