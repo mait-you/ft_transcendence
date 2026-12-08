@@ -41,30 +41,17 @@ async function savePdf(buffer: Buffer): Promise<string> {
 	return `${APPLICATION_PDF_URL_PREFIX}${filename}`;
 }
 
-function resolvePdfPath(url: string | null): string | null {
+async function removePdf(url: string | null): Promise<void> {
 	const parsed = uploadedPdfUrlSchema.safeParse(url);
 	if (!parsed.success) {
-		return null;
-	}
-	return path.join(APPLICATIONS_PDF_DIR, `${parsed.data}.pdf`);
-}
-
-async function removePdf(url: string | null): Promise<void> {
-	const filePath = resolvePdfPath(url);
-	if (!filePath) {
 		return;
 	}
+
+	const filePath = path.join(APPLICATIONS_PDF_DIR, `${parsed.data}.pdf`);
 
 	await fs.remove(filePath).catch((error: unknown) => {
 		console.error("Failed to delete private PDF", error);
 	});
 }
 
-export {
-	PRIVATE_UPLOADS_ROOT,
-	APPLICATIONS_PDF_DIR,
-	validatePdf,
-	savePdf,
-	resolvePdfPath,
-	removePdf,
-};
+export { PRIVATE_UPLOADS_ROOT, APPLICATIONS_PDF_DIR, validatePdf, savePdf, removePdf };
