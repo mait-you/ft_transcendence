@@ -50,7 +50,7 @@ _This project has been created as part of the 42 curriculum by ariyad, mait-you,
 - `make down` / `make restart` / `make logs` / `make ps` — manage containers
 - `make clean` — remove containers and volumes (`docker compose down -v`)
 - `make fclean` — remove containers, volumes, images, and local TLS certs
-- `npm run lint` · `npm run format:check` · `npm --prefix backend test` · `npm --prefix frontend test`
+- `npm run lint` · `npm run format:check`
 - Backup & restore docs: [scripts/BACKUP.md](scripts/BACKUP.md), [scripts/RESTORE.md](scripts/RESTORE.md), [monitoring/README.md](monitoring/README.md)
 
 ---
