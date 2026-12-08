@@ -33,10 +33,3 @@ export interface NotificationReadResult {
 	is_read: boolean;
 	read_at: string | null;
 }
-
-export interface ServerToClientEvents {
-	"notification:new": (payload: NotificationDTO) => void;
-	"notification:read": (payload: { id: string; read_at: string | null }) => void;
-	"notification:sync": (payload: { unreadCount: number }) => void;
-	"notification:read-all": () => void;
-}

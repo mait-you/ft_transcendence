@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
+import { toDateTimeLocal } from "@/utils/formatDate";
 import { readEnumParam, setOrDeleteParam } from "@/utils/searchParams";
 import type { EventFilters, EventSort } from "@/types";
 import { VALIDATION_LIMITS } from "@/validations/limits";
 
 const DEFAULT_SORT: EventSort = "start_date:asc";
-const MAX_FILTER_TEXT_LENGTH = 255;
-export const MAX_PRICE = VALIDATION_LIMITS.MAX_PRICE;
+export const MAX_FILTER_TEXT_LENGTH = 255;
 
 const EVENT_SORTS: EventSort[] = [
 	"start_date:asc",
@@ -54,7 +54,7 @@ const clampPrice = (value: number | undefined) => {
 	if (value === undefined) {
 		return undefined;
 	}
-	return Math.min(MAX_PRICE, Math.max(0, value));
+	return Math.min(VALIDATION_LIMITS.MAX_PRICE, Math.max(0, value));
 };
 
 const sliceFilterText = (value: string | null) => (value ?? "").slice(0, MAX_FILTER_TEXT_LENGTH);
@@ -68,14 +68,7 @@ const toLocalDateInput = (value: string | null) => {
 	if (LOCAL_DATE_PATTERN.test(value)) {
 		return value;
 	}
-	const parsed = new Date(value);
-	if (Number.isNaN(parsed.getTime())) {
-		return undefined;
-	}
-	const year = parsed.getFullYear();
-	const month = String(parsed.getMonth() + 1).padStart(2, "0");
-	const day = String(parsed.getDate()).padStart(2, "0");
-	return `${year}-${month}-${day}`;
+	return toDateTimeLocal(value).split("T")[0] || undefined;
 };
 
 const readStateFromParams = (params: URLSearchParams): EventFilterState => {
@@ -289,11 +282,7 @@ export const useEventFilters = () => {
 
 		setOrDeleteParam(next, "q", filters.q);
 		setOrDeleteParam(next, "location", filters.location);
-		setOrDeleteParam(
-			next,
-			"isFree",
-			filters.isFree === undefined ? undefined : String(filters.isFree),
-		);
+		setOrDeleteParam(next, "isFree", filters.isFree);
 		setOrDeleteParam(next, "minPrice", filters.minPrice);
 		setOrDeleteParam(next, "maxPrice", filters.maxPrice);
 		const dateRange = state.date.kind === "range" ? state.date : null;
@@ -304,10 +293,8 @@ export const useEventFilters = () => {
 			setOrDeleteParam(next, "from", undefined);
 			setOrDeleteParam(next, "to", undefined);
 		} else if (dateExplicit) {
-			const from = hasValidDateRange ? dateRange.from : "";
-			const to = hasValidDateRange ? dateRange.to : "";
-			setOrDeleteParam(next, "from", from || undefined);
-			setOrDeleteParam(next, "to", to || undefined);
+			setOrDeleteParam(next, "from", (hasValidDateRange && dateRange.from) || undefined);
+			setOrDeleteParam(next, "to", (hasValidDateRange && dateRange.to) || undefined);
 		}
 		setOrDeleteParam(next, "upcoming", filters.upcoming ? "true" : undefined);
 		setOrDeleteParam(next, "sort", filters.sort === DEFAULT_SORT ? undefined : filters.sort);
@@ -335,7 +322,7 @@ export const useEventFilters = () => {
 
 	const reset = () => {
 		setDateExplicit(false);
-		setState({ ...initialState, price: { kind: "any" }, date: { kind: "any" } });
+		setState({ ...initialState });
 		setDebouncedQuery("");
 		setDebouncedLocation("");
 		setDebouncedMinPrice(undefined);

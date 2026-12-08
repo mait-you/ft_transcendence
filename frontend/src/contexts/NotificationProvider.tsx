@@ -70,18 +70,14 @@ const invalidateForAction = (
 		action === "checkout_expired" ||
 		(isTicket && action !== "ticket_used");
 
-	if (isTicket) {
+	if (isTicket || action === "checkout_expired") {
 		void queryClient.invalidateQueries({ queryKey: ["my-tickets"] });
+	}
+	if (isTicket || action === "attendee_removed") {
 		void queryClient.invalidateQueries({ queryKey: ["organizer-tickets"] });
 	}
 	if (touchesEvents) {
 		void queryClient.invalidateQueries({ queryKey: ["events"] });
-	}
-	if (action === "attendee_removed") {
-		void queryClient.invalidateQueries({ queryKey: ["organizer-tickets"] });
-	}
-	if (action === "checkout_expired") {
-		void queryClient.invalidateQueries({ queryKey: ["my-tickets"] });
 	}
 	if (ADMIN_ACTIONS.has(action)) {
 		void queryClient.invalidateQueries({ queryKey: ["admin-dashboard"] });
@@ -101,7 +97,7 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 	const { t } = useTranslation();
 	const { accessToken, updateAccessToken, updateUser } = useAuth();
 	const queryClient = useQueryClient();
-	const [actionError, setActionError] = useState<string | null>(null);
+	const [actionErrorKey, setActionErrorKey] = useState<string | null>(null);
 	const hasConnectedRef = useRef(false);
 	const toastRef = useRef<(notification: Parameters<typeof getNotificationText>[0]) => void>(
 		() => {},
@@ -133,10 +129,7 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 
 	const findCachedNotification = useCallback(
 		(id: string) => {
-			const caches = queryClient.getQueriesData<NotificationsData>({
-				queryKey: notificationsKeys.all,
-			});
-			for (const [, data] of caches) {
+			for (const [, data] of snapshotCaches()) {
 				const notification = findNotification(data, id);
 				if (notification) {
 					return notification;
@@ -144,14 +137,14 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 			}
 			return undefined;
 		},
-		[queryClient],
+		[snapshotCaches],
 	);
 
 	const refresh = useCallback(() => {
 		void queryClient.invalidateQueries({ queryKey: notificationsKeys.all });
 	}, [queryClient]);
 
-	const clearActionError = useCallback(() => setActionError(null), []);
+	const clearActionError = useCallback(() => setActionErrorKey(null), []);
 
 	const refreshSessionAndProfile = useCallback(async () => {
 		try {
@@ -190,12 +183,13 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 					refresh();
 					return;
 				}
+				const { action } = parsedPayload.data;
 				const eventId = notification.event_id ?? notification.event?.id ?? null;
-				invalidateForAction(queryClient, parsedPayload.data.action, eventId);
-				if (ROLE_REFRESH_ACTIONS.has(parsedPayload.data.action)) {
+				invalidateForAction(queryClient, action, eventId);
+				if (ROLE_REFRESH_ACTIONS.has(action)) {
 					void refreshSessionAndProfile();
 				}
-				if (!SILENT_ACTIONS.has(parsedPayload.data.action)) {
+				if (!SILENT_ACTIONS.has(action)) {
 					toastRef.current(notification);
 				}
 				if (snapshotCaches().length === 0) {
@@ -246,7 +240,7 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 		queryClient.removeQueries({ queryKey: notificationsKeys.all });
 		queryClient.removeQueries({ queryKey: ["events", "organizer"] });
 		// eslint-disable-next-line react-hooks/set-state-in-effect
-		setActionError(null);
+		setActionErrorKey(null);
 		hasConnectedRef.current = false;
 	}, [accessToken, queryClient]);
 
@@ -267,7 +261,7 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 			if (!notification || notification.is_read) {
 				return;
 			}
-			setActionError(null);
+			setActionErrorKey(null);
 			const snapshot = snapshotCaches();
 			updateCaches((data) => setNotificationRead(data, id, new Date().toISOString()));
 			try {
@@ -275,10 +269,10 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 				updateCaches((data) => setNotificationRead(data, id, result.read_at));
 			} catch (error) {
 				restoreCaches(snapshot);
-				setActionError(getApiErrorMessage(error, t("Notifications.markReadError")));
+				setActionErrorKey(getApiErrorMessage(error, "Notifications.markReadError"));
 			}
 		},
-		[findCachedNotification, snapshotCaches, updateCaches, restoreCaches, t],
+		[findCachedNotification, snapshotCaches, updateCaches, restoreCaches],
 	);
 
 	const markAllRead = useCallback(async () => {
@@ -286,20 +280,21 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 		if (snapshot.length === 0) {
 			return;
 		}
-		setActionError(null);
+		setActionErrorKey(null);
 		updateCaches((data) => setAllNotificationsRead(data, new Date().toISOString()));
 		try {
 			await markAllNotificationsRead();
 		} catch (error) {
 			restoreCaches(snapshot);
-			setActionError(getApiErrorMessage(error, t("Notifications.markAllReadError")));
+			setActionErrorKey(getApiErrorMessage(error, "Notifications.markAllReadError"));
 		}
-	}, [snapshotCaches, updateCaches, restoreCaches, t]);
+	}, [snapshotCaches, updateCaches, restoreCaches]);
 
 	const notifications = accessToken ? list.notifications : undefined;
 	const unreadCount = accessToken ? list.unreadCount : 0;
+	const actionError = actionErrorKey ? t(actionErrorKey) : null;
 	const error = list.error
-		? getApiErrorMessage(list.error, t("Notifications.loadError"))
+		? t(getApiErrorMessage(list.error, "Notifications.loadError"))
 		: actionError;
 
 	const value = useMemo(

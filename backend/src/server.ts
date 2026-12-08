@@ -9,7 +9,7 @@ const PORT: number = Number(process.env.PORT) || 3000;
 
 const server = createServer(app);
 
-const io = initSocket(server);
+initSocket(server);
 server.listen(PORT, async () => {
 	console.log(`server is running in http://localhost:${PORT}`);
 	const count = await autoCompleteEvent();
@@ -19,6 +19,3 @@ server.listen(PORT, async () => {
 	initEventCronJob();
 	initCheckoutSweepJob();
 });
-
-export { io };
-export default app;

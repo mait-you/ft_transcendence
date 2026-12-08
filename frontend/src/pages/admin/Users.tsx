@@ -128,7 +128,7 @@ export const Users = () => {
 				if (cancelled || controller.signal.aborted) {
 					return;
 				}
-				setLoadError(getApiErrorMessage(error, t("AdminUsers.table.errorLoadFailed")));
+				setLoadError(getApiErrorMessage(error, "AdminUsers.table.errorLoadFailed"));
 				setResultsStatus("error");
 			}
 		};
@@ -211,7 +211,7 @@ export const Users = () => {
 			if (import.meta.env.DEV) {
 				console.error("Failed to update user status:", error);
 			}
-			setActionError(getApiErrorMessage(error, t("AdminUsers.table.errorLoadFailed")));
+			setActionError(getApiErrorMessage(error, "AdminUsers.table.errorLoadFailed"));
 		} finally {
 			setIsUpdatingStatus(false);
 		}
@@ -228,7 +228,7 @@ export const Users = () => {
 			if (import.meta.env.DEV) {
 				console.error("Failed to update user role:", error);
 			}
-			setActionError(getApiErrorMessage(error, t("AdminUsers.table.errorLoadFailed")));
+			setActionError(getApiErrorMessage(error, "AdminUsers.table.errorLoadFailed"));
 		} finally {
 			setIsUpdatingRole(false);
 		}
@@ -248,7 +248,7 @@ export const Users = () => {
 			if (import.meta.env.DEV) {
 				console.error("Failed to delete user:", error);
 			}
-			setActionError(getApiErrorMessage(error, t("AdminUsers.table.errorDeleteFailed")));
+			setActionError(getApiErrorMessage(error, "AdminUsers.table.errorDeleteFailed"));
 		} finally {
 			setUserForDelete(null);
 			setIsDeletingUser(false);
@@ -283,7 +283,7 @@ export const Users = () => {
 
 			{actionError && (
 				<Alert variant="danger" onClose={() => setActionError(null)} className="mb-6">
-					{actionError}
+					{t(actionError)}
 				</Alert>
 			)}
 

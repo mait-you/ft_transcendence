@@ -12,13 +12,7 @@ import { getApiErrorMessage } from "@/utils/apiError";
 
 export const BecomeOrganizer = () => {
 	const { t } = useTranslation();
-	const {
-		data: application,
-		isPending,
-		error: loadError,
-		refetch,
-		setApplication,
-	} = useOrganizerApplication();
+	const { data: application, isPending, error: loadError, refetch } = useOrganizerApplication();
 	const [withdrawError, setWithdrawError] = useState<string | null>(null);
 
 	const handleWithdraw = async () => {
@@ -28,10 +22,10 @@ export const BecomeOrganizer = () => {
 		setWithdrawError(null);
 		try {
 			await withdrawOrganizerApplication(application.id);
-			await setApplication(null);
+			await refetch();
 			toast.success(t("BecomeOrganizer.withdrawSuccess"));
 		} catch (err) {
-			setWithdrawError(getApiErrorMessage(err, t("BecomeOrganizer.withdrawError")));
+			setWithdrawError(getApiErrorMessage(err, "BecomeOrganizer.withdrawError"));
 		}
 	};
 
@@ -45,15 +39,13 @@ export const BecomeOrganizer = () => {
 				<div className="flex min-w-0 flex-col gap-4 sm:gap-6 lg:col-span-3">
 					{withdrawError && (
 						<Alert variant="danger" onClose={() => setWithdrawError(null)}>
-							{withdrawError}
+							{t(withdrawError)}
 						</Alert>
 					)}
 
 					<ResultsState
 						loading={isPending}
-						error={
-							loadError && application === undefined ? { message: loadError } : null
-						}
+						error={loadError && application === undefined ? loadError : null}
 						isEmpty={false}
 						skeletonClassName="h-60 w-full max-w-none"
 						onRetry={refetch}
@@ -66,9 +58,7 @@ export const BecomeOrganizer = () => {
 						)}
 
 						{canSubmitNew && (
-							<OrganizerApplicationForm
-								onSubmitted={(submitted) => void setApplication(submitted)}
-							/>
+							<OrganizerApplicationForm onSubmitted={() => void refetch()} />
 						)}
 					</ResultsState>
 				</div>

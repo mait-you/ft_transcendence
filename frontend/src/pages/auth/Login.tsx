@@ -86,7 +86,7 @@ export const Login = () => {
 			const destination = from ? `${from.pathname}${from.search}` : ROUTES.HOME;
 			navigate(destination, { replace: true });
 		} catch (err) {
-			setError(getApiErrorMessage(err, t("Login.invalidCredentials")));
+			setError(getApiErrorMessage(err, "Login.invalidCredentials"));
 		} finally {
 			setLoading(false);
 		}
@@ -116,7 +116,7 @@ export const Login = () => {
 				)}
 				{error && (
 					<Alert variant="danger" title={t("Login.failedTitle")}>
-						{error}
+						{t(error)}
 					</Alert>
 				)}
 				{errorFromUrl && (

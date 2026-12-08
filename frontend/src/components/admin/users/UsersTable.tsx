@@ -51,9 +51,7 @@ export const UsersTable = ({
 			loading={resultsStatus === "loading"}
 			error={
 				resultsStatus === "error"
-					? {
-							message: errorMessage ?? t("AdminUsers.table.errorLoadFailed"),
-						}
+					? t(errorMessage ?? "AdminUsers.table.errorLoadFailed")
 					: null
 			}
 			isEmpty={

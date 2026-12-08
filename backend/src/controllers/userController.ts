@@ -1,24 +1,16 @@
 import {
-	fetchAllUsers,
-	searchUsers,
 	fetchMeById,
 	updateMe,
 	updatePreferences,
 	updateUserAvatar,
 	removeUserAvatar,
-	updateUserBanner,
-	removeUserBanner,
 	fetchMyOrganizerApplication,
 	submitOrganizerApplication,
 	withdrawOrganizerApplication,
 } from "../services/userService.js";
-import { stripBlankQueryParams, uuidSchema } from "../validations/globalValidation.js";
+import { uuidSchema } from "../validations/globalValidation.js";
 import { createOrganizerApplicationSchema } from "../validations/organizerApplicationValidation.js";
-import {
-	usersQuerySchema,
-	updateMeSchema,
-	updatePreferencesSchema,
-} from "../validations/userValidation.js";
+import { updateMeSchema, updatePreferencesSchema } from "../validations/userValidation.js";
 import { AppError } from "../utils/errors.js";
 import type { Request, Response } from "express";
 
@@ -38,38 +30,6 @@ function handleError(res: Response, err: unknown): Response {
 	return res
 		.status(500)
 		.json({ status: "error", code: "INTERNAL_SERVER_ERROR", message: "internal server error" });
-}
-
-async function getUsers(req: Request, res: Response): Promise<void | Response> {
-	try {
-		const parsed = usersQuerySchema.safeParse(
-			stripBlankQueryParams(req.query as Record<string, unknown>),
-		);
-		if (!parsed.success) {
-			return res.status(400).json({
-				status: "error",
-				code: "VALIDATION_ERROR",
-				message: parsed.error.issues[0].message,
-			});
-		}
-		const { page, limit, q } = parsed.data;
-		const excludeUserId = req.user?.id;
-		const { users, pageCount, totalCount } = q
-			? await searchUsers({ page, limit, q, excludeUserId })
-			: await fetchAllUsers({ page, limit, excludeUserId });
-		res.status(200).json({
-			status: "success",
-			data: users,
-			meta: {
-				page,
-				limit,
-				totalPages: pageCount,
-				totalItems: totalCount,
-			},
-		});
-	} catch (err: unknown) {
-		return handleError(res, err);
-	}
 }
 
 async function getMe(req: Request, res: Response): Promise<void | Response> {
@@ -133,24 +93,6 @@ async function deleteAvatar(req: Request, res: Response): Promise<void | Respons
 	}
 }
 
-async function putBanner(req: Request, res: Response): Promise<void | Response> {
-	try {
-		const user = await updateUserBanner(req.user!.id, req.file!.buffer);
-		res.status(200).json({ status: "success", data: user });
-	} catch (err: unknown) {
-		return handleError(res, err);
-	}
-}
-
-async function deleteBanner(req: Request, res: Response): Promise<void | Response> {
-	try {
-		const user = await removeUserBanner(req.user!.id);
-		res.status(200).json({ status: "success", data: user });
-	} catch (err: unknown) {
-		return handleError(res, err);
-	}
-}
-
 async function getMyApplication(req: Request, res: Response): Promise<void | Response> {
 	try {
 		const application = await fetchMyOrganizerApplication(req.user!.id);
@@ -203,14 +145,11 @@ async function deleteApplication(req: Request, res: Response): Promise<void | Re
 }
 
 export {
-	getUsers,
 	getMe,
 	putMe,
 	putPreferences,
 	putAvatar,
 	deleteAvatar,
-	putBanner,
-	deleteBanner,
 	getMyApplication,
 	postApplication,
 	deleteApplication,

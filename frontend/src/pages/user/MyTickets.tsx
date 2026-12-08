@@ -13,12 +13,26 @@ import { useCancelTicket, useEventDetails, useMyTickets } from "@/hooks";
 import type { UserTicket } from "@/types";
 import { getApiErrorMessage } from "@/utils/apiError";
 
+const CANCEL_ERROR_KEYS: Record<number, string> = {
+	409: "MyTickets.cancelErrorUnavailable",
+	400: "MyTickets.cancelErrorNotAllowed",
+};
+
+const statusColors = {
+	active: "success",
+	used: "default",
+	cancelled: "danger",
+} as const;
+
+const DROPDOWN_ITEM_CLASS =
+	"cursor-pointer rounded-lg px-3 py-2 text-sm hover:bg-surface-hovered focus:bg-surface-hovered transition-colors";
+
 export const MyTickets = () => {
 	const { t } = useTranslation();
 	const [page, setPage] = useState(1);
 	const [qrTicket, setQrTicket] = useState<UserTicket | null>(null);
 	const [cancelTicket, setCancelTicket] = useState<UserTicket | null>(null);
-	const [cancelErrorMessage, setCancelErrorMessage] = useState<string | null>(null);
+	const [cancelError, setCancelError] = useState<string | null>(null);
 	const [selectedEvent, setSelectedEvent] = useState<{
 		eventId: string;
 		ticketId: string;
@@ -59,31 +73,28 @@ export const MyTickets = () => {
 		}
 	}, [cancelTicket, isCancelling]);
 
-	const getCancelErrorMessage = (error: unknown) => {
+	const getCancelErrorKey = (error: unknown) => {
 		const status = isAxiosError(error) ? error.response?.status : undefined;
-		const fallback =
-			status === 409
-				? t("MyTickets.cancelErrorUnavailable")
-				: status === 400
-					? t("MyTickets.cancelErrorNotAllowed")
-					: t("MyTickets.cancelErrorGeneric");
+		const fallback = (status && CANCEL_ERROR_KEYS[status]) || "MyTickets.cancelErrorGeneric";
 
 		return getApiErrorMessage(error, fallback);
 	};
 
+	const cancelErrorMessage = cancelError ? t(cancelError) : null;
+
 	const closeCancelDialog = () => {
 		setCancelTicket(null);
-		setCancelErrorMessage(null);
+		setCancelError(null);
 	};
 
 	const confirmCancelTicket = (id: string) => {
-		setCancelErrorMessage(null);
+		setCancelError(null);
 		cancelTicketMutation(id, {
 			onSuccess: () => {
 				focusAfterCancelRef.current = id;
 				setCancelTicket(null);
 			},
-			onError: (error) => setCancelErrorMessage(getCancelErrorMessage(error)),
+			onError: (error) => setCancelError(getCancelErrorKey(error)),
 		});
 	};
 
@@ -92,11 +103,6 @@ export const MyTickets = () => {
 		used: t("MyTickets.statusUsed"),
 		cancelled: t("MyTickets.statusCancelled"),
 	};
-	const statusColors = {
-		active: "success",
-		used: "default",
-		cancelled: "danger",
-	} as const;
 
 	return (
 		<section className="mx-auto w-full max-w-content px-4 py-10 md:py-16">
@@ -112,7 +118,7 @@ export const MyTickets = () => {
 
 			<ResultsState
 				loading={loading}
-				error={error ? { message: getApiErrorMessage(error, t("MyTickets.error")) } : null}
+				error={error ? t(getApiErrorMessage(error, "MyTickets.error")) : null}
 				isEmpty={tickets.length === 0}
 				emptyMessage={t("MyTickets.empty")}
 				layout="list"
@@ -185,20 +191,20 @@ export const MyTickets = () => {
 													setQrTicket(ticket);
 												} else if (key === "cancel") {
 													setCancelTicket(ticket);
-													setCancelErrorMessage(null);
+													setCancelError(null);
 												}
 											}}
 										>
 											<Dropdown.Item
 												id="qr"
-												className="cursor-pointer rounded-lg px-3 py-2 text-sm text-default hover:bg-surface-hovered focus:bg-surface-hovered transition-colors"
+												className={`${DROPDOWN_ITEM_CLASS} text-default`}
 											>
 												{t("MyTickets.showQr")}
 											</Dropdown.Item>
 											{ticket.canCancel && (
 												<Dropdown.Item
 													id="cancel"
-													className="cursor-pointer rounded-lg px-3 py-2 text-sm text-danger hover:bg-surface-hovered focus:bg-surface-hovered transition-colors"
+													className={`${DROPDOWN_ITEM_CLASS} text-danger`}
 												>
 													{t("MyTickets.cancelTicket")}
 												</Dropdown.Item>
@@ -217,21 +223,17 @@ export const MyTickets = () => {
 			</div>
 			<TicketQrModal ticket={qrTicket} onClose={() => setQrTicket(null)} />
 			{Boolean(selectedEvent) &&
-				(eventLoading ? (
+				(eventLoading || eventError ? (
 					<EventModalMessage
 						isOpen
 						onOpenChange={(open) => !open && closeEventModal()}
 						label={eventError ?? t("MyTickets.loadingEvent")}
 					>
-						<p className="text-secondary">{t("MyTickets.loadingEvent")}</p>
-					</EventModalMessage>
-				) : eventError ? (
-					<EventModalMessage
-						isOpen
-						onOpenChange={(open) => !open && closeEventModal()}
-						label={eventError ?? t("MyTickets.loadingEvent")}
-					>
-						<Alert variant="danger">{eventError}</Alert>
+						{eventLoading ? (
+							<p className="text-secondary">{t("MyTickets.loadingEvent")}</p>
+						) : (
+							<Alert variant="danger">{eventError}</Alert>
+						)}
 					</EventModalMessage>
 				) : event ? (
 					<EventDetailsModal

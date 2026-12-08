@@ -29,7 +29,7 @@ export const useEventDetails = (id: string | undefined) => {
 		};
 	}
 
-	const errorMessage = error ? getApiErrorMessage(error, t("UseEventDetails.loadError")) : null;
+	const errorMessage = error ? t(getApiErrorMessage(error, "UseEventDetails.loadError")) : null;
 
 	return {
 		event,

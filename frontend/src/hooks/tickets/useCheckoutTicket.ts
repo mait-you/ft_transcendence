@@ -60,7 +60,7 @@ export const useCheckoutTicket = (
 		},
 		pending: activeResult?.pending ?? false,
 		error: activeResult?.failure
-			? getApiErrorMessage(activeResult.failure.cause, t("EventDetails.purchase.errorTitle"))
+			? t(getApiErrorMessage(activeResult.failure.cause, "EventDetails.purchase.errorTitle"))
 			: null,
 	};
 };

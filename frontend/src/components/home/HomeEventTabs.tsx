@@ -162,7 +162,7 @@ export const HomeEventTabs = ({
 			</div>
 			<ResultsState
 				loading={loading}
-				error={error ? { message: error } : null}
+				error={error}
 				isEmpty={events.length === 0}
 				emptyMessage={t(hasActiveFilters ? "Home.eventsNoResults" : "Home.eventsEmpty")}
 				layout="grid"

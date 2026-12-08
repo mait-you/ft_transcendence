@@ -44,6 +44,13 @@ interface EventRoom {
 
 /** Only these rejections are permanent; everything else is worth a reconnect retry. */
 const PERMANENT_SUBSCRIBE_ERRORS = new Set(["Event is not available", "Invalid event id"]);
+const AUTH_ERROR_CODES = new Set(["TOKEN_INVALID", "TOKEN_MISSING", "USER_INACTIVE", "AUTH_ERROR"]);
+const NOTIFICATION_EVENTS = [
+	"notification:new",
+	"notification:sync",
+	"notification:read",
+	"notification:read-all",
+] as const;
 
 const listeners = new Set<SocketStateListener>();
 let sockState: SocketState = "idle";
@@ -130,12 +137,11 @@ const unsubscribeFromEvent = (eventId: string, onActive?: RoomActiveHandler) => 
 		room.count -= 1;
 	} else {
 		const refs = room.activeHandlers.get(onActive) ?? 0;
-		if (refs > 0) {
-			if (refs === 1) {
-				room.activeHandlers.delete(onActive);
-			} else {
-				room.activeHandlers.set(onActive, refs - 1);
-			}
+		if (refs === 1) {
+			room.activeHandlers.delete(onActive);
+			room.count -= 1;
+		} else if (refs > 1) {
+			room.activeHandlers.set(onActive, refs - 1);
 			room.count -= 1;
 		}
 	}
@@ -148,19 +154,18 @@ const unsubscribeFromEvent = (eventId: string, onActive?: RoomActiveHandler) => 
 	}
 };
 
-const onEventInventory = (handler: (payload: EventInventoryPayload) => void) => {
-	socket.on("event:inventory", handler);
+const listen = <T>(event: string, handler: (payload: T) => void) => {
+	socket.on(event, handler);
 	return () => {
-		socket.off("event:inventory", handler);
+		socket.off(event, handler);
 	};
 };
 
-const onAdminRefresh = (handler: (payload: AdminRefreshPayload) => void) => {
-	socket.on("admin:refresh", handler);
-	return () => {
-		socket.off("admin:refresh", handler);
-	};
-};
+const onEventInventory = (handler: (payload: EventInventoryPayload) => void) =>
+	listen("event:inventory", handler);
+
+const onAdminRefresh = (handler: (payload: AdminRefreshPayload) => void) =>
+	listen("admin:refresh", handler);
 
 const socket = io(import.meta.env.VITE_API_URL, {
 	withCredentials: true,
@@ -254,15 +259,13 @@ const subscribeToSocketState = (listener: SocketStateListener) => {
 };
 
 const subscribeToNotificationEvents = (handlers: NotificationEventHandlers) => {
-	socket.on("notification:new", handlers["notification:new"]);
-	socket.on("notification:sync", handlers["notification:sync"]);
-	socket.on("notification:read", handlers["notification:read"]);
-	socket.on("notification:read-all", handlers["notification:read-all"]);
+	for (const event of NOTIFICATION_EVENTS) {
+		socket.on(event, handlers[event]);
+	}
 	return () => {
-		socket.off("notification:new", handlers["notification:new"]);
-		socket.off("notification:sync", handlers["notification:sync"]);
-		socket.off("notification:read", handlers["notification:read"]);
-		socket.off("notification:read-all", handlers["notification:read-all"]);
+		for (const event of NOTIFICATION_EVENTS) {
+			socket.off(event, handlers[event]);
+		}
 	};
 };
 
@@ -283,7 +286,7 @@ socket.on("connect_error", (err) => {
 	if (import.meta.env.DEV) {
 		console.warn(`[socket] connect_error: ${err.message}, ${err.data}`);
 	}
-	if (["TOKEN_INVALID", "TOKEN_MISSING", "USER_INACTIVE", "AUTH_ERROR"].includes(code)) {
+	if (AUTH_ERROR_CODES.has(code)) {
 		socket.io.reconnection(false);
 	}
 	setSocketState("failed");

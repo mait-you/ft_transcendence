@@ -15,8 +15,6 @@ export const paginationQuerySchema = z
 	})
 	.strict();
 
-export type PaginationQueryInput = z.infer<typeof paginationQuerySchema>;
-
 /**
  * Drops query parameters that are blank or whitespace-only so they fall back to
  * their schema defaults instead of failing validation.

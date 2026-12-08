@@ -22,7 +22,7 @@ export const NotificationsPage = () => {
 			? list.notifications.filter((notification) => !notification.is_read)
 			: list.notifications;
 	const error = list.error
-		? getApiErrorMessage(list.error, t("NotificationsPage.errorLoad"))
+		? t(getApiErrorMessage(list.error, "NotificationsPage.errorLoad"))
 		: null;
 	const isEmpty = rows.length === 0;
 
@@ -91,15 +91,15 @@ export const NotificationsPage = () => {
 
 			<ResultsState
 				loading={list.loading}
-				error={isEmpty ? (error ? { message: error } : null) : null}
+				error={isEmpty ? error : null}
 				isEmpty={isEmpty && !error}
-				emptyMessage={
-					tab === "unread"
-						? unreadCount > 0
-							? t("NotificationsPage.emptyUnreadFiltered")
-							: t("NotificationsPage.emptyUnread")
-						: t("NotificationsPage.emptyAll")
-				}
+				emptyMessage={t(
+					tab !== "unread"
+						? "NotificationsPage.emptyAll"
+						: unreadCount > 0
+							? "NotificationsPage.emptyUnreadFiltered"
+							: "NotificationsPage.emptyUnread",
+				)}
 				skeletonCount={5}
 				skeletonClassName="h-16"
 				layout="list"

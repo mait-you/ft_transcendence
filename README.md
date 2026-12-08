@@ -69,7 +69,7 @@ _This project has been created as part of the 42 curriculum by ariyad, mait-you,
 ## Project Management
 
 - **Organization:** Features were split by vertical ownership and tracked via GitHub Issues (including pre-evaluation audit `#180`).
-- **Workflow:** Feature/fix branches merge into `dev` via peer-reviewed Pull Requests (`main` holds release snapshots). Pre-commit hooks (`husky`, `lint-staged`, `secretlint`) and GitHub Actions enforce ESLint, Prettier, TypeScript checks, and Vitest.
+- **Workflow:** Feature/fix branches merge into `dev` via peer-reviewed Pull Requests (`main` holds release snapshots). Pre-commit hooks (`husky`, `lint-staged`, `secretlint`) enforce ESLint, Prettier, and secret scanning on every commit.
 - **Communication:** Discord for daily syncs and GitHub PR threads for technical reviews.
 
 ---

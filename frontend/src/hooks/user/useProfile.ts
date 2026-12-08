@@ -4,9 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "@/hooks/auth/useAuth";
 import {
 	removeMyAvatar,
-	removeMyBanner,
 	updateMyAvatar,
-	updateMyBanner,
 	updateMyPreferences,
 	updateMyProfile,
 } from "@/services/userService";
@@ -50,7 +48,7 @@ export const useProfile = () => {
 		failure &&
 		("message" in failure
 			? failure.message
-			: getApiErrorMessage(failure.cause, t("Profile.errorMessage")));
+			: t(getApiErrorMessage(failure.cause, "Profile.errorMessage")));
 
 	return {
 		user,
@@ -63,8 +61,6 @@ export const useProfile = () => {
 		savePreferences: (data: PreferencesInput) => runUpdate(() => updateMyPreferences(data)),
 		saveAvatar: (file: File) => runUpdate(() => updateMyAvatar(file, setUploadProgress), true),
 		removeAvatar: () => runUpdate(() => removeMyAvatar()),
-		saveBanner: (file: File) => runUpdate(() => updateMyBanner(file, setUploadProgress), true),
-		removeBanner: () => runUpdate(() => removeMyBanner()),
 	};
 };
 

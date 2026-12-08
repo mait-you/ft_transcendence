@@ -1,5 +1,3 @@
-import type { Pagination, PaginationQuery } from "./api.types";
-
 export type UserLang = "en" | "ar" | "fr";
 export type UserTheme = "light" | "dark" | "system";
 
@@ -12,9 +10,6 @@ export interface User {
 	hashed_password: string | null;
 	display_name: string;
 	avatar_path: string | null;
-	banner_path: string | null;
-	bio: string | null;
-	location: string | null;
 	user_lang: UserLang;
 	user_theme: UserTheme;
 	user_role: UserRole;
@@ -24,20 +19,12 @@ export interface User {
 	updated_at: Date;
 }
 
-export type PublicUser = Pick<
-	User,
-	"id" | "display_name" | "avatar_path" | "banner_path" | "bio" | "user_role" | "created_at"
->;
-
 export type MeUser = Pick<
 	User,
 	| "id"
 	| "email"
 	| "display_name"
 	| "avatar_path"
-	| "banner_path"
-	| "bio"
-	| "location"
 	| "user_lang"
 	| "user_theme"
 	| "user_role"
@@ -45,13 +32,12 @@ export type MeUser = Pick<
 	| "updated_at"
 >;
 
-export type UpdatedProfile = Partial<Pick<MeUser, "display_name" | "bio" | "location">>;
+export type UpdatedProfile = Pick<MeUser, "display_name">;
 export type UpdatedPreferences = Partial<Pick<MeUser, "user_lang" | "user_theme">>;
 export type UpdatedAvatar = Pick<MeUser, "avatar_path">;
-export type UpdatedBanner = Pick<MeUser, "banner_path">;
 export type UpdatedUserRole = Pick<MeUser, "user_role">;
 export type UpdatedUserFields =
-	UpdatedProfile | UpdatedPreferences | UpdatedAvatar | UpdatedBanner | UpdatedUserRole;
+	UpdatedProfile | UpdatedPreferences | UpdatedAvatar | UpdatedUserRole;
 
 export interface PreferencesInput {
 	userLang?: UserLang;
@@ -68,12 +54,3 @@ export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
 export type AdminUserDetail = AdminUserView & {
 	total_events_created: number | string;
 };
-
-export interface UsersQuery extends PaginationQuery {
-	q?: string;
-}
-
-export interface UsersResponse {
-	users: PublicUser[];
-	meta: Pagination;
-}

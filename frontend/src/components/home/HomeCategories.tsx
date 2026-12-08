@@ -37,7 +37,7 @@ export const HomeCategories = ({ selectedId, onSelect }: HomeCategoriesProps) =>
 
 			<ResultsState
 				loading={loading}
-				error={error ? { message: error } : null}
+				error={error}
 				isEmpty={categories.length === 0}
 				emptyMessage={t("HomeCategories.empty")}
 				layout="grid"

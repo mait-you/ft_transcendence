@@ -54,13 +54,7 @@ const patchPage = (value: unknown, eventId: string, remaining: number | null): u
 
 /** Patches known cache shapes; anything else is returned untouched by reference. */
 const patchInventory = (old: unknown, eventId: string, remaining: number | null): unknown => {
-	if (Array.isArray(old)) {
-		return patchEvents(old, eventId, remaining);
-	}
-	if (!isRecord(old)) {
-		return old;
-	}
-	if (Array.isArray(old.pages)) {
+	if (isRecord(old) && Array.isArray(old.pages)) {
 		const original = old.pages as unknown[];
 		const pages = original.map((page) => patchPage(page, eventId, remaining));
 		const changed = pages.some((page, index) => page !== original[index]);

@@ -83,7 +83,7 @@ export const Events = () => {
 				if (cancelled) {
 					return;
 				}
-				setLoadError(getApiErrorMessage(err, t("AdminEvents.errorLoadFailed")));
+				setLoadError(getApiErrorMessage(err, "AdminEvents.errorLoadFailed"));
 				setResultsStatus("error");
 			}
 		};
@@ -104,7 +104,7 @@ export const Events = () => {
 			await approveAdminEvent(id);
 			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
-			setActionError(getApiErrorMessage(err, t("AdminEvents.errorActionFailed")));
+			setActionError(getApiErrorMessage(err, "AdminEvents.errorActionFailed"));
 		} finally {
 			setActionLoadingId(null);
 		}
@@ -118,7 +118,7 @@ export const Events = () => {
 			setEventForReject(null);
 			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
-			setActionError(getApiErrorMessage(err, t("AdminEvents.errorActionFailed")));
+			setActionError(getApiErrorMessage(err, "AdminEvents.errorActionFailed"));
 		} finally {
 			setIsSubmittingReject(false);
 		}
@@ -132,7 +132,7 @@ export const Events = () => {
 			setEventForSuspend(null);
 			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
-			setActionError(getApiErrorMessage(err, t("AdminEvents.errorActionFailed")));
+			setActionError(getApiErrorMessage(err, "AdminEvents.errorActionFailed"));
 		} finally {
 			setIsSubmittingSuspend(false);
 		}
@@ -145,7 +145,7 @@ export const Events = () => {
 			await restoreAdminEvent(id);
 			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
-			setActionError(getApiErrorMessage(err, t("AdminEvents.errorActionFailed")));
+			setActionError(getApiErrorMessage(err, "AdminEvents.errorActionFailed"));
 		} finally {
 			setActionLoadingId(null);
 		}
@@ -160,7 +160,7 @@ export const Events = () => {
 			setRefreshKey((prev) => prev + 1);
 		} catch (err) {
 			setEventForDelete(null);
-			setActionError(getApiErrorMessage(err, t("AdminEvents.errorActionFailed")));
+			setActionError(getApiErrorMessage(err, "AdminEvents.errorActionFailed"));
 			if (axios.isAxiosError(err) && err.response?.status === 404) {
 				setRefreshKey((prev) => prev + 1);
 			}
@@ -195,7 +195,7 @@ export const Events = () => {
 					onClose={() => setActionError(null)}
 					className="mb-6"
 				>
-					{actionError}
+					{t(actionError)}
 				</Alert>
 			)}
 
@@ -223,11 +223,7 @@ export const Events = () => {
 			<ResultsState
 				loading={resultsStatus === "loading"}
 				error={
-					resultsStatus === "error"
-						? {
-								message: loadError ?? t("AdminEvents.errorLoadFailed"),
-							}
-						: null
+					resultsStatus === "error" ? t(loadError ?? "AdminEvents.errorLoadFailed") : null
 				}
 				isEmpty={
 					resultsStatus === "empty" || (resultsStatus === "results" && totalEvents === 0)

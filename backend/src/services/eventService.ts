@@ -11,9 +11,13 @@ import type {
 } from "../types/event.types.js";
 import type { EventSort, organizerEventsQuerySchema } from "../validations/eventValidation.js";
 import type { z } from "zod";
-import { createNotification, notifyEventChange } from "./notificationsService.js";
-import { emitAdminRefresh, emitEventInventory, emitNotification } from "../config/socket.js";
-import { toNotificationDTO } from "../utils/notificationUtils.js";
+import {
+	findActiveHolders,
+	holderRecipients,
+	notifyEventChange,
+	notifyUser,
+} from "./notificationsService.js";
+import { emitAdminRefresh, emitEventInventory } from "../config/socket.js";
 import { removeImage } from "../utils/image.js";
 import { AppError } from "../utils/errors.js";
 import { resolveOptionalPagination } from "../utils/pagination.js";
@@ -72,21 +76,25 @@ const organizerEventSortOptions: Record<
 	"created_at:desc" | "start_date:asc" | "start_date:desc",
 	Prisma.eventsOrderByWithRelationInput[]
 > = {
-	"created_at:desc": [{ created_at: "desc" }, { id: "asc" }],
-	"start_date:asc": [{ start_date: "asc" }, { id: "asc" }],
-	"start_date:desc": [{ start_date: "desc" }, { id: "asc" }],
+	"created_at:desc": eventSortOptions["created_at:desc"],
+	"start_date:asc": eventSortOptions["start_date:asc"],
+	"start_date:desc": eventSortOptions["start_date:desc"],
 };
+
+function keywordFilter(term: string): Prisma.eventsWhereInput {
+	return {
+		OR: [
+			{ title: { contains: term, mode: "insensitive" } },
+			{ event_desc: { contains: term, mode: "insensitive" } },
+		],
+	};
+}
 
 function buildEventWhere(query: EventQueryInput): Prisma.eventsWhereInput {
 	const filters: Prisma.eventsWhereInput[] = [];
 
 	if (query.q) {
-		filters.push({
-			OR: [
-				{ title: { contains: query.q, mode: "insensitive" } },
-				{ event_desc: { contains: query.q, mode: "insensitive" } },
-			],
-		});
+		filters.push(keywordFilter(query.q));
 	}
 
 	if (query.categoryId) {
@@ -189,12 +197,7 @@ async function fetchEventsByOrganizer(
 		filters.push({ event_status: query.status });
 	}
 	if (query.search) {
-		filters.push({
-			OR: [
-				{ title: { contains: query.search, mode: "insensitive" } },
-				{ event_desc: { contains: query.search, mode: "insensitive" } },
-			],
-		});
+		filters.push(keywordFilter(query.search));
 	}
 
 	const where: Prisma.eventsWhereInput = {
@@ -467,14 +470,7 @@ async function deleteEventRecord(
 	}
 	try {
 		const { deleted, holders } = await prisma.$transaction(async (tx) => {
-			const holders = await tx.tickets.findMany({
-				where: {
-					event_id: id,
-					status: { in: [ticket_status.active, ticket_status.used] },
-				},
-				distinct: ["user_id"],
-				select: { user_id: true },
-			});
+			const holders = await findActiveHolders(tx, id);
 			const deleted = await tx.events.delete({
 				where: { id, event_status: { in: DELETABLE_EVENT_STATUSES } },
 				select: { id: true, cover_path: true },
@@ -482,9 +478,7 @@ async function deleteEventRecord(
 			return { deleted, holders };
 		});
 		await notifyEventChange(
-			[current.organizer_id, ...holders.map(({ user_id }) => user_id)].filter(
-				(userId) => userId !== actorId,
-			),
+			holderRecipients(current.organizer_id, holders, actorId),
 			{ action: "event_deleted", eventTitle: current.title },
 			null,
 		);
@@ -515,7 +509,7 @@ async function submitEventRecord(id: string, actorId?: string): Promise<Event | 
 			},
 		});
 		emitAdminRefresh("events");
-		const organizerNotif = await createNotification(
+		await notifyUser(
 			event.organizer_id,
 			"announcement",
 			{
@@ -523,9 +517,6 @@ async function submitEventRecord(id: string, actorId?: string): Promise<Event | 
 			},
 			event.id,
 		);
-		if (organizerNotif) {
-			emitNotification(event.organizer_id, toNotificationDTO(organizerNotif));
-		}
 		try {
 			const admins = await prisma.users.findMany({
 				where: { user_role: "ADMIN", is_active: true },
@@ -535,7 +526,7 @@ async function submitEventRecord(id: string, actorId?: string): Promise<Event | 
 				if (admin.id === actorId) {
 					continue;
 				}
-				const adminNotif = await createNotification(
+				await notifyUser(
 					admin.id,
 					"announcement",
 					{
@@ -543,9 +534,6 @@ async function submitEventRecord(id: string, actorId?: string): Promise<Event | 
 					},
 					event.id,
 				);
-				if (adminNotif) {
-					emitNotification(admin.id, toNotificationDTO(adminNotif));
-				}
 			}
 		} catch (err) {
 			console.error("Failed to fetch admins:", err);
@@ -571,14 +559,7 @@ async function publishEventRecord(id: string, actorId?: string): Promise<Event |
 			},
 		});
 		emitAdminRefresh("events");
-		const holders = await prisma.tickets.findMany({
-			where: {
-				event_id: id,
-				status: { in: [ticket_status.active, ticket_status.used] },
-			},
-			distinct: ["user_id"],
-			select: { user_id: true },
-		});
+		const holders = await findActiveHolders(prisma, id);
 		const recipients = [...holders.map(({ user_id }) => user_id), event.organizer_id].filter(
 			(userId) => userId !== actorId,
 		);
@@ -608,14 +589,7 @@ async function unpublishEventRecord(id: string, actorId: string): Promise<Event 
 			},
 		});
 		emitAdminRefresh("events");
-		const holders = await prisma.tickets.findMany({
-			where: {
-				event_id: id,
-				status: { in: [ticket_status.active, ticket_status.used] },
-			},
-			distinct: ["user_id"],
-			select: { user_id: true },
-		});
+		const holders = await findActiveHolders(prisma, id);
 		const recipients = [...holders.map(({ user_id }) => user_id), event.organizer_id].filter(
 			(userId) => userId !== actorId,
 		);
@@ -651,16 +625,9 @@ async function autoCompleteEvent(): Promise<number> {
 			continue;
 		}
 		completed += 1;
-		const holders = await prisma.tickets.findMany({
-			where: {
-				event_id: event.id,
-				status: { in: [ticket_status.active, ticket_status.used] },
-			},
-			distinct: ["user_id"],
-			select: { user_id: true },
-		});
+		const holders = await findActiveHolders(prisma, event.id);
 		await notifyEventChange(
-			[event.organizer_id, ...holders.map(({ user_id }) => user_id)],
+			holderRecipients(event.organizer_id, holders),
 			{ action: "event_completed", eventTitle: event.title },
 			event.id,
 		);

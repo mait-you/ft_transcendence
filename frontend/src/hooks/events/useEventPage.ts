@@ -35,7 +35,7 @@ export const useEventPage = (
 		events: data?.events ?? [],
 		meta,
 		loading: isPending || (isFetching && !data),
-		error: error ? getApiErrorMessage(error, t("Home.eventsError")) : null,
+		error: error ? t(getApiErrorMessage(error, "Home.eventsError")) : null,
 		refetch,
 	};
 };

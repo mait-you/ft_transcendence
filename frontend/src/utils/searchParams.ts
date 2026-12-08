@@ -1,7 +1,7 @@
 export const setOrDeleteParam = (
 	params: URLSearchParams,
 	key: string,
-	value: string | number | undefined,
+	value: string | number | boolean | undefined,
 ): void => {
 	if (value === undefined || value === "") {
 		params.delete(key);

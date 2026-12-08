@@ -75,7 +75,6 @@
 		"errorActionFailed": "Failed to complete event action.",
 		"reason": "Reason",
 		"noLocation": "Location not specified",
-		"free": "Free",
 		"unlimited": "Unlimited",
 		"organizer": "Organizer",
 		"dateTime": "Date & Time",
@@ -143,15 +142,7 @@
 		"modals": {
 			"viewTitle": "User Details",
 			"viewSubtitle": "Account overview and platform activity",
-			"personalInfo": "Account Information",
-			"activityStats": "Platform Activity",
 			"totalEvents": "Events Created",
-			"bio": "Bio",
-			"location": "Location",
-			"noBio": "No bio provided.",
-			"notSpecified": "Not specified",
-			"language": "Preferred Language",
-			"theme": "Theme",
 			"joinedDate": "Joined Date",
 			"lastUpdated": "Last Profile Update",
 			"deactivateTitle": "Deactivate User Account",
@@ -160,16 +151,12 @@
 			"activateMessage": "Are you sure you want to reactivate \"{{name}}\"'s account? The user will regain access to sign in and interact with Eventra.",
 			"changeRoleTitle": "Change User Role",
 			"changeRoleMessage": "Select the new permission level for \"{{name}}\":",
-			"roleUserDesc": "Standard attendee. Can browse events, purchase tickets, and manage profile.",
-			"roleOrganizerDesc": "Event host. Can create and publish events, manage tickets, and view organizer analytics.",
-			"roleAdminDesc": "Platform administrator. Full administrative access to moderation and settings.",
 			"saveRole": "Save Role",
 			"savingRole": "Saving...",
 			"deleteTitle": "Delete User Account",
 			"deleteMessage": "Are you sure you want to permanently delete \"{{name}}\" ({{email}})? All of their events, tickets, and data will be removed. This action cannot be undone.",
 			"deletingUser": "Deleting...",
-			"cancel": "Cancel",
-			"close": "Close"
+			"cancel": "Cancel"
 		}
 	},
 	"ApiErrors": {
@@ -187,7 +174,6 @@
 		"CONFLICT": "That action conflicts with the current state. Refresh the page and try again.",
 		"COVER_NOT_FOUND": "Cover image not found.",
 		"DOCUMENT_NOT_FOUND": "Document not found.",
-		"EMAIL_ALREADY_EXISTS": "An account with this email already exists.",
 		"EMAIL_TAKEN": "That email is already registered.",
 		"EMPTY_EVENT_UPDATE": "Make at least one change before saving.",
 		"EVENT_ALREADY_STARTED": "This event has already started.",
@@ -211,9 +197,6 @@
 		"INVALID_EVENT_ID": "Invalid event ID.",
 		"INVALID_EVENT_STATUS": "This action is unavailable in the event's current status.",
 		"INVALID_FIELD_NAME": "An upload field name is invalid.",
-		"INVALID_REFRESH_TOKEN": "Your session is invalid or expired. Please sign in again.",
-		"REFRESH_TOKEN_MISSING": "No active session found. Please sign in again.",
-		"SELF_ACTION_FORBIDDEN": "You cannot perform this action on your own account.",
 		"INVALID_IMAGE": "The image file is invalid or corrupted.",
 		"INVALID_MULTIPART": "The upload could not be read. Please select the file and try again.",
 		"INVALID_NOTIFICATION_ID": "Invalid notification ID.",
@@ -240,7 +223,6 @@
 		"TOKEN_INVALID": "Your session is invalid. Please sign in again.",
 		"TOKEN_MISSING": "Please sign in to continue.",
 		"TOO_MANY_CHECKOUTS": "Too many checkouts are in progress. Try again in a moment.",
-		"UNKNOWN_API_ERROR": "We couldn't complete your request. Please try again.",
 		"UNSUPPORTED_IMAGE_FORMAT": "Use a JPEG, PNG, or WebP image.",
 		"USER_INACTIVE": "Your account has been deactivated. Please contact support.",
 		"USER_NOT_FOUND": "User not found.",
@@ -317,7 +299,6 @@
 		"submit": "Submit",
 		"submitError": "Failed to submit your application. Please try again.",
 		"submittedOn": "Submitted on {{date}}",
-		"successMessage": "Thank you for applying. We will review your application soon.",
 		"successTitle": "Application submitted!",
 		"title": "Become an Organizer",
 		"uploading": "Uploading PDF...",
@@ -383,7 +364,6 @@
 		"title": "Check in a ticket"
 	},
 	"CreateEvent": {
-		"badge": "EVENT CREATION",
 		"workspaceBadge": "EVENT CREATION",
 		"title": "Create New Event",
 		"subtitle": "Fill in the details below to organize and publish your event.",
@@ -391,8 +371,6 @@
 	},
 	"Dashboard": {
 		"errorActionFailed": "Action Failed",
-		"errorPublish": "Failed to publish event",
-		"errorSubmit": "Failed to submit event",
 		"subtitle": "Track your events, resolve pending actions, and check your upcoming schedule.",
 		"title": "Dashboard Overview",
 		"viewMyEvents": "My Events"
@@ -610,7 +588,6 @@
 			"categories": "Failed to load categories",
 			"updateFailed": "Failed to update event. Please try again.",
 			"createFailed": "Failed to create event. Please try again.",
-			"unexpected": "An unexpected error occurred. Please try again.",
 			"submitFailed": "Changes saved, but failed to submit for review."
 		},
 		"validation": {
@@ -642,7 +619,6 @@
 		"closeLabel": "Close search",
 		"dateRange": "{{start}} – {{end}}",
 		"dialogLabel": "Search events",
-		"eventsError": "Failed to load events.",
 		"idleHint": "Start typing to search events.",
 		"noResults": "No events found.",
 		"resultsLabel": "Search results",
@@ -654,12 +630,10 @@
 		"administration": "Administration",
 		"becomeOrganizer": "Become an Organizer",
 		"brandName": "Eventra",
-		"contact": "Contact",
 		"copyright": "© Eventra. All rights reserved.",
 		"createEvent": "Create event",
 		"dashboard": "Dashboard",
 		"discoverEvents": "Discover Events",
-		"helpCenter": "Help Center",
 		"instagram": "Instagram",
 		"login": "Log in",
 		"myTickets": "Event Tickets",
@@ -679,16 +653,13 @@
 		"loading": "Loading..."
 	},
 	"Home": {
-		"badge": "Home",
 		"loadingEvent": "Loading event...",
-		"description": "Search for what you need, or start exploring the platform.",
 		"eventsEmpty": "No events available.",
 		"eventsNoResults": "No events match your filters.",
 		"eventsError": "Failed to load events.",
 		"searchPlaceholder": "Search events...",
 		"showingEvents_one": "Showing {{count}} event",
 		"showingEvents_other": "Showing {{count}} events",
-		"welcomeBack": "Welcome back",
 		"eventUnavailable": "This event is unavailable."
 	},
 	"HomeAbout": {
@@ -742,11 +713,6 @@
 		"startCreating": "Start creating",
 		"title": "Bring people together. We’ll handle the details."
 	},
-	"IncomingRequestsTab": {
-		"accept": "Accept",
-		"emptyIncoming": "No incoming friend requests.",
-		"reject": "Reject"
-	},
 	"LanguageSwitcher": {
 		"language": "Language"
 	},
@@ -777,10 +743,6 @@
 		"welcomeBack": "Welcome back"
 	},
 	"MyEvents": {
-		"workspaceBadge": "Organizer workspace",
-		"title": "My Events",
-		"subtitle": "Create, review, and manage every stage of your events.",
-		"createButton": "Create Event",
 		"errorActionFailed": "Action Failed",
 		"errorDelete": "Failed to delete event",
 		"errorPublish": "Failed to publish event",
@@ -847,7 +809,6 @@
 		"actionSubmitting": "Submitting...",
 		"coverAlt": "Cover image",
 		"emptyDescription": "You have no draft, approved, or rejected events waiting for your action.",
-		"emptyTitle": "All caught up!",
 		"reason": "Reason:",
 		"statusApproved": "Approved",
 		"statusDraft": "Draft",
@@ -914,8 +875,6 @@
 			"accountDeactivated": "Your account has been deactivated",
 			"accountReactivated": "Your account has been reactivated"
 		},
-		"bellLabel_one": "Notifications, {{count}} unread",
-		"bellLabel_other": "Notifications, {{count}} unread",
 		"roles": {
 			"user": "user",
 			"organizer": "organizer",
@@ -981,7 +940,7 @@
 		"title": "Privacy Policy",
 		"intro": "Eventra respects your privacy and is committed to protecting the personal data you share when discovering events, booking tickets, or managing events on our platform.",
 		"section1Title": "1. Information We Collect",
-		"section1Body": "We collect information you provide when registering or updating your account (display name, email address, hashed password, or Google OAuth profile details), optional profile settings (language, theme, bio, location, avatar, and banner), organizer verification applications (reason and uploaded PDF document), event details you publish, and ticket booking or check-in records. Payment card details are processed directly by Stripe and are never stored on Eventra servers.",
+		"section1Body": "We collect information you provide when registering or updating your account (display name, email address, hashed password, or Google OAuth profile details), optional profile settings (language, theme, and avatar), organizer verification applications (reason and uploaded PDF document), event details you publish, and ticket booking or check-in records. Payment card details are processed directly by Stripe and are never stored on Eventra servers.",
 		"section2Title": "2. How We Use Your Information",
 		"section2Body": "Your data is used to authenticate sessions securely (JWT access tokens and HTTP-only refresh cookies), process ticket bookings and QR check-ins, review organizer applications, moderate published events, send real-time booking and moderation notifications, and maintain platform reliability and security.",
 		"section3Title": "3. Third-Party Services & Sharing",
@@ -992,22 +951,16 @@
 		"section5Body": "You may view or update your profile details and preferences at any time, withdraw a pending organizer application, cancel eligible active tickets before an event begins, or contact platform administrators for account removal inquiries."
 	},
 	"Profile": {
-		"bioMax": "Bio must be less than {{max}} characters",
 		"displayNameMax": "Display name must be {{max}} characters or fewer",
 		"displayNameMin": "Display name must be at least {{min}} characters",
 		"displayNameRequired": "Display name cannot be empty",
 		"errorMessage": "We couldn't save your changes. Please try again.",
-		"errorTitle": "Profile not updated",
-		"locationMax": "Location must be less than {{max}} characters"
+		"errorTitle": "Profile not updated"
 	},
 	"ProfileAbout": {
 		"about": "About",
-		"bio": "Bio",
 		"displayName": "Display name",
-		"location": "Location",
-		"noBio": "No bio yet.",
-		"noDisplayName": "No display name set.",
-		"noLocation": "No location added."
+		"noDisplayName": "No display name set."
 	},
 	"ProfileHeader": {
 		"imageEmpty": "The selected image file is empty.",
@@ -1019,9 +972,7 @@
 		"cancelRemoval": "Cancel",
 		"confirmRemoval": "Remove",
 		"removeAvatarDescription": "Your profile will show the default avatar.",
-		"removeAvatarTitle": "Remove your profile photo?",
-		"removeBannerDescription": "Your profile will show the default banner.",
-		"removeBannerTitle": "Remove your banner image?"
+		"removeAvatarTitle": "Remove your profile photo?"
 	},
 	"ProfileMenu": {
 		"logout": "Log out"
@@ -1053,7 +1004,6 @@
 		"loginLink": "Log in",
 		"nameLabel": "Name",
 		"namePlaceholder": "Your name",
-		"networkError": "Failed to create account. Please check your connection.",
 		"orContinueWith": "or continue with",
 		"passwordLabel": "Password",
 		"passwordPlaceholder": "At least 6 characters",

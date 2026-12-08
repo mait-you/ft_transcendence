@@ -220,17 +220,20 @@ export const EventDetailsModal = ({
 								</div>
 							)}
 							{checkoutError && (
-								<ResultsState
-									loading={false}
-									error={{
-										title: t("EventDetails.purchase.errorTitle"),
-										message: checkoutError,
-									}}
-									isEmpty={false}
-									onRetry={refetchCheckout}
+								<Alert
+									variant="danger"
+									title={t("EventDetails.purchase.errorTitle")}
 								>
-									{null}
-								</ResultsState>
+									<span className="block">{checkoutError}</span>
+									<Button
+										size="sm"
+										variant="primary"
+										onPress={refetchCheckout}
+										className="mt-3"
+									>
+										{t("ResultsState.tryAgain")}
+									</Button>
+								</Alert>
 							)}
 							{cancelledCheckout && (
 								<Alert

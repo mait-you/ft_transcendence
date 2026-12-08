@@ -12,6 +12,7 @@ import { getApiErrorMessage } from "@/utils/apiError";
 import formatPrice from "@/utils/formatPrice";
 import { bookFreeTicket, createCheckoutSession } from "@/services/checkoutService";
 import { getCheckoutFormSchema, type CheckoutForm } from "@/validations/checkoutValidation";
+import { MIN_PAID_PRICE_MAD } from "@/validations/eventValidation";
 import { z } from "zod";
 
 const CHECKOUT_RETRY_LIMIT = 2;
@@ -157,7 +158,7 @@ export const PurchaseForm = ({
 				window.location.assign((await requestCheckout(payload)).url);
 			}
 		} catch (error) {
-			setApiError(getApiErrorMessage(error, t("EventDetails.purchase.errorTitle")));
+			setApiError(getApiErrorMessage(error, "EventDetails.purchase.errorTitle"));
 			submittingRef.current = false;
 			setIsSubmitting(false);
 		}
@@ -241,7 +242,7 @@ export const PurchaseForm = ({
 							variant="danger"
 							title={t("EventDetails.purchase.errorTitle")}
 						>
-							{apiError}
+							{t(apiError, { min: MIN_PAID_PRICE_MAD })}
 						</Alert>
 					)}
 					<Form

@@ -6,7 +6,7 @@ import { useLanguage } from "@/hooks/language/useLanguage";
 import { formatDate } from "@/utils/formatDate";
 import { fetchAdminUserById } from "@/services/adminUserService";
 import type { AdminUserDetail, AdminUserView } from "@/types";
-import { LuCalendar, LuMail, LuMapPin, LuTicket } from "react-icons/lu";
+import { LuCalendar, LuMail, LuTicket } from "react-icons/lu";
 
 interface UserDetailsModalProps {
 	user: AdminUserView | null;
@@ -147,22 +147,6 @@ export const UserDetailsModal = ({ user, onClose, isCurrent }: UserDetailsModalP
 							</div>
 
 							<div className="flex min-w-0 items-center gap-3 rounded-lg border-thin border-default bg-surface p-3 text-xs">
-								<LuMapPin className="size-4 shrink-0 text-primary" />
-								<div className="flex min-w-0 flex-1 flex-col">
-									<span className="text-tertiary">
-										{t("AdminUsers.modals.location")}
-									</span>
-									<span
-										className="truncate font-medium text-default"
-										title={displayData.location || undefined}
-									>
-										{displayData.location ||
-											t("AdminUsers.modals.notSpecified")}
-									</span>
-								</div>
-							</div>
-
-							<div className="flex min-w-0 items-center gap-3 rounded-lg border-thin border-default bg-surface p-3 text-xs">
 								<LuMail className="size-4 shrink-0 text-primary" />
 								<div className="flex min-w-0 flex-1 flex-col">
 									<span className="text-tertiary">
@@ -173,15 +157,6 @@ export const UserDetailsModal = ({ user, onClose, isCurrent }: UserDetailsModalP
 									</span>
 								</div>
 							</div>
-						</div>
-
-						<div className="flex min-w-0 flex-col gap-1.5 rounded-lg border-thin border-default bg-surface p-3 text-xs">
-							<span className="font-medium text-tertiary">
-								{t("AdminUsers.modals.bio")}
-							</span>
-							<p className="wrap-break-word whitespace-pre-wrap text-secondary leading-relaxed">
-								{displayData.bio || t("AdminUsers.modals.noBio")}
-							</p>
 						</div>
 					</Modal.Body>
 				</Modal.Dialog>

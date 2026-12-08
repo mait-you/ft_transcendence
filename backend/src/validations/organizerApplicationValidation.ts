@@ -7,5 +7,3 @@ export const createOrganizerApplicationSchema = z.object({
 		.min(1, "Reason is required")
 		.max(1000, "Reason must be 1000 characters or fewer"),
 });
-
-export type CreateOrganizerApplicationInput = z.infer<typeof createOrganizerApplicationSchema>;
