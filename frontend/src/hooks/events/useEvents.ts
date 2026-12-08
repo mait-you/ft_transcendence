@@ -15,7 +15,7 @@ export const useEvents = () => {
 		queryFn: () => fetchEvents(),
 	});
 
-	const errorMessage = error ? getApiErrorMessage(error, t("UseEvents.error")) : null;
+	const errorMessage = error ? t(getApiErrorMessage(error, "UseEvents.error")) : null;
 
 	return { events, loading, error: errorMessage };
 };

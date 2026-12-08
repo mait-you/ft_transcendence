@@ -144,7 +144,7 @@ export const SystemStatus = () => {
 
 					{error && (
 						<Alert variant="danger" title={t("SystemStatus.errors.title")}>
-							{getApiErrorMessage(error.cause, t(error.fallbackKey))}
+							{t(getApiErrorMessage(error.cause, error.fallbackKey))}
 						</Alert>
 					)}
 

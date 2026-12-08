@@ -105,12 +105,12 @@ export const PurchaseForm = ({
 			const status = axios.isAxiosError(error) ? error.response?.status : undefined;
 			setApiError(
 				status === 409
-					? t("EventDetails.purchase.checkoutInProgress")
+					? "EventDetails.purchase.checkoutInProgress"
 					: status === 400
-						? t("EventDetails.purchase.notAvailable")
+						? "EventDetails.purchase.notAvailable"
 						: status === 502
-							? t("EventDetails.purchase.paymentUnavailable")
-							: getApiErrorMessage(error, t("EventDetails.purchase.errorTitle")),
+							? "EventDetails.purchase.paymentUnavailable"
+							: getApiErrorMessage(error, "EventDetails.purchase.errorTitle"),
 			);
 		} finally {
 			setIsSubmitting(false);
@@ -167,7 +167,7 @@ export const PurchaseForm = ({
 							variant="danger"
 							title={t("EventDetails.purchase.errorTitle")}
 						>
-							{apiError}
+							{t(apiError)}
 						</Alert>
 					)}
 					<Form

@@ -45,7 +45,7 @@ export const OrganizerApplicationStatus = ({
 			window.open(objectUrl, "_blank", "noopener,noreferrer");
 			window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
 		} catch (err) {
-			setPdfError(getApiErrorMessage(err, t("BecomeOrganizer.openPdfError")));
+			setPdfError(getApiErrorMessage(err, "BecomeOrganizer.openPdfError"));
 		} finally {
 			setIsOpeningPdf(false);
 		}
@@ -84,7 +84,7 @@ export const OrganizerApplicationStatus = ({
 
 			{pdfError && (
 				<Alert variant="danger" onClose={() => setPdfError(null)}>
-					{pdfError}
+					{t(pdfError)}
 				</Alert>
 			)}
 

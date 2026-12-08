@@ -89,7 +89,7 @@ export const AdminDashboard = () => {
 			{isError && (
 				<Alert variant="danger" title={t("AdminDashboard.loadError")}>
 					<div className="flex flex-wrap items-center gap-3">
-						<p>{getApiErrorMessage(error, t("AdminDashboard.loadErrorDescription"))}</p>
+						<p>{t(getApiErrorMessage(error, "AdminDashboard.loadErrorDescription"))}</p>
 						<Button
 							variant="secondary"
 							size="sm"

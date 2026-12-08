@@ -17,7 +17,7 @@ const MainLayout = ({ children }: MainLayoutProps) => {
 
 	return (
 		<div className={`flex min-h-screen flex-col ${isAuthPage ? "" : "pb-14 md:pb-0"}`}>
-			{!isAuthPage && <Navbar />}
+			<Navbar />
 			<main
 				className="relative isolate flex flex-1 flex-col
 				pattern-grid-xl bg-position-[-1px_-6px]

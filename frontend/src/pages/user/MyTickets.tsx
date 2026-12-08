@@ -18,7 +18,7 @@ export const MyTickets = () => {
 	const [page, setPage] = useState(1);
 	const [qrTicket, setQrTicket] = useState<UserTicket | null>(null);
 	const [cancelTicket, setCancelTicket] = useState<UserTicket | null>(null);
-	const [cancelErrorMessage, setCancelErrorMessage] = useState<string | null>(null);
+	const [cancelError, setCancelError] = useState<string | null>(null);
 	const [selectedEvent, setSelectedEvent] = useState<{
 		eventId: string;
 		ticketId: string;
@@ -52,31 +52,33 @@ export const MyTickets = () => {
 		}
 	}, [cancelTicket, isCancelling]);
 
-	const getCancelErrorMessage = (error: unknown) => {
+	const getCancelErrorKey = (error: unknown) => {
 		const status = isAxiosError(error) ? error.response?.status : undefined;
 		const fallback =
 			status === 409
-				? t("MyTickets.cancelErrorUnavailable")
+				? "MyTickets.cancelErrorUnavailable"
 				: status === 400
-					? t("MyTickets.cancelErrorNotAllowed")
-					: t("MyTickets.cancelErrorGeneric");
+					? "MyTickets.cancelErrorNotAllowed"
+					: "MyTickets.cancelErrorGeneric";
 
 		return getApiErrorMessage(error, fallback);
 	};
 
+	const cancelErrorMessage = cancelError ? t(cancelError) : null;
+
 	const closeCancelDialog = () => {
 		setCancelTicket(null);
-		setCancelErrorMessage(null);
+		setCancelError(null);
 	};
 
 	const confirmCancelTicket = (id: string) => {
-		setCancelErrorMessage(null);
+		setCancelError(null);
 		cancelTicketMutation(id, {
 			onSuccess: () => {
 				focusAfterCancelRef.current = id;
 				setCancelTicket(null);
 			},
-			onError: (error) => setCancelErrorMessage(getCancelErrorMessage(error)),
+			onError: (error) => setCancelError(getCancelErrorKey(error)),
 		});
 	};
 
@@ -105,7 +107,7 @@ export const MyTickets = () => {
 
 			<ResultsState
 				loading={loading}
-				error={error ? getApiErrorMessage(error, t("MyTickets.error")) : null}
+				error={error ? t(getApiErrorMessage(error, "MyTickets.error")) : null}
 				isEmpty={tickets.length === 0}
 				emptyMessage={t("MyTickets.empty")}
 				layout="list"
@@ -175,7 +177,7 @@ export const MyTickets = () => {
 													setQrTicket(ticket);
 												} else if (key === "cancel") {
 													setCancelTicket(ticket);
-													setCancelErrorMessage(null);
+													setCancelError(null);
 												}
 											}}
 										>

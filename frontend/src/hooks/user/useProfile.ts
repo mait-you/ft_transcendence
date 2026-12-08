@@ -48,7 +48,7 @@ export const useProfile = () => {
 		failure &&
 		("message" in failure
 			? failure.message
-			: getApiErrorMessage(failure.cause, t("Profile.errorMessage")));
+			: t(getApiErrorMessage(failure.cause, "Profile.errorMessage")));
 
 	return {
 		user,

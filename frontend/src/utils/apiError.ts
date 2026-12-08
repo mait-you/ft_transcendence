@@ -1,5 +1,4 @@
 import { isAxiosError } from "axios";
-import i18n from "@/i18n";
 import en from "@/i18n/locales/en.json";
 
 type ErrorBody = { code?: unknown; message?: string | string[] };
@@ -9,11 +8,11 @@ export const getApiErrorMessage = (error: unknown, fallback: string) => {
 		return fallback;
 	}
 	if (!error.response) {
-		return i18n.t("ApiErrors.NETWORK_ERROR");
+		return "ApiErrors.NETWORK_ERROR";
 	}
 	const code = error.response.data?.code;
 	if (typeof code === "string" && Object.hasOwn(en.ApiErrors, code)) {
-		return i18n.t(`ApiErrors.${code}`);
+		return `ApiErrors.${code}`;
 	}
 	// Endpoints that do not send a code yet still say something specific.
 	const message = error.response.data?.message;

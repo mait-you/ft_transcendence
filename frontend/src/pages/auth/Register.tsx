@@ -66,7 +66,7 @@ export const Register = () => {
 				password: validationRes.data.password,
 			});
 		} catch (err) {
-			setError(getApiErrorMessage(err, t("Register.defaultError")));
+			setError(getApiErrorMessage(err, "Register.defaultError"));
 			setLoading(false);
 			return;
 		}
@@ -106,7 +106,7 @@ export const Register = () => {
 			<Form validationBehavior="aria" className="space-y-4" onSubmit={handleSubmit}>
 				{error && (
 					<Alert variant="danger" title={t("Register.failedTitle")}>
-						{error}
+						{t(error)}
 					</Alert>
 				)}
 

@@ -25,7 +25,7 @@ export const BecomeOrganizer = () => {
 			await refetch();
 			toast.success(t("BecomeOrganizer.withdrawSuccess"));
 		} catch (err) {
-			setWithdrawError(getApiErrorMessage(err, t("BecomeOrganizer.withdrawError")));
+			setWithdrawError(getApiErrorMessage(err, "BecomeOrganizer.withdrawError"));
 		}
 	};
 
@@ -39,7 +39,7 @@ export const BecomeOrganizer = () => {
 				<div className="flex min-w-0 flex-col gap-4 sm:gap-6 lg:col-span-3">
 					{withdrawError && (
 						<Alert variant="danger" onClose={() => setWithdrawError(null)}>
-							{withdrawError}
+							{t(withdrawError)}
 						</Alert>
 					)}
 

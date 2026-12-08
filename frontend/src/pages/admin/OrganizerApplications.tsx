@@ -68,7 +68,7 @@ export const OrganizerApplications = () => {
 			window.open(objectUrl, "_blank", "noopener,noreferrer");
 			window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
 		} catch (err) {
-			setActionError(getApiErrorMessage(err, t("AdminApplications.openPdfError")));
+			setActionError(getApiErrorMessage(err, "AdminApplications.openPdfError"));
 		} finally {
 			setOpeningPdfId(null);
 		}
@@ -83,7 +83,7 @@ export const OrganizerApplications = () => {
 				prev.map((application) => (application.id === id ? updated : application)),
 			);
 		} catch (err) {
-			setActionError(getApiErrorMessage(err, t("AdminApplications.errorActionFailed")));
+			setActionError(getApiErrorMessage(err, "AdminApplications.errorActionFailed"));
 		} finally {
 			setActionLoadingId(null);
 		}
@@ -98,7 +98,7 @@ export const OrganizerApplications = () => {
 				prev.map((application) => (application.id === id ? updated : application)),
 			);
 		} catch (err) {
-			setActionError(getApiErrorMessage(err, t("AdminApplications.errorActionFailed")));
+			setActionError(getApiErrorMessage(err, "AdminApplications.errorActionFailed"));
 		} finally {
 			setActionLoadingId(null);
 		}
@@ -119,7 +119,7 @@ export const OrganizerApplications = () => {
 					onClose={() => setActionError(null)}
 					className="mb-6"
 				>
-					{actionError}
+					{t(actionError)}
 				</Alert>
 			)}
 

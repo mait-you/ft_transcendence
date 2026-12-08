@@ -52,7 +52,7 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 	const { t } = useTranslation();
 	const { accessToken, updateAccessToken } = useAuth();
 	const queryClient = useQueryClient();
-	const [actionError, setActionError] = useState<string | null>(null);
+	const [actionErrorKey, setActionErrorKey] = useState<string | null>(null);
 	const hasConnectedRef = useRef(false);
 	const toastRef = useRef<(notification: Parameters<typeof getNotificationText>[0]) => void>(
 		() => {},
@@ -102,7 +102,7 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 		void queryClient.invalidateQueries({ queryKey: notificationsKeys.all });
 	}, [queryClient]);
 
-	const clearActionError = useCallback(() => setActionError(null), []);
+	const clearActionError = useCallback(() => setActionErrorKey(null), []);
 
 	useEffect(() => {
 		toastRef.current = (notification) => {
@@ -162,7 +162,7 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 		}
 		queryClient.removeQueries({ queryKey: notificationsKeys.all });
 		// eslint-disable-next-line react-hooks/set-state-in-effect
-		setActionError(null);
+		setActionErrorKey(null);
 		hasConnectedRef.current = false;
 	}, [accessToken, queryClient]);
 
@@ -183,7 +183,7 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 			if (!notification || notification.is_read) {
 				return;
 			}
-			setActionError(null);
+			setActionErrorKey(null);
 			const snapshot = snapshotCaches();
 			updateCaches((data) => setNotificationRead(data, id, new Date().toISOString()));
 			try {
@@ -191,7 +191,7 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 				updateCaches((data) => setNotificationRead(data, id, result.read_at));
 			} catch (error) {
 				restoreCaches(snapshot);
-				setActionError(getApiErrorMessage(error, "Failed to mark notification as read"));
+				setActionErrorKey(getApiErrorMessage(error, "Failed to mark notification as read"));
 			}
 		},
 		[findCachedNotification, snapshotCaches, updateCaches, restoreCaches],
@@ -202,20 +202,21 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 		if (snapshot.length === 0) {
 			return;
 		}
-		setActionError(null);
+		setActionErrorKey(null);
 		updateCaches((data) => setAllNotificationsRead(data, new Date().toISOString()));
 		try {
 			await markAllNotificationsRead();
 		} catch (error) {
 			restoreCaches(snapshot);
-			setActionError(getApiErrorMessage(error, "Failed to mark notifications as read"));
+			setActionErrorKey(getApiErrorMessage(error, "Failed to mark notifications as read"));
 		}
 	}, [snapshotCaches, updateCaches, restoreCaches]);
 
 	const notifications = accessToken ? list.notifications : undefined;
 	const unreadCount = accessToken ? list.unreadCount : 0;
+	const actionError = actionErrorKey ? t(actionErrorKey) : null;
 	const error = list.error
-		? getApiErrorMessage(list.error, "Failed to load notifications")
+		? t(getApiErrorMessage(list.error, "Failed to load notifications"))
 		: actionError;
 
 	const value = useMemo(

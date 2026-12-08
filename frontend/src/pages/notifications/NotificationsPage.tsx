@@ -22,7 +22,7 @@ export const NotificationsPage = () => {
 			? list.notifications.filter((notification) => !notification.is_read)
 			: list.notifications;
 	const error = list.error
-		? getApiErrorMessage(list.error, t("NotificationsPage.errorLoad"))
+		? t(getApiErrorMessage(list.error, "NotificationsPage.errorLoad"))
 		: null;
 	const isEmpty = rows.length === 0;
 

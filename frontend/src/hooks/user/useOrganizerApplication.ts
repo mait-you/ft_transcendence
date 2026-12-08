@@ -14,7 +14,7 @@ export const useOrganizerApplication = () => {
 		enabled: Boolean(user),
 	});
 
-	const errorMessage = error ? getApiErrorMessage(error, t("BecomeOrganizer.loadError")) : null;
+	const errorMessage = error ? t(getApiErrorMessage(error, "BecomeOrganizer.loadError")) : null;
 
 	return { data, isPending, error: errorMessage, refetch };
 };

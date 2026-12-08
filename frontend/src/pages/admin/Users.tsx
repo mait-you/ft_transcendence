@@ -83,7 +83,7 @@ export const Users = () => {
 			setUserForStatus(null);
 		} catch (error) {
 			console.error("Failed to update user status:", error);
-			setActionError(getApiErrorMessage(error, t("AdminUsers.table.errorLoadFailed")));
+			setActionError(getApiErrorMessage(error, "AdminUsers.table.errorLoadFailed"));
 		} finally {
 			setIsUpdatingStatus(false);
 		}
@@ -98,7 +98,7 @@ export const Users = () => {
 			setUserForRole(null);
 		} catch (error) {
 			console.error("Failed to update user role:", error);
-			setActionError(getApiErrorMessage(error, t("AdminUsers.table.errorLoadFailed")));
+			setActionError(getApiErrorMessage(error, "AdminUsers.table.errorLoadFailed"));
 		} finally {
 			setIsUpdatingRole(false);
 		}
@@ -116,7 +116,7 @@ export const Users = () => {
 			}
 		} catch (error) {
 			console.error("Failed to delete user:", error);
-			setActionError(getApiErrorMessage(error, t("AdminUsers.table.errorDeleteFailed")));
+			setActionError(getApiErrorMessage(error, "AdminUsers.table.errorDeleteFailed"));
 		} finally {
 			setUserForDelete(null);
 			setIsDeletingUser(false);
@@ -151,7 +151,7 @@ export const Users = () => {
 
 			{actionError && (
 				<Alert variant="danger" onClose={() => setActionError(null)} className="mb-6">
-					{actionError}
+					{t(actionError)}
 				</Alert>
 			)}
 
