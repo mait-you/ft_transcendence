@@ -1,4 +1,4 @@
-import { createHash, randomUUID } from "node:crypto";
+import { createHash } from "node:crypto";
 import type { Prisma } from "@prisma/client";
 import bcrypt from "bcrypt";
 
@@ -7,140 +7,33 @@ import { prisma } from "../src/config/prisma.js";
 async function main() {
 	console.log("Starting database seeding...");
 	const password = process.env.SEED_PASSWORD;
-	if (!password) {
-		throw new Error("SEED_PASSWORD environment variable is not defined!");
+	const adminEmail = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase();
+	const organizerEmail = process.env.SEED_ORGANIZER_EMAIL?.trim().toLowerCase();
+	if (!password || !adminEmail || !organizerEmail) {
+		throw new Error(
+			"SEED_PASSWORD, SEED_ADMIN_EMAIL, and SEED_ORGANIZER_EMAIL environment variables must be defined!",
+		);
+	}
+	if (adminEmail === organizerEmail) {
+		throw new Error("SEED_ADMIN_EMAIL and SEED_ORGANIZER_EMAIL must be different!");
 	}
 	const hashedPassword = await bcrypt.hash(password, 10);
 
 	// 1. Seed Users
 	const users: Prisma.usersCreateInput[] = [
 		{
-			email: "user@email.com",
-			hashed_password: hashedPassword,
-			display_name: "Demo User",
-			bio: "lorm epsum.",
-			user_lang: "en" as const,
-			user_role: "USER" as const,
-		},
-		{
-			email: "admin@email.com",
+			email: adminEmail,
 			hashed_password: hashedPassword,
 			display_name: "admin_name",
-			bio: "lorm epsum.",
 			user_lang: "en",
 			user_role: "ADMIN",
 		},
 		{
-			email: "admin2@email.com",
-			hashed_password: hashedPassword,
-			display_name: "admin2_name",
-			bio: "lorm epsum.",
-			user_lang: "ar",
-			user_role: "ADMIN",
-		},
-		{
-			email: "organizer@email.com",
+			email: organizerEmail,
 			hashed_password: hashedPassword,
 			display_name: "organizer_name",
-			bio: "lorm epsum.",
 			user_lang: "en",
 			user_role: "ORGANIZER",
-		},
-		{
-			email: "organizer2@email.com",
-			hashed_password: hashedPassword,
-			display_name: "organizer2_name",
-			bio: "lorm epsum.",
-			user_lang: "en",
-			user_role: "ORGANIZER",
-		},
-		{
-			email: "user@email.com",
-			hashed_password: hashedPassword,
-			display_name: "user_name",
-			bio: "lorm epsum.",
-			user_lang: "en" as const,
-			user_role: "USER" as const,
-		},
-		{
-			email: "mait-you@email.com",
-			hashed_password: hashedPassword,
-			display_name: "Mohamed Ait Youssef",
-			bio: "lorm epsum.",
-			user_lang: "en",
-			user_role: "USER",
-		},
-		{
-			email: "muidbell@email.com",
-			hashed_password: hashedPassword,
-			display_name: "Mustapha Idbella",
-			bio: "lorm epsum.",
-			user_lang: "en",
-			user_role: "USER",
-		},
-		{
-			email: "mofouzi@email.com",
-			hashed_password: hashedPassword,
-			display_name: "Monir Fouzi",
-			bio: "lorm epsum.",
-			user_lang: "en",
-			user_role: "USER",
-		},
-		{
-			email: "ariyad@email.com",
-			hashed_password: hashedPassword,
-			display_name: "Abderrahmane Riyad",
-			bio: "lorm epsum.",
-			user_lang: "en",
-			user_role: "USER",
-		},
-		{
-			email: "nadia@email.com",
-			hashed_password: hashedPassword,
-			display_name: "Nadia Fassi",
-			bio: "lorm epsum.",
-			user_lang: "en",
-			user_role: "USER",
-		},
-		{
-			email: "hamza@email.com",
-			hashed_password: hashedPassword,
-			display_name: "Hamza Kettani",
-			bio: "lorm epsum.",
-			user_lang: "en",
-			user_role: "USER",
-		},
-		{
-			email: "leila@email.com",
-			hashed_password: hashedPassword,
-			display_name: "Leila Bennani",
-			bio: "lorm epsum.",
-			user_lang: "en",
-			user_role: "USER",
-		},
-		{
-			email: "tarik@email.com",
-			hashed_password: hashedPassword,
-			display_name: "Tarik Ouazzani",
-			bio: "lorm epsum.",
-			user_lang: "en",
-			user_role: "USER",
-		},
-		{
-			email: "zineb@email.com",
-			hashed_password: hashedPassword,
-			display_name: "Zineb Lahlou",
-			bio: "lorm epsum.",
-			user_lang: "en",
-			user_role: "USER",
-		},
-		{
-			email: "meriem@email.com",
-			hashed_password: hashedPassword,
-			display_name: "Meriem Skalli",
-			bio: "lorm epsum.",
-			user_lang: "fr",
-			user_role: "USER",
 		},
 	];
 	for (const user of users) {
@@ -176,18 +69,13 @@ async function main() {
 	}
 	console.log(`Seeded ${categories.length} categories`);
 
-	const organizer = await prisma.users.findUnique({ where: { email: "organizer@email.com" } });
-	const organizer2 = await prisma.users.findUnique({ where: { email: "organizer2@email.com" } });
+	const organizer = await prisma.users.findUnique({ where: { email: organizerEmail } });
 	const categoryRows = await prisma.categories.findMany({
 		where: { categorie_name: { in: categories.map((c) => c.categorie_name) } },
 	});
 	const categoryByName = new Map(categoryRows.map((c) => [c.categorie_name, c]));
-	if (
-		!organizer ||
-		!organizer2 ||
-		categories.some((c) => !categoryByName.has(c.categorie_name))
-	) {
-		throw new Error("organizers or categories not found for event seeding");
+	if (!organizer || categories.some((c) => !categoryByName.has(c.categorie_name))) {
+		throw new Error("organizer or categories not found for event seeding");
 	}
 	const categoryId = (name: string) => {
 		const category = categoryByName.get(name);
@@ -263,7 +151,7 @@ async function main() {
 			price: 25.0,
 			event_status: "published" as const,
 			rejection_reason: null,
-			organizer_id: organizer2.id,
+			organizer_id: organizer.id,
 			category_id: categoryId("Tech & Coding"),
 		},
 		{
@@ -347,7 +235,7 @@ async function main() {
 			price: 0.0,
 			event_status: "published" as const,
 			rejection_reason: null,
-			organizer_id: organizer2.id,
+			organizer_id: organizer.id,
 			category_id: categoryId("Tech & Coding"),
 		},
 		{
@@ -381,7 +269,7 @@ async function main() {
 			price: 0.0,
 			event_status: "published" as const,
 			rejection_reason: null,
-			organizer_id: organizer2.id,
+			organizer_id: organizer.id,
 			category_id: categoryId("Sports & Fitness"),
 		},
 		{
@@ -415,7 +303,7 @@ async function main() {
 			price: 12.0,
 			event_status: "published" as const,
 			rejection_reason: null,
-			organizer_id: organizer2.id,
+			organizer_id: organizer.id,
 			category_id: categoryId("Gaming & Esports"),
 		},
 		{
@@ -448,7 +336,7 @@ async function main() {
 			price: 8.0,
 			event_status: "published" as const,
 			rejection_reason: null,
-			organizer_id: organizer2.id,
+			organizer_id: organizer.id,
 			category_id: categoryId("Gaming & Esports"),
 		},
 		{
@@ -482,7 +370,7 @@ async function main() {
 			price: 0.0,
 			event_status: "published" as const,
 			rejection_reason: null,
-			organizer_id: organizer2.id,
+			organizer_id: organizer.id,
 			category_id: categoryId("Gaming & Esports"),
 		},
 		{
@@ -547,7 +435,7 @@ async function main() {
 			price: 35,
 			event_status: "published",
 			rejection_reason: null,
-			organizer_id: organizer2.id,
+			organizer_id: organizer.id,
 			category_id: categoryId("Tech & Coding"),
 		},
 		{
@@ -564,7 +452,7 @@ async function main() {
 			price: 0,
 			event_status: "published",
 			rejection_reason: null,
-			organizer_id: organizer2.id,
+			organizer_id: organizer.id,
 			category_id: categoryId("Gaming & Esports"),
 		},
 		{
@@ -613,7 +501,7 @@ async function main() {
 			price: 45,
 			event_status: "published",
 			rejection_reason: null,
-			organizer_id: organizer2.id,
+			organizer_id: organizer.id,
 			category_id: categoryId("Tech & Coding"),
 		},
 		{
@@ -630,7 +518,7 @@ async function main() {
 			price: 0,
 			event_status: "published",
 			rejection_reason: null,
-			organizer_id: organizer2.id,
+			organizer_id: organizer.id,
 			category_id: categoryId("Gaming & Esports"),
 		},
 		{
@@ -679,7 +567,7 @@ async function main() {
 			price: 0,
 			event_status: "published",
 			rejection_reason: null,
-			organizer_id: organizer2.id,
+			organizer_id: organizer.id,
 			category_id: categoryId("Tech & Coding"),
 		},
 		{
@@ -695,7 +583,7 @@ async function main() {
 			price: 25,
 			event_status: "published",
 			rejection_reason: null,
-			organizer_id: organizer2.id,
+			organizer_id: organizer.id,
 			category_id: categoryId("Gaming & Esports"),
 		},
 		{
@@ -745,7 +633,7 @@ async function main() {
 			price: 0,
 			event_status: "published",
 			rejection_reason: null,
-			organizer_id: organizer2.id,
+			organizer_id: organizer.id,
 			category_id: categoryId("Tech & Coding"),
 		},
 		{
@@ -762,7 +650,7 @@ async function main() {
 			price: 0,
 			event_status: "published",
 			rejection_reason: null,
-			organizer_id: organizer2.id,
+			organizer_id: organizer.id,
 			category_id: categoryId("Gaming & Esports"),
 		},
 		{
@@ -811,7 +699,7 @@ async function main() {
 			price: 0,
 			event_status: "published",
 			rejection_reason: null,
-			organizer_id: organizer2.id,
+			organizer_id: organizer.id,
 			category_id: categoryId("Tech & Coding"),
 		},
 		{
@@ -827,7 +715,7 @@ async function main() {
 			price: 75,
 			event_status: "published",
 			rejection_reason: null,
-			organizer_id: organizer2.id,
+			organizer_id: organizer.id,
 			category_id: categoryId("Gaming & Esports"),
 		},
 		{
@@ -860,37 +748,6 @@ async function main() {
 	}
 	console.log(`Seeded ${events.length} events`);
 
-	const checkInEvent = await prisma.events.findFirst({
-		where: { title: "Community Tech Meetup", organizer_id: organizer.id },
-		select: { id: true },
-	});
-	const attendee = await prisma.users.findUnique({
-		where: { email: "user@email.com" },
-		select: { id: true, display_name: true, email: true },
-	});
-	if (!checkInEvent || !attendee) {
-		throw new Error("check-in event or attendee not found for demo ticket");
-	}
-	const existingCheckInTicket = await prisma.tickets.findFirst({
-		where: { event_id: checkInEvent.id, user_id: attendee.id, status: "active" },
-	});
-	if (!existingCheckInTicket) {
-		const [firstName, ...surnameParts] = attendee.display_name.trim().split(/\s+/);
-		const lastName = surnameParts.join(" ") || firstName;
-		await prisma.tickets.create({
-			data: {
-				event_id: checkInEvent.id,
-				user_id: attendee.id,
-				first_name: firstName,
-				last_name: lastName,
-				email: attendee.email,
-				status: "active",
-				ticket_code: `tck_${randomUUID()}`,
-				amount_paid: null,
-			},
-		});
-	}
-
 	// The remaining_tickets literals above are display values with no tickets
 	// behind them, so the first capacity edit hands back phantom seats. Recompute
 	// from the rows that actually exist.
@@ -907,21 +764,16 @@ async function main() {
 	`;
 	console.log("Recomputed remaining tickets from sold tickets");
 
-	const demoIds = [
-		"user@email.com:event_published",
-		"organizer@email.com:event_submitted",
-		"admin@email.com:event_awaiting",
-	].map((key) => {
+	const demoIds = ["organizer:event_submitted", "admin:event_awaiting"].map((key) => {
 		const hex = createHash("sha1").update(`eventra-demo:${key}`).digest("hex");
 		return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-5${hex.slice(13, 16)}-a${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
 	});
 	const seedUsers = await prisma.users.findMany({
-		where: { email: { in: ["user@email.com", "organizer@email.com", "admin@email.com"] } },
+		where: { email: { in: [organizerEmail, adminEmail] } },
 	});
-	const user = seedUsers.find((entry) => entry.email === "user@email.com");
-	const organizerUser = seedUsers.find((entry) => entry.email === "organizer@email.com");
-	const adminUser = seedUsers.find((entry) => entry.email === "admin@email.com");
-	if (!user || !organizerUser || !adminUser || seedUsers.length !== 3) {
+	const organizerUser = seedUsers.find((entry) => entry.email === organizerEmail);
+	const adminUser = seedUsers.find((entry) => entry.email === adminEmail);
+	if (!organizerUser || !adminUser || seedUsers.length !== 2) {
 		throw new Error("seed users not found for demo notifications");
 	}
 	const seededEvents = await prisma.events.findMany({
@@ -962,17 +814,6 @@ async function main() {
 	const notificationRows: Prisma.notificationsCreateManyInput[] = [
 		{
 			id: demoIds[0],
-			user_id: user.id,
-			event_id: publishedEvents[0].id,
-			type: "announcement",
-			payload: { action: "event_updated", eventTitle: publishedEvents[0].title },
-			created_at: minutesAgo(5),
-			updated_at: minutesAgo(5),
-			is_read: false,
-			read_at: null,
-		},
-		{
-			id: demoIds[1],
 			user_id: organizerUser.id,
 			event_id: pending.id,
 			type: "announcement",
@@ -983,7 +824,7 @@ async function main() {
 			read_at: null,
 		},
 		{
-			id: demoIds[2],
+			id: demoIds[1],
 			user_id: adminUser.id,
 			event_id: pending.id,
 			type: "announcement",

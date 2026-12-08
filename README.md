@@ -26,7 +26,7 @@ _This project has been created as part of the 42 curriculum by ariyad, mait-you,
     openssl rand -hex 32   # generate ACCESS_TOKEN_SECRET and REFRESH_TOKEN_SECRET
     ```
 
-    Fill in all values in `.env`: PostgreSQL credentials + `DATABASE_URL`, `SEED_PASSWORD`, JWT secrets, Google OAuth credentials (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CLIENT_REDIRECT_URI=https://localhost:8443/api/auth/google/callback`), `VITE_API_URL=https://localhost:8443`, `FRONTEND_URL=https://localhost:8443`, Grafana admin credentials, and Stripe test keys.
+    Fill in all values in `.env`: PostgreSQL credentials + `DATABASE_URL`, `SEED_ADMIN_EMAIL`, `SEED_ORGANIZER_EMAIL`, `SEED_PASSWORD`, JWT secrets, Google OAuth credentials (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CLIENT_REDIRECT_URI=https://localhost:8443/api/auth/google/callback`), `VITE_API_URL=https://localhost:8443`, `FRONTEND_URL=https://localhost:8443`, Grafana admin credentials, and Stripe test keys.
 
 2. **Start the stack (single command):**
 
@@ -47,7 +47,7 @@ _This project has been created as part of the 42 curriculum by ariyad, mait-you,
     - **App:** `https://localhost:8443` (`http://localhost:8080` redirects to HTTPS)
     - **API:** `https://localhost:8443/api/` (`GET /api/health` is internal-only)
     - **Grafana:** `https://localhost:8443/grafana/` (`GRAFANA_ADMIN_USER` / `GRAFANA_ADMIN_PASSWORD`)
-    - **Demo accounts:** `admin@email.com`, `organizer@email.com`, `user@email.com`
+    - **Seeded accounts:** `SEED_ADMIN_EMAIL` (`ADMIN`), `SEED_ORGANIZER_EMAIL` (`ORGANIZER`)
 
 ### Common Commands
 
