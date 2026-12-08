@@ -44,11 +44,7 @@ export const UsersTable = ({
 	return (
 		<ResultsState
 			loading={resultsStatus === "loading"}
-			error={
-				resultsStatus === "error"
-					? { message: t("AdminUsers.table.errorLoadFailed") }
-					: null
-			}
+			error={resultsStatus === "error" ? t("AdminUsers.table.errorLoadFailed") : null}
 			isEmpty={
 				resultsStatus === "empty" ||
 				(resultsStatus === "results" && totalFilteredCount === 0)

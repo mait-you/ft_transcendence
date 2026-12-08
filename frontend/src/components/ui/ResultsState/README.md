@@ -34,7 +34,7 @@ Pass `onRetry` to show a **Please try again** button in the error alert. The cal
 | Prop                | Type                          | Default               | Description                                                        |
 | ------------------- | ----------------------------- | --------------------- | ------------------------------------------------------------------ |
 | `loading`           | `boolean`                     | Required              | Shows the loading state.                                           |
-| `error`             | `{ message: string } \| null` | —                     | Shows the message as the alert title.                              |
+| `error`             | `string \| null`              | —                     | Shows the message as the alert title.                              |
 | `isEmpty`           | `boolean`                     | Required              | Shows the empty state.                                             |
 | `children`          | `ReactNode`                   | Required              | Content to show when results are available.                        |
 | `emptyMessage`      | `string`                      | `"No results found."` | Text shown in the empty state.                                     |

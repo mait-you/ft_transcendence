@@ -100,7 +100,7 @@ export const Home = () => {
 									<Spinner size="lg" aria-label={t("Home.loadingEvent")} />
 								</div>
 							}
-							error={eventError && !eventNotFound ? { message: eventError } : null}
+							error={eventError && !eventNotFound ? eventError : null}
 							isEmpty={!event}
 							emptyMessage={t("Home.eventUnavailable")}
 							onRetry={refetchEvent}

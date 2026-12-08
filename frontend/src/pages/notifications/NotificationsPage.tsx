@@ -91,7 +91,7 @@ export const NotificationsPage = () => {
 
 			<ResultsState
 				loading={list.loading}
-				error={isEmpty ? (error ? { message: error } : null) : null}
+				error={isEmpty ? error : null}
 				isEmpty={isEmpty && !error}
 				emptyMessage={
 					tab === "unread"

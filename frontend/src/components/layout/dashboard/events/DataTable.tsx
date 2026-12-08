@@ -71,7 +71,7 @@ export const DataTable = ({
 	return (
 		<ResultsState
 			loading={resultsStatus === "loading"}
-			error={resultsStatus === "error" ? { message: t("DataTable.errorLoadFailed") } : null}
+			error={resultsStatus === "error" ? t("DataTable.errorLoadFailed") : null}
 			isEmpty={
 				resultsStatus === "empty" ||
 				(resultsStatus === "results" && totalFilteredCount === 0)

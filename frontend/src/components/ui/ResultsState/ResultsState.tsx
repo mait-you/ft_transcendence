@@ -8,7 +8,7 @@ import { type ResultsStateStyleProps, resultsStateStyles } from "./resultsStateS
 
 export interface ResultsStateProps extends ResultsStateStyleProps {
 	loading: boolean;
-	error?: { message: string; title?: string } | null;
+	error?: string | null;
 	isEmpty: boolean;
 	emptyMessage?: string;
 	skeletonClassName?: string;
@@ -61,8 +61,7 @@ export const ResultsState = ({
 
 	if (error) {
 		return (
-			<Alert variant="danger" title={error.title ?? error.message} className={styles.error()}>
-				{error.title && <span className="block">{error.message}</span>}
+			<Alert variant="danger" title={error} className={styles.error()}>
 				{onRetry && (
 					<Button size="sm" variant="primary" onPress={onRetry} className="mt-3">
 						{t("ResultsState.tryAgain")}

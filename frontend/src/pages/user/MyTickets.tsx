@@ -105,7 +105,7 @@ export const MyTickets = () => {
 
 			<ResultsState
 				loading={loading}
-				error={error ? { message: getApiErrorMessage(error, t("MyTickets.error")) } : null}
+				error={error ? getApiErrorMessage(error, t("MyTickets.error")) : null}
 				isEmpty={tickets.length === 0}
 				emptyMessage={t("MyTickets.empty")}
 				layout="list"

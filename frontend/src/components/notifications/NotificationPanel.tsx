@@ -48,7 +48,7 @@ export const NotificationPanel = ({ onNavigate }: NotificationPanelProps) => {
 				{error && !isEmpty && <Alert variant="danger" title={error} className="mb-2" />}
 				<ResultsState
 					loading={loading}
-					error={isEmpty ? (error ? { message: error } : null) : null}
+					error={isEmpty ? error : null}
 					isEmpty={isEmpty && !error}
 					emptyMessage={t("Notifications.empty")}
 					skeletonCount={3}

@@ -216,9 +216,7 @@ export const Events = () => {
 
 			<ResultsState
 				loading={resultsStatus === "loading"}
-				error={
-					resultsStatus === "error" ? { message: t("AdminEvents.errorLoadFailed") } : null
-				}
+				error={resultsStatus === "error" ? t("AdminEvents.errorLoadFailed") : null}
 				isEmpty={
 					resultsStatus === "empty" || (resultsStatus === "results" && totalEvents === 0)
 				}

@@ -51,9 +51,7 @@ export const BecomeOrganizer = () => {
 
 					<ResultsState
 						loading={isPending}
-						error={
-							loadError && application === undefined ? { message: loadError } : null
-						}
+						error={loadError && application === undefined ? loadError : null}
 						isEmpty={false}
 						skeletonClassName="h-60 w-full max-w-none"
 						onRetry={refetch}

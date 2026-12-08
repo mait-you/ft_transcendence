@@ -63,7 +63,7 @@ export const HomeHero = ({ event, loading, error, onRetry, search }: HomeHeroPro
 				</div>
 				<ResultsState
 					loading={loading}
-					error={error ? { message: error } : null}
+					error={error}
 					isEmpty={!event}
 					emptyMessage={t("Home.eventsEmpty")}
 					skeletonClassName="h-72 w-full max-w-none lg:h-104"

@@ -125,11 +125,7 @@ export const OrganizerApplications = () => {
 
 			<ResultsState
 				loading={resultsStatus === "loading"}
-				error={
-					resultsStatus === "error"
-						? { message: t("AdminApplications.errorLoadFailed") }
-						: null
-				}
+				error={resultsStatus === "error" ? t("AdminApplications.errorLoadFailed") : null}
 				isEmpty={
 					resultsStatus === "empty" ||
 					(resultsStatus === "results" && applications.length === 0)
