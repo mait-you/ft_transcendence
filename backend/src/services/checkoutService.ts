@@ -31,9 +31,6 @@ function successUrl(frontendUrl: string, eventId: string, sessionId: string) {
 	return `${frontendUrl}/?event=${eventId}&checkout=success&session_id=${sessionId}`;
 }
 
-// The pending ticket is the checkout's identity, not a request id kept in the
-// browser. A second tab, a reload and a retry all resolve the same session from
-// the database, so none of them can hold a stale handle to a finished checkout.
 async function resumeCheckout(
 	userId: string,
 	data: ticketPurchaseForm,
@@ -45,13 +42,7 @@ async function resumeCheckout(
 		return null;
 	}
 	if (!pending.stripe_session_id) {
-		// The row is written before the session so its id can be the idempotency
-		// key; a concurrent request can land in that gap and must retry. If the
-		// gap never closed, the attempt died before reaching Stripe, so give the
-		// seat back instead of turning it into a fifteen-minute dead end.
 		if (Date.now() - pending.created_at.getTime() > PENDING_SESSION_GRACE_MS) {
-			// Guarded release: if the session landed in the meantime, this does
-			// nothing and the attempt stays resumable.
 			const released = await releasePendingTicket(pending.id, {
 				requireNoSession: true,
 				olderThan: new Date(Date.now() - PENDING_SESSION_GRACE_MS),
@@ -149,8 +140,6 @@ async function resumeCheckout(
 	}
 
 	if (session.payment_status === "paid") {
-		// Paid but the webhook has not landed yet. Activate now and send the user
-		// to the return page instead of showing a payment error.
 		const ticket = await activateTicketForSession(session.id, userId);
 		return {
 			url: successUrl(frontendUrl, eventId, session.id),
@@ -160,7 +149,6 @@ async function resumeCheckout(
 		};
 	}
 
-	// Expired or completed unpaid: give the seat back and start a fresh attempt.
 	await releasePendingTicket(pending.id);
 	return null;
 }
@@ -208,9 +196,6 @@ async function createCheckoutSession(
 	}
 
 	const reservation = await prisma.$transaction(async (tx) => {
-		// Serialize per user so the cap and the "already starting" check cannot be
-		// passed twice by concurrent requests. The key is lowercased so every
-		// booking path and user deletion agree on the same lock.
 		await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${userId.toLowerCase()}))::text AS lock`;
 		const pending = await tx.tickets.findMany({
 			where: { user_id: userId, status: "pending" },
@@ -289,8 +274,6 @@ async function createCheckoutSession(
 
 	let session;
 	try {
-		// The ticket exists before the call, so the key identifies a row we can
-		// resume instead of relying on Stripe's response cache.
 		session = await getStripe().checkout.sessions.create(sessionParams, {
 			idempotencyKey: ticket.id,
 		});
@@ -308,9 +291,6 @@ async function createCheckoutSession(
 		throw new AppError(502, "Unable to start checkout", "CHECKOUT_START_FAILED");
 	}
 
-	// Attach only while the row is still the pending attempt it was created as.
-	// Another request may have released it during a slow Stripe call; attaching
-	// the session anyway would charge for a seat that is already back on sale.
 	const attached = await prisma.tickets.updateMany({
 		where: { id: ticket.id, status: "pending", stripe_session_id: null },
 		data: { stripe_session_id: session.id },
@@ -319,7 +299,6 @@ async function createCheckoutSession(
 		try {
 			await getStripe().checkout.sessions.expire(session.id);
 		} catch {
-			// The session expires on its own; the important part is not to use it.
 		}
 		throw new AppError(425, "Checkout is starting", "CHECKOUT_IN_PROGRESS");
 	}

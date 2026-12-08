@@ -38,7 +38,6 @@ export const TicketQrModal = ({ ticket, onClose }: TicketQrModalProps) => {
 					<Modal.Body className="flex flex-col items-center gap-4">
 						{ticket && (
 							<>
-								{/* Keep a light background and dark token foreground for scanning in every theme. */}
 								<QRCodeSVG
 									className="rounded-md"
 									value={checkInUrl}

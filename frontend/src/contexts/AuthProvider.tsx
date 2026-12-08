@@ -70,7 +70,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 		try {
 			await logoutUser();
 		} catch {
-			// Ignore backend failure
 		} finally {
 			clearAuthState();
 		}
