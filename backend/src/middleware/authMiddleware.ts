@@ -22,7 +22,6 @@ async function authenticateUser(
 	const token = authHeader.split(" ")[1];
 	try {
 		const payload = verifyAccessToken(token);
-		req.user = payload;
 		const user = await checkUserById(payload.id);
 		if (!user || !user.is_active) {
 			const refreshToken = req.cookies?.refreshToken;
@@ -41,6 +40,7 @@ async function authenticateUser(
 				message: "Your account has been deactivated",
 			});
 		}
+		req.user = { ...payload, role: user.user_role };
 		next();
 	} catch (err: unknown) {
 		if (err instanceof Error) {
@@ -66,7 +66,7 @@ async function optionalAuthenticateUser(
 			const payload = verifyAccessToken(token);
 			const user = await checkUserById(payload.id);
 			if (user && user.is_active) {
-				req.user = payload;
+				req.user = { ...payload, role: user.user_role };
 			}
 		} catch {
 			// Ignore invalid or expired token

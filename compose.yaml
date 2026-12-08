@@ -65,6 +65,8 @@ services:
             POSTGRES_PASS: ${POSTGRES_PASS}
             POSTGRES_DB: ${POSTGRES_DB}
             DATABASE_URL: ${DATABASE_URL}
+            SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL}
+            SEED_ORGANIZER_EMAIL: ${SEED_ORGANIZER_EMAIL}
             SEED_PASSWORD: ${SEED_PASSWORD}
             ACCESS_TOKEN_SECRET: ${ACCESS_TOKEN_SECRET}
             REFRESH_TOKEN_SECRET: ${REFRESH_TOKEN_SECRET}
@@ -81,7 +83,7 @@ services:
         volumes:
             - ./backend:/app
             - backend_node_modules:/app/node_modules
-            - profile_uploads:/app/uploads
+            - uploads:/app/uploads
             - stripe_webhook:/run/stripe
         command: sh -c "npm install --include=dev && npx prisma db push --accept-data-loss && npx prisma generate && npm run seed && npm run dev"
         depends_on:
@@ -286,8 +288,8 @@ volumes:
         name: frontend_node_modules
     backend_node_modules:
         name: backend_node_modules
-    profile_uploads:
-        name: profile_uploads
+    uploads:
+        name: uploads
     postgres_data:
         name: postgres_data
     prometheus_data:

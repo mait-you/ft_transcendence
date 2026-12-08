@@ -40,7 +40,14 @@ export const Avatar = ({
 
 	return (
 		<HeroAvatar {...props} className={styles.base({ className })}>
-			{src && <HeroAvatar.Image src={src} alt={imageAlt} className={styles.image()} />}
+			{src && (
+				<HeroAvatar.Image
+					src={src}
+					referrerPolicy="no-referrer"
+					alt={imageAlt}
+					className={styles.image()}
+				/>
+			)}
 			<HeroAvatar.Fallback className={styles.fallback()}>
 				<Blobatar
 					ref={followCursor ? ref : undefined}
