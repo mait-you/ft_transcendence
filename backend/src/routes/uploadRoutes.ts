@@ -16,9 +16,8 @@ router.use(
 	express.static(EVENT_DIR, {
 		setHeaders: (res) => {
 			if (res.locals.isPrivateCover) {
-				res.setHeader("Cache-Control", "private, no-store");
+				res.setHeader("Cache-Control", "no-store");
 			}
-			res.setHeader("X-Content-Type-Options", "nosniff");
 		},
 	}),
 	(_req, res) => {
@@ -36,9 +35,7 @@ router.use(
 	authorizeApplicationPdf,
 	express.static(APPLICATIONS_PDF_DIR, {
 		setHeaders: (res) => {
-			res.setHeader("Cache-Control", "private, no-store");
-			res.setHeader("Content-Disposition", 'inline; filename="application.pdf"');
-			res.setHeader("X-Content-Type-Options", "nosniff");
+			res.setHeader("Cache-Control", "no-store");
 		},
 	}),
 	(_req, res) => {
