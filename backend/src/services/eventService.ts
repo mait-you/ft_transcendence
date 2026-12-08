@@ -253,15 +253,39 @@ async function removeCoverIfUnused(coverUrl: string | null | undefined): Promise
 		return;
 	}
 	try {
-		const referenced = await prisma.events.findFirst({
+		const referencedCount = await prisma.events.count({
 			where: { cover_path: coverUrl },
-			select: { id: true },
 		});
-		if (!referenced) {
+		if (referencedCount === 0) {
 			await removeImage(coverUrl, "cover");
 		}
 	} catch (err: unknown) {
 		console.error("Failed to check cover image references", err);
+	}
+}
+
+async function assertCoverAvailable(
+	db: Prisma.TransactionClient | typeof prisma,
+	coverPath: string | null | undefined,
+	excludeEventId?: string,
+): Promise<void> {
+	if (!coverPath) {
+		return;
+	}
+	const where: Prisma.eventsWhereInput = { cover_path: coverPath };
+	if (excludeEventId) {
+		where.id = { not: excludeEventId };
+	}
+	const existing = await db.events.findFirst({
+		where,
+		select: { id: true },
+	});
+	if (existing) {
+		throw new AppError(
+			403,
+			"Cover image is already assigned to another event",
+			"EVENT_COVER_IN_USE",
+		);
 	}
 }
 
@@ -284,6 +308,7 @@ async function createEventRecord({
 	organizerId,
 }: CreateEventParams): Promise<Event> {
 	try {
+		await assertCoverAvailable(prisma, coverPath);
 		const event = await prisma.events.create({
 			data: {
 				title,
@@ -390,6 +415,10 @@ async function updateEventRecord(
 				}
 			}
 
+			if (hasCoverChange && data.coverPath) {
+				await assertCoverAvailable(tx, data.coverPath, id);
+			}
+
 			const updatedEvent = await tx.events.update({
 				where: { id },
 				data: {
@@ -482,7 +511,7 @@ async function deleteEventRecord(
 			{ action: "event_deleted", eventTitle: current.title },
 			null,
 		);
-		await removeImage(deleted.cover_path, "cover");
+		await removeCoverIfUnused(deleted.cover_path);
 		emitAdminRefresh("events");
 		return { id: deleted.id };
 	} catch (err: unknown) {

@@ -51,10 +51,6 @@ const publishedEventFor = async (payload: unknown) => {
 };
 
 const options = {
-	connectionStateRecovery: {
-		maxDisconnectionDuration: 5 * 60 * 1000, // 5min
-		skipMiddlewares: false,
-	},
 	cors: {
 		origin: process.env.FRONTEND_URL || "https://localhost:8443",
 		credentials: true, // withCredentials option needed in frontend
@@ -71,22 +67,6 @@ export function initSocket(server: Server) {
 	io.use(authenticateSocketUser);
 
 	io.on("connection", async (socket) => {
-		// The client re-subscribes every wanted room on each connect, so drop
-		// event rooms restored by connection-state recovery.
-		if (socket.recovered) {
-			for (const room of [...socket.rooms]) {
-				if (room.startsWith("event:")) {
-					try {
-						void Promise.resolve(socket.leave(room)).catch((error) =>
-							logSocketError("failed to leave restored event room", error),
-						);
-					} catch (error) {
-						logSocketError("failed to leave restored event room", error);
-					}
-				}
-			}
-		}
-
 		// A subscribe that is still awaiting its lookup must not join after a
 		// later unsubscribe (or a disconnect) for the same event.
 		let generation = 0;

@@ -81,6 +81,43 @@ async function resumeCheckout(
 	}
 
 	if (session.status === "open" && session.url) {
+		const event = await prisma.events.findUnique({
+			where: { id: eventId },
+			select: { event_status: true, start_date: true },
+		});
+		let eventError: AppError | null = null;
+		if (!event) {
+			eventError = new AppError(404, "Event not found", "EVENT_NOT_FOUND");
+		} else if (event.event_status !== "published") {
+			eventError = new AppError(400, "Event is not available for booking", "EVENT_NOT_BOOKABLE");
+		} else if (event.start_date <= new Date()) {
+			eventError = new AppError(400, "Event has already started", "EVENT_ALREADY_STARTED");
+		}
+		if (eventError) {
+			try {
+				await getStripe().checkout.sessions.expire(session.id);
+			} catch (err) {
+				if (!(err instanceof Stripe.errors.StripeError)) {
+					throw err;
+				}
+				const fresh = await getStripe().checkout.sessions.retrieve(session.id);
+				if (fresh.payment_status === "paid") {
+					const ticket = await activateTicketForSession(session.id, userId);
+					return {
+						url: successUrl(frontendUrl, eventId, session.id),
+						sessionId: session.id,
+						ticketId: ticket.id,
+						resumed: true,
+					};
+				}
+				if (fresh.status === "open") {
+					throw new AppError(502, "Payment provider error", "PAYMENT_PROVIDER_ERROR");
+				}
+			}
+			await releasePendingTicket(pending.id);
+			throw eventError;
+		}
+
 		const updated = await prisma.tickets.updateMany({
 			where: { id: pending.id, status: "pending" },
 			data: {
