@@ -107,7 +107,6 @@ function buildEventWhere(query: EventQueryInput): Prisma.eventsWhereInput {
 		});
 	}
 
-	// isFree=true ignores price bounds; isFree=false restricts to paid events.
 	if (query.isFree === true) {
 		filters.push({ price: 0 });
 	} else {
@@ -391,8 +390,6 @@ async function updateEventRecord(
 			let capacityChanged = false;
 
 			if (data.eventCapacity !== undefined) {
-				// Decide against the locked row: a concurrent capacity edit may
-				// have committed since the pre-transaction read above.
 				const locked = await tx.$queryRaw<{ event_capacity: number | null }[]>`
 					SELECT e.event_capacity FROM "events" e WHERE e.id = ${id} FOR UPDATE`;
 				const lockedCapacity = locked[0]?.event_capacity ?? null;
