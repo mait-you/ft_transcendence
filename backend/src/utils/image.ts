@@ -9,10 +9,10 @@ type ImageType = "avatar" | "cover";
 
 const ALLOWED_FORMATS = ["jpeg", "png", "webp"];
 const MAX_INPUT_PIXELS = 4096 * 4096;
-const PUBLIC_UPLOADS_ROOT = path.resolve("uploads", "public");
+const UPLOADS_ROOT = path.resolve("uploads");
 
-const AVATAR_DIR = path.join(PUBLIC_UPLOADS_ROOT, "avatars");
-const EVENT_DIR = path.join(PUBLIC_UPLOADS_ROOT, "events");
+const AVATAR_DIR = path.join(UPLOADS_ROOT, "avatars");
+const EVENT_DIR = path.join(UPLOADS_ROOT, "events");
 
 const IMAGE_DIMENSIONS = {
 	avatar: { width: 512, height: 512 },
@@ -73,5 +73,5 @@ async function removeImage(url: string | null, type: ImageType): Promise<void> {
 	});
 }
 
-export { prepareImage, saveImage, removeImage, PUBLIC_UPLOADS_ROOT, AVATAR_DIR, EVENT_DIR };
+export { prepareImage, saveImage, removeImage, UPLOADS_ROOT, AVATAR_DIR, EVENT_DIR };
 export type { ImageType };
