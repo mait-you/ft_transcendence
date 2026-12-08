@@ -1,0 +1,56 @@
+export type UserLang = "en" | "ar" | "fr";
+export type UserTheme = "light" | "dark" | "system";
+
+export type UserRole = "GUEST" | "USER" | "ORGANIZER" | "ADMIN";
+
+export interface User {
+	id: string;
+	google_id: string | null;
+	email: string;
+	hashed_password: string | null;
+	display_name: string;
+	avatar_path: string | null;
+	user_lang: UserLang;
+	user_theme: UserTheme;
+	user_role: UserRole;
+	refresh_token: string | null;
+	is_active: boolean;
+	created_at: Date;
+	updated_at: Date;
+}
+
+export type MeUser = Pick<
+	User,
+	| "id"
+	| "email"
+	| "display_name"
+	| "avatar_path"
+	| "user_lang"
+	| "user_theme"
+	| "user_role"
+	| "created_at"
+	| "updated_at"
+>;
+
+export type UpdatedProfile = Pick<MeUser, "display_name">;
+export type UpdatedPreferences = Partial<Pick<MeUser, "user_lang" | "user_theme">>;
+export type UpdatedAvatar = Pick<MeUser, "avatar_path">;
+export type UpdatedUserRole = Pick<MeUser, "user_role">;
+export type UpdatedUserFields =
+	UpdatedProfile | UpdatedPreferences | UpdatedAvatar | UpdatedUserRole;
+
+export interface PreferencesInput {
+	userLang?: UserLang;
+	userTheme?: UserTheme;
+}
+
+export type NewUser = Pick<
+	User,
+	"id" | "email" | "display_name" | "avatar_path" | "user_role" | "is_active"
+>;
+
+export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
+
+export type AdminUserDetail = AdminUserView & {
+	total_events_created: number | string;
+};

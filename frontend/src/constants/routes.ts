@@ -1,0 +1,26 @@
+export const ROUTES = {
+	HOME: "/",
+	PROFILE: "/profile",
+	MY_TICKETS: "/my-tickets",
+	NOTIFICATIONS: "/notifications",
+	DASHBOARD: "/dashboard",
+	DASHBOARD_MY_EVENTS: "/dashboard/my-events",
+	DASHBOARD_CREATE_EVENT: "/dashboard/create-event",
+	DASHBOARD_EDIT_EVENT: "/dashboard/events/:id/edit",
+	DASHBOARD_MY_TICKETS: "/dashboard/my-tickets",
+	ADMIN_DASHBOARD: "/admin-dashboard",
+	ADMIN_USERS: "/admin-dashboard/users",
+	ADMIN_EVENTS: "/admin-dashboard/events",
+	ADMIN_ORGANIZER_APPLICATIONS: "/admin-dashboard/organizer-applications",
+	SYSTEM_STATUS: "/admin-dashboard/status",
+	LOGIN: "/login",
+	SIGNUP: "/signup",
+	AUTH_CALLBACK: "/auth/callback",
+	BECOME_ORGANIZER: "/become-organizer",
+	EVENT_DETAILS: "/events/:id",
+	TERMS: "/terms",
+	PRIVACY: "/privacy",
+	ERROR: "*",
+} as const;
+
+export default ROUTES;
