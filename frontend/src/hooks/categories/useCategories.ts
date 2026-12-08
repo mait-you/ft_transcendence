@@ -19,7 +19,7 @@ export const useCategories = () => {
 	return {
 		categories,
 		loading,
-		error: error ? getApiErrorMessage(error, t("UseCategories.error")) : null,
+		error: error ? t(getApiErrorMessage(error, "UseCategories.error")) : null,
 		refetch,
 	};
 };

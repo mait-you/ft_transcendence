@@ -42,12 +42,7 @@ _This project has been created as part of the 42 curriculum by ariyad, mait-you,
 
     `make` generates local TLS certificates (`./nginx/ssl/`), creates `./backups`, starts all containers, pushes the Prisma schema, and seeds demo data.
 
-3. **Stripe webhook secret (for paid checkout):**
-
-    ```bash
-    docker compose logs stripe-cli   # copy whsec_... into .env as STRIPE_WEBHOOK_SECRET
-    docker compose up -d backend
-    ```
+3. **Stripe webhooks (for paid checkout):** nothing to do. The `stripe-cli` container shares its `whsec_...` signing secret with the backend, which reads it when `STRIPE_WEBHOOK_SECRET` is empty. `STRIPE_SECRET_KEY` must be a test key (`sk_test_...`), otherwise paid checkout answers `503 PAYMENTS_NOT_CONFIGURED`. Test card: `4242 4242 4242 4242` (any future expiry and CVC); a declined card is `4000 0000 0000 9995`.
 
 4. **Access & Seeded Accounts** _(password = `SEED_PASSWORD`)_:
     - **App:** `https://localhost:8443` (`http://localhost:8080` redirects to HTTPS)
@@ -162,7 +157,7 @@ erDiagram
 
 ### Justification for Module of Choice: Stripe Payments (Minor)
 
-Paid ticketing is core to an event platform. Integrating Stripe Checkout in test mode addresses real concurrency and consistency challenges—per-user advisory locks, atomic seat decrements, raw-body webhook signature verification, idempotent fulfilment, and automated seat release on abandoned/expired checkouts—while staying scoped to a single provider and one-time ticket purchases (1-point Minor).
+Paid ticketing is core to an event platform. Integrating Stripe Checkout in test mode addresses real concurrency and consistency challenges—per-user advisory locks, atomic seat decrements, raw-body webhook signature verification, idempotent fulfilment, amount and currency checks with refund alerts for unfulfillable payments, and automated seat release on cancelled, abandoned or expired checkouts—while staying scoped to a single provider and one-time ticket purchases (1-point Minor).
 
 ---
 

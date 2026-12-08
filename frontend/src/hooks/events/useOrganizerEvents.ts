@@ -142,10 +142,10 @@ export const useOrganizerEvents = () => {
 		loading,
 		error:
 			resultsStatus === "error" && loadFailure
-				? getApiErrorMessage(loadFailure, t("DataTable.errorLoadFailed"))
+				? t(getApiErrorMessage(loadFailure, "DataTable.errorLoadFailed"))
 				: null,
 		actionError: actionFailure
-			? getApiErrorMessage(actionFailure.cause, t(actionFailure.fallbackKey))
+			? t(getApiErrorMessage(actionFailure.cause, actionFailure.fallbackKey))
 			: null,
 		clearActionError,
 		eventToDelete,

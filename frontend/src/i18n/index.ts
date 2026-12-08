@@ -17,6 +17,7 @@ i18n.use(initReactI18next).init({
 	lng: defaultLang,
 	fallbackLng: defaultLang,
 	supportedLngs: supportedLanguages,
+	nsSeparator: false,
 	interpolation: { escapeValue: false },
 });
 

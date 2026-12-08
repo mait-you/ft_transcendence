@@ -5,8 +5,8 @@ import { EncryptedPDFError, PDFDocument } from "pdf-lib";
 import { APPLICATION_PDF_URL_PREFIX, uploadedPdfUrlSchema } from "../validations/pdfValidation.js";
 import { AppError } from "./errors.js";
 
-const PRIVATE_UPLOADS_ROOT = path.resolve("uploads", "private");
-const APPLICATIONS_PDF_DIR = path.join(PRIVATE_UPLOADS_ROOT, "organizer-applications");
+const UPLOADS_ROOT = path.resolve("uploads");
+const APPLICATIONS_PDF_DIR = path.join(UPLOADS_ROOT, "organizer-applications");
 
 async function validatePdf(buffer: Buffer): Promise<Buffer> {
 	let pageCount: number;
@@ -41,30 +41,17 @@ async function savePdf(buffer: Buffer): Promise<string> {
 	return `${APPLICATION_PDF_URL_PREFIX}${filename}`;
 }
 
-function resolvePdfPath(url: string | null): string | null {
+async function removePdf(url: string | null): Promise<void> {
 	const parsed = uploadedPdfUrlSchema.safeParse(url);
 	if (!parsed.success) {
-		return null;
-	}
-	return path.join(APPLICATIONS_PDF_DIR, `${parsed.data}.pdf`);
-}
-
-async function removePdf(url: string | null): Promise<void> {
-	const filePath = resolvePdfPath(url);
-	if (!filePath) {
 		return;
 	}
+
+	const filePath = path.join(APPLICATIONS_PDF_DIR, `${parsed.data}.pdf`);
 
 	await fs.remove(filePath).catch((error: unknown) => {
 		console.error("Failed to delete private PDF", error);
 	});
 }
 
-export {
-	PRIVATE_UPLOADS_ROOT,
-	APPLICATIONS_PDF_DIR,
-	validatePdf,
-	savePdf,
-	resolvePdfPath,
-	removePdf,
-};
+export { UPLOADS_ROOT, APPLICATIONS_PDF_DIR, validatePdf, savePdf, removePdf };

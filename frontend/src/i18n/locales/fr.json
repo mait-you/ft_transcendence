@@ -75,7 +75,6 @@
 		"errorActionFailed": "Échec de l'action sur l'événement.",
 		"reason": "Motif",
 		"noLocation": "Lieu non précisé",
-		"free": "Gratuit",
 		"unlimited": "Illimité",
 		"organizer": "Organisateur",
 		"dateTime": "Date & Heure",
@@ -143,15 +142,7 @@
 		"modals": {
 			"viewTitle": "Détails de l'utilisateur",
 			"viewSubtitle": "Aperçu du compte et activité sur la plateforme",
-			"personalInfo": "Informations du compte",
-			"activityStats": "Activité sur la plateforme",
 			"totalEvents": "Événements créés",
-			"bio": "Biographie",
-			"location": "Emplacement",
-			"noBio": "Aucune biographie fournie.",
-			"notSpecified": "Non précisé",
-			"language": "Langue préférée",
-			"theme": "Thème",
 			"joinedDate": "Date d'inscription",
 			"lastUpdated": "Dernière mise à jour",
 			"deactivateTitle": "Désactiver le compte utilisateur",
@@ -160,16 +151,12 @@
 			"activateMessage": "Êtes-vous sûr de vouloir réactiver le compte de \"{{name}}\" ? L'utilisateur retrouvera l'accès à la plateforme.",
 			"changeRoleTitle": "Modifier le rôle de l'utilisateur",
 			"changeRoleMessage": "Sélectionnez le nouveau niveau de permission pour \"{{name}}\" :",
-			"roleUserDesc": "Participant standard. Peut consulter les événements, acheter des billets et gérer son profil.",
-			"roleOrganizerDesc": "Hôte d'événements. Peut créer et publier des événements, gérer la billetterie.",
-			"roleAdminDesc": "Administrateur de la plateforme. Accès administratif complet à la modération.",
 			"saveRole": "Enregistrer le rôle",
 			"savingRole": "Enregistrement...",
 			"deleteTitle": "Supprimer le compte utilisateur",
 			"deleteMessage": "Êtes-vous sûr de vouloir supprimer définitivement \"{{name}}\" ({{email}}) ? Tous ses événements, billets et données seront supprimés. Cette action est irréversible.",
 			"deletingUser": "Suppression...",
-			"cancel": "Annuler",
-			"close": "Fermer"
+			"cancel": "Annuler"
 		}
 	},
 	"ApiErrors": {
@@ -187,7 +174,6 @@
 		"CONFLICT": "Cette action entre en conflit avec l’état actuel. Actualisez la page et réessayez.",
 		"COVER_NOT_FOUND": "Image de couverture introuvable.",
 		"DOCUMENT_NOT_FOUND": "Document introuvable.",
-		"EMAIL_ALREADY_EXISTS": "Un compte avec cet e-mail existe déjà.",
 		"EMAIL_TAKEN": "Cette adresse e-mail est déjà enregistrée.",
 		"EMPTY_EVENT_UPDATE": "Effectuez au moins une modification avant d’enregistrer.",
 		"EVENT_ALREADY_STARTED": "Cet événement a déjà commencé.",
@@ -211,9 +197,6 @@
 		"INVALID_EVENT_ID": "Identifiant d’événement invalide.",
 		"INVALID_EVENT_STATUS": "Cette action est indisponible dans l’état actuel de l’événement.",
 		"INVALID_FIELD_NAME": "Le nom d’un champ d’envoi est invalide.",
-		"INVALID_REFRESH_TOKEN": "Votre session est invalide ou expirée. Veuillez vous reconnecter.",
-		"REFRESH_TOKEN_MISSING": "Aucune session active trouvée. Veuillez vous reconnecter.",
-		"SELF_ACTION_FORBIDDEN": "Vous ne pouvez pas effectuer cette action sur votre propre compte.",
 		"INVALID_IMAGE": "Le fichier image est invalide ou endommagé.",
 		"INVALID_MULTIPART": "Impossible de lire le fichier envoyé. Sélectionnez le fichier et réessayez.",
 		"INVALID_NOTIFICATION_ID": "Identifiant de notification invalide.",
@@ -240,11 +223,12 @@
 		"TOKEN_INVALID": "Votre session est invalide. Veuillez vous reconnecter.",
 		"TOKEN_MISSING": "Connectez-vous pour continuer.",
 		"TOO_MANY_CHECKOUTS": "Trop de paiements sont en cours. Réessayez dans un instant.",
-		"UNKNOWN_API_ERROR": "Impossible de traiter votre demande. Veuillez réessayer.",
 		"UNSUPPORTED_IMAGE_FORMAT": "Utilisez une image au format JPEG, PNG ou WebP.",
 		"USER_INACTIVE": "Votre compte a été désactivé. Veuillez contacter l'assistance.",
 		"USER_NOT_FOUND": "Utilisateur introuvable.",
-		"VALIDATION_ERROR": "Vérifiez les informations saisies et réessayez."
+		"VALIDATION_ERROR": "Vérifiez les informations saisies et réessayez.",
+		"PAYMENTS_NOT_CONFIGURED": "Les paiements ne sont pas configurés.",
+		"EVENT_PRICE_BELOW_MINIMUM": "Le prix de cet événement est inférieur au minimum de {{min}} MAD pour les événements payants."
 	},
 	"AuthLayout": {
 		"brandName": "Eventra",
@@ -315,7 +299,6 @@
 		"submit": "Envoyer",
 		"submitError": "Échec de l'envoi de votre candidature. Veuillez réessayer.",
 		"submittedOn": "Envoyée le {{date}}",
-		"successMessage": "Merci pour votre candidature. Nous l'examinerons prochainement.",
 		"successTitle": "Candidature envoyée !",
 		"title": "Devenir organisateur",
 		"uploading": "Envoi du PDF...",
@@ -381,7 +364,6 @@
 		"title": "Valider un billet"
 	},
 	"CreateEvent": {
-		"badge": "CRÉATION D'ÉVÉNEMENT",
 		"workspaceBadge": "CRÉATION D'ÉVÉNEMENT",
 		"title": "Créer un nouvel événement",
 		"subtitle": "Remplissez les détails ci-dessous pour organiser et publier votre événement.",
@@ -389,8 +371,6 @@
 	},
 	"Dashboard": {
 		"errorActionFailed": "Échec de l'action",
-		"errorPublish": "Échec de la publication de l'événement",
-		"errorSubmit": "Échec de la soumission de l'événement",
 		"subtitle": "Suivez vos événements, traitez les actions en attente et consultez votre programme à venir.",
 		"title": "Aperçu du tableau de bord",
 		"viewMyEvents": "Mes Événements"
@@ -496,11 +476,6 @@
 		"purchase": {
 			"buyAnother": "Acheter un autre billet",
 			"nonRefundable": "Les paiements ne sont pas remboursables. Annuler un billet avant l’événement libère la place, mais le montant n’est pas restitué.",
-			"checkoutInProgress": "Un paiement est déjà en cours. Patientez quelques minutes ou terminez-le avant de réessayer.",
-			"paymentUnavailable": "Les paiements sont momentanément indisponibles. Réessayez.",
-			"checkoutNotFound": "Nous n'avons pas trouvé ce paiement.",
-			"notYourCheckout": "Ce paiement appartient à un autre compte.",
-			"paymentMismatch": "Les détails du paiement ne correspondent pas à cette réservation.",
 			"loginToSeeTicket": "Connectez-vous pour voir votre billet.",
 			"title": "Obtenir votre billet",
 			"firstName": "Prénom",
@@ -613,7 +588,6 @@
 			"categories": "Échec du chargement des catégories",
 			"updateFailed": "Échec de la modification de l’événement. Veuillez réessayer.",
 			"createFailed": "Échec de la création de l’événement. Veuillez réessayer.",
-			"unexpected": "Une erreur inattendue est survenue. Veuillez réessayer.",
 			"submitFailed": "Modifications enregistrées, mais l’envoi pour examen a échoué."
 		},
 		"validation": {
@@ -636,14 +610,15 @@
 			"priceMax": "Le prix doit être d’au maximum 999 999",
 			"endBeforeStart": "La date de fin doit être postérieure à la date de début",
 			"startInFuture": "La date de début doit être dans le futur",
-			"endInFuture": "La date de fin doit être dans le futur"
+			"endInFuture": "La date de fin doit être dans le futur",
+			"priceMinimum": "Les événements payants doivent coûter au moins {{min}} MAD.",
+			"priceDecimals": "Le prix ne peut pas avoir plus de 2 décimales."
 		}
 	},
 	"EventSearchModal": {
 		"closeLabel": "Fermer la recherche",
 		"dateRange": "Du {{start}} au {{end}}",
 		"dialogLabel": "Rechercher des événements",
-		"eventsError": "Échec du chargement des événements.",
 		"idleHint": "Commencez à saisir pour rechercher des événements.",
 		"noResults": "Aucun événement trouvé.",
 		"resultsLabel": "Résultats de recherche",
@@ -655,12 +630,10 @@
 		"administration": "Administration",
 		"becomeOrganizer": "Devenir organisateur",
 		"brandName": "Eventra",
-		"contact": "Contact",
 		"copyright": "© Eventra. Tous droits réservés.",
 		"createEvent": "Créer un événement",
 		"dashboard": "Tableau de bord",
 		"discoverEvents": "Découvrir les événements",
-		"helpCenter": "Centre d'aide",
 		"instagram": "Instagram",
 		"login": "Se connecter",
 		"myTickets": "Billets des événements",
@@ -681,15 +654,12 @@
 	},
 	"Home": {
 		"loadingEvent": "Chargement de l’événement...",
-		"badge": "Accueil",
-		"description": "Recherchez ce dont vous avez besoin ou commencez à explorer la plateforme.",
 		"eventsEmpty": "Aucun événement disponible.",
 		"eventsNoResults": "Aucun événement ne correspond à vos filtres.",
 		"eventsError": "Échec du chargement des événements.",
 		"searchPlaceholder": "Rechercher des événements...",
 		"showingEvents_one": "{{count}} événement affiché",
 		"showingEvents_other": "{{count}} événements affichés",
-		"welcomeBack": "Bon retour",
 		"eventUnavailable": "Cet événement est indisponible."
 	},
 	"HomeAbout": {
@@ -743,11 +713,6 @@
 		"startCreating": "Commencer à créer",
 		"title": "Rassemblez les gens. Nous nous occupons des détails."
 	},
-	"IncomingRequestsTab": {
-		"accept": "Accepter",
-		"emptyIncoming": "Aucune demande d'ami reçue.",
-		"reject": "Refuser"
-	},
 	"LanguageSwitcher": {
 		"language": "Langue"
 	},
@@ -778,10 +743,6 @@
 		"welcomeBack": "Bon retour"
 	},
 	"MyEvents": {
-		"workspaceBadge": "Espace organisateur",
-		"title": "Mes Événements",
-		"subtitle": "Créez, examinez et gérez chaque étape de vos événements.",
-		"createButton": "Créer un événement",
 		"errorActionFailed": "Échec de l'action",
 		"errorDelete": "Échec de la suppression de l'événement",
 		"errorPublish": "Échec de la publication de l'événement",
@@ -848,7 +809,6 @@
 		"actionSubmitting": "Soumission...",
 		"coverAlt": "Image de couverture",
 		"emptyDescription": "Aucun événement en brouillon, approuvé ou refusé n'attend votre action.",
-		"emptyTitle": "Tout est à jour !",
 		"reason": "Motif :",
 		"statusApproved": "Approuvé",
 		"statusDraft": "Brouillon",
@@ -915,8 +875,6 @@
 			"accountDeactivated": "Votre compte a été désactivé",
 			"accountReactivated": "Votre compte a été réactivé"
 		},
-		"bellLabel_one": "Notifications, {{count}} non lue",
-		"bellLabel_other": "Notifications, {{count}} non lues",
 		"roles": {
 			"user": "utilisateur",
 			"organizer": "organisateur",
@@ -982,7 +940,7 @@
 		"title": "Politique de confidentialité",
 		"intro": "Eventra respecte votre vie privée et s'engage à protéger les données personnelles que vous partagez lors de la découverte d'événements, de la réservation de billets ou de la gestion d'événements.",
 		"section1Title": "1. Données collectées",
-		"section1Body": "Nous collectons les informations fournies lors de l'inscription ou de la mise à jour de votre profil (nom affiché, adresse e-mail, mot de passe chiffré ou profil Google OAuth), vos préférences (langue, thème, biographie, localisation, avatar et bannière), vos candidatures d'organisateur (motif et document PDF), les événements publiés ainsi que vos réservations et validations de billets. Les données bancaires sont traitées directement par Stripe et ne sont jamais stockées sur Eventra.",
+		"section1Body": "Nous collectons les informations fournies lors de l'inscription ou de la mise à jour de votre profil (nom affiché, adresse e-mail, mot de passe chiffré ou profil Google OAuth), vos préférences (langue, thème et avatar), vos candidatures d'organisateur (motif et document PDF), les événements publiés ainsi que vos réservations et validations de billets. Les données bancaires sont traitées directement par Stripe et ne sont jamais stockées sur Eventra.",
 		"section2Title": "2. Utilisation des données",
 		"section2Body": "Vos données servent à sécuriser l'authentification (jetons JWT et cookies de rafraîchissement HTTP-only), gérer les réservations et le contrôle d'accès par QR code, examiner les candidatures d'organisateur, modérer les événements, envoyer des notifications en temps réel et assurer la sécurité de la plateforme.",
 		"section3Title": "3. Services tiers et partage",
@@ -993,22 +951,16 @@
 		"section5Body": "Vous pouvez à tout moment consulter ou modifier votre profil et vos préférences, retirer une candidature en attente, annuler un billet éligible avant le début de l'événement ou contacter l'administration pour toute demande liée à votre compte."
 	},
 	"Profile": {
-		"bioMax": "La bio doit comporter moins de {{max}} caractères",
 		"displayNameMax": "Le nom d'affichage doit comporter {{max}} caractères ou moins",
 		"displayNameMin": "Le nom d'affichage doit comporter au moins {{min}} caractères",
 		"displayNameRequired": "Le nom d'affichage ne peut pas être vide",
 		"errorMessage": "Impossible d'enregistrer vos modifications. Veuillez réessayer.",
-		"errorTitle": "Profil non mis à jour",
-		"locationMax": "La localisation doit comporter moins de {{max}} caractères"
+		"errorTitle": "Profil non mis à jour"
 	},
 	"ProfileAbout": {
 		"about": "À propos",
-		"bio": "Bio",
 		"displayName": "Nom d'affichage",
-		"location": "Localisation",
-		"noBio": "Aucune bio pour le moment.",
-		"noDisplayName": "Aucun nom d'affichage défini.",
-		"noLocation": "Aucune localisation ajoutée."
+		"noDisplayName": "Aucun nom d'affichage défini."
 	},
 	"ProfileHeader": {
 		"imageEmpty": "Le fichier image sélectionné est vide.",
@@ -1020,9 +972,7 @@
 		"cancelRemoval": "Annuler",
 		"confirmRemoval": "Supprimer",
 		"removeAvatarDescription": "Votre profil affichera l’avatar par défaut.",
-		"removeAvatarTitle": "Supprimer votre photo de profil ?",
-		"removeBannerDescription": "Votre profil affichera la bannière par défaut.",
-		"removeBannerTitle": "Supprimer votre image de bannière ?"
+		"removeAvatarTitle": "Supprimer votre photo de profil ?"
 	},
 	"ProfileMenu": {
 		"logout": "Se déconnecter"
@@ -1054,7 +1004,6 @@
 		"loginLink": "Se connecter",
 		"nameLabel": "Nom",
 		"namePlaceholder": "Votre nom",
-		"networkError": "Échec de la création du compte. Veuillez vérifier votre connexion.",
 		"orContinueWith": "ou continuer avec",
 		"passwordLabel": "Mot de passe",
 		"passwordPlaceholder": "Au moins 6 caractères",

@@ -12,21 +12,11 @@ interface NotificationItemProps {
 	onRead: (id: string) => void;
 }
 
-const ticketActions = [
-	"ticket_booked",
-	"ticket_sold",
-	"ticket_cancelled",
-	"ticket_cancelled_by_attendee",
-	"ticket_used",
-];
-
 export const NotificationItem = ({ notification, onRead }: NotificationItemProps) => {
 	const { t } = useTranslation();
 	const { language } = useLanguage();
 	const isUnread = !notification.is_read;
-	const Icon = ticketActions.includes(notification.payload?.action ?? "")
-		? LuTicket
-		: LuCalendarCheck;
+	const Icon = notification.payload?.action.startsWith("ticket_") ? LuTicket : LuCalendarCheck;
 	const timestamp = notification.created_at
 		? formatDate(notification.created_at, language)
 		: null;

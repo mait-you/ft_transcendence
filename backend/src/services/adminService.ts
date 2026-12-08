@@ -9,18 +9,21 @@ import type {
 	DashboardData,
 	ranges,
 } from "../types/adminDashboard.types.js";
-import { createNotification, notifyEventChange } from "./notificationsService.js";
+import {
+	findActiveHolders,
+	holderRecipients,
+	notifyEventChange,
+	notifyUser,
+} from "./notificationsService.js";
 import { deleteEventRecord } from "./eventService.js";
 import {
 	disconnectUser,
 	emitAdminRefresh,
 	emitEventInventory,
-	emitNotification,
 	syncAdminRoom,
 } from "../config/socket.js";
 import { removeImage } from "../utils/image.js";
 import { removePdf } from "../utils/pdf.js";
-import { toNotificationDTO } from "../utils/notificationUtils.js";
 import { resolveOptionalPagination } from "../utils/pagination.js";
 
 export type AdminUserView = Omit<User, "hashed_password" | "refresh_token">;
@@ -43,9 +46,6 @@ const adminUserSelect = {
 	email: true,
 	display_name: true,
 	avatar_path: true,
-	banner_path: true,
-	bio: true,
-	location: true,
 	user_lang: true,
 	user_theme: true,
 	user_role: true,
@@ -198,7 +198,6 @@ type Snapshot = {
 	id: string;
 	user_role: string;
 	avatar_path: string | null;
-	banner_path: string | null;
 	events: { id: string; title: string; cover_path: string | null }[];
 	organizer_applications: { document_path: string }[];
 	tickets: { event_id: string }[];
@@ -269,7 +268,6 @@ async function publishUserDeletion(
 	}
 
 	await removeImage(snapshot.avatar_path, "avatar");
-	await removeImage(snapshot.banner_path, "banner");
 	for (const event of snapshot.events) {
 		await removeImage(event.cover_path, "cover");
 	}
@@ -308,7 +306,6 @@ async function adminDeleteUserById(
 					id: true,
 					user_role: true,
 					avatar_path: true,
-					banner_path: true,
 					events: {
 						select: { id: true, title: true, cover_path: true },
 					},
@@ -549,7 +546,7 @@ async function adminApproveEventById(
 			select: adminEventSelect,
 		});
 		if (event.organizer_id !== actorId) {
-			const notification = await createNotification(
+			await notifyUser(
 				event.organizer_id,
 				"announcement",
 				{
@@ -557,9 +554,6 @@ async function adminApproveEventById(
 				},
 				event.id,
 			);
-			if (notification) {
-				emitNotification(event.organizer_id, toNotificationDTO(notification));
-			}
 		}
 		emitAdminRefresh("events");
 		return { ...event, price: event.price.toString() };
@@ -589,7 +583,7 @@ async function adminRejectEventById(
 			select: adminEventSelect,
 		});
 		if (event.organizer_id !== actorId) {
-			const notification = await createNotification(
+			await notifyUser(
 				event.organizer_id,
 				"announcement",
 				{
@@ -598,9 +592,6 @@ async function adminRejectEventById(
 				},
 				event.id,
 			);
-			if (notification) {
-				emitNotification(event.organizer_id, toNotificationDTO(notification));
-			}
 		}
 		emitAdminRefresh("events");
 		return { ...event, price: event.price.toString() };
@@ -610,24 +601,6 @@ async function adminRejectEventById(
 		}
 		throw err;
 	}
-}
-
-async function findActiveHolders(db: Prisma.TransactionClient, eventId: string) {
-	return db.tickets.findMany({
-		where: { event_id: eventId, status: { in: ["active", "used"] } },
-		distinct: ["user_id"],
-		select: { user_id: true },
-	});
-}
-
-function holderRecipients(
-	organizerId: string | null,
-	holders: { user_id: string }[],
-	actorId?: string,
-): string[] {
-	return [organizerId, ...holders.map(({ user_id }) => user_id)].filter(
-		(userId): userId is string => userId !== null && userId !== actorId,
-	);
 }
 
 async function adminSuspendEventById(

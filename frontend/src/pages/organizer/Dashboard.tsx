@@ -59,12 +59,7 @@ export const Dashboard = () => {
 				</Alert>
 			)}
 
-			<ResultsState
-				loading={false}
-				error={error ? { message: error } : null}
-				isEmpty={false}
-				onRetry={refetch}
-			>
+			<ResultsState loading={false} error={error} isEmpty={false} onRetry={refetch}>
 				<DashboardStats events={events} resultsStatus={resultsStatus} />
 
 				<div className="grid grid-cols-1 gap-4 sm:gap-6 xl:grid-cols-12">

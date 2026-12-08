@@ -25,7 +25,11 @@ import { VALIDATION_LIMITS } from "@/validations/limits";
 import { usePrivateFilePreview } from "@/hooks";
 import { fetchCategories } from "@/services/categoryService";
 import { createEvent, submitEvent, updateEvent, uploadEventCover } from "@/services/eventService";
-import { getCreateEventSchema, getUpdateEventSchema } from "@/validations/eventValidation";
+import {
+	getCreateEventSchema,
+	getUpdateEventSchema,
+	MIN_PAID_PRICE_MAD,
+} from "@/validations/eventValidation";
 import { validateImageFile } from "@/validations/fileValidation";
 import { toDateTimeLocal } from "@/utils/formatDate";
 import { getApiErrorMessage } from "@/utils/apiError";
@@ -94,14 +98,14 @@ export const EventForm = ({ event }: EventFormProps) => {
 				const data = await fetchCategories();
 				setCategories(data);
 			} catch (err) {
-				setError(getApiErrorMessage(err, t("EventForm.errors.categories")));
+				setError(getApiErrorMessage(err, "EventForm.errors.categories"));
 			} finally {
 				setLoadingCategories(false);
 			}
 		};
 
 		loadCategories();
-	}, [t]);
+	}, []);
 
 	const clearError = (field: keyof FieldErrors) => {
 		if (fieldErrors[field]) {
@@ -118,12 +122,12 @@ export const EventForm = ({ event }: EventFormProps) => {
 
 		const validationError = validateImageFile(file);
 		if (validationError) {
-			const messageByError = {
-				empty: t("EventForm.media.empty"),
-				type: t("EventForm.media.invalidType"),
-				size: t("EventForm.media.tooLarge"),
+			const messageKeyByError = {
+				empty: "EventForm.media.empty",
+				type: "EventForm.media.invalidType",
+				size: "EventForm.media.tooLarge",
 			};
-			setError(messageByError[validationError]);
+			setError(messageKeyByError[validationError]);
 			return;
 		}
 
@@ -268,9 +272,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 			setError(
 				getApiErrorMessage(
 					err,
-					targetId
-						? t("EventForm.errors.updateFailed")
-						: t("EventForm.errors.createFailed"),
+					targetId ? "EventForm.errors.updateFailed" : "EventForm.errors.createFailed",
 				),
 			);
 		} finally {
@@ -289,7 +291,7 @@ export const EventForm = ({ event }: EventFormProps) => {
 			}}
 			className="space-y-6"
 		>
-			{error && <Alert variant="danger">{error}</Alert>}
+			{error && <Alert variant="danger">{t(error)}</Alert>}
 
 			{/* ================= CARD 1: GENERAL DETAILS ================= */}
 			<div className="bg-surface-raised border-thin border-default rounded-xl p-6 shadow-raised space-y-4">
@@ -502,9 +504,9 @@ export const EventForm = ({ event }: EventFormProps) => {
 						</Label>
 						<Input
 							type="number"
-							min="0"
+							min={isFree ? 0 : MIN_PAID_PRICE_MAD}
 							max={VALIDATION_LIMITS.MAX_PRICE}
-							step="0.5"
+							step="0.01"
 							placeholder="0.00"
 							value={isFree ? 0 : price}
 							onChange={(e) => {

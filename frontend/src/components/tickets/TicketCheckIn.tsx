@@ -11,6 +11,27 @@ import { useCheckInTicket } from "@/hooks";
 import type { OrganizerTicket } from "@/types";
 import { getCheckInSchema } from "@/validations/ticketValidation";
 
+const RESULT_TIMEOUT_MS = 8000;
+
+const CHECK_IN_ERROR_KEYS: Record<number, string> = {
+	400: "CheckIn.notOpen",
+	403: "CheckIn.forbidden",
+	404: "CheckIn.notFound",
+	409: "CheckIn.alreadyUsed",
+};
+
+const extractTicketCode = (value: string): string | null => {
+	const trimmedValue = value.trim();
+	if (/^tck_/i.test(trimmedValue)) {
+		return trimmedValue;
+	}
+	try {
+		return new URL(trimmedValue).searchParams.get("code") || null;
+	} catch {
+		return null;
+	}
+};
+
 interface TicketCheckInProps {
 	className?: string;
 	showHeading?: boolean;
@@ -31,7 +52,7 @@ export const TicketCheckIn = ({ className, showHeading = true }: TicketCheckInPr
 		if (!result) {
 			return;
 		}
-		const timeout = window.setTimeout(() => setResult(null), 8000);
+		const timeout = window.setTimeout(() => setResult(null), RESULT_TIMEOUT_MS);
 		return () => window.clearTimeout(timeout);
 	}, [result]);
 	useEffect(() => {
@@ -57,21 +78,10 @@ export const TicketCheckIn = ({ className, showHeading = true }: TicketCheckInPr
 	}, [searchParams, setSearchParams, t]);
 	const handleDecode = useCallback(
 		(value: string) => {
-			const trimmedValue = value.trim();
-			let ticketCode: string;
-			if (/^tck_/i.test(trimmedValue)) {
-				ticketCode = trimmedValue;
-			} else {
-				try {
-					ticketCode = new URL(trimmedValue).searchParams.get("code") ?? "";
-				} catch {
-					setScannerError(null);
-					return false;
-				}
-				if (!ticketCode) {
-					setScannerError(null);
-					return false;
-				}
+			const ticketCode = extractTicketCode(value);
+			if (!ticketCode) {
+				setScannerError(null);
+				return false;
 			}
 			const validation = getCheckInSchema(t).safeParse({ ticketCode });
 			if (!validation.success) {
@@ -113,22 +123,7 @@ export const TicketCheckIn = ({ className, showHeading = true }: TicketCheckInPr
 				const status = axios.isAxiosError(caughtError)
 					? caughtError.response?.status
 					: undefined;
-				switch (status) {
-					case 400:
-						setError(t("CheckIn.notOpen"));
-						break;
-					case 403:
-						setError(t("CheckIn.forbidden"));
-						break;
-					case 404:
-						setError(t("CheckIn.notFound"));
-						break;
-					case 409:
-						setError(t("CheckIn.alreadyUsed"));
-						break;
-					default:
-						setError(t("CheckIn.error"));
-				}
+				setError(t((status && CHECK_IN_ERROR_KEYS[status]) || "CheckIn.error"));
 				inputRef.current?.select();
 			},
 		});

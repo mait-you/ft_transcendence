@@ -185,7 +185,7 @@ export const EventSearchModal = ({ onClose }: EventSearchModalProps = {}) => {
 									{hasQuery ? (
 										<ResultsState
 											loading={loading}
-											error={error ? { message: error } : null}
+											error={error}
 											isEmpty={events.length === 0}
 											emptyMessage={t("EventSearchModal.noResults")}
 											layout="list"

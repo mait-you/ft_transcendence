@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { LuCalendarDays, LuCircleCheck, LuClock, LuTicket } from "react-icons/lu";
 
-import { ResultsState } from "@/components/ui";
+import { Alert, Button } from "@/components/ui";
 import { DashboardStatCard } from "@/components/layout/dashboard/DashboardStatCard";
 import type { ResultTypes } from "@/components/layout/dashboard/events/DataTable";
 import { ROUTES } from "@/constants";
@@ -76,18 +76,17 @@ export const DashboardStats = ({ events, resultsStatus }: DashboardStatsProps) =
 		<section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 			{kpiCards.map(({ id, ...card }) =>
 				id === "tickets-sold" && ticketsError && !ticketsLoading ? (
-					<ResultsState
-						key={id}
-						loading={false}
-						error={{
-							title: card.label,
-							message: t("DashboardStats.statTicketsSoldError"),
-						}}
-						isEmpty={false}
-						onRetry={refetchTickets}
-					>
-						{null}
-					</ResultsState>
+					<Alert key={id} variant="danger" title={card.label}>
+						<span className="block">{t("DashboardStats.statTicketsSoldError")}</span>
+						<Button
+							size="sm"
+							variant="primary"
+							onPress={() => void refetchTickets()}
+							className="mt-3"
+						>
+							{t("ResultsState.tryAgain")}
+						</Button>
+					</Alert>
 				) : (
 					<DashboardStatCard key={id} {...card} />
 				),

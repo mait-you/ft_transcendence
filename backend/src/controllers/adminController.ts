@@ -298,37 +298,6 @@ async function adminGetEvents(req: Request, res: Response) {
 	}
 }
 
-async function adminGetEvent(req: Request, res: Response) {
-	try {
-		const parsed = uuidSchema.safeParse(req.params.id);
-		if (!parsed.success) {
-			return res.status(400).json({
-				status: "error",
-				code: "INVALID_EVENT_ID",
-				message: "Invalid event id",
-			});
-		}
-		const event = await adminFetchEventById(parsed.data);
-		if (!event) {
-			return res.status(404).json({
-				status: "error",
-				code: "EVENT_NOT_FOUND",
-				message: "event not found",
-			});
-		}
-		res.status(200).json({ status: "success", data: event });
-	} catch (err: unknown) {
-		if (err instanceof Error) {
-			console.error(err.message);
-		}
-		res.status(500).json({
-			status: "error",
-			code: "INTERNAL_SERVER_ERROR",
-			message: "internal server error",
-		});
-	}
-}
-
 async function adminApproveEvent(req: Request, res: Response) {
 	try {
 		const parsedId = uuidSchema.safeParse(req.params.id);
@@ -764,7 +733,6 @@ export {
 	changeUserStatus,
 	adminDeleteUser,
 	adminGetEvents,
-	adminGetEvent,
 	adminApproveEvent,
 	adminRejectEvent,
 	adminSuspendEvent,

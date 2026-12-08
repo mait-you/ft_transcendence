@@ -97,7 +97,7 @@ export const AdminDashboard = () => {
 				<Alert variant="danger" title={t("AdminDashboard.loadError")}>
 					<span className="flex flex-wrap items-center gap-3">
 						<span>
-							{getApiErrorMessage(error, t("AdminDashboard.loadErrorDescription"))}
+							{t(getApiErrorMessage(error, "AdminDashboard.loadErrorDescription"))}
 						</span>
 						<Button
 							variant="secondary"

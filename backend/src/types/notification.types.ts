@@ -6,7 +6,6 @@ import { z } from "zod";
 
 export type NotificationQuery = z.infer<typeof NotificationQuerySchema>;
 export type NotificationPayload = z.infer<typeof NotificationPayloadSchema>;
-export type NotificationAction = NotificationPayload["action"];
 
 export interface NotificationDTO {
 	id: string;
@@ -19,11 +18,4 @@ export interface NotificationDTO {
 	created_at: string | null;
 	updated_at: string | null;
 	event: { id: string; title: string } | null;
-}
-
-export interface ServerToClientEvents {
-	"notification:new": (payload: NotificationDTO) => void;
-	"notification:read": (payload: { id: string; read_at: string | null }) => void;
-	"notification:sync": (payload: { unreadCount: number }) => void;
-	"notification:read-all": () => void;
 }

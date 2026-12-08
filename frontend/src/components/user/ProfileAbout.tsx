@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Input, Label, Separator, TextArea, Form } from "@heroui/react";
+import { Form, Input, Label } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { LuCheck, LuPencil, LuX } from "react-icons/lu";
 
@@ -10,8 +10,6 @@ import { getProfileSchema, type ProfileInput } from "@/validations/userValidatio
 
 const fieldText =
 	"p-2 text-sm font-normal text-secondary bg-transparent rounded-none shadow-none border-b-thin border-primary focus:outline-none focus:ring-0 focus:border-highlight";
-
-type AboutField = Extract<ProfileField, "displayName" | "bio" | "location">;
 
 interface ProfileAboutProps {
 	user: MeUser;
@@ -34,43 +32,18 @@ export const ProfileAbout = ({
 	const [draft, setDraft] = useState("");
 	const [fieldError, setFieldError] = useState<string | null>(null);
 
-	const isEditingAbout =
-		editingField === "displayName" || editingField === "bio" || editingField === "location";
+	const isEditingDisplayName = editingField === "displayName";
 
-	if (!isEditingAbout && (draft || fieldError)) {
+	if (!isEditingDisplayName && (draft || fieldError)) {
 		setDraft("");
 		setFieldError(null);
 	}
 
-	const profileFields = [
-		{
-			field: "displayName" as AboutField,
-			label: t("ProfileAbout.displayName"),
-			value: user.display_name,
-			fallback: t("ProfileAbout.noDisplayName"),
-			maxLength: 30,
-		},
-		{
-			field: "bio" as AboutField,
-			label: t("ProfileAbout.bio"),
-			value: user.bio,
-			fallback: t("ProfileAbout.noBio"),
-			maxLength: 400,
-		},
-		{
-			field: "location" as AboutField,
-			label: t("ProfileAbout.location"),
-			value: user.location,
-			fallback: t("ProfileAbout.noLocation"),
-			maxLength: 100,
-		},
-	];
-
-	const handleEdit = (field: AboutField, currentValue: string | null) => {
+	const handleEdit = () => {
 		clearError();
 		setFieldError(null);
-		setEditingField(field);
-		setDraft(currentValue ?? "");
+		setEditingField("displayName");
+		setDraft(user.display_name ?? "");
 	};
 
 	const handleCancel = () => {
@@ -81,11 +54,11 @@ export const ProfileAbout = ({
 	};
 
 	const handleSave = async () => {
-		if (!isEditingAbout || isSaving) {
+		if (!isEditingDisplayName || isSaving) {
 			return;
 		}
 
-		const parsed = getProfileSchema(t).safeParse({ [editingField]: draft });
+		const parsed = getProfileSchema(t).safeParse({ displayName: draft });
 		if (!parsed.success) {
 			setFieldError(parsed.error.issues[0]?.message ?? null);
 			return;
@@ -112,91 +85,70 @@ export const ProfileAbout = ({
 					void handleSave();
 				}}
 			>
-				{profileFields.map(({ field, label, value, fallback, maxLength }, i) => (
-					<div key={field}>
-						{i > 0 && <Separator variant="secondary" className="mb-5" />}
+				<div className="flex items-start justify-between gap-3">
+					<div className="flex-1">
+						<Label htmlFor="displayName" className="px-2 text-md font-semibold">
+							{t("ProfileAbout.displayName")}
+						</Label>
 
-						<div className="flex items-start justify-between gap-3">
-							<div className="flex-1">
-								<Label htmlFor={field} className="px-2 text-md font-semibold">
-									{label}
-								</Label>
-
-								{editingField === field ? (
-									<>
-										{field === "bio" ? (
-											<TextArea
-												id={field}
-												value={draft}
-												onChange={(e) => setDraft(e.target.value)}
-												placeholder={fallback}
-												maxLength={maxLength}
-												fullWidth
-												autoFocus
-												className={`${fieldText} h-7.75 min-h-7.75 max-h-35 scrollbar-hide`}
-											/>
-										) : (
-											<Input
-												id={field}
-												value={draft}
-												onChange={(e) => setDraft(e.target.value)}
-												placeholder={fallback}
-												maxLength={maxLength}
-												fullWidth
-												autoFocus
-												className={fieldText}
-											/>
-										)}
-										{fieldError && (
-											<p className="mt-1 px-2 text-xs text-danger">
-												{fieldError}
-											</p>
-										)}
-									</>
-								) : (
-									<p className="p-2 text-sm font-normal text-secondary bg-transparent border-b-thin border-transparent wrap-anywhere">
-										{value || fallback}
-									</p>
+						{isEditingDisplayName ? (
+							<>
+								<Input
+									id="displayName"
+									value={draft}
+									onChange={(e) => setDraft(e.target.value)}
+									placeholder={t("ProfileAbout.noDisplayName")}
+									maxLength={30}
+									fullWidth
+									autoFocus
+									className={fieldText}
+								/>
+								{fieldError && (
+									<p className="mt-1 px-2 text-xs text-danger">{fieldError}</p>
 								)}
-							</div>
-
-							{editingField === field ? (
-								<div className="flex shrink-0 gap-1">
-									<Button
-										variant="ghost-soft"
-										size="sm"
-										isIconOnly
-										radius="full"
-										isDisabled={isSaving}
-										type="submit"
-									>
-										<LuCheck className="size-4 text-icon-success" />
-									</Button>
-
-									<Button
-										variant="ghost-soft"
-										size="sm"
-										isIconOnly
-										radius="full"
-										onClick={handleCancel}
-									>
-										<LuX className="size-4 text-icon-danger" />
-									</Button>
-								</div>
-							) : (
-								<Button
-									variant="ghost-soft"
-									size="sm"
-									isIconOnly
-									radius="full"
-									onClick={() => handleEdit(field, value)}
-								>
-									<LuPencil className="size-4" />
-								</Button>
-							)}
-						</div>
+							</>
+						) : (
+							<p className="p-2 text-sm font-normal text-secondary bg-transparent border-b-thin border-transparent wrap-anywhere">
+								{user.display_name || t("ProfileAbout.noDisplayName")}
+							</p>
+						)}
 					</div>
-				))}
+
+					{isEditingDisplayName ? (
+						<div className="flex shrink-0 gap-1">
+							<Button
+								variant="ghost-soft"
+								size="sm"
+								isIconOnly
+								radius="full"
+								isDisabled={isSaving}
+								type="submit"
+							>
+								<LuCheck className="size-4 text-icon-success" />
+							</Button>
+
+							<Button
+								variant="ghost-soft"
+								size="sm"
+								isIconOnly
+								radius="full"
+								onClick={handleCancel}
+							>
+								<LuX className="size-4 text-icon-danger" />
+							</Button>
+						</div>
+					) : (
+						<Button
+							variant="ghost-soft"
+							size="sm"
+							isIconOnly
+							radius="full"
+							onClick={handleEdit}
+						>
+							<LuPencil className="size-4" />
+						</Button>
+					)}
+				</div>
 			</Form>
 		</section>
 	);

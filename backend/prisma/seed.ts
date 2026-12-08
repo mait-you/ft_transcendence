@@ -164,7 +164,7 @@ async function main() {
 			event_location: "Casablanca - Student Lounge",
 			event_capacity: 35,
 			remaining_tickets: 35,
-			price: 5.0,
+			price: 15.0,
 			event_status: "rejected" as const,
 			rejection_reason: "Please clarify the event schedule and overnight safety plan.",
 			organizer_id: organizer.id,
@@ -215,7 +215,7 @@ async function main() {
 			event_location: "Marrakech - Sports Complex",
 			event_capacity: 32,
 			remaining_tickets: 32,
-			price: 5.0,
+			price: 15.0,
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer.id,
@@ -333,7 +333,7 @@ async function main() {
 			event_location: "Marrakech - Medina Hall",
 			event_capacity: 48,
 			remaining_tickets: 29,
-			price: 8.0,
+			price: 10.0,
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer.id,
@@ -784,7 +784,6 @@ async function main() {
 			event_status: true,
 		},
 	});
-	await prisma.tickets.deleteMany({ where: { ticket_code: { startsWith: "DEMO-" } } });
 	await prisma.notifications.deleteMany({ where: { id: { in: demoIds } } });
 	const publishedEvents = seededEvents.filter((event) => event.event_status === "published");
 	const pendingEvents = seededEvents.filter((event) => event.event_status === "pending");

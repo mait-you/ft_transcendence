@@ -8,19 +8,10 @@ import {
 } from "../controllers/notificationsController.js";
 
 const router = Router();
+const guards = [authenticateUser, authorizeRoles("ADMIN", "ORGANIZER", "USER")];
 
-router.get("/", authenticateUser, authorizeRoles("ADMIN", "ORGANIZER", "USER"), getNotifications);
-router.patch(
-	"/",
-	authenticateUser,
-	authorizeRoles("ADMIN", "ORGANIZER", "USER"),
-	readNotifications,
-);
-router.patch(
-	"/:id",
-	authenticateUser,
-	authorizeRoles("ADMIN", "ORGANIZER", "USER"),
-	readNotificationById,
-);
+router.get("/", ...guards, getNotifications);
+router.patch("/", ...guards, readNotifications);
+router.patch("/:id", ...guards, readNotificationById);
 
 export default router;

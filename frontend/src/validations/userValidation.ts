@@ -15,18 +15,7 @@ export const getProfileSchema = (t: TFunction) =>
 			.max(
 				VALIDATION_LIMITS.DISPLAY_NAME_MAX,
 				t("Profile.displayNameMax", { max: VALIDATION_LIMITS.DISPLAY_NAME_MAX }),
-			)
-			.optional(),
-		bio: z
-			.string()
-			.trim()
-			.max(400, t("Profile.bioMax", { max: 400 }))
-			.optional(),
-		location: z
-			.string()
-			.trim()
-			.max(100, t("Profile.locationMax", { max: 100 }))
-			.optional(),
+			),
 	});
 
 export type ProfileInput = z.infer<ReturnType<typeof getProfileSchema>>;

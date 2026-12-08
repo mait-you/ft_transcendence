@@ -5,9 +5,8 @@ import {
 	readUserNotificationById,
 } from "../services/notificationsService.js";
 import { emitToUser } from "../config/socket.js";
-import { STATUS_CODES } from "node:http";
 import { uuidSchema, stripBlankQueryParams } from "../validations/globalValidation.js";
-import { AppError } from "../utils/errors.js";
+import { AppError, sendError } from "../utils/errors.js";
 import { NotificationQuerySchema } from "../validations/notificationValidation.js";
 import type { NotificationQuery } from "../types/notification.types.js";
 
@@ -36,19 +35,7 @@ const getNotifications: RequestHandler = async (req: Request, res: Response) => 
 		};
 		res.json({ status: "success", data: resData });
 	} catch (err) {
-		if (err instanceof AppError) {
-			return res.status(err.statusCode).json({
-				status: "error",
-				...(err.code && { code: err.code }),
-				message: err.message,
-			});
-		}
-		console.error(`Error getting notifications: ${err}`);
-		res.status(500).json({
-			status: "error",
-			code: "INTERNAL_SERVER_ERROR",
-			message: STATUS_CODES[500],
-		});
+		return sendError(res, err, "Error getting notifications");
 	}
 };
 const readNotifications: RequestHandler = async (req: Request, res: Response) => {
@@ -58,12 +45,7 @@ const readNotifications: RequestHandler = async (req: Request, res: Response) =>
 		emitToUser(userId, "notification:read-all");
 		res.json({ status: "success", data: notifications });
 	} catch (err) {
-		console.error(`Error reading notifications: ${err}`);
-		res.status(500).json({
-			status: "error",
-			code: "INTERNAL_SERVER_ERROR",
-			message: STATUS_CODES[500],
-		});
+		return sendError(res, err, "Error reading notifications");
 	}
 };
 const readNotificationById: RequestHandler = async (req: Request, res: Response) => {
@@ -74,32 +56,21 @@ const readNotificationById: RequestHandler = async (req: Request, res: Response)
 			throw new AppError(400, "Invalid notification ID", "INVALID_NOTIFICATION_ID");
 		}
 		const notification = await readUserNotificationById(userId, notificationId);
+		const readAt = notification.read_at?.toISOString() ?? null;
 		emitToUser(userId, "notification:read", {
 			id: notification.id,
-			read_at: notification.read_at?.toISOString() ?? null,
+			read_at: readAt,
 		});
 		res.json({
 			status: "success",
 			data: {
 				id: notification.id,
-				read_at: notification.read_at?.toISOString() ?? null,
+				read_at: readAt,
 				is_read: notification.is_read,
 			},
 		});
 	} catch (err) {
-		if (err instanceof AppError) {
-			return res.status(err.statusCode).json({
-				status: "error",
-				...(err.code && { code: err.code }),
-				message: err.message,
-			});
-		}
-		console.error(`Error reading notification: ${err}`);
-		res.status(500).json({
-			status: "error",
-			code: "INTERNAL_SERVER_ERROR",
-			message: STATUS_CODES[500],
-		});
+		return sendError(res, err, "Error reading notification");
 	}
 };
 
