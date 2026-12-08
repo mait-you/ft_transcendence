@@ -15,7 +15,7 @@ import {
 	notifyEventChange,
 	notifyUser,
 } from "./notificationsService.js";
-import { deleteEventRecord } from "./eventService.js";
+import { deleteEventRecord, removeCoverIfUnused } from "./eventService.js";
 import {
 	disconnectUser,
 	emitAdminRefresh,
@@ -269,7 +269,7 @@ async function publishUserDeletion(
 
 	await removeImage(snapshot.avatar_path, "avatar");
 	for (const event of snapshot.events) {
-		await removeImage(event.cover_path, "cover");
+		await removeCoverIfUnused(event.cover_path);
 	}
 	for (const application of snapshot.organizer_applications) {
 		await removePdf(application.document_path);
