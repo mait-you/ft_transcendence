@@ -18,7 +18,7 @@ export const AuthLayout = ({ children, currentPage }: AuthLayoutProps) => {
 		<div className="flex flex-1">
 			<div
 				data-theme="dark"
-				className="bg-linear-to-br from-primary-secondary to-surface-sunken hidden lg:flex md:w-[45%] py-12 px-10 flex-col justify-between relative overflow-hidden border-r border-default/40 before:absolute before:-top-32 before:-right-50 before:w-130 before:h-130 before:bg-primary before:rounded-full before:opacity-35 before:pointer-events-none after:absolute after:-bottom-60 after:-left-50 after:w-130 after:h-130 after:bg-highlight after:rounded-full after:opacity-25 after:pointer-events-none"
+				className="bg-linear-to-br from-indigo-900 to-neutral-1000 hidden lg:flex md:w-[45%] py-12 px-10 flex-col justify-between relative overflow-hidden border-r border-default/40 before:absolute before:-top-32 before:-right-50 before:w-130 before:h-130 before:bg-primary before:rounded-full before:opacity-35 before:pointer-events-none after:absolute after:-bottom-60 after:-left-50 after:w-130 after:h-130 after:bg-highlight after:rounded-full after:opacity-25 after:pointer-events-none"
 			>
 				<div className="relative z-10">
 					<Button
