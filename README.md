@@ -14,7 +14,7 @@ _This project has been created as part of the 42 curriculum by ariyad, mait-you,
 
 - **Docker Engine** `24+` & **Docker Compose** `v2.20+`
 - **GNU Make** `3.81+` & **OpenSSL** `1.1+` / `3.x`
-- **Node.js** `24+` & **npm** _(optional, for local lint/typecheck)_
+- **Node.js** `24+` & **npm** _(optional, for local typecheck)_
 - **Google Chrome** _(latest stable)_
 
 ### Setup & Run
@@ -56,8 +56,8 @@ _This project has been created as part of the 42 curriculum by ariyad, mait-you,
 - `make down` / `make restart` / `make logs` / `make ps` — manage containers
 - `make clean` — remove containers and volumes (`docker compose down -v`)
 - `make fclean` — remove containers, volumes, images, and local TLS certs
-- `npm run lint` · `npm run format:check` · `npm run typecheck`
-- Backup & restore docs: [scripts/BACKUP.md](scripts/BACKUP.md), [scripts/RESTORE.md](scripts/RESTORE.md), [monitoring/README.md](monitoring/README.md)
+- `npm --prefix frontend run typecheck` · `npm --prefix backend run typecheck`
+- Backup & restore scripts: [scripts/backup.sh](scripts/backup.sh), [scripts/restore.sh](scripts/restore.sh)
 
 ---
 
