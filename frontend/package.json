@@ -7,7 +7,6 @@
 		"dev": "vite",
 		"build": "tsc -b && vite build",
 		"typecheck": "tsc -b",
-		"test": "vitest run --passWithNoTests",
 		"preview": "vite preview"
 	},
 	"dependencies": {
