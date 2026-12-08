@@ -118,7 +118,7 @@ files remain untouched.
 - Data is recovered only up to the time of the selected backup. Backups run
   daily at 00:00 UTC with about seven days of retention; nearly 24 hours of
   changes could be lost even when backups run successfully.
-- Uploaded images live separately in the `profile_uploads` Docker volume.
+- Uploaded images live separately in the `uploads` Docker volume.
   The database restores their **URLs**, not the image files.
 - This is a logical restore test on the existing PostgreSQL server, not a test
   of complete host failure. Copy backups to secure off-host storage for that.
