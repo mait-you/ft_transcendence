@@ -1106,6 +1106,7 @@
 			"partialHistoryBadge": "Partial history",
 			"partialHistorySummary": "{{observed}}/{{total}} days ({{percent}}% coverage)",
 			"responseTime": "Response time",
+			"responseTimeValue": "{{value}} ms",
 			"todayLabel": "{{date}} (Today)",
 			"todayPartialNote": "Today (in progress)",
 			"unavailable": "Unavailable",

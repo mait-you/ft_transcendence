@@ -183,6 +183,8 @@ services:
         environment:
             GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:?Grafana user is required}
             GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Grafana password is required}
+            GF_SECURITY_COOKIE_SECURE: "true"
+            GF_SECURITY_SECRET_KEY: ${GRAFANA_SECRET_KEY:?Grafana secret key is required}
             GF_AUTH_ANONYMOUS_ENABLED: "false"
             GF_USERS_ALLOW_SIGN_UP: "false"
             GF_METRICS_ENABLED: "false"

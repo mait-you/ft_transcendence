@@ -12,36 +12,44 @@ export const getHealth = async (_: Request, res: Response): Promise<void> => {
 	res.status(result.status === "unhealthy" ? 503 : 200).json(result);
 };
 
-async function checkFrontend(): Promise<ServiceHealth> {
+async function probeHttpService(
+	url: string,
+	fallbackStatus: ServiceHealth["status"],
+	label: string,
+): Promise<ServiceHealth> {
 	const start = performance.now();
 	const emptyMonitoring = createEmptyMonitoring();
 
 	try {
-		const response = await fetch("http://frontend:5173/", {
+		const response = await fetch(url, {
 			signal: AbortSignal.timeout(3000),
 		});
-		const resTimeMs = performance.now() - start;
+		void response.body?.cancel();
+		const resTimeMs = Math.round((performance.now() - start) * 100) / 100;
 		return {
-			status: response.ok ? "up" : "down",
-			responseTimeMs: Math.floor(resTimeMs * 100) / 100,
+			status: response.ok ? "up" : fallbackStatus,
+			responseTimeMs: response.ok ? resTimeMs : null,
 			...emptyMonitoring,
 		};
 	} catch (error) {
-		console.error("frontend check failed", error);
+		if (fallbackStatus === "down") {
+			console.error(`${label} check failed`, error);
+		}
 		return {
-			status: "down",
+			status: fallbackStatus,
 			responseTimeMs: null,
 			...emptyMonitoring,
 		};
 	}
 }
 
-function checkBackend(): ServiceHealth {
-	return {
-		status: "up",
-		responseTimeMs: null,
-		...createEmptyMonitoring(),
-	};
+async function checkFrontend(): Promise<ServiceHealth> {
+	return probeHttpService("http://frontend:5173/", "down", "frontend");
+}
+
+async function checkBackend(): Promise<ServiceHealth> {
+	const port = process.env.PORT || "3000";
+	return probeHttpService(`http://127.0.0.1:${port}/`, "up", "backend");
 }
 
 async function getDockerHealth() {
