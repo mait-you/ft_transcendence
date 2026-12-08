@@ -99,7 +99,7 @@ export const MyTickets = () => {
 	} as const;
 
 	return (
-		<section className="mx-auto w-full max-w-3xl px-4 py-10 md:py-16">
+		<section className="mx-auto w-full max-w-content px-4 py-10 md:py-16">
 			<header className="mb-8 flex flex-col items-center gap-4 text-center">
 				<Chip>{t("MyTickets.badge")}</Chip>
 				<h1 className="font-display text-3xl font-bold tracking-tight text-default md:text-5xl lg:text-6xl">
@@ -138,8 +138,9 @@ export const MyTickets = () => {
 											t("MyTickets.locationNotProvided")}
 									</span>
 								</p>
-								<button
-									type="button"
+								<Button
+									variant="ghost"
+									size="sm"
 									onClick={() =>
 										setSelectedEvent({
 											eventId: ticket.event_id,
@@ -149,10 +150,10 @@ export const MyTickets = () => {
 									ref={(element) => {
 										eventTriggerRefs.current[ticket.id] = element;
 									}}
-									className="mt-3 inline-block text-sm font-medium text-primary underline-offset-4 hover:underline"
+									className="mt-3 h-auto min-w-0 p-0 text-sm font-medium text-primary underline-offset-4 hover:underline"
 								>
 									{t("MyTickets.viewEvent")}
-								</button>
+								</Button>
 							</div>
 							<div className="mt-4 flex items-center justify-between gap-2 md:mt-0 md:justify-end">
 								<Chip

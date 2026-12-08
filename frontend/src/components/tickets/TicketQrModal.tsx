@@ -41,7 +41,7 @@ export const TicketQrModal = ({ ticket, onClose }: TicketQrModalProps) => {
 					<Modal.Body className="flex flex-col items-center gap-4">
 						{ticket && (
 							<>
-								{/* Keep a light background for scanning in every theme. */}
+								{/* Keep a light background and dark token foreground for scanning in every theme. */}
 								<QRCodeSVG
 									className="rounded-md"
 									value={checkInUrl}
@@ -49,7 +49,8 @@ export const TicketQrModal = ({ ticket, onClose }: TicketQrModalProps) => {
 									level="M"
 									marginSize={4}
 									title={t("MyTickets.qrTitle")}
-									fgColor="#17162e"
+									bgColor="var(--color-neutral-0)"
+									fgColor="var(--color-neutral-900)"
 								/>
 								<div className="flex w-full flex-col gap-2 text-center">
 									<p className="break-all font-mono text-xs text-secondary">

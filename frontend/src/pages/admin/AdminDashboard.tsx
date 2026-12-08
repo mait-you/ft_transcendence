@@ -11,8 +11,7 @@ import { EventCoverImage } from "@/components/events/EventCoverImage";
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { DashboardStatCard } from "@/components/layout/dashboard/DashboardStatCard";
 import { statusMap } from "@/components/layout/dashboard/constants";
-import { Alert, Button, Chip, ResultsState } from "@/components/ui";
-import { buttonStyles } from "@/components/ui/Button/buttonStyles";
+import { Alert, Button, buttonStyles, Chip, ResultsState } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { fetchAdminDashboard } from "@/services/adminDashboardService";
@@ -94,7 +93,7 @@ export const AdminDashboard = () => {
 							variant="secondary"
 							size="sm"
 							isDisabled={isFetching}
-							onPress={() => void refetch()}
+							onClick={() => void refetch()}
 						>
 							{t("AdminDashboard.retry")}
 						</Button>
@@ -136,7 +135,7 @@ export const AdminDashboard = () => {
 										key={option}
 										size="sm"
 										variant={range === option ? "primary" : "tertiary"}
-										onPress={() => setRange(option)}
+										onClick={() => setRange(option)}
 									>
 										{t(`AdminDashboard.range${option}`)}
 									</Button>

@@ -149,7 +149,7 @@ export const OrganizerApplicationStatus = ({
 											variant="secondary"
 											size="sm"
 											isDisabled={isWithdrawing}
-											onPress={() => setShowWithdrawConfirmation(false)}
+											onClick={() => setShowWithdrawConfirmation(false)}
 										>
 											{t("BecomeOrganizer.withdrawCancel")}
 										</Button>
@@ -157,7 +157,7 @@ export const OrganizerApplicationStatus = ({
 											variant="danger"
 											size="sm"
 											isPending={isWithdrawing}
-											onPress={() => void handleWithdraw()}
+											onClick={() => void handleWithdraw()}
 										>
 											{t("BecomeOrganizer.withdraw")}
 										</Button>

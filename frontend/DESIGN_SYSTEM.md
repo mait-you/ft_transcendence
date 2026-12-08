@@ -14,6 +14,7 @@ Welcome to the **Eventra Design System**! This guide is for all frontend team me
     	Chip,
     	Link,
     	Pagination,
+    	ProgressBar,
     	ResultsState,
     	SearchField,
     } from "@/components/ui";

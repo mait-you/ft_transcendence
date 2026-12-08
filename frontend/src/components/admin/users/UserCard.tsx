@@ -1,5 +1,5 @@
 import { Card, Separator } from "@heroui/react";
-import { Avatar, Chip } from "@/components/ui";
+import { Avatar, Button, Chip } from "@/components/ui";
 import { useTranslation } from "react-i18next";
 import { formatDate } from "@/utils/formatDate";
 import { getRoleLabel } from "@/utils/roleText";
@@ -36,7 +36,7 @@ export const UserCard = ({
 	const isProtected = Boolean(isCurrent || user.user_role === "ADMIN");
 
 	return (
-		<Card className="rounded-xl border-thin border-default bg-surface-raised p-4 shadow-sm">
+		<Card className="rounded-xl border-thin border-default bg-surface-raised p-4 shadow-raised">
 			<Card.Header className="flex items-start justify-between gap-3 p-0">
 				<div className="flex items-center gap-3 min-w-0">
 					<Avatar
@@ -61,16 +61,17 @@ export const UserCard = ({
 				</div>
 
 				<div className="flex items-center gap-1.5">
-					<button
-						type="button"
-						className={`inline-flex items-center gap-1 transition-transform ${
+					<Button
+						variant="ghost"
+						size="sm"
+						className={`h-auto min-w-0 p-0 inline-flex items-center gap-1 transition-transform ${
 							isProtected
 								? "cursor-default opacity-80"
 								: "cursor-pointer hover:scale-105"
 						}`}
-						disabled={isProtected}
+						isDisabled={isProtected}
 						onClick={() => !isProtected && onChangeRole?.(user)}
-						title={
+						aria-label={
 							isCurrent
 								? t("AdminUsers.actions.cannotChangeSelfRole")
 								: user.user_role === "ADMIN"
@@ -85,7 +86,7 @@ export const UserCard = ({
 						>
 							{getRoleLabel(user.user_role, t)}
 						</Chip>
-					</button>
+					</Button>
 					<Chip
 						color={user.is_active ? "success" : "danger"}
 						variant="secondary"

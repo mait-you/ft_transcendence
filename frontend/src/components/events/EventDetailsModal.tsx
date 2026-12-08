@@ -204,7 +204,7 @@ export const EventDetailsModal = ({
 										<Button
 											size="sm"
 											variant="secondary"
-											onPress={refetchCheckout}
+											onClick={refetchCheckout}
 											className="mt-3"
 										>
 											{t("EventDetails.purchase.checkAgain")}

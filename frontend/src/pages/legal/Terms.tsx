@@ -6,14 +6,14 @@ export const Terms = () => {
 	const { t } = useTranslation();
 
 	return (
-		<section className="mx-auto w-full max-w-3xl px-4 py-12 md:py-16 text-start">
+		<section className="mx-auto w-full max-w-content px-4 py-12 md:py-16 text-start">
 			<header className="mb-8 flex flex-col items-start gap-3">
 				<Chip>{t("Terms.badge")}</Chip>
 				<h1 className="font-display text-3xl font-bold tracking-tight text-default md:text-4xl">
 					{t("Terms.title")}
 				</h1>
 				<p className="text-xs font-medium text-tertiary">{t("Terms.lastUpdated")}</p>
-				<p className="text-base leading-relaxed text-secondary">{t("Terms.intro")}</p>
+				<p className="text-md leading-relaxed text-secondary">{t("Terms.intro")}</p>
 			</header>
 
 			<div className="space-y-4">

@@ -64,7 +64,7 @@ export const ResultsState = ({
 			<Alert variant="danger" title={error.title ?? error.message} className={styles.error()}>
 				{error.title && <span className="block">{error.message}</span>}
 				{onRetry && (
-					<Button size="sm" variant="primary" onPress={onRetry} className="mt-3">
+					<Button size="sm" variant="primary" onClick={onRetry} className="mt-3">
 						{t("ResultsState.tryAgain")}
 					</Button>
 				)}
