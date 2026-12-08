@@ -6,7 +6,6 @@ import { z } from "zod";
 
 import { Alert, Button, ProgressBar } from "@/components/ui";
 import { useSubmitOrganizerApplication } from "@/hooks";
-import type { OrganizerApplication } from "@/types";
 import { getOrganizerApplicationSchema } from "@/validations/organizerApplicationValidation";
 
 import { PdfUploadField } from "./PdfUploadField";
@@ -17,7 +16,7 @@ type FormErrors = {
 };
 
 type OrganizerApplicationFormProps = {
-	onSubmitted: (application: OrganizerApplication) => void;
+	onSubmitted: () => void;
 };
 
 export const OrganizerApplicationForm = ({ onSubmitted }: OrganizerApplicationFormProps) => {
@@ -70,7 +69,7 @@ export const OrganizerApplicationForm = ({ onSubmitted }: OrganizerApplicationFo
 		if (application) {
 			setReason("");
 			setPdfFile(null);
-			onSubmitted(application);
+			onSubmitted();
 		}
 	};
 

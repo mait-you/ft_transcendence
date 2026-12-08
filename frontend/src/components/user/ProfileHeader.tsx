@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AlertDialog, Form, Input, toast } from "@heroui/react";
 import { useObjectUrl } from "@reactuses/core";
 import { useTranslation } from "react-i18next";
@@ -33,6 +33,7 @@ export const ProfileHeader = ({
 	removeAvatar,
 }: ProfileHeaderProps) => {
 	const { t, i18n } = useTranslation();
+	const fileInputRef = useRef<HTMLInputElement>(null);
 	const [isRemoveDialogOpen, setIsRemoveDialogOpen] = useState(false);
 	const [selectedAvatar, setSelectedAvatar] = useState<File | null>(null);
 
@@ -52,13 +53,11 @@ export const ProfileHeader = ({
 	};
 
 	const openPicker = () => {
-		const input = document.getElementById("avatar-file");
-		if (!(input instanceof HTMLInputElement)) {
+		if (!fileInputRef.current) {
 			return;
 		}
-
-		input.value = "";
-		input.click();
+		fileInputRef.current.value = "";
+		fileInputRef.current.click();
 	};
 
 	const getImageValidationMessage = (file: File) => {
@@ -81,9 +80,8 @@ export const ProfileHeader = ({
 
 		const validationMessage = getImageValidationMessage(file);
 		if (validationMessage) {
-			const input = document.getElementById("avatar-file");
-			if (input instanceof HTMLInputElement) {
-				input.value = "";
+			if (fileInputRef.current) {
+				fileInputRef.current.value = "";
 			}
 			setError(validationMessage);
 			return;
@@ -95,11 +93,8 @@ export const ProfileHeader = ({
 	};
 
 	const handleCancel = () => {
-		if (selectedAvatar) {
-			const input = document.getElementById("avatar-file");
-			if (input instanceof HTMLInputElement) {
-				input.value = "";
-			}
+		if (selectedAvatar && fileInputRef.current) {
+			fileInputRef.current.value = "";
 		}
 
 		clearError();
@@ -274,7 +269,7 @@ export const ProfileHeader = ({
 				}}
 			>
 				<Input
-					id="avatar-file"
+					ref={fileInputRef}
 					name="avatar"
 					type="file"
 					accept="image/jpeg,image/png,image/webp"

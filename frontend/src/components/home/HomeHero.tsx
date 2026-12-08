@@ -38,7 +38,7 @@ export const HomeHero = ({ event, loading, error, onRetry, search }: HomeHeroPro
 
 	return (
 		<section className="relative isolate rounded-lg border-thin border-default bg-surface-raised/20 shadow-raised backdrop-blur-xs">
-			<div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-lg">
+			<div className="pointer-events-none absolute inset-0 -z-10 rounded-lg">
 				<div className="absolute -inset-s-24 -top-24 size-80 rounded-full bg-primary/18 blur-3xl" />
 				<div className="absolute inset-e-1/3 -bottom-32 size-72 rounded-full bg-highlight/10 blur-3xl" />
 			</div>
@@ -49,7 +49,7 @@ export const HomeHero = ({ event, loading, error, onRetry, search }: HomeHeroPro
 						{t("Navbar.brandName")}
 					</Chip>
 
-					<h1 className="wrap-anywhere font-display text-[clamp(2rem,5vw,3.75rem)] leading-tight font-bold tracking-tight text-default rtl:tracking-normal">
+					<h1 className="wrap-anywhere font-display text-7xl leading-tight font-bold tracking-tight text-default rtl:tracking-normal">
 						{t("HomeHero.titleStart")}{" "}
 						<span className="text-primary">{t("HomeHero.titleEmphasis")}</span>
 						{titleEnd && ` ${titleEnd}`}
