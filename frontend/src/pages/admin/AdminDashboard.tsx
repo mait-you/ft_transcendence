@@ -11,8 +11,7 @@ import { EventCoverImage } from "@/components/events/EventCoverImage";
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { DashboardStatCard } from "@/components/layout/dashboard/DashboardStatCard";
 import { statusMap } from "@/components/layout/dashboard/constants";
-import { Alert, Button, Chip, ResultsState } from "@/components/ui";
-import { buttonStyles } from "@/components/ui/Button/buttonStyles";
+import { Alert, Button, buttonStyles, Chip, ResultsState } from "@/components/ui";
 import { ROUTES } from "@/constants";
 import { useAuth } from "@/hooks/auth/useAuth";
 import { fetchAdminDashboard } from "@/services/adminDashboardService";
@@ -22,6 +21,14 @@ import { getApiErrorMessage } from "@/utils/apiError";
 const ranges: DashboardRange[] = ["7d", "30d", "90d"];
 const panelClass =
 	"min-w-0 rounded-xl border-thin border-default bg-surface-raised p-5 shadow-raised";
+
+function formatEventDate(formatter: Intl.DateTimeFormat, value: string) {
+	const parsed = new Date(value);
+	if (Number.isNaN(parsed.getTime())) {
+		return value;
+	}
+	return formatter.format(parsed);
+}
 
 export const AdminDashboard = () => {
 	const { t, i18n } = useTranslation();
@@ -88,17 +95,19 @@ export const AdminDashboard = () => {
 
 			{isError && (
 				<Alert variant="danger" title={t("AdminDashboard.loadError")}>
-					<div className="flex flex-wrap items-center gap-3">
-						<p>{t(getApiErrorMessage(error, "AdminDashboard.loadErrorDescription"))}</p>
+					<span className="flex flex-wrap items-center gap-3">
+						<span>
+							{t(getApiErrorMessage(error, "AdminDashboard.loadErrorDescription"))}
+						</span>
 						<Button
 							variant="secondary"
 							size="sm"
 							isDisabled={isFetching}
-							onPress={() => void refetch()}
+							onClick={() => void refetch()}
 						>
 							{t("AdminDashboard.retry")}
 						</Button>
-					</div>
+					</span>
 				</Alert>
 			)}
 			<section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -136,7 +145,7 @@ export const AdminDashboard = () => {
 										key={option}
 										size="sm"
 										variant={range === option ? "primary" : "tertiary"}
-										onPress={() => setRange(option)}
+										onClick={() => setRange(option)}
 									>
 										{t(`AdminDashboard.range${option}`)}
 									</Button>
@@ -199,6 +208,7 @@ export const AdminDashboard = () => {
 													<LuCalendarDays className="size-5" />
 													{event.coverPath && (
 														<EventCoverImage
+															key={event.coverPath}
 															src={event.coverPath}
 															isPublished={
 																event.status === "published"
@@ -223,7 +233,7 @@ export const AdminDashboard = () => {
 														dateTime={event.startDate}
 														className="mt-1 block text-xs text-secondary"
 													>
-														{date.format(new Date(event.startDate))}
+														{formatEventDate(date, event.startDate)}
 													</time>
 													<p className="mt-1 text-xs text-secondary">
 														{t("AdminDashboard.eventTickets", {

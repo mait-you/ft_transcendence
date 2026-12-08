@@ -6,6 +6,7 @@ import { Avatar, Chip, Alert, Button, Pagination, ResultsState } from "@/compone
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { formatDate } from "@/utils/formatDate";
 import { useLanguage } from "@/hooks/language/useLanguage";
+import { useAdminRefresh } from "@/hooks/useAdminRefresh";
 import {
 	fetchAdminOrganizerApplications,
 	approveOrganizerApplication,
@@ -33,25 +34,47 @@ export const OrganizerApplications = () => {
 
 	const [applications, setApplications] = useState<AdminOrganizerApplication[]>([]);
 	const [resultsStatus, setResultsStatus] = useState<ResultTypes>("loading");
+	const [loadError, setLoadError] = useState<string | null>(null);
 	const [actionError, setActionError] = useState<string | null>(null);
 	const [actionLoadingId, setActionLoadingId] = useState<string | null>(null);
 	const [openingPdfId, setOpeningPdfId] = useState<string | null>(null);
+	const [refreshKey, setRefreshKey] = useState(0);
 
 	useEffect(() => {
+		let cancelled = false;
+
 		const loadApplications = async () => {
 			setResultsStatus("loading");
 			setActionError(null);
+			setLoadError(null);
 			try {
 				const data = await fetchAdminOrganizerApplications();
+				if (cancelled) {
+					return;
+				}
 				setApplications(data);
+				// A live refresh can shrink the list below the current page.
+				setCurrentPage((page) =>
+					Math.min(page, Math.max(Math.ceil(data.length / limit), 1)),
+				);
 				setResultsStatus(data.length === 0 ? "empty" : "results");
-			} catch {
+			} catch (err) {
+				if (cancelled) {
+					return;
+				}
+				setLoadError(getApiErrorMessage(err, "AdminApplications.errorLoadFailed"));
 				setResultsStatus("error");
 			}
 		};
 
 		loadApplications();
-	}, []);
+
+		return () => {
+			cancelled = true;
+		};
+	}, [refreshKey, t]);
+
+	useAdminRefresh("applications", () => setRefreshKey((prev) => prev + 1));
 
 	const paginatedApplications = applications.slice(
 		(currentPage - 1) * limit,
@@ -125,7 +148,11 @@ export const OrganizerApplications = () => {
 
 			<ResultsState
 				loading={resultsStatus === "loading"}
-				error={resultsStatus === "error" ? t("AdminApplications.errorLoadFailed") : null}
+				error={
+					resultsStatus === "error"
+						? t(loadError ?? "AdminApplications.errorLoadFailed")
+						: null
+				}
 				isEmpty={
 					resultsStatus === "empty" ||
 					(resultsStatus === "results" && applications.length === 0)
@@ -134,6 +161,7 @@ export const OrganizerApplications = () => {
 				layout="list"
 				skeletonCount={limit}
 				skeletonClassName="h-16 min-w-full bg-surface-raised"
+				onRetry={() => setRefreshKey((prev) => prev + 1)}
 			>
 				<div className="hidden md:block">
 					<Table>

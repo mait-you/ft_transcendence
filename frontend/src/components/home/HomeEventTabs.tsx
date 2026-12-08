@@ -1,5 +1,5 @@
-import { Tabs } from "@heroui/react";
 import { useEffect, useMemo, useState } from "react";
+import { Tabs } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 
 import dayjs from "dayjs";
@@ -45,36 +45,24 @@ const getTabFilters = (tab: EventTab, categoryId?: string): EventFilters => {
 export interface HomeEventTabsProps {
 	categoryId?: string;
 	advancedFilters?: EventFilters;
+	allDatesSelected?: boolean;
 	onClearDateRange?: () => void;
+	page: number;
+	onPageChange: (page: number) => void;
+	onFirstSettled?: () => void;
 }
 
 export const HomeEventTabs = ({
 	categoryId,
 	advancedFilters,
+	allDatesSelected = false,
 	onClearDateRange,
+	page,
+	onPageChange,
+	onFirstSettled,
 }: HomeEventTabsProps) => {
 	const { t } = useTranslation();
 	const [activeTab, setActiveTab] = useState<EventTab>("all");
-	const filterKey = JSON.stringify({
-		activeTab,
-		categoryId,
-		advancedFilters: advancedFilters ?? {},
-	});
-
-	const [paginationState, setPaginationState] = useState({
-		key: filterKey,
-		page: 1,
-	});
-
-	// reset to page 1 if the filters differ.
-	const page = paginationState.key === filterKey ? paginationState.page : 1;
-	const setPage = (page: number) => {
-		setPaginationState({ key: filterKey, page });
-	};
-	useEffect(() => {
-		// eslint-disable-next-line react-hooks/set-state-in-effect
-		setPaginationState({ key: filterKey, page: 1 });
-	}, [filterKey]);
 
 	const tabFilters = useMemo(() => getTabFilters(activeTab, categoryId), [activeTab, categoryId]);
 	const filters = useMemo<EventFilters>(() => {
@@ -82,30 +70,48 @@ export const HomeEventTabs = ({
 			Object.entries(advancedFilters ?? {}).filter(([, value]) => value !== undefined),
 		) as EventFilters;
 		const hasCustomRange = Boolean(defined.from || defined.to);
-		if (hasCustomRange) {
-			return {
-				...tabFilters,
-				...defined,
-				upcoming: undefined,
-				from: defined.from,
-				to: defined.to,
-				categoryId: defined.categoryId ?? categoryId,
-				sort: defined.sort ?? tabFilters.sort,
-			};
-		}
+		const upcoming =
+			hasCustomRange || (activeTab === "all" && allDatesSelected)
+				? undefined
+				: tabFilters.upcoming;
+
+		const fromDate = hasCustomRange ? defined.from : tabFilters.from;
+		const toDate = hasCustomRange ? defined.to : tabFilters.to;
+
 		return {
 			...tabFilters,
 			...defined,
-			from: defined.from ?? tabFilters.from,
-			to: defined.to ?? tabFilters.to,
+			upcoming,
+			from: fromDate,
+			to: toDate,
 			categoryId: defined.categoryId ?? categoryId,
 			sort: defined.sort ?? tabFilters.sort,
 		};
-	}, [tabFilters, advancedFilters, categoryId]);
+	}, [tabFilters, advancedFilters, allDatesSelected, activeTab, categoryId]);
 	const { events, meta: pagination, loading, error, refetch } = useEventPage(filters, page, 6);
 
+	useEffect(() => {
+		if (!loading) {
+			onFirstSettled?.();
+		}
+	}, [loading, onFirstSettled]);
+
+	// Out-of-range pages (e.g. a shared ?page=5 link) must fall back to the last page.
+	useEffect(() => {
+		if (pagination.totalPages > 0 && page > pagination.totalPages) {
+			onPageChange(pagination.totalPages);
+		}
+	}, [page, pagination.totalPages, onPageChange]);
+
+	const hasActiveFilters =
+		Boolean(categoryId) ||
+		activeTab !== "all" ||
+		Object.entries(advancedFilters ?? {}).some(
+			([key, value]) => key !== "sort" && value !== undefined,
+		);
+
 	const tabs = [
-		{ id: "all", label: t("HomeEventTabs.all") },
+		{ id: "all", label: t("HomeEventTabs.allUpcoming") },
 		{ id: "weekend", label: t("HomeEventTabs.thisWeekend") },
 		{ id: "today", label: t("HomeEventTabs.today") },
 		{ id: "week", label: t("HomeEventTabs.thisWeek") },
@@ -129,6 +135,7 @@ export const HomeEventTabs = ({
 						onSelectionChange={(key) => {
 							setActiveTab(String(key) as EventTab);
 							onClearDateRange?.();
+							onPageChange(1);
 						}}
 						className="min-w-0 max-w-full w-fit"
 					>
@@ -157,7 +164,7 @@ export const HomeEventTabs = ({
 				loading={loading}
 				error={error}
 				isEmpty={events.length === 0}
-				emptyMessage={t("Home.eventsEmpty")}
+				emptyMessage={t(hasActiveFilters ? "Home.eventsNoResults" : "Home.eventsEmpty")}
 				layout="grid"
 				skeletonClassName="h-100 rounded-2xl sm:h-125"
 				skeletonCount={6}
@@ -175,8 +182,8 @@ export const HomeEventTabs = ({
 					<Pagination
 						page={page}
 						totalPages={pagination.totalPages}
-						onPageChange={setPage}
-						className="max-w-full"
+						onPageChange={onPageChange}
+						className="max-w-full max-sm:[&_[data-slot=pagination-content]]:flex-wrap max-sm:[&_[data-slot=pagination-content]]:justify-center"
 					/>
 				)}
 			</div>

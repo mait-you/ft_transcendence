@@ -150,6 +150,9 @@ export const socketModule = {
 	initSocket: vi.fn(),
 	emitToUser: vi.fn(() => true),
 	emitNotification: vi.fn(() => true),
+	emitEventInventory: vi.fn(() => true),
+	emitAdminRefresh: vi.fn(() => true),
+	syncAdminRoom: vi.fn(() => true),
 	disconnectUser: vi.fn(),
 };
 

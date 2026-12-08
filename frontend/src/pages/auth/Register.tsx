@@ -80,7 +80,9 @@ export const Register = () => {
 			login(user, accessToken);
 			navigate(ROUTES.HOME, { replace: true });
 		} catch (err) {
-			console.error("Auto-login failed after registration:", err);
+			if (import.meta.env.DEV) {
+				console.error("Auto-login failed after registration:", err);
+			}
 			navigate(`${ROUTES.LOGIN}?registered=true`, { replace: true });
 		} finally {
 			setLoading(false);

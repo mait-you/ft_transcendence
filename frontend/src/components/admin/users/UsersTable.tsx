@@ -2,6 +2,7 @@ import { Avatar, Chip, ResultsState } from "@/components/ui";
 import { Table } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import { formatDate } from "@/utils/formatDate";
+import { getRoleLabel } from "@/utils/roleText";
 import { useLanguage } from "@/hooks/language/useLanguage";
 import type { AdminUserView } from "@/types";
 import { UserActionButtons } from "./UserActionButtons";
@@ -25,6 +26,8 @@ export interface UsersTableProps {
 	onChangeRole?: (user: AdminUserView) => void;
 	onToggleStatus?: (user: AdminUserView) => void;
 	onDeleteUser?: (user: AdminUserView) => void;
+	errorMessage?: string | null;
+	onRetry?: () => void;
 }
 
 export const UsersTable = ({
@@ -37,6 +40,8 @@ export const UsersTable = ({
 	onChangeRole,
 	onToggleStatus,
 	onDeleteUser,
+	errorMessage,
+	onRetry,
 }: UsersTableProps) => {
 	const { t } = useTranslation();
 	const { language } = useLanguage();
@@ -44,7 +49,11 @@ export const UsersTable = ({
 	return (
 		<ResultsState
 			loading={resultsStatus === "loading"}
-			error={resultsStatus === "error" ? t("AdminUsers.table.errorLoadFailed") : null}
+			error={
+				resultsStatus === "error"
+					? t(errorMessage ?? "AdminUsers.table.errorLoadFailed")
+					: null
+			}
 			isEmpty={
 				resultsStatus === "empty" ||
 				(resultsStatus === "results" && totalFilteredCount === 0)
@@ -53,6 +62,7 @@ export const UsersTable = ({
 			layout="list"
 			skeletonCount={skeletonCount}
 			skeletonClassName="h-16 min-w-full bg-surface-raised"
+			onRetry={onRetry}
 		>
 			{/* Desktop Table View */}
 			<div className="hidden md:block">
@@ -117,7 +127,7 @@ export const UsersTable = ({
 													variant="secondary"
 													size="sm"
 												>
-													{user.user_role}
+													{getRoleLabel(user.user_role, t)}
 												</Chip>
 											</Table.Cell>
 

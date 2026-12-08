@@ -16,14 +16,17 @@ export const AuthLayout = ({ children, currentPage }: AuthLayoutProps) => {
 
 	return (
 		<div className="flex flex-1">
-			<div className="bg-linear-to-br from-indigo-900 to-neutral-1000 hidden lg:flex md:w-[45%] py-12 px-10 flex-col justify-between relative overflow-hidden border-r border-white/5 before:absolute before:-top-32 before:-right-50 before:w-130 before:h-130 before:bg-primary before:rounded-full before:opacity-35 before:pointer-events-none after:absolute after:-bottom-60 after:-left-50 after:w-130 after:h-130 after:bg-highlight after:rounded-full after:opacity-25 after:pointer-events-none">
+			<div
+				data-theme="dark"
+				className="bg-linear-to-br from-indigo-900 to-neutral-1000 hidden lg:flex md:w-[45%] py-12 px-10 flex-col justify-between relative overflow-hidden border-r border-default/40 before:absolute before:-top-32 before:-right-50 before:w-130 before:h-130 before:bg-primary before:rounded-full before:opacity-35 before:pointer-events-none after:absolute after:-bottom-60 after:-left-50 after:w-130 after:h-130 after:bg-highlight after:rounded-full after:opacity-25 after:pointer-events-none"
+			>
 				<div className="relative z-10">
 					<Button
 						variant="ghost"
-						onPress={() => navigate(ROUTES.HOME)}
+						onClick={() => navigate(ROUTES.HOME)}
 						className="p-0 h-auto hover:bg-transparent -ml-1 inline-flex"
 					>
-						<span className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-white">
+						<span className="inline-flex items-center gap-2 font-display text-xl font-bold tracking-tight text-on-bold">
 							<img src={logo} alt="" className="size-8" />
 							{t("AuthLayout.brandName")}
 						</span>
@@ -35,29 +38,29 @@ export const AuthLayout = ({ children, currentPage }: AuthLayoutProps) => {
 						color="default"
 						variant="secondary"
 						size="sm"
-						className="uppercase tracking-wider font-semibold text-xs mb-5 bg-white/10 text-white/90 border border-white/10"
+						className="uppercase tracking-wider font-semibold text-xs mb-5 bg-surface-hovered/40 text-default border-thin border-default"
 					>
 						{t("AuthLayout.badge")}
 					</Chip>
-					<h1 className="font-display text-3xl font-bold tracking-tight text-white md:text-4xl lg:text-5xl xl:text-6xl leading-[1.15]">
+					<h1 className="font-display text-3xl font-bold tracking-tight text-on-bold md:text-4xl lg:text-5xl xl:text-6xl leading-[1.15]">
 						{t("AuthLayout.titlePart1")} <br /> {t("AuthLayout.titlePart2")}
 					</h1>
-					<p className="text-base text-white/50 mt-4 max-w-md leading-relaxed">
+					<p className="text-md text-secondary mt-4 max-w-compact leading-relaxed">
 						{t("AuthLayout.description")}
 					</p>
 				</div>
 
-				<div className="backdrop-blur-md bg-white/5 border border-white/10 rounded-xl p-4 flex items-center gap-3.5 mt-auto shadow-sm max-w-max relative z-10">
+				<div className="backdrop-blur-md bg-surface-raised/60 border-thin border-default rounded-xl p-4 flex items-center gap-3.5 mt-auto shadow-raised max-w-max relative z-10">
 					<Avatar
 						name={t("AuthLayout.testimonialAuthor")}
 						size="md"
-						className="border border-white/20"
+						className="border-thin border-default"
 					/>
 					<div className="flex flex-col min-w-0">
-						<p className="text-md text-white/90 italic">
+						<p className="text-md text-default italic">
 							{t("AuthLayout.testimonialQuote")}
 						</p>
-						<span className="text-sm text-neutral-300/90 font-medium mt-1">
+						<span className="text-sm text-secondary font-medium mt-1">
 							{t("AuthLayout.testimonialAuthor")} · {t("AuthLayout.testimonialRole")}
 						</span>
 					</div>
@@ -70,7 +73,7 @@ export const AuthLayout = ({ children, currentPage }: AuthLayoutProps) => {
 							{
 								id: "home",
 								label: t("AuthLayout.brandName"),
-								onPress: () => navigate(ROUTES.HOME),
+								onClick: () => navigate(ROUTES.HOME),
 							},
 							{
 								id: "current",
@@ -79,7 +82,7 @@ export const AuthLayout = ({ children, currentPage }: AuthLayoutProps) => {
 						]}
 					/>
 				</div>
-				<div className="max-w-xl w-full mx-auto my-auto py-8">{children}</div>
+				<div className="max-w-compact w-full mx-auto my-auto py-8">{children}</div>
 			</div>
 		</div>
 	);

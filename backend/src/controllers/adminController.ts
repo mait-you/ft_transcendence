@@ -27,21 +27,25 @@ import {
 	adminApproveOrganizerApplication,
 	adminRejectOrganizerApplication,
 } from "../services/adminService.js";
-import { uuidSchema } from "../validations/globalValidation.js";
+import { stripBlankQueryParams, uuidSchema } from "../validations/globalValidation.js";
 import {
 	UserQuerySchema,
 	roleSchema,
 	statusSchema,
 	EventQuerySchema,
+	OrganizerApplicationQuerySchema,
 	rejectEventSchema,
 	rangeSchema,
 } from "../validations/adminValidation.js";
 import type { Request, Response } from "express";
+import { optionalPaginationMeta } from "../utils/pagination.js";
 
 // Admin User Management and Moderation
 async function adminGetUsers(req: Request, res: Response) {
 	try {
-		const parsed = UserQuerySchema.safeParse(req.query);
+		const parsed = UserQuerySchema.safeParse(
+			stripBlankQueryParams(req.query as Record<string, unknown>),
+		);
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
@@ -258,7 +262,9 @@ async function adminDeleteUser(req: Request, res: Response) {
 
 async function adminGetEvents(req: Request, res: Response) {
 	try {
-		const parsed = EventQuerySchema.safeParse(req.query);
+		const parsed = EventQuerySchema.safeParse(
+			stripBlankQueryParams(req.query as Record<string, unknown>),
+		);
 		if (!parsed.success) {
 			return res.status(400).json({
 				status: "error",
@@ -318,7 +324,7 @@ async function adminApproveEvent(req: Request, res: Response) {
 				data: event,
 			});
 		}
-		const updated_event = await adminApproveEventById(parsedId.data);
+		const updated_event = await adminApproveEventById(parsedId.data, req.user!.id);
 		if (!updated_event) {
 			return res.status(409).json({
 				status: "error",
@@ -373,7 +379,11 @@ async function adminRejectEvent(req: Request, res: Response) {
 				message: parsedBody.error.issues[0].message,
 			});
 		}
-		const updated_event = await adminRejectEventById(parsedId.data, parsedBody.data.reason);
+		const updated_event = await adminRejectEventById(
+			parsedId.data,
+			parsedBody.data.reason,
+			req.user!.id,
+		);
 		if (!updated_event) {
 			return res.status(409).json({
 				status: "error",
@@ -529,13 +539,12 @@ async function adminDeleteEvent(req: Request, res: Response) {
 
 async function adminGetStatus(req: Request, res: Response): Promise<void> {
 	const now = new Date();
-	const [frontendStatus, postgreStatus, monitoring] = await Promise.all([
+	const [backendStatus, frontendStatus, postgreStatus, monitoring] = await Promise.all([
+		checkBackend(),
 		checkFrontend(),
 		checkPostgres(),
 		fetchAllServicesMonitoring(now),
 	]);
-
-	const backendStatus = checkBackend();
 
 	let overallStatus: SystemStatus;
 	if (postgreStatus.status === "down") {
@@ -607,10 +616,24 @@ async function adminDashboard(req: Request, res: Response): Promise<void> {
 	}
 }
 
-async function adminGetOrganizerApplications(_req: Request, res: Response) {
+async function adminGetOrganizerApplications(req: Request, res: Response) {
 	try {
-		const applications = await adminFetchOrganizerApplications();
-		res.status(200).json({ status: "success", data: applications });
+		const parsed = OrganizerApplicationQuerySchema.safeParse(
+			stripBlankQueryParams(req.query as Record<string, unknown>),
+		);
+		if (!parsed.success) {
+			return res.status(400).json({
+				status: "error",
+				code: "VALIDATION_ERROR",
+				message: parsed.error.issues[0].message,
+			});
+		}
+		const { applications, totalCount } = await adminFetchOrganizerApplications(parsed.data);
+		res.status(200).json({
+			status: "success",
+			data: applications,
+			...optionalPaginationMeta(parsed.data, totalCount),
+		});
 	} catch (err: unknown) {
 		if (err instanceof Error) {
 			console.error(err.message);

@@ -112,6 +112,7 @@
 			"roleUser": "User",
 			"roleOrganizer": "Organizer",
 			"roleAdmin": "Admin",
+			"roleGuest": "Guest",
 			"statusLabel": "Status",
 			"allStatuses": "All statuses",
 			"statusActive": "Active",
@@ -225,7 +226,9 @@
 		"UNSUPPORTED_IMAGE_FORMAT": "Use a JPEG, PNG, or WebP image.",
 		"USER_INACTIVE": "Your account has been deactivated. Please contact support.",
 		"USER_NOT_FOUND": "User not found.",
-		"VALIDATION_ERROR": "Check the information you entered and try again."
+		"VALIDATION_ERROR": "Check the information you entered and try again.",
+		"PAYMENTS_NOT_CONFIGURED": "Payments are not configured.",
+		"EVENT_PRICE_BELOW_MINIMUM": "This event's price is below the {{min}} MAD minimum for paid events."
 	},
 	"AuthLayout": {
 		"brandName": "Eventra",
@@ -473,8 +476,6 @@
 		"purchase": {
 			"buyAnother": "Buy another ticket",
 			"nonRefundable": "Payments are not refundable. Cancelling a ticket before the event frees the seat, but the money is not returned.",
-			"checkoutInProgress": "You already have a checkout in progress. Wait a few minutes, or finish or cancel it first.",
-			"paymentUnavailable": "Payments are temporarily unavailable. Please try again.",
 			"loginToSeeTicket": "Log in to see your ticket.",
 			"title": "Get your ticket",
 			"firstName": "First name",
@@ -609,12 +610,18 @@
 			"priceMax": "Price must be at most 999,999",
 			"endBeforeStart": "End date must be after start date",
 			"startInFuture": "Event start date must be in the future",
-			"endInFuture": "Event end date must be in the future"
+			"endInFuture": "Event end date must be in the future",
+			"priceMinimum": "Paid events must cost at least {{min}} MAD.",
+			"priceDecimals": "Price can have at most 2 decimal places."
 		}
 	},
 	"EventSearchModal": {
-		"eventsEmpty": "No events available.",
+		"closeLabel": "Close search",
+		"dateRange": "{{start}} – {{end}}",
+		"dialogLabel": "Search events",
+		"idleHint": "Start typing to search events.",
 		"noResults": "No events found.",
+		"resultsLabel": "Search results",
 		"searchPlaceholder": "Search events..."
 	},
 	"Footer": {
@@ -648,6 +655,7 @@
 	"Home": {
 		"loadingEvent": "Loading event...",
 		"eventsEmpty": "No events available.",
+		"eventsNoResults": "No events match your filters.",
 		"eventsError": "Failed to load events.",
 		"searchPlaceholder": "Search events...",
 		"showingEvents_one": "Showing {{count}} event",
@@ -682,12 +690,12 @@
 		"title": "Categories"
 	},
 	"HomeEventTabs": {
+		"allUpcoming": "All",
 		"label": "Filter events by date",
 		"thisMonth": "This Month",
 		"thisWeek": "This Week",
 		"thisWeekend": "This Weekend",
-		"today": "Today",
-		"all": "All"
+		"today": "Today"
 	},
 	"HomeHowItWorks": {
 		"label": "How It Works",
@@ -774,6 +782,7 @@
 		"statusActive": "Active",
 		"statusCancelled": "Cancelled",
 		"statusUsed": "Used",
+		"ticketActions": "Ticket actions",
 		"title": "Your tickets, all in one place",
 		"viewEvent": "View event details"
 	},
@@ -787,9 +796,10 @@
 		"howItWorks": "How It Works",
 		"login": "Log in",
 		"myTickets": "Event Tickets",
-		"signup": "Sign up",
+		"mobileNavigation": "Mobile navigation",
 		"primaryNavigation": "Primary navigation",
-		"mobileNavigation": "Mobile navigation"
+		"search": "Search",
+		"signup": "Sign up"
 	},
 	"NeedsAttentionSection": {
 		"actionEdit": "Edit",
@@ -819,6 +829,9 @@
 		"reconnecting": "Reconnecting…",
 		"generic": "You have a new notification",
 		"viewAll": "View all",
+		"markReadError": "Could not mark the notification as read",
+		"markAllReadError": "Could not mark the notifications as read",
+		"loadError": "Could not load notifications",
 		"actions": {
 			"ticketBooked": "Your ticket for {{event}} is confirmed",
 			"ticketCancelled": "Your ticket for {{event}} was cancelled",
@@ -828,7 +841,6 @@
 			"eventRejectedReason": "Your event {{event}} was rejected: {{reason}}",
 			"eventSubmitted": "Your event {{event}} was submitted for review",
 			"eventAwaiting": "A new event is awaiting review: {{event}}",
-			"eventReminder": "Reminder for {{event}}",
 			"eventSuspended": "Event {{event}} was suspended",
 			"eventRestored": "Event {{event}} was restored",
 			"eventDeleted": "Event {{event}} was deleted",
@@ -839,6 +851,9 @@
 			"applicationSubmitted": "A new organizer application is awaiting review",
 			"applicationApproved": "Your organizer application was approved. You can now create events.",
 			"applicationRejected": "Your organizer application was rejected",
+			"applicationWithdrawn": "An organizer application was withdrawn",
+			"attendeeRemoved": "An attendee was removed from {{event}}",
+			"attendeeRemovedNoEvent": "An attendee was removed",
 			"ticketBookedNoEvent": "Your ticket is confirmed",
 			"ticketSold": "A ticket for {{event}} was sold",
 			"ticketSoldNoEvent": "A ticket was sold",
@@ -849,7 +864,6 @@
 			"eventRejectedReasonNoEvent": "Your event was rejected: {{reason}}",
 			"eventSubmittedNoEvent": "Your event was submitted for review",
 			"eventAwaitingNoEvent": "A new event is awaiting review",
-			"eventReminderNoEvent": "Reminder for your event",
 			"ticketCancelledByAttendee": "A ticket for {{event}} was cancelled",
 			"ticketCancelledByAttendeeNoEvent": "A ticket was cancelled",
 			"eventCreated": "Your event {{event}} was created",
@@ -916,6 +930,7 @@
 		"createButton": "Create Event"
 	},
 	"Pagination": {
+		"label": "Page navigation",
 		"next": "Next",
 		"previous": "Previous"
 	},
@@ -1040,6 +1055,7 @@
 			"partialHistoryBadge": "Partial history",
 			"partialHistorySummary": "{{observed}}/{{total}} days ({{percent}}% coverage)",
 			"responseTime": "Response time",
+			"responseTimeValue": "{{value}} ms",
 			"todayLabel": "{{date}} (Today)",
 			"todayPartialNote": "Today (in progress)",
 			"unavailable": "Unavailable",
@@ -1103,9 +1119,6 @@
 	"UseEventDetails": {
 		"loadError": "Failed to load event.",
 		"missingId": "Missing event ID."
-	},
-	"UseEvents": {
-		"error": "Failed to load events."
 	},
 	"HomeHero": {
 		"titleStart": "Find your next",

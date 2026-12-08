@@ -1,5 +1,6 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "../config/prisma.js";
+import { emitAdminRefresh } from "../config/socket.js";
 import type {
 	User,
 	MeUser,
@@ -167,7 +168,7 @@ async function fetchMyOrganizerApplication(
 ): Promise<OrganizerApplicationResponse | null> {
 	return prisma.organizer_applications.findFirst({
 		where: { user_id: userId },
-		orderBy: { submitted_at: "desc" },
+		orderBy: [{ submitted_at: "desc" }, { id: "desc" }],
 		select: APPLICATION_SELECT,
 	});
 }
@@ -219,6 +220,7 @@ async function submitOrganizerApplication(
 		throw err;
 	}
 	await notifyAdmins({ action: "application_submitted" }, userId);
+	emitAdminRefresh("applications");
 	return application;
 }
 
@@ -252,6 +254,8 @@ async function withdrawOrganizerApplication(
 			select: { id: true, document_path: true },
 		});
 		await removePdf(deleted.document_path);
+		await notifyAdmins({ action: "application_withdrawn" }, userId);
+		emitAdminRefresh("applications");
 		return { id: deleted.id };
 	} catch (err: unknown) {
 		if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2025") {

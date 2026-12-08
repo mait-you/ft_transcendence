@@ -24,8 +24,9 @@ export interface AdminUsersResponse {
 
 export const fetchAdminUsers = async (
 	params: AdminUsersQuery = {},
+	signal?: AbortSignal,
 ): Promise<{ users: AdminUserView[]; totalPages: number; totalUsers: number }> => {
-	const response = await api.get<AdminUsersResponse>("/api/admin/users", { params });
+	const response = await api.get<AdminUsersResponse>("/api/admin/users", { params, signal });
 	return {
 		users: response.data.data.users,
 		totalPages: response.data.data.pagination.totalPages,

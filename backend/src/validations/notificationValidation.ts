@@ -1,15 +1,17 @@
 import z from "zod";
 import { uuidSchema } from "./globalValidation.js";
 
-export const NotificationQuerySchema = z.object({
-	cursor: uuidSchema.optional(),
-	limit: z.coerce.number().int().min(1).max(100).default(20),
-	unreadOnly: z
-		.enum(["true", "false"])
-		.transform((value) => value === "true")
-		.optional(),
-	since: z.iso.datetime().optional(),
-});
+export const NotificationQuerySchema = z
+	.object({
+		cursor: uuidSchema.optional(),
+		limit: z.coerce.number().int().min(1).max(100).default(20),
+		unreadOnly: z
+			.enum(["true", "false"])
+			.transform((value) => value === "true")
+			.optional(),
+		since: z.iso.datetime().optional(),
+	})
+	.strict();
 
 export const NotificationPayloadSchema = z.discriminatedUnion("action", [
 	z.object({
@@ -65,9 +67,6 @@ export const NotificationPayloadSchema = z.discriminatedUnion("action", [
 	z.object({
 		action: z.literal("event_awaiting"),
 	}),
-	z.object({
-		action: z.literal("event_reminder"),
-	}),
 	z.object({ action: z.literal("event_suspended"), eventTitle: z.string() }),
 	z.object({ action: z.literal("event_restored"), eventTitle: z.string() }),
 	z.object({ action: z.literal("event_deleted"), eventTitle: z.string() }),
@@ -82,4 +81,6 @@ export const NotificationPayloadSchema = z.discriminatedUnion("action", [
 	z.object({ action: z.literal("application_submitted") }),
 	z.object({ action: z.literal("application_approved") }),
 	z.object({ action: z.literal("application_rejected") }),
+	z.object({ action: z.literal("application_withdrawn") }),
+	z.object({ action: z.literal("attendee_removed"), eventTitle: z.string() }),
 ]);

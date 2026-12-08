@@ -112,6 +112,7 @@
 			"roleUser": "Utilisateur",
 			"roleOrganizer": "Organisateur",
 			"roleAdmin": "Administrateur",
+			"roleGuest": "Invité",
 			"statusLabel": "Statut",
 			"allStatuses": "Tous les statuts",
 			"statusActive": "Actif",
@@ -225,7 +226,9 @@
 		"UNSUPPORTED_IMAGE_FORMAT": "Utilisez une image au format JPEG, PNG ou WebP.",
 		"USER_INACTIVE": "Votre compte a été désactivé. Veuillez contacter l'assistance.",
 		"USER_NOT_FOUND": "Utilisateur introuvable.",
-		"VALIDATION_ERROR": "Vérifiez les informations saisies et réessayez."
+		"VALIDATION_ERROR": "Vérifiez les informations saisies et réessayez.",
+		"PAYMENTS_NOT_CONFIGURED": "Les paiements ne sont pas configurés.",
+		"EVENT_PRICE_BELOW_MINIMUM": "Le prix de cet événement est inférieur au minimum de {{min}} MAD pour les événements payants."
 	},
 	"AuthLayout": {
 		"brandName": "Eventra",
@@ -473,8 +476,6 @@
 		"purchase": {
 			"buyAnother": "Acheter un autre billet",
 			"nonRefundable": "Les paiements ne sont pas remboursables. Annuler un billet avant l’événement libère la place, mais le montant n’est pas restitué.",
-			"checkoutInProgress": "Un paiement est déjà en cours. Patientez quelques minutes ou terminez-le avant de réessayer.",
-			"paymentUnavailable": "Les paiements sont momentanément indisponibles. Réessayez.",
 			"loginToSeeTicket": "Connectez-vous pour voir votre billet.",
 			"title": "Obtenir votre billet",
 			"firstName": "Prénom",
@@ -609,12 +610,18 @@
 			"priceMax": "Le prix doit être d’au maximum 999 999",
 			"endBeforeStart": "La date de fin doit être postérieure à la date de début",
 			"startInFuture": "La date de début doit être dans le futur",
-			"endInFuture": "La date de fin doit être dans le futur"
+			"endInFuture": "La date de fin doit être dans le futur",
+			"priceMinimum": "Les événements payants doivent coûter au moins {{min}} MAD.",
+			"priceDecimals": "Le prix ne peut pas avoir plus de 2 décimales."
 		}
 	},
 	"EventSearchModal": {
-		"eventsEmpty": "Aucun événement disponible.",
+		"closeLabel": "Fermer la recherche",
+		"dateRange": "Du {{start}} au {{end}}",
+		"dialogLabel": "Rechercher des événements",
+		"idleHint": "Commencez à saisir pour rechercher des événements.",
 		"noResults": "Aucun événement trouvé.",
+		"resultsLabel": "Résultats de recherche",
 		"searchPlaceholder": "Rechercher des événements..."
 	},
 	"Footer": {
@@ -648,6 +655,7 @@
 	"Home": {
 		"loadingEvent": "Chargement de l’événement...",
 		"eventsEmpty": "Aucun événement disponible.",
+		"eventsNoResults": "Aucun événement ne correspond à vos filtres.",
 		"eventsError": "Échec du chargement des événements.",
 		"searchPlaceholder": "Rechercher des événements...",
 		"showingEvents_one": "{{count}} événement affiché",
@@ -682,12 +690,12 @@
 		"title": "Catégories"
 	},
 	"HomeEventTabs": {
+		"allUpcoming": "Tous",
 		"label": "Filtrer les événements par date",
 		"thisMonth": "Ce mois-ci",
 		"thisWeek": "Cette semaine",
 		"thisWeekend": "Ce week-end",
-		"today": "Aujourd'hui",
-		"all": "Tous"
+		"today": "Aujourd'hui"
 	},
 	"HomeHowItWorks": {
 		"label": "Comment ça marche",
@@ -774,6 +782,7 @@
 		"statusActive": "Actif",
 		"statusCancelled": "Annulé",
 		"statusUsed": "Utilisé",
+		"ticketActions": "Actions du billet",
 		"title": "Vos billets, réunis au même endroit",
 		"viewEvent": "Voir les détails de l'événement"
 	},
@@ -787,9 +796,10 @@
 		"howItWorks": "Comment ça marche",
 		"login": "Se connecter",
 		"myTickets": "Billets des événements",
-		"signup": "S'inscrire",
+		"mobileNavigation": "Navigation mobile",
 		"primaryNavigation": "Navigation principale",
-		"mobileNavigation": "Navigation mobile"
+		"search": "Rechercher",
+		"signup": "S'inscrire"
 	},
 	"NeedsAttentionSection": {
 		"actionEdit": "Modifier",
@@ -819,6 +829,9 @@
 		"reconnecting": "Reconnexion…",
 		"generic": "Vous avez une nouvelle notification",
 		"viewAll": "Tout voir",
+		"markReadError": "Impossible de marquer la notification comme lue",
+		"markAllReadError": "Impossible de marquer les notifications comme lues",
+		"loadError": "Le chargement des notifications a échoué",
 		"actions": {
 			"ticketBooked": "Votre billet pour {{event}} est confirmé",
 			"ticketCancelled": "Votre billet pour {{event}} a été annulé",
@@ -828,7 +841,6 @@
 			"eventRejectedReason": "Votre événement {{event}} a été refusé : {{reason}}",
 			"eventSubmitted": "Votre événement {{event}} a été soumis pour examen",
 			"eventAwaiting": "Un nouvel événement attend une validation : {{event}}",
-			"eventReminder": "Rappel pour {{event}}",
 			"eventSuspended": "L’événement {{event}} a été suspendu",
 			"eventRestored": "L’événement {{event}} a été rétabli",
 			"eventDeleted": "L’événement {{event}} a été supprimé",
@@ -839,6 +851,9 @@
 			"applicationSubmitted": "Une nouvelle demande d’organisateur attend votre examen",
 			"applicationApproved": "Votre demande d’organisateur a été approuvée. Vous pouvez désormais créer des événements.",
 			"applicationRejected": "Votre demande d’organisateur a été refusée",
+			"applicationWithdrawn": "Une demande d’organisateur a été retirée",
+			"attendeeRemoved": "Un participant a été retiré de {{event}}",
+			"attendeeRemovedNoEvent": "Un participant a été retiré",
 			"ticketBookedNoEvent": "Votre billet est confirmé",
 			"ticketSold": "Un billet pour {{event}} a été vendu",
 			"ticketSoldNoEvent": "Un billet a été vendu",
@@ -849,7 +864,6 @@
 			"eventRejectedReasonNoEvent": "Votre événement a été refusé : {{reason}}",
 			"eventSubmittedNoEvent": "Votre événement a été soumis pour examen",
 			"eventAwaitingNoEvent": "Un nouvel événement attend une validation",
-			"eventReminderNoEvent": "Rappel pour votre événement",
 			"ticketCancelledByAttendee": "Un billet pour {{event}} a été annulé",
 			"ticketCancelledByAttendeeNoEvent": "Un billet a été annulé",
 			"eventCreated": "Votre événement {{event}} a été créé",
@@ -916,6 +930,7 @@
 		"createButton": "Créer un événement"
 	},
 	"Pagination": {
+		"label": "Navigation des pages",
 		"next": "Suivant",
 		"previous": "Précédent"
 	},
@@ -1040,6 +1055,7 @@
 			"partialHistoryBadge": "Historique partiel",
 			"partialHistorySummary": "{{observed}}/{{total}} jours ({{percent}} % de couverture)",
 			"responseTime": "Temps de réponse",
+			"responseTimeValue": "{{value}} ms",
 			"todayLabel": "{{date}} (Aujourd'hui)",
 			"todayPartialNote": "Aujourd'hui (en cours)",
 			"unavailable": "Indisponible",
@@ -1103,9 +1119,6 @@
 	"UseEventDetails": {
 		"loadError": "Échec du chargement de l'événement.",
 		"missingId": "Identifiant de l'événement manquant."
-	},
-	"UseEvents": {
-		"error": "Échec du chargement des événements."
 	},
 	"HomeHero": {
 		"titleStart": "Trouvez votre prochaine expérience",

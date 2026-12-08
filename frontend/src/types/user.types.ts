@@ -35,7 +35,9 @@ export type MeUser = Pick<
 export type UpdatedProfile = Pick<MeUser, "display_name">;
 export type UpdatedPreferences = Partial<Pick<MeUser, "user_lang" | "user_theme">>;
 export type UpdatedAvatar = Pick<MeUser, "avatar_path">;
-export type UpdatedUserFields = UpdatedProfile | UpdatedPreferences | UpdatedAvatar;
+export type UpdatedUserRole = Pick<MeUser, "user_role">;
+export type UpdatedUserFields =
+	UpdatedProfile | UpdatedPreferences | UpdatedAvatar | UpdatedUserRole;
 
 export interface PreferencesInput {
 	userLang?: UserLang;

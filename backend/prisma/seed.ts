@@ -254,7 +254,7 @@ async function main() {
 			event_location: "Casablanca - Student Lounge",
 			event_capacity: 35,
 			remaining_tickets: 35,
-			price: 5.0,
+			price: 15.0,
 			event_status: "rejected" as const,
 			rejection_reason: "Please clarify the event schedule and overnight safety plan.",
 			organizer_id: organizer.id,
@@ -305,7 +305,7 @@ async function main() {
 			event_location: "Marrakech - Sports Complex",
 			event_capacity: 32,
 			remaining_tickets: 32,
-			price: 5.0,
+			price: 15.0,
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer.id,
@@ -423,7 +423,7 @@ async function main() {
 			event_location: "Marrakech - Medina Hall",
 			event_capacity: 48,
 			remaining_tickets: 29,
-			price: 8.0,
+			price: 10.0,
 			event_status: "published" as const,
 			rejection_reason: null,
 			organizer_id: organizer2.id,
@@ -886,7 +886,7 @@ async function main() {
 	console.log("Recomputed remaining tickets from sold tickets");
 
 	const demoIds = [
-		"user@email.com:event_reminder",
+		"user@email.com:event_published",
 		"organizer@email.com:event_submitted",
 		"admin@email.com:event_awaiting",
 	].map((key) => {
@@ -941,8 +941,8 @@ async function main() {
 			id: demoIds[0],
 			user_id: user.id,
 			event_id: publishedEvents[0].id,
-			type: "reminder",
-			payload: { action: "event_reminder" },
+			type: "announcement",
+			payload: { action: "event_updated", eventTitle: publishedEvents[0].title },
 			created_at: minutesAgo(5),
 			updated_at: minutesAgo(5),
 			is_read: false,

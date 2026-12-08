@@ -2,12 +2,15 @@ import { randomUUID } from "node:crypto";
 import Stripe from "stripe";
 
 import { prisma } from "../config/prisma.js";
+import { emitEventInventory } from "../config/socket.js";
 import { getStripe, toMinorUnits } from "../config/stripe.js";
 import type { ticketPurchaseForm } from "../types/ticket.types.js";
 import { AppError } from "../utils/errors.js";
+import { MIN_PAID_PRICE_MAD } from "../validations/eventValidation.js";
 import { activateTicketForSession, releasePendingTicket } from "./checkoutFulfilmentService.js";
 
 const MAX_OPEN_CHECKOUTS = 3;
+const PENDING_SESSION_GRACE_MS = 60_000;
 
 interface CheckoutSession {
 	url: string;
@@ -19,7 +22,7 @@ interface CheckoutSession {
 async function findPendingTicket(userId: string, eventId: string) {
 	return prisma.tickets.findFirst({
 		where: { user_id: userId, event_id: eventId, status: "pending" },
-		orderBy: { created_at: "desc" },
+		orderBy: [{ created_at: "desc" }, { id: "desc" }],
 		select: { id: true, stripe_session_id: true, created_at: true },
 	});
 }
@@ -33,9 +36,10 @@ function successUrl(frontendUrl: string, eventId: string, sessionId: string) {
 // the database, so none of them can hold a stale handle to a finished checkout.
 async function resumeCheckout(
 	userId: string,
-	eventId: string,
+	data: ticketPurchaseForm,
 	frontendUrl: string,
 ): Promise<CheckoutSession | null> {
+	const eventId = data.eventId;
 	let pending = await findPendingTicket(userId, eventId);
 	if (!pending) {
 		return null;
@@ -45,12 +49,12 @@ async function resumeCheckout(
 		// key; a concurrent request can land in that gap and must retry. If the
 		// gap never closed, the attempt died before reaching Stripe, so give the
 		// seat back instead of turning it into a fifteen-minute dead end.
-		if (Date.now() - pending.created_at.getTime() > 60_000) {
+		if (Date.now() - pending.created_at.getTime() > PENDING_SESSION_GRACE_MS) {
 			// Guarded release: if the session landed in the meantime, this does
 			// nothing and the attempt stays resumable.
 			const released = await releasePendingTicket(pending.id, {
 				requireNoSession: true,
-				olderThan: new Date(Date.now() - 60_000),
+				olderThan: new Date(Date.now() - PENDING_SESSION_GRACE_MS),
 			});
 			if (released) {
 				return null;
@@ -77,6 +81,28 @@ async function resumeCheckout(
 	}
 
 	if (session.status === "open" && session.url) {
+		const updated = await prisma.tickets.updateMany({
+			where: { id: pending.id, status: "pending" },
+			data: {
+				first_name: data.firstName,
+				last_name: data.lastName,
+				email: data.email,
+				phone_number: data.phoneNumber ?? null,
+				updated_at: new Date(),
+			},
+		});
+		if (updated.count !== 1) {
+			const current = await prisma.tickets.findUnique({ where: { id: pending.id } });
+			if (current?.status !== "active") {
+				return null;
+			}
+			return {
+				url: successUrl(frontendUrl, eventId, session.id),
+				sessionId: session.id,
+				ticketId: current.id,
+				resumed: true,
+			};
+		}
 		return {
 			url: session.url,
 			sessionId: session.id,
@@ -108,7 +134,7 @@ async function createCheckoutSession(
 ): Promise<CheckoutSession> {
 	const frontendUrl = process.env.FRONTEND_URL || "https://localhost:8443";
 
-	const resumed = await resumeCheckout(userId, data.eventId, frontendUrl);
+	const resumed = await resumeCheckout(userId, data, frontendUrl);
 	if (resumed) {
 		return resumed;
 	}
@@ -126,6 +152,13 @@ async function createCheckoutSession(
 	if (event.price.lte(0)) {
 		throw new AppError(400, "Free events do not need checkout", "FREE_EVENT_NO_CHECKOUT");
 	}
+	if (event.price.lt(MIN_PAID_PRICE_MAD)) {
+		throw new AppError(
+			400,
+			`Paid events must cost at least ${MIN_PAID_PRICE_MAD} MAD`,
+			"EVENT_PRICE_BELOW_MINIMUM",
+		);
+	}
 	if (event.remaining_tickets !== null && event.remaining_tickets <= 0) {
 		throw new AppError(409, "No tickets remaining for this event", "NO_TICKETS_LEFT");
 	}
@@ -137,10 +170,11 @@ async function createCheckoutSession(
 		throw new AppError(409, "Too many checkouts in progress", "TOO_MANY_CHECKOUTS");
 	}
 
-	const ticket = await prisma.$transaction(async (tx) => {
+	const reservation = await prisma.$transaction(async (tx) => {
 		// Serialize per user so the cap and the "already starting" check cannot be
-		// passed twice by concurrent requests.
-		await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${userId}))::text AS lock`;
+		// passed twice by concurrent requests. The key is lowercased so every
+		// booking path and user deletion agree on the same lock.
+		await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${userId.toLowerCase()}))::text AS lock`;
 		const pending = await tx.tickets.findMany({
 			where: { user_id: userId, status: "pending" },
 			select: { event_id: true },
@@ -165,7 +199,7 @@ async function createCheckoutSession(
 			}
 		}
 
-		return tx.tickets.create({
+		const ticket = await tx.tickets.create({
 			data: {
 				first_name: data.firstName,
 				last_name: data.lastName,
@@ -179,7 +213,23 @@ async function createCheckoutSession(
 				currency: "mad",
 			},
 		});
+
+		const updated = await tx.events.findUnique({
+			where: { id: event.id },
+			select: { remaining_tickets: true, event_status: true },
+		});
+		return {
+			ticket,
+			reserved: event.remaining_tickets !== null && event.event_capacity !== null,
+			remaining: updated?.remaining_tickets ?? null,
+			eventStatus: updated?.event_status ?? event.event_status,
+		};
 	});
+
+	const { ticket, reserved, remaining, eventStatus } = reservation;
+	if (reserved && eventStatus === "published" && remaining !== null) {
+		emitEventInventory(event.id, remaining);
+	}
 
 	const sessionParams = {
 		mode: "payment",
@@ -194,8 +244,8 @@ async function createCheckoutSession(
 				},
 			},
 		],
-		success_url: `${frontendUrl}/?event=${event.id}&checkout=success&session_id={CHECKOUT_SESSION_ID}`,
-		cancel_url: `${frontendUrl}/?event=${event.id}&checkout=cancelled`,
+		success_url: successUrl(frontendUrl, event.id, "{CHECKOUT_SESSION_ID}"),
+		cancel_url: `${frontendUrl}/?event=${event.id}&checkout=cancelled&ticket_id=${ticket.id}`,
 		client_reference_id: userId,
 		metadata: { userId, eventId: event.id, ticketId: ticket.id },
 	};

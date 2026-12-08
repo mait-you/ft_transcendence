@@ -85,7 +85,7 @@ export const UserDetailsModal = ({ user, onClose, isCurrent }: UserDetailsModalP
 							/>
 							<div className="flex flex-col min-w-0 flex-1">
 								<div className="flex min-w-0 items-center gap-2 flex-wrap">
-									<span className="min-w-0 max-w-full font-semibold text-default text-base truncate">
+									<span className="min-w-0 max-w-full font-semibold text-default text-md truncate">
 										{displayData.display_name}
 									</span>
 									{isCurrent && (

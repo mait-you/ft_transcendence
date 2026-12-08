@@ -1,4 +1,3 @@
-export * from "./events/useEvents";
 export * from "./events/useEventDetails";
 export * from "./events/useOrganizerEvents";
 export * from "./events/useEventFilters";

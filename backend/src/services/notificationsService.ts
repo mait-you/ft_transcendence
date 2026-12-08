@@ -11,14 +11,13 @@ import { notificationInclude, toNotificationDTO } from "../utils/notificationUti
 
 const createNotification = async (
 	userId: string,
-	tx: Prisma.TransactionClient,
 	type: notification_type,
 	payload: NotificationPayload,
 	eventId: string | null,
 ) => {
 	try {
 		const validatedPayload = NotificationPayloadSchema.parse(payload);
-		return await tx.notifications.create({
+		return await prisma.notifications.create({
 			data: {
 				user_id: userId,
 				event_id: eventId,
@@ -29,6 +28,8 @@ const createNotification = async (
 			include: notificationInclude,
 		});
 	} catch (err) {
+		// A notification is a side effect: a failed write must not fail the
+		// request that already committed its main write.
 		console.error("Failed to create notification:", err);
 	}
 };
@@ -38,16 +39,39 @@ async function notifyEventChange(
 	payload: NotificationPayload,
 	eventId: string | null,
 ): Promise<void> {
-	for (const userId of new Set(userIds)) {
-		const notification = await createNotification(
-			userId,
-			prisma,
-			"announcement",
-			payload,
-			eventId,
-		);
-		if (notification) {
-			emitNotification(userId, toNotificationDTO(notification));
+	const recipients = [...new Set(userIds)];
+	if (recipients.length === 0) {
+		return;
+	}
+
+	const validatedPayload = NotificationPayloadSchema.safeParse(payload);
+	if (!validatedPayload.success) {
+		console.error("Failed to create notification:", validatedPayload.error);
+		return;
+	}
+
+	let rows;
+	try {
+		rows = await prisma.notifications.createManyAndReturn({
+			data: recipients.map((userId) => ({
+				user_id: userId,
+				event_id: eventId,
+				type: "announcement" as const,
+				payload: validatedPayload.data,
+				created_at: new Date(),
+			})),
+			include: notificationInclude,
+		});
+	} catch (err) {
+		console.error("Failed to create notifications:", err);
+		return;
+	}
+
+	for (const row of rows) {
+		try {
+			emitNotification(row.user_id, toNotificationDTO(row));
+		} catch (err) {
+			console.error(`Failed to emit notification to ${row.user_id}:`, err);
 		}
 	}
 }

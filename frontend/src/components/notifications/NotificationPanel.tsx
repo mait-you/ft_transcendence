@@ -37,7 +37,7 @@ export const NotificationPanel = ({ onNavigate }: NotificationPanelProps) => {
 				<Button
 					size="sm"
 					variant="ghost"
-					onPress={() => void markAllRead()}
+					onClick={() => void markAllRead()}
 					isDisabled={unreadCount === 0 || loading}
 				>
 					{t("Notifications.markAllRead")}

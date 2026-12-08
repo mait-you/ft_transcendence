@@ -1,6 +1,14 @@
 import { useTranslation } from "react-i18next";
 import type { DailyActivity } from "@/types/adminDashboard.types";
 
+function formatActivityDate(formatter: Intl.DateTimeFormat, value: string) {
+	const parsed = new Date(`${value}T00:00:00Z`);
+	if (Number.isNaN(parsed.getTime())) {
+		return value;
+	}
+	return formatter.format(parsed);
+}
+
 export const PlatformActivityChart = ({ daily }: { daily: DailyActivity[] }) => {
 	const { t, i18n } = useTranslation();
 	const number = new Intl.NumberFormat(i18n.language);
@@ -31,7 +39,7 @@ export const PlatformActivityChart = ({ daily }: { daily: DailyActivity[] }) => 
 								</div>
 							</div>
 							<time dateTime={day.date} className="mt-2 block text-xs text-secondary">
-								{date.format(new Date(`${day.date}T00:00:00Z`))}
+								{formatActivityDate(date, day.date)}
 							</time>
 						</li>
 					))}

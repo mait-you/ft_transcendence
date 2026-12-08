@@ -1,9 +1,21 @@
-import { useMemo, useState } from "react";
-import { useDebounceValue } from "usehooks-ts";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
+import { readEnumParam, setOrDeleteParam } from "@/utils/searchParams";
 import type { EventFilters, EventSort } from "@/types";
+import { VALIDATION_LIMITS } from "@/validations/limits";
 
 const DEFAULT_SORT: EventSort = "start_date:asc";
+const MAX_FILTER_TEXT_LENGTH = 255;
+export const MAX_PRICE = VALIDATION_LIMITS.MAX_PRICE;
+
+const EVENT_SORTS: EventSort[] = [
+	"start_date:asc",
+	"start_date:desc",
+	"price:asc",
+	"price:desc",
+	"created_at:desc",
+];
 
 export type PriceFilterState =
 	| { kind: "any" }
@@ -30,17 +42,160 @@ const initialState: EventFilterState = {
 	sort: DEFAULT_SORT,
 };
 
-const startOfDay = (date: string) => new Date(`${date}T00:00:00`).toISOString();
-const endOfDay = (date: string) => new Date(`${date}T23:59:59.999`).toISOString();
+const parseNumber = (value: string | null) => {
+	if (value === null || value.trim() === "") {
+		return undefined;
+	}
+	const parsed = Number(value);
+	return Number.isFinite(parsed) ? parsed : undefined;
+};
+
+const clampPrice = (value: number | undefined) => {
+	if (value === undefined) {
+		return undefined;
+	}
+	return Math.min(MAX_PRICE, Math.max(0, value));
+};
+
+const sliceFilterText = (value: string | null) => (value ?? "").slice(0, MAX_FILTER_TEXT_LENGTH);
+
+const LOCAL_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+const toLocalDateInput = (value: string | null) => {
+	if (!value) {
+		return undefined;
+	}
+	if (LOCAL_DATE_PATTERN.test(value)) {
+		return value;
+	}
+	const parsed = new Date(value);
+	if (Number.isNaN(parsed.getTime())) {
+		return undefined;
+	}
+	const year = parsed.getFullYear();
+	const month = String(parsed.getMonth() + 1).padStart(2, "0");
+	const day = String(parsed.getDate()).padStart(2, "0");
+	return `${year}-${month}-${day}`;
+};
+
+const readStateFromParams = (params: URLSearchParams): EventFilterState => {
+	const sort = readEnumParam(params.get("sort"), EVENT_SORTS, DEFAULT_SORT);
+
+	const minPrice = clampPrice(parseNumber(params.get("minPrice")));
+	const maxPrice = clampPrice(parseNumber(params.get("maxPrice")));
+	const isFree = params.get("isFree");
+	let price: PriceFilterState = { kind: "any" };
+
+	if (isFree === "true") {
+		price = { kind: "free" };
+	} else if (minPrice !== undefined || maxPrice !== undefined) {
+		price = { kind: "range", min: minPrice, max: maxPrice };
+	} else if (isFree === "false") {
+		price = { kind: "paid" };
+	}
+
+	const from = toLocalDateInput(params.get("from"));
+	const to = toLocalDateInput(params.get("to"));
+	let date: DateFilterState = { kind: "any" };
+
+	if (from !== undefined || to !== undefined) {
+		date = { kind: "range", from: from ?? "", to: to ?? "" };
+	} else if (params.get("upcoming") === "true") {
+		date = { kind: "upcoming" };
+	}
+
+	return {
+		q: sliceFilterText(params.get("q")),
+		location: sliceFilterText(params.get("location")),
+		price,
+		date,
+		sort,
+	};
+};
+
+const FILTER_PARAM_KEYS = [
+	"q",
+	"location",
+	"isFree",
+	"minPrice",
+	"maxPrice",
+	"from",
+	"to",
+	"upcoming",
+	"sort",
+] as const;
+
+const readFilterParams = (params: URLSearchParams) => {
+	const next = new URLSearchParams();
+	for (const key of FILTER_PARAM_KEYS) {
+		const value = params.get(key);
+		if (value !== null) {
+			next.set(key, value);
+		}
+	}
+	return next.toString();
+};
+
+const toIsoAt = (date: string, time: string) => {
+	const parsed = new Date(`${date}T${time}`);
+	return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString();
+};
+
+const priceBounds = (price: PriceFilterState) =>
+	price.kind === "range"
+		? { min: price.min, max: price.max }
+		: { min: undefined, max: undefined };
+
+const useDebouncedValue = <T>(value: T, delay = 300) => {
+	const [debouncedValue, setDebouncedValue] = useState<T>(value);
+	const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+	useEffect(() => {
+		timeoutRef.current = setTimeout(() => setDebouncedValue(value), delay);
+
+		return () => {
+			if (timeoutRef.current !== null) {
+				clearTimeout(timeoutRef.current);
+			}
+		};
+	}, [value, delay]);
+
+	const flush = useCallback((nextValue: T) => {
+		if (timeoutRef.current !== null) {
+			clearTimeout(timeoutRef.current);
+		}
+		setDebouncedValue(nextValue);
+	}, []);
+
+	return [debouncedValue, flush] as const;
+};
 
 export const useEventFilters = () => {
-	const [state, setState] = useState<EventFilterState>(initialState);
-	const [debouncedQuery] = useDebounceValue(state.q, 300);
-	const [debouncedLocation] = useDebounceValue(state.location, 300);
-	const priceMin = state.price.kind === "range" ? state.price.min : undefined;
-	const priceMax = state.price.kind === "range" ? state.price.max : undefined;
-	const [debouncedMinPrice] = useDebounceValue(priceMin, 300);
-	const [debouncedMaxPrice] = useDebounceValue(priceMax, 300);
+	const [searchParams, setSearchParams] = useSearchParams();
+	const [state, setState] = useState<EventFilterState>(() => readStateFromParams(searchParams));
+	const [dateExplicit, setDateExplicit] = useState(false);
+	const [debouncedQuery, setDebouncedQuery] = useDebouncedValue(state.q);
+	const [debouncedLocation, setDebouncedLocation] = useDebouncedValue(state.location);
+	const { min: priceMin, max: priceMax } = priceBounds(state.price);
+	const [debouncedMinPrice, setDebouncedMinPrice] = useDebouncedValue(priceMin);
+	const [debouncedMaxPrice, setDebouncedMaxPrice] = useDebouncedValue(priceMax);
+	const search = searchParams.toString();
+	const syncedSearchRef = useRef(search);
+	const lastFilterParamsRef = useRef(readFilterParams(searchParams));
+	const pendingParamsRef = useRef<URLSearchParams | null>(null);
+	const skipUrlWriteRef = useRef(false);
+
+	const commitParams = useCallback(
+		(mutate: (params: URLSearchParams) => void) => {
+			const next = new URLSearchParams(pendingParamsRef.current ?? searchParams);
+			mutate(next);
+			pendingParamsRef.current = next;
+			syncedSearchRef.current = next.toString();
+			lastFilterParamsRef.current = readFilterParams(next);
+			setSearchParams(next, { replace: true });
+		},
+		[searchParams, setSearchParams],
+	);
 
 	const filters = useMemo<EventFilters>(() => {
 		const next: EventFilters = { sort: state.sort };
@@ -74,24 +229,120 @@ export const useEventFilters = () => {
 			next.upcoming = true;
 		}
 		if (state.date.kind === "range") {
-			if (state.date.from) {
-				next.from = startOfDay(state.date.from);
-			}
-			if (state.date.to) {
-				next.to = endOfDay(state.date.to);
+			const from = state.date.from ? toIsoAt(state.date.from, "00:00:00") : undefined;
+			const to = state.date.to ? toIsoAt(state.date.to, "23:59:59.999") : undefined;
+			const invertedRange =
+				from !== undefined && to !== undefined && new Date(from) > new Date(to);
+
+			if (!invertedRange) {
+				if (from) {
+					next.from = from;
+				}
+				if (to) {
+					next.to = to;
+				}
 			}
 		}
 
 		return next;
 	}, [state, debouncedQuery, debouncedLocation, debouncedMinPrice, debouncedMaxPrice]);
 
+	useEffect(() => {
+		if (search === syncedSearchRef.current) {
+			return;
+		}
+
+		syncedSearchRef.current = search;
+		pendingParamsRef.current = null;
+		const urlFilterParams = readFilterParams(searchParams);
+		if (urlFilterParams === lastFilterParamsRef.current) {
+			return;
+		}
+
+		lastFilterParamsRef.current = urlFilterParams;
+		const hydrated = readStateFromParams(searchParams);
+		const { min: hydratedMin, max: hydratedMax } = priceBounds(hydrated.price);
+
+		skipUrlWriteRef.current = true;
+		setDateExplicit(false);
+		setState(hydrated);
+		setDebouncedQuery(hydrated.q);
+		setDebouncedLocation(hydrated.location);
+		setDebouncedMinPrice(hydratedMin);
+		setDebouncedMaxPrice(hydratedMax);
+	}, [
+		search,
+		searchParams,
+		setDebouncedQuery,
+		setDebouncedLocation,
+		setDebouncedMinPrice,
+		setDebouncedMaxPrice,
+	]);
+
+	useEffect(() => {
+		if (skipUrlWriteRef.current) {
+			skipUrlWriteRef.current = false;
+			return;
+		}
+
+		const next = new URLSearchParams(pendingParamsRef.current ?? searchParams);
+
+		setOrDeleteParam(next, "q", filters.q);
+		setOrDeleteParam(next, "location", filters.location);
+		setOrDeleteParam(
+			next,
+			"isFree",
+			filters.isFree === undefined ? undefined : String(filters.isFree),
+		);
+		setOrDeleteParam(next, "minPrice", filters.minPrice);
+		setOrDeleteParam(next, "maxPrice", filters.maxPrice);
+		const dateRange = state.date.kind === "range" ? state.date : null;
+		const hasValidDateRange =
+			dateRange !== null &&
+			!(dateRange.from && dateRange.to && dateRange.from > dateRange.to);
+		if (dateRange === null) {
+			setOrDeleteParam(next, "from", undefined);
+			setOrDeleteParam(next, "to", undefined);
+		} else if (dateExplicit) {
+			const from = hasValidDateRange ? dateRange.from : "";
+			const to = hasValidDateRange ? dateRange.to : "";
+			setOrDeleteParam(next, "from", from || undefined);
+			setOrDeleteParam(next, "to", to || undefined);
+		}
+		setOrDeleteParam(next, "upcoming", filters.upcoming ? "true" : undefined);
+		setOrDeleteParam(next, "sort", filters.sort === DEFAULT_SORT ? undefined : filters.sort);
+
+		const nextSearch = next.toString();
+		if (nextSearch !== search) {
+			syncedSearchRef.current = nextSearch;
+			lastFilterParamsRef.current = readFilterParams(next);
+			pendingParamsRef.current = next;
+			setSearchParams(next, { replace: true });
+		}
+	}, [filters, state.date, dateExplicit, search, searchParams, setSearchParams]);
+
 	const setFilter = <K extends keyof EventFilterState>(key: K, value: EventFilterState[K]) => {
+		if (key === "date") {
+			setDateExplicit(true);
+		}
 		setState((current) => ({ ...current, [key]: value }));
 	};
 
-	const reset = () => setState({ ...initialState });
+	const clearDateFilter = () => {
+		setDateExplicit(false);
+		setState((current) => ({ ...current, date: { kind: "any" } }));
+	};
 
-	return { state, filters, setFilter, reset };
+	const reset = () => {
+		setDateExplicit(false);
+		setState({ ...initialState, price: { kind: "any" }, date: { kind: "any" } });
+		setDebouncedQuery("");
+		setDebouncedLocation("");
+		setDebouncedMinPrice(undefined);
+		setDebouncedMaxPrice(undefined);
+	};
+
+	return { state, filters, setFilter, clearDateFilter, reset, commitParams, dateExplicit };
 };
 
 export default useEventFilters;

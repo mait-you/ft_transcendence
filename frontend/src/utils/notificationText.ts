@@ -75,10 +75,6 @@ export const getNotificationText = (notification: NotificationDTO, t: TFunction)
 			return t(`Notifications.actions.${title ? "eventAwaiting" : "eventAwaitingNoEvent"}`, {
 				event: title,
 			});
-		case "event_reminder":
-			return t(`Notifications.actions.${title ? "eventReminder" : "eventReminderNoEvent"}`, {
-				event: title,
-			});
 		case "event_suspended":
 			return t("Notifications.actions.eventSuspended", { event: title });
 		case "event_restored":
@@ -97,6 +93,13 @@ export const getNotificationText = (notification: NotificationDTO, t: TFunction)
 			return t("Notifications.actions.applicationApproved");
 		case "application_rejected":
 			return t("Notifications.actions.applicationRejected");
+		case "application_withdrawn":
+			return t("Notifications.actions.applicationWithdrawn");
+		case "attendee_removed":
+			return t(
+				`Notifications.actions.${title ? "attendeeRemoved" : "attendeeRemovedNoEvent"}`,
+				{ event: title },
+			);
 		case "role_changed":
 			return t("Notifications.actions.roleChanged", {
 				role: t(`Notifications.roles.${notification.payload.role.toLowerCase()}`, {

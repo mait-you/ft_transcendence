@@ -130,7 +130,7 @@ export const SystemStatus = () => {
 							variant="outline"
 							size="sm"
 							isDisabled={loading}
-							onPress={() => setRefreshCount((counter: number) => counter + 1)}
+							onClick={() => setRefreshCount((counter: number) => counter + 1)}
 						>
 							{loading ? t("SystemStatus.refreshing") : t("SystemStatus.refresh")}
 						</Button>

@@ -33,7 +33,7 @@ export const HomeOrganizerBanner = () => {
 
 			<Button
 				variant="tertiary"
-				onPress={() => navigate(target)}
+				onClick={() => navigate(target)}
 				className="shrink-0 bg-surface-raised text-default"
 			>
 				{t("HomeOrganizerBanner.startCreating")}

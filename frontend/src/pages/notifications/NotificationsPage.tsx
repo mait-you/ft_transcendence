@@ -40,20 +40,20 @@ export const NotificationsPage = () => {
 	];
 
 	return (
-		<section className="mx-auto w-full max-w-3xl px-4 py-10 md:py-16">
+		<section className="mx-auto w-full max-w-content px-4 py-10 md:py-16">
 			<header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 				<div>
 					<h1 className="font-display text-2xl font-bold tracking-tight text-default md:text-4xl">
 						{t("NotificationsPage.title")}
 					</h1>
-					<p className="mt-2 text-sm text-secondary md:text-base">
+					<p className="mt-2 text-sm text-secondary md:text-md">
 						{t("NotificationsPage.subtitle")}
 					</p>
 				</div>
 				<Button
 					variant="secondary"
 					size="sm"
-					onPress={() => void markAllRead()}
+					onClick={() => void markAllRead()}
 					isDisabled={unreadCount === 0 || list.loading}
 					className="self-start sm:self-auto"
 				>
@@ -123,7 +123,7 @@ export const NotificationsPage = () => {
 					<Button
 						variant="secondary"
 						size="md"
-						onPress={() => void list.loadMore()}
+						onClick={() => void list.loadMore()}
 						isPending={list.loadingMore}
 					>
 						{t("NotificationsPage.loadMore")}

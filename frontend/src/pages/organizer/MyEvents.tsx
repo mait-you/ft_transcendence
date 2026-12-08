@@ -6,12 +6,12 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { EventDetailsModal } from "@/components/events/EventDetailsModal";
 import { Pagination, Alert, Button } from "@/components/ui";
 import { ROUTES } from "@/constants";
+import { useEventSelection } from "@/hooks/events/useEventSelection";
 import { useOrganizerEvents } from "@/hooks/events/useOrganizerEvents";
 import { PageHeader } from "@/components/layout/dashboard/PageHeader";
 import { DataToolbar, type SortOption } from "@/components/layout/dashboard/events/DataToolbar";
 import { DeleteModal } from "@/components/layout/dashboard/events/DeleteModal";
 import { DataTable } from "@/components/layout/dashboard/events/DataTable";
-import type { OrganizerEvent } from "@/types";
 
 const VALID_STATUS_TABS = new Set([
 	"all",
@@ -50,8 +50,12 @@ export const MyEvents = () => {
 	});
 	const [currentPage, setCurrentPage] = useState(1);
 	const [sortBy, setSortBy] = useState<SortOption>("newest");
-	const [eventToView, setEventToView] = useState<OrganizerEvent | null>(null);
-	const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+	const {
+		selectedEvent: eventToView,
+		isOpen: isDetailsOpen,
+		openEvent,
+		onOpenChange: handleDetailsOpenChange,
+	} = useEventSelection(events);
 
 	const filteredEvents = events.filter((event) => {
 		const matchTab = activeTab === "all" || event.event_status === activeTab;
@@ -68,8 +72,11 @@ export const MyEvents = () => {
 		return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
 	});
 
-	const paginatedEvents = sortedEvents.slice((currentPage - 1) * limit, currentPage * limit);
 	const totalPages = Math.ceil(filteredEvents.length / limit);
+	// Clamp after status actions shrink the filtered list so the last page is never stranded.
+	const effectivePage = totalPages > 0 ? Math.min(currentPage, totalPages) : 1;
+
+	const paginatedEvents = sortedEvents.slice((effectivePage - 1) * limit, effectivePage * limit);
 
 	const statusTabs = [
 		{ id: "all", label: t("MyEvents.tabAll") },
@@ -148,8 +155,7 @@ export const MyEvents = () => {
 				loading={loading}
 				isDeleting={isDeleting}
 				onView={(event) => {
-					setEventToView(event);
-					setIsDetailsOpen(true);
+					openEvent(event.id);
 				}}
 				onSubmit={handleSubmit}
 				onPublish={handlePublish}
@@ -158,7 +164,7 @@ export const MyEvents = () => {
 			/>
 
 			<Pagination
-				page={currentPage}
+				page={effectivePage}
 				totalPages={totalPages}
 				onPageChange={setCurrentPage}
 				size="md"
@@ -181,7 +187,7 @@ export const MyEvents = () => {
 				<EventDetailsModal
 					event={eventToView}
 					isOpen={isDetailsOpen}
-					onOpenChange={setIsDetailsOpen}
+					onOpenChange={handleDetailsOpenChange}
 				/>
 			)}
 		</>

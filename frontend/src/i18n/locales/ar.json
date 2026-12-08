@@ -112,6 +112,7 @@
 			"roleUser": "مستخدم",
 			"roleOrganizer": "منظم",
 			"roleAdmin": "مشرف",
+			"roleGuest": "زائر",
 			"statusLabel": "الحالة",
 			"allStatuses": "جميع الحالات",
 			"statusActive": "نشط",
@@ -225,7 +226,9 @@
 		"UNSUPPORTED_IMAGE_FORMAT": "استخدم صورة بتنسيق JPEG أو PNG أو WebP.",
 		"USER_INACTIVE": "تم تعطيل حسابك. يرجى التواصل مع الدعم.",
 		"USER_NOT_FOUND": "المستخدم غير موجود.",
-		"VALIDATION_ERROR": "تحقّق من المعلومات التي أدخلتها وحاول مرة أخرى."
+		"VALIDATION_ERROR": "تحقّق من المعلومات التي أدخلتها وحاول مرة أخرى.",
+		"PAYMENTS_NOT_CONFIGURED": "المدفوعات غير مُهيأة.",
+		"EVENT_PRICE_BELOW_MINIMUM": "سعر هذا الحدث أقل من الحد الأدنى البالغ {{min}} دراهم للأحداث المدفوعة."
 	},
 	"AuthLayout": {
 		"brandName": "إيفنترا",
@@ -476,8 +479,6 @@
 		"purchase": {
 			"buyAnother": "شراء تذكرة أخرى",
 			"nonRefundable": "المدفوعات غير قابلة للاسترداد. إلغاء التذكرة قبل الحدث يحرر المقعد، لكن المبلغ لا يُعاد.",
-			"checkoutInProgress": "لديك عملية دفع قيد التنفيذ. انتظر بضع دقائق أو أكملها أولاً.",
-			"paymentUnavailable": "الدفع غير متاح مؤقتًا. حاول مرة أخرى.",
 			"loginToSeeTicket": "سجّل الدخول لعرض تذكرتك.",
 			"title": "احصل على تذكرتك",
 			"firstName": "الاسم الأول",
@@ -612,12 +613,18 @@
 			"priceMax": "يجب ألا يتجاوز السعر 999,999",
 			"endBeforeStart": "يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء",
 			"startInFuture": "يجب أن يكون تاريخ بدء الفعالية في المستقبل",
-			"endInFuture": "يجب أن يكون تاريخ انتهاء الفعالية في المستقبل"
+			"endInFuture": "يجب أن يكون تاريخ انتهاء الفعالية في المستقبل",
+			"priceMinimum": "يجب أن تكلف الأحداث المدفوعة {{min}} دراهم على الأقل.",
+			"priceDecimals": "لا يمكن أن يحتوي السعر على أكثر من منزلتين عشريتين."
 		}
 	},
 	"EventSearchModal": {
-		"eventsEmpty": "لا توجد فعاليات متاحة.",
+		"closeLabel": "إغلاق البحث",
+		"dateRange": "من {{start}} إلى {{end}}",
+		"dialogLabel": "البحث عن الفعاليات",
+		"idleHint": "ابدأ الكتابة للبحث عن الفعاليات.",
 		"noResults": "لم يتم العثور على فعاليات.",
+		"resultsLabel": "نتائج البحث",
 		"searchPlaceholder": "ابحث عن الفعاليات..."
 	},
 	"Footer": {
@@ -651,6 +658,7 @@
 	"Home": {
 		"loadingEvent": "جارٍ تحميل الفعالية...",
 		"eventsEmpty": "لا توجد فعاليات متاحة.",
+		"eventsNoResults": "لا توجد فعاليات تطابق عوامل التصفية.",
 		"eventsError": "فشل تحميل الفعاليات.",
 		"searchPlaceholder": "ابحث عن الفعاليات...",
 		"showingEvents_few": "عرض {{count}} فعاليات",
@@ -689,12 +697,12 @@
 		"title": "الفئات"
 	},
 	"HomeEventTabs": {
+		"allUpcoming": "الكل",
 		"label": "تصفية الفعاليات حسب التاريخ",
 		"thisMonth": "هذا الشهر",
 		"thisWeek": "هذا الأسبوع",
 		"thisWeekend": "عطلة نهاية الأسبوع",
-		"today": "اليوم",
-		"all": "الكل"
+		"today": "اليوم"
 	},
 	"HomeHowItWorks": {
 		"label": "كيف يعمل",
@@ -781,6 +789,7 @@
 		"statusActive": "نشطة",
 		"statusCancelled": "ملغاة",
 		"statusUsed": "مستخدمة",
+		"ticketActions": "إجراءات التذكرة",
 		"title": "تذاكرك، كلها في مكان واحد",
 		"viewEvent": "عرض تفاصيل الفعالية"
 	},
@@ -794,9 +803,10 @@
 		"howItWorks": "كيف يعمل",
 		"login": "تسجيل الدخول",
 		"myTickets": "تذاكر الفعاليات",
-		"signup": "إنشاء حساب",
+		"mobileNavigation": "التنقل على الجوال",
 		"primaryNavigation": "التنقل الرئيسي",
-		"mobileNavigation": "التنقل على الجوال"
+		"search": "بحث",
+		"signup": "إنشاء حساب"
 	},
 	"NeedsAttentionSection": {
 		"actionEdit": "تعديل",
@@ -826,6 +836,9 @@
 		"reconnecting": "جارٍ إعادة الاتصال…",
 		"generic": "لديك إشعار جديد",
 		"viewAll": "عرض الكل",
+		"markReadError": "تعذّر تحديد الإشعار كمقروء",
+		"markAllReadError": "تعذّر تحديد الإشعارات كمقروءة",
+		"loadError": "فشل تحميل الإشعارات",
 		"actions": {
 			"ticketBooked": "تم تأكيد تذكرتك لفعالية {{event}}",
 			"ticketCancelled": "تم إلغاء تذكرتك لفعالية {{event}}",
@@ -835,7 +848,6 @@
 			"eventRejectedReason": "تم رفض فعاليتك {{event}}: {{reason}}",
 			"eventSubmitted": "تم إرسال فعاليتك {{event}} للمراجعة",
 			"eventAwaiting": "فعالية جديدة بانتظار المراجعة: {{event}}",
-			"eventReminder": "تذكير بفعالية {{event}}",
 			"eventSuspended": "تم تعليق فعالية {{event}}",
 			"eventRestored": "تمت استعادة فعالية {{event}}",
 			"eventDeleted": "تم حذف فعالية {{event}}",
@@ -846,6 +858,9 @@
 			"applicationSubmitted": "طلب منظّم جديد بانتظار المراجعة",
 			"applicationApproved": "تمت الموافقة على طلبك لتصبح منظّمًا. يمكنك الآن إنشاء الفعاليات.",
 			"applicationRejected": "تم رفض طلبك لتصبح منظّمًا",
+			"applicationWithdrawn": "تم سحب طلب منظّم",
+			"attendeeRemoved": "تمت إزالة أحد المشاركين من فعالية {{event}}",
+			"attendeeRemovedNoEvent": "تمت إزالة أحد المشاركين",
 			"ticketBookedNoEvent": "تم تأكيد تذكرتك",
 			"ticketSold": "تم بيع تذكرة لفعالية {{event}}",
 			"ticketSoldNoEvent": "تم بيع تذكرة",
@@ -856,7 +871,6 @@
 			"eventRejectedReasonNoEvent": "تم رفض فعاليتك: {{reason}}",
 			"eventSubmittedNoEvent": "تم إرسال فعاليتك للمراجعة",
 			"eventAwaitingNoEvent": "فعالية جديدة بانتظار المراجعة",
-			"eventReminderNoEvent": "تذكير بفعاليتك",
 			"ticketCancelledByAttendee": "تم إلغاء تذكرة لفعالية {{event}}",
 			"ticketCancelledByAttendeeNoEvent": "تم إلغاء تذكرة",
 			"eventCreated": "تم إنشاء فعاليتك {{event}}",
@@ -923,6 +937,7 @@
 		"createButton": "إنشاء فعالية"
 	},
 	"Pagination": {
+		"label": "التنقل بين الصفحات",
 		"next": "التالي",
 		"previous": "السابق"
 	},
@@ -1047,6 +1062,7 @@
 			"partialHistoryBadge": "سجل جزئي",
 			"partialHistorySummary": "{{observed}}/{{total}} يومًا (تغطية {{percent}}%)",
 			"responseTime": "زمن الاستجابة",
+			"responseTimeValue": "{{value}} مللي ثانية",
 			"todayLabel": "{{date}} (اليوم)",
 			"todayPartialNote": "اليوم (قيد التسجيل)",
 			"unavailable": "غير متاح",
@@ -1110,9 +1126,6 @@
 	"UseEventDetails": {
 		"loadError": "فشل تحميل الفعالية.",
 		"missingId": "معرّف الفعالية مفقود."
-	},
-	"UseEvents": {
-		"error": "فشل تحميل الفعاليات."
 	},
 	"HomeHero": {
 		"titleStart": "اكتشف تجربتك القادمة",

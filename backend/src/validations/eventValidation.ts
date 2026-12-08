@@ -1,5 +1,15 @@
 import { z } from "zod";
-import { uuidSchema } from "./globalValidation.js";
+import { uuidSchema, VALIDATION_LIMITS } from "./globalValidation.js";
+
+export const EVENT_STATUS = [
+	"draft",
+	"pending",
+	"approved",
+	"published",
+	"rejected",
+	"suspended",
+	"completed",
+] as const;
 
 const EVENT_SORTS = [
 	"start_date:asc",
@@ -10,6 +20,8 @@ const EVENT_SORTS = [
 ] as const;
 export type EventSort = (typeof EVENT_SORTS)[number];
 
+const ORGANIZER_EVENT_SORTS = ["created_at:desc", "start_date:asc", "start_date:desc"] as const;
+
 export const eventQuerySchema = z
 	.object({
 		q: z.string().trim().max(255).optional(),
@@ -19,8 +31,16 @@ export const eventQuerySchema = z
 			.enum(["true", "false"])
 			.transform((value) => value === "true")
 			.optional(),
-		minPrice: z.coerce.number().min(0).max(999999).optional(),
-		maxPrice: z.coerce.number().min(0).max(999999).optional(),
+		minPrice: z.coerce
+			.number()
+			.min(0)
+			.max(VALIDATION_LIMITS.MAX_PRICE, `Price cannot exceed ${VALIDATION_LIMITS.MAX_PRICE}`)
+			.optional(),
+		maxPrice: z.coerce
+			.number()
+			.min(0)
+			.max(VALIDATION_LIMITS.MAX_PRICE, `Price cannot exceed ${VALIDATION_LIMITS.MAX_PRICE}`)
+			.optional(),
 		from: z.iso.datetime("Invalid date format").optional(),
 		to: z.iso.datetime("Invalid date format").optional(),
 		upcoming: z
@@ -31,6 +51,7 @@ export const eventQuerySchema = z
 		page: z.coerce.number().int().min(1).max(1000).default(1),
 		limit: z.coerce.number().int().min(1).max(50).default(12),
 	})
+	.strict()
 	.refine(
 		(data) =>
 			data.isFree ||
@@ -46,6 +67,31 @@ export const eventQuerySchema = z
 			new Date(data.from) <= new Date(data.to),
 		{ message: "[from] cannot be after [to]" },
 	);
+
+export const organizerEventsQuerySchema = z
+	.object({
+		page: z.coerce.number().int().min(1).max(1000).optional(),
+		limit: z.coerce.number().int().min(1).max(100).optional(),
+		status: z.string().trim().toLowerCase().pipe(z.enum(EVENT_STATUS)).optional(),
+		search: z.string().trim().max(255).optional(),
+		sort: z.enum(ORGANIZER_EVENT_SORTS).default("created_at:desc"),
+	})
+	.strict();
+
+export const MIN_PAID_PRICE_MAD = 10;
+
+const hasAtMostTwoDecimals = (price: number) => Number(price.toFixed(2)) === price;
+
+const priceSchema = z
+	.number()
+	.min(0, "Price cannot be negative")
+	.max(VALIDATION_LIMITS.MAX_PRICE, `Price cannot exceed ${VALIDATION_LIMITS.MAX_PRICE}`)
+	.refine((price) => price === 0 || price >= MIN_PAID_PRICE_MAD, {
+		message: `Paid events must cost at least ${MIN_PAID_PRICE_MAD} MAD`,
+	})
+	.refine(hasAtMostTwoDecimals, {
+		message: "Price can have at most 2 decimal places",
+	});
 
 const baseEventSchema = z.object({
 	title: z
@@ -89,14 +135,14 @@ const baseEventSchema = z.object({
 		.optional()
 		.nullable(),
 
-	price: z.number().min(0, "Price cannot be negative").max(999999),
+	price: priceSchema,
 
 	categoryId: z.uuid("Invalid category ID format").optional().nullable(),
 });
 
 export const createEventSchema = baseEventSchema
 	.extend({
-		price: z.number().min(0, "Price cannot be negative").max(999999).default(0),
+		price: priceSchema.default(0),
 	})
 	.refine((data) => new Date(data.startDate) > new Date(), {
 		message: "Event start date must be in the future",
