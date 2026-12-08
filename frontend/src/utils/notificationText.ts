@@ -2,6 +2,70 @@ import type { TFunction } from "i18next";
 
 import type { NotificationDTO } from "@/types";
 
+const TITLED: Record<string, { withEvent: string; noEvent: string }> = {
+	ticket_booked: {
+		withEvent: "Notifications.actions.ticketBooked",
+		noEvent: "Notifications.actions.ticketBookedNoEvent",
+	},
+	ticket_sold: {
+		withEvent: "Notifications.actions.ticketSold",
+		noEvent: "Notifications.actions.ticketSoldNoEvent",
+	},
+	ticket_cancelled: {
+		withEvent: "Notifications.actions.ticketCancelled",
+		noEvent: "Notifications.actions.ticketCancelledNoEvent",
+	},
+	ticket_cancelled_by_attendee: {
+		withEvent: "Notifications.actions.ticketCancelledByAttendee",
+		noEvent: "Notifications.actions.ticketCancelledByAttendeeNoEvent",
+	},
+	ticket_used: {
+		withEvent: "Notifications.actions.ticketUsed",
+		noEvent: "Notifications.actions.ticketUsedNoEvent",
+	},
+	event_created: {
+		withEvent: "Notifications.actions.eventCreated",
+		noEvent: "Notifications.actions.eventCreatedNoEvent",
+	},
+	event_published: {
+		withEvent: "Notifications.actions.eventPublished",
+		noEvent: "Notifications.actions.eventPublishedNoEvent",
+	},
+	event_approved: {
+		withEvent: "Notifications.actions.eventApproved",
+		noEvent: "Notifications.actions.eventApprovedNoEvent",
+	},
+	event_submitted: {
+		withEvent: "Notifications.actions.eventSubmitted",
+		noEvent: "Notifications.actions.eventSubmittedNoEvent",
+	},
+	event_awaiting: {
+		withEvent: "Notifications.actions.eventAwaiting",
+		noEvent: "Notifications.actions.eventAwaitingNoEvent",
+	},
+	attendee_removed: {
+		withEvent: "Notifications.actions.attendeeRemoved",
+		noEvent: "Notifications.actions.attendeeRemovedNoEvent",
+	},
+};
+
+const PLAIN: Record<string, string> = {
+	checkout_expired: "Notifications.actions.checkoutExpired",
+	payment_needs_refund: "Notifications.actions.paymentNeedsRefund",
+	account_deactivated: "Notifications.actions.accountDeactivated",
+	account_reactivated: "Notifications.actions.accountReactivated",
+	event_suspended: "Notifications.actions.eventSuspended",
+	event_restored: "Notifications.actions.eventRestored",
+	event_deleted: "Notifications.actions.eventDeleted",
+	event_updated: "Notifications.actions.eventUpdated",
+	event_unpublished: "Notifications.actions.eventUnpublished",
+	event_completed: "Notifications.actions.eventCompleted",
+	application_submitted: "Notifications.actions.applicationSubmitted",
+	application_approved: "Notifications.actions.applicationApproved",
+	application_rejected: "Notifications.actions.applicationRejected",
+	application_withdrawn: "Notifications.actions.applicationWithdrawn",
+};
+
 export const getNotificationText = (notification: NotificationDTO, t: TFunction): string => {
 	const title =
 		notification.payload && "eventTitle" in notification.payload
@@ -9,104 +73,30 @@ export const getNotificationText = (notification: NotificationDTO, t: TFunction)
 			: notification.event?.title;
 	const action = notification.payload?.action;
 
-	switch (action) {
-		case "ticket_booked":
-			return t(`Notifications.actions.${title ? "ticketBooked" : "ticketBookedNoEvent"}`, {
-				event: title,
-			});
-		case "ticket_sold":
-			return t(`Notifications.actions.${title ? "ticketSold" : "ticketSoldNoEvent"}`, {
-				event: title,
-			});
-		case "ticket_cancelled":
-			return t(
-				`Notifications.actions.${title ? "ticketCancelled" : "ticketCancelledNoEvent"}`,
-				{ event: title },
-			);
-		case "ticket_cancelled_by_attendee":
-			return t(
-				`Notifications.actions.${title ? "ticketCancelledByAttendee" : "ticketCancelledByAttendeeNoEvent"}`,
-				{ event: title },
-			);
-		case "ticket_used":
-			return t(`Notifications.actions.${title ? "ticketUsed" : "ticketUsedNoEvent"}`, {
-				event: title,
-			});
-		case "checkout_expired":
-			return t("Notifications.actions.checkoutExpired");
-		case "payment_needs_refund":
-			return t("Notifications.actions.paymentNeedsRefund");
-		case "account_deactivated":
-			return t("Notifications.actions.accountDeactivated");
-		case "account_reactivated":
-			return t("Notifications.actions.accountReactivated");
-		case "event_created":
-			return t(`Notifications.actions.${title ? "eventCreated" : "eventCreatedNoEvent"}`, {
-				event: title,
-			});
-		case "event_published":
-			return t(
-				`Notifications.actions.${title ? "eventPublished" : "eventPublishedNoEvent"}`,
-				{
-					event: title,
-				},
-			);
-		case "event_approved":
-			return t(`Notifications.actions.${title ? "eventApproved" : "eventApprovedNoEvent"}`, {
-				event: title,
-			});
-		case "event_rejected": {
-			const reason = notification.payload?.rejectionReason;
-			const key = title
-				? reason
-					? "eventRejectedReason"
-					: "eventRejected"
-				: reason
-					? "eventRejectedReasonNoEvent"
-					: "eventRejectedNoEvent";
-			return t(`Notifications.actions.${key}`, { event: title, reason });
-		}
-		case "event_submitted":
-			return t(
-				`Notifications.actions.${title ? "eventSubmitted" : "eventSubmittedNoEvent"}`,
-				{ event: title },
-			);
-		case "event_awaiting":
-			return t(`Notifications.actions.${title ? "eventAwaiting" : "eventAwaitingNoEvent"}`, {
-				event: title,
-			});
-		case "event_suspended":
-			return t("Notifications.actions.eventSuspended", { event: title });
-		case "event_restored":
-			return t("Notifications.actions.eventRestored", { event: title });
-		case "event_deleted":
-			return t("Notifications.actions.eventDeleted", { event: title });
-		case "event_updated":
-			return t("Notifications.actions.eventUpdated", { event: title });
-		case "event_unpublished":
-			return t("Notifications.actions.eventUnpublished", { event: title });
-		case "event_completed":
-			return t("Notifications.actions.eventCompleted", { event: title });
-		case "application_submitted":
-			return t("Notifications.actions.applicationSubmitted");
-		case "application_approved":
-			return t("Notifications.actions.applicationApproved");
-		case "application_rejected":
-			return t("Notifications.actions.applicationRejected");
-		case "application_withdrawn":
-			return t("Notifications.actions.applicationWithdrawn");
-		case "attendee_removed":
-			return t(
-				`Notifications.actions.${title ? "attendeeRemoved" : "attendeeRemovedNoEvent"}`,
-				{ event: title },
-			);
-		case "role_changed":
-			return t("Notifications.actions.roleChanged", {
-				role: t(`Notifications.roles.${notification.payload.role.toLowerCase()}`, {
-					defaultValue: notification.payload.role,
-				}),
-			});
-		default:
-			return t("Notifications.generic");
+	if (action && Object.hasOwn(TITLED, action)) {
+		const entry = TITLED[action];
+		return t(title ? entry.withEvent : entry.noEvent, { event: title });
 	}
+	if (action && Object.hasOwn(PLAIN, action)) {
+		return t(PLAIN[action], { event: title });
+	}
+	if (action === "event_rejected") {
+		const reason = notification.payload?.rejectionReason;
+		const key = title
+			? reason
+				? "Notifications.actions.eventRejectedReason"
+				: "Notifications.actions.eventRejected"
+			: reason
+				? "Notifications.actions.eventRejectedReasonNoEvent"
+				: "Notifications.actions.eventRejectedNoEvent";
+		return t(key, { event: title, reason });
+	}
+	if (action === "role_changed") {
+		return t("Notifications.actions.roleChanged", {
+			role: t(`Notifications.roles.${notification.payload.role.toLowerCase()}`, {
+				defaultValue: notification.payload.role,
+			}),
+		});
+	}
+	return t("Notifications.generic");
 };

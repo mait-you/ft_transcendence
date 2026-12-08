@@ -5,9 +5,8 @@ import { STATUS_CODES } from "node:http";
 import { AppError } from "../utils/errors.js";
 import { calculateRemainingTickets } from "../utils/ticketInventory.js";
 import { ticket_status } from "@prisma/client";
-import { createNotification } from "./notificationsService.js";
-import { emitEventInventory, emitNotification } from "../config/socket.js";
-import { toNotificationDTO } from "../utils/notificationUtils.js";
+import { notifyUser } from "./notificationsService.js";
+import { emitEventInventory } from "../config/socket.js";
 
 function canCancelTicket(status: ticket_status, event: { event_status: string; start_date: Date }) {
 	return (
@@ -141,40 +140,28 @@ async function updateTicketById(ticketId: string, userId: string, new_status: ti
 	}
 
 	if (new_status === ticket_status.cancelled) {
-		const notif = await createNotification(
+		await notifyUser(
 			userId,
 			"booking",
 			{ action: "ticket_cancelled", ticketId: ticket.id },
 			ticket.event_id,
 		);
 
-		if (notif) {
-			emitNotification(userId, toNotificationDTO(notif));
-		}
-
 		if (organizerId) {
-			const organizerNotif = await createNotification(
+			await notifyUser(
 				organizerId,
 				"booking",
 				{ action: "ticket_cancelled_by_attendee", ticketId: ticket.id },
 				ticket.event_id,
 			);
-
-			if (organizerNotif) {
-				emitNotification(organizerId, toNotificationDTO(organizerNotif));
-			}
 		}
 	} else if (new_status === ticket_status.used) {
-		const notif = await createNotification(
+		await notifyUser(
 			userId,
 			"booking",
 			{ action: "ticket_used", ticketId: ticket.id },
 			ticket.event_id,
 		);
-
-		if (notif) {
-			emitNotification(userId, toNotificationDTO(notif));
-		}
 	}
 
 	return ticket;
@@ -265,7 +252,7 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 		emitEventInventory(eventId, remaining);
 	}
 
-	const attendeeNotif = await createNotification(
+	await notifyUser(
 		userId,
 		"booking",
 		{
@@ -274,11 +261,8 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 		},
 		eventId,
 	);
-	if (attendeeNotif) {
-		emitNotification(userId, toNotificationDTO(attendeeNotif));
-	}
 
-	const organizerNotif = await createNotification(
+	await notifyUser(
 		organizerId,
 		"booking",
 		{
@@ -287,9 +271,6 @@ async function createTicketRecord(ticketData: ticketPurchaseForm, userId: string
 		},
 		eventId,
 	);
-	if (organizerNotif) {
-		emitNotification(organizerId, toNotificationDTO(organizerNotif));
-	}
 	return ticket;
 }
 

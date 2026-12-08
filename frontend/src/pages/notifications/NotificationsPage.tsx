@@ -93,13 +93,13 @@ export const NotificationsPage = () => {
 				loading={list.loading}
 				error={isEmpty ? error : null}
 				isEmpty={isEmpty && !error}
-				emptyMessage={
-					tab === "unread"
-						? unreadCount > 0
-							? t("NotificationsPage.emptyUnreadFiltered")
-							: t("NotificationsPage.emptyUnread")
-						: t("NotificationsPage.emptyAll")
-				}
+				emptyMessage={t(
+					tab !== "unread"
+						? "NotificationsPage.emptyAll"
+						: unreadCount > 0
+							? "NotificationsPage.emptyUnreadFiltered"
+							: "NotificationsPage.emptyUnread",
+				)}
 				skeletonCount={5}
 				skeletonClassName="h-16"
 				layout="list"

@@ -70,18 +70,14 @@ const invalidateForAction = (
 		action === "checkout_expired" ||
 		(isTicket && action !== "ticket_used");
 
-	if (isTicket) {
+	if (isTicket || action === "checkout_expired") {
 		void queryClient.invalidateQueries({ queryKey: ["my-tickets"] });
+	}
+	if (isTicket || action === "attendee_removed") {
 		void queryClient.invalidateQueries({ queryKey: ["organizer-tickets"] });
 	}
 	if (touchesEvents) {
 		void queryClient.invalidateQueries({ queryKey: ["events"] });
-	}
-	if (action === "attendee_removed") {
-		void queryClient.invalidateQueries({ queryKey: ["organizer-tickets"] });
-	}
-	if (action === "checkout_expired") {
-		void queryClient.invalidateQueries({ queryKey: ["my-tickets"] });
 	}
 	if (ADMIN_ACTIONS.has(action)) {
 		void queryClient.invalidateQueries({ queryKey: ["admin-dashboard"] });
@@ -133,10 +129,7 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 
 	const findCachedNotification = useCallback(
 		(id: string) => {
-			const caches = queryClient.getQueriesData<NotificationsData>({
-				queryKey: notificationsKeys.all,
-			});
-			for (const [, data] of caches) {
+			for (const [, data] of snapshotCaches()) {
 				const notification = findNotification(data, id);
 				if (notification) {
 					return notification;
@@ -144,7 +137,7 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 			}
 			return undefined;
 		},
-		[queryClient],
+		[snapshotCaches],
 	);
 
 	const refresh = useCallback(() => {
@@ -190,12 +183,13 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
 					refresh();
 					return;
 				}
+				const { action } = parsedPayload.data;
 				const eventId = notification.event_id ?? notification.event?.id ?? null;
-				invalidateForAction(queryClient, parsedPayload.data.action, eventId);
-				if (ROLE_REFRESH_ACTIONS.has(parsedPayload.data.action)) {
+				invalidateForAction(queryClient, action, eventId);
+				if (ROLE_REFRESH_ACTIONS.has(action)) {
 					void refreshSessionAndProfile();
 				}
-				if (!SILENT_ACTIONS.has(parsedPayload.data.action)) {
+				if (!SILENT_ACTIONS.has(action)) {
 					toastRef.current(notification);
 				}
 				if (snapshotCaches().length === 0) {

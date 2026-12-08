@@ -4,6 +4,7 @@ import { LuChevronDown } from "react-icons/lu";
 
 import { Button } from "@/components/ui";
 import type { EventFilterState } from "@/hooks";
+import { MAX_FILTER_TEXT_LENGTH } from "@/hooks/events/useEventFilters";
 import type { EventSort } from "@/types";
 import { VALIDATION_LIMITS } from "@/validations/limits";
 
@@ -13,50 +14,47 @@ interface FilterOption {
 }
 
 interface FilterDropdownProps {
-	label: string;
 	ariaLabel: string;
 	selectedId: string;
 	options: FilterOption[];
 	onSelect: (id: string) => void;
 }
 
-const FilterDropdown = ({
-	label,
-	ariaLabel,
-	selectedId,
-	options,
-	onSelect,
-}: FilterDropdownProps) => (
-	<Dropdown>
-		<Button
-			variant="secondary"
-			size="sm"
-			aria-label={`${ariaLabel}: ${label}`}
-			className="inline-flex items-center gap-1"
-		>
-			{label}
-			<LuChevronDown className="size-4" />
-		</Button>
-		<Dropdown.Popover
-			placement="bottom start"
-			className="m-1 rounded-xl bg-surface-sunken p-1 shadow-raised"
-		>
-			<Dropdown.Menu
-				aria-label={ariaLabel}
-				selectionMode="single"
-				selectedKeys={[selectedId]}
-				onAction={(key) => onSelect(String(key))}
-				className="bg-surface-sunken p-2"
+const FilterDropdown = ({ ariaLabel, selectedId, options, onSelect }: FilterDropdownProps) => {
+	const label = options.find((option) => option.id === selectedId)?.label ?? "";
+
+	return (
+		<Dropdown>
+			<Button
+				variant="secondary"
+				size="sm"
+				aria-label={`${ariaLabel}: ${label}`}
+				className="inline-flex items-center gap-1"
 			>
-				{options.map((option) => (
-					<Dropdown.Item key={option.id} id={option.id}>
-						{option.label}
-					</Dropdown.Item>
-				))}
-			</Dropdown.Menu>
-		</Dropdown.Popover>
-	</Dropdown>
-);
+				{label}
+				<LuChevronDown className="size-4" />
+			</Button>
+			<Dropdown.Popover
+				placement="bottom start"
+				className="m-1 rounded-xl bg-surface-sunken p-1 shadow-raised"
+			>
+				<Dropdown.Menu
+					aria-label={ariaLabel}
+					selectionMode="single"
+					selectedKeys={[selectedId]}
+					onAction={(key) => onSelect(String(key))}
+					className="bg-surface-sunken p-2"
+				>
+					{options.map((option) => (
+						<Dropdown.Item key={option.id} id={option.id}>
+							{option.label}
+						</Dropdown.Item>
+					))}
+				</Dropdown.Menu>
+			</Dropdown.Popover>
+		</Dropdown>
+	);
+};
 
 export interface EventFilterBarProps {
 	state: EventFilterState;
@@ -145,7 +143,6 @@ export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps
 	return (
 		<div className="flex flex-wrap items-center gap-2">
 			<FilterDropdown
-				label={priceOptions.find((option) => option.id === state.price.kind)?.label ?? ""}
 				ariaLabel={t("EventFilters.price")}
 				selectedId={state.price.kind}
 				options={priceOptions}
@@ -187,7 +184,6 @@ export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps
 			)}
 
 			<FilterDropdown
-				label={dateOptions.find((option) => option.id === state.date.kind)?.label ?? ""}
 				ariaLabel={t("EventFilters.date")}
 				selectedId={state.date.kind}
 				options={dateOptions}
@@ -228,13 +224,12 @@ export const EventFilterBar = ({ state, onChange, onClear }: EventFilterBarProps
 				aria-label={t("EventFilters.location")}
 				placeholder={t("EventFilters.location")}
 				value={state.location}
-				maxLength={255}
+				maxLength={MAX_FILTER_TEXT_LENGTH}
 				onChange={(event) => onChange("location", event.target.value)}
 				className="w-40"
 			/>
 
 			<FilterDropdown
-				label={sortOptions.find((option) => option.id === state.sort)?.label ?? ""}
 				ariaLabel={t("EventFilters.sort")}
 				selectedId={state.sort}
 				options={sortOptions}

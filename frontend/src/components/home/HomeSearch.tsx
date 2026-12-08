@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { EventFilterBar } from "@/components/events/EventFilterBar";
 import { SearchField } from "@/components/ui";
 import type { EventFilterState } from "@/hooks";
+import { MAX_FILTER_TEXT_LENGTH } from "@/hooks/events/useEventFilters";
 
 export interface HomeSearchProps {
 	state: EventFilterState;
@@ -18,7 +19,7 @@ export const HomeSearch = ({ state, onChange, onClear }: HomeSearchProps) => {
 			<SearchField
 				variant="secondary"
 				size="lg"
-				maxLength={255}
+				maxLength={MAX_FILTER_TEXT_LENGTH}
 				value={state.q}
 				onChange={(query) => onChange("q", query)}
 				placeholder={t("Home.searchPlaceholder")}

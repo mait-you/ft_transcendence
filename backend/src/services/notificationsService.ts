@@ -1,6 +1,5 @@
 import { prisma } from "../config/prisma.js";
 import { AppError } from "../utils/errors.js";
-import { PrismaClientKnownRequestError } from "@prisma/client/runtime/client.js";
 import type { NotificationQuery } from "../types/notification.types.js";
 import type { notification_type, Prisma } from "@prisma/client";
 
@@ -33,6 +32,36 @@ const createNotification = async (
 		console.error("Failed to create notification:", err);
 	}
 };
+
+async function notifyUser(
+	userId: string,
+	type: notification_type,
+	payload: NotificationPayload,
+	eventId: string | null,
+): Promise<void> {
+	const row = await createNotification(userId, type, payload, eventId);
+	if (row) {
+		emitNotification(userId, toNotificationDTO(row));
+	}
+}
+
+async function findActiveHolders(db: Prisma.TransactionClient, eventId: string) {
+	return db.tickets.findMany({
+		where: { event_id: eventId, status: { in: ["active", "used"] } },
+		distinct: ["user_id"],
+		select: { user_id: true },
+	});
+}
+
+function holderRecipients(
+	organizerId: string | null,
+	holders: { user_id: string }[],
+	actorId?: string,
+): string[] {
+	return [organizerId, ...holders.map(({ user_id }) => user_id)].filter(
+		(userId): userId is string => userId !== null && userId !== actorId,
+	);
+}
 
 async function notifyEventChange(
 	userIds: string[],
@@ -145,39 +174,29 @@ const readUserNotifications = async (userId: string) => {
 };
 
 const readUserNotificationById = async (userId: string, notificationId: string) => {
-	try {
-		await prisma.notifications.updateMany({
-			where: {
-				id: notificationId,
-				user_id: userId,
-				is_read: false,
-			},
-			data: {
-				is_read: true,
-				updated_at: new Date(),
-				read_at: new Date(),
-			},
-		});
-		const notification = await prisma.notifications.findFirst({
-			where: {
-				id: notificationId,
-				user_id: userId,
-			},
-			include: notificationInclude,
-		});
-		if (!notification) {
-			throw new AppError(404, "Notification not found", "NOTIFICATION_NOT_FOUND");
-		}
-		return notification;
-	} catch (err) {
-		if (err instanceof PrismaClientKnownRequestError) {
-			if (err.code === "P2025") {
-				throw new AppError(404, "Notification not found", "NOTIFICATION_NOT_FOUND");
-			}
-		}
-		console.error(`prisma error: ${err}`);
-		throw err;
+	await prisma.notifications.updateMany({
+		where: {
+			id: notificationId,
+			user_id: userId,
+			is_read: false,
+		},
+		data: {
+			is_read: true,
+			updated_at: new Date(),
+			read_at: new Date(),
+		},
+	});
+	const notification = await prisma.notifications.findFirst({
+		where: {
+			id: notificationId,
+			user_id: userId,
+		},
+		include: notificationInclude,
+	});
+	if (!notification) {
+		throw new AppError(404, "Notification not found", "NOTIFICATION_NOT_FOUND");
 	}
+	return notification;
 };
 
 export {
@@ -185,6 +204,9 @@ export {
 	readUserNotifications,
 	readUserNotificationById,
 	createNotification,
+	notifyUser,
+	findActiveHolders,
+	holderRecipients,
 	notifyEventChange,
 	notifyAdmins,
 };
