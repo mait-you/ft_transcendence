@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useState } from "react";
 import { Modal, OverlayTriggerStateContext, Spinner } from "@heroui/react";
 import { useTranslation } from "react-i18next";
 import {
@@ -18,6 +18,7 @@ import { Alert, Avatar, Button, Chip, ResultsState } from "@/components/ui";
 import { PurchaseForm } from "@/components/events/PurchaseForm";
 import { ROUTES } from "@/constants";
 import { useAuth, useCheckoutTicket, useLanguage } from "@/hooks";
+import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { useEventInventory } from "@/hooks/useEventInventory";
 import type { Event, OrganizerEvent } from "@/types";
 import { formatDate } from "@/utils/formatDate";
@@ -57,32 +58,7 @@ export const EventDetailsModal = ({
 	const { language } = useLanguage();
 	const { user, isAuthenticated, isLoading: authLoading } = useAuth();
 	const [failedCover, setFailedCover] = useState<string | null>(null);
-	const [copied, setCopied] = useState(false);
-	const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-	useEffect(() => {
-		return () => {
-			if (copyTimeoutRef.current !== null) {
-				clearTimeout(copyTimeoutRef.current);
-			}
-		};
-	}, []);
-
-	const copyTextToClipboard = async (text: string) => {
-		if (navigator.clipboard?.writeText) {
-			await navigator.clipboard.writeText(text);
-			return;
-		}
-		const textarea = document.createElement("textarea");
-		textarea.value = text;
-		textarea.setAttribute("readonly", "");
-		textarea.style.position = "fixed";
-		textarea.style.opacity = "0";
-		document.body.appendChild(textarea);
-		textarea.select();
-		document.execCommand("copy");
-		document.body.removeChild(textarea);
-	};
+	const { copied, copy } = useCopyToClipboard();
 
 	const handleShare = async () => {
 		const shareUrl = new URL(
@@ -105,16 +81,7 @@ export const EventDetailsModal = ({
 			}
 		}
 
-		try {
-			await copyTextToClipboard(shareUrl);
-			setCopied(true);
-			if (copyTimeoutRef.current !== null) {
-				clearTimeout(copyTimeoutRef.current);
-			}
-			copyTimeoutRef.current = setTimeout(() => setCopied(false), 2500);
-		} catch {
-			// Ignore clipboard failures in restricted environments
-		}
+		await copy(shareUrl);
 	};
 	const canWatchCheckout = !authLoading && isAuthenticated && user?.user_role === "USER";
 	const {

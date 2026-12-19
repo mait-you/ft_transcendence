@@ -16,8 +16,15 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { HomeHowItWorks } from "@/components/home/HomeHowItWorks";
 import { HomeOrganizerBanner } from "@/components/home/HomeOrganizerBanner";
 import { HomeSearch } from "@/components/home/HomeSearch";
-import { useEventDetails, useEventFilters, useEventPage, useAuth } from "@/hooks";
+import {
+	hasActiveEventFilters,
+	useEventDetails,
+	useEventFilters,
+	useEventPage,
+	useAuth,
+} from "@/hooks";
 import type { EventFilterState } from "@/hooks";
+import { useHomeSectionScroll } from "@/hooks/useHomeSectionScroll";
 import { cancelCheckoutSession } from "@/services/checkoutService";
 import type { EventFilters } from "@/types";
 import { readPageParam, setOrDeleteParam } from "@/utils/searchParams";
@@ -154,73 +161,7 @@ export const Home = () => {
 		});
 	}, [commitParams, filters]);
 
-	const [activeSectionDepth, setActiveSectionDepth] = useState(0);
-
-	useEffect(() => {
-		let frame = 0;
-
-		const getScrollContainer = () =>
-			document.querySelector<HTMLElement>("[data-overlayscrollbars-viewport]");
-
-		const updateActiveSection = () => {
-			frame = 0;
-			const container = getScrollContainer();
-			const viewportHeight = container?.clientHeight || window.innerHeight;
-			const threshold = Math.min(viewportHeight * 0.35, 260);
-			const nearBottom = container
-				? container.scrollTop + container.clientHeight >= container.scrollHeight - 40
-				: window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
-
-			if (nearBottom) {
-				const lastSection = document.getElementById(
-					HOME_SECTION_IDS[HOME_SECTION_IDS.length - 1],
-				);
-				if (lastSection && lastSection.getBoundingClientRect().top < viewportHeight) {
-					setActiveSectionDepth(HOME_SECTION_IDS.length);
-					return;
-				}
-			}
-
-			let nextDepth = 0;
-			for (let index = 0; index < HOME_SECTION_IDS.length; index += 1) {
-				const element = document.getElementById(HOME_SECTION_IDS[index]);
-				if (element && element.getBoundingClientRect().top <= threshold) {
-					nextDepth = index + 1;
-				}
-			}
-			setActiveSectionDepth(nextDepth);
-		};
-
-		const scheduleUpdate = () => {
-			if (!frame) {
-				frame = window.requestAnimationFrame(updateActiveSection);
-			}
-		};
-
-		updateActiveSection();
-		document.addEventListener("scroll", scheduleUpdate, { passive: true, capture: true });
-		window.addEventListener("resize", scheduleUpdate, { passive: true });
-
-		return () => {
-			if (frame) {
-				window.cancelAnimationFrame(frame);
-			}
-			document.removeEventListener("scroll", scheduleUpdate, true);
-			window.removeEventListener("resize", scheduleUpdate);
-		};
-	}, []);
-
-	const scrollToSection = useCallback((sectionId?: string) => {
-		if (!sectionId) {
-			const container = document.querySelector<HTMLElement>(
-				"[data-overlayscrollbars-viewport]",
-			);
-			container?.scrollTo({ top: 0, behavior: "smooth" });
-			window.scrollTo({ top: 0, behavior: "smooth" });
-			return;
-		}
-		document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
-	}, []);
+	const { activeSectionDepth, scrollToSection } = useHomeSectionScroll(HOME_SECTION_IDS);
 
 	const scrollToEvents = useCallback(() => {
 		scrollToSection("events");
@@ -256,13 +197,7 @@ export const Home = () => {
 
 	const visibleBreadcrumbs = homeBreadcrumbs.slice(0, activeSectionDepth + 1);
 
-	const hasActiveFilters =
-		Boolean(categoryId) ||
-		Boolean(filters.state.q.trim()) ||
-		Boolean(filters.state.location.trim()) ||
-		filters.state.price.kind !== "any" ||
-		filters.state.date.kind !== "any" ||
-		filters.state.sort !== "start_date:asc";
+	const hasActiveFilters = hasActiveEventFilters(filters.state, filters.dateExplicit, categoryId);
 
 	const featuredEvent =
 		!error && events.length > 0 ? events[Math.floor(randomValue * events.length)] : null;
@@ -273,6 +208,7 @@ export const Home = () => {
 				<div className="sticky top-[4.25rem] z-20 -mb-12 w-fit max-w-full overflow-x-auto rounded-full bg-surface/35 px-3.5 py-1.5 backdrop-blur-md transition-all md:-mb-14">
 					<Breadcrumbs
 						items={visibleBreadcrumbs}
+						allowLastClick
 						aria-label={t("Navbar.primaryNavigation")}
 						className="flex-nowrap whitespace-nowrap text-xs sm:text-sm"
 					/>
@@ -286,6 +222,7 @@ export const Home = () => {
 						search={
 							<HomeSearch
 								state={filters.state}
+								dateExplicit={filters.dateExplicit}
 								hasActiveFilters={hasActiveFilters}
 								onChange={handleFilterChange}
 								onClear={handleClearAll}
