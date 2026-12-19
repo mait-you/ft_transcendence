@@ -1,7 +1,15 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { Modal, OverlayTriggerStateContext, Spinner } from "@heroui/react";
 import { useTranslation } from "react-i18next";
-import { LuCalendar, LuClock, LuMapPin, LuTicket, LuUsers } from "react-icons/lu";
+import {
+	LuCalendar,
+	LuCheck,
+	LuClock,
+	LuMapPin,
+	LuShare2,
+	LuTicket,
+	LuUsers,
+} from "react-icons/lu";
 import { Link, useLocation } from "react-router-dom";
 
 import { EventCoverFallback } from "@/components/events/EventCoverFallback";
@@ -49,6 +57,65 @@ export const EventDetailsModal = ({
 	const { language } = useLanguage();
 	const { user, isAuthenticated, isLoading: authLoading } = useAuth();
 	const [failedCover, setFailedCover] = useState<string | null>(null);
+	const [copied, setCopied] = useState(false);
+	const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+	useEffect(() => {
+		return () => {
+			if (copyTimeoutRef.current !== null) {
+				clearTimeout(copyTimeoutRef.current);
+			}
+		};
+	}, []);
+
+	const copyTextToClipboard = async (text: string) => {
+		if (navigator.clipboard?.writeText) {
+			await navigator.clipboard.writeText(text);
+			return;
+		}
+		const textarea = document.createElement("textarea");
+		textarea.value = text;
+		textarea.setAttribute("readonly", "");
+		textarea.style.position = "fixed";
+		textarea.style.opacity = "0";
+		document.body.appendChild(textarea);
+		textarea.select();
+		document.execCommand("copy");
+		document.body.removeChild(textarea);
+	};
+
+	const handleShare = async () => {
+		const shareUrl = new URL(
+			`${ROUTES.HOME}?event=${encodeURIComponent(event.id)}`,
+			window.location.origin,
+		).toString();
+
+		if (typeof navigator.share === "function") {
+			try {
+				await navigator.share({
+					title: event.title,
+					text: event.title,
+					url: shareUrl,
+				});
+				return;
+			} catch (error) {
+				if (error instanceof DOMException && error.name === "AbortError") {
+					return;
+				}
+			}
+		}
+
+		try {
+			await copyTextToClipboard(shareUrl);
+			setCopied(true);
+			if (copyTimeoutRef.current !== null) {
+				clearTimeout(copyTimeoutRef.current);
+			}
+			copyTimeoutRef.current = setTimeout(() => setCopied(false), 2500);
+		} catch {
+			// Ignore clipboard failures in restricted environments
+		}
+	};
 	const canWatchCheckout = !authLoading && isAuthenticated && user?.user_role === "USER";
 	const {
 		ticket,
@@ -258,6 +325,31 @@ export const EventDetailsModal = ({
 									>
 										{formattedPrice}
 									</Chip>
+									{event.event_status === "published" && (
+										<Button
+											variant="secondary"
+											size="sm"
+											radius="full"
+											onClick={handleShare}
+											aria-label={
+												copied
+													? t("EventDetails.linkCopied")
+													: t("EventDetails.share")
+											}
+											className="inline-flex items-center gap-1.5 px-3"
+										>
+											{copied ? (
+												<LuCheck className="size-3.5 text-success" />
+											) : (
+												<LuShare2 className="size-3.5" />
+											)}
+											<span>
+												{copied
+													? t("EventDetails.linkCopied")
+													: t("EventDetails.share")}
+											</span>
+										</Button>
+									)}
 								</div>
 							</Modal.Header>
 
@@ -327,12 +419,10 @@ export const EventDetailsModal = ({
 							)}
 
 							{!authLoading && (!isAuthenticated || user?.user_role === "USER") && (
-								<div className="border-t-thin border-secondary pt-4">
-									<PurchaseForm
-										event={event}
-										purchased={Boolean(confirmedTicket)}
-									/>
-								</div>
+								<PurchaseForm
+									event={event}
+									purchased={Boolean(confirmedTicket)}
+								/>
 							)}
 						</div>
 					</Modal.Body>

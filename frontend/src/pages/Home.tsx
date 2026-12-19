@@ -2,11 +2,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Spinner } from "@heroui/react";
 import { isAxiosError } from "axios";
 import { useTranslation } from "react-i18next";
+import { LuHouse } from "react-icons/lu";
 import { useLocation, useSearchParams } from "react-router-dom";
 
 import { EventDetailsModal } from "@/components/events/EventDetailsModal";
 import { EventModalMessage } from "@/components/events/EventModalMessage";
-import { ResultsState } from "@/components/ui";
+import { Breadcrumbs, ResultsState } from "@/components/ui";
 import { HomeAbout } from "@/components/home/HomeAbout";
 import { HomeBenefits } from "@/components/home/HomeBenefits";
 import { HomeCategories } from "@/components/home/HomeCategories";
@@ -23,6 +24,7 @@ import { readPageParam, setOrDeleteParam } from "@/utils/searchParams";
 import { uuidSchema } from "@/validations/globalValidation";
 
 const UPCOMING_EVENTS_FILTERS: EventFilters = { upcoming: true };
+const HOME_SECTION_IDS = ["events", "about", "how-it-works"] as const;
 
 const readCategoryIdParam = (params: URLSearchParams) => {
 	const parsed = uuidSchema.safeParse(params.get("categoryId"));
@@ -152,39 +154,163 @@ export const Home = () => {
 		});
 	}, [commitParams, filters]);
 
+	const [activeSectionDepth, setActiveSectionDepth] = useState(0);
+
+	useEffect(() => {
+		let frame = 0;
+
+		const getScrollContainer = () =>
+			document.querySelector<HTMLElement>("[data-overlayscrollbars-viewport]");
+
+		const updateActiveSection = () => {
+			frame = 0;
+			const container = getScrollContainer();
+			const viewportHeight = container?.clientHeight || window.innerHeight;
+			const threshold = Math.min(viewportHeight * 0.35, 260);
+			const nearBottom = container
+				? container.scrollTop + container.clientHeight >= container.scrollHeight - 40
+				: window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
+
+			if (nearBottom) {
+				const lastSection = document.getElementById(
+					HOME_SECTION_IDS[HOME_SECTION_IDS.length - 1],
+				);
+				if (lastSection && lastSection.getBoundingClientRect().top < viewportHeight) {
+					setActiveSectionDepth(HOME_SECTION_IDS.length);
+					return;
+				}
+			}
+
+			let nextDepth = 0;
+			for (let index = 0; index < HOME_SECTION_IDS.length; index += 1) {
+				const element = document.getElementById(HOME_SECTION_IDS[index]);
+				if (element && element.getBoundingClientRect().top <= threshold) {
+					nextDepth = index + 1;
+				}
+			}
+			setActiveSectionDepth(nextDepth);
+		};
+
+		const scheduleUpdate = () => {
+			if (!frame) {
+				frame = window.requestAnimationFrame(updateActiveSection);
+			}
+		};
+
+		updateActiveSection();
+		document.addEventListener("scroll", scheduleUpdate, { passive: true, capture: true });
+		window.addEventListener("resize", scheduleUpdate, { passive: true });
+
+		return () => {
+			if (frame) {
+				window.cancelAnimationFrame(frame);
+			}
+			document.removeEventListener("scroll", scheduleUpdate, true);
+			window.removeEventListener("resize", scheduleUpdate);
+		};
+	}, []);
+
+	const scrollToSection = useCallback((sectionId?: string) => {
+		if (!sectionId) {
+			const container = document.querySelector<HTMLElement>(
+				"[data-overlayscrollbars-viewport]",
+			);
+			container?.scrollTo({ top: 0, behavior: "smooth" });
+			window.scrollTo({ top: 0, behavior: "smooth" });
+			return;
+		}
+		document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+	}, []);
+
+	const scrollToEvents = useCallback(() => {
+		scrollToSection("events");
+	}, [scrollToSection]);
+
+	const homeBreadcrumbs = [
+		{
+			id: "home",
+			label: (
+				<span className="inline-flex items-center gap-1.5 font-medium text-default">
+					<LuHouse className="size-3.5 text-primary" />
+					{t("Navbar.discover")}
+				</span>
+			),
+			onClick: () => scrollToSection(),
+		},
+		{
+			id: "events",
+			label: t("Navbar.events"),
+			onClick: () => scrollToSection("events"),
+		},
+		{
+			id: "about",
+			label: t("Navbar.about"),
+			onClick: () => scrollToSection("about"),
+		},
+		{
+			id: "how-it-works",
+			label: t("Navbar.howItWorks"),
+			onClick: () => scrollToSection("how-it-works"),
+		},
+	];
+
+	const visibleBreadcrumbs = homeBreadcrumbs.slice(0, activeSectionDepth + 1);
+
+	const hasActiveFilters =
+		Boolean(categoryId) ||
+		Boolean(filters.state.q.trim()) ||
+		Boolean(filters.state.location.trim()) ||
+		filters.state.price.kind !== "any" ||
+		filters.state.date.kind !== "any" ||
+		filters.state.sort !== "start_date:asc";
+
 	const featuredEvent =
 		!error && events.length > 0 ? events[Math.floor(randomValue * events.length)] : null;
 
 	return (
 		<>
-			<div className="max-w-page mx-auto flex w-full flex-col gap-16 px-4 py-12 md:gap-20 md:py-16">
-				<HomeHero
-					event={featuredEvent}
-					loading={loading}
-					error={error}
-					onRetry={refetch}
-					search={
-						<HomeSearch
-							state={filters.state}
-							onChange={handleFilterChange}
-							onClear={handleClearAll}
-						/>
-					}
-				/>
-				<HomeAbout />
-				<div id="events" className="flex scroll-mt-24 flex-col gap-8">
-					<HomeCategories selectedId={categoryId} onSelect={handleCategorySelect} />
-					<HomeEventTabs
-						key={tabsResetKey}
-						categoryId={categoryId}
-						advancedFilters={filters.filters}
-						allDatesSelected={filters.dateExplicit && filters.state.date.kind === "any"}
-						onClearDateRange={filters.clearDateFilter}
-						page={page}
-						onPageChange={handlePageChange}
-						onFirstSettled={handleTabsSettled}
+			<div className="max-w-page mx-auto flex w-full flex-col gap-16 px-4 pt-4 pb-12 md:gap-20 md:pt-6 md:pb-16">
+				<div className="sticky top-[4.25rem] z-20 -mb-12 w-fit max-w-full overflow-x-auto rounded-full bg-surface/35 px-3.5 py-1.5 backdrop-blur-md transition-all md:-mb-14">
+					<Breadcrumbs
+						items={visibleBreadcrumbs}
+						aria-label={t("Navbar.primaryNavigation")}
+						className="flex-nowrap whitespace-nowrap text-xs sm:text-sm"
 					/>
 				</div>
+				<div className="flex flex-col gap-6 md:gap-8">
+					<HomeHero
+						event={featuredEvent}
+						loading={loading}
+						error={error}
+						onRetry={refetch}
+						search={
+							<HomeSearch
+								state={filters.state}
+								hasActiveFilters={hasActiveFilters}
+								onChange={handleFilterChange}
+								onClear={handleClearAll}
+								onSubmit={scrollToEvents}
+							/>
+						}
+					/>
+					<div id="events" className="flex scroll-mt-28 flex-col gap-4 md:gap-5">
+						<HomeCategories selectedId={categoryId} onSelect={handleCategorySelect} />
+						<HomeEventTabs
+							key={tabsResetKey}
+							categoryId={categoryId}
+							advancedFilters={filters.filters}
+							allDatesSelected={
+								filters.dateExplicit && filters.state.date.kind === "any"
+							}
+							onClearDateRange={filters.clearDateFilter}
+							page={page}
+							onPageChange={handlePageChange}
+							onPaginate={scrollToEvents}
+							onFirstSettled={handleTabsSettled}
+						/>
+					</div>
+				</div>
+				<HomeAbout />
 				<HomeHowItWorks />
 				<HomeBenefits />
 				<HomeOrganizerBanner />
